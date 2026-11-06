@@ -18,7 +18,7 @@
     },
     "contact": {
       "label": "Contacto",
-      "description": "Inicie un diálogo sobre Arquitectura de Requisitos, defensa contra la Tasa de Error de Pago (PER) o arquitectura de lógica legal."
+      "description": "Ya sea que esté evaluando un proyecto de modernización a nivel de jurisdicción o cumpliendo requisitos federales, nuestro equipo de arquitectura puede ayudarle."
     }
   },
   "nav": {
@@ -309,7 +309,7 @@
         "desc": "Un motor interactivo que demuestra el enrutamiento determinista de consultas en lenguaje natural hacia autoridades legales exactas y parámetros del sistema."
       },
       "extractionEngine": {
-        "label": "SIMULATOR 03",
+        "label": "SIMULADOR 03",
         "title": "Compilador de Lógica Determinista",
         "desc": "Un demostrador que muestra la traducción objetiva de texto estatutario directamente en esquemas de lógica formal."
       }
@@ -483,7 +483,7 @@
   },
   "contact": {
     "hero": {
-      "title": "Admisión Técnica y Arquitectura",
+      "title": "Contacto",
       "subtitle": "Inicie un diálogo sobre Arquitectura de Requisitos, defensa contra la Tasa de Error de Pago (PER) o arquitectura de lógica legal."
     },
     "form": {

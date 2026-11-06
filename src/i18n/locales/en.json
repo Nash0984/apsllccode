@@ -29,7 +29,7 @@
     "about": "About",
     "contact": "Contact",
     "getInTouch": "Contact",
-    "scheduleSession": "Connect with an Architect",
+    "scheduleSession": "Contact",
     "skipToContent": "Skip to Content",
     "openMenu": "Open Menu",
     "closeMenu": "Close Menu"
@@ -671,7 +671,7 @@
   "contact": {
     "hero": {
       "title": "Connect with an Architect",
-      "subtitle": "Reach out to discuss Requirements Architecture, payment error rate reduction, or aligning your tech with statutory requirements."
+      "subtitle": "Whether you are evaluating a jurisdiction-level modernization effort or navigating federal compliance mandates, our architecture team is available to assist."
     },
     "form": {
       "name": "Full Name",

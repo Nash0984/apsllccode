@@ -35,10 +35,10 @@ export default function Contact() {
       {/* Header Section */}
       <div className="relative z-10 text-center max-w-3xl mx-auto mb-16 sm:mb-24">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight mb-6">
-          Contact
+          {t('contact.hero.title')}
         </h1>
         <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed">
-          Whether you are evaluating a jurisdiction-level modernization effort or navigating federal compliance mandates, our architecture team is available to assist.
+          {t('contact.hero.subtitle')}
         </p>
       </div>
 
