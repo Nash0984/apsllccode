@@ -6,17 +6,17 @@ import { useTranslation } from 'react-i18next';
 
 export default function StrategicProcurementAlignment() {
   const { t } = useTranslation();
-  const tags = ["PER DEFENSE", "STATUTORY ANALYTICS", "FISCAL INTEGRITY"];
+  const tags = ["PAYMENT ERROR DEFENSE", "STATUTORY ANALYTICS", "FISCAL INTEGRITY"];
 
   return (
     <div className="bg-white dark:bg-slate-950 min-h-screen transition-colors duration-300">
       <Helmet>
-        <title>Applied Policy Systems | PER Reduction & Predictive Analytics</title>
+        <title>Applied Policy Systems | {t('capabilitiesPage.cards.sanction.title')}</title>
         <meta name="description" content="Managing public sector risk through statutory predictive analytics and Payment Error Rate (PER) mitigation." />
         <link rel="canonical" href={`${window.location.origin}/capabilities/strategic-procurement-alignment`} />
 
         {/* Open Graph / Facebook */}
-        <meta property="og:title" content="Applied Policy Systems | PER Reduction & Predictive Analytics" />
+        <meta property="og:title" content={`Applied Policy Systems | ${t('capabilitiesPage.cards.sanction.title')}`} />
         <meta property="og:description" content="Managing public sector risk through statutory predictive analytics and Payment Error Rate (PER) mitigation." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${window.location.origin}/capabilities/strategic-procurement-alignment`} />
@@ -24,7 +24,7 @@ export default function StrategicProcurementAlignment() {
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Applied Policy Systems | PER Reduction & Predictive Analytics" />
+        <meta name="twitter:title" content={`Applied Policy Systems | ${t('capabilitiesPage.cards.sanction.title')}`} />
         <meta name="twitter:description" content="Managing public sector risk through statutory predictive analytics and Payment Error Rate (PER) mitigation." />
         <meta name="twitter:image" content={`${window.location.origin}/logo.svg`} />
       </Helmet>

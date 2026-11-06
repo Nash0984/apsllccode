@@ -64,15 +64,15 @@ export function ExtractionEngine() {
       });
 
       addEvent(
-        'Formal Logic Extraction',
-        `Translated statute to SMT-LIB2 for ${activePipeline.statute}`,
+        'Rule Logic Draft',
+        `Drafted SMT-LIB2 rule logic for ${activePipeline.statute}`,
         activePipeline.id
       );
       
       setInput('');
     } catch (error: any) {
       console.error("Logic Extraction Error:", error);
-      const errorMessage = error.message || "Formal logic extraction failed.";
+      const errorMessage = error.message || "We could not draft the rule logic. Try again.";
       showToast(errorMessage, "error");
     } finally {
       setIsProcessing(false);
@@ -88,7 +88,7 @@ export function ExtractionEngine() {
           <div className="flex items-center gap-3 text-brand-jade">
             <Cpu size={18} />
             <div className="flex flex-col">
-              <span className="font-black uppercase tracking-widest text-xs">Mathematical Policy Verification</span>
+              <span className="font-black uppercase tracking-widest text-xs">AI Rule Drafting</span>
               <span className="text-[9px] text-slate-500 font-mono uppercase tracking-wider">Enterprise Rules Extraction Engine</span>
             </div>
           </div>
@@ -167,9 +167,9 @@ export function ExtractionEngine() {
           <div className="flex flex-col items-center justify-center h-full text-center max-w-md mx-auto gap-4 opacity-70">
             <Network size={32} className="text-slate-400" />
             <div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">Formal Logic Extractor</h3>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">Rule Logic Drafter</h3>
               <p className="text-xs text-slate-500 font-mono">
-                Input statutory text. The engine will translate the regulation into an SMT solver proof and an executable JSON schema.
+                Input statutory text. The tool drafts the rule as solver code (SMT-LIB2) and a JSON schema. AI writes the draft. No solver checks it.
               </p>
             </div>
             <div className="w-full mt-4 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-left">
@@ -189,8 +189,8 @@ export function ExtractionEngine() {
               <div className="absolute -top-2 -right-2 w-3 h-3 bg-brand-jade rounded-full animate-ping" />
             </div>
             <div className="space-y-2 text-center">
-              <div className="text-xs font-mono font-bold text-brand-jade uppercase tracking-widest">Compiling Formal Logic</div>
-              <div className="text-[10px] text-slate-500 font-mono">Translating natural language to Z3 SMT constraints...</div>
+              <div className="text-xs font-mono font-bold text-brand-jade uppercase tracking-widest">Drafting Rule Logic</div>
+              <div className="text-[10px] text-slate-500 font-mono">Drafting rule logic from the text...</div>
             </div>
           </div>
         )}
@@ -204,7 +204,7 @@ export function ExtractionEngine() {
               <div className="flex items-center gap-3">
                 <CheckCircle2 size={20} className="text-brand-jade" />
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">Translation Verified</h3>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">Draft Ready</h3>
                   <p className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">
                     Target Authority: {activePipeline.statute}
                   </p>
@@ -226,7 +226,7 @@ export function ExtractionEngine() {
               <div className="bg-[#0d1117] border border-slate-800 rounded-xl overflow-hidden shadow-lg flex flex-col">
                 <div className="bg-[#161b22] border-b border-slate-800 px-4 py-2 flex items-center gap-2">
                   <ShieldCheck size={14} className="text-brand-jade" />
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Formal Logic Proof (Z3 SMT)</span>
+                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Draft Rule Logic (not checked by a solver)</span>
                 </div>
                 <div className="p-4 overflow-x-auto flex-1">
                   <pre className="text-[11px] font-mono text-emerald-400/90 leading-relaxed">

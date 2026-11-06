@@ -35,10 +35,10 @@ export default function Contact() {
       {/* Header Section */}
       <div className="relative z-10 text-center max-w-3xl mx-auto mb-16 sm:mb-24">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight mb-6">
-          Start a Conversation.
+          Contact
         </h1>
         <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed">
-          Whether you are evaluating a state-level modernization effort or navigating federal compliance mandates, our architecture team is available to assist.
+          Whether you are evaluating a jurisdiction-level modernization effort or navigating federal compliance mandates, our architecture team is available to assist.
         </p>
       </div>
 
@@ -70,7 +70,7 @@ export default function Contact() {
           <div className="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-[#0a1017] border border-slate-200 dark:border-slate-800/50">
             <ShieldCheck size={20} className="text-brand-jade shrink-0 mt-0.5" />
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              All inquiries are routed securely to our architecture team. Please exclude any sensitive Personally Identifiable Information (PII) or Federal Tax Information (FTI) from initial communications.
+              All inquiries are routed securely to our architecture team. Please do not include personal information, such as Social Security numbers, or federal tax information in your first message.
             </p>
           </div>
         </div>

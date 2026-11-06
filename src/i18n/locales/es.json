@@ -84,7 +84,7 @@
         "Verificación Independiente y Auditorías de Sistemas",
         "Experiencia Programática en la Materia (SME)",
         "Arquitectura de Requisitos y Traducción de Políticas",
-        "Análisis Predictivo y Mitigación de PER"
+        "Análisis Predictivo y Reducción de la Tasa de Error de Pago"
       ]
     },
     "infrastructure": {
@@ -143,7 +143,7 @@
         ]
       },
       "sanction": {
-        "title": "Análisis Predictivo y Mitigación de PER",
+        "title": "Análisis Predictivo y Reducción de la Tasa de Error de Pago",
         "text": "Las agencias estatales enfrentan una responsabilidad financiera sin precedentes con respecto a las Tasas de Error de Pago (PER) federales del SNAP. Estos hallazgos rara vez son solo 'errores de los trabajadores sociales': son fallas sistémicas donde las políticas complejas superan el apoyo operativo. APS maneja esta crisis diseñando Motores de Riesgo Predictivos (P.R.E.) y paneles de control de supervisión en tiempo real. Al cambiar el enfoque de los datos de auditoría retrospectivos a los indicadores adelantados, APS permite a las agencias prevenir estructuralmente la recurrencia.",
         "features": [
           "Arquitectura del Motor de Riesgo Predictivo (P.R.E.)",
@@ -202,7 +202,7 @@
         },
         "section2": {
           "title": "Imponiendo Límites a los Proveedores",
-          "text": "La deuda técnica prospera en la brecha de traducción. Se diseñan estándares arquitectónicos soberanos en los requisitos del sistema para evitar la dependencia del proveedor. Esto asegura que el estado mantenga el control del conducto universal, forzando a la tecnología a servir a la misión, no al proveedor."
+          "text": "La deuda técnica prospera en la brecha de traducción. Se diseñan estándares arquitectónicos soberanos en los requisitos del sistema para evitar la dependencia del proveedor. Esto asegura que la agencia mantenga el control del conducto universal, forzando a la tecnología a servir a la misión, no al proveedor."
         }
       },
       "rulesEdge": {
@@ -225,7 +225,7 @@
           "text": "Las auditorías de la Tasa de Error de Pago (PER) amenazan con multas federales masivas. APS implementa arquitectura predictiva para cerrar la brecha entre los hallazgos de las auditorías y la ejecución en primera línea."
         },
         "section1": {
-          "title": "Defensa PER y Sistemas de Seguridad de Supervisión",
+          "title": "Defensa de la Tasa de Error de Pago y Controles de Supervisión",
           "text": "Los hallazgos de la Tasa de Error de Pago (PER) rara vez se deben a fallas humanas intencionales; ocurren cuando trabajadores sociales abrumados navegan por políticas desconectadas. El éxito se logra rastreando las auditorías fallidas hasta su causa raíz y diseñando Planes de Acción Correctiva (CAPs) equipados con paneles PER en tiempo real. Estos modelos integrados de revisión de casos de supervisión brindan visibilidad inmediata de las tendencias de error, sirviendo como un sistema de seguridad estructural contra las variaciones federales."
         },
         "section2": {
@@ -294,7 +294,7 @@
   "simulatorsPage": {
     "hero": {
       "label": "Demostradores Operativos",
-      "title": "Pruebas Interactivas y Modelos de Sistema",
+      "title": "Modelos Interactivos y Demostraciones de Sistema",
       "subtitle": "Revise demostradores en vivo impulsados por el prototipo neuro-simbólico JAWN, que ilustran la traducción automatizada de políticas, la extracción de reglas comerciales y la verificación lógica."
     },
     "blueprints": {
@@ -343,7 +343,7 @@
         "funding": {
           "value": "$2B+",
           "label": "Riesgo Fiscal Mitigado",
-          "desc": "Defendiendo la infraestructura estatal a través de reglas comerciales verificadas."
+          "desc": "Defendiendo los sistemas de beneficios públicos a través de reglas comerciales verificadas."
         },
         "execution": {
           "value": "15+",
@@ -414,7 +414,7 @@
         },
         "m4": {
           "year": "2025 - 2026",
-          "title": "Arquitectura de Sistemas y Mitigación PER",
+          "title": "Arquitectura de Sistemas y Reducción de la Tasa de Error de Pago",
           "org": "Departamento de Servicios Humanos de Maryland (DHS)",
           "role": "Director, Oficina de Acceso a Beneficios",
           "desc": "Hizo la transición de asesor de políticas a arquitecto de sistemas. Lideró las iniciativas de modernización de Maryland Benefits en el DHS en colaboración con el Departamento de Tecnología de la Información. Diseñó modelos predictivos de riesgo para las Tasas de Error de Pago (PER) del SNAP, aseguró fondos de subvenciones federales del FNS y redactó un manual de modernización basado en datos para el acceso integrado a los beneficios."
@@ -424,7 +424,7 @@
           "title": "Ingeniería de Sistemas Independiente",
           "org": "Investigación Aplicada Independiente",
           "role": "Arquitecto de Sistemas Autodidacta",
-          "desc": "Reconociendo que los ciclos de subvenciones tradicionales podrían retrasar la modernización crítica, tomó medidas proactivas e independientes para diseñar un prototipo de elegibilidad totalmente integrado desde cero. Diseñó la arquitectura para hacer que los errores de pago sean matemáticamente imposibles, creando un plano definitivo y probado en batalla listo para la entrega a TI."
+          "desc": "Reconociendo que los ciclos de subvenciones tradicionales podrían retrasar la modernización crítica, tomó medidas proactivas e independientes para diseñar un prototipo de elegibilidad totalmente integrado desde cero. Diseñó la arquitectura para detectar errores de pago antes de aprobar un caso, creando un plano listo para la entrega a TI."
         },
         "m6": {
           "year": "Presente",
@@ -440,37 +440,42 @@
     "defaultKeywords": "arquitectura de requisitos, traducción de políticas, accesibilidad GovTech, conducto universal, mitigación PER, tasa de error de pago, experto programático",
     "pages": {
       "home": {
-        "title": "Traduciendo Políticas. Arquitectando el Acceso. | Applied Policy Systems",
+        "title": "Traduciendo Políticas. Arquitectando el Acceso.",
         "description": "APS cierra la brecha de traducción humana y diseña reglas comerciales estrictas, asegurando que la tecnología gubernamental funcione fundamentalmente para el público.",
         "keywords": "supervisión de sistemas, traducción de políticas, accesibilidad GovTech, conducto universal, arquitectura de requisitos, mitigación PER"
       },
       "capabilities": {
-        "title": "Arquitectura de Requisitos e Ingeniería de Políticas | Applied Policy Systems",
+        "title": "Capacidades",
         "description": "Revise las intervenciones de doble capa de APS: Arquitectura de Requisitos, traducción de políticas en reglas de TI procesables y mitigación de Tasas de Error de Pago (PER).",
         "keywords": "arquitectura de requisitos, arquitectura de sistemas, aceleración de TI, mitigación PER, defensa contra la tasa de error de pago, GovTech"
       },
       "research": {
-        "title": "Inteligencia de Amenazas y Diagnósticos de Traducción | Applied Policy Systems",
+        "title": "Investigación",
         "description": "Análisis sobre por qué las brechas de traducción detienen la tecnología gubernamental, cómo las reglas no verificadas inflan las auditorías PER y cómo construir sistemas que irradien accesibilidad.",
         "keywords": "análisis empírico, brechas de traducción, marcos de cumplimiento, tasa de error de pago, diagnósticos sistémicos"
       },
       "field": {
-        "title": "Simuladores Operativos | Applied Policy Systems",
+        "title": "Simuladores",
         "description": "Modelos en vivo que ilustran la traducción automatizada de políticas, la extracción de lógica empresarial y la generación de reglas deterministas.",
         "keywords": "simuladores, lógica determinista, traducción de políticas, reglas comerciales"
       },
       "contact": {
-        "title": "Admisión Técnica y Arquitectura | Applied Policy Systems",
-        "description": "Comuníquese con APS para Arquitectura de Requisitos, mitigar auditorías PER o traducir derechos legales en requisitos del sistema.",
+        "title": "Contacto",
+        "description": "Comuníquese con APS para Arquitectura de Requisitos, auditorías de la tasa de error de pago o traducir derechos legales en requisitos del sistema.",
         "keywords": "consulta, arquitectura de requisitos, revisión arquitectónica, defensa PER"
       },
       "privacy": {
-        "title": "Arquitectura de Privacidad | Applied Policy Systems",
+        "title": "Política de Privacidad",
         "description": "Arquitectura de privacidad y estándares de protección de datos para Applied Policy Systems LLC.",
         "keywords": "privacidad, protección de datos, cumplimiento"
       },
+      "about": {
+        "title": "Acerca de",
+        "description": "Applied Policy Systems se fundó para cerrar la brecha entre el liderazgo de políticas y la implementación técnica.",
+        "keywords": "acerca de, traducción de políticas, arquitectura de requisitos"
+      },
       "terms": {
-        "title": "Parámetros Operativos | Applied Policy Systems",
+        "title": "Términos de Servicio",
         "description": "Parámetros operativos y términos para utilizar los servicios técnicos y plataformas de Applied Policy Systems LLC.",
         "keywords": "términos de servicio, marco legal, parámetros"
       }
@@ -490,7 +495,7 @@
         "options": {
           "systems": "Arquitectura de Requisitos y Lógica",
           "policy": "Experiencia en Políticas y Traducción",
-          "general": "Mitigación de PER y Defensa de Auditorías"
+          "general": "Tasa de Error de Pago y Asesoría de Riesgos"
         }
       },
       "message": "Contexto Técnico o Solicitud Operativa",
@@ -551,7 +556,7 @@
     }
   },
   "terms": {
-    "title": "Parámetros Operativos",
+    "title": "Términos de Servicio",
     "lastUpdated": "Última Actualización: Marzo de 2026",
     "sections": {
       "acceptance": {
@@ -564,7 +569,7 @@
       },
       "liability": {
         "title": "3. Alcance de la Responsabilidad",
-        "text": "La responsabilidad de APS está acotada matemáticamente por los parámetros definidos en los acuerdos de nivel de servicio específicos y los contratos ejecutados."
+        "text": "La responsabilidad de APS se limita a los términos definidos en los acuerdos de nivel de servicio específicos y los contratos ejecutados."
       }
     }
   }

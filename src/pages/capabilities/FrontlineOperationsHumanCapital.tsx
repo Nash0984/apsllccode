@@ -11,12 +11,12 @@ export default function FrontlineOperationsHumanCapital() {
   return (
     <div className="bg-white dark:bg-slate-950 min-h-screen transition-colors duration-300">
       <Helmet>
-        <title>Applied Policy Systems | Coalition Building & Frontline Readiness</title>
+        <title>Applied Policy Systems | {t('capabilitiesPage.cards.data.title')}</title>
         <meta name="description" content="Aligning cross-agency coalitions and deploying frontline-first change management for durable system adoption." />
         <link rel="canonical" href={`${window.location.origin}/capabilities/frontline-operations-human-capital`} />
 
         {/* Open Graph / Facebook */}
-        <meta property="og:title" content="Applied Policy Systems | Coalition Building & Frontline Readiness" />
+        <meta property="og:title" content={`Applied Policy Systems | ${t('capabilitiesPage.cards.data.title')}`} />
         <meta property="og:description" content="Aligning cross-agency coalitions and deploying frontline-first change management for durable system adoption." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${window.location.origin}/capabilities/frontline-operations-human-capital`} />
@@ -24,7 +24,7 @@ export default function FrontlineOperationsHumanCapital() {
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Applied Policy Systems | Coalition Building & Frontline Readiness" />
+        <meta name="twitter:title" content={`Applied Policy Systems | ${t('capabilitiesPage.cards.data.title')}`} />
         <meta name="twitter:description" content="Aligning cross-agency coalitions and deploying frontline-first change management for durable system adoption." />
         <meta name="twitter:image" content={`${window.location.origin}/logo.svg`} />
       </Helmet>

@@ -38,12 +38,12 @@ export default function Terms() {
 
             <div className="space-y-4">
               <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Professional Services</h3>
-              <p>Applied Policy Systems provides Independent Verification & Validation (IV&V), SME Advisory, and Technical Strategy for public sector modernization. Our engagements are governed by specific Statements of Work (SOWs) and professional services agreements that supersede these general website terms.</p>
+              <p>Applied Policy Systems provides Independent Verification & Validation (IV&V), Subject Matter Expert Advisory, and Technical Strategy for public sector modernization. Our engagements are governed by specific Statements of Work (SOWs) and professional services agreements that supersede these general website terms.</p>
             </div>
 
             <div className="space-y-4">
               <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Intellectual Property</h3>
-              <p>The methodologies, frameworks, and "Rules-as-Code" ontologies presented on this site are the intellectual property of Applied Policy Systems LLC, unless otherwise noted. Unauthorized reproduction or distribution of our proprietary materials is prohibited.</p>
+              <p>The methods, frameworks, and program rule models presented on this site are the intellectual property of Applied Policy Systems LLC, unless otherwise noted. Unauthorized reproduction or distribution of our proprietary materials is prohibited.</p>
             </div>
 
             <div className="space-y-4">
