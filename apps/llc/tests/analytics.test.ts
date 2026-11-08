@@ -21,19 +21,19 @@ test('trackInteraction', async (t) => {
   await t.test('logs interaction without data', () => {
     trackInteraction('TestComponent', 'TEST_ACTION');
 
-    assert.strictEqual(loggedArgs.length, 2);
-    assert.ok(loggedArgs[0].includes('[ANALYTICS]'));
-    assert.ok(loggedArgs[0].includes('| Component: TestComponent | Action: TEST_ACTION'));
-    assert.strictEqual(loggedArgs[1], '');
+    assert.strictEqual(loggedArgs.length, 5);
+    assert.strictEqual(loggedArgs[0], '[ANALYTICS] %s | Component: %s | Action: %s');
+    assert.deepStrictEqual(loggedArgs.slice(2, 4), ['TestComponent', 'TEST_ACTION']);
+    assert.strictEqual(loggedArgs[4], '');
   });
 
   await t.test('logs interaction with data', () => {
     const testData = { id: 123, name: 'test' };
     trackInteraction('TestComponent', 'TEST_ACTION', testData);
 
-    assert.strictEqual(loggedArgs.length, 2);
-    assert.ok(loggedArgs[0].includes('[ANALYTICS]'));
-    assert.ok(loggedArgs[0].includes('| Component: TestComponent | Action: TEST_ACTION'));
-    assert.deepStrictEqual(loggedArgs[1], testData);
+    assert.strictEqual(loggedArgs.length, 5);
+    assert.strictEqual(loggedArgs[0], '[ANALYTICS] %s | Component: %s | Action: %s');
+    assert.deepStrictEqual(loggedArgs.slice(2, 4), ['TestComponent', 'TEST_ACTION']);
+    assert.deepStrictEqual(loggedArgs[4], testData);
   });
 });
