@@ -27,7 +27,7 @@
   color: #fff;
 }
 
-.site-hero a:not(.usa-button) {
+.site-hero :any-link:not(.usa-button) {
   color: #fff;
 }
 
@@ -38,6 +38,6 @@
 }
 
 /* Long email addresses wrap instead of widening the page on phones. */
-a[href^="mailto:"] {
+[href^="mailto:"] {
   overflow-wrap: anywhere;
 }

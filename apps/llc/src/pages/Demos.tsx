@@ -31,6 +31,20 @@ const DEMOS = [
   },
 ];
 
+/** Warns visitors before they enter anything into the demos. */
+function DemoNotice() {
+  return (
+    <section className="usa-alert usa-alert--warning usa-alert--slim margin-y-4" aria-label="Before you use the demos">
+      <div className="usa-alert__body">
+        <p className="usa-alert__text">
+          These are prototypes. Use sample data only: anything you enter or upload is sent to Google’s Gemini model for
+          processing. The results are not eligibility decisions and are not legal advice.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export default function Demos() {
   const { activeCaseId, sessionLog } = useCase();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -48,14 +62,7 @@ export default function Demos() {
           Three working prototypes that show how program rules can be checked, looked up and turned into logic.
         </p>
 
-        <div className="usa-alert usa-alert--warning usa-alert--slim margin-y-4" role="region" aria-label="Before you use the demos">
-          <div className="usa-alert__body">
-            <p className="usa-alert__text">
-              These are prototypes. Use sample data only: anything you enter or upload is sent to Google’s Gemini model
-              for processing. The results are not eligibility decisions and are not legal advice.
-            </p>
-          </div>
-        </div>
+        <DemoNotice />
 
         <nav aria-label="Demos on this page">
           <ul className="usa-list">

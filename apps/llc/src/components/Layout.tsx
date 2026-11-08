@@ -11,6 +11,48 @@ export const NAV_ITEMS = [
 
 export const CONTACT_EMAIL = 'graham@appliedpolicysystems.com';
 
+const FOOTER_ITEMS = [...NAV_ITEMS, { to: '/privacy', label: 'Privacy' }, { to: '/terms', label: 'Terms' }];
+
+function SiteFooter() {
+  return (
+  <footer className="usa-footer usa-footer--slim">
+    <div className="usa-footer__primary-section">
+      <GridContainer>
+        <div className="grid-row grid-gap">
+          <div className="mobile-lg:grid-col-8">
+            <nav className="usa-footer__nav" aria-label="Footer navigation">
+              <ul className="grid-row grid-gap">
+                {FOOTER_ITEMS.map((item) => (
+                  <li key={item.to} className="mobile-lg:grid-col-auto usa-footer__primary-content">
+                    <Link className="usa-footer__primary-link" to={item.to}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <div className="mobile-lg:grid-col-4">
+            <address className="usa-footer__address">
+              <div className="usa-footer__contact-info">
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              </div>
+            </address>
+          </div>
+        </div>
+      </GridContainer>
+    </div>
+    <div className="usa-footer__secondary-section">
+      <GridContainer>
+        <p className="margin-0">
+          © {new Date().getFullYear()} Applied Policy Systems LLC · Philadelphia, Pennsylvania
+        </p>
+      </GridContainer>
+    </div>
+  </footer>
+  );
+}
+
 export function Layout() {
   const [expanded, setExpanded] = useState(false);
   const location = useLocation();
@@ -63,41 +105,7 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <footer className="usa-footer usa-footer--slim">
-        <div className="usa-footer__primary-section">
-          <GridContainer>
-            <div className="grid-row grid-gap">
-              <div className="mobile-lg:grid-col-8">
-                <nav className="usa-footer__nav" aria-label="Footer navigation">
-                  <ul className="grid-row grid-gap">
-                    {[...NAV_ITEMS, { to: '/privacy', label: 'Privacy' }, { to: '/terms', label: 'Terms' }].map((item) => (
-                      <li key={item.to} className="mobile-lg:grid-col-auto usa-footer__primary-content">
-                        <Link className="usa-footer__primary-link" to={item.to}>
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </div>
-              <div className="mobile-lg:grid-col-4">
-                <address className="usa-footer__address">
-                  <div className="usa-footer__contact-info">
-                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                  </div>
-                </address>
-              </div>
-            </div>
-          </GridContainer>
-        </div>
-        <div className="usa-footer__secondary-section">
-          <GridContainer>
-            <p className="margin-0">
-              © {new Date().getFullYear()} Applied Policy Systems LLC · Philadelphia, Pennsylvania
-            </p>
-          </GridContainer>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

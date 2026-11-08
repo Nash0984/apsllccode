@@ -10,6 +10,22 @@ const TOPICS = [
   'Something else',
 ];
 
+/** Posts the form to /api/contact. Throws with the server's message when it is not accepted. */
+async function sendContact(data: FormData): Promise<void> {
+  const response = await fetch('/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: data.get('name'),
+      email: data.get('email'),
+      organization: data.get('organization'),
+      message: `[Topic: ${data.get('topic')}]\n\n${data.get('message')}`,
+    }),
+  });
+  const body = (await response.json().catch(() => ({}))) as { message?: string };
+  if (!response.ok) throw new Error(body.message || 'Your message could not be sent.');
+}
+
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string };
 
 export default function Contact() {
@@ -28,18 +44,7 @@ export default function Contact() {
 
     setStatus({ kind: 'sending' });
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: data.get('name'),
-          email: data.get('email'),
-          organization: data.get('organization'),
-          message: `[Topic: ${data.get('topic')}]\n\n${data.get('message')}`,
-        }),
-      });
-      const body = (await response.json().catch(() => ({}))) as { message?: string };
-      if (!response.ok) throw new Error(body.message || 'Your message could not be sent.');
+      await sendContact(data);
       form.reset();
       setStatus({ kind: 'sent' });
     } catch (error) {

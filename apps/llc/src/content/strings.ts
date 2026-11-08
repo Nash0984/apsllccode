@@ -37,10 +37,12 @@ const STRINGS = {
 } as const;
 
 function lookup(path: string): unknown {
-  return path.split(".").reduce<unknown>(
-    (node, key) => (node && typeof node === "object" ? (node as Record<string, unknown>)[key] : undefined),
-    STRINGS,
-  );
+  let node: unknown = STRINGS;
+  for (const key of path.split(".")) {
+    if (!node || typeof node !== "object") return undefined;
+    node = (node as Record<string, unknown>)[key];
+  }
+  return node;
 }
 
 export function t(path: string): string {
