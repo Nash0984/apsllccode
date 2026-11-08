@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { evaluateDocument, extractFormalLogic } from "../src/services/gemini.ts";
+import { clearFormalLogicCache, evaluateDocument, extractFormalLogic } from "../src/services/gemini.ts";
 
 const originalFetch = globalThis.fetch;
 
@@ -57,6 +57,7 @@ test("evaluateDocument", async (t) => {
 test("extractFormalLogic", async (t) => {
   t.afterEach(() => {
     globalThis.fetch = originalFetch;
+    clearFormalLogicCache();
   });
 
   await t.test("reuses one request for the same statutory text", async () => {
@@ -76,5 +77,24 @@ test("extractFormalLogic", async (t) => {
     const result = await extractFormalLogic("retry-me");
     assert.strictEqual(result.formalLogic, "(assert true)");
     assert.strictEqual(calls(), 2);
+  });
+
+  await t.test("treats whitespace variants as the same text", async () => {
+    const calls = stubFetch(() => jsonResponse({ formalLogic: "(assert true)", jsonSchema: {} }));
+    await extractFormalLogic("same statute");
+    await extractFormalLogic("  same statute\n");
+    assert.strictEqual(calls(), 1);
+  });
+
+  await t.test("falls back to a default message for a non-JSON error body", async () => {
+    stubFetch(() => new Response("<html>502</html>", { status: 502 }));
+    await assert.rejects(extractFormalLogic("bad gateway"), { message: "Logic extraction failed" });
+  });
+
+  await t.test("keeps at most 20 entries", async () => {
+    const calls = stubFetch(() => jsonResponse({ formalLogic: "(assert true)", jsonSchema: {} }));
+    for (let i = 0; i <= 20; i++) await extractFormalLogic(`statute ${i}`);
+    await extractFormalLogic("statute 0");
+    assert.strictEqual(calls(), 22);
   });
 });

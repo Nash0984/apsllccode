@@ -59,17 +59,31 @@ export async function getConversationalResponse(
   return data.reply;
 }
 
-/** One in-flight or settled request per statutory text; a failed request is evicted so it can be retried. */
 export interface FormalLogicResult {
   formalLogic: string;
   jsonSchema: unknown;
 }
 
+const FORMAL_LOGIC_CACHE_LIMIT = 20;
 const formalLogicCache = new Map<string, Promise<FormalLogicResult>>();
 
+/** Empties the extraction cache. Exported for tests. */
+export function clearFormalLogicCache() {
+  formalLogicCache.clear();
+}
+
+/**
+ * Drafts SMT-LIB2 logic for a statute. Keeps the 20 most recent requests per trimmed text,
+ * shared while in flight; a failed request is evicted so the next call retries.
+ */
 export function extractFormalLogic(statutoryText: string): Promise<FormalLogicResult> {
-  const cached = formalLogicCache.get(statutoryText);
-  if (cached) return cached;
+  const key = statutoryText.trim();
+  const cached = formalLogicCache.get(key);
+  if (cached) {
+    formalLogicCache.delete(key);
+    formalLogicCache.set(key, cached);
+    return cached;
+  }
 
   const request = (async (): Promise<FormalLogicResult> => {
     const response = await fetch("/api/ai/extract-logic", {
@@ -79,15 +93,20 @@ export function extractFormalLogic(statutoryText: string): Promise<FormalLogicRe
     });
 
     if (!response.ok) {
-      const error = await response.json();
+      const error = await response.json().catch(() => ({}));
       throw new Error(error.error || "Logic extraction failed");
     }
 
     return response.json();
   })();
 
-  formalLogicCache.set(statutoryText, request);
-  request.catch(() => formalLogicCache.delete(statutoryText));
+  formalLogicCache.set(key, request);
+  if (formalLogicCache.size > FORMAL_LOGIC_CACHE_LIMIT) {
+    formalLogicCache.delete(formalLogicCache.keys().next().value as string);
+  }
+  request.catch(() => {
+    if (formalLogicCache.get(key) === request) formalLogicCache.delete(key);
+  });
   return request;
 }
 
