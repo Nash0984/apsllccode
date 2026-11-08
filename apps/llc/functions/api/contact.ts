@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { sendSiteEmail } from "../../server/mail.ts";
 import { html, json, parseBody } from "@aps/shared/http";
-import { DEFAULT_RECEIVER, type PagesContext } from "../../server/env.ts";
+import type { PagesContext } from "../../server/env.ts";
 
 const RequestSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(200),
@@ -19,7 +19,6 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
   const { name, email, organization, message } = parsed.data;
 
   const result = await sendSiteEmail(env, {
-    to: env.CONTACT_RECEIVER_EMAIL || DEFAULT_RECEIVER,
     replyTo: email,
     subject: `New inquiry: ${organization} - ${name}`.slice(0, 200),
     html: html`

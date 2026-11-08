@@ -1,10 +1,30 @@
-import { sendEmail, type EmailMessage, type EmailResult } from "@aps/shared/email";
-import { DEFAULT_SENDER, type Env } from "./env.ts";
+import type { Env } from "./env.ts";
 
-/** Sends an email from the LLC site's sender address through Cloudflare Email Sending. */
-export function sendSiteEmail(env: Env, message: Omit<EmailMessage, "from">): Promise<EmailResult> {
-  return sendEmail(
-    { accountId: env.CF_ACCOUNT_ID, apiToken: env.CF_EMAIL_API_TOKEN },
-    { from: env.CONTACT_SENDER_EMAIL || DEFAULT_SENDER, ...message },
-  );
+export interface SiteEmail {
+  subject: string;
+  html: string;
+  text: string;
+  replyTo?: string;
+}
+
+export type EmailResult = { ok: true } | { ok: false; status: number; error: string };
+
+/**
+ * Emails the site owner through the aps-mailer Worker.
+ * The Worker holds the send_email binding, so this site stores no email credentials.
+ */
+export async function sendSiteEmail(env: Env, message: SiteEmail): Promise<EmailResult> {
+  if (!env.MAILER) return { ok: false, status: 503, error: "Email service is not configured" };
+  try {
+    const response = await env.MAILER.fetch("https://aps-mailer/send", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(message),
+    });
+    if (response.ok) return { ok: true };
+    console.error("[mail] mailer returned", response.status, await response.text().catch(() => ""));
+  } catch (error) {
+    console.error("[mail] mailer unreachable", error instanceof Error ? error.message : error);
+  }
+  return { ok: false, status: 502, error: "Email delivery failed" };
 }
