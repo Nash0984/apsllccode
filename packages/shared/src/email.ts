@@ -13,6 +13,9 @@ export interface EmailConfig {
   apiToken?: string;
 }
 
+/** Cloudflare account IDs are 32 lowercase hex characters. */
+const ACCOUNT_ID = /^[0-9a-f]{32}$/;
+
 export type EmailResult = { ok: true } | { ok: false; status: number; error: string };
 
 /**
@@ -24,8 +27,13 @@ export async function sendEmail(config: EmailConfig, message: EmailMessage): Pro
   if (!config.accountId || !config.apiToken) {
     return { ok: false, status: 503, error: "Email service is not configured" };
   }
+  if (!ACCOUNT_ID.test(config.accountId)) {
+    console.error("[email] CF_ACCOUNT_ID is not a 32-character hex account ID");
+    return { ok: false, status: 503, error: "Email service is not configured" };
+  }
+  const endpoint = new URL(`/client/v4/accounts/${config.accountId}/email/sending/send`, "https://api.cloudflare.com");
   const response = await fetch(
-    `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(config.accountId)}/email/sending/send`,
+    endpoint,
     {
       method: "POST",
       headers: { authorization: `Bearer ${config.apiToken}`, "content-type": "application/json" },

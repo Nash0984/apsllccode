@@ -73,7 +73,7 @@ export function CaseProvider({ children }: { children: ReactNode }) {
     setIsDispatching(true);
     try {
       const auditData = {
-        auditId: `APS-AUDIT-${Math.random().toString(36).substring(7).toUpperCase()}`,
+        auditId: `APS-AUDIT-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
         exportDate: new Date().toISOString(),
         caseId: activeCaseId,
         authority: "Applied Policy Systems LLC",
