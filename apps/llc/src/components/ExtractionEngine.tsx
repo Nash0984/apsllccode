@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { LOGIC_PIPELINES } from '../config/ontology';
 import { useCase } from '../context/CaseContext';
-import { useTranslation } from 'react-i18next';
+import { useStrings } from '../content/strings';
 import { extractFormalLogic } from '../services/gemini';
 import { useToast } from '../context/ToastContext';
 
@@ -18,7 +18,7 @@ interface ExecutionResult {
 }
 
 export function ExtractionEngine() {
-  const { t } = useTranslation();
+  const { t } = useStrings();
   const { showToast } = useToast();
   const { activeCaseId, setActiveCaseId, addEvent } = useCase();
   const [input, setInput] = useState('');
@@ -89,10 +89,10 @@ export function ExtractionEngine() {
             <Cpu size={18} />
             <div className="flex flex-col">
               <span className="font-black uppercase tracking-widest text-xs">AI Rule Drafting</span>
-              <span className="text-[9px] text-slate-500 font-mono uppercase tracking-wider">Enterprise Rules Extraction Engine</span>
+              <span className="text-[9px] text-slate-700 font-mono uppercase tracking-wider">Enterprise Rules Extraction Engine</span>
             </div>
           </div>
-          <div className="text-[10px] text-slate-500 flex items-center gap-1 font-mono uppercase bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded">
+          <div className="text-[10px] text-slate-700 flex items-center gap-1 font-mono uppercase bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded">
             <Database size={12} /> ontology.ts
           </div>
         </div>
@@ -106,7 +106,7 @@ export function ExtractionEngine() {
               className={`whitespace-nowrap px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                 activePipeline.id === pipeline.id 
                   ? 'bg-brand-jade text-white shadow-md' 
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700/50'
+                  : 'text-slate-600 dark:text-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700/50'
               }`}
             >
               <GitBranch size={14} />
@@ -128,7 +128,7 @@ export function ExtractionEngine() {
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-2 text-center">
                 {t('simulators.policyManual.bindCase.title')}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 text-center leading-relaxed">
+              <p className="text-xs text-slate-700 dark:text-slate-600 mb-4 text-center leading-relaxed">
                 {t('simulators.policyManual.bindCase.description')}
               </p>
               <div className="space-y-3">
@@ -165,16 +165,16 @@ export function ExtractionEngine() {
         {/* Initial State */}
         {!executionResult && !isProcessing && (
           <div className="flex flex-col items-center justify-center h-full text-center max-w-md mx-auto gap-4 opacity-70">
-            <Network size={32} className="text-slate-400" />
+            <Network size={32} className="text-slate-600" />
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">Rule Logic Drafter</h3>
-              <p className="text-xs text-slate-500 font-mono">
+              <p className="text-xs text-slate-700 font-mono">
                 Input statutory text. The tool drafts the rule as solver code (SMT-LIB2) and a JSON schema. AI writes the draft. No solver checks it.
               </p>
             </div>
             <div className="w-full mt-4 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-left">
-              <span className="text-[9px] font-black uppercase tracking-widest text-slate-400 block mb-2">Example Input</span>
-              <p className="text-xs text-slate-600 dark:text-slate-400 italic">
+              <span className="text-[9px] font-black uppercase tracking-widest text-slate-600 block mb-2">Example Input</span>
+              <p className="text-xs text-slate-600 dark:text-slate-600 italic">
                 "Participation in the SNAP program shall be limited to those households whose income is determined to be a substantial limiting factor. Gross income must not exceed 130 percent of the poverty line."
               </p>
             </div>
@@ -190,7 +190,7 @@ export function ExtractionEngine() {
             </div>
             <div className="space-y-2 text-center">
               <div className="text-xs font-mono font-bold text-brand-jade uppercase tracking-widest">Drafting Rule Logic</div>
-              <div className="text-[10px] text-slate-500 font-mono">Drafting rule logic from the text...</div>
+              <div className="text-[10px] text-slate-700 font-mono">Drafting rule logic from the text...</div>
             </div>
           </div>
         )}
@@ -205,19 +205,19 @@ export function ExtractionEngine() {
                 <CheckCircle2 size={20} className="text-brand-jade" />
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white">Draft Ready</h3>
-                  <p className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">
+                  <p className="text-[10px] font-mono text-slate-700 uppercase tracking-widest">
                     Target Authority: {activePipeline.statute}
                   </p>
                 </div>
               </div>
-              <div className="text-[10px] font-mono text-slate-500 bg-slate-100 dark:bg-slate-900 px-2 py-1 rounded">
+              <div className="text-[10px] font-mono text-slate-700 bg-slate-100 dark:bg-slate-900 px-2 py-1 rounded">
                 {executionResult.executionTime}
               </div>
             </div>
 
             {/* Input Echo */}
             <div className="bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <span className="text-[9px] font-black uppercase tracking-widest text-slate-400 block mb-2">Input Source Text</span>
+              <span className="text-[9px] font-black uppercase tracking-widest text-slate-600 block mb-2">Input Source Text</span>
               <p className="text-xs text-slate-700 dark:text-slate-300 font-medium">"{executionResult.query}"</p>
             </div>
 
@@ -226,7 +226,7 @@ export function ExtractionEngine() {
               <div className="bg-[#0d1117] border border-slate-800 rounded-xl overflow-hidden shadow-lg flex flex-col">
                 <div className="bg-[#161b22] border-b border-slate-800 px-4 py-2 flex items-center gap-2">
                   <ShieldCheck size={14} className="text-brand-jade" />
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Draft Rule Logic (not checked by a solver)</span>
+                  <span className="text-[10px] font-mono text-slate-600 uppercase tracking-wider">Draft Rule Logic (not checked by a solver)</span>
                 </div>
                 <div className="p-4 overflow-x-auto flex-1">
                   <pre className="text-[11px] font-mono text-emerald-400/90 leading-relaxed">
@@ -239,7 +239,7 @@ export function ExtractionEngine() {
               <div className="bg-[#0d1117] border border-slate-800 rounded-xl overflow-hidden shadow-lg flex flex-col">
                 <div className="bg-[#161b22] border-b border-slate-800 px-4 py-2 flex items-center gap-2">
                   <FileJson size={14} className="text-brand-jade" />
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Generated System Schema</span>
+                  <span className="text-[10px] font-mono text-slate-600 uppercase tracking-wider">Generated System Schema</span>
                 </div>
                 <div className="p-4 overflow-x-auto flex-1">
                   <pre className="text-[11px] font-mono text-blue-400/90 leading-relaxed">
@@ -264,11 +264,12 @@ export function ExtractionEngine() {
             onKeyDown={(e) => { if (e.key === 'Enter') handleExecute(); }}
             placeholder="Paste statutory text to initiate formal logic extraction..."
             disabled={isProcessing}
-            className="w-full bg-white dark:bg-[#050a0f] border border-slate-200 dark:border-slate-700 rounded-lg py-3 pl-8 pr-12 text-slate-900 dark:text-slate-200 font-mono text-sm focus:outline-none focus:border-brand-jade focus:ring-1 focus:ring-brand-jade/50 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600 disabled:opacity-50"
+            className="w-full bg-white dark:bg-[#050a0f] border border-slate-200 dark:border-slate-700 rounded-lg py-3 pl-8 pr-12 text-slate-900 dark:text-slate-200 font-mono text-sm focus:outline-none focus:border-brand-jade focus:ring-1 focus:ring-brand-jade/50 transition-all placeholder:text-slate-600 dark:placeholder:text-slate-600 disabled:opacity-50"
           />
           <button 
             onClick={handleExecute} 
             disabled={!input.trim() || isProcessing}
+            aria-label="Convert rule to logic"
             className="absolute right-2 p-1.5 rounded-md bg-brand-jade text-white hover:bg-[#005a62] disabled:opacity-50 transition-colors shadow-sm"
           >
             <Play size={16} className="ml-0.5" />

@@ -56,12 +56,12 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
                 </div>
                 <div>
                   <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">Download Audit Log</h3>
-                  <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400">JSON FILE</p>
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-slate-600">JSON FILE</p>
                 </div>
               </div>
               <button 
                 onClick={onClose}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                className="text-slate-600 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
                 aria-label="Close"
               >
                 <X size={20} />
@@ -79,7 +79,7 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
                     <ShieldCheck size={32} />
                   </div>
                   <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Audit log downloaded</h4>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-slate-700">
                     The file is in your browser's downloads folder.
                   </p>
                 </motion.div>
@@ -88,7 +88,7 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
                   <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 mb-6 border border-slate-100 dark:border-slate-800">
                     <div className="flex items-center gap-3 mb-2">
                       <FileJson className="text-brand-jade" size={16} />
-                      <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Target Resource</span>
+                      <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Target Resource</span>
                     </div>
                     <p className="text-sm font-mono font-medium text-slate-600 dark:text-slate-300 truncate">
                       APS_AUDIT_LOG_{activeCaseId}.json
@@ -126,7 +126,7 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
 
             <div className="p-6 bg-slate-50 dark:bg-slate-800/30 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-2">
               <ShieldCheck className="text-brand-jade opacity-50" size={12} />
-              <span className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em]">
+              <span className="text-[9px] font-bold text-slate-600 uppercase tracking-[0.2em]">
                 The file stays on your device
               </span>
             </div>

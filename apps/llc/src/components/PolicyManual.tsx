@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { BookOpen, Send, Search, ShieldCheck, Database, FileSearch, Lock, Cpu, CheckCircle2, AlertCircle } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { useStrings } from '../content/strings';
 import { routePolicyQuery } from '../services/gemini';
 import { STATE_RULES_ONTOLOGY } from '../config/ontology';
 import { useToast } from '../context/ToastContext';
@@ -8,7 +8,7 @@ import { useCase } from '../context/CaseContext';
 import { StatuteTooltip } from './ui/StatuteTooltip';
 
 export function PolicyManual() {
-  const { t } = useTranslation();
+  const { t } = useStrings();
   const { showToast } = useToast();
   const { activeCaseId, setActiveCaseId, addEvent } = useCase();
   const [input, setInput] = useState('');
@@ -75,7 +75,7 @@ export function PolicyManual() {
     if (!node) {
       return (
         <div className="flex items-start gap-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-          <Database size={18} className="text-slate-500 shrink-0 mt-0.5" />
+          <Database size={18} className="text-slate-700 shrink-0 mt-0.5" />
           <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             {content.message}
           </p>
@@ -91,14 +91,14 @@ export function PolicyManual() {
             {t('simulators.policyManual.chat.authoritativeRetrieval')}
           </div>
           <StatuteTooltip statuteId={node.ruleId}>
-            <span className="text-[10px] font-mono text-slate-500 bg-white dark:bg-slate-800 px-2 py-1 rounded border border-slate-200 dark:border-slate-700">
+            <span className="text-[10px] font-mono text-slate-700 bg-white dark:bg-slate-800 px-2 py-1 rounded border border-slate-200 dark:border-slate-700">
               {node.ruleId}
             </span>
           </StatuteTooltip>
         </div>
         <div className="p-4 sm:p-5 space-y-4">
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-600 mb-1">
               {t('simulators.policyManual.chat.statutoryAuthority')}
             </h4>
             <p className="text-sm font-medium text-slate-900 dark:text-white">
@@ -106,7 +106,7 @@ export function PolicyManual() {
             </p>
           </div>
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-600 mb-1">
               {t('simulators.policyManual.chat.policyParameters')}
             </h4>
             <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -120,7 +120,7 @@ export function PolicyManual() {
             </h4>
             <ul className="space-y-2">
               {node.procedure.map((step, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
+                <li key={i} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-600">
                   <CheckCircle2 size={14} className="text-brand-jade shrink-0 mt-0.5 opacity-50" />
                   <span>{step}</span>
                 </li>
@@ -144,7 +144,7 @@ export function PolicyManual() {
           <h3 className="font-bold text-slate-900 dark:text-white">
             {t('simulators.policyManual.header.title')}
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-700 dark:text-slate-600">
             {t('simulators.policyManual.header.subtitle')}
           </p>
         </div>
@@ -162,7 +162,7 @@ export function PolicyManual() {
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-2 text-center">
                 {t('simulators.policyManual.bindCase.title')}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 text-center leading-relaxed">
+              <p className="text-xs text-slate-700 dark:text-slate-600 mb-4 text-center leading-relaxed">
                 {t('simulators.policyManual.bindCase.description')}
               </p>
               <div className="space-y-3">
@@ -193,7 +193,7 @@ export function PolicyManual() {
             </div>
             <div className="bg-slate-900 dark:bg-slate-800/80 border border-slate-700 dark:border-brand-jade/20 rounded-lg px-3 py-1.5 flex items-center gap-2 shadow-sm">
               <Cpu size={10} className="text-brand-jade animate-pulse" />
-              <span className="text-[8px] font-bold tracking-[0.2em] text-slate-400 dark:text-brand-jade/60 uppercase">
+              <span className="text-[8px] font-bold tracking-[0.2em] text-slate-600 dark:text-brand-jade/60 uppercase">
                 Tier-1 Deterministic Logic Engine // Zero-Probabilistic Output
               </span>
             </div>
@@ -203,7 +203,7 @@ export function PolicyManual() {
         <div className="space-y-6 pb-4">
           {chatHistory.map((msg, idx) => (
             <div key={idx} className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
-              <div className={`text-[10px] font-bold uppercase tracking-wider mb-1.5 ${msg.role === 'user' ? 'text-slate-400 mr-2' : 'text-brand-jade ml-2'}`}>
+              <div className={`text-[10px] font-bold uppercase tracking-wider mb-1.5 ${msg.role === 'user' ? 'text-slate-600 mr-2' : 'text-brand-jade ml-2'}`}>
                 {msg.role === 'user' ? t('simulators.policyManual.chat.userRole') : t('simulators.policyManual.chat.systemRole')}
               </div>
               {msg.role === 'user' ? (
@@ -242,6 +242,7 @@ export function PolicyManual() {
           <button 
             onClick={handleSubmit} 
             disabled={!input.trim() || processingPhase !== '' || !activeCaseId}
+            aria-label="Send question"
             className="absolute bottom-3 right-3 w-9 h-9 rounded-lg bg-brand-jade text-white flex items-center justify-center disabled:opacity-50 disabled:bg-slate-300 dark:disabled:bg-slate-700 transition-colors"
           >
             <Send size={16} className="ml-0.5" />

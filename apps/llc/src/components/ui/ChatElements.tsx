@@ -54,7 +54,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({ role, content, timestamp
         
         {timestamp && (
           <div className={`absolute -bottom-5 ${isUser ? 'right-0' : 'left-0'} opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap`}>
-            <span className="text-[10px] text-slate-400 font-mono">{timestamp}</span>
+            <span className="text-[10px] text-slate-600 font-mono">{timestamp}</span>
           </div>
         )}
       </div>
