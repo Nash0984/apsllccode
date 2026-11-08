@@ -6,17 +6,17 @@ import { useTranslation } from 'react-i18next';
 
 export default function VerifiablePolicyLegalFortification() {
   const { t } = useTranslation();
-  const tags = ["SMT-LIB SOLVERS", "BLAST RADIUS PREDICTION", "HHS ARCHITECTURE"];
+  const tags = ["RULE CHECK TOOLS", "BLAST RADIUS PREDICTION", "HHS ARCHITECTURE"];
 
   return (
     <div className="bg-white dark:bg-slate-950 min-h-screen transition-colors duration-300">
       <Helmet>
-        <title>Applied Policy Systems | Statutory Translation & Prediction</title>
+        <title>Applied Policy Systems | {t('capabilitiesPage.cards.statutory.title')}</title>
         <meta name="description" content="Eliminating the gap between policy intent and system logic through upfront translation and blast radius prediction." />
         <link rel="canonical" href={`${window.location.origin}/capabilities/verifiable-policy-legal-fortification`} />
 
         {/* Open Graph / Facebook */}
-        <meta property="og:title" content="Applied Policy Systems | Statutory Translation & Prediction" />
+        <meta property="og:title" content={`Applied Policy Systems | ${t('capabilitiesPage.cards.statutory.title')}`} />
         <meta property="og:description" content="Eliminating the gap between policy intent and system logic through upfront translation and blast radius prediction." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${window.location.origin}/capabilities/verifiable-policy-legal-fortification`} />
@@ -24,7 +24,7 @@ export default function VerifiablePolicyLegalFortification() {
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Applied Policy Systems | Statutory Translation & Prediction" />
+        <meta name="twitter:title" content={`Applied Policy Systems | ${t('capabilitiesPage.cards.statutory.title')}`} />
         <meta name="twitter:description" content="Eliminating the gap between policy intent and system logic through upfront translation and blast radius prediction." />
         <meta name="twitter:image" content={`${window.location.origin}/logo.svg`} />
       </Helmet>

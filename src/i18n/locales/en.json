@@ -29,7 +29,7 @@
     "about": "About",
     "contact": "Contact",
     "getInTouch": "Contact",
-    "scheduleSession": "Connect with an Architect",
+    "scheduleSession": "Contact",
     "skipToContent": "Skip to Content",
     "openMenu": "Open Menu",
     "closeMenu": "Close Menu"
@@ -84,7 +84,7 @@
         "Independent Verification & System Audits",
         "Programmatic Subject Matter Expertise",
         "Requirements Architecture & Policy Translation",
-        "Strategic Analytics & PER Mitigation"
+        "Strategic Analytics & Payment Error Rate Reduction"
       ]
     },
     "infrastructure": {
@@ -96,7 +96,7 @@
     "sandbox": {
       "label": "Simulator 01",
       "title": "Automated Policy Verification",
-      "text": "See how APS maps real-world evidence against strict statutory ontologies, proving that logic can be verified before development begins.",
+      "text": "See how APS maps real-world evidence against strict statutory ontologies, showing how logic can be checked before development begins.",
       "cta": "View Simulator"
     },
     "manual": {
@@ -143,7 +143,7 @@
         ]
       },
       "sanction": {
-        "title": "Predictive Analytics & PER Mitigation",
+        "title": "Predictive Analytics & Payment Error Rate Reduction",
         "text": "State agencies face unprecedented financial liability regarding federal SNAP Payment Error Rates (PER). These findings are rarely just 'caseworker mistakes'—they are systemic failures where complex policy outpaces operational support. APS manages this crisis by designing Predictive Risk Engines (P.R.E.) and real-time supervisory dashboards. By shifting focus from lagging audit data to leading indicators, APS enables agencies to structurally prevent recurrence.",
         "features": [
           "Predictive Risk Engine (P.R.E.) Architecture",
@@ -167,17 +167,17 @@
       "phase1": {
         "title": "Phase 1: AI Compliance & Architecture Audit",
         "tag": "Immediate Diagnostic",
-        "text": "A rapid diagnostic of current modernization RFPs or proposed AI pilots. APS identifies compliance gaps, disconnected audit trails, and 'Shadow Logic' vulnerabilities before the state assumes the financial liability of a massive vendor contract."
+        "text": "A rapid diagnostic of current modernization RFPs or proposed AI pilots. APS identifies compliance gaps, disconnected audit trails, and 'Shadow Logic' vulnerabilities before the agency assumes the financial liability of a massive vendor contract."
       },
       "phase2": {
         "title": "Phase 2: The Policy-to-Code Blueprint",
         "tag": "Translation Sprint",
-        "text": "A targeted translation sprint. APS maps subjective state manuals (e.g., SNAP Handbook 310) into strict legal ontologies, handing the Prime IT Vendor the exact deterministic math and logic chains their rules engine must execute."
+        "text": "A targeted translation sprint. APS maps subjective agency policy manuals (e.g., SNAP Handbook 310) into strict legal ontologies, handing the Prime IT Vendor the exact deterministic math and logic chains their rules engine must execute."
       },
       "phase3": {
         "title": "Phase 3: IV&V and Implementation Oversight",
         "tag": "Long-Term Guardrail",
-        "text": "Long-term Independent Verification and Validation (IV&V). APS serves as the state's objective technical guardrail, holding prime vendors accountable to ensure the Neuro-Symbolic architecture is built correctly and survives federal Quality Control."
+        "text": "Long-term Independent Verification and Validation (IV&V). APS serves as the agency's objective technical guardrail, holding prime vendors accountable to ensure the Neuro-Symbolic architecture is built correctly and survives federal Quality Control."
       },
       "cta": {
         "button": "Schedule an Architecture Audit"
@@ -209,7 +209,7 @@
         },
         "section2": {
           "title": "Enforcing Vendor Boundaries",
-          "text": "Technical debt thrives in the translation gap. Sovereign architectural standards are engineered into system requirements to prevent vendor lock-in. This ensures the state maintains control of the universal throughput, forcing the technology to serve the mission, not the vendor."
+          "text": "Technical debt thrives in the translation gap. Sovereign architectural standards are engineered into system requirements to prevent vendor lock-in. This ensures the agency maintains control of the universal throughput, forcing the technology to serve the mission, not the vendor."
         }
       },
       "rulesEdge": {
@@ -232,7 +232,7 @@
           "text": "Payment Error Rate (PER) audits threaten massive federal fines. APS deploys predictive architecture to bridge the gap between audit findings and frontline execution."
         },
         "section1": {
-          "title": "PER Defense & Supervisory Failsafes",
+          "title": "Payment Error Rate Defense & Supervisor Checks",
           "text": "Payment Error Rate (PER) findings are rarely due to intentional human failure; they happen when overwhelmed caseworkers navigate disconnected policies. Success is achieved by tracing failed audits to their root cause and engineering Corrective Action Plans (CAPs) equipped with real-time PER dashboards. These integrated supervisory case review models provide immediate visibility into error trends, serving as a structural failsafe against federal variances."
         },
         "section2": {
@@ -280,43 +280,43 @@
           {
             "id": "evolution",
             "title": "1. The Evolution of Standalone AI",
-            "content": "As the GovTech field explores AI, a common and logical early intervention is the deployment of standalone AI assistants. These are independent, browser-based tools trained on state policy manuals, designed to help caseworkers rapidly search complex eligibility rules without requiring deep, risky integrations into existing state systems.\n\nDeploying these out-of-band tools is a highly understandable first step. It reduces implementation friction and immediately provides support to overwhelmed frontline staff. However, as our field matures its use of AI, we must collectively address a critical architectural gap: the disconnected audit trail.\n\nWhen a caseworker consults a standalone AI to interpret a complex policy, the intellectual work of that determination happens entirely outside the system of record. The AI provides its guidance, and the caseworker manually enters the resulting data into the official database. The structural issue here is that the state's database captures the final mathematical outcome, but it loses the reasoning.\n\nDuring a federal Quality Control (QC) review—conducted under the parameters of 7 CFR Part 275—auditors don't just check the math; they require the statutory justification. If the AI's guidance—and the caseworker's reliance on it—are not bound to the case file, the state is left with an undocumented gap in its decision history. To truly protect the caseworker and the state, our next architectural evolution must bridge this gap. Being right is only half the equation; in public benefits, we must be able to prove it."
+            "content": "As the GovTech field explores AI, a common and logical early intervention is the deployment of standalone AI assistants. These are independent, browser-based tools trained on agency policy manuals, designed to help caseworkers rapidly search complex eligibility rules without requiring deep, risky integrations into existing agency systems.\n\nDeploying these out-of-band tools is a highly understandable first step. It reduces implementation friction and immediately provides support to overwhelmed frontline staff. However, as our field matures its use of AI, we must collectively address a critical architectural gap: the disconnected audit trail.\n\nWhen a caseworker consults a standalone AI to interpret a complex policy, the intellectual work of that determination happens entirely outside the system of record. The AI provides its guidance, and the caseworker manually enters the resulting data into the official database. The structural issue here is that the agency's database captures the final calculated outcome, but it loses the reasoning.\n\nDuring a federal Quality Control (QC) review—conducted under the parameters of 7 CFR Part 275—auditors don't just check the math; they require the statutory justification. If the AI's guidance—and the caseworker's reliance on it—are not bound to the case file, the agency is left with an undocumented gap in its decision history. To truly protect the caseworker and the agency, our next architectural evolution must bridge this gap. Being right is only half the equation; in public benefits, we must be able to prove it."
           },
           {
             "id": "blackbox",
             "title": "2. The Problem with the \"Black Box\"",
-            "content": "Bridging this gap, however, introduces a severe technical challenge. We cannot simply connect a standard Large Language Model (LLM) directly to a state's system of record. Standard generative AI models are probabilistic engines—they are brilliant at predicting natural language, but they function as a \"black box.\" They cannot reliably perform complex math, nor can they deterministically prove how they arrived at a calculation. In the highly regulated space of public benefits, a system that cannot \"show its work\" mathematically cannot legally exist."
+            "content": "Bridging this gap, however, introduces a severe technical challenge. We cannot simply connect a standard Large Language Model (LLM) directly to an agency's system of record. Standard generative AI models are probabilistic engines—they are brilliant at predicting natural language, but they function as a \"black box.\" They cannot reliably perform complex math, nor can they deterministically prove how they arrived at a calculation. In the highly regulated space of public benefits, a system that cannot \"show its work\" mathematically cannot legally exist."
           },
           {
             "id": "grounded-limits",
             "title": "3. The Structural Limits of Grounded AI (RAG)",
-            "content": "To mitigate the risks of standard AI, many agencies are exploring document-grounded AI and custom, persona-driven assistants using Retrieval-Augmented Generation (RAG). The premise is highly practical: by confining the AI to securely uploaded state policy manuals, agencies can drastically reduce hallucinations. \n\nThese tools are exceptionally powerful for reading comprehension and rapid policy retrieval. However, from a systems architecture perspective, they address only half of the equation. \n\nEven when perfectly grounded in a document, an LLM remains a probabilistic engine. It can instantly retrieve the correct statutory paragraph on income deductions, but it cannot mathematically guarantee the final calculation of a complex benefits case. Furthermore, if a caseworker uses a highly accurate policy bot in a standalone window, the interaction remains disconnected from the system of record. Grounding the AI makes it a much safer translator for the caseworker, but to truly protect the agency's budget, that translator must still be tethered to a deterministic rules engine and the immutable audit trail."
+            "content": "To mitigate the risks of standard AI, many agencies are exploring document-grounded AI and custom, persona-driven assistants using Retrieval-Augmented Generation (RAG). The premise is highly practical: by confining the AI to securely uploaded agency policy manuals, agencies can drastically reduce hallucinations. \n\nThese tools are exceptionally powerful for reading comprehension and rapid policy retrieval. However, from a systems architecture perspective, they address only half of the equation. \n\nEven when perfectly grounded in a document, an LLM remains a probabilistic engine. It can instantly retrieve the correct statutory paragraph on income deductions, but it cannot mathematically guarantee the final calculation of a complex benefits case. Furthermore, if a caseworker uses a highly accurate policy bot in a standalone window, the interaction remains disconnected from the system of record. Grounding the AI makes it a much safer translator for the caseworker, but to truly protect the agency's budget, that translator must still be tethered to a deterministic rules engine and the immutable audit trail."
           },
           {
             "id": "prediction-limits",
             "title": "4. The Limits of Pure Prediction",
-            "content": "Similarly, attempting to solve this with passive predictive analytics falls short. Predictive engines are highly valuable for identifying macro-level risk and flagging vulnerable cases before they are certified. But a predictive dashboard functions as a thermometer, not a thermostat: it reports the fever, but it cannot cure it. If a fatigued caseworker bypasses a predictive risk flag and inputs flawed data into the database, the state still absorbs the financial liability. Predictive AI is an essential early-warning radar, but it must be paired with an architectural mechanism that physically enforces the law.",
+            "content": "Similarly, attempting to solve this with passive predictive analytics falls short. Predictive engines are highly valuable for identifying macro-level risk and flagging vulnerable cases before they are certified. But a predictive dashboard functions as a thermometer, not a thermostat: it reports the fever, but it cannot cure it. If a fatigued caseworker bypasses a predictive risk flag and inputs flawed data into the database, the agency still absorbs the financial liability. Predictive AI is an essential early-warning radar, but it must be paired with an architectural mechanism that physically enforces the law.",
             "pullQuote": "A predictive dashboard functions as a thermometer, not a thermostat: it reports the fever, but it cannot cure it."
           },
           {
             "id": "neuro-symbolic",
             "title": "5. The Blueprint: Neuro-Symbolic Architecture",
-            "content": "To bridge the gap between AI-driven efficiency and absolute legal defensibility, the architecture must combine the flexibility of neural networks (LLMs) with the rigid determinism of symbolic AI (rules engines).\n\nThis requires splitting the system into two distinct, integrated layers—a Neuro-Symbolic Dual Hybrid Architecture:\n\n1. The Deterministic Engine (Statutory Grounding): At the core of the system sits a deterministic policy engine. This layer handles all mathematical calculations and policy execution. It does not guess. It evaluates perfectly structured data against complex federal (e.g., 7 CFR Part 273) and state statutes, ensuring 100% mathematical accuracy. Crucially, this engine generates the mandatory, step-by-step logic chain required for federal compliance.\n\n2. The Generative Interface (The LLM Translator): Operating strictly as an interface, the LLM allows the caseworker to ask complex questions in natural language. Instead of hallucinating an answer, the LLM translates the caseworker’s question into a structured query for the Deterministic Engine. Once the engine computes the legal answer, the LLM translates that math back into plain language for the caseworker, directly citing the official state policy manual."
+            "content": "To bridge the gap between AI-driven efficiency and absolute legal defensibility, the architecture must combine the flexibility of neural networks (LLMs) with the rigid determinism of symbolic AI (rules engines).\n\nThis requires splitting the system into two distinct, integrated layers—a Neuro-Symbolic Dual Hybrid Architecture:\n\n1. The Deterministic Engine (Statutory Grounding): At the core of the system sits a deterministic policy engine. This layer handles all mathematical calculations and policy execution. It does not guess. It evaluates perfectly structured data against complex federal (e.g., 7 CFR Part 273) and jurisdiction statutes, so each calculation follows the written rule. Crucially, this engine generates the mandatory, step-by-step logic chain required for federal compliance.\n\n2. The Generative Interface (The LLM Translator): Operating strictly as an interface, the LLM allows the caseworker to ask complex questions in natural language. Instead of hallucinating an answer, the LLM translates the caseworker’s question into a structured query for the Deterministic Engine. Once the engine computes the legal answer, the LLM translates that math back into plain language for the caseworker, directly citing the official agency policy manual."
           },
           {
             "id": "human-loop",
             "title": "6. The Human-in-the-Loop Gateway",
-            "content": "In public benefits, AI cannot legally make the final call. The human caseworker must always retain the final adjudicative authority. The goal of this architecture is not to replace the worker, but to mathematically protect their judgment.\n\nWhen the Neuro-Symbolic middleware evaluates a case, it presents the statutory math to the caseworker before the final certification. If a caseworker’s assessment aligns with the engine, the workflow proceeds seamlessly. However, if the caseworker's inputs deviate from the system's statutory math, the architecture acts as a gateway. It temporarily pauses the workflow, requiring the human worker to mathematically or legally justify their variance (e.g., noting a specific policy exemption) before the system state can advance."
+            "content": "In public benefits, AI cannot legally make the final call. The human caseworker must always retain the final adjudicative authority. The goal of this architecture is not to replace the worker, but to mathematically protect their judgment.\n\nWhen the Neuro-Symbolic middleware evaluates a case, it presents the statutory math to the caseworker before the final certification. If a caseworker’s assessment aligns with the engine, the workflow proceeds seamlessly. However, if the caseworker's inputs deviate from the system's statutory math, the architecture acts as a gateway. It temporarily pauses the workflow, requiring the human worker to mathematically or legally justify their variance (e.g., noting a specific policy exemption) before the case can move forward."
           },
           {
             "id": "audit-trail",
             "title": "7. Enforcing the Immutable Audit Trail",
-            "content": "This architecture solves the exact problem created by standalone AI. Because the deterministic engine does not guess, it can write a perfect, step-by-step record of exactly how a decision was reached. Every evaluated rule, every mathematical calculation, the specific statutes cited by the AI, and the caseworker’s final variance justifications are bound together and written directly into the state's database as an Immutable Audit Trail. It guarantees audit survivability without requiring states to replace their core legacy systems."
+            "content": "This architecture solves the exact problem created by standalone AI. Because the deterministic engine does not guess, it can write a perfect, step-by-step record of exactly how a decision was reached. Every evaluated rule, every mathematical calculation, the specific statutes cited by the AI, and the caseworker’s final variance justifications are bound together and written directly into the agency's database as an Immutable Audit Trail. It guarantees audit survivability without requiring agencies to replace their core legacy systems."
           },
           {
             "id": "path-forward",
             "title": "8. The Path Forward: Bridging the Translation Gap",
-            "content": "The GovTech industry is at a critical inflection point. We have the technology to drastically reduce administrative burden and eliminate payment errors, but only if we architect these systems to respect the rigorous statutory reality of public benefits (7 U.S.C. § 2011 et seq.). Bridging the gap between modern generative AI and legacy systems of record requires more than just software development—it requires policy-native systems architecture.\n\nAt Applied Policy Systems, we serve as the objective translation layer between policymakers, frontline operations, and enterprise IT. We partner with state agencies and prime vendors to design the deterministic blueprints and immutable audit trails that safely bring AI into the eligibility space."
+            "content": "The GovTech industry is at a critical inflection point. We have the technology to drastically reduce administrative burden and eliminate payment errors, but only if we architect these systems to respect the rigorous statutory reality of public benefits (7 U.S.C. § 2011 et seq.). Bridging the gap between modern generative AI and legacy systems of record requires more than just software development—it requires policy-native systems architecture.\n\nAt Applied Policy Systems, we serve as the objective translation layer between policymakers, frontline operations, and enterprise IT. We partner with agencies and prime vendors to design the deterministic blueprints and immutable audit trails that safely bring AI into the eligibility space."
           }
         ]
       },
@@ -433,12 +433,12 @@
           {
             "id": "neuro-symbolic-solution",
             "title": "The Architectural Solution",
-            "content": "The recognition that cognitive burden drives error is rapidly shifting the civic technology landscape. State agencies are increasingly deploying generative AI to assist caseworkers. This is a necessary advancement, but it resolves only one half of the architectural requirement.\n\nWhile Large Language Models excel at navigating complex information, their outputs are probabilistic. Under the strict audit standards of FNS Handbook 310, a probabilistic determination is a fiscal liability. System modernization requires a Neuro-Symbolic architecture. The neural interface (the LLM) must be strictly bound by a symbolic layer—a deterministic Rules-as-Code engine."
+            "content": "The recognition that cognitive burden drives error is rapidly shifting the civic technology landscape. Agencies are increasingly deploying generative AI to assist caseworkers. This is a necessary advancement, but it resolves only one half of the architectural requirement.\n\nWhile Large Language Models excel at navigating complex information, their outputs are probabilistic. Under the strict audit standards of FNS Handbook 310, a probabilistic determination is a fiscal liability. System modernization requires a Neuro-Symbolic architecture. The neural interface (the LLM) must be strictly bound by a symbolic layer—a deterministic program rules engine."
           },
           {
             "id": "deterministic-standard",
             "title": "The Deterministic Standard",
-            "content": "When a caseworker utilizes an AI-assisted policy interface, the resulting workflow must be routed through a deterministic solver. This engine mathematically proves the eligibility determination against codified state and federal statutes.\n\nThis framework establishes a \"Hard Stop Validation.\" It allows states to leverage the cognitive assistance of generative AI while neutralizing the risk of hallucination or misapplication. The deterministic rules engine guarantees that the final calculation complies precisely with the Code of Federal Regulations (e.g., 7 CFR 273.9 and 273.10), effectively eliminating the 28 percent of errors attributed to agency miscalculation."
+            "content": "When a caseworker utilizes an AI-assisted policy interface, the resulting workflow must be routed through a deterministic solver. This engine checks the eligibility determination against codified federal and jurisdiction statutes.\n\nThis framework establishes a \"Hard Stop Validation.\" It allows agencies to use the assistance of generative AI while neutralizing the risk of hallucination or misapplication. The deterministic rules engine checks the final calculation against the Code of Federal Regulations (e.g., 7 CFR 273.9 and 273.10), effectively eliminating the 28 percent of errors attributed to agency miscalculation."
           }
         ]
       },
@@ -494,7 +494,7 @@
   "simulatorsPage": {
     "hero": {
       "label": "Operational Demonstrators",
-      "title": "Interactive Proofs & System Models",
+      "title": "Interactive Models & System Demos",
       "subtitle": "Review live demonstrators powered by the JAWN neuro-symbolic prototype, illustrating automated policy translation, business rules extraction, and logic verification."
     },
     "blueprints": {
@@ -530,7 +530,7 @@
     "founder": {
       "title": "Bridging Policy and Technology",
       "intro": "In the GovTech sector, system challenges rarely stem from bad code. They stem from a misalignment of objectives.",
-      "p1": "Standard IT development often doesn't capture the nuance of federal statutes, and state policy experts may find it difficult to translate their needs into technical requirements. APS was born from a direct understanding of these challenges. Having worked across the full spectrum of operations—from frontline eligibility determinations to high-level Quality Control (QC) and Payment Error Rate (PER) defense—we saw how even large-scale IT modernizations can struggle to fully reflect complex policy needs.",
+      "p1": "Standard IT development often doesn't capture the nuance of federal statutes, and agency policy experts may find it difficult to translate their needs into technical requirements. APS was born from a direct understanding of these challenges. Having worked across the full spectrum of operations—from frontline eligibility determinations to high-level Quality Control (QC) and Payment Error Rate (PER) defense—we saw how even large-scale IT modernizations can struggle to fully reflect complex policy needs.",
       "p2": "When technology and policy are unaligned, frontline caseworkers face greater burdens and agencies manage increased fiscal risk. We realized the industry didn't need just another software vendor; it needed a strategic partner capable of providing Policy-Native Systems Architecture."
     },
     "philosophy": {
@@ -541,7 +541,7 @@
         {
           "id": "grounding",
           "title": "Statutory Alignment",
-          "desc": "Software must faithfully reflect the law. We move beyond 'black box' solutions in favor of deterministic logic that provides clear, mathematically provable outcomes."
+          "desc": "Software must faithfully reflect the law. We move beyond 'black box' solutions in favor of deterministic logic, so each outcome can be traced to the rule that produced it."
         },
         {
           "id": "frontline",
@@ -565,7 +565,7 @@
         "funding": {
           "value": "$2B+",
           "label": "Risk Managed",
-          "desc": "Protecting state infrastructure through verified business logic."
+          "desc": "Protecting public benefits systems through verified business logic."
         },
         "execution": {
           "value": "15+",
@@ -601,7 +601,7 @@
         },
         "m4": {
           "year": "2025 - 2026",
-          "title": "Systems Architecture & PER Mitigation",
+          "title": "Systems Architecture & Payment Error Rate Reduction",
           "org": "Maryland Department of Human Services (DHS)",
           "role": "Director, Office of Benefits Access",
           "desc": "Transitioned from policy advisor to systems architect. Led the Maryland Benefits modernization initiatives at DHS in collaboration with the Department of Information Technology. Designed predictive risk models for SNAP Payment Error Rates (PER), secured federal FNS grants, and authored a data-driven modernization playbook for integrated benefits access."
@@ -611,7 +611,7 @@
           "title": "Independent Systems Engineering",
           "org": "Independent Applied Research",
           "role": "Autodidactic Systems Architect",
-          "desc": "Recognizing that traditional grant cycles could delay critical modernization, took proactive, independent action to engineer a fully integrated eligibility prototype from the ground up. Designed the architecture to make payment errors mathematically impossible, creating a definitive, battle-tested blueprint ready for IT handoff."
+          "desc": "Recognizing that traditional grant cycles could delay critical modernization, took proactive, independent action to engineer a fully integrated eligibility prototype from the ground up. Designed the architecture to catch payment errors before a case is approved, creating a blueprint ready for IT handoff."
         },
         "m6": {
           "year": "Present",
@@ -627,37 +627,42 @@
     "defaultKeywords": "requirements architecture, policy translation, GovTech accessibility, universal throughput, PER mitigation, payment error rate, programmatic expert",
     "pages": {
       "home": {
-        "title": "Translating Policy. Architecting Access. | Applied Policy Systems",
+        "title": "Translating Policy. Architecting Access.",
         "description": "APS bridges the human translation gap and architects strict business rules, ensuring government tech fundamentally works for the public.",
         "keywords": "systems oversight, policy translation, GovTech accessibility, universal throughput, requirements architecture, PER mitigation"
       },
       "capabilities": {
-        "title": "Requirements Architecture & Policy Engineering | Applied Policy Systems",
+        "title": "Capabilities",
         "description": "Review APS dual-layer interventions: Requirements Architecture, translating policy into actionable IT rules, and mitigating Payment Error Rates (PER).",
         "keywords": "requirements architecture, systems architecture, IT acceleration, PER mitigation, payment error rate defense, GovTech"
       },
       "research": {
-        "title": "Beyond Standalone AI: Reconnecting the Audit Trail | APS Research",
+        "title": "Research",
         "description": "Why audit survivability in public benefits requires moving beyond predictive AI and deploying a Neuro-Symbolic architecture.",
         "keywords": "Neuro-Symbolic, AI governance, public benefits, audit trail, GovTech, payment error rate, SNAP, Medicaid"
       },
       "field": {
-        "title": "Operational Simulators | Applied Policy Systems",
+        "title": "Simulators",
         "description": "Live models illustrating automated policy translation, business logic extraction, and deterministic rules generation.",
         "keywords": "simulators, deterministic logic, policy translation, business rules"
       },
       "contact": {
-        "title": "Technical Intake & Architecture | Applied Policy Systems",
-        "description": "Contact APS for Requirements Architecture, mitigating PER audits, or translating statutory rights into system requirements.",
+        "title": "Contact",
+        "description": "Contact APS for Requirements Architecture, payment error rate audits, or translating statutory rights into system requirements.",
         "keywords": "consultation, requirements architecture, architectural review, PER defense"
       },
       "privacy": {
-        "title": "Privacy Architecture | Applied Policy Systems",
+        "title": "Privacy Policy",
         "description": "Privacy architecture and data protection standards for Applied Policy Systems LLC.",
         "keywords": "privacy, data protection, compliance"
       },
+      "about": {
+        "title": "About",
+        "description": "Applied Policy Systems was founded to bridge the gap between policy leadership and technical implementation.",
+        "keywords": "about, policy translation, requirements architecture"
+      },
       "terms": {
-        "title": "Operational Parameters | Applied Policy Systems",
+        "title": "Terms of Service",
         "description": "Operational parameters and terms for utilizing Applied Policy Systems LLC technical services and platforms.",
         "keywords": "terms of service, legal framework, parameters"
       }
@@ -666,7 +671,7 @@
   "contact": {
     "hero": {
       "title": "Connect with an Architect",
-      "subtitle": "Reach out to discuss Requirements Architecture, PER mitigation strategies, or aligning your tech with statutory requirements."
+      "subtitle": "Whether you are evaluating a jurisdiction-level modernization effort or navigating federal compliance mandates, our architecture team is available to assist."
     },
     "form": {
       "name": "Full Name",
@@ -677,7 +682,7 @@
         "options": {
           "systems": "Architecture & Logic Alignment",
           "policy": "Policy Strategy & Translation",
-          "general": "PER Mitigation & Risk Advisory"
+          "general": "Payment Error Rate & Risk Advisory"
         }
       },
       "message": "Project Details or Operational Goals",
@@ -738,7 +743,7 @@
     }
   },
   "terms": {
-    "title": "Operational Parameters",
+    "title": "Terms of Service",
     "lastUpdated": "Last Updated: March 2026",
     "sections": {
       "acceptance": {
@@ -751,7 +756,7 @@
       },
       "liability": {
         "title": "3. Scope of Liability",
-        "text": "APS liability is mathematically bounded by the parameters defined in specific service-level agreements and executed contracts."
+        "text": "APS liability is limited to the terms defined in specific service-level agreements and executed contracts."
       }
     }
   }
