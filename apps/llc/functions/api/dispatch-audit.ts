@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { toBase64 } from "@aps/shared/email";
 import { sendSiteEmail } from "../../server/mail.ts";
-import { escapeHtml, json, parseBody } from "@aps/shared/http";
+import { html, json, parseBody } from "@aps/shared/http";
 import { DEFAULT_RECEIVER, type PagesContext } from "../../server/env.ts";
 
 const MAX_ATTACHMENT_BYTES = 256 * 1024;
@@ -32,16 +32,16 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
     to: email,
     bcc: env.CONTACT_RECEIVER_EMAIL || DEFAULT_RECEIVER,
     subject: `APS audit log - case ${auditData.caseId}`.slice(0, 200),
-    html: `
+    html: html`
       <div style="font-family: sans-serif; line-height: 1.5; color: #1b1b1b;">
         <h2>Audit log</h2>
-        <p>The attached file is the audit log for case <code>${escapeHtml(auditData.caseId)}</code>.</p>
+        <p>The attached file is the audit log for case <code>${auditData.caseId}</code>.</p>
         <ul>
-          <li><strong>Case title:</strong> ${escapeHtml(auditData.caseTitle || "N/A")}</li>
+          <li><strong>Case title:</strong> ${auditData.caseTitle || "N/A"}</li>
           <li><strong>Events logged:</strong> ${auditData.events?.length ?? 0}</li>
           <li><strong>Sent:</strong> ${new Date().toISOString()}</li>
         </ul>
-      </div>`,
+      </div>`.value,
     attachments: [
       {
         filename: `APS_AUDIT_LOG_${auditData.caseId.replace(/[^A-Za-z0-9_-]/g, "")}_${Date.now()}.json`,

@@ -27,7 +27,7 @@ test("POST /api/contact", async (t) => {
     const stub = stubFetch(() => new Response(JSON.stringify({ id: "em_1" }), { status: 200 }));
     try {
       const res = await onRequestPost({
-        request: post("/api/contact", { ...valid, message: "<script>x</script>" }),
+        request: post("/api/contact", { ...valid, message: "<img src=x onerror=alert(1)>" }),
         env: { RESEND_API_KEY: "re_test", CONTACT_RECEIVER_EMAIL: "owner@example.com" },
       });
       assert.strictEqual(res.status, 200);
@@ -37,8 +37,8 @@ test("POST /api/contact", async (t) => {
       const sent = JSON.parse(String(stub.calls[0].init.body));
       assert.strictEqual(sent.to, "owner@example.com");
       assert.strictEqual(sent.reply_to, "ana@example.gov");
-      assert.ok(sent.html.includes("&lt;script&gt;"));
-      assert.ok(!sent.html.includes("<script>"));
+      assert.ok(sent.html.includes("&lt;img src=x onerror=alert(1)&gt;"));
+      assert.ok(!sent.html.includes("<img"));
     } finally {
       stub.restore();
     }

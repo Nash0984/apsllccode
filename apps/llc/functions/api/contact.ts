@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { sendSiteEmail } from "../../server/mail.ts";
-import { escapeHtml, json, parseBody } from "@aps/shared/http";
+import { html, json, parseBody } from "@aps/shared/http";
 import { DEFAULT_RECEIVER, type PagesContext } from "../../server/env.ts";
 
 const RequestSchema = z.object({
@@ -22,15 +22,15 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
     to: env.CONTACT_RECEIVER_EMAIL || DEFAULT_RECEIVER,
     replyTo: email,
     subject: `New inquiry: ${organization} - ${name}`.slice(0, 200),
-    html: `
+    html: html`
       <div style="font-family: sans-serif; padding: 20px; color: #1b1b1b;">
         <h2>New contact form submission</h2>
-        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-        <p><strong>Organization:</strong> ${escapeHtml(organization)}</p>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Organization:</strong> ${organization}</p>
         <p><strong>Message:</strong></p>
-        <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
-      </div>`,
+        <p style="white-space: pre-wrap;">${message}</p>
+      </div>`.value,
   });
 
   if ("error" in result) {
