@@ -28,31 +28,27 @@ async function sendContact(data: FormData): Promise<void> {
 
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string };
 
+/** Sends the form and returns the status to show. Bots fill the hidden "website" field; people never see it. */
+async function submitContact(data: FormData): Promise<Status> {
+  if (data.get('website')) return { kind: 'sent' };
+  try {
+    await sendContact(data);
+    return { kind: 'sent' };
+  } catch (error) {
+    return { kind: 'error', message: error instanceof Error ? error.message : 'Your message could not be sent.' };
+  }
+}
+
 export default function Contact() {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const data = new FormData(form);
-
-    // Bots fill the hidden "website" field; people never see it.
-    if (data.get('website')) {
-      setStatus({ kind: 'sent' });
-      return;
-    }
-
     setStatus({ kind: 'sending' });
-    try {
-      await sendContact(data);
-      form.reset();
-      setStatus({ kind: 'sent' });
-    } catch (error) {
-      setStatus({
-        kind: 'error',
-        message: error instanceof Error ? error.message : 'Your message could not be sent.',
-      });
-    }
+    const next = await submitContact(new FormData(form));
+    if (next.kind === 'sent') form.reset();
+    setStatus(next);
   }
 
   return (

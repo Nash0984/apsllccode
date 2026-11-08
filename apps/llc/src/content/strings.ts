@@ -36,19 +36,25 @@ const STRINGS = {
   }
 } as const;
 
-function lookup(path: string): unknown {
-  let node: unknown = STRINGS;
-  for (const key of path.split(".")) {
-    // Only follow the object's own keys, so a path like "__proto__" never reaches the prototype.
-    if (!node || typeof node !== "object" || !Object.hasOwn(node, key)) return undefined;
-    node = (node as Record<string, unknown>)[key];
+/** Every string keyed by its dotted path, built once. A Map never resolves "__proto__" to a prototype. */
+const FLAT = new Map<string, string>();
+
+function flatten(prefix: string, value: unknown): void {
+  if (typeof value === "string") {
+    FLAT.set(prefix, value);
+    return;
   }
-  return node;
+  if (value && typeof value === "object") {
+    for (const [key, child] of Object.entries(value)) {
+      flatten(prefix ? `${prefix}.${key}` : key, child);
+    }
+  }
 }
 
+flatten("", STRINGS);
+
 export function t(path: string): string {
-  const value = lookup(path);
-  return typeof value === "string" ? value : path;
+  return FLAT.get(path) ?? path;
 }
 
 /** Drop-in for react-i18next's hook in the demo components. */

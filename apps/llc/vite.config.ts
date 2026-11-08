@@ -1,21 +1,21 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('.', import.meta.url)),
+      '@': import.meta.dirname,
       // USWDS fonts and images, referenced from the Sass theme.
-      '@uswds-dist': fileURLToPath(new URL('../../node_modules/@uswds/uswds/dist', import.meta.url)),
+      '@uswds-dist': path.resolve(import.meta.dirname, '../../node_modules/@uswds/uswds/dist'),
     },
   },
   css: {
     preprocessorOptions: {
       scss: {
-        loadPaths: [fileURLToPath(new URL('../../node_modules/@uswds/uswds/packages', import.meta.url))],
+        loadPaths: [path.resolve(import.meta.dirname, '../../node_modules/@uswds/uswds/packages')],
         quietDeps: true,
         silenceDeprecations: ['mixed-decls', 'global-builtin', 'import'],
       },
