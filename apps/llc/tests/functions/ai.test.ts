@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert";
+import * as evaluate from "../../functions/api/ai/evaluate.ts";
+import * as route from "../../functions/api/ai/route.ts";
+import * as extractLogic from "../../functions/api/ai/extract-logic.ts";
+import * as analyzeAudit from "../../functions/api/ai/analyze-audit.ts";
+import * as chatDetailed from "../../functions/api/ai/chat-detailed.ts";
+import { post } from "../helpers.ts";
+
+const endpoints = [
+  { name: "evaluate", mod: evaluate, valid: { fileData: { mimeType: "image/png", data: "AA==" }, policyId: "X" } },
+  { name: "route", mod: route, valid: { userMessage: "income limits" } },
+  { name: "extract-logic", mod: extractLogic, valid: { statutoryText: "7 U.S.C. 2014" } },
+  { name: "analyze-audit", mod: analyzeAudit, valid: { log: [] } },
+  { name: "chat-detailed", mod: chatDetailed, valid: { message: "hi" } },
+];
+
+for (const { name, mod, valid } of endpoints) {
+  test(`POST /api/ai/${name}`, async (t) => {
+    await t.test("returns 503 when GEMINI_API_KEY is not set", async () => {
+      const res = await mod.onRequestPost({ request: post(`/api/ai/${name}`, valid), env: {} });
+      assert.strictEqual(res.status, 503);
+      assert.strictEqual((await res.json()).error, "AI service not configured");
+    });
+
+    await t.test("returns 400 for a body that fails validation", async () => {
+      const res = await mod.onRequestPost({
+        request: post(`/api/ai/${name}`, { wrong: true }),
+        env: { GEMINI_API_KEY: "test-key" },
+      });
+      assert.strictEqual(res.status, 400);
+    });
+  });
+}

@@ -1,0 +1,7 @@
+name = "applied-policy-systems"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-04-01"
+
+# Secrets (GEMINI_API_KEY, RESEND_API_KEY) are set in the Cloudflare dashboard,
+# under Pages > applied-policy-systems > Settings > Variables and Secrets.
+# For local development, copy .dev.vars.example to .dev.vars.
