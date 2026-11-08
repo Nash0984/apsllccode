@@ -1,91 +1,141 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet-async';
-import { Mail, MapPin, Linkedin, ShieldCheck, ArrowRight } from 'lucide-react';
-import { ContactForm } from '../components/ContactForm';
+import { useState, type FormEvent } from 'react';
+import { GridContainer } from '@trussworks/react-uswds';
+import { Seo } from '../components/Seo';
+import { CONTACT_EMAIL } from '../components/Layout';
+
+const TOPICS = [
+  'Eligibility and quality control expertise',
+  'Policy to requirements',
+  'Rules-as-code prototypes',
+  'Something else',
+];
+
+/** Reads one text field; a missing or non-text value becomes an empty string. */
+function field(data: FormData, name: string): string {
+  const value = data.get(name);
+  return typeof value === 'string' ? value : '';
+}
+
+/** Posts the form to /api/contact. Throws with the server's message when it is not accepted. */
+async function sendContact(data: FormData): Promise<void> {
+  const response = await fetch('/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: field(data, 'name'),
+      email: field(data, 'email'),
+      organization: field(data, 'organization'),
+      message: `[Topic: ${field(data, 'topic')}]\n\n${field(data, 'message')}`,
+    }),
+  });
+  const body = (await response.json().catch(() => ({}))) as { message?: string };
+  if (!response.ok) throw new Error(body.message || 'Your message could not be sent.');
+}
+
+type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string };
+
+/** Sends the form and returns the status to show. Bots fill the hidden "website" field; people never see it. */
+async function submitContact(data: FormData): Promise<Status> {
+  if (data.get('website')) return { kind: 'sent' };
+  try {
+    await sendContact(data);
+    return { kind: 'sent' };
+  } catch (error) {
+    return { kind: 'error', message: error instanceof Error ? error.message : 'Your message could not be sent.' };
+  }
+}
 
 export default function Contact() {
-  const { t } = useTranslation();
+  const [status, setStatus] = useState<Status>({ kind: 'idle' });
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setStatus({ kind: 'sending' });
+    const next = await submitContact(new FormData(form));
+    if (next.kind === 'sent') form.reset();
+    setStatus(next);
+  }
 
   return (
-    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 font-sans">
-      <Helmet>
-        <title>Applied Policy Systems | {t('seo.pages.contact.title')}</title>
-        <meta name="description" content={t('seo.pages.contact.description')} />
-        <meta name="keywords" content={`${t('seo.pages.contact.keywords')}, ${t('seo.defaultKeywords')}`} />
-        <link rel="canonical" href={`${window.location.origin}/contact`} />
+    <GridContainer className="padding-y-6">
+      <Seo title="Contact" description="Contact Applied Policy Systems about SNAP, Medicaid and tax-credit eligibility work." path="/contact" />
+      <h1 className="font-heading-2xl margin-top-0">Contact</h1>
+      <p className="usa-intro measure-5">
+        Tell us about the program, the system and the deadline. You can also email{' '}
+        <a className="usa-link" href={`mailto:${CONTACT_EMAIL}`}>
+          {CONTACT_EMAIL}
+        </a>
+        .
+      </p>
 
-        {/* Open Graph / Facebook */}
-        <meta property="og:title" content={`Applied Policy Systems | ${t('seo.pages.contact.title')}`} />
-        <meta property="og:description" content={t('seo.pages.contact.description')} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${window.location.origin}/contact`} />
-        <meta property="og:image" content={`${window.location.origin}/logo.svg`} />
-
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`Applied Policy Systems | ${t('seo.pages.contact.title')}`} />
-        <meta name="twitter:description" content={t('seo.pages.contact.description')} />
-        <meta name="twitter:image" content={`${window.location.origin}/logo.svg`} />
-      </Helmet>
-
-      {/* Background Depth Elements */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-jade/10 blur-[120px] rounded-full pointer-events-none opacity-50 dark:opacity-20" />
-
-      {/* Header Section */}
-      <div className="relative z-10 text-center max-w-3xl mx-auto mb-16 sm:mb-24">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight mb-6">
-          {t('contact.hero.title')}
-        </h1>
-        <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed">
-          {t('contact.hero.subtitle')}
-        </p>
-      </div>
-
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        
-        {/* Left Column: Direct Channels */}
-        <div className="lg:col-span-5 space-y-8">
-          <div>
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-6">
-              Connect Directly
-            </h3>
-            
-            <div className="space-y-4">
-              {/* Email */}
-              <a href="mailto:graham@appliedpolicysystems.com" className="group flex items-center p-4 rounded-2xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800/50 hover:border-brand-jade/30 dark:hover:border-brand-jade/30 transition-all shadow-sm hover:shadow-md">
-                <div className="w-12 h-12 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center group-hover:bg-brand-jade/10 transition-colors mr-4 shrink-0">
-                  <Mail size={20} className="text-slate-500 dark:text-slate-400 group-hover:text-brand-jade transition-colors" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">{t('contact.info.email')}</p>
-                  <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">graham@appliedpolicysystems.com</p>
-                </div>
-                <ArrowRight size={16} className="text-slate-300 dark:text-slate-600 group-hover:text-brand-jade opacity-0 group-hover:opacity-100 transition-all transform -translate-x-2 group-hover:translate-x-0 shrink-0 ml-2" />
-              </a>
+      <div aria-live="polite">
+        {status.kind === 'sent' && (
+          <div className="usa-alert usa-alert--success margin-y-3">
+            <div className="usa-alert__body">
+              <h2 className="usa-alert__heading">Message sent</h2>
+              <p className="usa-alert__text">Thank you. We will reply by email.</p>
             </div>
           </div>
-          
-          {/* Security Context Note */}
-          <div className="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-[#0a1017] border border-slate-200 dark:border-slate-800/50">
-            <ShieldCheck size={20} className="text-brand-jade shrink-0 mt-0.5" />
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              All inquiries are routed securely to our architecture team. Please do not include personal information, such as Social Security numbers, or federal tax information in your first message.
-            </p>
-          </div>
-        </div>
-
-        {/* Right Column: Inquiry Form */}
-        <div className="lg:col-span-7">
-          <div className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-brand-jade/20 to-teal-500/20 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
-            <div className="relative bg-white dark:bg-[#050a0f] rounded-2xl border border-slate-200 dark:border-slate-800/60 shadow-2xl overflow-hidden ring-1 ring-white/10">
-              <ContactForm />
+        )}
+        {status.kind === 'error' && (
+          <div className="usa-alert usa-alert--error margin-y-3" role="alert">
+            <div className="usa-alert__body">
+              <h2 className="usa-alert__heading">Message not sent</h2>
+              <p className="usa-alert__text">{status.message}</p>
             </div>
           </div>
-        </div>
-        
+        )}
       </div>
-    </div>
+
+      <form
+        className="usa-form usa-form--large"
+        onSubmit={(event) => {
+          void handleSubmit(event);
+        }}
+      >
+        <p className="usa-hint">All fields are required.</p>
+
+        <label className="usa-label" htmlFor="name">
+          Name
+        </label>
+        <input className="usa-input" id="name" name="name" type="text" autoComplete="name" required maxLength={200} />
+
+        <label className="usa-label" htmlFor="email">
+          Work email
+        </label>
+        <input className="usa-input" id="email" name="email" type="email" autoComplete="email" required maxLength={320} />
+
+        <label className="usa-label" htmlFor="organization">
+          Organization
+        </label>
+        <input className="usa-input" id="organization" name="organization" type="text" autoComplete="organization" required maxLength={200} />
+
+        <label className="usa-label" htmlFor="topic">
+          Topic
+        </label>
+        <select className="usa-select" id="topic" name="topic" required defaultValue={TOPICS[0]}>
+          {TOPICS.map((topic) => (
+            <option key={topic} value={topic}>
+              {topic}
+            </option>
+          ))}
+        </select>
+
+        <label className="usa-label" htmlFor="message">
+          Message
+        </label>
+        <textarea className="usa-textarea" id="message" name="message" required maxLength={9000} />
+
+        <div className="usa-sr-only" aria-hidden="true">
+          <label htmlFor="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
+
+        <button className="usa-button margin-top-3" type="submit" disabled={status.kind === 'sending'}>
+          {status.kind === 'sending' ? 'Sending…' : 'Send message'}
+        </button>
+      </form>
+    </GridContainer>
   );
 }

@@ -8,10 +8,10 @@ import { useToast } from '../context/ToastContext';
 import { useCase } from '../context/CaseContext';
 import { UNIFIED_VERIFICATION_ONTOLOGY, ExtractedField } from '../config/ontology';
 import { trackInteraction } from '../services/analytics';
-import { useTranslation } from 'react-i18next';
+import { useStrings } from '../content/strings';
 
 export function Sandbox() {
-  const { t } = useTranslation();
+  const { t } = useStrings();
   const { showToast } = useToast();
   const { activeCaseId, setActiveCaseId, addEvent } = useCase();
   const [persona, setPersona] = useState<'client' | 'worker'>('worker');
@@ -120,13 +120,13 @@ export function Sandbox() {
         <div className="flex items-center bg-slate-200 dark:bg-slate-800 rounded-lg p-1">
           <button
             onClick={() => setPersona('client')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${persona === 'client' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${persona === 'client' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-700 hover:text-slate-900 dark:hover:text-slate-300'}`}
           >
             <User size={14} /> Resident
           </button>
           <button
             onClick={() => setPersona('worker')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${persona === 'worker' ? 'bg-white dark:bg-slate-700 text-brand-jade shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${persona === 'worker' ? 'bg-white dark:bg-slate-700 text-brand-jade shadow-sm' : 'text-slate-700 hover:text-slate-900 dark:hover:text-slate-300'}`}
           >
             <Scale size={14} /> Caseworker
           </button>
@@ -141,7 +141,7 @@ export function Sandbox() {
             <span className="truncate pr-2">
               {persona === 'worker' ? activeProtocol.workerLabel : activeProtocol.clientLabel}
             </span>
-            <ChevronDown size={14} className={`text-slate-400 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
+            <ChevronDown size={14} className={`text-slate-600 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
           </button>
 
           <AnimatePresence>
@@ -156,7 +156,7 @@ export function Sandbox() {
                 <div className="max-h-80 overflow-y-auto py-2 no-scrollbar">
                   {UNIFIED_VERIFICATION_ONTOLOGY.map((domain, cIdx) => (
                     <div key={cIdx} className="mb-2 last:mb-0">
-                      <div className="px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-slate-400 bg-slate-50 dark:bg-slate-800/50">
+                      <div className="px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-slate-600 bg-slate-50 dark:bg-slate-800/50">
                         {persona === 'worker' ? domain.workerCategory : domain.clientCategory}
                       </div>
                       {domain.protocols.map((protocol, pIdx) => {
@@ -197,7 +197,7 @@ export function Sandbox() {
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-2 text-center">
                 {t('simulators.policyManual.bindCase.title')}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 text-center leading-relaxed">
+              <p className="text-xs text-slate-700 dark:text-slate-600 mb-4 text-center leading-relaxed">
                 {t('simulators.policyManual.bindCase.description')}
               </p>
               <div className="space-y-3">
@@ -240,14 +240,14 @@ export function Sandbox() {
                 className="w-full border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-10 flex flex-col items-center justify-center cursor-pointer hover:border-brand-jade hover:bg-brand-jade/5 transition-all group"
               >
                 <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <Upload size={24} className="text-slate-400 group-hover:text-brand-jade" />
+                  <Upload size={24} className="text-slate-600 group-hover:text-brand-jade" />
                 </div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">Upload Document</h3>
-                <p className="text-xs text-slate-500 text-center">Drag and drop or click to browse.<br/>Accepts PDF, JPG, PNG.</p>
+                <p className="text-xs text-slate-700 text-center">Drag and drop or click to browse.<br/>Accepts PDF, JPG, PNG.</p>
               </div>
             ) : (
               <div className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm relative">
-                <button onClick={clearFile} className="absolute top-4 right-4 p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors">
+                <button onClick={clearFile} className="absolute top-4 right-4 p-1.5 text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors">
                   <X size={16} />
                 </button>
                 <div className="flex items-center gap-4 mb-6">
@@ -256,7 +256,7 @@ export function Sandbox() {
                   </div>
                   <div className="overflow-hidden">
                     <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{file.name}</p>
-                    <p className="text-xs text-slate-500">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                    <p className="text-xs text-slate-700">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
                   </div>
                 </div>
                 <button 
@@ -289,7 +289,7 @@ export function Sandbox() {
             </div>
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">Evaluating Statutory Sufficiency</h3>
-              <p className="text-xs text-slate-500 font-mono">Applying {activeProtocol.id} constraints...</p>
+              <p className="text-xs text-slate-700 font-mono">Applying {activeProtocol.id} constraints...</p>
             </div>
           </div>
         )}
@@ -302,7 +302,7 @@ export function Sandbox() {
                 <h2 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
                   <CheckCircle size={20} className="text-brand-jade" /> Evaluation Complete
                 </h2>
-                <p className="text-xs text-slate-500 font-mono mt-1">Rule Node: {activeProtocol.id}</p>
+                <p className="text-xs text-slate-700 font-mono mt-1">Rule Node: {activeProtocol.id}</p>
               </div>
               <button 
                 onClick={clearFile}
@@ -317,11 +317,11 @@ export function Sandbox() {
                 <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4 border-b border-slate-100 dark:border-slate-800 pb-4">
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-1">Extracted Data Point</span>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-600 block mb-1">Extracted Data Point</span>
                       <span className="text-sm font-bold text-slate-900 dark:text-white">{variable.field}</span>
                     </div>
                     <div className="sm:text-right bg-slate-50 dark:bg-slate-950 px-3 py-2 rounded-lg border border-slate-100 dark:border-slate-800">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-1">Value</span>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-600 block mb-1">Value</span>
                       <span className="text-sm font-mono text-brand-jade font-bold">{variable.value}</span>
                     </div>
                   </div>
@@ -333,7 +333,7 @@ export function Sandbox() {
                         {variable.statutorySufficiency >= 1.0 ? ' (Primary)' : ' (Secondary)'}
                       </div>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mt-1">
+                    <p className="text-xs text-slate-600 dark:text-slate-600 leading-relaxed mt-1">
                       {variable.complianceNote}
                     </p>
                   </div>

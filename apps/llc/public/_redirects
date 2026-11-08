@@ -1,1 +1,10 @@
+# Old URLs from the previous site. Listed before the single-page-app fallback.
+/capabilities /services 301
+/capabilities/* /services 301
+/expertise /services 301
+/research / 301
+/research/* / 301
+/insights / 301
+/prototypes /demos 301
+/field /demos 301
 /* /index.html 200

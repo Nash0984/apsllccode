@@ -1,77 +1,199 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-@import "tailwindcss";
+/*
+ * The site's look comes from the U.S. Web Design System (imported in main.tsx).
+ * Tailwind utilities remain only for the three demo components. Its base reset
+ * (preflight) is left out so it cannot override USWDS styles.
+ */
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
+/* USWDS has no dark theme, so the demos stay light: dark: classes apply only under a .dark class, which is never set. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  
-  --color-brand-jade: #006D77;
-  --color-brand-cyan: #22D3EE;
-  --color-brand-charcoal: #0f172a;
-  
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-300: #cbd5e1;
-  --color-slate-400: #94a3b8;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
-  --color-slate-700: #334155;
-  --color-slate-800: #1e293b;
-  --color-slate-900: #0f172a;
-  --color-slate-950: #020617;
-
-  --radius-card: 2.5rem;
-  --radius-section: 4rem;
+  --color-brand-jade: #00687d;
+  --color-brand-navy: #162e51;
+  --color-brand-charcoal: #1b1b1b;
+  --color-brand-cyan: #00bde3;
 }
 
-@layer base {
-  body {
-    @apply font-sans text-brand-charcoal dark:text-slate-200 bg-slate-50 dark:bg-slate-950 antialiased selection:bg-brand-cyan/30 selection:text-brand-charcoal transition-colors duration-300;
-  }
-
-  h1 {
-    @apply text-5xl md:text-7xl font-black tracking-tight leading-[1.1] text-slate-900 dark:text-white;
-  }
-
-  h2 {
-    @apply text-4xl md:text-5xl font-bold tracking-tight leading-tight text-slate-900 dark:text-white;
-  }
-
-  h3 {
-    @apply text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white;
-  }
-
-  p {
-    @apply leading-relaxed text-slate-600 dark:text-slate-400;
-  }
+/* Keep the demo panels from overflowing narrow screens. */
+.demo-panel {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
-@layer components {
-  .section-padding {
-    @apply py-24 md:py-32;
-  }
 
-  .container-wide {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-  }
+/* Long email addresses wrap instead of widening the page on phones. */
+[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
 
-  .label-uppercase {
-    @apply text-xs md:text-sm font-bold uppercase tracking-[0.4em] text-brand-jade mb-6;
-  }
+/* Brand layer on top of USWDS. Colors match the theme in styles/uswds-theme.scss. */
+:root {
+  --aps-teal: #00687d;
+  --aps-teal-dark: #0b4778;
+  --aps-ink: #112f4e;
+  --aps-gold: #ffbe2e;
+  --aps-mist: #e7f6f8;
+}
 
-  .label-muted {
-    @apply text-xs md:text-sm font-bold uppercase tracking-[0.4em] text-slate-600 dark:text-slate-300 mb-6;
-  }
+.site-brand {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--aps-ink);
+  text-decoration: none;
+}
 
-  .card-base {
-    @apply bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-card p-8 md:p-12 transition-all duration-500;
-  }
+.site-eyebrow {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aps-gold);
+}
 
-  .card-hover {
-    @apply hover:shadow-2xl hover:shadow-brand-jade/10 hover:border-brand-jade/20 hover:-translate-y-1;
-  }
+.site-eyebrow--dark {
+  color: var(--aps-teal);
+}
 
-  .hero-section {
-    @apply relative pt-32 pb-24 md:pb-32 overflow-hidden bg-slate-50 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800;
-  }
+.site-hero {
+  position: relative;
+  padding: 5rem 0 4.5rem;
+  color: #fff;
+  background:
+    linear-gradient(115deg, rgb(17 47 78 / 96%) 0%, rgb(0 104 125 / 92%) 100%),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgb(255 255 255 / 6%) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgb(255 255 255 / 6%) 39px 40px),
+    var(--aps-ink);
+}
+
+.site-hero__title {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  color: #fff;
+}
+
+.site-hero__lede {
+  max-width: 40rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.site-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.site-hero__actions .usa-button {
+  margin-right: 0;
+}
+
+.site-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-card {
+  max-width: none;
+  padding: 1.75rem;
+  background: #fff;
+  border: 1px solid #dfe1e2;
+  border-top: 4px solid var(--aps-teal);
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 6px 18px rgb(17 47 78 / 6%);
+}
+
+.service-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--aps-teal);
+  background: var(--aps-mist);
+  border-radius: 50%;
+}
+
+.site-proof {
+  background: var(--aps-mist);
+}
+
+.site-proof__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-proof__item {
+  max-width: none;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 0.5rem;
+  border-left: 4px solid var(--aps-gold);
+}
+
+.site-proof__figure {
+  margin: 0;
+  font-family: "Merriweather Web", Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--aps-ink);
+}
+
+.site-proof__label {
+  margin: 0.25rem 0 0.75rem;
+  font-weight: 700;
+}
+
+.site-proof__context {
+  margin: 0 0 0.75rem;
+  color: #3d4551;
+}
+
+.site-cta {
+  background: var(--aps-ink);
+  color: #fff;
+}
+
+.site-cta h2 {
+  color: #fff;
+}
+
+.site-cta .usa-button {
+  color: var(--aps-ink);
+  background: var(--aps-gold);
+}
+
+.site-cta .usa-button:hover {
+  color: var(--aps-ink);
+  background: #e5a000;
+}
+
+.site-page-head {
+  padding: 3.5rem 0 2.5rem;
+  background: var(--aps-mist);
+  border-bottom: 1px solid #c5e8ee;
+}
+
+.site-jumplinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
 }

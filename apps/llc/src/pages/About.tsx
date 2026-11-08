@@ -1,265 +1,158 @@
-import { motion } from 'motion/react';
-import { Helmet } from 'react-helmet-async';
-import { CheckCircle, ShieldCheck, Scale, Landmark } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import { useMemo } from 'react';
+import { Link } from "react-router-dom";
+import { GridContainer } from "@trussworks/react-uswds";
+import { Seo } from "../components/Seo";
+
+/** Roles from the Career Fact Base. Titles and dates match the confirmed records. */
+const CAREER = [
+  {
+    years: "2025 to 2026",
+    org: "Maryland Department of Human Services",
+    role: "Director, Office of Benefits Access, Family Investment Administration",
+    note: "Led the new office for benefits outreach, renewals, partnerships and free tax preparation at local offices.",
+  },
+  {
+    years: "2022 to 2024",
+    org: "Prosperity Now",
+    role: "Tax Policy Strategist, Taxpayer Opportunity Network",
+    note: "Ran a national network that reached 10,000+ free tax preparation practitioners.",
+  },
+  {
+    years: "2018 to 2021",
+    org: "Campaign for Working Families, Philadelphia",
+    role: "Director of Partnerships",
+    note: "Moved free tax filing online through Code for America’s GetYourRefund when COVID closed tax sites.",
+  },
+  {
+    years: "2016 to 2018",
+    org: "City of Philadelphia, Department of Revenue",
+    role: "Director of Taxpayer Assistance & Credit Programs",
+    note: "Ran the You Earned It Philly EITC campaign and its contracts.",
+  },
+  {
+    years: "2015 to 2016",
+    org: "City of Philadelphia, Mayor’s Office of Community Empowerment and Opportunity",
+    role: "Benefits Access Coordinator",
+    note: "Managed the survey that set the City’s baseline for benefit renewal churn.",
+  },
+  {
+    years: "2013 to 2015",
+    org: "Benefits Data Trust",
+    role: "Outreach Specialist to Policy Coordinator",
+    note: "Enrolled clients in benefit programs across Pennsylvania, Maryland and New York City.",
+  },
+];
+
+const PRINCIPLES = [
+  {
+    title: "Software should follow the law",
+    text: "Every rule in a system should trace back to the statute, regulation or policy it carries out, so each result can be explained.",
+  },
+  {
+    title: "Caseworkers decide",
+    text: "Technology should cut paperwork and support a caseworker’s judgment. It should not replace that judgment.",
+  },
+  {
+    title: "Show the work",
+    text: "A system should keep a clear record of how it reached each decision, so reviewers and auditors can check it.",
+  },
+];
 
 export default function About() {
-  const { t } = useTranslation();
-
-  const milestones = useMemo(() => [
-    {
-      year: t('about.journey.milestones.m1.year'),
-      title: t('about.journey.milestones.m1.title'),
-      org: t('about.journey.milestones.m1.org'),
-      role: t('about.journey.milestones.m1.role'),
-      desc: t('about.journey.milestones.m1.desc')
-    },
-    {
-      year: t('about.journey.milestones.m2.year'),
-      title: t('about.journey.milestones.m2.title'),
-      org: t('about.journey.milestones.m2.org'),
-      role: t('about.journey.milestones.m2.role'),
-      desc: t('about.journey.milestones.m2.desc')
-    },
-    {
-      year: t('about.journey.milestones.m3.year'),
-      title: t('about.journey.milestones.m3.title'),
-      org: t('about.journey.milestones.m3.org'),
-      role: t('about.journey.milestones.m3.role'),
-      desc: t('about.journey.milestones.m3.desc')
-    },
-    {
-      year: t('about.journey.milestones.m4.year'),
-      title: t('about.journey.milestones.m4.title'),
-      org: t('about.journey.milestones.m4.org'),
-      role: t('about.journey.milestones.m4.role'),
-      desc: t('about.journey.milestones.m4.desc')
-    },
-    {
-      year: t('about.journey.milestones.m5.year'),
-      title: t('about.journey.milestones.m5.title'),
-      org: t('about.journey.milestones.m5.org'),
-      role: t('about.journey.milestones.m5.role'),
-      desc: t('about.journey.milestones.m5.desc')
-    },
-    {
-      year: t('about.journey.milestones.m6.year'),
-      title: t('about.journey.milestones.m6.title'),
-      org: t('about.journey.milestones.m6.org'),
-      role: t('about.journey.milestones.m6.role'),
-      desc: t('about.journey.milestones.m6.desc')
-    }
-  ], [t]);
-
-  const philosophy = useMemo(() => [
-    {
-      id: "grounding",
-      title: t('about.philosophy.pillars.0.title'),
-      desc: t('about.philosophy.pillars.0.desc'),
-      icon: <Scale size={24} />
-    },
-    {
-      id: "frontline",
-      title: t('about.philosophy.pillars.1.title'),
-      desc: t('about.philosophy.pillars.1.desc'),
-      icon: <ShieldCheck size={24} />
-    },
-    {
-      id: "audit",
-      title: t('about.philosophy.pillars.2.title'),
-      desc: t('about.philosophy.pillars.2.desc'),
-      icon: <Landmark size={24} />
-    }
-  ], [t]);
-
   return (
-    <div className="bg-white dark:bg-slate-950 transition-colors duration-300">
-      <Helmet>
-        <title>Applied Policy Systems | {t('seo.pages.about.title')}</title>
-        <meta name="description" content={t('seo.pages.about.description')} />
-        <meta name="keywords" content={`${t('seo.pages.about.keywords')}, ${t('seo.defaultKeywords')}`} />
-        <link rel="canonical" href={`${window.location.origin}/about`} />
-
-        {/* Open Graph / Facebook */}
-        <meta property="og:title" content={`Applied Policy Systems | ${t('seo.pages.about.title')}`} />
-        <meta property="og:description" content={t('seo.pages.about.description')} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${window.location.origin}/about`} />
-        <meta property="og:image" content={`${window.location.origin}/logo.svg`} />
-
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`Applied Policy Systems | ${t('seo.pages.about.title')}`} />
-        <meta name="twitter:description" content={t('seo.pages.about.description')} />
-        <meta name="twitter:image" content={`${window.location.origin}/logo.svg`} />
-      </Helmet>
-
-      {/* Hero Section */}
-      <section className="hero-section" aria-labelledby="about-hero-title">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-jade/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 pointer-events-none" />
-        <div className="container-wide relative text-center lg:text-left">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="label-uppercase">{t('about.hero.label')}</h1>
-            <h2 id="about-hero-title" className="max-w-4xl mx-auto lg:mx-0 text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-8">
-              {t('about.hero.title')}
-            </h2>
-            <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto lg:mx-0 leading-relaxed font-medium">
-              {t('about.hero.subtitle')}
-            </p>
-          </motion.div>
-        </div>
+    <>
+      <section className="site-page-head" aria-labelledby="about-title">
+        <GridContainer>
+          <Seo
+            title="About"
+            description="Applied Policy Systems LLC was founded in 2026 by Graham O’Neill, former Director of Benefits Access at the Maryland Department of Human Services."
+            path="/about"
+          />
+          <p className="site-eyebrow site-eyebrow--dark">About</p>
+          <h1 id="about-title" className="font-heading-2xl margin-top-1">
+            Built by someone who ran the programs
+          </h1>
+          <p className="usa-intro measure-5">
+            Applied Policy Systems LLC is a Pennsylvania firm founded in March
+            2026. It helps agencies and their technology partners build benefits
+            and tax-credit rules into systems correctly.
+          </p>
+        </GridContainer>
       </section>
-
-      {/* Philosophy Section */}
-      <section className="section-padding bg-slate-50 dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800">
-        <div className="container-wide">
-          <div className="max-w-3xl mb-16">
-            <h2 className="label-uppercase mb-4">{t('about.philosophy.label')}</h2>
-            <h3 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-              {t('about.philosophy.title')}
-            </h3>
-            <p className="text-xl text-slate-600 dark:text-slate-400 mt-6 leading-relaxed font-medium">
-              {t('about.philosophy.desc')}
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-8 pt-8">
-            {philosophy.map((pillar, i) => (
-              <motion.div 
-                key={pillar.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-white dark:bg-slate-950 p-10 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-jade transition-colors group"
-              >
-                <div className="w-14 h-14 rounded-2xl bg-brand-jade/5 flex items-center justify-center text-brand-jade mb-8 group-hover:bg-brand-jade group-hover:text-white transition-all duration-500">
-                  {pillar.icon}
-                </div>
-                <h4 className="text-2xl font-black mb-6 text-slate-900 dark:text-white tracking-tight">
-                  {pillar.title}
-                </h4>
-                <p className="text-slate-600 dark:text-slate-400 leading-[1.8] font-medium">
-                  {pillar.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Founder's Story & Impact Metrics */}
-      <section className="section-padding bg-white dark:bg-slate-950" aria-label="Founder and Impact Statistics">
-        <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-20 items-start">
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="space-y-12"
-            >
-              <div className="flex flex-col sm:flex-row gap-10 items-center sm:items-start pb-12 border-b border-slate-100 dark:border-slate-800">
-                <div className="shrink-0 relative group">
-                  <div className="absolute -inset-4 bg-brand-jade/10 rounded-[2.5rem] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                  <img 
-                    src="/graham-oneill.jpg" 
-                    alt="Graham O'Neill" 
-                    className="relative w-48 h-64 rounded-2xl object-cover shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 border border-slate-200 dark:border-slate-800"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="flex-1 text-center sm:text-left">
-                  <h2 className="label-muted mb-4">{t('about.founder.title')}</h2>
-                  <p className="text-3xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                    {t('about.founder.intro')}
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-8 text-xl text-slate-600 dark:text-slate-400 leading-[1.7] font-medium">
-                <p className="first-letter:text-5xl first-letter:font-black first-letter:text-brand-jade first-letter:mr-3 first-letter:float-left">
-                  {t('about.founder.p1')}
-                </p>
-                <p>{t('about.founder.p2')}</p>
-              </div>
-            </motion.div>
-
-            <div className="grid gap-10 lg:sticky lg:top-32">
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-                className="p-8 bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800"
-              >
-                <div className="text-6xl font-black text-brand-jade mb-4 tracking-tighter">{t('about.impact.stats.citizen.value')}</div>
-                <div className="text-xl font-bold text-slate-900 dark:text-white mb-2">{t('about.impact.stats.citizen.label')}</div>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{t('about.impact.stats.citizen.desc')}</p>
-              </motion.div>
-
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="p-8 bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800"
-              >
-                <div className="text-6xl font-black text-brand-jade mb-4 tracking-tighter">{t('about.impact.stats.funding.value')}</div>
-                <div className="text-xl font-bold text-slate-900 dark:text-white mb-2">{t('about.impact.stats.funding.label')}</div>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{t('about.impact.stats.funding.desc')}</p>
-              </motion.div>
-
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                className="p-8 bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800"
-              >
-                <div className="text-6xl font-black text-brand-jade mb-4 tracking-tighter">{t('about.impact.stats.execution.value')}</div>
-                <div className="text-xl font-bold text-slate-900 dark:text-white mb-2">{t('about.impact.stats.execution.label')}</div>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{t('about.impact.stats.execution.desc')}</p>
-              </motion.div>
+      <GridContainer className="padding-y-6">
+        <section aria-labelledby="founder-title">
+          <div className="grid-row grid-gap-lg">
+            <div className="tablet:grid-col-3">
+              <img
+                src="/graham-oneill.jpg"
+                alt="Portrait of Graham O’Neill"
+                width={385}
+                height={385}
+                className="width-full radius-lg shadow-2"
+              />
+            </div>
+            <div className="tablet:grid-col-9">
+              <h2 id="founder-title" className="font-heading-xl margin-top-0">
+                Graham O’Neill, founder
+              </h2>
+              <p className="measure-5">
+                Graham has worked in public benefits, free tax preparation and
+                government operations for 15 years. He directed the Office of
+                Benefits Access at the Maryland Department of Human Services,
+                and has served on the IRS Electronic Tax Administration Advisory
+                Committee since September 2024.
+              </p>
+              <p className="measure-5">
+                He has worked on both sides of a system: inside agencies, with
+                their contracts, deadlines and program rules, and alongside the
+                teams that build the technology. He holds a BA in History from
+                Dickinson College.
+              </p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Professional Journey */}
-      <section className="section-padding bg-slate-50 dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
-        <div className="container-wide">
-          <div className="max-w-3xl mb-16">
-            <h2 className="label-uppercase mb-4">{t('about.journey.label')}</h2>
-            <h3 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-              {t('about.journey.title')}
-            </h3>
-          </div>
-
-          <div className="space-y-12">
-            {milestones.map((milestone, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="grid md:grid-cols-[160px_1fr] gap-8 border-t border-slate-200 dark:border-slate-800 pt-12"
+        <section className="margin-top-6" aria-labelledby="career-title">
+          <h2 id="career-title" className="font-heading-xl">
+            Career
+          </h2>
+          <ul className="usa-list usa-list--unstyled">
+            {CAREER.map((item) => (
+              <li
+                key={item.org}
+                className="border-top-1px border-base-lighter padding-y-2"
               >
-                <div className="text-brand-jade font-mono font-bold text-sm uppercase tracking-[0.2em]">{milestone.year}</div>
-                <div>
-                  <h4 className="text-2xl md:text-3xl font-black tracking-tight mb-4 text-slate-900 dark:text-white">{milestone.title}</h4>
-                  <div className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-6">
-                    {milestone.role} — <span className="text-brand-jade font-black">{milestone.org}</span>
-                  </div>
-                  <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed max-w-4xl font-medium">
-                    {milestone.desc}
-                  </p>
-                </div>
-              </motion.div>
+                <p className="margin-0 text-bold">{item.org}</p>
+                <p className="margin-0">
+                  {item.role} · {item.years}
+                </p>
+                <p className="margin-top-05 margin-bottom-0 text-base-dark measure-5">
+                  {item.note}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="margin-top-6" aria-labelledby="principles-title">
+          <h2 id="principles-title" className="font-heading-xl">
+            How we work
+          </h2>
+          <div className="grid-row grid-gap-lg">
+            {PRINCIPLES.map((p) => (
+              <div key={p.title} className="tablet:grid-col-4 margin-bottom-3">
+                <h3 className="font-heading-md margin-bottom-1">{p.title}</h3>
+                <p className="margin-top-0">{p.text}</p>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+
+        <p className="margin-top-4">
+          <Link className="usa-button" to="/contact">
+            Contact us
+          </Link>
+        </p>
+      </GridContainer>
+    </>
   );
 }

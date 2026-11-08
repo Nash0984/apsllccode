@@ -34,7 +34,7 @@ export function StatuteTooltip({ statuteId, children }: StatuteTooltipProps) {
           >
             <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100 dark:border-slate-800">
               <ShieldCheck size={16} className="text-brand-jade" />
-              <span className="text-[10px] font-mono font-bold tracking-widest text-slate-400 uppercase">
+              <span className="text-[10px] font-mono font-bold tracking-widest text-slate-600 uppercase">
                 Deterministic Authority
               </span>
             </div>
@@ -53,7 +53,7 @@ export function StatuteTooltip({ statuteId, children }: StatuteTooltipProps) {
                 <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-brand-jade mb-1">
                   <Binary size={12} /> Procedural Axiom
                 </div>
-                <div className="text-[10px] leading-relaxed text-slate-600 dark:text-slate-400 italic">
+                <div className="text-[10px] leading-relaxed text-slate-600 dark:text-slate-600 italic">
                   {rule.explanation}
                 </div>
               </div>

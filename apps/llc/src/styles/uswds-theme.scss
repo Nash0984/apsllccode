@@ -1,0 +1,37 @@
+// Applied Policy Systems theme on the U.S. Web Design System.
+// Colors and fonts are set through USWDS theme settings, so every component
+// keeps its tested contrast and states. See https://designsystem.digital.gov/documentation/settings/
+// Brand: deep teal (cyan family) with a warm gold accent. Type: Merriweather headings, Public Sans body.
+@use "uswds-core" with (
+  $theme-font-path: "@uswds-dist/fonts",
+  $theme-image-path: "@uswds-dist/img",
+  $theme-show-notifications: false,
+  $theme-show-compile-warnings: false,
+  $theme-color-primary-family: "cyan",
+  $theme-color-primary-lighter: "cyan-5",
+  $theme-color-primary-light: "cyan-20",
+  $theme-color-primary: "cyan-70v",
+  $theme-color-primary-vivid: "cyan-60v",
+  $theme-color-primary-dark: "cyan-80v",
+  $theme-color-primary-darker: "blue-cool-80",
+  $theme-color-secondary-family: "gold",
+  $theme-color-secondary-lighter: "gold-5v",
+  $theme-color-secondary-light: "gold-10v",
+  $theme-color-secondary: "gold-20v",
+  $theme-color-secondary-dark: "gold-30v",
+  $theme-color-secondary-darker: "gold-50v",
+  $theme-color-accent-warm: "gold-20v",
+  $theme-color-base-family: "gray-cool",
+  $theme-font-type-sans: "public-sans",
+  $theme-font-type-serif: "merriweather",
+  $theme-font-role-heading: "serif",
+  $theme-font-role-body: "sans",
+  $theme-font-role-ui: "sans",
+  $theme-body-font-size: "sm",
+  $theme-style-body-element: true,
+  $theme-global-link-styles: true,
+  $theme-global-paragraph-styles: true,
+  $theme-global-content-styles: true
+);
+
+@forward "uswds";
