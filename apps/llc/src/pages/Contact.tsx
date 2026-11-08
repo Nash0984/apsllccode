@@ -10,16 +10,22 @@ const TOPICS = [
   'Something else',
 ];
 
+/** Reads one text field; a missing or non-text value becomes an empty string. */
+function field(data: FormData, name: string): string {
+  const value = data.get(name);
+  return typeof value === 'string' ? value : '';
+}
+
 /** Posts the form to /api/contact. Throws with the server's message when it is not accepted. */
 async function sendContact(data: FormData): Promise<void> {
   const response = await fetch('/api/contact', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      name: data.get('name'),
-      email: data.get('email'),
-      organization: data.get('organization'),
-      message: `[Topic: ${data.get('topic')}]\n\n${data.get('message')}`,
+      name: field(data, 'name'),
+      email: field(data, 'email'),
+      organization: field(data, 'organization'),
+      message: `[Topic: ${field(data, 'topic')}]\n\n${field(data, 'message')}`,
     }),
   });
   const body = (await response.json().catch(() => ({}))) as { message?: string };
@@ -82,7 +88,12 @@ export default function Contact() {
         )}
       </div>
 
-      <form className="usa-form usa-form--large" onSubmit={handleSubmit}>
+      <form
+        className="usa-form usa-form--large"
+        onSubmit={(event) => {
+          void handleSubmit(event);
+        }}
+      >
         <p className="usa-hint">All fields are required.</p>
 
         <label className="usa-label" htmlFor="name">
