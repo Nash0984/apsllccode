@@ -4,5 +4,6 @@ export const ALLOWED_ORIGINS = [
   "http://localhost:8788",
   "https://appliedpolicysystems.com",
   "https://www.appliedpolicysystems.com",
+  "https://apsllccode.pages.dev",
   "https://applied-policy-systems.pages.dev",
 ];
