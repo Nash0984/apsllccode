@@ -78,7 +78,7 @@ export default function Demos() {
 
         {activeCaseId && sessionLog.length > 0 && (
           <p>
-            <button type="button" className="usa-button usa-button--outline" onClick={() => setIsModalOpen(true)}>
+            <button type="button" className="usa-button usa-button--outline" onClick={() => { setIsModalOpen(true); }}>
               Download the session log
             </button>
           </p>
@@ -97,7 +97,7 @@ export default function Demos() {
         </section>
       ))}
 
-      <AuditDispatchModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <AuditDispatchModal isOpen={isModalOpen} onClose={() => { setIsModalOpen(false); }} />
     </>
   );
 }

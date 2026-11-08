@@ -97,9 +97,9 @@ export function Layout() {
                 <span>Applied Policy Systems</span>
               </Link>
             </Title>
-            <NavMenuButton onClick={() => setExpanded((open) => !open)} label="Menu" />
+            <NavMenuButton onClick={() => { setExpanded((open) => !open); }} label="Menu" />
           </div>
-          <PrimaryNav items={navItems} mobileExpanded={expanded} onToggleMobileNav={() => setExpanded(false)} />
+          <PrimaryNav items={navItems} mobileExpanded={expanded} onToggleMobileNav={() => { setExpanded(false); }} />
         </div>
       </Header>
 
