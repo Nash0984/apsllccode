@@ -39,7 +39,8 @@ const STRINGS = {
 function lookup(path: string): unknown {
   let node: unknown = STRINGS;
   for (const key of path.split(".")) {
-    if (!node || typeof node !== "object") return undefined;
+    // Only follow the object's own keys, so a path like "__proto__" never reaches the prototype.
+    if (!node || typeof node !== "object" || !Object.hasOwn(node, key)) return undefined;
     node = (node as Record<string, unknown>)[key];
   }
   return node;
