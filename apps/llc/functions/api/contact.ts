@@ -31,6 +31,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
         <p><strong>Message:</strong></p>
         <p style="white-space: pre-wrap;">${message}</p>
       </div>`.value,
+    text: `New inquiry\n\nName: ${name}\nEmail: ${email}\nOrganization: ${organization}\n\n${message}`,
   });
 
   if ("error" in result) {

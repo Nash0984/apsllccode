@@ -3,48 +3,43 @@ export interface EmailMessage {
   to: string;
   subject: string;
   html: string;
+  text?: string;
   replyTo?: string;
-  bcc?: string;
-  attachments?: { filename: string; content: string }[];
 }
 
-export type EmailResult = { ok: true; id?: string } | { ok: false; status: number; error: string };
+/** Cloudflare account and API token used for Cloudflare Email Sending. */
+export interface EmailConfig {
+  accountId?: string;
+  apiToken?: string;
+}
+
+export type EmailResult = { ok: true } | { ok: false; status: number; error: string };
 
 /**
- * Sends one email through the Resend HTTP API.
- * Uses fetch directly so it runs on the Cloudflare Workers runtime without Node APIs.
- * Returns status 503 when no API key is set and 502 when Resend rejects the message.
+ * Sends one email through the Cloudflare Email Sending REST API.
+ * Sends to a verified destination address in the account are free on every plan.
+ * Returns status 503 when the account or token is missing and 502 when Cloudflare rejects the message.
  */
-export async function sendEmail(apiKey: string | undefined, message: EmailMessage): Promise<EmailResult> {
-  if (!apiKey) {
+export async function sendEmail(config: EmailConfig, message: EmailMessage): Promise<EmailResult> {
+  if (!config.accountId || !config.apiToken) {
     return { ok: false, status: 503, error: "Email service is not configured" };
   }
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      from: message.from,
-      to: message.to,
-      subject: message.subject,
-      html: message.html,
-      reply_to: message.replyTo,
-      bcc: message.bcc,
-      attachments: message.attachments,
-    }),
-  });
-  if (!response.ok) {
-    const detail = await response.text().catch(() => "");
-    console.error("[resend] send failed", response.status, detail);
+  const response = await fetch(
+    `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(config.accountId)}/email/sending/send`,
+    {
+      method: "POST",
+      headers: { authorization: `Bearer ${config.apiToken}`, "content-type": "application/json" },
+      body: JSON.stringify(message),
+    },
+  );
+  const data = (await response.json().catch(() => ({}))) as {
+    success?: boolean;
+    errors?: unknown[];
+    result?: { permanent_bounces?: string[] };
+  };
+  if (!response.ok || !data.success || (data.result?.permanent_bounces?.length ?? 0) > 0) {
+    console.error("[email] send failed", response.status, JSON.stringify(data.errors ?? data.result ?? {}));
     return { ok: false, status: 502, error: "Email delivery failed" };
   }
-  const data = (await response.json().catch(() => ({}))) as { id?: string };
-  return { ok: true, id: data.id };
-}
-
-/** Base64-encodes UTF-8 text without Node's Buffer. */
-export function toBase64(text: string): string {
-  const bytes = new TextEncoder().encode(text);
-  let binary = "";
-  for (const b of bytes) binary += String.fromCharCode(b);
-  return btoa(binary);
+  return { ok: true };
 }

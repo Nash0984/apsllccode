@@ -2,6 +2,6 @@ name = "apsllccode"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-04-09"
 
-# Secrets (GEMINI_API_KEY, RESEND_API_KEY) are set in the Cloudflare dashboard,
+# Secrets (GEMINI_API_KEY, CF_EMAIL_API_TOKEN) are set in the Cloudflare dashboard,
 # under Pages > apsllccode > Settings > Variables and Secrets.
 # For local development, copy .dev.vars.example to .dev.vars.

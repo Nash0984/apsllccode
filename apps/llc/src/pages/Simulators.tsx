@@ -75,7 +75,7 @@ export default function Simulators() {
                 <Send size={24} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </div>
               <div className="text-left">
-                <span className="block text-[9px] font-black uppercase tracking-[0.3em] opacity-60 leading-none mb-1">Dispatch Audit</span>
+                <span className="block text-[9px] font-black uppercase tracking-[0.3em] opacity-60 leading-none mb-1">Download Audit</span>
                 <span className="block text-sm font-bold leading-none tracking-tight">SECURE DISPATCH ENGINE</span>
               </div>
             </button>

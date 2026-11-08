@@ -25,7 +25,7 @@ interface CaseContextType {
   isCaseBound: boolean;
   sessionLog: SessionEvent[];
   addEvent: (type: string, details: string, statute?: string) => void;
-  dispatchAuditTrail: (email: string) => Promise<void>;
+  dispatchAuditTrail: () => Promise<void>;
   performIntegrityCheck: () => Promise<void>;
   integrityReport: IntegrityReport | null;
   isAnalyzingIntegrity: boolean;
@@ -66,31 +66,28 @@ export function CaseProvider({ children }: { children: ReactNode }) {
     }
   }, [sessionLog]);
 
-  const dispatchAuditTrail = useCallback(async (email: string) => {
-    if (!activeCaseId || !email) return;
+  // Saves the session audit log as a JSON file in the visitor's browser. Nothing is sent to a server.
+  const dispatchAuditTrail = useCallback(async () => {
+    if (!activeCaseId) return;
 
     setIsDispatching(true);
-    const auditData = {
-      auditId: `APS-AUDIT-${Math.random().toString(36).substring(7).toUpperCase()}`,
-      exportDate: new Date().toISOString(),
-      caseId: activeCaseId,
-      authority: "Applied Policy Systems LLC | Forensic Logic Bureau",
-      events: sessionLog
-    };
-
     try {
-      const response = await fetch('/api/dispatch-audit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, auditData })
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to dispatch audit log via secure channel.');
-      }
-    } catch (error) {
-      console.error("Dispatch failure:", error);
-      throw error;
+      const auditData = {
+        auditId: `APS-AUDIT-${Math.random().toString(36).substring(7).toUpperCase()}`,
+        exportDate: new Date().toISOString(),
+        caseId: activeCaseId,
+        authority: "Applied Policy Systems LLC",
+        events: sessionLog
+      };
+      const blob = new Blob([JSON.stringify(auditData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `APS_AUDIT_LOG_${activeCaseId.replace(/[^A-Za-z0-9_-]/g, '')}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
     } finally {
       setIsDispatching(false);
     }

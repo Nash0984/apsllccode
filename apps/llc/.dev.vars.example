@@ -1,8 +1,13 @@
 # Copy to .dev.vars for local development with `npm run dev:api`.
-# In production, set these in Cloudflare Pages > Settings > Variables and Secrets.
+# In production, set these in Cloudflare Pages > apsllccode > Settings > Variables and Secrets.
 GEMINI_API_KEY=
 # GEMINI_MODEL=gemini-3.5-flash
-RESEND_API_KEY=
+
+# Contact form email, sent through Cloudflare Email Sending.
+CF_ACCOUNT_ID=1a0e5b56691129bb0ea23ba40e751048
+# Secret: Cloudflare API token with the Email Sending: Edit permission.
+CF_EMAIL_API_TOKEN=
+# Must be a verified destination address in the Cloudflare account.
 CONTACT_RECEIVER_EMAIL=graham@appliedpolicysystems.com
-# CONTACT_SENDER_EMAIL must use a domain verified in Resend.
+# Must use the domain onboarded under Email Service > Email Sending.
 # CONTACT_SENDER_EMAIL=Applied Policy Systems <noreply@appliedpolicysystems.com>

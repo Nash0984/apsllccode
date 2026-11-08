@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, ShieldCheck, X, Loader2, FileJson, ArrowRight } from 'lucide-react';
+import { ShieldCheck, X, Loader2, FileJson, Download } from 'lucide-react';
 import { useCase } from '../context/CaseContext';
 
 interface AuditDispatchModalProps {
@@ -10,26 +10,23 @@ interface AuditDispatchModalProps {
 
 export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps) {
   const { activeCaseId, dispatchAuditTrail, isDispatching } = useCase();
-  const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
 
     try {
       setStatus('idle');
-      await dispatchAuditTrail(email);
+      await dispatchAuditTrail();
       setStatus('success');
       setTimeout(() => {
         onClose();
         setStatus('idle');
-        setEmail('');
       }, 2500);
     } catch (err: any) {
       setStatus('error');
-      setErrorMessage(err.message || 'Transmission failed.');
+      setErrorMessage(err.message || 'The download failed.');
     }
   };
 
@@ -58,8 +55,8 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
                   <ShieldCheck className="text-brand-jade" size={24} />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">Dispatch Audit</h3>
-                  <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400">IMMUTABLE DISPATCH ENGINE</p>
+                  <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">Download Audit Log</h3>
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400">JSON FILE</p>
                 </div>
               </div>
               <button 
@@ -81,9 +78,9 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
                   <div className="w-16 h-16 bg-brand-jade/10 text-brand-jade rounded-full flex items-center justify-center mx-auto mb-4">
                     <ShieldCheck size={32} />
                   </div>
-                  <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Audit Transmission Complete</h4>
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Audit log downloaded</h4>
                   <p className="text-sm text-slate-500">
-                    Your forensic record was successfully dispatched to <span className="font-bold text-slate-700 dark:text-slate-300">{email}</span>.
+                    The file is in your browser's downloads folder.
                   </p>
                 </motion.div>
               ) : (
@@ -99,24 +96,6 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-4">
-                    <div>
-                      <label htmlFor="email" className="block text-xs font-black uppercase tracking-widest text-slate-400 mb-2 ml-1">
-                        Work Email Address
-                      </label>
-                      <div className="relative">
-                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                        <input
-                          id="email"
-                          type="email"
-                          required
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="name@agency.gov"
-                          className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl py-4 pl-12 pr-4 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-jade focus:border-brand-jade outline-none transition-all"
-                        />
-                      </div>
-                    </div>
-
                     {status === 'error' && (
                       <p className="text-xs text-red-500 bg-red-50 dark:bg-red-500/10 p-3 rounded-xl border border-red-100 dark:border-red-500/20">
                         {errorMessage}
@@ -131,12 +110,12 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
                       {isDispatching ? (
                         <>
                           <Loader2 className="animate-spin" size={18} />
-                          Dispatching...
+                          Preparing file...
                         </>
                       ) : (
                         <>
-                          Secure Dispatch
-                          <ArrowRight size={18} />
+                          Download JSON
+                          <Download size={18} />
                         </>
                       )}
                     </button>
@@ -148,7 +127,7 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
             <div className="p-6 bg-slate-50 dark:bg-slate-800/30 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-2">
               <ShieldCheck className="text-brand-jade opacity-50" size={12} />
               <span className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em]">
-                End-to-End Secure Forensic Channel
+                The file stays on your device
               </span>
             </div>
           </motion.div>
