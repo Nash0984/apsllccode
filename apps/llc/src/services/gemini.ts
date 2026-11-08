@@ -1,4 +1,3 @@
-import { STATE_RULES_ONTOLOGY } from "../config/ontology";
 import type { SessionEvent, IntegrityReport } from "../context/CaseContext";
 
 export interface FileData {
@@ -60,19 +59,36 @@ export async function getConversationalResponse(
   return data.reply;
 }
 
-export async function extractFormalLogic(statutoryText: string) {
-  const response = await fetch("/api/ai/extract-logic", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ statutoryText }),
-  });
+/** One in-flight or settled request per statutory text; a failed request is evicted so it can be retried. */
+export interface FormalLogicResult {
+  formalLogic: string;
+  jsonSchema: unknown;
+}
 
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.error || "Logic extraction failed");
-  }
+const formalLogicCache = new Map<string, Promise<FormalLogicResult>>();
 
-  return response.json();
+export function extractFormalLogic(statutoryText: string): Promise<FormalLogicResult> {
+  const cached = formalLogicCache.get(statutoryText);
+  if (cached) return cached;
+
+  const request = (async (): Promise<FormalLogicResult> => {
+    const response = await fetch("/api/ai/extract-logic", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ statutoryText }),
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.error || "Logic extraction failed");
+    }
+
+    return response.json();
+  })();
+
+  formalLogicCache.set(statutoryText, request);
+  request.catch(() => formalLogicCache.delete(statutoryText));
+  return request;
 }
 
 export async function analyzeAuditTrail(log: SessionEvent[]): Promise<IntegrityReport> {
