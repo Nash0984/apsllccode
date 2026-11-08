@@ -1,125 +1,139 @@
 import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
 import { Seo } from '../components/Seo';
+import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
+import { PROOF } from '../content/proof';
 
 export default function Home() {
   return (
     <>
       <Seo
-        description="Applied Policy Systems helps state agencies and the technology firms that serve them build SNAP, Medicaid and tax-credit rules into systems that match the law."
+        description="SNAP and Medicaid rules expertise for the teams building eligibility systems. Applied Policy Systems puts a former state benefits director beside your engineers."
         path="/"
       />
 
-      <section className="site-hero padding-y-8" aria-labelledby="hero-title">
+      <section className="site-hero" aria-labelledby="hero-title">
         <GridContainer>
           <div className="tablet-lg:grid-col-9">
-            <h1 id="hero-title" className="font-heading-2xl margin-top-0">
-              Benefits rules, built into systems correctly
+            <p className="site-eyebrow">For teams building eligibility systems</p>
+            <h1 id="hero-title" className="site-hero__title">
+              Get SNAP and Medicaid rules right the first time.
             </h1>
-            <p className="font-body-lg line-height-sans-5 measure-4">
-              Applied Policy Systems helps state agencies and the technology firms that serve them turn SNAP, Medicaid
-              and tax-credit rules into requirements, test cases and software that match the law.
+            <p className="site-hero__lede">
+              Applied Policy Systems puts a former state benefits director beside your engineers. Every requirement, test
+              and decision ties back to the rule it comes from, so your system matches the law that reviewers check.
             </p>
-            <div className="margin-top-4">
-              <Link className="usa-button usa-button--big" to="/contact">
+            <div className="site-hero__actions">
+              <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">
                 Talk about your project
               </Link>
-              <Link className="usa-button usa-button--outline usa-button--big" to="/services">
-                See the services
+              <Link className="usa-button usa-button--outline usa-button--inverse usa-button--big" to="/services">
+                See how we help
               </Link>
             </div>
           </div>
         </GridContainer>
       </section>
 
-      <section className="padding-y-6" aria-labelledby="services-title">
+      <section className="padding-y-8" aria-labelledby="services-title">
         <GridContainer>
-          <h2 id="services-title" className="font-heading-xl margin-top-0">
-            What we do
+          <p className="site-eyebrow site-eyebrow--dark">Services</p>
+          <h2 id="services-title" className="font-heading-xl margin-top-1">
+            Three ways we help
           </h2>
-          <ul className="usa-card-group">
+          <ul className="site-cards" aria-label="Services">
             {SERVICES.map((service) => (
-              <li key={service.id} className="usa-card tablet-lg:grid-col-4">
-                <div className="usa-card__container">
-                  <div className="usa-card__header">
-                    <h3 className="usa-card__heading">{service.title}</h3>
-                  </div>
-                  <div className="usa-card__body">
-                    <p>{service.summary}</p>
-                  </div>
-                  <div className="usa-card__footer">
-                    <Link className="usa-link" to={`/services#${service.id}`}>
-                      More about {service.short}
-                    </Link>
-                  </div>
-                </div>
+              <li key={service.id} className="site-card">
+                <ServiceIcon name={service.icon} />
+                <h3 className="font-heading-md margin-top-2 margin-bottom-1">{service.title}</h3>
+                <p className="margin-top-0">{service.summary}</p>
+                <Link className="usa-link text-bold" to={`/services#${service.id}`}>
+                  More about {service.short}
+                </Link>
               </li>
             ))}
           </ul>
         </GridContainer>
       </section>
 
-      <section className="bg-base-lightest padding-y-6" aria-labelledby="founder-title">
+      <section className="site-proof padding-y-8" aria-labelledby="proof-title">
         <GridContainer>
-          <div className="tablet-lg:grid-col-8">
-            <h2 id="founder-title" className="font-heading-xl margin-top-0">
-              Fifteen years inside benefits and tax programs
-            </h2>
-            <p className="font-body-md line-height-sans-5">
-              Applied Policy Systems was founded in 2026 by Graham O’Neill. He directed the Office of Benefits Access
-              at the Maryland Department of Human Services, ran Philadelphia’s You Earned It EITC campaign, and serves
-              on the IRS Electronic Tax Administration Advisory Committee.
-            </p>
-            <p className="font-body-md line-height-sans-5">
-              That work started at the intake desk, enrolling families in SNAP, Medicaid and health coverage at
-              Benefits Data Trust.
-            </p>
-            <Link className="usa-link" to="/about">
-              About the firm and its founder
-            </Link>
+          <p className="site-eyebrow site-eyebrow--dark">Track record</p>
+          <h2 id="proof-title" className="font-heading-xl margin-top-1">
+            Results from inside the programs
+          </h2>
+          <p className="measure-5 font-body-md">
+            Before founding the firm, Graham O’Neill spent 15 years running benefits and tax programs. These results come
+            from public reports.
+          </p>
+          <ul className="site-proof__list">
+            {PROOF.map((point) => (
+              <li key={point.figure} className="site-proof__item">
+                <p className="site-proof__figure">{point.figure}</p>
+                <p className="site-proof__label">{point.label}</p>
+                <p className="site-proof__context">{point.context}</p>
+                <a className="usa-link" href={point.source}>
+                  Source: {point.sourceLabel}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </GridContainer>
+      </section>
+
+      <section className="padding-y-8" aria-labelledby="process-title">
+        <GridContainer>
+          <div className="grid-row grid-gap-lg">
+            <div className="tablet-lg:grid-col-5">
+              <p className="site-eyebrow site-eyebrow--dark">How it works</p>
+              <h2 id="process-title" className="font-heading-xl margin-top-1">
+                From the rule to working software
+              </h2>
+              <p className="font-body-md">
+                We work from the law outward: the statute, the regulation, your policy manual, then your system. Nothing
+                gets built on a reading of the rule that nobody wrote down.
+              </p>
+            </div>
+            <div className="tablet-lg:grid-col-7">
+              <ol className="usa-process-list">
+                <li className="usa-process-list__item">
+                  <h3 className="usa-process-list__heading">Read the rules and the system together</h3>
+                  <p className="margin-top-05">
+                    We map how your system or vendor design applies each rule today, and where it drifts.
+                  </p>
+                </li>
+                <li className="usa-process-list__item">
+                  <h3 className="usa-process-list__heading">Write requirements and tests tied to the rule</h3>
+                  <p className="margin-top-05">
+                    Each requirement and test case cites its source, so policy staff and engineers check the same thing.
+                  </p>
+                </li>
+                <li className="usa-process-list__item">
+                  <h3 className="usa-process-list__heading">Check the build, case by case</h3>
+                  <p className="margin-top-05">We test what the engineers build until the results match the rules.</p>
+                </li>
+              </ol>
+            </div>
           </div>
         </GridContainer>
       </section>
 
-      <section className="padding-y-6" aria-labelledby="process-title">
+      <section className="site-cta padding-y-6" aria-labelledby="cta-title">
         <GridContainer>
-          <h2 id="process-title" className="font-heading-xl margin-top-0">
-            How an engagement works
-          </h2>
-          <ol className="usa-process-list">
-            <li className="usa-process-list__item">
-              <h3 className="usa-process-list__heading">Read the rules and the system together</h3>
-              <p className="margin-top-05">
-                We start from the statute, the regulation and your policy manual, then look at how your system or
-                vendor design applies them today.
-              </p>
-            </li>
-            <li className="usa-process-list__item">
-              <h3 className="usa-process-list__heading">Write requirements and tests tied to the rule</h3>
-              <p className="margin-top-05">
-                Each requirement and test case cites the rule it comes from, so anyone can check it against the law.
-              </p>
-            </li>
-            <li className="usa-process-list__item">
-              <h3 className="usa-process-list__heading">Check the build against those tests</h3>
-              <p className="margin-top-05">
-                We review what the engineers build, case by case, until the results match the rules.
-              </p>
-            </li>
-          </ol>
-        </GridContainer>
-      </section>
-
-      <section className="bg-primary-lighter padding-y-5" aria-labelledby="cta-title">
-        <GridContainer>
-          <h2 id="cta-title" className="font-heading-lg margin-top-0">
-            Working on SNAP, Medicaid or tax-credit eligibility?
-          </h2>
-          <p className="measure-4">Tell us about the program, the system and the deadline.</p>
-          <Link className="usa-button" to="/contact">
-            Contact us
-          </Link>
+          <div className="grid-row grid-gap flex-align-center">
+            <div className="tablet-lg:grid-col-8">
+              <h2 id="cta-title" className="font-heading-lg margin-0">
+                Building or fixing an eligibility system?
+              </h2>
+              <p className="margin-bottom-0">Tell us the program, the system and the deadline. We will say plainly whether we can help.</p>
+            </div>
+            <div className="tablet-lg:grid-col-4 tablet-lg:text-right margin-top-2 tablet-lg:margin-top-0">
+              <Link className="usa-button usa-button--big" to="/contact">
+                Contact us
+              </Link>
+            </div>
+          </div>
         </GridContainer>
       </section>
     </>

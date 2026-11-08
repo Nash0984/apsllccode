@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
-import '@trussworks/react-uswds/lib/uswds.css';
+import './styles/uswds-theme.scss';
 import '@trussworks/react-uswds/lib/index.css';
 import './index.css';
 import { ToastProvider } from './context/ToastContext';

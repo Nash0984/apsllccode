@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { GridContainer, Header, NavMenuButton, PrimaryNav, Title } from '@trussworks/react-uswds';
+import { BrandMark } from './BrandMark';
 
 export const NAV_ITEMS = [
   { to: '/services', label: 'Services' },
@@ -91,8 +92,9 @@ export function Layout() {
         <div className="usa-nav-container">
           <div className="usa-navbar">
             <Title>
-              <Link to="/" title="Applied Policy Systems home">
-                Applied Policy Systems
+              <Link to="/" title="Applied Policy Systems home" className="site-brand">
+                <BrandMark />
+                <span>Applied Policy Systems</span>
               </Link>
             </Title>
             <NavMenuButton onClick={() => setExpanded((open) => !open)} label="Menu" />

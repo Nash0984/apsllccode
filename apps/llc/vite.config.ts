@@ -8,6 +8,17 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),
+      // USWDS fonts and images, referenced from the Sass theme.
+      '@uswds-dist': path.resolve(__dirname, '../../node_modules/@uswds/uswds/dist'),
+    },
+  },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        loadPaths: [path.resolve(__dirname, '../../node_modules/@uswds/uswds/packages')],
+        quietDeps: true,
+        silenceDeprecations: ['mixed-decls', 'global-builtin', 'import'],
+      },
     },
   },
   server: {
