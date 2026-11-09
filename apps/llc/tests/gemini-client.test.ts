@@ -176,3 +176,15 @@ test("analyzeAuditTrail", async (t) => {
     await assert.rejects(analyzeAuditTrail([]), { message: "Audit analysis failed" });
   });
 });
+
+test("error bodies that are not JSON", async (t) => {
+  t.afterEach(() => {
+    globalThis.fetch = originalFetch;
+  });
+
+  await t.test("evaluateDocument and analyzeAuditTrail fall back to their default messages", async () => {
+    stubFetch(() => new Response("<html>502</html>", { status: 502 }));
+    await assert.rejects(evaluateDocument({ mimeType: "image/png", data: "x" }, "p"), { message: "Evaluation failed" });
+    await assert.rejects(analyzeAuditTrail([]), { message: "Audit analysis failed" });
+  });
+});

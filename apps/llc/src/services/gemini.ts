@@ -17,7 +17,7 @@ export async function evaluateDocument(
   });
 
   if (!response.ok) {
-    const error = await response.json();
+    const error = await response.json().catch(() => ({}));
     throw new Error(error.error || "Evaluation failed");
   }
 
@@ -118,7 +118,7 @@ export async function analyzeAuditTrail(log: SessionEvent[]): Promise<IntegrityR
   });
 
   if (!response.ok) {
-    const error = await response.json();
+    const error = await response.json().catch(() => ({}));
     throw new Error(error.error || "Audit analysis failed");
   }
 

@@ -76,7 +76,7 @@ const jsonEndpoints = [
   {
     name: "analyze-audit",
     mod: analyzeAudit,
-    valid: { log: [{ type: "query" }] },
+    valid: { log: [{ timestamp: "2026-11-09T12:00:00Z", type: "Policy Query", details: "Inquiry" }] },
     output: { hasConflicts: false, conflicts: [] },
     error: "Audit analysis failed",
   },
