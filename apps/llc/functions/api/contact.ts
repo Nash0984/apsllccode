@@ -2,12 +2,13 @@ import { z } from "zod";
 import { sendSiteEmail } from "../../server/mail.ts";
 import { html, json, parseBody } from "@aps/shared/http";
 import type { PagesContext } from "../../server/env.ts";
+import { CONTACT_LIMITS } from "../../server/contactLimits.ts";
 
 const RequestSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(200),
-  email: z.string().trim().email("Invalid email format").max(320),
-  organization: z.string().trim().min(1, "Organization is required").max(200),
-  message: z.string().trim().min(1, "Message is required").max(10000),
+  name: z.string().trim().min(1, "Name is required").max(CONTACT_LIMITS.name),
+  email: z.string().trim().email("Invalid email format").max(CONTACT_LIMITS.email),
+  organization: z.string().trim().min(1, "Organization is required").max(CONTACT_LIMITS.organization),
+  message: z.string().trim().min(1, "Message is required").max(CONTACT_LIMITS.message),
 });
 
 /** POST /api/contact: emails a contact form submission to the site owner. */

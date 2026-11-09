@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert";
 import { onRequestPost } from "../../functions/api/contact.ts";
 import { post } from "../helpers.ts";
+import { CONTACT_LIMITS, topicPrefix } from "../../server/contactLimits.ts";
 
 const valid = { name: "Ana", email: "ana@example.gov", organization: "DHS", message: "Hello" };
 
@@ -71,5 +72,15 @@ test("POST /api/contact", async (t) => {
     const m = mailer(() => { throw new Error("unreachable"); });
     const res = await quietly(() => onRequestPost({ request: post("/api/contact", valid), env: { MAILER: m.binding } }));
     assert.strictEqual(res.status, 502);
+  });
+
+  await t.test("accepts a message at the shared limit and rejects one character more", async () => {
+    const prefix = topicPrefix("Something else");
+    const atLimit = prefix + "a".repeat(CONTACT_LIMITS.message - prefix.length);
+    const m = mailer(() => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    const ok = await onRequestPost({ request: post("/api/contact", { ...valid, message: atLimit }), env: { MAILER: m.binding } });
+    assert.strictEqual(ok.status, 200);
+    const over = await onRequestPost({ request: post("/api/contact", { ...valid, message: `${atLimit}a` }), env: {} });
+    assert.strictEqual(over.status, 400);
   });
 });
