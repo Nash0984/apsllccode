@@ -4,6 +4,7 @@ import { useCase } from '../context/CaseContext';
 import { extractFormalLogic } from '../services/gemini';
 import { useToast } from '../context/ToastContext';
 import { CaseNote } from './CaseNote';
+import { useStrings } from '../content/strings';
 
 interface ExecutionResult {
   query: string;
@@ -21,6 +22,7 @@ const EXAMPLE_RULE =
   'Participation in the SNAP program shall be limited to those households whose income is determined to be a substantial limiting factor. Gross income must not exceed 130 percent of the poverty line.';
 
 export function ExtractionEngine() {
+  const { t } = useStrings();
   const { showToast } = useToast();
   const { activeCaseId, addEvent } = useCase();
   const [input, setInput] = useState('');
@@ -67,12 +69,12 @@ export function ExtractionEngine() {
     <div className="demo-widget">
       <CaseNote />
 
-      <h3 className="font-heading-md margin-top-0 margin-bottom-05">AI rule drafting</h3>
-      <p className="margin-top-0">Enterprise rules extraction engine. Source: ontology.ts</p>
+      <h3 className="font-heading-md margin-top-0 margin-bottom-05">Draft logic from a rule</h3>
+      <p className="margin-top-0">An AI model writes the draft. A person must check it before anyone uses it.</p>
 
       <form className="usa-form maxw-full" onSubmit={onFormSubmit}>
         <label className="usa-label" htmlFor="logic-pipeline">
-          Rule area
+          Rule
         </label>
         <select
           className="usa-select maxw-full"
@@ -91,7 +93,7 @@ export function ExtractionEngine() {
         </select>
 
         <label className="usa-label" htmlFor="logic-input">
-          Rule text
+          Paste the rule text
         </label>
         <span className="usa-hint" id="logic-input-hint">
           The tool drafts the rule as solver code (SMT-LIB2) and a JSON schema. AI writes the draft. No solver checks it.
@@ -115,7 +117,7 @@ export function ExtractionEngine() {
           <strong>Example:</strong> “{EXAMPLE_RULE}”
         </p>
         <button className="usa-button" type="submit" disabled={!input.trim() || isProcessing || !activeCaseId}>
-          Convert the rule to logic
+          Draft the logic
         </button>
       </form>
 
@@ -125,21 +127,21 @@ export function ExtractionEngine() {
         {executionResult && (
           <section className="margin-top-4" aria-labelledby="logic-results-title">
             <h3 id="logic-results-title" className="font-heading-md margin-bottom-05">
-              Draft ready
+              {t('simulators.aiDraft')}
             </h3>
             <p className="margin-top-0 text-base-dark">
-              Target authority: {activePipeline.statute}. Took {executionResult.executionTime}.
+              Rule: {activePipeline.statute}. Took {executionResult.executionTime}.
             </p>
             <h4 className="font-heading-sm margin-bottom-05">Rule text you entered</h4>
             <blockquote className="demo-example margin-0">{executionResult.query}</blockquote>
 
             <div className="grid-row grid-gap">
               <div className="desktop:grid-col-6">
-                <h4 className="font-heading-sm margin-bottom-05">Draft rule logic (not checked by a solver)</h4>
+                <h4 className="font-heading-sm margin-bottom-05">Draft logic in SMT-LIB2 (no solver has checked it)</h4>
                 <pre className="demo-code">{executionResult.formalLogic}</pre>
               </div>
               <div className="desktop:grid-col-6">
-                <h4 className="font-heading-sm margin-bottom-05">Generated system schema</h4>
+                <h4 className="font-heading-sm margin-bottom-05">Draft rule definition in JSON</h4>
                 <pre className="demo-code">{executionResult.jsonSchema}</pre>
               </div>
             </div>

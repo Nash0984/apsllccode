@@ -6,6 +6,7 @@ import { useCase } from '../context/CaseContext';
 import { UNIFIED_VERIFICATION_ONTOLOGY, ExtractedField } from '../config/ontology';
 import { trackInteraction } from '../services/analytics';
 import { CaseNote } from './CaseNote';
+import { useStrings } from '../content/strings';
 
 type Persona = 'client' | 'worker';
 
@@ -22,6 +23,7 @@ const MAX_FILE_MB = 5;
 const MAX_FILE_BYTES = MAX_FILE_MB * BYTES_PER_MB;
 
 export function Sandbox() {
+  const { t } = useStrings();
   const { showToast } = useToast();
   const { activeCaseId, addEvent } = useCase();
   const [persona, setPersona] = useState<Persona>('worker');
@@ -189,6 +191,7 @@ export function Sandbox() {
             <h3 id="sandbox-results-title" className="font-heading-md margin-bottom-1">
               Results for {label(activeProtocol)}
             </h3>
+            <p className="text-bold margin-top-0">{t('simulators.aiDraft')}</p>
             <ul className="usa-card-group">
               {extractedVariables.map((variable, idx) => {
                 const isPrimary = variable.statutorySufficiency >= 1.0;

@@ -42,11 +42,11 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
             <div className="usa-modal__content">
               <div className="usa-modal__main">
                 <h2 className="usa-modal__heading" id="audit-modal-title">
-                  Download audit log
+                  Download the session log
                 </h2>
                 {status === 'success' ? (
                   <div className="usa-prose" aria-live="polite">
-                    <p>Audit log downloaded. The file is in your browser’s downloads folder.</p>
+                    <p>Done. The file is in your browser’s downloads folder.</p>
                   </div>
                 ) : (
                   <form onSubmit={(e) => { void handleSubmit(e); }}>
@@ -67,7 +67,7 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
                       <ul className="usa-button-group">
                         <li className="usa-button-group__item">
                           <button type="submit" className="usa-button" disabled={isDispatching}>
-                            {isDispatching ? 'Preparing file…' : 'Download JSON'}
+                            {isDispatching ? 'Preparing file…' : 'Download the file'}
                           </button>
                         </li>
                         <li className="usa-button-group__item">

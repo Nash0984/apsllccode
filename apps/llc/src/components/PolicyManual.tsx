@@ -79,6 +79,7 @@ export function PolicyManual() {
             </h4>
           </div>
           <div className="usa-card__body">
+            <p className="text-bold">{t('simulators.aiDraft')}</p>
             <h5 className="font-heading-xs margin-bottom-05">{t('simulators.policyManual.chat.statutoryAuthority')}</h5>
             <p className="margin-top-0">{node.statute}</p>
             <h5 className="font-heading-xs margin-bottom-05">{t('simulators.policyManual.chat.policyParameters')}</h5>
@@ -104,8 +105,7 @@ export function PolicyManual() {
 
       {activeCaseId && (
         <p className="text-base-dark">
-          {t('simulators.policyManual.chat.activeCase')}: <strong>{activeCaseId}</strong>.{' '}
-          Tier-1 deterministic logic engine. Zero-probabilistic output.
+          {t('simulators.policyManual.chat.activeCase')}: <strong>{activeCaseId}</strong>. Answers come from an AI model.
         </p>
       )}
 
