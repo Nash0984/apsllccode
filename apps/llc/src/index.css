@@ -242,7 +242,7 @@
   font-size: 1rem;
 }
 
-@media (max-width: 63.99em) {
+@media (width < 64em) {
   .usa-nav__primary .usa-nav__link {
     display: flex;
     align-items: center;
