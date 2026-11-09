@@ -1,13 +1,10 @@
 /*
  * The site's look comes from the U.S. Web Design System (imported in main.tsx).
- * Tailwind utilities remain only for the three demo components. Its base reset
+ * Tailwind utilities remain only for the toast messages. Its base reset
  * (preflight) is left out so it cannot override USWDS styles.
  */
 @import "tailwindcss/theme" layer(theme);
 @import "tailwindcss/utilities" layer(utilities);
-
-/* USWDS has no dark theme, so the demos stay light: dark: classes apply only under a .dark class, which is never set. */
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-brand-jade: #00687d;
@@ -19,7 +16,58 @@
 /* Keep the demo panels from overflowing narrow screens. */
 .demo-panel {
   max-width: 100%;
+}
+
+/* One demo: a white panel with a light border, built on USWDS spacing. */
+.demo-widget {
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #dfe1e2;
+  border-radius: 0.5rem;
+}
+
+/* Policy question history. */
+.demo-chat {
+  max-height: 32rem;
+  margin-top: 1rem;
+  overflow-y: auto;
+}
+
+.demo-chat__entry {
+  margin-bottom: 1.5rem;
+}
+
+.demo-chat__role {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.demo-chat__question {
+  margin: 0;
+  padding: 1rem;
+  background: #e7f6f8;
+  border-left: 4px solid #00687d;
+}
+
+/* Example and echoed rule text. */
+.demo-example {
+  padding: 1rem;
+  background: #f0f0f0;
+  border-left: 4px solid #a9aeb1;
+}
+
+/* Model output: dark code block, 16px text, scrolls sideways on phones. */
+.demo-code {
+  max-width: 100%;
+  margin: 0;
+  padding: 1rem;
   overflow-x: auto;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #fff;
+  background: #1b1b1b;
+  border-radius: 0.25rem;
+  white-space: pre;
 }
 
 

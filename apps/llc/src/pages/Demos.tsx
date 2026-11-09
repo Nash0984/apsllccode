@@ -1,11 +1,16 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { GridContainer } from '@trussworks/react-uswds';
 import { Seo } from '../components/Seo';
 import { Sandbox } from '../components/Sandbox';
 import { PolicyManual } from '../components/PolicyManual';
 import { ExtractionEngine } from '../components/ExtractionEngine';
 import { AuditDispatchModal } from '../components/AuditDispatchModal';
+import { CASE_FIELD_ID } from '../components/CaseNote';
 import { useCase } from '../context/CaseContext';
+import { useStrings } from '../content/strings';
+
+/** A case ID needs at least this many characters after trimming. */
+const MIN_CASE_ID_LENGTH = 5;
 
 const DEMOS = [
   {
@@ -45,6 +50,66 @@ function DemoNotice() {
   );
 }
 
+/** One labelled case ID field shared by the 3 demos. The ID is stored in CaseContext. */
+function CaseIdField() {
+  const { t } = useStrings();
+  const { activeCaseId, setActiveCaseId } = useCase();
+  const [value, setValue] = useState(activeCaseId ?? '');
+  const [showError, setShowError] = useState(false);
+  const errorId = `${CASE_FIELD_ID}-error`;
+  const hintId = `${CASE_FIELD_ID}-hint`;
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const id = value.trim();
+    if (id.length < MIN_CASE_ID_LENGTH) {
+      setShowError(true);
+      return;
+    }
+    setShowError(false);
+    setActiveCaseId(id.toUpperCase());
+  };
+
+  return (
+    <form className="usa-form margin-y-4" onSubmit={onSubmit} noValidate>
+      <div className={`usa-form-group${showError ? ' usa-form-group--error' : ''}`}>
+        <label className={`usa-label${showError ? ' usa-label--error' : ''}`} htmlFor={CASE_FIELD_ID}>
+          {t('simulators.caseField.label')}
+        </label>
+        <span className="usa-hint" id={hintId}>
+          {t('simulators.caseField.hint')}
+        </span>
+        {showError && (
+          <span className="usa-error-message" id={errorId} role="alert">
+            {t('simulators.caseField.error')}
+          </span>
+        )}
+        <input
+          className={`usa-input${showError ? ' usa-input--error' : ''}`}
+          id={CASE_FIELD_ID}
+          name="caseId"
+          type="text"
+          autoComplete="off"
+          value={value}
+          aria-describedby={showError ? `${hintId} ${errorId}` : hintId}
+          aria-invalid={showError}
+          onChange={(e) => { setValue(e.target.value); }}
+        />
+      </div>
+      <button className="usa-button" type="submit">
+        {t('simulators.caseField.button')}
+      </button>
+      <p aria-live="polite" className="margin-bottom-0">
+        {activeCaseId && (
+          <>
+            {t('simulators.caseField.active')} <strong>{activeCaseId}</strong>.
+          </>
+        )}
+      </p>
+    </form>
+  );
+}
+
 export default function Demos() {
   const { activeCaseId, sessionLog } = useCase();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -63,6 +128,8 @@ export default function Demos() {
         </p>
 
         <DemoNotice />
+
+        <CaseIdField />
 
         <nav aria-label="Demos on this page">
           <ul className="usa-list">

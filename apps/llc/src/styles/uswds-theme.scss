@@ -35,3 +35,14 @@
 );
 
 @forward "uswds";
+
+// Touch targets: buttons, text inputs and selects are at least 44px tall (WCAG 2.2, 2.5.5 target size).
+// USWDS 3 draws them at about 40px.
+.usa-button {
+  min-height: 2.75rem;
+}
+
+.usa-input,
+.usa-select {
+  height: 2.75rem;
+}

@@ -4,16 +4,22 @@
  */
 const STRINGS = {
   "simulators": {
+    "caseField": {
+      "label": "Sample case ID",
+      "hint": "Make up an ID, such as TX-9942. It groups what you do in the 3 demos into one session log.",
+      "button": "Use this case ID",
+      "error": "Enter at least 5 letters or numbers.",
+      "active": "The demos are using case"
+    },
+    "caseNote": {
+      "before": "To use this demo,",
+      "link": "enter a sample case ID",
+      "after": "at the top of the page."
+    },
     "policyManual": {
       "header": {
         "title": "Policy & Determination Assistant",
         "subtitle": "Authoritative Case Querying & Legal Citations"
-      },
-      "bindCase": {
-        "title": "Bind & Query Case",
-        "description": "Securely link a Case ID to retrieve deterministic, statute-backed answers with legal citations.",
-        "placeholder": "Enter Case ID (e.g., TX-9942)",
-        "button": "Bind Case & Authorize"
       },
       "processing": {
         "analyzing": "Analyzing Request...",

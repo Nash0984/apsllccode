@@ -68,10 +68,10 @@ const ToastItem: React.FC<{ toast: Toast; onRemove: (id: string) => void }> = ({
   };
 
   const bgColors = {
-    success: 'bg-white dark:bg-slate-900 border-emerald-500/20',
-    error: 'bg-white dark:bg-slate-900 border-rose-500/20',
-    info: 'bg-white dark:bg-slate-900 border-sky-500/20',
-    warning: 'bg-white dark:bg-slate-900 border-amber-500/20',
+    success: 'bg-white border-emerald-500/20',
+    error: 'bg-white border-rose-500/20',
+    info: 'bg-white border-sky-500/20',
+    warning: 'bg-white border-amber-500/20',
   };
 
   return (
@@ -84,13 +84,13 @@ const ToastItem: React.FC<{ toast: Toast; onRemove: (id: string) => void }> = ({
     >
       <div className="shrink-0">{icons[toast.type]}</div>
       <div className="flex-1">
-        <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
+        <p className="text-sm font-medium text-slate-800">
           {toast.message}
         </p>
       </div>
       <button
         onClick={() => onRemove(toast.id)}
-        className="shrink-0 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+        className="shrink-0 p-1 text-slate-400 hover:text-slate-600 transition-colors"
         aria-label="Close notification"
       >
         <X size={16} />
