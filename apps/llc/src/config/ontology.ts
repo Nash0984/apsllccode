@@ -38,33 +38,33 @@ export const UNIFIED_VERIFICATION_ONTOLOGY: VerificationDomain[] = [
     workerCategory: "1.0 Demographics & Identity",
     clientCategory: "Personal Information",
     protocols: [
-      { id: 'id-citizenship', workerLabel: '1.1 Identity & Citizenship (6 CFR Part 37)', clientLabel: 'ID or Citizenship Documents', statutoryDetail: 'Governed by the REAL ID Act (6 CFR Part 37), requiring state-issued IDs to meet specific security standards for federal recognition. SNAP/Medicaid rules (7 CFR 273.2) further mandate verification of identity for all applicants.' },
-      { id: 'residency', workerLabel: '1.2 Residency Verification (42 CFR 435.403)', clientLabel: 'Proof of Address', statutoryDetail: '42 CFR 435.403 defines state residence for Medicaid. For SNAP, 7 CFR 273.2(f)(1)(vi) requires verification of residency, typically through documents showing the intent to remain in the state.' }
+      { id: 'id-citizenship', workerLabel: '1.1 Identity and Citizenship, 6 CFR Part 37', clientLabel: 'ID or Citizenship Documents', statutoryDetail: 'The REAL ID Act, 6 CFR Part 37, sets the security standards a state-issued ID must meet for federal use. SNAP and Medicaid rules at 7 CFR 273.2 require the agency to verify the identity of every applicant.' },
+      { id: 'residency', workerLabel: '1.2 Residency Verification, 42 CFR 435.403', clientLabel: 'Proof of Address', statutoryDetail: '42 CFR 435.403 defines state residence for Medicaid. For SNAP, 7 CFR 273.2(f)(1)(vi) requires verification of residency, typically through documents showing the intent to remain in the state.' }
     ]
   },
   {
     workerCategory: "2.0 Financial Means Testing",
     clientCategory: "Income & Assets",
     protocols: [
-      { id: 'earned-income', workerLabel: '2.1 Earned Income (7 CFR 273.9 / 42 CFR 435.603)', clientLabel: 'Pay Stubs or Proof of Income', statutoryDetail: '7 CFR 273.9 defines countable earned income for SNAP. 42 CFR 435.603 establishes the Modified Adjusted Gross Income (MAGI) methodology for Medicaid eligibility.' },
-      { id: 'unearned-income', workerLabel: '2.2 Unearned Income (7 CFR 273.9(c))', clientLabel: 'Unemployment or SSI Letters', statutoryDetail: 'Covers income not derived from employment, such as Social Security, Unemployment Insurance, and Child Support. 7 CFR 273.9(c) lists specific exclusions and inclusions.' },
-      { id: 'asset-verification', workerLabel: '2.3 Resource & Asset Test (7 CFR 273.8)', clientLabel: 'Bank Statements', statutoryDetail: '7 CFR 273.8 sets the resource limits for SNAP households. While many states have implemented Broad-Based Categorical Eligibility (BBCE) to waive asset tests, it remains a federal requirement for certain populations.' }
+      { id: 'earned-income', workerLabel: '2.1 Earned Income, 7 CFR 273.9 and 42 CFR 435.603', clientLabel: 'Pay Stubs or Proof of Income', statutoryDetail: '7 CFR 273.9 defines countable earned income for SNAP. 42 CFR 435.603 establishes the Modified Adjusted Gross Income, or MAGI, method for Medicaid eligibility.' },
+      { id: 'unearned-income', workerLabel: '2.2 Unearned Income, 7 CFR 273.9(c)', clientLabel: 'Unemployment or SSI Letters', statutoryDetail: 'Covers income not derived from employment, such as Social Security, Unemployment Insurance, and Child Support. 7 CFR 273.9(c) lists specific exclusions and inclusions.' },
+      { id: 'asset-verification', workerLabel: '2.3 Resource and Asset Test, 7 CFR 273.8', clientLabel: 'Bank Statements', statutoryDetail: '7 CFR 273.8 sets the resource limits for SNAP households. While many states have implemented Broad-Based Categorical Eligibility to waive asset tests, it remains a federal requirement for certain populations.' }
     ]
   },
   {
     workerCategory: "3.0 Statutory Compliance",
     clientCategory: "Work & Medical Info",
     protocols: [
-      { id: 'abawd-work', workerLabel: '3.1 Work Compliance Logs (7 CFR 273.24)', clientLabel: 'Work Hours Log', statutoryDetail: '7 CFR 273.24 outlines the time limit and work requirements for Able-Bodied Adults Without Dependents (ABAWDs), requiring 80 hours of work or qualifying activity per month.' },
-      { id: 'medical-exemption', workerLabel: '3.2 Medical Exemption (42 CFR 435.541)', clientLabel: 'Medical Exemption Form', statutoryDetail: '42 CFR 435.541 provides the framework for state agencies to determine disability status for Medicaid eligibility when not already established by the Social Security Administration.' }
+      { id: 'abawd-work', workerLabel: '3.1 Work Compliance Logs, 7 CFR 273.24', clientLabel: 'Work Hours Log', statutoryDetail: '7 CFR 273.24 outlines the time limit and work requirements for Able-Bodied Adults Without Dependents, or ABAWDs, requiring 80 hours of work or qualifying activity per month.' },
+      { id: 'medical-exemption', workerLabel: '3.2 Medical Exemption, 42 CFR 435.541', clientLabel: 'Medical Exemption Form', statutoryDetail: '42 CFR 435.541 provides the framework for state agencies to determine disability status for Medicaid eligibility when not already established by the Social Security Administration.' }
     ]
   },
   {
     workerCategory: "4.0 Deductions & Expenses",
     clientCategory: "Household Expenses",
     protocols: [
-      { id: 'shelter-utility', workerLabel: '4.1 Shelter/Utility Costs (7 CFR 273.9(d))', clientLabel: 'Utility Bills or Rent Receipts', statutoryDetail: '7 CFR 273.9(d)(6) allows for deductions of excess shelter costs and standard utility allowances (SUA) to determine net income for SNAP eligibility.' },
-      { id: 'dependent-care', workerLabel: '4.2 Dependent Care (7 CFR 273.9(d))', clientLabel: 'Child Care Expenses', statutoryDetail: '7 CFR 273.9(d)(4) allows a deduction for payments for the actual costs for the care of children or other dependents when necessary for a household member to accept or continue employment.' }
+      { id: 'shelter-utility', workerLabel: '4.1 Shelter and Utility Costs, 7 CFR 273.9(d)', clientLabel: 'Utility Bills or Rent Receipts', statutoryDetail: '7 CFR 273.9(d)(6) allows for deductions of excess shelter costs and standard utility allowances to determine net income for SNAP eligibility.' },
+      { id: 'dependent-care', workerLabel: '4.2 Dependent Care, 7 CFR 273.9(d)', clientLabel: 'Child Care Expenses', statutoryDetail: '7 CFR 273.9(d)(4) allows a deduction for payments for the actual costs for the care of children or other dependents when necessary for a household member to accept or continue employment.' }
     ]
   }
 ];
@@ -158,7 +158,7 @@ export const STATE_RULES_ONTOLOGY: Record<string, StateRuleNode> = {
   "SNAP-DED-01": {
     ruleId: "SNAP-DED-01",
     statute: "7 CFR 273.9(d)(6)(iii)",
-    explanation: "Households that incur heating or cooling costs separate from their rent are entitled to the Standard Utility Allowance (SUA).",
+    explanation: "Households that incur heating or cooling costs separate from their rent are entitled to the Standard Utility Allowance.",
     procedure: [
       "Verify the household is billed for heating or cooling costs.",
       "If verified, apply the state-specific SUA multiplier to the shelter deduction calculation.",

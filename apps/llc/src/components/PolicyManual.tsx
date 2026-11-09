@@ -37,15 +37,24 @@ export function PolicyManual() {
     setChatHistory((prev) => [...prev, { role: 'user', content: userMessage }]);
     setProcessingPhase(t('simulators.policyManual.processing.analyzing'));
 
-    setTimeout(() => { setProcessingPhase(t('simulators.policyManual.processing.querying')); }, PHASE_QUERYING_MS);
-    setTimeout(() => { setProcessingPhase(t('simulators.policyManual.processing.verifying')); }, PHASE_VERIFYING_MS);
+    // The phase labels only advance while the request runs; a fast reply or an error clears them.
+    const timers = [
+      setTimeout(() => { setProcessingPhase(t('simulators.policyManual.processing.querying')); }, PHASE_QUERYING_MS),
+      setTimeout(() => { setProcessingPhase(t('simulators.policyManual.processing.verifying')); }, PHASE_VERIFYING_MS),
+    ];
 
-    const result = (await routePolicyQuery(userMessage)) as RouteResult;
+    let result: RouteResult = { message: 'UNKNOWN' };
+    try {
+      result = (await routePolicyQuery(userMessage)) as RouteResult;
+    } catch {
+      // A network error reads as no matching rule, so the visitor can ask again.
+    } finally {
+      timers.forEach(clearTimeout);
+      setProcessingPhase('');
+    }
 
     const node = result.message !== 'UNKNOWN' ? STATE_RULES_ONTOLOGY[result.message] : null;
     addEvent('Policy Query', `Inquiry: "${userMessage}" | Result: ${result.message}`, node?.statute);
-
-    setProcessingPhase('');
     setChatHistory((prev) => [...prev, { role: 'system', content: result }]);
   };
 

@@ -13,6 +13,10 @@ test("html tagged template", async (t) => {
     assert.strictEqual(html`<p>${inner}${new SafeHtml("<br>")}</p>`.value, "<p><em>&lt;x&gt;</em><br></p>");
   });
 
+  await t.test("turns SafeHtml back into its HTML text", () => {
+    assert.strictEqual(`${html`<b>${"&"}</b>`}`, "<b>&amp;</b>");
+  });
+
   await t.test("renders null and undefined as empty and numbers as text", () => {
     assert.strictEqual(html`${null}|${undefined}|${3}`.value, "||3");
   });

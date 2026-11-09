@@ -21,7 +21,8 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
 
   const result = await sendSiteEmail(env, {
     replyTo: email,
-    subject: `New inquiry: ${organization} - ${name}`.slice(0, 200),
+    // Line breaks in a subject could add mail headers, so they become spaces.
+    subject: `New inquiry: ${organization} - ${name}`.replace(/[\r\n]+/g, " ").slice(0, 200),
     html: html`
       <div style="font-family: sans-serif; padding: 20px; color: #1b1b1b;">
         <h2>New contact form submission</h2>

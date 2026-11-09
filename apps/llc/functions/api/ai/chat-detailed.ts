@@ -5,7 +5,7 @@ import type { PagesContext } from "../../../server/env.ts";
 
 const TurnSchema = z.object({
   role: z.enum(["user", "model"]),
-  parts: z.array(z.object({ text: z.string() })).min(1),
+  parts: z.array(z.object({ text: z.string().max(20000) })).min(1).max(10),
 });
 
 const RequestSchema = z.object({

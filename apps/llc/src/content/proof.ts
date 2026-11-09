@@ -34,7 +34,7 @@ export const PROOF: ProofPoint[] = [
     label: 'in federal refunds in one Philadelphia tax season',
     context:
       'City of Philadelphia, tax year 2017. Graham ran the You Earned It Philly EITC campaign: 26,000+ returns at 20 City sites.',
-    sourceLabel: 'City of Philadelphia EITC report (PDF)',
+    sourceLabel: 'City of Philadelphia EITC report, PDF',
     source: 'https://www.phila.gov/media/20181128100255/2018-EITC-implementation-report.pdf',
   },
 ];

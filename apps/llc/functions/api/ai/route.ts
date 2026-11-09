@@ -7,7 +7,7 @@ import type { PagesContext } from "../../../server/env.ts";
 
 const RequestSchema = z.object({
   userMessage: z.string().min(1).max(4000),
-  availableNodes: z.string().optional(),
+  availableNodes: z.string().max(4000).optional(),
 });
 
 const ResponseSchema = {

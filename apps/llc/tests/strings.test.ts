@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { t } from "../src/content/strings.ts";
+import { t, useStrings } from "../src/content/strings.ts";
 
 test("demo string lookup", async (s) => {
   await s.test("returns the string for a known path", () => {
@@ -10,6 +10,10 @@ test("demo string lookup", async (s) => {
 
   await s.test("returns the path for an unknown key", () => {
     assert.strictEqual(t("simulators.nope.missing"), "simulators.nope.missing");
+  });
+
+  await s.test("useStrings returns the same lookup", () => {
+    assert.strictEqual(useStrings().t, t);
   });
 
   await s.test("never resolves prototype keys", () => {

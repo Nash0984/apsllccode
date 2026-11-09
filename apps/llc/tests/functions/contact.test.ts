@@ -83,4 +83,13 @@ test("POST /api/contact", async (t) => {
     const over = await onRequestPost({ request: post("/api/contact", { ...valid, message: `${atLimit}a` }), env: {} });
     assert.strictEqual(over.status, 400);
   });
+
+  await t.test("turns line breaks in the subject into spaces", async () => {
+    const m = mailer(() => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    await onRequestPost({
+      request: post("/api/contact", { ...valid, organization: "DHS\r\nBcc: x@example.com" }),
+      env: { MAILER: m.binding },
+    });
+    assert.strictEqual(m.calls[0].body.subject, "New inquiry: DHS Bcc: x@example.com - Ana");
+  });
 });

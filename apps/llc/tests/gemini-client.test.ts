@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert";
-import { clearFormalLogicCache, evaluateDocument, extractFormalLogic } from "../src/services/gemini.ts";
+import {
+  analyzeAuditTrail,
+  clearFormalLogicCache,
+  evaluateDocument,
+  extractFormalLogic,
+  getConversationalResponse,
+  routePolicyQuery,
+} from "../src/services/gemini.ts";
 
 const originalFetch = globalThis.fetch;
 
@@ -96,5 +103,88 @@ test("extractFormalLogic", async (t) => {
     for (let i = 0; i <= 20; i++) await extractFormalLogic(`statute ${i}`);
     await extractFormalLogic("statute 0");
     assert.strictEqual(calls(), 22);
+  });
+});
+
+const HTTP_UNAVAILABLE = 503;
+
+test("routePolicyQuery", async (t) => {
+  t.afterEach(() => {
+    globalThis.fetch = originalFetch;
+  });
+
+  await t.test("returns the routed node", async () => {
+    stubFetch((url, init) => {
+      assert.strictEqual(url, "/api/ai/route");
+      assert.deepStrictEqual(JSON.parse(String(init?.body)), { userMessage: "income", availableNodes: "A-1" });
+      return jsonResponse({ message: "A-1" });
+    });
+    assert.deepStrictEqual(await routePolicyQuery("income", "A-1"), { message: "A-1" });
+  });
+
+  await t.test("returns UNKNOWN when the API fails", async () => {
+    stubFetch(() => jsonResponse({ error: "AI service not configured" }, HTTP_UNAVAILABLE));
+    assert.deepStrictEqual(await routePolicyQuery("income"), { message: "UNKNOWN" });
+  });
+});
+
+test("getConversationalResponse", async (t) => {
+  t.afterEach(() => {
+    globalThis.fetch = originalFetch;
+  });
+
+  await t.test("returns the reply text and sends the history", async () => {
+    const history = [{ role: "user" as const, parts: [{ text: "first" }] }];
+    stubFetch((url, init) => {
+      assert.strictEqual(url, "/api/ai/chat-detailed");
+      assert.deepStrictEqual(JSON.parse(String(init?.body)), { message: "second", history });
+      return jsonResponse({ reply: "An answer." });
+    });
+    assert.strictEqual(await getConversationalResponse("second", history), "An answer.");
+  });
+
+  await t.test("returns a fixed message when the API fails", async () => {
+    stubFetch(() => jsonResponse({}, HTTP_UNAVAILABLE));
+    assert.strictEqual(
+      await getConversationalResponse("hi"),
+      "Error communicating with the conversational agent backend.",
+    );
+  });
+});
+
+test("analyzeAuditTrail", async (t) => {
+  t.afterEach(() => {
+    globalThis.fetch = originalFetch;
+  });
+
+  await t.test("returns the integrity report", async () => {
+    const report = { hasConflicts: false, conflicts: [] };
+    stubFetch((url) => {
+      assert.strictEqual(url, "/api/ai/analyze-audit");
+      return jsonResponse(report);
+    });
+    assert.deepStrictEqual(await analyzeAuditTrail([]), report);
+  });
+
+  await t.test("throws the error field the API returns", async () => {
+    stubFetch(() => jsonResponse({ error: "Audit analysis failed" }, HTTP_UNAVAILABLE));
+    await assert.rejects(analyzeAuditTrail([]), { message: "Audit analysis failed" });
+  });
+
+  await t.test("falls back to a default message when the API sends none", async () => {
+    stubFetch(() => jsonResponse({}, HTTP_UNAVAILABLE));
+    await assert.rejects(analyzeAuditTrail([]), { message: "Audit analysis failed" });
+  });
+});
+
+test("error bodies that are not JSON", async (t) => {
+  t.afterEach(() => {
+    globalThis.fetch = originalFetch;
+  });
+
+  await t.test("evaluateDocument and analyzeAuditTrail fall back to their default messages", async () => {
+    stubFetch(() => new Response("<html>502</html>", { status: 502 }));
+    await assert.rejects(evaluateDocument({ mimeType: "image/png", data: "x" }, "p"), { message: "Evaluation failed" });
+    await assert.rejects(analyzeAuditTrail([]), { message: "Audit analysis failed" });
   });
 });

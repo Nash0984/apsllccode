@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert";
 import { onRequest, onRequestOptions } from "../../functions/_middleware.ts";
+import { SECURITY_HEADERS } from "../../src/config/securityHeaders.ts";
+
+const HTTP_OK = 200;
+const HTTP_FORBIDDEN = 403;
 
 const next = async () => new Response("ok", { status: 200 });
 
@@ -27,5 +31,36 @@ test("functions middleware CORS", async (t) => {
     const res = await onRequestOptions({ request });
     assert.strictEqual(res.status, 204);
     assert.strictEqual(res.headers.get("Access-Control-Allow-Origin"), "https://applied-policy-systems.pages.dev");
+  });
+
+  await t.test("adds the security headers to every response", async () => {
+    const res = await onRequest({ request: new Request("http://localhost/"), next });
+    Object.entries(SECURITY_HEADERS).forEach(([name, value]) => assert.strictEqual(res.headers.get(name), value));
+  });
+});
+
+test("functions middleware origin check", async (t) => {
+  const postFrom = (origin?: string) =>
+    new Request("https://appliedpolicysystems.com/api/contact", {
+      method: "POST",
+      headers: origin ? { Origin: origin, "content-type": "text/plain" } : { "content-type": "text/plain" },
+      body: "{}",
+    });
+
+  await t.test("refuses a POST from another site with 403", async () => {
+    const res = await onRequest({ request: postFrom("https://evil.example"), next: async () => assert.fail("must not run") });
+    assert.strictEqual(res.status, HTTP_FORBIDDEN);
+    assert.strictEqual(res.headers.get("X-Content-Type-Options"), "nosniff");
+  });
+
+  await t.test("passes a same-origin POST, an allowed origin and a POST with no Origin", async () => {
+    const origins = ["https://appliedpolicysystems.com", "https://apsllccode.pages.dev", undefined];
+    const statuses = await Promise.all(origins.map(async (origin) => (await onRequest({ request: postFrom(origin), next })).status));
+    assert.deepStrictEqual(statuses, [HTTP_OK, HTTP_OK, HTTP_OK]);
+  });
+
+  await t.test("passes a GET from another site", async () => {
+    const request = new Request("http://localhost/api/health", { headers: { Origin: "https://evil.example" } });
+    assert.strictEqual((await onRequest({ request, next })).status, HTTP_OK);
   });
 });

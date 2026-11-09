@@ -4,7 +4,15 @@ import { BASE_SYSTEM_INSTRUCTION, getGemini, getModel } from "../../../server/ge
 import { json, parseBody } from "@aps/shared/http";
 import type { PagesContext } from "../../../server/env.ts";
 
-const RequestSchema = z.object({ log: z.array(z.unknown()).max(500) });
+/** One event from the demo session log (SessionEvent in src/context/CaseContext.tsx). */
+const EventSchema = z.object({
+  timestamp: z.string().max(100),
+  type: z.string().max(100),
+  details: z.string().max(6000),
+  statute: z.string().max(500).optional(),
+});
+
+const RequestSchema = z.object({ log: z.array(EventSchema).max(500) });
 
 const ResponseSchema = {
   type: Type.OBJECT,

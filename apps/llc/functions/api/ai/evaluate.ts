@@ -5,9 +5,15 @@ import { BASE_SYSTEM_INSTRUCTION, getGemini, getModel } from "../../../server/ge
 import { json, parseBody } from "@aps/shared/http";
 import type { PagesContext } from "../../../server/env.ts";
 
+/** The demo accepts files up to 5 MB, which is about 6.7 million base64 characters. */
+const MAX_BASE64_CHARS = 7_000_000;
+const MAX_POLICY_ID_CHARS = 100;
+/** The file types the demo upload field accepts. */
+const ACCEPTED_TYPES = ["image/jpeg", "image/png", "application/pdf"] as const;
+
 const RequestSchema = z.object({
-  fileData: z.object({ mimeType: z.string(), data: z.string() }),
-  policyId: z.string(),
+  fileData: z.object({ mimeType: z.enum(ACCEPTED_TYPES), data: z.string().min(1).max(MAX_BASE64_CHARS) }),
+  policyId: z.string().max(MAX_POLICY_ID_CHARS),
   persona: z.enum(["worker", "client"]).default("worker"),
 });
 

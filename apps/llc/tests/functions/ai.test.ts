@@ -32,3 +32,44 @@ for (const { name, mod, valid } of endpoints) {
     });
   });
 }
+
+const HTTP_BAD_REQUEST = 400;
+const keyEnv = { GEMINI_API_KEY: "test-key" };
+
+test("AI request size and type limits", async (t) => {
+  const cases = [
+    {
+      name: "evaluate refuses a file type the demo does not accept",
+      mod: evaluate,
+      body: { fileData: { mimeType: "text/html", data: "AA==" }, policyId: "X" },
+    },
+    {
+      name: "evaluate refuses a file over 5 MB",
+      mod: evaluate,
+      body: { fileData: { mimeType: "application/pdf", data: "A".repeat(7_000_001) }, policyId: "X" },
+    },
+    {
+      name: "route refuses an oversized node list",
+      mod: route,
+      body: { userMessage: "q", availableNodes: "A".repeat(4001) },
+    },
+    {
+      name: "chat-detailed refuses an oversized history turn",
+      mod: chatDetailed,
+      body: { message: "hi", history: [{ role: "model", parts: [{ text: "A".repeat(20_001) }] }] },
+    },
+    {
+      name: "analyze-audit refuses an oversized event",
+      mod: analyzeAudit,
+      body: { log: [{ timestamp: "t", type: "Policy Query", details: "A".repeat(6001) }] },
+    },
+  ];
+  await Promise.all(
+    cases.map(({ name, mod, body }) =>
+      t.test(name, async () => {
+        const res = await mod.onRequestPost({ request: post("/api/ai/x", body), env: keyEnv });
+        assert.strictEqual(res.status, HTTP_BAD_REQUEST);
+      }),
+    ),
+  );
+});

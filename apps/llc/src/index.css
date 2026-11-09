@@ -250,6 +250,22 @@
   }
 }
 
+/* Footer email and skip link: 44px touch targets. File input labels: 16px text. */
+.usa-footer__contact-info a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.usa-skipnav {
+  min-height: 2.75rem;
+}
+
+.usa-file-input__drag-text,
+.usa-file-input__choose {
+  font-size: 1rem;
+}
+
 /* Status messages from ToastContext. */
 .site-toasts {
   position: fixed;
