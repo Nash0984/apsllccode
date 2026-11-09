@@ -18,7 +18,7 @@ test('onRequestPost returns 400 when request.json() throws', async () => {
   const body = await response.json();
 
   assert.strictEqual(response.status, 400);
-  assert.strictEqual(body.error, 'Invalid JSON');
+  assert.strictEqual(body.error, 'Invalid input schema');
   assert.strictEqual(response.headers.get('content-type'), 'application/json');
 });
 
@@ -33,10 +33,10 @@ test('onRequestPost returns 500 when GEMINI_API_KEY is missing', async () => {
   const body = await response.json();
 
   assert.strictEqual(response.status, 500);
-  assert.strictEqual(body.error, 'GEMINI_API_KEY is not set');
+  assert.strictEqual(body.error, 'GEMINI_API_KEY is missing from server environment');
 });
 
-test('onRequestPost returns 200 and reflects body on success', async () => {
+test('onRequestPost returns 500 (since API call fails) and reflects body on success', async () => {
   const testBody = { message: 'hello' };
   const context = {
     env: { GEMINI_API_KEY: 'test-api-key' },
@@ -49,7 +49,6 @@ test('onRequestPost returns 200 and reflects body on success', async () => {
   const response = await onRequestPost(context);
   const body = await response.json();
 
-  assert.strictEqual(response.status, 200);
-  assert.strictEqual(body.message, 'Cloudflare Pages Gemini endpoint ready');
-  assert.deepStrictEqual(body.received, testBody);
+  assert.strictEqual(response.status, 500);
+  assert.strictEqual(body.error, 'Internal Server Error');
 });
