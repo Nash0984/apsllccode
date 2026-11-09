@@ -9,6 +9,8 @@ The LLC site's API runs as Cloudflare Pages Functions in `apps/llc/functions`. E
 * **Missing Gemini key:** every `/api/ai/*` endpoint returns HTTP 503 with `{"error": "AI service not configured"}`.
 * **Model call fails:** HTTP 500 with a generic message. The error detail is logged on the server only.
 * **CORS:** `functions/_middleware.ts` sets `Access-Control-Allow-Origin` only for the origins in `apps/llc/src/config/cors.ts`. Same-origin calls need no entry.
+* **Origin check:** a POST whose `Origin` header is another site, and not in `cors.ts`, gets HTTP 403 with `{"error": "Origin not allowed"}`. A request with no `Origin` header, such as `curl`, passes.
+* **Security headers:** the middleware adds the CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy` and `Permissions-Policy` from `apps/llc/src/config/securityHeaders.ts` to every response. `apps/llc/public/_headers` repeats them, and a test keeps the two equal.
 
 ## `GET /api/health`
 
@@ -41,8 +43,8 @@ Scores an uploaded document against one verification rule.
 
 | Field | Rule |
 | --- | --- |
-| `fileData.mimeType` | string, such as `application/pdf` |
-| `fileData.data` | base64 file content |
+| `fileData.mimeType` | `image/jpeg`, `image/png` or `application/pdf` |
+| `fileData.data` | base64 file content, at most 7,000,000 characters, about 5 MB of file |
 | `policyId` | rule ID, such as `SNAP-INC-05` |
 | `persona` | `worker` (default) or `client` |
 
@@ -55,7 +57,7 @@ Matches a plain-language question to one rule node.
 | Field | Rule |
 | --- | --- |
 | `userMessage` | 1 to 4,000 characters |
-| `availableNodes` | optional comma-separated rule IDs; defaults to every rule in the ontology |
+| `availableNodes` | optional comma-separated rule IDs, at most 4,000 characters. Defaults to every rule in the ontology |
 
 Returns `{"message": "<rule ID>"}`, or `{"message": "UNKNOWN"}` when nothing matches or the model call fails.
 
@@ -75,7 +77,7 @@ Checks a demo session log for statute conflicts between events.
 
 | Field | Rule |
 | --- | --- |
-| `log` | array of session events, at most 500 |
+| `log` | at most 500 events of `{timestamp, type, details, statute?}`. `details` holds at most 6,000 characters |
 
 Returns `hasConflicts` and `conflicts`, a list of `{severity, description, eventsAffected}`.
 
@@ -86,6 +88,6 @@ Answers a policy question with the earlier turns as context.
 | Field | Rule |
 | --- | --- |
 | `message` | 1 to 4,000 characters |
-| `history` | at most 50 turns of `{role: "user" or "model", parts: [{text}]}`; defaults to empty |
+| `history` | at most 50 turns of `{role: "user" or "model", parts: [{text}]}`, with at most 10 parts of 20,000 characters each. Defaults to empty |
 
 Returns `{"reply": "..."}`.
