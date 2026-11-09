@@ -4,8 +4,8 @@ import { t } from "../src/content/strings.ts";
 
 test("demo string lookup", async (s) => {
   await s.test("returns the string for a known path", () => {
-    assert.strictEqual(t("simulators.policyManual.bindCase.button").length > 0, true);
-    assert.notStrictEqual(t("simulators.policyManual.bindCase.button"), "simulators.policyManual.bindCase.button");
+    assert.strictEqual(t("simulators.caseField.button").length > 0, true);
+    assert.notStrictEqual(t("simulators.caseField.button"), "simulators.caseField.button");
   });
 
   await s.test("returns the path for an unknown key", () => {

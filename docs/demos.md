@@ -6,7 +6,7 @@ The `/demos` page holds 3 working prototypes that show how program rules can be 
 Use sample data only. Everything entered or uploaded is sent to Google's Gemini model. The results are not eligibility decisions and are not legal advice.
 {% endhint %}
 
-Each demo first asks for a case ID, such as `TX-9942`. The ID groups the demo's actions into one session log.
+One sample case ID field at the top of the page serves all 3 demos. Enter an ID, such as `TX-9942`, before you use a demo. The ID groups the demos' actions into one session log.
 
 ## Document check
 

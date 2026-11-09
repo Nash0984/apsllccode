@@ -4,33 +4,38 @@
  */
 const STRINGS = {
   "simulators": {
+    "caseField": {
+      "label": "Sample case ID",
+      "hint": "Make up an ID, such as TX-9942. It groups what you do in the 3 demos into one session log.",
+      "button": "Use this case ID",
+      "error": "Enter at least 5 letters or numbers.",
+      "active": "The demos are using case"
+    },
+    "caseNote": {
+      "before": "To use this demo,",
+      "link": "enter a sample case ID",
+      "after": "at the top of the page."
+    },
+    "aiDraft": "AI draft. Check it against the cited rule.",
     "policyManual": {
       "header": {
-        "title": "Policy & Determination Assistant",
-        "subtitle": "Authoritative Case Querying & Legal Citations"
-      },
-      "bindCase": {
-        "title": "Bind & Query Case",
-        "description": "Securely link a Case ID to retrieve deterministic, statute-backed answers with legal citations.",
-        "placeholder": "Enter Case ID (e.g., TX-9942)",
-        "button": "Bind Case & Authorize"
+        "title": "Ask about a rule",
+        "subtitle": "The demo names the rule that fits your question and where it comes from."
       },
       "processing": {
-        "analyzing": "Analyzing Request...",
-        "querying": "Searching Policy Rules...",
-        "verifying": "Verifying Legal Boundaries..."
+        "analyzing": "Reading your question…",
+        "querying": "Looking for the rule…",
+        "verifying": "Finding the rule source…"
       },
       "chat": {
-        "userRole": "Caseworker Query",
-        "systemRole": "System Retrieval",
-        "activeCase": "Active Case",
-        "authoritativeRetrieval": "Policy Retrieval",
-        "statutoryAuthority": "Legal Authority",
-        "policyParameters": "Policy Rules",
-        "systemLogic": "System Logic",
-        "unknownResponse": "Unable to match query to a clear policy rule. Escalate to manual review.",
-        "inputPlaceholderActive": "Enter eligibility question...",
-        "inputPlaceholderIdle": "Bind a case ID to interact."
+        "userRole": "Your question",
+        "systemRole": "Answer",
+        "activeCase": "Case",
+        "authoritativeRetrieval": "Rule",
+        "statutoryAuthority": "Legal source",
+        "policyParameters": "What the rule says",
+        "systemLogic": "Steps to apply it",
+        "unknownResponse": "No rule matched your question. Try other words, or ask a policy expert."
       }
     }
   }

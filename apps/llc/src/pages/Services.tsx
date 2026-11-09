@@ -22,8 +22,8 @@ export default function Services() {
             Three ways we help
           </h1>
           <p className="usa-intro measure-5">
-            Each engagement is led by the firm’s founder, Graham O’Neill, who directed benefits access at the Maryland
-            Department of Human Services. You work with him directly.
+            Graham O’Neill, the founder, leads every project himself. He directed benefits access at the Maryland
+            Department of Human Services.
           </p>
           <nav aria-label="Services on this page">
             <ul className="site-jumplinks">
@@ -59,15 +59,13 @@ export default function Services() {
                 </p>
               </div>
               <div className="tablet-lg:grid-col-7">
-                <h3 className="font-heading-sm margin-top-0">The problem</h3>
-                <p>{service.problem}</p>
-                <h3 className="font-heading-sm">What we do</h3>
+                <h3 className="font-heading-md margin-top-0">What we do</h3>
                 <ul className="usa-list">
                   {service.details.map((detail) => (
                     <li key={detail}>{detail}</li>
                   ))}
                 </ul>
-                <h3 className="font-heading-sm">What you get</h3>
+                <h3 className="font-heading-md">What you get</h3>
                 <ul className="usa-icon-list">
                   {service.deliverables.map((item) => (
                     <li key={item} className="usa-icon-list__item">
@@ -92,10 +90,10 @@ export default function Services() {
             Not sure which fits?
           </h2>
           <p className="measure-5">
-            Describe the program, the system and what is going wrong. We will say plainly whether we can help, and how.
+            Tell us the program, the system and the problem. We will say plainly if we can help.
           </p>
           <Link className="usa-button usa-button--big" to="/contact">
-            Contact us
+            Talk about your project
           </Link>
         </GridContainer>
       </section>
