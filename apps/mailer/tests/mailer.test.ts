@@ -36,6 +36,21 @@ test("mailer worker", async (t) => {
     assert.strictEqual((await worker.fetch(req({ ...valid, subject: "x".repeat(201) }), envWith(send))).status, 400);
   });
 
+  await t.test("rejects a body that is not JSON with 400", async () => {
+    const send = async () => assert.fail("must not send");
+    const bad = new Request("https://mailer/send", { method: "POST", body: "{not json" });
+    const res = await worker.fetch(bad, envWith(send));
+    assert.strictEqual(res.status, 400);
+    assert.strictEqual((await res.json()).error, "Body must be valid JSON");
+  });
+
+  await t.test("rejects a replyTo that is not a string with 400", async () => {
+    const send = async () => assert.fail("must not send");
+    const res = await worker.fetch(req({ ...valid, replyTo: 42 }), envWith(send));
+    assert.strictEqual(res.status, 400);
+    assert.strictEqual((await res.json()).error, "replyTo is invalid");
+  });
+
   await t.test("returns 502 when the binding throws", async () => {
     const originalError = console.error;
     console.error = () => {};
