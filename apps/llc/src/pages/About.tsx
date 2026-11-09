@@ -7,53 +7,38 @@ const CAREER = [
   {
     years: "2025 to 2026",
     org: "Maryland Department of Human Services",
-    role: "Director, Office of Benefits Access, Family Investment Administration",
-    note: "Led the new office for benefits outreach, renewals, partnerships and free tax preparation at local offices.",
+    role: "Director, Office of Benefits Access",
+    note: "Led a new office for benefits outreach, renewals and free tax help.",
   },
   {
     years: "2022 to 2024",
     org: "Prosperity Now",
     role: "Tax Policy Strategist, Taxpayer Opportunity Network",
-    note: "Ran a national network that reached 10,000+ free tax preparation practitioners.",
+    note: "Ran a national network of 10,000+ free tax preparers.",
   },
   {
     years: "2018 to 2021",
     org: "Campaign for Working Families, Philadelphia",
     role: "Director of Partnerships",
-    note: "Moved free tax filing online through Code for America’s GetYourRefund when COVID closed tax sites.",
+    note: "Moved free tax filing online when COVID-19 (coronavirus disease 2019) closed tax sites.",
   },
   {
     years: "2016 to 2018",
     org: "City of Philadelphia, Department of Revenue",
     role: "Director of Taxpayer Assistance & Credit Programs",
-    note: "Ran the You Earned It Philly EITC campaign and its contracts.",
+    note: "Ran You Earned It Philly, a campaign for the Earned Income Tax Credit.",
   },
   {
     years: "2015 to 2016",
     org: "City of Philadelphia, Mayor’s Office of Community Empowerment and Opportunity",
     role: "Benefits Access Coordinator",
-    note: "Managed the survey that set the City’s baseline for benefit renewal churn.",
+    note: "Measured how many people lost benefits at renewal.",
   },
   {
     years: "2013 to 2015",
     org: "Benefits Data Trust",
     role: "Outreach Specialist to Policy Coordinator",
-    note: "Enrolled clients in benefit programs across Pennsylvania, Maryland and New York City.",
-  },
-];
-
-const PRINCIPLES = [
-  {
-    title: "Software should follow the law",
-    text: "Every rule in a system should trace back to the statute, regulation or policy it carries out, so each result can be explained.",
-  },
-  {
-    title: "Caseworkers decide",
-    text: "Technology should cut paperwork and support a caseworker’s judgment. It should not replace that judgment.",
-  },
-  {
-    title: "Show the work",
-    text: "A system should keep a clear record of how it reached each decision, so reviewers and auditors can check it.",
+    note: "Enrolled people in benefits in Pennsylvania, Maryland and New York City.",
   },
 ];
 
@@ -72,9 +57,9 @@ export default function About() {
             Built by someone who ran the programs
           </h1>
           <p className="usa-intro measure-5">
-            Applied Policy Systems LLC is a Pennsylvania firm founded in March
-            2026. It helps agencies and their technology partners build benefits
-            and tax-credit rules into systems correctly.
+            Applied Policy Systems LLC (limited liability company) is a
+            Pennsylvania firm founded in March 2026. We help agencies and their
+            vendors build benefit and tax credit rules into systems.
           </p>
         </GridContainer>
       </section>
@@ -95,17 +80,14 @@ export default function About() {
                 Graham O’Neill, founder
               </h2>
               <p className="measure-5">
-                Graham has worked in public benefits, free tax preparation and
-                government operations for 15 years. He directed the Office of
-                Benefits Access at the Maryland Department of Human Services,
-                and has served on the IRS Electronic Tax Administration Advisory
-                Committee since September 2024.
+                Graham has worked in benefits and free tax help for 15 years.
+                He directed the Office of Benefits Access at the Maryland
+                Department of Human Services. He has served on the IRS Electronic
+                Tax Administration Advisory Committee since September 2024.
               </p>
               <p className="measure-5">
-                He has worked on both sides of a system: inside agencies, with
-                their contracts, deadlines and program rules, and alongside the
-                teams that build the technology. He holds a BA in History from
-                Dickinson College.
+                He holds a Bachelor of Arts (BA) in History from Dickinson
+                College.
               </p>
             </div>
           </div>
@@ -137,19 +119,14 @@ export default function About() {
           <h2 id="principles-title" className="font-heading-xl">
             How we work
           </h2>
-          <div className="grid-row grid-gap-lg">
-            {PRINCIPLES.map((p) => (
-              <div key={p.title} className="tablet:grid-col-4 margin-bottom-3">
-                <h3 className="font-heading-md margin-bottom-1">{p.title}</h3>
-                <p className="margin-top-0">{p.text}</p>
-              </div>
-            ))}
-          </div>
+          <p className="measure-5">
+            Software should follow the law and show how it reached each result. Caseworkers make the decisions.
+          </p>
         </section>
 
         <p className="margin-top-4">
           <Link className="usa-button" to="/contact">
-            Contact us
+            Talk about your project
           </Link>
         </p>
       </GridContainer>

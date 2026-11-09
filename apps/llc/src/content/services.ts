@@ -8,10 +8,7 @@ export interface Service {
   id: string;
   icon: ServiceIcon;
   title: string;
-  /** Lower-case name used in "More about ..." links. */
-  short: string;
   summary: string;
-  problem: string;
   details: string[];
   deliverables: string[];
   forWhom: string;
@@ -22,63 +19,50 @@ export const SERVICES: Service[] = [
     id: 'eligibility-expertise',
     icon: 'expert',
     title: 'Eligibility and quality control expertise',
-    short: 'eligibility expertise',
     summary:
-      'A former state benefits director on your team, answering SNAP and Medicaid rule questions while your engineers build.',
-    problem:
-      'Engineering teams lose weeks waiting on rule questions, or build on a reading of the policy that federal quality control reviewers will not accept.',
+      'A former state benefits director answers your SNAP and Medicaid rule questions while you build. Quality control is the federal review that checks a sample of cases for errors.',
     details: [
-      'Answer program-rule questions as your team designs and builds, with the citation for each answer.',
-      'Review federal SNAP quality control error cases to find what causes the errors and where your system can prevent them.',
-      'Check notices, forms and screens against the rules they carry out.',
+      'Answer rule questions as you build, with a citation for each answer.',
+      'Study SNAP quality control error cases to find causes your system can prevent.',
     ],
     deliverables: [
-      'A running log of rule questions and cited answers your team can reuse',
-      'Error-cause findings tied to specific screens, fields or business rules',
+      'A log of rule questions and cited answers',
+      'Error causes tied to screens, fields or business rules',
       'Review notes on notices, forms and screens',
     ],
-    forWhom: 'Technology firms building eligibility systems for state agencies, and agency teams running a system change.',
+    forWhom: 'Vendors building state eligibility systems, and agency teams.',
   },
   {
     id: 'requirements',
     icon: 'requirements',
     title: 'Policy to requirements',
-    short: 'policy to requirements',
-    summary:
-      'Statutes, regulations and policy manuals turned into requirements and test cases that each cite the rule they come from.',
-    problem:
-      'Requirements written far from the policy drift from it. Nobody can tell which line of law a feature carries out, so errors surface in production.',
+    summary: 'We turn laws, rules and policy manuals into requirements and tests. Each one cites its source.',
     details: [
-      'Requirements written so engineers can build them and policy staff can check them.',
-      'Test cases that cover the edge cases where eligibility errors usually start.',
-      'A trace from every requirement back to its source in law or policy.',
+      'Requirements engineers can build and policy staff can check.',
+      'Test cases for the edge cases where errors start.',
     ],
     deliverables: [
-      'A requirements set with a citation on every line',
-      'Test cases with expected results for each rule',
-      'A traceability matrix from law to requirement to test',
+      'Requirements with a citation on every line',
+      'Test cases with expected results',
+      'A table linking each law to its requirement and test',
     ],
-    forWhom: 'Agencies preparing a procurement or a system change, and the vendors building it.',
+    forWhom: 'Agencies planning a system change, and their vendors.',
   },
   {
     id: 'prototypes',
     icon: 'code',
     title: 'Rules-as-code prototypes',
-    short: 'rules-as-code prototypes',
     summary:
-      'Working prototypes that run program rules as tested code, with the source text for every rule and a record of every decision.',
-    problem:
-      'Leaders are asked to approve automation they cannot inspect. A small working prototype shows what can be automated safely before a contract is signed.',
+      'Rules-as-code means writing program rules as software you can test. We build small working prototypes that show what can be automated safely.',
     details: [
-      'Rules stored with the text of the law or policy they come from.',
-      'Automated tests for every rule, and human review before any decision is final.',
-      'An audit log that records which rule produced each result.',
+      'Each rule is stored with the text it comes from.',
+      'Each rule has tests, and a person reviews every decision.',
     ],
     deliverables: [
-      'A working prototype on synthetic data',
-      'The rule library and its automated test suite',
-      'A short write-up of what can be automated and what needs a person',
+      'A working prototype on made-up data',
+      'The rules and their tests',
+      'A short note on what can be automated and what needs a person',
     ],
-    forWhom: 'Agencies, funders and vendors exploring how far eligibility rules can be automated safely.',
+    forWhom: 'Agencies, funders and vendors.',
   },
 ];

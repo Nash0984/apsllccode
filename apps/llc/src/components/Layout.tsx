@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { GridContainer, Header, NavMenuButton, PrimaryNav, Title } from '@trussworks/react-uswds';
 import { BrandMark } from './BrandMark';
@@ -54,6 +54,17 @@ function SiteFooter() {
   );
 }
 
+/** Shown while a page's code downloads. */
+function PageLoading() {
+  return (
+    <GridContainer className="padding-y-6">
+      <p className="font-body-md" role="status">
+        Loading the page…
+      </p>
+    </GridContainer>
+  );
+}
+
 export function Layout() {
   const [expanded, setExpanded] = useState(false);
   const location = useLocation();
@@ -104,7 +115,10 @@ export function Layout() {
       </Header>
 
       <main id="main-content" ref={mainRef} tabIndex={-1} style={{ outline: 'none' }}>
-        <Outlet />
+        {/* Every page except Home loads on demand, so the demos' code is not in the main bundle. */}
+        <Suspense fallback={<PageLoading />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <SiteFooter />

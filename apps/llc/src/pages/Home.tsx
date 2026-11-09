@@ -21,8 +21,8 @@ export default function Home() {
               Get SNAP and Medicaid rules right the first time.
             </h1>
             <p className="site-hero__lede">
-              Applied Policy Systems puts a former state benefits director beside your engineers. Every requirement, test
-              and decision ties back to the rule it comes from, so your system matches the law that reviewers check.
+              We put a former state benefits director beside your engineers. Each requirement and test ties back to the
+              rule it comes from.
             </p>
             <div className="site-hero__actions">
               <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">
@@ -47,10 +47,7 @@ export default function Home() {
               <li key={service.id} className="site-card">
                 <ServiceIcon name={service.icon} />
                 <h3 className="font-heading-md margin-top-2 margin-bottom-1">{service.title}</h3>
-                <p className="margin-top-0">{service.summary}</p>
-                <Link className="usa-link text-bold" to={`/services#${service.id}`}>
-                  More about {service.short}
-                </Link>
+                <p className="margin-y-0">{service.summary}</p>
               </li>
             ))}
           </ul>
@@ -64,8 +61,7 @@ export default function Home() {
             Results from inside the programs
           </h2>
           <p className="measure-5 font-body-md">
-            Before founding the firm, Graham O’Neill spent 15 years running benefits and tax programs. These results come
-            from public reports.
+            Graham O’Neill ran benefits and tax programs for 15 years. These results come from public reports.
           </p>
           <ul className="site-proof__list">
             {PROOF.map((point) => (
@@ -91,27 +87,22 @@ export default function Home() {
                 From the rule to working software
               </h2>
               <p className="font-body-md">
-                We work from the law outward: the statute, the regulation, your policy manual, then your system. Nothing
-                gets built on a reading of the rule that nobody wrote down.
+                We start from the law, then the policy manual, then your system. Every reading of a rule is written down.
               </p>
             </div>
             <div className="tablet-lg:grid-col-7">
               <ol className="usa-process-list">
                 <li className="usa-process-list__item">
                   <h3 className="usa-process-list__heading">Read the rules and the system together</h3>
-                  <p className="margin-top-05">
-                    We map how your system or vendor design applies each rule today, and where it drifts.
-                  </p>
+                  <p className="margin-top-05">We map how your system applies each rule today, and where it drifts.</p>
                 </li>
                 <li className="usa-process-list__item">
                   <h3 className="usa-process-list__heading">Write requirements and tests tied to the rule</h3>
-                  <p className="margin-top-05">
-                    Each requirement and test case cites its source, so policy staff and engineers check the same thing.
-                  </p>
+                  <p className="margin-top-05">Each one cites its source, so policy staff and engineers check the same thing.</p>
                 </li>
                 <li className="usa-process-list__item">
                   <h3 className="usa-process-list__heading">Check the build, case by case</h3>
-                  <p className="margin-top-05">We test what the engineers build until the results match the rules.</p>
+                  <p className="margin-top-05">We test the build until the results match the rules.</p>
                 </li>
               </ol>
             </div>
@@ -126,11 +117,11 @@ export default function Home() {
               <h2 id="cta-title" className="font-heading-lg margin-0">
                 Building or fixing an eligibility system?
               </h2>
-              <p className="margin-bottom-0">Tell us the program, the system and the deadline. We will say plainly whether we can help.</p>
+              <p className="margin-bottom-0">Tell us the program, the system and the deadline. We will say plainly if we can help.</p>
             </div>
             <div className="tablet-lg:grid-col-4 tablet-lg:text-right margin-top-2 tablet-lg:margin-top-0">
               <Link className="usa-button usa-button--big" to="/contact">
-                Contact us
+                Talk about your project
               </Link>
             </div>
           </div>
