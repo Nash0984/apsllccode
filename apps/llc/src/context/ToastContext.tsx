@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2, AlertCircle, Info, AlertTriangle, X } from 'lucide-react';
+import { newToastId } from './toastId';
 
 type ToastType = 'success' | 'error' | 'info' | 'warning';
 
@@ -34,7 +35,7 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   }, []);
 
   const showToast = useCallback((message: string, type: ToastType, duration = 5000) => {
-    const id = crypto.randomUUID();
+    const id = newToastId();
     setToasts((prev) => [...prev, { id, message, type, duration }]);
 
     if (duration !== Infinity) {
