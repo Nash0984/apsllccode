@@ -20,7 +20,7 @@ const CAREER = [
     years: "2018 to 2021",
     org: "Campaign for Working Families, Philadelphia",
     role: "Director of Partnerships",
-    note: "Moved free tax filing online when COVID-19 (coronavirus disease 2019) closed tax sites.",
+    note: "Moved free tax filing online when COVID-19 closed tax sites.",
   },
   {
     years: "2016 to 2018",
@@ -57,7 +57,7 @@ export default function About() {
             Built by someone who ran the programs
           </h1>
           <p className="usa-intro measure-5">
-            Applied Policy Systems LLC (limited liability company) is a
+            Applied Policy Systems LLC is a
             Pennsylvania firm founded in March 2026. We help agencies and their
             vendors build benefit and tax credit rules into systems.
           </p>
@@ -86,7 +86,7 @@ export default function About() {
                 Tax Administration Advisory Committee since September 2024.
               </p>
               <p className="measure-5">
-                He holds a Bachelor of Arts (BA) in History from Dickinson
+                He holds a Bachelor of Arts in History from Dickinson
                 College.
               </p>
             </div>

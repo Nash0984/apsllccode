@@ -87,7 +87,7 @@ export function ExtractionEngine() {
         >
           {LOGIC_PIPELINES.map((pipeline) => (
             <option key={pipeline.id} value={pipeline.id}>
-              {pipeline.label} ({pipeline.statute})
+              {pipeline.label}, {pipeline.statute}
             </option>
           ))}
         </select>
@@ -96,7 +96,7 @@ export function ExtractionEngine() {
           Paste the rule text
         </label>
         <span className="usa-hint" id="logic-input-hint">
-          The tool drafts the rule as solver code (SMT-LIB2) and a JSON schema. AI writes the draft. No solver checks it.
+          The tool drafts the rule as SMT-LIB2 solver code and a JSON schema. AI writes the draft. No solver checks it.
         </span>
         <textarea
           className="usa-textarea maxw-full"
