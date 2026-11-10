@@ -16,6 +16,7 @@ test("mailer worker", async (t) => {
     const sent: unknown[] = [];
     const res = await worker.fetch(req(valid), envWith(async (m) => { sent.push(m); }));
     assert.strictEqual(res.status, 200);
+    assert.ok(res.headers.get("x-request-id"));
     assert.deepStrictEqual(sent, [{ from: SENDER, to: RECEIVER, ...valid }]);
   });
 
@@ -51,12 +52,30 @@ test("mailer worker", async (t) => {
     assert.strictEqual((await res.json()).error, "replyTo is invalid");
   });
 
+  await t.test("rejects header injection and oversized requests", async () => {
+    const send = async () => assert.fail("must not send");
+    assert.strictEqual((await worker.fetch(req({ ...valid, subject: "hello\r\nBcc: victim@example.com" }), envWith(send))).status, 400);
+    assert.strictEqual((await worker.fetch(req({ ...valid, replyTo: "a@example.com\r\nBcc: victim@example.com" }), envWith(send))).status, 400);
+    const tooLarge = new Request("https://mailer/send", {
+      method: "POST",
+      headers: { "content-type": "application/json", "content-length": "600000" },
+      body: "{}",
+    });
+    assert.strictEqual((await worker.fetch(tooLarge, envWith(send))).status, 413);
+  });
+
   await t.test("returns 502 when the binding throws", async () => {
     const originalError = console.error;
-    console.error = () => {};
+    let logged = "";
+    console.error = (message) => {
+      logged = String(message);
+    };
     try {
       const res = await worker.fetch(req(valid), envWith(async () => { throw new Error("nope"); }));
       assert.strictEqual(res.status, 502);
+      assert.ok(res.headers.get("x-request-id"));
+      assert.ok(logged.includes("mailer.send_failed"));
+      assert.ok(!logged.includes("nope"));
     } finally {
       console.error = originalError;
     }

@@ -67,10 +67,7 @@ export function Sandbox() {
   const handleSubmit = async () => {
     if (!fileData || !activeCaseId) return;
 
-    trackInteraction('Sandbox', 'Evaluate Compliance Clicked', {
-      protocol: activeProtocol.id,
-      persona: persona,
-    });
+    trackInteraction('Sandbox', 'Evaluate Compliance Clicked');
     setAppState('processing');
 
     try {
@@ -79,7 +76,7 @@ export function Sandbox() {
       if (response.extractedData && Array.isArray(response.extractedData)) {
         setExtractedVariables(response.extractedData);
         setAppState('results');
-        addEvent('Document Evaluation', `Evaluated "${file?.name}" against ${activeProtocol.id} protocol.`, activeProtocol.id);
+        addEvent('Document Evaluation', `Evaluated a document against ${activeProtocol.id} protocol.`, activeProtocol.id);
       } else {
         throw new Error('The check did not return results. Try again.');
       }

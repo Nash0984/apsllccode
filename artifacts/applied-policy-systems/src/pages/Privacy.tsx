@@ -19,13 +19,16 @@ export default function Privacy() {
         <h2>Contact form</h2>
         <p>
           When you send the contact form, we receive your name, email, organization, topic and message by email. We
-          use them only to reply to you and keep them only as long as the conversation needs.
+          use them to reply to you. After the conversation is closed, we retain the email for up to 90 days and then
+          delete it. The website does not keep a separate contact-submission database.
         </p>
 
         <h2>Demos</h2>
         <p>
-          Text you type and files you upload in the demos are sent to Google’s Gemini model to produce a result. We do
-          not store them. Use sample data only, and never upload real case files or personal information.
+          Text you type and files you upload in the demos are sent to Google’s Gemini API to produce a result. The
+          website does not store those demo inputs. Google processes them under its applicable API terms and privacy
+          practices. Use sample data only; never submit real case files, personal information, or confidential data.
+          Demo outputs are illustrative, require human review, and are not official benefit decisions.
         </p>
 
         <h2>Questions</h2>

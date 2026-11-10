@@ -4,36 +4,31 @@ import { trackInteraction } from '../src/services/analytics.ts';
 
 test('trackInteraction', async (t) => {
   let originalConsoleLog: any;
+  let originalConsoleInfo: any;
   let loggedArgs: any[] = [];
 
   t.beforeEach(() => {
     originalConsoleLog = console.log;
-    console.log = (...args) => {
+    originalConsoleInfo = console.info;
+    console.info = (...args) => {
       loggedArgs = args;
     };
   });
 
   t.afterEach(() => {
     console.log = originalConsoleLog;
+    console.info = originalConsoleInfo;
     loggedArgs = [];
   });
 
   await t.test('logs interaction without data', () => {
     trackInteraction('TestComponent', 'TEST_ACTION');
 
-    assert.strictEqual(loggedArgs.length, 5);
-    assert.strictEqual(loggedArgs[0], '[ANALYTICS] %s | Component: %s | Action: %s');
-    assert.deepStrictEqual(loggedArgs.slice(2, 4), ['TestComponent', 'TEST_ACTION']);
-    assert.strictEqual(loggedArgs[4], '');
-  });
-
-  await t.test('logs interaction with data', () => {
-    const testData = { id: 123, name: 'test' };
-    trackInteraction('TestComponent', 'TEST_ACTION', testData);
-
-    assert.strictEqual(loggedArgs.length, 5);
-    assert.strictEqual(loggedArgs[0], '[ANALYTICS] %s | Component: %s | Action: %s');
-    assert.deepStrictEqual(loggedArgs.slice(2, 4), ['TestComponent', 'TEST_ACTION']);
-    assert.deepStrictEqual(loggedArgs[4], testData);
+    assert.strictEqual(loggedArgs.length, 1);
+    const entry = JSON.parse(loggedArgs[0]);
+    assert.strictEqual(entry.event, 'ui.interaction');
+    assert.strictEqual(entry.component, 'TestComponent');
+    assert.strictEqual(entry.action, 'TEST_ACTION');
+    assert.deepStrictEqual(Object.keys(entry).sort(), ['action', 'component', 'event', 'timestamp']);
   });
 });

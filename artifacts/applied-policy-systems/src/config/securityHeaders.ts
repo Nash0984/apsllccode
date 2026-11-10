@@ -2,15 +2,14 @@
  * Security headers for every LLC site response. functions/_middleware.ts adds them, and
  * public/_headers repeats them for static files; tests/security-headers.test.ts keeps the two equal.
  * img-src allows data: for the USWDS icons in the CSS and blob: for the audit log download.
- * script-src and connect-src allow the Cloudflare Web Analytics beacon, which is the only third-party script.
  */
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' https://static.cloudflareinsights.com",
+  "script-src 'self'",
   "style-src 'self'",
   "font-src 'self'",
   "img-src 'self' data: blob:",
-  "connect-src 'self' https://cloudflareinsights.com",
+  "connect-src 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
