@@ -14,8 +14,12 @@ export interface Env {
   GEMINI_MODEL?: string;
   /** Service binding to the aps-mailer Worker, set in wrangler.toml. */
   MAILER?: Fetcher;
-  /** Shared edge rate limit for anonymous AI requests. */
+  /** Shared edge rate limit across all anonymous AI routes. */
   AI_RATE_LIMITER?: RateLimiter;
+  /** Additional edge budget for low-cost rule routing requests. */
+  AI_LIGHTWEIGHT_RATE_LIMITER?: RateLimiter;
+  /** Additional edge budget shared by all token-heavy AI requests. */
+  AI_EXPENSIVE_RATE_LIMITER?: RateLimiter;
 }
 
 export interface PagesContext {
