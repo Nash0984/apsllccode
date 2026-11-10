@@ -1,59 +1,20 @@
-modules = ["web", "nodejs-22", "python-base-3.13"]
+modules = ["nodejs-24"]
 
-[nix]
-channel = "stable-25_05"
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
 
-[agent]
-expertMode = true
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
 
 [workflows]
 runButton = "Project"
 
-[[workflows.workflow]]
-name = "Project"
-mode = "parallel"
-author = "agent"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "LLC site"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "Personal portfolio"
-
-[[workflows.workflow]]
-name = "LLC site"
-author = "agent"
-
-[workflows.workflow.metadata]
-outputType = "webview"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "npm run build:llc && node --experimental-strip-types scripts/dev-llc.mjs --email=gmail"
-waitForPort = 5000
-
-[[workflows.workflow]]
-name = "Personal portfolio"
-author = "agent"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "npm run build -w @aps/portfolio && cd apps/portfolio && npx --no-install wrangler pages dev dist --ip 0.0.0.0 --port 3000 --inspector-port 9231"
-waitForPort = 3000
-
-[workflows.workflow.metadata]
-outputType = "console"
-
-[[ports]]
-localPort = 3000
-externalPort = 3001
-
-[[ports]]
-localPort = 5000
-externalPort = 5000
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
 
 [postMerge]
 path = "scripts/post-merge.sh"
-timeoutMs = 180000
+timeoutMs = 120000

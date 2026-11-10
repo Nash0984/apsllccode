@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Applied Policy Systems"
+description = "The existing Applied Policy Systems LLC website, including its services, interactive policy demos, and contact form, preserved in the multi-app workspace."
+version = "1.0.0"
+id = "artifacts/applied-policy-systems"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21102
+
+[services.development]
+run = "pnpm --filter @workspace/applied-policy-systems run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/applied-policy-systems", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/applied-policy-systems/dist"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21102"
+BASE_PATH = "/"

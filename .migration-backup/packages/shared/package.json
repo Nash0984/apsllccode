@@ -1,0 +1,13 @@
+{
+  "name": "@aps/shared",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Code used by more than one site in this repo. Holds no site branding.",
+  "exports": {
+    "./http": "./src/http.ts"
+  },
+  "peerDependencies": {
+    "zod": "^4.6.7"
+  }
+}
