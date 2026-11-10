@@ -7,17 +7,52 @@ export function json(body: unknown, status = 200): Response {
   });
 }
 
+const DEFAULT_MAX_BODY_BYTES = 256 * 1024;
+
 /**
  * Reads the JSON body and validates it against a Zod schema.
- * Returns the parsed data, or a 400 response the handler can return as is.
+ * Returns the parsed data, or a safe 4xx response the handler can return as is.
  */
 export async function parseBody<S extends ZodType>(
   request: Request,
   schema: S,
+  maxBytes = DEFAULT_MAX_BODY_BYTES,
 ): Promise<{ data: ZodInfer<S> } | { error: Response }> {
+  const contentLength = request.headers.get("content-length");
+  if (contentLength !== null) {
+    if (!/^\d+$/.test(contentLength)) {
+      return { error: json({ error: "Request body must be valid JSON" }, 400) };
+    }
+    if (Number(contentLength) > maxBytes) {
+      return { error: json({ error: "Request body is too large" }, 413) };
+    }
+  }
+
   let raw: unknown;
   try {
-    raw = await request.json();
+    const reader = request.body?.getReader();
+    if (!reader) {
+      return { error: json({ error: "Request body must be valid JSON" }, 400) };
+    }
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) {
+        await reader.cancel();
+        return { error: json({ error: "Request body is too large" }, 413) };
+      }
+      chunks.push(value);
+    }
+    const body = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) {
+      body.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    raw = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body));
   } catch {
     return { error: json({ error: "Request body must be valid JSON" }, 400) };
   }

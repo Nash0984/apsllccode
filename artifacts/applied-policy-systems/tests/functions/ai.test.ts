@@ -88,3 +88,11 @@ test("AI request size and type limits", async (t) => {
     ),
   );
 });
+
+test("AI endpoints reject JSON bodies above their configured byte limit", async () => {
+  const res = await extractLogic.onRequestPost({
+    request: post("/api/ai/extract-logic", { statutoryText: "x".repeat(300_000) }),
+    env: keyEnv,
+  });
+  assert.strictEqual(res.status, 413);
+});

@@ -55,7 +55,7 @@ export function PolicyManual() {
     }
 
     const node = result.message !== 'UNKNOWN' ? STATE_RULES_ONTOLOGY[result.message] : null;
-    addEvent('Policy Query', `Inquiry: "${userMessage}" | Result: ${result.message}`, node?.statute);
+    addEvent('Policy Query', `Policy query routed to ${result.message}.`, node?.statute);
     setChatHistory((prev) => [...prev, { role: 'system', content: result }]);
   };
 
