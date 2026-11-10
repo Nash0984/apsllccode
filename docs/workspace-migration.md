@@ -9,10 +9,15 @@ flows, Pages Functions, Gemini configuration and mailer binding are retained.
 `apps/llc` is a relative compatibility symlink to this directory, so existing
 test paths, scripts and links still resolve to the same source, not a second copy.
 
-The portfolio remains in `apps/portfolio`, including its generator, pages,
-tests, self-hosted fonts, CSS filters and script-free CSP. Its separate artifact
-registration is intentionally left for the follow-up. The mail Worker remains
-in `apps/mailer`; shared validation remains in `packages/shared`.
+The interactive personal portfolio is a separate web artifact in
+`artifacts/personal-portfolio`, package `@workspace/personal-portfolio`, preview
+`/personal-portfolio/`, with its own managed workflow. It retains the original
+professional content and brand assets, with client-side browsing interactions.
+The user expanded the port-only scope to request a well-designed interactive app.
+The original static portfolio remains in `apps/portfolio`, including its generator,
+pages, tests, self-hosted fonts, CSS filters and script-free CSP, so its existing
+Cloudflare build still works. The mail Worker remains in `apps/mailer`; shared
+validation remains in `packages/shared`.
 Legacy `@aps/*` names are retained for these packages to preserve consumers.
 
 ## Commands
@@ -24,9 +29,13 @@ Use Node 22 or newer and `pnpm install --frozen-lockfile` at the repository root
 - `pnpm run coverage`: original coverage reporting.
 - `pnpm run build:llc`: Cloudflare-compatible `dist` build.
 - `pnpm run build:portfolio`: original static generator.
+- `pnpm run build:portfolio:app`: interactive portfolio build, using its managed
+  artifact's build environment.
 
-Start the managed **Applied Policy Systems** and **API Server** workflows for
-Replit preview. The frontend uses Vite at `/`; the API artifact owns `/api`.
+Start the managed **Applied Policy Systems**, **API Server**, and
+**Graham O’Neill — Portfolio** workflows for Replit preview. The LLC frontend
+uses Vite at `/`; the API artifact owns `/api`, and the portfolio owns
+`/personal-portfolio/`.
 There is no Vite API proxy. Ports are supplied by the managed workflows.
 The API artifact runs the original development gateway and a private Wrangler
 Pages runtime, not the scaffold Express server. Functions stay beside the LLC
@@ -39,9 +48,9 @@ No migration verification sends real email. Gemini secrets are forwarded using
 the existing environment allow-list, never logged or written into files.
 
 Post-merge setup uses a frozen pnpm lockfile, checks and tests before building.
-While Wrangler is active it avoids replacing installed dependencies, validates
-the lockfile and verifies key runtime modules. If dependencies need installation,
-stop the preview and rerun setup; failures must not be ignored.
+It uses pnpm's incremental, versioned dependency store rather than wiping
+`node_modules` or rejecting updates while Wrangler is active. Workflow
+reconciliation follows installation; failures must not be ignored.
 
 ## Explicit scaffold differences and production compatibility
 

@@ -11,8 +11,12 @@ Read `docs/workspace-migration.md` for current commands and compatibility notes.
   preview `/`. `apps/llc` is a compatibility symlink, not a second source tree.
 - API: managed API Server workflow, routing `/api` to the existing development
   gateway and private Cloudflare Pages runtime. No Vite API proxy is needed.
-- Portfolio: original static site in `apps/portfolio`; separate artifact setup
-  is follow-up work. Keep its generator, native CSS filters and script-free CSP.
+- Portfolio: interactive app in `artifacts/personal-portfolio`, managed web
+  workflow, preview `/personal-portfolio/`. The user explicitly requested an
+  interactive, well-designed app rather than only a static-site port.
+- Legacy portfolio: keep `apps/portfolio` and its generator, CSS filters and
+  script-free CSP available for the existing Cloudflare build. The interactive
+  artifact may run its own JavaScript; do not loosen the legacy site's CSP.
 - Mailer: `apps/mailer`; validation: `packages/shared`.
 
 Use the managed workflows rather than root `pnpm dev`. Frontend changes
@@ -41,8 +45,9 @@ hot-reload; restart the API workflow after backend changes.
 ## Checks and setup
 
 `pnpm run lint`, `pnpm test`, and `pnpm run coverage` preserve the original checks.
-Post-merge setup is fail-fast. It uses a frozen lockfile and avoids replacing
-installed dependencies while live Wrangler previews are active.
+Post-merge setup is fail-fast. It uses an incremental pnpm install with a frozen
+lockfile; never use a clean reinstall while live previews are active. Do not
+reject a merge simply because the installed lockfile needs updating.
 The app does not use the scaffold database; do not add database dependencies
 or perform a schema push.
 
