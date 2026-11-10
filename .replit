@@ -26,13 +26,13 @@ args = "Personal portfolio"
 name = "LLC site"
 author = "agent"
 
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "npm run build:llc && cd apps/llc && npx --no-install wrangler pages dev dist --ip 0.0.0.0 --port 5000 --inspector-port 9230"
-waitForPort = 5000
-
 [workflows.workflow.metadata]
 outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run build:llc && node --experimental-strip-types scripts/dev-llc.mjs --email=gmail"
+waitForPort = 5000
 
 [[workflows.workflow]]
 name = "Personal portfolio"

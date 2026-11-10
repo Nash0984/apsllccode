@@ -22,9 +22,9 @@ export async function sendSiteEmail(env: Env, message: SiteEmail): Promise<Email
       body: JSON.stringify(message),
     });
     if (response.ok) return { ok: true };
-    console.error("[mail] mailer returned", response.status, await response.text().catch(() => ""));
-  } catch (error) {
-    console.error("[mail] mailer unreachable", error instanceof Error ? error.message : error);
+    console.error(JSON.stringify({ event: "mailer_failed", status: response.status }));
+  } catch {
+    console.error(JSON.stringify({ event: "mailer_unreachable" }));
   }
   return { ok: false, status: 502, error: "Email delivery failed" };
 }
