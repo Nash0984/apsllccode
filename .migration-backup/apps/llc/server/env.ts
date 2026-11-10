@@ -1,0 +1,17 @@
+/** The aps-mailer Worker, reached through a service binding. */
+export interface Fetcher {
+  fetch(input: string, init?: RequestInit): Promise<Response>;
+}
+
+/** Environment variables and bindings that Cloudflare Pages passes to every function on the LLC site. */
+export interface Env {
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
+  /** Service binding to the aps-mailer Worker, set in wrangler.toml. */
+  MAILER?: Fetcher;
+}
+
+export interface PagesContext {
+  request: Request;
+  env: Env;
+}

@@ -1,0 +1,97 @@
+import React, { useState } from 'react';
+import { FocusTrap } from 'focus-trap-react';
+import { useCase } from '../context/CaseContext';
+
+interface AuditDispatchModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+/** How long the "downloaded" message stays before the dialog closes. */
+const CLOSE_AFTER_SUCCESS_MS = 2500;
+
+/** USWDS modal that saves the session log as a JSON file in the browser. */
+export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps) {
+  const { activeCaseId, dispatchAuditTrail, isDispatching } = useCase();
+  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  if (!isOpen) return null;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      setStatus('idle');
+      await dispatchAuditTrail();
+      setStatus('success');
+      setTimeout(() => {
+        onClose();
+        setStatus('idle');
+      }, CLOSE_AFTER_SUCCESS_MS);
+    } catch (err: unknown) {
+      setStatus('error');
+      setErrorMessage(err instanceof Error && err.message ? err.message : 'The download failed.');
+    }
+  };
+
+  return (
+    <FocusTrap focusTrapOptions={{ onDeactivate: onClose, escapeDeactivates: true, clickOutsideDeactivates: true }}>
+      <div className="usa-modal-wrapper is-visible" role="dialog" aria-modal="true" aria-labelledby="audit-modal-title">
+        <div className="usa-modal-overlay">
+          <div className="usa-modal">
+            <div className="usa-modal__content">
+              <div className="usa-modal__main">
+                <h2 className="usa-modal__heading" id="audit-modal-title">
+                  Download the session log
+                </h2>
+                {status === 'success' ? (
+                  <div className="usa-prose" aria-live="polite">
+                    <p>Done. The file is in your browser’s downloads folder.</p>
+                  </div>
+                ) : (
+                  <form onSubmit={(e) => { void handleSubmit(e); }}>
+                    <div className="usa-prose">
+                      <p>
+                        File name: <code>APS_AUDIT_LOG_{activeCaseId}.json</code>
+                      </p>
+                      <p>The file stays on your device.</p>
+                    </div>
+                    {status === 'error' && (
+                      <div className="usa-alert usa-alert--error usa-alert--slim" role="alert">
+                        <div className="usa-alert__body">
+                          <p className="usa-alert__text">{errorMessage}</p>
+                        </div>
+                      </div>
+                    )}
+                    <div className="usa-modal__footer">
+                      <ul className="usa-button-group">
+                        <li className="usa-button-group__item">
+                          <button type="submit" className="usa-button" disabled={isDispatching}>
+                            {isDispatching ? 'Preparing file…' : 'Download the file'}
+                          </button>
+                        </li>
+                        <li className="usa-button-group__item">
+                          <button type="button" className="usa-button usa-button--outline" onClick={onClose}>
+                            Cancel
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </form>
+                )}
+              </div>
+              <button type="button" className="usa-button usa-modal__close" aria-label="Close this window" onClick={onClose}>
+                <svg className="usa-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </FocusTrap>
+  );
+}
