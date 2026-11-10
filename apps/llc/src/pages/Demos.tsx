@@ -11,6 +11,7 @@ import { useStrings } from '../content/strings';
 
 /** A case ID needs at least this many characters after trimming. */
 const MIN_CASE_ID_LENGTH = 5;
+const SAMPLE_CASE_ID = 'SAMPLE-1001';
 
 const DEMOS = [
   {
@@ -77,7 +78,7 @@ function CaseIdField() {
           {t('simulators.caseField.label')}
         </label>
         <span className="usa-hint" id={hintId}>
-          {t('simulators.caseField.hint')}
+          {t('simulators.caseField.hint')} Use the fictional sample ID if you are exploring.
         </span>
         {showError && (
           <span className="usa-error-message" id={errorId} role="alert">
@@ -98,6 +99,16 @@ function CaseIdField() {
       </div>
       <button className="usa-button" type="submit">
         {t('simulators.caseField.button')}
+      </button>
+      <button
+        className="usa-button usa-button--outline"
+        type="button"
+        onClick={() => {
+          setValue(SAMPLE_CASE_ID);
+          setShowError(false);
+        }}
+      >
+        Use sample case ID
       </button>
       <p aria-live="polite" className="margin-bottom-0">
         {activeCaseId && (
@@ -129,6 +140,38 @@ export default function Demos() {
 
         <DemoNotice />
 
+        <section className="demo-guide margin-y-4" aria-labelledby="demo-guide-title">
+          <div>
+            <p className="site-eyebrow site-eyebrow--dark">Quick start</p>
+            <h2 className="font-heading-lg margin-top-1" id="demo-guide-title">
+              Explore with sample data
+            </h2>
+            <p className="margin-bottom-0">
+              Set a fictional case ID, try an example question or rule, then review the session log. Example text is only
+              sent to Gemini if you submit it.
+            </p>
+          </div>
+          <ol className="usa-list demo-guide__steps">
+            <li>
+              <a className="usa-link" href={`#${CASE_FIELD_ID}`}>Set a sample case ID</a>
+            </li>
+            <li>
+              <a className="usa-link" href="#policy-questions">Try an example question</a>
+            </li>
+            <li>
+              {sessionLog.length > 0 ? (
+                <a className="usa-link" href="#download-session-log">Review or download your session log</a>
+              ) : (
+                'After a demo records activity, your session log is ready to review.'
+              )}
+            </li>
+          </ol>
+          <p aria-live="polite" className="demo-guide__status">
+            {activeCaseId ? 'A case ID is set.' : 'Start by setting a case ID.'}
+            {sessionLog.length > 0 ? ' Demo activity is ready to review.' : ' Run a demo to add activity.'}
+          </p>
+        </section>
+
         <CaseIdField />
 
         <nav aria-label="Demos on this page">
@@ -145,7 +188,7 @@ export default function Demos() {
 
         {activeCaseId && sessionLog.length > 0 && (
           <p>
-            <button type="button" className="usa-button usa-button--outline" onClick={() => { setIsModalOpen(true); }}>
+            <button id="download-session-log" type="button" className="usa-button usa-button--outline" onClick={() => { setIsModalOpen(true); }}>
               Download the session log
             </button>
           </p>
