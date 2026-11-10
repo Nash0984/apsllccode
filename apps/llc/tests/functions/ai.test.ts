@@ -59,6 +59,21 @@ test("AI request size and type limits", async (t) => {
       body: { message: "hi", history: [{ role: "model", parts: [{ text: "A".repeat(20_001) }] }] },
     },
     {
+      name: "chat-detailed refuses too many history turns",
+      mod: chatDetailed,
+      body: { message: "hi", history: Array(51).fill({ role: "user", parts: [{ text: "hi" }] }) },
+    },
+    {
+      name: "chat-detailed refuses too many parts in a history turn",
+      mod: chatDetailed,
+      body: { message: "hi", history: [{ role: "user", parts: Array(11).fill({ text: "hi" }) }] },
+    },
+    {
+      name: "analyze-audit refuses too many events",
+      mod: analyzeAudit,
+      body: { log: Array(501).fill({ timestamp: "t", type: "Policy Query", details: "q" }) },
+    },
+    {
       name: "analyze-audit refuses an oversized event",
       mod: analyzeAudit,
       body: { log: [{ timestamp: "t", type: "Policy Query", details: "A".repeat(6001) }] },
