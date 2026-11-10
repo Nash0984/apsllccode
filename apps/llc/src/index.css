@@ -13,6 +13,31 @@
   border-radius: 0.5rem;
 }
 
+.demo-guide {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-left: 0.5rem solid var(--aps-teal);
+  background: #f0f9fa;
+}
+
+.demo-guide h2 {
+  margin-bottom: 0.5rem;
+}
+
+.demo-guide__steps {
+  margin: 0;
+}
+
+.demo-guide__steps li + li {
+  margin-top: 0.5rem;
+}
+
+.demo-guide__status {
+  margin: 0;
+  font-weight: 700;
+}
+
 /* Policy question history. */
 .demo-chat {
   max-height: 32rem;

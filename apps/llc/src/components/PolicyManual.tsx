@@ -15,6 +15,7 @@ type ChatEntry = { role: 'user'; content: string } | { role: 'system'; content: 
 /** Delays, in milliseconds, before each progress message changes. */
 const PHASE_QUERYING_MS = 600;
 const PHASE_VERIFYING_MS = 1200;
+const SAMPLE_POLICY_QUESTION = 'How do I count overtime pay that changes each week?';
 
 export function PolicyManual() {
   const { t } = useStrings();
@@ -135,8 +136,18 @@ export function PolicyManual() {
           Your question
         </label>
         <span className="usa-hint" id="policy-question-hint">
-          For example: How do I count overtime pay that changes each week?
+          Use an example question or enter a question about a program rule.
         </span>
+        <button
+          className="usa-button usa-button--outline margin-y-2"
+          type="button"
+          onClick={() => {
+            setInput(SAMPLE_POLICY_QUESTION);
+            document.getElementById('policy-question')?.focus();
+          }}
+        >
+          Use example question
+        </button>
         <textarea
           className="usa-textarea maxw-full"
           id="policy-question"

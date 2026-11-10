@@ -98,6 +98,16 @@ export function ExtractionEngine() {
         <span className="usa-hint" id="logic-input-hint">
           The tool drafts the rule as SMT-LIB2 solver code and a JSON schema. AI writes the draft. No solver checks it.
         </span>
+        <button
+          className="usa-button usa-button--outline margin-y-2"
+          type="button"
+          onClick={() => {
+            setInput(EXAMPLE_RULE);
+            document.getElementById('logic-input')?.focus();
+          }}
+        >
+          Use example rule
+        </button>
         <textarea
           className="usa-textarea maxw-full"
           id="logic-input"
