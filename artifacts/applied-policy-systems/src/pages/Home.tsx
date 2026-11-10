@@ -9,20 +9,21 @@ export default function Home() {
   return (
     <>
       <Seo
-        description="SNAP and Medicaid rules expertise for the teams building eligibility systems. Applied Policy Systems puts a former state benefits director beside your engineers."
+        description="Tax filing, SNAP, Medicaid and LIHEAP rules translated into traceable requirements, tests and software prototypes for agencies and vendors."
         path="/"
       />
 
       <section className="site-hero" aria-labelledby="hero-title">
         <GridContainer>
           <div className="tablet-lg:grid-col-9">
-            <p className="site-eyebrow">For teams building eligibility systems</p>
+            <p className="site-eyebrow">For teams building tax and public-benefit systems</p>
             <h1 id="hero-title" className="site-hero__title">
-              Get SNAP and Medicaid rules right the first time.
+              Turn tax-filing, SNAP, Medicaid and LIHEAP rules into software that works.
             </h1>
             <p className="site-hero__lede">
-              We put a former state benefits director beside your engineers. Each requirement and test ties back to the
-              rule it comes from.
+              From free tax filing and tax credits to SNAP, Medicaid and LIHEAP, we help agencies and vendors turn
+              program rules into clear requirements, tests and working prototypes. Led by a former state benefits
+              director and tax-program strategist.
             </p>
             <div className="site-hero__actions">
               <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">
@@ -87,7 +88,8 @@ export default function Home() {
                 From the rule to working software
               </h2>
               <p className="font-body-md">
-                We start from the law, then the policy manual, then your system. Every reading of a rule is written down.
+                We start with the law, program rules and tax-filing guidance. Then we trace each requirement and test
+                back to its source—whether the example is a filing workflow, SNAP, Medicaid or LIHEAP.
               </p>
             </div>
             <div className="tablet-lg:grid-col-7">
@@ -115,7 +117,7 @@ export default function Home() {
           <div className="grid-row grid-gap flex-align-center">
             <div className="tablet-lg:grid-col-8">
               <h2 id="cta-title" className="font-heading-lg margin-0">
-                Building or fixing an eligibility system?
+                Building or improving a tax-filing or public-benefits system?
               </h2>
               <p className="margin-bottom-0">Tell us the program, the system and the deadline. We will say plainly if we can help.</p>
             </div>

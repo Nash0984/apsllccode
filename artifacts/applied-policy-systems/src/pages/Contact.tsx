@@ -139,7 +139,7 @@ export default function Contact() {
 
   return (
     <GridContainer className="padding-y-6">
-      <Seo title="Contact" description="Contact Applied Policy Systems about SNAP, Medicaid and tax-credit eligibility work." path="/contact" />
+      <Seo title="Contact" description="Contact Applied Policy Systems about tax filing, SNAP, Medicaid, LIHEAP and public-benefit systems." path="/contact" />
       <h1 className="font-heading-2xl margin-top-0">Contact</h1>
       <p className="usa-intro measure-5">
         Tell us about the program, the system and the deadline. You can also email{' '}

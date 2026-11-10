@@ -130,12 +130,16 @@ export default function Demos() {
       <GridContainer className="padding-top-6">
         <Seo
           title="Demos"
-          description="Three working prototypes that show how program rules can be checked, looked up and turned into logic."
+          description="Three working prototypes for turning sample tax-filing and public-benefit rules into checks, cited answers and reviewable logic."
           path="/demos"
         />
         <h1 className="font-heading-2xl margin-top-0">Demos</h1>
         <p className="usa-intro measure-5">
           Three working prototypes that show how program rules can be checked, looked up and turned into logic.
+        </p>
+        <p className="measure-5">
+          The same approach can support examples from free tax filing, tax credits, SNAP, Medicaid and LIHEAP. These
+          demos use simplified sample content; they do not file taxes or make official eligibility decisions.
         </p>
 
         <DemoNotice />

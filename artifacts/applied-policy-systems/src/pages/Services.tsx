@@ -14,7 +14,7 @@ export default function Services() {
         <GridContainer>
           <Seo
             title="Services"
-            description="Eligibility and quality control expertise, policy-to-requirements work, and rules-as-code prototypes for SNAP, Medicaid and tax-credit programs."
+            description="Tax-filing and public-benefit expertise, policy-to-requirements work, and rules-as-code prototypes for SNAP, Medicaid, LIHEAP and tax-credit programs."
             path="/services"
           />
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
@@ -22,8 +22,8 @@ export default function Services() {
             Three ways we help
           </h1>
           <p className="usa-intro measure-5">
-            Graham O’Neill, the founder, leads every project himself. He directed benefits access at the Maryland
-            Department of Human Services.
+            Graham O’Neill, the founder, leads every project himself. His experience spans free tax filing, tax credits,
+            SNAP, Medicaid and LIHEAP, including directing benefits access at the Maryland Department of Human Services.
           </p>
           <nav aria-label="Services on this page">
             <ul className="site-jumplinks">
