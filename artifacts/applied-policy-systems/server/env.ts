@@ -3,12 +3,19 @@ export interface Fetcher {
   fetch(input: string, init?: RequestInit): Promise<Response>;
 }
 
+/** Cloudflare edge rate-limit binding configured in wrangler.toml. */
+export interface RateLimiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
 /** Environment variables and bindings that Cloudflare Pages passes to every function on the LLC site. */
 export interface Env {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   /** Service binding to the aps-mailer Worker, set in wrangler.toml. */
   MAILER?: Fetcher;
+  /** Shared edge rate limit for anonymous AI requests. */
+  AI_RATE_LIMITER?: RateLimiter;
 }
 
 export interface PagesContext {

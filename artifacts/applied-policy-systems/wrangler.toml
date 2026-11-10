@@ -10,6 +10,13 @@ compatibility_date = "2026-04-09"
 [secrets]
 required = ["GEMINI_API_KEY"]
 
+# Shared per-client edge limit for all anonymous AI endpoints.
+# Keep the Retry-After value in functions/api/ai/_middleware.ts aligned with this period.
+[[ratelimits]]
+name = "AI_RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
 # Contact form email goes through the aps-mailer Worker (apps/mailer).
 [[services]]
 binding = "MAILER"
