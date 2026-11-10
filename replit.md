@@ -37,7 +37,6 @@ Setup verification passed: builds for both sites, `npm run lint`, and all 158 te
 
 Known imported issues:
 
-- `npm audit` reports one high-severity Zod advisory (GHSA-mrhx-c7xc-m3w5). Its suggested fix is a major-version upgrade, intentionally deferred rather than forcing a potentially breaking dependency change during environment setup.
 - Wrangler warns about the LLC's existing catch-all `_redirects` rule. Checked LLC routes still return successfully.
 - The LLC's existing Cloudflare analytics beacon can report a CORS error in a local screenshot; this does not prevent rendering.
 

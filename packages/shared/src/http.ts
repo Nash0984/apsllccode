@@ -1,4 +1,4 @@
-import type { ZodTypeAny, infer as ZodInfer } from "zod";
+import { flattenError, type ZodType, type infer as ZodInfer } from "zod";
 
 export function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -11,7 +11,7 @@ export function json(body: unknown, status = 200): Response {
  * Reads the JSON body and validates it against a Zod schema.
  * Returns the parsed data, or a 400 response the handler can return as is.
  */
-export async function parseBody<S extends ZodTypeAny>(
+export async function parseBody<S extends ZodType>(
   request: Request,
   schema: S,
 ): Promise<{ data: ZodInfer<S> } | { error: Response }> {
@@ -23,7 +23,7 @@ export async function parseBody<S extends ZodTypeAny>(
   }
   const result = schema.safeParse(raw);
   if (!result.success) {
-    return { error: json({ error: "Invalid request", details: result.error.flatten() }, 400) };
+    return { error: json({ error: "Invalid request", details: flattenError(result.error) }, 400) };
   }
   return { data: result.data };
 }
