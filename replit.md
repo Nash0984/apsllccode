@@ -46,8 +46,9 @@ hot-reload; restart the API workflow after backend changes.
 
 `pnpm run lint`, `pnpm test`, and `pnpm run coverage` preserve the original checks.
 Post-merge setup is fail-fast. It uses an incremental pnpm install with a frozen
-lockfile; never use a clean reinstall while live previews are active. Do not
-reject a merge simply because the installed lockfile needs updating.
+lockfile, runs checks, and builds both sites. Never use a clean reinstall while
+live previews are active, and do not reject a merge simply because the installed
+lockfile needs updating.
 The app does not use the scaffold database; do not add database dependencies
 or perform a schema push.
 

@@ -49,8 +49,8 @@ the existing environment allow-list, never logged or written into files.
 
 Post-merge setup uses a frozen pnpm lockfile, checks and tests before building.
 It uses pnpm's incremental, versioned dependency store rather than wiping
-`node_modules` or rejecting updates while Wrangler is active. Workflow
-reconciliation follows installation; failures must not be ignored.
+`node_modules` or rejecting dependency updates while previews are active.
+Workflow reconciliation follows installation; failures must not be ignored.
 
 ## Explicit scaffold differences and production compatibility
 
