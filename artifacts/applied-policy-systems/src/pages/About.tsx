@@ -49,7 +49,7 @@ export default function About() {
         <GridContainer>
           <Seo
             title="About"
-            description="Applied Policy Systems LLC was founded in 2026 by Graham O’Neill, former Director of Benefits Access at the Maryland Department of Human Services."
+            description="Applied Policy Systems LLC helps teams build tax-filing and public-benefit systems, drawing on work across SNAP, Medicaid, LIHEAP and tax credits."
             path="/about"
           />
           <p className="site-eyebrow site-eyebrow--dark">About</p>
@@ -57,9 +57,9 @@ export default function About() {
             Built by someone who ran the programs
           </h1>
           <p className="usa-intro measure-5">
-            Applied Policy Systems LLC is a
-            Pennsylvania firm founded in March 2026. We help agencies and their
-            vendors build benefit and tax credit rules into systems.
+            Applied Policy Systems LLC is a Pennsylvania firm founded in March 2026. We help agencies and their vendors
+            build tax-filing and public-benefit rules into systems, with examples across free tax filing, tax credits,
+            SNAP, Medicaid and LIHEAP.
           </p>
         </GridContainer>
       </section>

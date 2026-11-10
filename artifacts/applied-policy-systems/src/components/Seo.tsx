@@ -4,7 +4,7 @@ const SITE = 'Applied Policy Systems';
 
 /** Sets the page title, description and canonical URL. */
 export function Seo({ title, description, path }: { title?: string; description: string; path: string }) {
-  const fullTitle = title ? `${title} | ${SITE}` : `${SITE} | Benefits eligibility and policy expertise`;
+  const fullTitle = title ? `${title} | ${SITE}` : `${SITE} | Tax filing and public-benefit systems`;
   const url = `https://appliedpolicysystems.com${path}`;
   return (
     <Helmet>
