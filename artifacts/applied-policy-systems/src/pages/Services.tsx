@@ -19,7 +19,7 @@ export default function Services() {
           />
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
           <h1 id="services-title" className="font-heading-2xl margin-top-1">
-            Three ways we help
+            Services that connect policy to practice
           </h1>
           <p className="usa-intro measure-5">
             Public services are experienced through forms, rules, referrals, tax filing, benefits and casework. We connect

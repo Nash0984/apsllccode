@@ -35,6 +35,9 @@ test("LLC messaging connects program rules to people and usable software", () =>
   const home = readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8");
   const about = readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8");
   const servicesPage = readFileSync(new URL("../src/pages/Services.tsx", import.meta.url), "utf8");
+  assert.match(home, /How we help connect policy and services/);
+  assert.match(servicesPage, /Services that connect policy to practice/);
+  assert.doesNotMatch(`${home}\n${servicesPage}`, /Three ways we help/);
   assert.match(home, /SNAP, Medicaid and LIHEAP rules into software people can use/);
   assert.match(home, /easier for families to use and easier\s+for program teams to run/);
   assert.match(home, /Building or improving a public-service system/);
