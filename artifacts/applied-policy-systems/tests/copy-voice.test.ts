@@ -35,6 +35,8 @@ test("LLC messaging connects program rules to people and usable software", () =>
   const home = readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8");
   const about = readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8");
   const servicesPage = readFileSync(new URL("../src/pages/Services.tsx", import.meta.url), "utf8");
+  const contact = readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(home, /How we help connect policy and services/);
   assert.match(servicesPage, /Services that connect policy to practice/);
   assert.doesNotMatch(`${home}\n${servicesPage}`, /Three ways we help/);
@@ -55,4 +57,11 @@ test("LLC messaging connects program rules to people and usable software", () =>
   assert.match(servicesPage, /Clear sources\. Tested rules\. Human judgment\./);
   assert.match(servicesPage, /jurisdiction and effective date/);
   assert.match(servicesPage, /decisions that need a person/);
+  assert.match(contact, /Tax and benefit program operations/);
+  assert.match(contact, /Build-ready requirements from policy/);
+  assert.match(contact, /Traceable rules and software prototypes/);
+  assert.doesNotMatch(contact, /Eligibility and quality control expertise/);
+  assert.match(html, /og:title" content="Applied Policy Systems \| Tax filing and public-benefit systems"/);
+  assert.match(html, /twitter:title" content="Applied Policy Systems \| Tax filing and public-benefit systems"/);
+  assert.doesNotMatch(html, /Benefits eligibility and policy expertise/);
 });
