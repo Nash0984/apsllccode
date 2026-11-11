@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#00687d"/><rect x="8" y="10" width="16" height="3" rx="1.5" fill="#fff"/><rect x="8" y="18" width="12" height="3" rx="1.5" fill="#fff"/><rect x="8" y="26" width="8" height="3" rx="1.5" fill="#fff"/><path d="M21 26.5l4 4 8-9" fill="none" stroke="#ffbe2e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="8" fill="#00687d"/>
+  <path d="M20 4 34 12v16L20 36 6 28V12L20 4Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="m20 4 14 8-14 8-14-8 14-8Z" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M6 12 20 20v16L6 28V12Z" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="m34 12-14 8v16l14-8V12Z" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M20 20V36" fill="none" stroke="#fff" stroke-width="1.2"/>
+  <circle cx="20" cy="20" r="2.5" fill="#ffbe2e" stroke="#00687d" stroke-width=".8"/>
+</svg>

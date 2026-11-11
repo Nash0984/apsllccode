@@ -105,7 +105,10 @@ export function Layout() {
             <Title>
               <Link to="/" title="Applied Policy Systems home" className="site-brand">
                 <BrandMark />
-                <span>Applied Policy Systems</span>
+                <span className="site-brand__wordmark">
+                  <span>Applied Policy</span>
+                  <span>Systems LLC</span>
+                </span>
               </Link>
             </Title>
             <NavMenuButton onClick={() => { setExpanded((open) => !open); }} label="Menu" />
