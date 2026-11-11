@@ -4,8 +4,8 @@ export function BrandMark() {
     <img
       className="site-brand__mark"
       src={`${import.meta.env.BASE_URL}favicon.svg`}
-      width={40}
-      height={40}
+      width={44}
+      height={44}
       alt=""
       aria-hidden="true"
     />
