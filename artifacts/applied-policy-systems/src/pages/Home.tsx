@@ -42,7 +42,7 @@ export default function Home() {
         <GridContainer>
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
           <h2 id="services-title" className="font-heading-xl margin-top-1">
-            Three ways we help
+            How we help connect policy and services
           </h2>
           <ul className="site-cards" aria-label="Services">
             {SERVICES.map((service) => (
