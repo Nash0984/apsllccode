@@ -14,7 +14,7 @@ export default function Services() {
         <GridContainer>
           <Seo
             title="Services"
-            description="Tax-filing and public-benefit expertise, policy-to-requirements work, and rules-as-code prototypes for SNAP, Medicaid, LIHEAP and tax-credit programs."
+            description="Connect public program policy to operations, build-ready requirements, and traceable software prototypes for tax and benefit services."
             path="/services"
           />
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
@@ -22,8 +22,12 @@ export default function Services() {
             Three ways we help
           </h1>
           <p className="usa-intro measure-5">
-            Graham O’Neill, the founder, leads every project himself. His experience spans free tax filing, tax credits,
-            SNAP, Medicaid and LIHEAP, including directing benefits access at the Maryland Department of Human Services.
+            Public services are experienced through forms, rules, referrals, tax filing, benefits and casework. We connect
+            policy to the workflows and software people and program teams use.
+          </p>
+          <p className="measure-5">
+            Founder Graham O’Neill brings 15 years of benefits and tax-program experience, including directing benefits
+            access at the Maryland Department of Human Services.
           </p>
           <nav aria-label="Services on this page">
             <ul className="site-jumplinks">
@@ -83,6 +87,19 @@ export default function Services() {
           </GridContainer>
         </section>
       ))}
+
+      <section className="padding-y-6 bg-base-lightest" aria-labelledby="grounded-title">
+        <GridContainer>
+          <h2 id="grounded-title" className="font-heading-xl margin-top-0">
+            Clear sources. Tested rules. Human judgment.
+          </h2>
+          <ul className="usa-list measure-7">
+            <li>Trace requirements to the policy source, jurisdiction and effective date.</li>
+            <li>Test expected results with made-up scenarios before drawing conclusions.</li>
+            <li>Make limits and decisions that need a person explicit.</li>
+          </ul>
+        </GridContainer>
+      </section>
 
       <section className="site-cta padding-y-6" aria-labelledby="start-title">
         <GridContainer>

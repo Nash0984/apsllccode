@@ -16,54 +16,54 @@ export interface Service {
 
 export const SERVICES: Service[] = [
   {
-    id: 'eligibility-expertise',
+    id: 'program-operations',
     icon: 'expert',
-    title: 'Tax and public-benefit rule expertise',
+    title: 'Connect policy to program operations',
     summary:
-      'A former state benefits director and tax-program strategist helps teams interpret rules across SNAP, Medicaid and LIHEAP, plus free tax filing and tax credits. Quality control is the federal review that checks a sample of benefit cases for errors.',
+      'Bring benefits, tax-program and service-delivery experience to changes that span SNAP, Medicaid, LIHEAP, free tax filing and tax credits.',
     details: [
-      'Answer implementation questions with the source rule and its effect on system behavior.',
-      'Review benefit quality-control cases and tax-program workflows to find gaps software can prevent.',
+      'Map how rules affect intake, verification, referrals, casework and tax-filing workflows.',
+      'Find gaps between policy, software, agencies, vendors and community service partners.',
     ],
     deliverables: [
-      'A log of rule questions and cited answers',
-      'Error causes tied to screens, fields or business rules',
-      'Review notes on notices, forms and screens',
+      'A workflow map with handoffs and decision points',
+      'Findings tied to a rule, screen, form or case action',
+      'Prioritized options for program and technology teams',
     ],
-    forWhom: 'Vendors building state eligibility systems, and agency teams.',
+    forWhom: 'Agency teams, public-service vendors and organizations that connect people with benefits or tax help.',
   },
   {
     id: 'requirements',
     icon: 'requirements',
-    title: 'Policy to requirements',
+    title: 'Turn policy into build-ready requirements',
     summary:
-      'We turn laws, policy manuals and tax-filing guidance into requirements and tests. Examples include SNAP, Medicaid, LIHEAP and tax-credit programs.',
+      'Translate laws, policy guidance and tax-filing rules into requirements that policy teams can verify and engineers can test.',
     details: [
-      'Requirements engineers can build and policy staff can check.',
-      'Test cases for edge cases across benefit and tax-filing workflows.',
+      'Link each requirement to its source, jurisdiction and effective date.',
+      'Test ordinary cases, edge cases and changes to benefit or tax rules.',
     ],
     deliverables: [
-      'Requirements with a citation on every line',
-      'Test cases with expected results',
-      'A table linking each law to its requirement and test',
+      'Source-linked, build-ready requirements',
+      'Expected-result tests and rule-to-test mapping',
+      'Change-impact notes for an identified policy update',
     ],
-    forWhom: 'Agencies planning a system change, and their vendors.',
+    forWhom: 'Agencies planning a system change and the vendors implementing it.',
   },
   {
     id: 'prototypes',
     icon: 'code',
-    title: 'Rules-as-code prototypes',
+    title: 'Prototype traceable rules and tools',
     summary:
-      'Rules-as-code means writing selected program rules as software you can test. We build small prototypes for examples such as SNAP, Medicaid, LIHEAP, refundable credits and free tax-filing workflows.',
+      'Model selected program rules in small software prototypes so teams can inspect the logic before committing to a production build.',
     details: [
-      'Each rule is stored with the text it comes from.',
-      'Each rule has tests, and a person reviews every decision.',
+      'Use made-up scenarios to demonstrate how selected rules behave.',
+      'Link rules to dated sources, test expected outcomes and flag human judgments.',
     ],
     deliverables: [
-      'A working prototype on made-up data',
-      'The rules and their tests',
-      'A short note on what can be automated and what needs a person',
+      'A working prototype using fabricated data',
+      'Readable rules with source references and tests',
+      'A clear account of limits and decisions that need a person',
     ],
-    forWhom: 'Agencies, funders and vendors.',
+    forWhom: 'Agencies, funders and vendors evaluating a new workflow or system change.',
   },
 ];
