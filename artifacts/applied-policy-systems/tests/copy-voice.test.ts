@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
+import { readFileSync } from "node:fs";
 import { PROOF } from "../src/content/proof.ts";
 import { SERVICES } from "../src/content/services.ts";
 
@@ -28,4 +29,14 @@ test("LLC proof points and services follow the copy rules", () => {
     RULES.filter(([, breaks]) => breaks(text)).map(([rule]) => `${rule}: ${text}`),
   );
   assert.deepStrictEqual(broken, []);
+});
+
+test("LLC messaging connects program rules to people and usable software", () => {
+  const home = readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8");
+  const about = readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8");
+  assert.match(home, /SNAP, Medicaid and LIHEAP rules into software people can use/);
+  assert.match(home, /easier for families to use and easier\s+for program teams to run/);
+  assert.match(home, /Building or improving a public-service system/);
+  assert.match(home, /From policy to tools people can use/);
+  assert.match(about, /Public services should work in real life, not just on paper/);
 });

@@ -120,7 +120,8 @@ export default function About() {
             How we work
           </h2>
           <p className="measure-5">
-            Software should follow the law and show how it reached each result. Caseworkers make the decisions.
+            Public services should work in real life, not just on paper. Software should follow the law and show how it
+            reached each result. Caseworkers make the decisions.
           </p>
         </section>
 
