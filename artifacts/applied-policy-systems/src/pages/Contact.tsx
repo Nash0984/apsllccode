@@ -6,9 +6,9 @@ import { CONTACT_EMAIL } from '../components/Layout';
 import { CONTACT_LIMITS, topicPrefix } from '../../server/contactLimits.ts';
 
 const TOPICS = [
-  'Eligibility and quality control expertise',
-  'Policy to requirements',
-  'Rules-as-code prototypes',
+  'Tax and benefit program operations',
+  'Build-ready requirements from policy',
+  'Traceable rules and software prototypes',
   'Something else',
 ];
 
@@ -142,7 +142,10 @@ export default function Contact() {
       <Seo title="Contact" description="Contact Applied Policy Systems about tax filing, SNAP, Medicaid, LIHEAP and public-benefit systems." path="/contact" />
       <h1 className="font-heading-2xl margin-top-0">Contact</h1>
       <p className="usa-intro measure-5">
-        Tell us about the program, the system and the deadline. You can also email{' '}
+        Tell us about the program, the system and the deadline.
+      </p>
+      <p className="measure-5">
+        You can also email{' '}
         <a className="usa-link" href={`mailto:${CONTACT_EMAIL}`}>
           {CONTACT_EMAIL}
         </a>
