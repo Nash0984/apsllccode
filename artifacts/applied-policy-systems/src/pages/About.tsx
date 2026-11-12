@@ -49,17 +49,17 @@ export default function About() {
         <GridContainer>
           <Seo
             title="About"
-            description="Applied Policy Systems LLC helps teams build tax-filing and public-benefit systems, drawing on work across SNAP, Medicaid, LIHEAP and tax credits."
+            description="Applied Policy Systems LLC connects tax and benefit program rules to workflows, testable requirements and small prototypes."
             path="/about"
           />
           <p className="site-eyebrow site-eyebrow--dark">About</p>
           <h1 id="about-title" className="font-heading-2xl margin-top-1">
-            Built by someone who ran the programs
+            Experience inside tax and benefits programs
           </h1>
           <p className="usa-intro measure-5">
-            Applied Policy Systems LLC is a Pennsylvania firm founded in March 2026. We help agencies and their vendors
-            build tax-filing and public-benefit rules into systems, with examples across free tax filing, tax credits,
-            SNAP, Medicaid and LIHEAP.
+            Applied Policy Systems LLC was founded in Pennsylvania in March 2026. We work with agencies and vendors on
+            tax-filing and public-benefit systems, drawing on examples from free tax filing, tax credits, SNAP,
+            Medicaid and LIHEAP.
           </p>
         </GridContainer>
       </section>
@@ -72,7 +72,7 @@ export default function About() {
                 alt="Portrait of Graham O’Neill"
                 width={385}
                 height={385}
-                className="width-full radius-lg shadow-2"
+                className="width-full height-auto radius-lg shadow-2"
               />
             </div>
             <div className="tablet:grid-col-9">
@@ -120,8 +120,8 @@ export default function About() {
             How we work
           </h2>
           <p className="measure-5">
-            Public services should work in real life, not just on paper. Software should follow the law and show how it
-            reached each result. Caseworkers make the decisions.
+            We trace requirements to their sources and test them with sample cases. Prototypes help teams inspect the
+            logic; they do not make program decisions.
           </p>
         </section>
 

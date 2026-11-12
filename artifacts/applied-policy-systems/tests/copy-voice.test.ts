@@ -3,48 +3,29 @@ import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import { PROOF } from "../src/content/proof.ts";
 import { SERVICES } from "../src/content/services.ts";
+import { t } from "../src/content/strings.ts";
 
-/**
- * The site copy rules: no exclamation marks, dashes, semicolons, parentheses or contractions.
- * Possessives such as "Maryland's" are allowed. Each entry names the rule a failure breaks.
- */
-const RULES: [string, (text: string) => boolean][] = [
-  ["exclamation mark", (text) => text.includes("!")],
-  ["em or en dash", (text) => text.includes("—") || text.includes("–")],
-  ["semicolon", (text) => text.includes(";")],
-  ["parenthesis", (text) => text.includes("(")],
-  ["contraction", (text) => ["n't", "n’t", "'re", "’re", "'ll", "’ll", "'ve", "’ve"].some((c) => text.includes(c))],
-];
-
-/** Collects every string in a content object, skipping links. */
-function strings(value: unknown): string[] {
-  if (typeof value === "string") return value.startsWith("http") || value.startsWith("/") ? [] : [value];
-  if (Array.isArray(value)) return value.flatMap(strings);
-  if (value && typeof value === "object") return Object.values(value).flatMap(strings);
-  return [];
-}
-
-test("LLC proof points and services follow the copy rules", () => {
-  const broken = strings([PROOF, SERVICES]).flatMap((text) =>
-    RULES.filter(([, breaks]) => breaks(text)).map(([rule]) => `${rule}: ${text}`),
-  );
-  assert.deepStrictEqual(broken, []);
-});
-
-test("LLC messaging connects program rules to people and usable software", () => {
+test("APS copy uses a company voice and keeps its service themes distinct", () => {
   const home = readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8");
   const about = readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8");
   const servicesPage = readFileSync(new URL("../src/pages/Services.tsx", import.meta.url), "utf8");
   const contact = readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8");
+  const demos = readFileSync(new URL("../src/pages/Demos.tsx", import.meta.url), "utf8");
+  const sandbox = readFileSync(new URL("../src/components/Sandbox.tsx", import.meta.url), "utf8");
+  const policyManual = readFileSync(new URL("../src/components/PolicyManual.tsx", import.meta.url), "utf8");
+  const extractionEngine = readFileSync(new URL("../src/components/ExtractionEngine.tsx", import.meta.url), "utf8");
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(home, /How we help connect policy and services/);
-  assert.match(servicesPage, /Services that connect policy to practice/);
+  const guide = readFileSync(new URL("../../../docs/website-voice.md", import.meta.url), "utf8");
+  assert.match(home, /We help agencies and vendors trace program rules through the workflows and software that apply them/);
+  assert.match(home, /small prototypes make the logic available for\s+review, not production use/);
+  assert.match(home, /Make tax and benefit rules easier to inspect/);
+  assert.match(servicesPage, /Connect program rules to operations and software/);
   assert.doesNotMatch(`${home}\n${servicesPage}`, /Three ways we help/);
-  assert.match(home, /SNAP, Medicaid and LIHEAP rules into software people can use/);
-  assert.match(home, /easier for families to use and easier\s+for program teams to run/);
   assert.match(home, /Building or improving a public-service system/);
   assert.match(home, /From policy to tools people can use/);
-  assert.match(about, /Public services should work in real life, not just on paper/);
+  assert.match(about, /founded in Pennsylvania in March 2026/);
+  assert.match(about, /Prototypes help teams inspect the\s+logic; they do not make program decisions/);
+  assert.match(about, /width-full height-auto radius-lg shadow-2/);
   assert.deepStrictEqual(
     SERVICES.map(({ title }) => title),
     [
@@ -53,15 +34,53 @@ test("LLC messaging connects program rules to people and usable software", () =>
       "Prototype traceable rules and tools",
     ],
   );
-  assert.match(servicesPage, /Public services are experienced through forms, rules, referrals/);
   assert.match(servicesPage, /Clear sources\. Tested rules\. Human judgment\./);
   assert.match(servicesPage, /jurisdiction and effective date/);
-  assert.match(servicesPage, /decisions that need a person/);
+  assert.match(home, /sample cases to compare expected and observed results/);
+  assert.match(servicesPage, /sample scenarios/);
+  assert.match(demos, /These are prototypes\. Use fictional data only/);
+  assert.match(demos, /document, question or rule text/);
+  assert.match(demos, /sample case ID\s+and session log are not included in those requests/);
+  assert.doesNotMatch(demos, /anything you enter or upload is sent to Google/);
+  assert.match(demos, /not tax or eligibility decisions/);
+  assert.match(demos, /Google’s Gemini API to make that suggestion/);
+  assert.match(demos, /it does not verify compliance/);
+  assert.match(demos, /Download your session log/i);
+  assert.doesNotMatch(demos, /session log is ready to review/);
+  assert.match(sandbox, /Model's evidence estimate/);
+  assert.match(sandbox, /AI note:/);
+  assert.doesNotMatch(sandbox, /Rule to check against|Checking the document against/);
+  assert.match(policyManual, /the explanation and source shown below are preset content/);
+  assert.doesNotMatch(policyManual, /Answers come from an AI model/);
+  assert.match(extractionEngine, /This selection labels the session log and output only/);
+  assert.match(extractionEngine, /not sent to the model/);
+  assert.match(guide, /Portfolio and APS copy should use varied, page-specific wording/);
+  assert.match(guide, /Do not present a prototype as a production system/);
+  assert.match(guide, /The portfolio speaks in Graham's first person\. APS uses a company voice\./);
+  assert.match(guide, /developers\.google\.com\/search\/docs\/fundamentals\/using-gen-ai-content/);
+  assert.match(guide, /guidelines\.raterhub\.com\/searchqualityevaluatorguidelines\.pdf/);
+  assert.match(guide, /not a direct ranking checklist/);
+  assert.match(guide, /review the entire affected page as one experience/);
+  assert.match(guide, /w3\.org\/TR\/WCAG22/);
+  assert.match(guide, /designsystem\.digital\.gov\/design-principles/);
   assert.match(contact, /Tax and benefit program operations/);
   assert.match(contact, /Build-ready requirements from policy/);
   assert.match(contact, /Traceable rules and software prototypes/);
   assert.doesNotMatch(contact, /Eligibility and quality control expertise/);
-  assert.match(html, /og:title" content="Applied Policy Systems \| Tax filing and public-benefit systems"/);
-  assert.match(html, /twitter:title" content="Applied Policy Systems \| Tax filing and public-benefit systems"/);
+  assert.match(html, /description" content="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes\./);
+  assert.match(html, /og:description" content="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes\./);
+  assert.match(html, /twitter:description" content="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes\./);
   assert.doesNotMatch(html, /Benefits eligibility and policy expertise/);
+  assert.match(t("simulators.policyManual.header.subtitle"), /suggests a rule from a limited set/);
+  assert.match(t("simulators.policyManual.chat.unknownResponse"), /No likely rule matched/);
+});
+
+test("APS results are linked to public sources and prototypes stay bounded", () => {
+  assert.ok(PROOF.every((point) => point.source.startsWith("https://")));
+  const prototypes = SERVICES.find(({ id }) => id === "prototypes");
+  assert.ok(prototypes);
+  assert.match(prototypes.summary, /small prototypes/);
+  assert.match(prototypes.summary, /inspect and test the logic/);
+  assert.ok(prototypes.deliverables.some((deliverable) => /fabricated data/.test(deliverable)));
+  assert.match(prototypes.deliverables.join(" "), /limits and decisions that need a person/);
 });

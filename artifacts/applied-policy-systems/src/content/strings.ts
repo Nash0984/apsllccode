@@ -20,7 +20,7 @@ const STRINGS = {
     "policyManual": {
       "header": {
         "title": "Ask about a rule",
-        "subtitle": "The demo names the rule that fits your question and where it comes from."
+        "subtitle": "The demo suggests a rule from a limited set and shows its source for you to review."
       },
       "processing": {
         "analyzing": "Reading your question…",
@@ -35,7 +35,7 @@ const STRINGS = {
         "statutoryAuthority": "Legal source",
         "policyParameters": "What the rule says",
         "systemLogic": "Steps to apply it",
-        "unknownResponse": "No rule matched your question. Try other words, or ask a policy expert."
+        "unknownResponse": "No likely rule matched your question. Try other words, or ask a policy expert."
       }
     }
   }
