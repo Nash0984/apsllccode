@@ -1,43 +1,44 @@
 import { Link } from "react-router-dom";
 import { GridContainer } from "@trussworks/react-uswds";
 import { Seo } from "../components/Seo";
+import { claimText } from "@workspace/website-claims";
 
 /** Roles from the Career Fact Base. Titles and dates match the confirmed records. */
 const CAREER = [
   {
-    years: "2025 to 2026",
-    org: "Maryland Department of Human Services",
-    role: "Director, Office of Benefits Access",
+    years: claimText("career.maryland-range", "years"),
+    org: claimText("career.maryland-company"),
+    role: claimText("career.maryland-title", "short"),
     note: "Led a new office for benefits outreach, renewals and free tax help.",
   },
   {
-    years: "2022 to 2024",
-    org: "Prosperity Now",
-    role: "Tax Policy Strategist, Taxpayer Opportunity Network",
-    note: "Ran a national network of 10,000+ free tax preparers.",
+    years: claimText("career.prosperity-range", "years"),
+    org: claimText("career.prosperity-company"),
+    role: claimText("career.prosperity-title"),
+    note: `Ran a national network of ${claimText("career.practitioner-network")} free tax preparers.`,
   },
   {
-    years: "2018 to 2021",
-    org: "Campaign for Working Families, Philadelphia",
-    role: "Director of Partnerships",
+    years: claimText("career.cwf-range", "years"),
+    org: claimText("career.cwf-company"),
+    role: claimText("career.cwf-title"),
     note: "Moved free tax filing online when COVID-19 closed tax sites.",
   },
   {
-    years: "2016 to 2018",
-    org: "City of Philadelphia, Department of Revenue",
-    role: "Director of Taxpayer Assistance & Credit Programs",
+    years: claimText("career.philadelphia-revenue-range", "years"),
+    org: claimText("career.philadelphia-revenue-company"),
+    role: claimText("career.philadelphia-revenue-title"),
     note: "Ran You Earned It Philly, a campaign for the Earned Income Tax Credit.",
   },
   {
-    years: "2015 to 2016",
-    org: "City of Philadelphia, Mayor’s Office of Community Empowerment and Opportunity",
-    role: "Benefits Access Coordinator",
+    years: claimText("career.philadelphia-mayor-range", "years"),
+    org: claimText("career.philadelphia-mayor-company"),
+    role: claimText("career.philadelphia-mayor-title"),
     note: "Measured how many people lost benefits at renewal.",
   },
   {
-    years: "2013 to 2015",
-    org: "Benefits Data Trust",
-    role: "Outreach Specialist to Policy Coordinator",
+    years: claimText("career.bdt-range", "years"),
+    org: claimText("career.bdt-company"),
+    role: claimText("career.bdt-title", "short"),
     note: "Enrolled people in benefits in Pennsylvania, Maryland and New York City.",
   },
 ];
@@ -57,7 +58,7 @@ export default function About() {
             Experience inside tax and benefits programs
           </h1>
           <p className="usa-intro measure-5">
-            Applied Policy Systems LLC was founded in Pennsylvania in March 2026. We work with agencies and vendors on
+            Applied Policy Systems LLC was founded in Pennsylvania in {claimText("career.aps-founded")}. We work with agencies and vendors on
             tax-filing and public-benefit systems, drawing on examples from free tax filing, tax credits, SNAP,
             Medicaid and LIHEAP.
           </p>
@@ -69,7 +70,7 @@ export default function About() {
             <div className="tablet:grid-col-3">
               <img
                 src="/graham-oneill.jpg"
-                alt="Portrait of Graham O’Neill"
+                alt={`Portrait of ${claimText("identity.founder-name")}`}
                 width={385}
                 height={385}
                 className="width-full height-auto radius-lg shadow-2"
@@ -77,17 +78,16 @@ export default function About() {
             </div>
             <div className="tablet:grid-col-9">
               <h2 id="founder-title" className="font-heading-xl margin-top-0">
-                Graham O’Neill, founder
+                {claimText("identity.founder-name")}, founder
               </h2>
               <p className="measure-5">
-                Graham has worked in benefits and free tax help for 15 years.
-                He directed the Office of Benefits Access at the Maryland
+                {claimText("identity.founder-name", "firstName")} has worked in benefits and free tax help for {claimText("career.experience-years")}.
+                He directed the {claimText("career.maryland-title", "short")} at the Maryland
                 Department of Human Services. He has served on the IRS Electronic
-                Tax Administration Advisory Committee since September 2024.
+                Tax Administration Advisory Committee since {claimText("career.etac-start")}.
               </p>
               <p className="measure-5">
-                He holds a Bachelor of Arts in History from Dickinson
-                College.
+                He holds a {claimText("career.education", "sentence")}.
               </p>
             </div>
           </div>

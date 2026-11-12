@@ -23,7 +23,7 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.doesNotMatch(`${home}\n${servicesPage}`, /Three ways we help/);
   assert.match(home, /Building or improving a public-service system/);
   assert.match(home, /From policy to tools people can use/);
-  assert.match(about, /founded in Pennsylvania in March 2026/);
+  assert.match(about, /founded in Pennsylvania in \{claimText\("career\.aps-founded"\)\}/);
   assert.match(about, /Prototypes help teams inspect the\s+logic; they do not make program decisions/);
   assert.match(about, /width-full height-auto radius-lg shadow-2/);
   assert.deepStrictEqual(
