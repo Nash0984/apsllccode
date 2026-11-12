@@ -1,0 +1,116 @@
+# Capability and product atlas
+
+## Overall conclusion
+
+The body of work connects public-program knowledge with software architecture, calculations, operational workflows, decision support and multiple delivery channels. It should not be reduced to three unrelated cards or inflated into a list of deployed products. Source identifiers below resolve in [sources.md](sources.md).
+
+## Products and versions
+
+| Implementation | What it contributes | Relationship and claim boundary |
+| --- | --- | --- |
+| `jawnarch`: IEE + Portal + Mobile | Shared eligibility/casework core, browser applicant/worker experience, mobile delivery | One integrated product, as clarified by the author and current product topology (S01). The channels contain distinct engineering work, not separate products. |
+| `jawnarch`: standalone VITA/e-file/DIY | Preparation, document generation, consent, signatures, review, site and volunteer operations, transmission queue | Standalone product candidate, not evidence of a live authorized IRS filing service (S05–S08). |
+| `jawnarch`: standalone QC | Ingestion, evaluation, proof traces, corrective-action planning, risk/churn analysis, forecasts and governance gates | Related to integrated QC but not assumed equivalent. Prior body-review notes preserve details and local-stub/fail-closed limits. |
+| `qc_platform` | Agency-configurable QC review, supervisor/director workflow, reporting, learned second-look rules, comparison worklists | Independent implementation. Current readiness record is newer and more qualified than the early assessment (S14–S17). Synthetic-only remains explicit. |
+| `income-verification-screens` | Applicant/caseworker income-verification screens and transparent SNAP computation | Self-contained example with dated rule selection and 26 passing calculation tests (S11–S13). Not universal program or state coverage. |
+| `JAWNmono1` | Earlier integrated implementation, architecture/vision records and community-draft rules format | Retained as substantive lineage, not discarded because capabilities overlap. Current-state bridge distinguishes built work from unfinished strategy (S18–S19). |
+| `og2` | Historical overview, declared inventory and embedded QC source snapshot | Its broad README assertions are not independently verified. The embedded archive was inspected by actual file hashes (S21). |
+| `ogqc1` | Extracted QC sidecar source and interface work | All 148 tracked files exactly match the embedded `og2` archive after removing its enclosing directory. The sidecar documents omitted case-management integrations and stubs (S20–S21). |
+| Policy Reference | Policy source snapshots, effective periods, provenance and review concepts | Internal/supporting application; prior reviewed persistence path paused. Do not sell it as a working public source-of-truth service. |
+| North Star | Browsable specification and architecture | Demonstrates requirements/architecture communication; not a benefits-delivery product. |
+| Architecture Review and Canvas | Internal/retired engineering and design artifacts | Retained in coverage and prior notes. Not public-service product claims. |
+
+## Capabilities by area
+
+### Policy rules and explainable calculations
+
+**Supported direction:** show how policy is translated into dated, testable calculations with inspectable intermediate results.
+
+The standalone SNAP calculator implements gross/net tests, earned-income and other deductions, shelter treatment, minimum/initial-month benefits, household-size tables and rounding. It rejects invalid whole-number inputs, selects effective rule sets and emits citations in its step explanations (S11–S13). Tests exercise boundary values, FY changes, deterministic output and malformed inputs.
+
+Its tests use repository fixtures: passing them does not independently validate the legal source text. State rounding choices, deductions, program scope and jurisdiction coverage still matter. Do not generalize it to all SNAP policy or all benefits.
+
+JAWN's broader catalogue covers rules, eligibility and program administration. Preserve each entry and its stated gaps in `catalogue-atlas.md`; source existence is not proof of complete statutory coverage.
+
+### Cross-enrollment, tax links and energy assistance
+
+**Supported direction:** describe household-based discovery and consent-governed referrals across programs, not guaranteed enrollment.
+
+The governed calculator carries authority and publication provenance; missing authority leads to unknown values rather than fabricated benefit amounts (S03). The larger quick-screen service handles household and VITA-linked inputs, program-specific checks and manual-review results (S04). Its energy-program configurations include MD, UT, IN, MI, PA and VA. It also contains tax-year-specific EITC screening.
+
+The VITA entry point checks consent. These are screening and referral mechanisms, not official determinations, complete benefit-cliff modelling or a demonstrated live interagency data exchange. The standalone VITA consent artifact identifies a limited field payload and purpose (S07).
+
+### Tax preparation, filing workflow and VITA operations
+
+**Supported direction:** feature the complete preparation-and-review workflow rather than describing only tax arithmetic.
+
+The tax application contains federal/Maryland return document generation, draft/ready/queued/transmitted states, retries and acknowledgement handling. Queueing checks consent, verified signature over the stored filing document, preparer attestation and separate quality review. Changed return content invalidates earlier approvals; queue claims are tenant-scoped and use compare-and-set status checks (S06–S07).
+
+Site operations include sponsors, sites, volunteers, current verified certifications, assignments, hours and capacity checks, under coordinator/admin access (S08). These demonstrate operational modelling and role design.
+
+**Boundary:** the transmission client posts XML to a configured HTTPS endpoint but explicitly lacks the MeF A2A SOAP envelope, WS-Security and IRS client certificate. No EFIN configuration or live IRS acceptance was established (S05). The current code search did not establish IRS Direct File integration. Preserve the author's Direct File-inspired model as context without calling it a completed IRS connection.
+
+The inspected e-file test file contains both meaningful generator assertions and superficial export/status-list assertions. A suite title saying “production code” is not a production certification. The suite was inspected, not executed in this review.
+
+### QC review and human decision workflows
+
+**Supported direction:** show concrete reviewer, supervisor and director responsibilities and how suggestions remain separate from findings.
+
+The QC workflow test exercises reviewer completion, supervisor clearance and director transmittal, role separation and fresh authentication (S17; test present, not executed here). Prior notes preserve additional review, configuration and reporting observations.
+
+The second-look service records flagged, not-flagged and unavailable outcomes; refuses unsupported program/case types; uses certified figures rather than reviewer outcomes; records model identity and provenance; and creates human-review suggestions. File runs combine flagged cases with a reproducible randomized comparison group, with blinding/decision controls (S14).
+
+The current readiness document records source checks of 16 figures but leaves period applicability of some Kansas rules and agency scanner approval unresolved (S16). This supersedes the earlier blanket “unverified placeholders” description only to that extent. The review has not independently re-fetched those legal publications.
+
+### Machine learning, forecasting and risk analysis
+
+**Supported direction:** distinguish learned models, hand-weighted indices, forecasts and formal rules. They are not interchangeable “AI.”
+
+The QC trainer learns short readable condition lists, uses earlier/later-period separation, support limits, Wilson bounds and a false-discovery procedure, and produces a model card. Seeded-label runs explicitly cannot support real-accuracy claims (S15). This is substantive statistical implementation; its quality still depends on data, assumptions, validation design and promotion controls.
+
+JAWN's predictive-profile service records partial/unavailable branches rather than automatically treating missing models as low risk (S09). Earlier source review also identified training, registry, drift, fairness and supervised retraining work; the retained notes preserve those implementation leads, not empirical performance results.
+
+The Administrative Churn Index is different: it uses hand-set weights for historical churn (0.30), administrative events (0.25), FPL proximity (0.20), outreach (0.15) and isolation (0.10). It ranks drivers and stores monitored prediction records (S10). Failed historical/event/FPL/outreach queries return zero; failed isolation queries return one. Thus unavailable data can suppress or inflate the score. Its categories are heuristic labels, not proven causal explanations. No accuracy, calibration, fairness-outcome or realized savings claim was established.
+
+### Casework, renewals, notices and due process
+
+**Supported direction:** retain these as important application areas rather than hide them under “eligibility.”
+
+Prior substantive review traced renewal/manual-review gates, case transitions, hearings/legal-aid flows, notice/document processes and relevant channel work. The full catalogue separately preserves households, applications, lifecycle, work requirements, delivery, notices and hearings, with source paths and acceptance gaps. These areas are selectively source-reviewed, not newly verified end-to-end in this final pass.
+
+Do not infer a working agency submission, notice delivery or adjudication system from a route or page alone. Keep missing transport, approved policy, database and user-journey proof explicit.
+
+### Documents, mailroom, communications and access
+
+**Supported direction:** distinguish implemented workflow/UX from configuration-dependent extraction or delivery.
+
+Prior body-review notes retain document proof checks, document/mailroom state handling, upload/staff actions, interpreter and telephony boundaries, administrative-burden assessment, community navigation and recognition automation. Portal and Mobile supply delivery work within the integrated product.
+
+OCR, AI extraction, outbound calls/messages and interpreter bookings require actual configured services and safe downstream review. Neither a connector name nor a UI proves those services are connected. Policy simulation may use synthetic caseloads.
+
+### Governance, policy publication and internal tools
+
+**Supported direction:** show source traceability and explicit limits as engineering decisions, without implying official certification.
+
+The catalogue has two stale references to a missing `engine/policy/publication` directory. Related current ontology-publication code validates approver/revision/digest/effective period and projects versioned rows (S22). This prevents concluding “no publication work exists”; it does not prove that the two catalogue acceptance criteria are met or that rollback/replay is complete.
+
+The older rules-format specification is a community draft with an example, metadata conventions and solver protocol (S19). It is not evidence of external adoption or a partnership. A solver can check encoded constraints, not prove the law was completely or correctly encoded.
+
+Earlier inspection also found permissive guardrail and legacy hybrid paths. Do not turn the presence of Z3/AI code into a blanket mathematically verified eligibility claim.
+
+## Website recommendations and exact claim boundaries
+
+| Use | Proposed wording or focus | Evidence and limit |
+| --- | --- | --- |
+| Portfolio flagship | “I built an integrated public-service software package connecting eligibility, casework, and browser and mobile delivery.” | S01–S04; authorship confirmed by user. Explain which flows are source-reviewed, not universally operational. |
+| Portfolio tax case study | “I modelled tax preparation, consent, independent review and VITA site operations in software.” | S05–S08. Do not say authorized live e-filing. |
+| Portfolio QC case study | “I built review workflows and interpretable second-look methods that keep staff responsible for decisions.” | S14–S17. No empirical performance claims. |
+| Portfolio focused example | “I implemented a transparent SNAP calculation with dated rules, step-by-step explanations and boundary tests.” | S11–S13; 26 calculation tests executed. Scope is not all states/programs. |
+| Portfolio technical section | Domain modelling; API/channel integration; authorization; workflow state; deterministic calculations; interpretable statistical methods; test design; provenance | Tie each skill to an example above. Avoid unsupported qualifications or employment claims. |
+| LLC services | Policy-to-build requirements, operational workflow design, traceable prototypes, cross-program referrals, decision-support evaluation | Proposed service opportunities supported by the work, not proof of contracted delivery or finished products. |
+| LLC examples | Tax/VITA, SNAP, energy assistance/LIHEAP, cross-enrollment, renewals and program integrity | Integrate throughout a wider public-service story; do not restrict the main call to action to tax time. |
+| External exchange | PolicyEngine, OpenFisca, Policy Rules Database, Beeck/DBN and other retained ecosystem references | Possible learning/interoperability/collaboration leads only. Review licensing before reuse; no relationship implied. |
+
+## What remains unproven
+
+The directory ledger accounts for structural scope; the 388-entry catalogue preserves declarations and gaps. Neither establishes a full audit of every implementation. There are still 31 repository-labelled unassessed entries, 27 declared-only entries, unfinished contracts, unexecuted tests, unrecovered detailed prior archive findings and incomplete live account-wide project coverage. Keep those states visible rather than manufacture conclusions or silently exclude material.
