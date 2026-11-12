@@ -25,10 +25,19 @@ export default function Privacy() {
 
         <h2>Demos</h2>
         <p>
-          Text you type and files you upload in the demos are sent to Google’s Gemini API to produce a result. The
+          The income-verification and SNAP quality-control simulations use fictional fixtures in your browser.
+          Their selections and records are not sent to a server; refreshing or leaving the page clears them.
+          Their JSON downloads stay on your device.
+        </p>
+        <p>
+          Text you type and files you upload in the focused AI experiments are sent to Google’s Gemini API to produce a result. The
           website does not store those demo inputs. Google processes them under its applicable API terms and privacy
           practices. Use sample data only; never submit real case files, personal information, or confidential data.
           Demo outputs are illustrative, require human review, and are not official benefit decisions.
+        </p>
+        <p>
+          The AI experiments' case ID and session log stay in browser memory unless you download the log or explicitly
+          request an AI conflict draft. That optional request sends event contents to Gemini, but not the case ID.
         </p>
 
         <h2>Questions</h2>

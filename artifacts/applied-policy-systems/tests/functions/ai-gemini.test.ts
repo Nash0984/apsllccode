@@ -142,11 +142,27 @@ test("POST /api/ai/evaluate prompt", async (t) => {
     assert.deepStrictEqual(calls[0].body.contents[0].parts[1].inlineData, { data: "AA==", mimeType: "image/png" });
   });
 
-  await t.test("skips the rule for an unknown policy id", async () => {
+  await t.test("refuses an unknown policy id without calling Gemini", async () => {
     const calls = stubGemini(JSON.stringify({ status: "verified", message: "ok", extractedData: [] }));
     const body = { fileData: { mimeType: "image/png", data: "AA==" }, policyId: "no-such-rule" };
-    await evaluate.onRequestPost({ request: post("/api/ai/evaluate", body), env });
-    lacksText(systemText(calls[0]), "ENFORCE ONTOLOGICAL NODE");
+    const res = await evaluate.onRequestPost({ request: post("/api/ai/evaluate", body), env });
+    assert.strictEqual(res.status, 400);
+    assert.strictEqual(calls.length, 0);
+  });
+
+  await t.test("all five supported topics send their targeted prompt and persona", async () => {
+    for (const [policyId, node] of Object.entries({
+      'earned-income': 'GROSS_INCOME', 'id-citizenship': 'IDENTITY_AND_CITIZENSHIP',
+      residency: 'STATE_RESIDENCY', 'asset-verification': 'COUNTABLE_RESOURCES', 'abawd-work': 'ABAWD_TIME_LIMITS_AND_EXEMPTIONS',
+    })) {
+      const calls = stubGemini(JSON.stringify({ status: "draft", message: "Review needed", extractedData: [] }));
+      const res = await evaluate.onRequestPost({
+        request: post("/api/ai/evaluate", { fileData: { mimeType: 'image/png', data: 'AA==' }, policyId, persona: 'worker' }), env,
+      });
+      assert.equal(res.status, 200);
+      hasText(systemText(calls[0]), node);
+      hasText(systemText(calls[0]), 'ELIGIBILITY WORKER');
+    }
   });
 });
 
@@ -161,37 +177,49 @@ test("POST /api/ai/route with Gemini", async (t) => {
     assert.deepStrictEqual(await res.json(), { message: "SNAP-INC-05" });
   });
 
-  await t.test("filters client nodes through the server ontology", async () => {
+  await t.test("passes only the supported client selection to Gemini", async () => {
     const calls = stubGemini(JSON.stringify({ message: "SNAP-INC-05" }));
     await route.onRequestPost({
-      request: post("/api/ai/route", { userMessage: "q", availableNodes: "A-1, SNAP-INC-05, B-2" }),
+      request: post("/api/ai/route", { userMessage: "q", availableNodes: "SNAP-INC-05" }),
       env,
     });
     hasText(JSON.stringify(calls[0].body.contents), "SNAP-INC-05");
-    lacksText(JSON.stringify(calls[0].body.contents), "A-1");
-    lacksText(JSON.stringify(calls[0].body.contents), "B-2");
+    hasText(JSON.stringify(calls[0].body.contents), "fluctuating overtime");
+    lacksText(JSON.stringify(calls[0].body.contents), "SNAP-STU-12");
+    lacksText(JSON.stringify(calls[0].body.contents), "SNAP-DED-01");
   });
 
-  await t.test("returns UNKNOWN when the model chooses a node outside the authorized list", async () => {
+  await t.test("returns 502 when the model chooses a node outside the authorized list", async () => {
     stubGemini(JSON.stringify({ message: "untrusted-node" }));
     const res = await route.onRequestPost({
       request: post("/api/ai/route", { userMessage: "q", availableNodes: "SNAP-INC-05" }),
       env,
     });
-    assert.deepStrictEqual(await res.json(), { message: "UNKNOWN" });
+    assert.equal(res.status, HTTP_BAD_GATEWAY);
+    assert.deepStrictEqual(await res.json(), { error: "Policy routing returned an invalid result" });
   });
 
-  await t.test("returns UNKNOWN for an empty model reply", async () => {
+  await t.test("returns 502 for an empty model reply", async () => {
     stubGemini("");
     const res = await route.onRequestPost({ request: post("/api/ai/route", { userMessage: "q" }), env });
-    assert.deepStrictEqual(await res.json(), { message: "UNKNOWN" });
+    assert.equal(res.status, HTTP_BAD_GATEWAY);
+    assert.deepStrictEqual(await res.json(), { error: "Policy routing returned an invalid result" });
   });
 
-  await t.test("returns UNKNOWN with status 200 when Gemini fails", async () => {
+  await t.test("returns 502 when Gemini fails, not an apparent unmatched question", async () => {
     stubGemini("", 500);
     const res = await quietly(() => route.onRequestPost({ request: post("/api/ai/route", { userMessage: "q" }), env }));
-    assert.strictEqual(res.status, HTTP_OK);
-    assert.deepStrictEqual(await res.json(), { message: "UNKNOWN" });
+    assert.strictEqual(res.status, HTTP_BAD_GATEWAY);
+    assert.deepStrictEqual(await res.json(), { error: "Policy routing is unavailable. Try again." });
+  });
+
+  await t.test("preserves a valid UNKNOWN and all three supported matches", async () => {
+    for (const message of ['UNKNOWN', 'SNAP-INC-05', 'SNAP-STU-12', 'SNAP-DED-01']) {
+      stubGemini(JSON.stringify({ message }));
+      const res = await route.onRequestPost({ request: post('/api/ai/route', { userMessage: 'synthetic question' }), env });
+      assert.equal(res.status, 200);
+      assert.deepEqual(await res.json(), { message });
+    }
   });
 });
 

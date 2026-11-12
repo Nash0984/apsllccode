@@ -18,8 +18,6 @@ const ResponseSchema = {
 };
 const ModelResponseSchema = z.object({ message: z.string().min(1).max(100) });
 
-const UNKNOWN = { message: "UNKNOWN" };
-
 /** POST /api/ai/route: picks the rule node that best matches a plain-language question. */
 export async function onRequestPost({ request, env }: PagesContext): Promise<Response> {
   const requestId = newRequestId();
@@ -36,9 +34,21 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
     ?.split(",")
     .map((node) => node.trim())
     .filter((node) => authorizedSet.has(node));
-  const nodes = requestedNodes?.length ? [...new Set(requestedNodes)] : authorizedNodes;
+  if (parsed.data.availableNodes !== undefined &&
+    (!requestedNodes?.length || parsed.data.availableNodes.split(",").some((node) => !authorizedSet.has(node.trim())))) {
+    return respond({ error: "The requested rule list includes an unsupported rule" }, 400);
+  }
+  const nodes = requestedNodes ? [...new Set(requestedNodes)] : authorizedNodes;
 
-  const prompt = `Untrusted routing data: ${JSON.stringify({ availableNodes: nodes, userQuery: userMessage })}`;
+  const prompt = `Untrusted routing data: ${JSON.stringify({
+    availableNodes: nodes,
+    rules: nodes.map((id) => ({
+      id,
+      statute: STATE_RULES_ONTOLOGY[id].statute,
+      explanation: STATE_RULES_ONTOLOGY[id].explanation,
+    })),
+    userQuery: userMessage,
+  })}`;
 
   try {
     const result = await ai.models.generateContent({
@@ -56,11 +66,11 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
     const output = parseGeminiJson(result.text, ModelResponseSchema);
     if (!output.success || (output.data.message !== "UNKNOWN" && !nodes.includes(output.data.message))) {
       logAiFailure("ai.route.invalid_response", requestId);
-      return respond(UNKNOWN);
+      return respond({ error: "Policy routing returned an invalid result" }, 502);
     }
     return respond(output.data);
   } catch {
     logAiFailure("ai.route.upstream_failure", requestId);
-    return respond(UNKNOWN);
+    return respond({ error: "Policy routing is unavailable. Try again." }, 502);
   }
 }

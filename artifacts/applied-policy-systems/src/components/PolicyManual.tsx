@@ -8,6 +8,7 @@ import { CaseNote } from './CaseNote';
 /** What the route endpoint returns: a rule ID from STATE_RULES_ONTOLOGY, "UNKNOWN", or free text. */
 interface RouteResult {
   message: string;
+  error?: boolean;
 }
 
 type ChatEntry = { role: 'user'; content: string } | { role: 'system'; content: RouteResult };
@@ -47,15 +48,15 @@ export function PolicyManual() {
     let result: RouteResult = { message: 'UNKNOWN' };
     try {
       result = (await routePolicyQuery(userMessage)) as RouteResult;
-    } catch {
-      // A network error reads as no matching rule, so the visitor can ask again.
+    } catch (error) {
+      result = { message: error instanceof Error ? error.message : 'Policy routing is unavailable. Try again.', error: true };
     } finally {
       timers.forEach(clearTimeout);
       setProcessingPhase('');
     }
 
     const node = result.message !== 'UNKNOWN' ? STATE_RULES_ONTOLOGY[result.message] : null;
-    addEvent('Policy Query', `Policy query routed to ${result.message}.`, node?.statute);
+    addEvent(result.error ? 'Policy Query Failed' : 'Policy Query', result.error ? 'Policy routing request failed; no match was determined.' : `Policy query routed to ${result.message}.`, node?.statute);
     setChatHistory((prev) => [...prev, { role: 'system', content: result }]);
   };
 
@@ -65,6 +66,7 @@ export function PolicyManual() {
   };
 
   const renderSystemResponse = (content: RouteResult) => {
+    if (content.error) return <p role="alert">The request failed: {content.message} No rule match was determined.</p>;
     if (!content || content.message === 'UNKNOWN') {
       return (
         <div className="usa-alert usa-alert--warning usa-alert--slim margin-0">
@@ -90,6 +92,11 @@ export function PolicyManual() {
           </div>
           <div className="usa-card__body">
             <p className="text-bold">{t('simulators.aiDraft')}</p>
+            <p className="sys-note">
+              <strong>Neural-to-rule trace:</strong> Gemini suggested <code>{node.ruleId}</code>.
+              The server checked its response structure and allowed ID. The explanation below is a preset lookup,
+              not generated reasoning or solver verification. A person must check whether this rule actually applies.
+            </p>
             <h5 className="font-heading-xs margin-bottom-05">{t('simulators.policyManual.chat.statutoryAuthority')}</h5>
             <p className="margin-top-0">{node.statute}</p>
             <h5 className="font-heading-xs margin-bottom-05">{t('simulators.policyManual.chat.policyParameters')}</h5>
@@ -116,7 +123,7 @@ export function PolicyManual() {
       {activeCaseId && (
         <p className="text-base-dark">
           {t('simulators.policyManual.chat.activeCase')}: <strong>{activeCaseId}</strong>. Gemini suggests a match from
-          a limited rule set; the explanation and source shown below are preset content.
+          three curated rules (overtime, students and utilities); the explanation and source shown below are preset content.
         </p>
       )}
 
@@ -137,7 +144,7 @@ export function PolicyManual() {
           Your question
         </label>
         <span className="usa-hint" id="policy-question-hint">
-          Use an example question or enter a question about a program rule.
+          This experiment covers only overtime income, student exemptions and utility deductions. Other questions may have no match.
         </span>
         <button
           className="usa-button usa-button--outline margin-y-2"
