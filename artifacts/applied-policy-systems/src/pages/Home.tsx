@@ -23,8 +23,7 @@ export default function Home() {
             <p className="site-hero__lede">
               We help agencies and vendors trace program rules through the workflows and software that apply them. We
               tie requirements to their sources and test selected cases; small prototypes make the logic available for
-              review, not production use. Founder Graham O’Neill brings 15 years of experience across free tax filing,
-              tax credits, SNAP, Medicaid and LIHEAP.
+              review, not production use.
             </p>
             <div className="site-hero__actions">
               <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">
@@ -63,7 +62,7 @@ export default function Home() {
             Results from inside the programs
           </h2>
           <p className="measure-5 font-body-md">
-            Graham O’Neill ran benefits and tax programs for 15 years. These results come from public reports.
+            These results come from public reports.
           </p>
           <ul className="site-proof__list">
             {PROOF.map((point) => (
@@ -124,7 +123,7 @@ export default function Home() {
                 Building or improving a public-service system?
               </h2>
               <p className="margin-bottom-0">
-                Tell us what the system needs to do, who it serves and what you need next. We will say plainly if we
+                Tell us what the system needs to do, who it serves and what you need next. We’ll say plainly if we
                 can help.
               </p>
             </div>
