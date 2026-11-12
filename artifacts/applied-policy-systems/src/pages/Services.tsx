@@ -107,7 +107,7 @@ export default function Services() {
             Not sure which fits?
           </h2>
           <p className="measure-5">
-            Tell us the program, the system and the problem. We will say plainly if we can help.
+            Tell us the program, the system and the problem. We’ll say plainly if we can help.
           </p>
           <Link className="usa-button usa-button--big" to="/contact">
             Talk about your project

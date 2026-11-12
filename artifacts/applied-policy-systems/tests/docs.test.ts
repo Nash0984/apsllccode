@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { PAGE_PATHS } from '../../../scripts/sync-gitbook.mjs';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const docsDir = `${root}docs/`;
@@ -10,9 +11,10 @@ const read = (f: string) => readFileSync(docsDir + f, 'utf8');
 const scripts = (pkg: string): Record<string, string> => JSON.parse(readFileSync(`${root}${pkg}/package.json`, 'utf8')).scripts ?? {};
 
 test('docs/', async (t) => {
-  await t.test('SUMMARY.md lists every page and only existing pages', () => {
+  await t.test('SUMMARY.md lists every public page and only public pages', () => {
     const listed = [...read('SUMMARY.md').matchAll(/\]\(([\w-]+\.md)\)/g)].map((m) => m[1]).sort();
-    assert.deepStrictEqual(listed, docs.filter((f) => f !== 'SUMMARY.md').sort());
+    assert.deepStrictEqual(listed, Object.keys(PAGE_PATHS).sort());
+    for (const page of listed) assert.ok(docs.includes(page), `${page} is missing from docs/`);
   });
 
   await t.test('every endpoint in api.md has a function that handles its method', () => {

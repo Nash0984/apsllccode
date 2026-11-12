@@ -157,7 +157,7 @@ export default function Contact() {
           <div className="usa-alert usa-alert--success margin-y-3">
             <div className="usa-alert__body">
               <h2 className="usa-alert__heading">Message sent</h2>
-              <p className="usa-alert__text">Thank you. We will reply by email.</p>
+              <p className="usa-alert__text">Thank you. We’ll reply by email.</p>
             </div>
           </div>
         )}
