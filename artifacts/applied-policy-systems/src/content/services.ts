@@ -20,7 +20,7 @@ export const SERVICES: Service[] = [
     icon: 'expert',
     title: 'Connect policy to program operations',
     summary:
-      'Bring benefits, tax-program and service-delivery experience to changes that span SNAP, Medicaid, LIHEAP, free tax filing and tax credits.',
+      'Map how a change to SNAP, Medicaid, LIHEAP, free tax filing or tax credits affects the work agencies and service partners do.',
     details: [
       'Map how rules affect intake, verification, referrals, casework and tax-filing workflows.',
       'Find gaps between policy, software, agencies, vendors and community service partners.',
@@ -37,7 +37,7 @@ export const SERVICES: Service[] = [
     icon: 'requirements',
     title: 'Turn policy into build-ready requirements',
     summary:
-      'Translate laws, policy guidance and tax-filing rules into requirements that policy teams can verify and engineers can test.',
+      'Turn a law, policy guide or tax rule into source-linked requirements that program staff can review and engineers can test.',
     details: [
       'Link each requirement to its source, jurisdiction and effective date.',
       'Test ordinary cases, edge cases and changes to benefit or tax rules.',
@@ -54,7 +54,7 @@ export const SERVICES: Service[] = [
     icon: 'code',
     title: 'Prototype traceable rules and tools',
     summary:
-      'Model selected program rules in small software prototypes so teams can inspect the logic before committing to a production build.',
+      'Build small prototypes around selected rules so teams can inspect and test the logic before planning production software.',
     details: [
       'Use made-up scenarios to demonstrate how selected rules behave.',
       'Link rules to dated sources, test expected outcomes and flag human judgments.',

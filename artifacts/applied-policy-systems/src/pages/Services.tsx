@@ -14,20 +14,20 @@ export default function Services() {
         <GridContainer>
           <Seo
             title="Services"
-            description="Connect public program policy to operations, build-ready requirements, and traceable software prototypes for tax and benefit services."
+            description="We map program workflows, write source-linked requirements and test selected tax and benefit rules with small prototypes."
             path="/services"
           />
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
           <h1 id="services-title" className="font-heading-2xl margin-top-1">
-            Services that connect policy to practice
+            Connect program rules to operations and software
           </h1>
           <p className="usa-intro measure-5">
-            Public services are experienced through forms, rules, referrals, tax filing, benefits and casework. We connect
-            policy to the workflows and software people and program teams use.
+            A program rule can affect a form, referral, case review or software result. We help teams map those steps,
+            write requirements they can check and identify questions that need a program decision.
           </p>
           <p className="measure-5">
-            Founder Graham O’Neill brings 15 years of benefits and tax-program experience, including directing benefits
-            access at the Maryland Department of Human Services.
+            Founder Graham O’Neill has 15 years of experience in benefits and tax programs, including directing the
+            Office of Benefits Access at the Maryland Department of Human Services.
           </p>
           <nav aria-label="Services on this page">
             <ul className="site-jumplinks">
@@ -95,7 +95,7 @@ export default function Services() {
           </h2>
           <ul className="usa-list measure-7">
             <li>Trace requirements to the policy source, jurisdiction and effective date.</li>
-            <li>Test expected results with made-up scenarios before drawing conclusions.</li>
+            <li>Use sample scenarios to compare expected and observed results.</li>
             <li>Make limits and decisions that need a person explicit.</li>
           </ul>
         </GridContainer>

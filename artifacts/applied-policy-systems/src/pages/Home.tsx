@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       <Seo
-        description="Tax filing, SNAP, Medicaid and LIHEAP rules translated into traceable requirements, tests and software prototypes for agencies and vendors."
+        description="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes."
         path="/"
       />
 
@@ -18,13 +18,13 @@ export default function Home() {
           <div className="tablet-lg:grid-col-9">
             <p className="site-eyebrow">For teams building tax and public-benefit systems</p>
             <h1 id="hero-title" className="site-hero__title">
-              Turn tax-filing, SNAP, Medicaid and LIHEAP rules into software people can use.
+              Make tax and benefit rules easier to inspect.
             </h1>
             <p className="site-hero__lede">
-              From free tax filing and tax credits to SNAP, Medicaid and LIHEAP, we help agencies and vendors turn
-              program rules into clear requirements, tests and working prototypes. Led by a former state benefits
-              director and tax-program strategist. Our goal is software that is easier for families to use and easier
-              for program teams to run.
+              We help agencies and vendors trace program rules through the workflows and software that apply them. We
+              tie requirements to their sources and test selected cases; small prototypes make the logic available for
+              review, not production use. Founder Graham O’Neill brings 15 years of experience across free tax filing,
+              tax credits, SNAP, Medicaid and LIHEAP.
             </p>
             <div className="site-hero__actions">
               <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">
@@ -105,7 +105,10 @@ export default function Home() {
                 </li>
                 <li className="usa-process-list__item">
                   <h3 className="usa-process-list__heading">Check the build, case by case</h3>
-                  <p className="margin-top-05">We test the build until the results match the rules.</p>
+                  <p className="margin-top-05">
+                    We use sample cases to compare expected and observed results, and flag questions that need a
+                    program decision.
+                  </p>
                 </li>
               </ol>
             </div>
@@ -120,7 +123,10 @@ export default function Home() {
               <h2 id="cta-title" className="font-heading-lg margin-0">
                 Building or improving a public-service system?
               </h2>
-              <p className="margin-bottom-0">Tell us what the system needs to do, who it serves and what you need next. We will say plainly if we can help.</p>
+              <p className="margin-bottom-0">
+                Tell us what the system needs to do, who it serves and what you need next. We will say plainly if we
+                can help.
+              </p>
             </div>
             <div className="tablet-lg:grid-col-4 tablet-lg:text-right margin-top-2 tablet-lg:margin-top-0">
               <Link className="usa-button usa-button--big" to="/contact">

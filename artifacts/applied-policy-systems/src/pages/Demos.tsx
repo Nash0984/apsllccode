@@ -16,23 +16,23 @@ const SAMPLE_CASE_ID = 'SAMPLE-1001';
 const DEMOS = [
   {
     id: 'document-check',
-    title: 'Document check',
+    title: 'Document analysis',
     description:
-      'Upload a sample document, such as a pay stub, and pick a verification rule. The demo reports which facts it found and whether they meet the rule.',
+      'Upload a sample document and choose a verification topic. The model extracts facts and drafts evidence notes for review beside the source; it does not verify compliance.',
     component: <Sandbox />,
   },
   {
     id: 'policy-questions',
     title: 'Policy questions',
     description:
-      'Ask a plain-language question about a program rule. The demo matches it to the rule that applies and shows that rule’s source.',
+      'Ask a plain-language question about a program rule. The demo suggests a rule from a limited set and shows its source for review. It sends the question to Google’s Gemini API to make that suggestion.',
     component: <PolicyManual />,
   },
   {
     id: 'rule-to-logic',
     title: 'Rule to logic',
     description:
-      'Paste the text of a rule. The demo drafts it as formal logic and as a structured rule definition that engineers can review.',
+      'Paste rule text for an AI draft in formal logic and a structured definition. The selected statute is a reference label only; it does not change the draft.',
     component: <ExtractionEngine />,
   },
 ];
@@ -43,8 +43,10 @@ function DemoNotice() {
     <section className="usa-alert usa-alert--warning usa-alert--slim margin-y-4" aria-label="Before you use the demos">
       <div className="usa-alert__body">
         <p className="usa-alert__text">
-          These are prototypes. Use sample data only: anything you enter or upload is sent to Google’s Gemini model for
-          processing. The results are not eligibility decisions and are not legal advice.
+          These are prototypes. Use fictional data only. When you submit a document, question or rule text, that content
+          and the selected document-review options are sent to Google’s Gemini model for processing. Your sample case ID
+          and session log are not included in those requests; the log is created in this browser and saved to your device
+          only if you download it. AI results may be wrong. They are not tax or eligibility decisions or legal advice.
         </p>
       </div>
     </section>
@@ -130,16 +132,17 @@ export default function Demos() {
       <GridContainer className="padding-top-6">
         <Seo
           title="Demos"
-          description="Three working prototypes for turning sample tax-filing and public-benefit rules into checks, cited answers and reviewable logic."
+          description="Explore three AI prototypes: document analysis, a limited policy-rule suggestion and a logic draft from policy text. Each needs human review."
           path="/demos"
         />
         <h1 className="font-heading-2xl margin-top-0">Demos</h1>
         <p className="usa-intro measure-5">
-          Three working prototypes that show how program rules can be checked, looked up and turned into logic.
+          Try document analysis, a limited rule suggestion or a draft that turns policy text into logic. Each is an
+          AI-supported starting point for review, not an eligibility or tax decision.
         </p>
         <p className="measure-5">
-          The same approach can support examples from free tax filing, tax credits, SNAP, Medicaid and LIHEAP. These
-          demos use simplified sample content; they do not file taxes or make official eligibility decisions.
+          The examples use simplified content from free tax filing, tax credits, SNAP, Medicaid and LIHEAP. They do
+          not file returns or make official eligibility decisions.
         </p>
 
         <DemoNotice />
@@ -151,8 +154,8 @@ export default function Demos() {
               Explore with sample data
             </h2>
             <p className="margin-bottom-0">
-              Set a fictional case ID, try an example question or rule, then review the session log. Example text is only
-              sent to Gemini if you submit it.
+              Set a fictional case ID, try an example question or rule, then download the session log. The case ID only
+              groups local activity; submitted documents, questions and rule text go to Gemini.
             </p>
           </div>
           <ol className="usa-list demo-guide__steps">
@@ -164,15 +167,15 @@ export default function Demos() {
             </li>
             <li>
               {sessionLog.length > 0 ? (
-                <a className="usa-link" href="#download-session-log">Review or download your session log</a>
+                <a className="usa-link" href="#download-session-log">Download your session log</a>
               ) : (
-                'After a demo records activity, your session log is ready to review.'
+                'After a demo records activity, download the session log.'
               )}
             </li>
           </ol>
           <p aria-live="polite" className="demo-guide__status">
             {activeCaseId ? 'A case ID is set.' : 'Start by setting a case ID.'}
-            {sessionLog.length > 0 ? ' Demo activity is ready to review.' : ' Run a demo to add activity.'}
+            {sessionLog.length > 0 ? ' Demo activity is ready to download.' : ' Run a demo to add activity.'}
           </p>
         </section>
 

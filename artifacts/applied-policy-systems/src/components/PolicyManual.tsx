@@ -115,7 +115,8 @@ export function PolicyManual() {
 
       {activeCaseId && (
         <p className="text-base-dark">
-          {t('simulators.policyManual.chat.activeCase')}: <strong>{activeCaseId}</strong>. Answers come from an AI model.
+          {t('simulators.policyManual.chat.activeCase')}: <strong>{activeCaseId}</strong>. Gemini suggests a match from
+          a limited rule set; the explanation and source shown below are preset content.
         </p>
       )}
 

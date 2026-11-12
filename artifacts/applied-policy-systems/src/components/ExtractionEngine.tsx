@@ -8,6 +8,7 @@ import { useStrings } from '../content/strings';
 
 interface ExecutionResult {
   query: string;
+  referenceLabel: string;
   status: 'success' | 'error';
   formalLogic: string;
   jsonSchema: string;
@@ -43,6 +44,7 @@ export function ExtractionEngine() {
 
       setExecutionResult({
         query: input,
+        referenceLabel: activePipeline.statute,
         status: 'success',
         formalLogic: result.formalLogic,
         jsonSchema: typeof result.jsonSchema === 'string' ? result.jsonSchema : JSON.stringify(result.jsonSchema, null, JSON_INDENT),
@@ -74,11 +76,15 @@ export function ExtractionEngine() {
 
       <form className="usa-form maxw-full" onSubmit={onFormSubmit}>
         <label className="usa-label" htmlFor="logic-pipeline">
-          Rule
+          Session-log reference
         </label>
+        <span className="usa-hint" id="logic-pipeline-hint">
+          This selection labels the session log and output only. The model receives the rule text you paste, not this selection.
+        </span>
         <select
           className="usa-select maxw-full"
           id="logic-pipeline"
+          aria-describedby="logic-pipeline-hint"
           value={activePipeline.id}
           onChange={(e) => {
             const next = LOGIC_PIPELINES.find((pipeline) => pipeline.id === e.target.value);
@@ -140,7 +146,7 @@ export function ExtractionEngine() {
               {t('simulators.aiDraft')}
             </h3>
             <p className="margin-top-0 text-base-dark">
-              Rule: {activePipeline.statute}. Took {executionResult.executionTime}.
+              Reference label: {executionResult.referenceLabel} (not sent to the model). Took {executionResult.executionTime}.
             </p>
             <h4 className="font-heading-sm margin-bottom-05">Rule text you entered</h4>
             <blockquote className="demo-example margin-0">{executionResult.query}</blockquote>

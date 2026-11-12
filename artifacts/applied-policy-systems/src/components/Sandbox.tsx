@@ -67,7 +67,7 @@ export function Sandbox() {
   const handleSubmit = async () => {
     if (!fileData || !activeCaseId) return;
 
-    trackInteraction('Sandbox', 'Evaluate Compliance Clicked');
+    trackInteraction('Sandbox', 'Analyze Document Clicked');
     setAppState('processing');
 
     try {
@@ -83,7 +83,7 @@ export function Sandbox() {
     } catch (error: unknown) {
       console.error('Evaluation Error:', error);
       setAppState('idle');
-      const message = error instanceof Error && error.message ? error.message : 'We could not check the document. Try again.';
+      const message = error instanceof Error && error.message ? error.message : 'We could not analyze the document. Try again.';
       showToast(message, 'error');
     }
   };
@@ -111,7 +111,7 @@ export function Sandbox() {
       </fieldset>
 
       <label className="usa-label" htmlFor="sandbox-rule">
-        Rule to check against
+        Verification topic
       </label>
       <select
         className="usa-select maxw-full"
@@ -133,7 +133,7 @@ export function Sandbox() {
       <div className="usa-summary-box margin-top-3" role="region" aria-labelledby="sandbox-source-title">
         <div className="usa-summary-box__body">
           <h3 className="usa-summary-box__heading" id="sandbox-source-title">
-            Where this rule comes from
+            Source for this topic
           </h3>
           <div className="usa-summary-box__text">
             <p className="margin-0">{activeProtocol.statutoryDetail}</p>
@@ -166,7 +166,7 @@ export function Sandbox() {
             disabled={!fileData || !activeCaseId || appState === 'processing'}
             onClick={() => { void handleSubmit(); }}
           >
-            Check the document
+            Analyze sample document
           </button>
         </li>
         {file && (
@@ -180,13 +180,13 @@ export function Sandbox() {
 
       <div aria-live="polite">
         {appState === 'processing' && (
-          <p className="margin-top-3">Checking the document against {label(activeProtocol)}…</p>
+          <p className="margin-top-3">Analyzing the document for {label(activeProtocol)}…</p>
         )}
 
         {appState === 'results' && (
           <section className="margin-top-4" aria-labelledby="sandbox-results-title">
             <h3 id="sandbox-results-title" className="font-heading-md margin-bottom-1">
-              Results for {label(activeProtocol)}
+              AI draft for {label(activeProtocol)}
             </h3>
             <p className="text-bold margin-top-0">{t('simulators.aiDraft')}</p>
             <ul className="usa-card-group">
@@ -203,10 +203,10 @@ export function Sandbox() {
                           <strong>Value found:</strong> {variable.value}
                         </p>
                         <p>
-                          <strong>Evidence strength:</strong> {variable.statutorySufficiency.toFixed(1)}{' '}
+                          <strong>Model's evidence estimate:</strong> {variable.statutorySufficiency.toFixed(1)}{' '}
                           ({isPrimary ? 'primary' : 'secondary'})
                         </p>
-                        <p>{variable.complianceNote}</p>
+                        <p><strong>AI note:</strong> {variable.complianceNote}</p>
                       </div>
                     </div>
                   </li>
