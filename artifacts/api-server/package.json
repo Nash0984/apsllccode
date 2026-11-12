@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node ./build.mjs && node --test tests/*.test.mjs",
     "dev": "node --experimental-strip-types ./dev.mjs --email=gmail",
     "build": "node ./build.mjs",
     "start": "node --enable-source-maps ./dist/index.mjs",
