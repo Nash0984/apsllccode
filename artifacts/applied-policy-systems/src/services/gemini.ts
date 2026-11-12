@@ -35,7 +35,8 @@ export async function routePolicyQuery(
   });
 
   if (!response.ok) {
-    return { message: "UNKNOWN" };
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.error || "Policy routing is unavailable. Try again.");
   }
 
   return response.json();

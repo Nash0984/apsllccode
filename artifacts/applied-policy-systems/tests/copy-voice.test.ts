@@ -84,3 +84,17 @@ test("APS results are linked to public sources and prototypes stay bounded", () 
   assert.ok(prototypes.deliverables.some((deliverable) => /fabricated data/.test(deliverable)));
   assert.match(prototypes.deliverables.join(" "), /limits and decisions that need a person/);
 });
+
+test("system demo copy keeps human decisions and canonical engine requirements explicit", () => {
+  const guide = readFileSync(new URL("../src/components/demos/NeurosymbolicGuide.tsx", import.meta.url), "utf8");
+  const demos = readFileSync(new URL("../src/pages/Demos.tsx", import.meta.url), "utf8");
+  assert.match(guide, /We require a person to review every eligibility determination/);
+  assert.match(guide, /same versioned deterministic engine and governing rule set as the whole system/);
+  assert.match(guide, /not a separate prompt-based copy/);
+  assert.match(guide, /must not make the determination/);
+  assert.match(guide, /AI experiments below do not meet that full-system requirement/);
+  assert.match(guide, /This page does not run that integrated application/);
+  assert.match(guide, /not safeguards all implemented by this demo/);
+  assert.match(demos, /not connected to the integrated eligibility engine/);
+  assert.doesNotMatch(guide, /\bI (?:build|require|help|make|use)\b/);
+});

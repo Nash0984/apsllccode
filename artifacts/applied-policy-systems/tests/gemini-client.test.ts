@@ -122,9 +122,9 @@ test("routePolicyQuery", async (t) => {
     assert.deepStrictEqual(await routePolicyQuery("income", "A-1"), { message: "A-1" });
   });
 
-  await t.test("returns UNKNOWN when the API fails", async () => {
+  await t.test("distinguishes service failure from an unmatched question", async () => {
     stubFetch(() => jsonResponse({ error: "AI service not configured" }, HTTP_UNAVAILABLE));
-    assert.deepStrictEqual(await routePolicyQuery("income"), { message: "UNKNOWN" });
+    await assert.rejects(routePolicyQuery("income"), { message: "AI service not configured" });
   });
 });
 

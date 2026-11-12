@@ -96,3 +96,20 @@ test("AI endpoints reject JSON bodies above their configured byte limit", async 
   });
   assert.strictEqual(res.status, 413);
 });
+
+test("document topics without targeted prompts are rejected before any model call", async () => {
+  for (const policyId of ['unearned-income', 'medical-exemption', 'shelter-utility', 'dependent-care', 'unknown', '__proto__', 'constructor']) {
+    const res = await evaluate.onRequestPost({
+      request: post('/api/ai/evaluate', { fileData: { mimeType: 'image/png', data: 'AA==' }, policyId }),
+      env: keyEnv,
+    });
+    assert.equal(res.status, 400, policyId);
+  }
+});
+
+test("policy routing never falls back to all nodes for an unsupported requested list", async () => {
+  for (const availableNodes of ['', 'unknown', 'SNAP-INC-05,not-a-rule', '__proto__']) {
+    const res = await route.onRequestPost({ request: post('/api/ai/route', { userMessage: 'income', availableNodes }), env: keyEnv });
+    assert.equal(res.status, 400, availableNodes);
+  }
+});

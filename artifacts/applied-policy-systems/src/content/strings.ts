@@ -6,7 +6,7 @@ const STRINGS = {
   "simulators": {
     "caseField": {
       "label": "Sample case ID",
-      "hint": "Make up an ID, such as TX-9942. It groups what you do in the 3 demos into one session log.",
+      "hint": "Make up an ID, such as TX-9942. It groups what you do in the AI experiments into one session log.",
       "button": "Use this case ID",
       "error": "Enter at least 5 letters or numbers.",
       "active": "The demos are using case"

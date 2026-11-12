@@ -3,7 +3,7 @@ import { FileInput, type FileInputRef } from '@trussworks/react-uswds';
 import { evaluateDocument, FileData } from '../services/gemini';
 import { useToast } from '../context/ToastContext';
 import { useCase } from '../context/CaseContext';
-import { UNIFIED_VERIFICATION_ONTOLOGY, ExtractedField } from '../config/ontology';
+import { UNIFIED_VERIFICATION_ONTOLOGY, VERIFICATION_RULES, ExtractedField } from '../config/ontology';
 import { trackInteraction } from '../services/analytics';
 import { CaseNote } from './CaseNote';
 import { useStrings } from '../content/strings';
@@ -33,6 +33,7 @@ export function Sandbox() {
   const [appState, setAppState] = useState<'idle' | 'processing' | 'results'>('idle');
   const [extractedVariables, setExtractedVariables] = useState<ExtractedField[]>([]);
   const fileInputRef = useRef<FileInputRef>(null);
+  const fileReadVersion = useRef(0);
 
   const activeProtocol = ALL_PROTOCOLS.find((protocol) => protocol.id === protocolId) ?? ALL_PROTOCOLS[0];
   const label = (item: { workerLabel: string; clientLabel: string }) =>
@@ -40,7 +41,16 @@ export function Sandbox() {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
+    const version = ++fileReadVersion.current;
+    setFileData(null);
+    setExtractedVariables([]);
+    setAppState('idle');
+    setFile(null);
     if (!selectedFile) return;
+    if (!['image/jpeg', 'image/png', 'application/pdf'].includes(selectedFile.type)) {
+      showToast('Choose a JPG, PNG or PDF file.', 'error');
+      return;
+    }
     if (selectedFile.size > MAX_FILE_BYTES) {
       showToast(`Choose a file smaller than ${MAX_FILE_MB} MB.`, 'error');
       return;
@@ -48,6 +58,11 @@ export function Sandbox() {
     setFile(selectedFile);
     const reader = new FileReader();
     reader.onloadend = () => {
+      if (version !== fileReadVersion.current) return;
+      if (reader.error || typeof reader.result !== 'string') {
+        showToast('The file could not be read. Choose it again.', 'error');
+        return;
+      }
       const base64String = (reader.result as string).split(',')[1];
       setFileData({ mimeType: selectedFile.type, data: base64String });
       setAppState('idle');
@@ -57,6 +72,7 @@ export function Sandbox() {
   };
 
   const clearFile = () => {
+    fileReadVersion.current++;
     setFile(null);
     setFileData(null);
     setAppState('idle');
@@ -65,7 +81,7 @@ export function Sandbox() {
   };
 
   const handleSubmit = async () => {
-    if (!fileData || !activeCaseId) return;
+    if (!fileData || !activeCaseId || appState === 'processing' || !Object.hasOwn(VERIFICATION_RULES, protocolId)) return;
 
     trackInteraction('Sandbox', 'Analyze Document Clicked');
     setAppState('processing');
@@ -101,7 +117,8 @@ export function Sandbox() {
                 type="button"
                 className={`usa-button${persona === option.id ? '' : ' usa-button--outline'}`}
                 aria-pressed={persona === option.id}
-                onClick={() => { setPersona(option.id); }}
+                disabled={appState === 'processing'}
+                onClick={() => { setPersona(option.id); setAppState('idle'); setExtractedVariables([]); }}
               >
                 {option.label}
               </button>
@@ -117,23 +134,26 @@ export function Sandbox() {
         className="usa-select maxw-full"
         id="sandbox-rule"
         value={protocolId}
-        onChange={(e) => { setProtocolId(e.target.value); }}
+        disabled={appState === 'processing'}
+        aria-describedby="sandbox-coverage"
+        onChange={(e) => { setProtocolId(e.target.value); setAppState('idle'); setExtractedVariables([]); }}
       >
         {UNIFIED_VERIFICATION_ONTOLOGY.map((domain) => (
           <optgroup key={domain.workerCategory} label={persona === 'worker' ? domain.workerCategory : domain.clientCategory}>
             {domain.protocols.map((protocol) => (
-              <option key={protocol.id} value={protocol.id}>
-                {label(protocol)}
+              <option key={protocol.id} value={protocol.id} disabled={!Object.hasOwn(VERIFICATION_RULES, protocol.id)}>
+                {label(protocol)}{!Object.hasOwn(VERIFICATION_RULES, protocol.id) ? ' — not implemented' : ''}
               </option>
             ))}
           </optgroup>
         ))}
       </select>
+      <p id="sandbox-coverage">Five of nine topics have targeted prompts. Unearned income, medical exemption, shelter/utilities and dependent care are unavailable here. The prompts contain simplified, unverified policy assertions, not current program guidance. Scores are model estimates, not deterministic verification.</p>
 
       <div className="usa-summary-box margin-top-3" role="region" aria-labelledby="sandbox-source-title">
         <div className="usa-summary-box__body">
           <h3 className="usa-summary-box__heading" id="sandbox-source-title">
-            Source for this topic
+            Unverified prompt background for this topic
           </h3>
           <div className="usa-summary-box__text">
             <p className="margin-0">{activeProtocol.statutoryDetail}</p>
@@ -155,6 +175,7 @@ export function Sandbox() {
           aria-describedby="sandbox-file-hint"
           accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
           onChange={handleFileChange}
+          disabled={appState === 'processing'}
         />
       </div>
 
@@ -163,7 +184,7 @@ export function Sandbox() {
           <button
             type="button"
             className="usa-button"
-            disabled={!fileData || !activeCaseId || appState === 'processing'}
+            disabled={!fileData || !activeCaseId || appState === 'processing' || !Object.hasOwn(VERIFICATION_RULES, protocolId)}
             onClick={() => { void handleSubmit(); }}
           >
             Analyze sample document
@@ -171,7 +192,7 @@ export function Sandbox() {
         </li>
         {file && (
           <li className="usa-button-group__item">
-            <button type="button" className="usa-button usa-button--outline" onClick={clearFile}>
+            <button type="button" className="usa-button usa-button--outline" disabled={appState === 'processing'} onClick={clearFile}>
               Remove the file
             </button>
           </li>

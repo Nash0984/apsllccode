@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode, useCallback } from 'react';
+import React, { createContext, useContext, useState, useRef, ReactNode, useCallback } from 'react';
 import { analyzeAuditTrail } from '../services/gemini';
 
 export interface SessionEvent {
@@ -36,13 +36,27 @@ interface CaseContextType {
 const CaseContext = createContext<CaseContextType | undefined>(undefined);
 
 export function CaseProvider({ children }: { children: ReactNode }) {
-  const [activeCaseId, setActiveCaseId] = useState<string | null>(null);
+  const [activeCaseId, setCaseId] = useState<string | null>(null);
   const [sessionLog, setSessionLog] = useState<SessionEvent[]>([]);
   const [integrityReport, setIntegrityReport] = useState<IntegrityReport | null>(null);
   const [isAnalyzingIntegrity, setIsAnalyzingIntegrity] = useState(false);
   const [isDispatching, setIsDispatching] = useState(false);
+  const logVersion = useRef(0);
+  const caseIdRef = useRef<string | null>(null);
+
+  const setActiveCaseId = useCallback((id: string | null) => {
+    if (caseIdRef.current === id) return;
+    caseIdRef.current = id;
+    logVersion.current++;
+    setCaseId(id);
+    setSessionLog([]);
+    setIntegrityReport(null);
+  }, []);
 
   const addEvent = useCallback((type: string, details: string, statute?: string) => {
+    // A request started for a previous case must not enter the next case's log.
+    if (!activeCaseId || caseIdRef.current !== activeCaseId) return;
+    logVersion.current++;
     setSessionLog(prev => [...prev, {
       timestamp: new Date().toISOString(),
       type,
@@ -50,14 +64,15 @@ export function CaseProvider({ children }: { children: ReactNode }) {
       statute
     }]);
     setIntegrityReport(null);
-  }, []);
+  }, [activeCaseId]);
 
   const performIntegrityCheck = useCallback(async () => {
     if (sessionLog.length < 2) return;
+    const version = logVersion.current;
     setIsAnalyzingIntegrity(true);
     try {
       const report = await analyzeAuditTrail(sessionLog);
-      setIntegrityReport(report);
+      if (version === logVersion.current) setIntegrityReport(report);
     } catch (error) {
       console.error("Integrity check failed:", error);
       throw error;

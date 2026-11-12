@@ -6,6 +6,7 @@ description: User-confirmed voice and positioning decisions for the portfolio an
 Confirmed direction:
 
 - The personal portfolio speaks in Graham's first person; Applied Policy Systems speaks as a company.
+- Apply the appropriate site profile to every generated website text, including technical explanations, warnings, instructions and metadata.
 - Both sites can share the themes of connecting public policy, program operations and technology, making programs easier to use and run, and turning policy into practical tools.
 - The two sites should use varied, page-appropriate wording rather than duplicate whole sentences.
 - The portfolio headline “I make complex public programs easier to use—and easier to run” is approved.
@@ -15,8 +16,21 @@ The written guide in `docs/website-voice.md` includes these confirmed decisions 
 
 For anti-AI-slop review, use the third-party Google Search Central generative-content guidance and Search Quality Rater Guidelines cited in the website voice guide. Treat those sources as quality guidance, not as a direct ranking checklist. The project-specific editing practices are an application of that guidance, not a claim that Google prescribed those exact house rules.
 
-When changing any page copy, reconsider the whole page and its components rather than inserting isolated text. Use W3C WCAG 2.2 for accessibility questions and USWDS guidance for APS component decisions; ground design changes in a named user need or criterion, not taste.
+When changing any page copy, reconsider the whole page and its components rather than inserting isolated text. Demos should lead with usable workflow starting points, not a wall of explanatory text. Keep detailed research available through progressive disclosure. Use W3C WCAG 2.2 for accessibility questions and USWDS guidance for APS component decisions; ground design changes in a named user need or criterion, not taste.
 
 **Why:** Graham explicitly approved the positioning and different voices, and clarified that copy changes must be integrated into the whole page rather than appended in isolation. Published writing samples provide evidence for editorial tendencies, but are not proof that he selected those subjective style preferences.
+The user explicitly rejected a text-heavy demo entry and required work on the functional browser demos before supporting design boards.
 
 **How to apply:** Preserve confirmed wording and facts. When editing, reread the full route, its metadata and repeated copy; integrate changes by rewriting or repositioning nearby material where needed. Treat inferred style defaults as reversible. Apply Google guidance to content quality, WCAG to accessibility, and USWDS to APS components; state the criterion behind design changes and keep company claims and portfolio outcomes tied to evidence.
+
+The user also requires custom software cards and demonstrations to fit the personal portfolio, followed by a whole-portfolio voice pass. Keep the chat's design record aligned with Miro's visual record and Drive supporting documents; describe these as dated snapshots unless continuous synchronization is actually implemented.
+
+**Why:** The user explicitly rejected plug-and-play insertion and clarified that Miro is for durable design documentation, not a substitute for implementing the website.
+
+**How to apply:** Reuse the completed software evidence, integrate the cards and demos in context, review adjacent pages and downloads, and report the actual external-copy status. Standards-informed review is not independent third-party approval.
+
+Preserve USWDS alignment in the personal portfolio's visual direction as well as APS. Keep color roles deliberate and information density manageable; use disclosure for secondary exploration.
+
+**Why:** The user explicitly called USWDS alignment an important signal when reviewing the portfolio's colors and crowding.
+
+**How to apply:** Check official USWDS token and component guidance before visual changes, verify contrast and reflow, and distinguish guidance/token alignment from full framework adoption or legal accessibility compliance.

@@ -14,7 +14,10 @@ const ACCEPTED_TYPES = ["image/jpeg", "image/png", "application/pdf"] as const;
 
 const RequestSchema = z.object({
   fileData: z.object({ mimeType: z.enum(ACCEPTED_TYPES), data: z.string().min(1).max(MAX_BASE64_CHARS) }),
-  policyId: z.string().max(MAX_POLICY_ID_CHARS),
+  policyId: z.string().max(MAX_POLICY_ID_CHARS).refine(
+    (id) => Object.hasOwn(VERIFICATION_RULES, id),
+    "This topic has no targeted rule prompt in this experiment",
+  ),
   persona: z.enum(["worker", "client"]).default("worker"),
 });
 
@@ -63,9 +66,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
   const { fileData, policyId, persona } = parsed.data;
 
   let systemInstruction = BASE_SYSTEM_INSTRUCTION;
-  if (VERIFICATION_RULES[policyId]) {
-    systemInstruction += `\n\n[SYSTEM DIRECTIVE: ENFORCE ONTOLOGICAL NODE]\n${VERIFICATION_RULES[policyId]}`;
-  }
+  systemInstruction += `\n\n[SYSTEM DIRECTIVE: ENFORCE ONTOLOGICAL NODE]\n${VERIFICATION_RULES[policyId]}`;
   systemInstruction += `\n\n${PERSONA_INSTRUCTIONS[persona]}`;
 
   try {

@@ -86,9 +86,10 @@ export function ExtractionEngine() {
           id="logic-pipeline"
           aria-describedby="logic-pipeline-hint"
           value={activePipeline.id}
+          disabled={isProcessing}
           onChange={(e) => {
             const next = LOGIC_PIPELINES.find((pipeline) => pipeline.id === e.target.value);
-            if (next) setActivePipeline(next);
+            if (next) { setActivePipeline(next); setExecutionResult(null); }
           }}
         >
           {LOGIC_PIPELINES.map((pipeline) => (
