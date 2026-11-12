@@ -4,6 +4,10 @@ This is a pnpm workspace preserving two existing sites and a Cloudflare mail
 Worker. Do not redesign either site or replace the Cloudflare integrations.
 Read `docs/workspace-migration.md` for current commands and compatibility notes.
 
+## Shared agent context
+
+Read the root `AGENTS.md` for portable project instructions and `.agents/memory/MEMORY.md` for durable project context. Keep Replit workflow, runtime, secret-handling, and service-preservation guidance in this file; do not duplicate memory facts here.
+
 ## Development
 
 - Node 22+; install with `pnpm install --frozen-lockfile`.
