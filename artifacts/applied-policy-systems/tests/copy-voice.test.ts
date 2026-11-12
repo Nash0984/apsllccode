@@ -75,6 +75,55 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(t("simulators.policyManual.chat.unknownResponse"), /No likely rule matched/);
 });
 
+test("APS SEO descriptions use company voice where natural and stay page-specific", () => {
+  const pageSources = {
+    home: readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8"),
+    services: readFileSync(new URL("../src/pages/Services.tsx", import.meta.url), "utf8"),
+    about: readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8"),
+    contact: readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8"),
+    demos: readFileSync(new URL("../src/pages/Demos.tsx", import.meta.url), "utf8"),
+    privacy: readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8"),
+    terms: readFileSync(new URL("../src/pages/Terms.tsx", import.meta.url), "utf8"),
+  };
+  const descriptions = Object.fromEntries(
+    Object.entries(pageSources).map(([page, source]) => {
+      const match = source.match(/<Seo\b[\s\S]*?\bdescription="([^"]+)"/);
+      assert.ok(match, `${page} should provide an SEO description`);
+      return [page, match[1]];
+    }),
+  );
+  const seo = readFileSync(new URL("../src/components/Seo.tsx", import.meta.url), "utf8");
+
+  assert.match(descriptions.home, /^We help\b/);
+  assert.match(descriptions.services, /^We map\b/);
+  assert.match(descriptions.about, /^Applied Policy Systems LLC\b/);
+  assert.match(descriptions.contact, /^Contact Applied Policy Systems\b/);
+  assert.match(descriptions.privacy, /^What information\b/);
+  assert.match(descriptions.terms, /^Terms for using\b/);
+  assert.match(descriptions.demos, /^Step through\b/);
+  assert.equal(
+    new Set(Object.values(descriptions)).size,
+    Object.keys(descriptions).length,
+    "SEO descriptions should reflect their own pages rather than reuse one template",
+  );
+  assert.match(seo, /<meta name="description" content=\{description\}/);
+  assert.match(seo, /<meta property="og:description" content=\{description\}/);
+});
+
+test("APS contact feedback uses company voice without forcing it into form errors", () => {
+  const contact = readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8");
+  const validation = contact.slice(contact.indexOf("function validate"), contact.indexOf("/** Posts the form"));
+
+  assert.match(contact, /Thank you\. We’ll reply by email\./);
+  assert.match(contact, /We use what you send only to reply to you\./);
+  assert.match(contact, /Message not sent/);
+  assert.match(contact, /Your message could not be sent\./);
+  assert.match(validation, /Enter your name\./);
+  assert.match(validation, /Enter your work email\./);
+  assert.match(validation, /Choose a topic\./);
+  assert.doesNotMatch(validation, /\b(?:we|our|us)\b/i, "short validation instructions may stay neutral");
+});
+
 test("APS results are linked to public sources and prototypes stay bounded", () => {
   assert.ok(PROOF.every((point) => point.source.startsWith("https://")));
   const prototypes = SERVICES.find(({ id }) => id === "prototypes");
