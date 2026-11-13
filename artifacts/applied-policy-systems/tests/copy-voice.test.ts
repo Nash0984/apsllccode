@@ -112,11 +112,11 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
 
   assert.match(descriptions.home, /^We help\b/);
   assert.match(descriptions.services, /^We map\b/);
-  assert.match(descriptions.about, /^Applied Policy Systems LLC\b/);
-  assert.match(descriptions.contact, /^Contact Applied Policy Systems\b/);
+  assert.match(descriptions.about, /^We connect tax and benefit program rules\b/);
+  assert.match(descriptions.contact, /^Contact us to discuss program workflows\b/);
   assert.match(descriptions.privacy, /^What information\b/);
   assert.match(descriptions.terms, /^Terms for using\b/);
-  assert.match(descriptions.demos, /^Step through\b/);
+  assert.match(descriptions.demos, /^We show dated, synthetic simulations\b/);
   assert.equal(
     new Set(Object.values(descriptions)).size,
     Object.keys(descriptions).length,
