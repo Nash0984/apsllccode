@@ -50,7 +50,7 @@ export default function About() {
         <GridContainer>
           <Seo
             title="About"
-            description="Applied Policy Systems LLC connects tax and benefit program rules to workflows, testable requirements and small prototypes."
+            description="We connect tax and benefit program rules to workflows, source-linked requirements and small prototypes."
             path="/about"
           />
           <p className="site-eyebrow site-eyebrow--dark">About</p>
