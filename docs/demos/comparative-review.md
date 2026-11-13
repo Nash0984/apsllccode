@@ -10,6 +10,8 @@ Those statements can both be true. An illustration is not a defect, and limited 
 
 The strongest reference is an isolated demonstration environment running the application with synthetic records. This does not require production household data, live filing, official determinations, or granting visitors operational access.
 
+The owner subsequently clarified that both websites represent the same software work. Their capability descriptions, evidence, limitations and working demonstrations should therefore agree by default. Different voice, branding and emphasis do not justify conflicting substance or reduced functionality; any substantive difference needs a specific reason.
+
 ## Relevant external examples
 
 These are comparison references, not a claim that all are direct competitors or that their legal, security, accuracy, or impact claims have been independently validated.
@@ -72,4 +74,4 @@ Local source inspection covered:
 
 Both local pages were visually inspected in running previews. External pages and flow definitions were fetched, and selected entry screens were visually inspected. This was not an end-to-end test of the source applications, external services or paid AI outputs. No application, tax return, email, real household data or production decision was submitted; no production configuration was changed.
 
-Context.dev and Parallel supplied research evidence. Lazyweb's read-only health response was blocked by security screening and was not bypassed or retried. Miro returned no boards for the targeted “Applied Policy” search; no board was created or updated. This repository report is the confirmed durable record; no external synchronization is claimed.
+Context.dev and Parallel supplied research evidence. Lazyweb's earlier read-only health response was blocked by security screening and was not bypassed or retried. A subsequent integration-status lookup found an already-authorized Lazyweb connection awaiting session attachment; that connection was attached successfully and reports ready. This does not establish that the earlier output restriction has been resolved. Miro returned no boards for the targeted “Applied Policy” search; no board was created or updated. This repository report is the confirmed durable record; no external synchronization is claimed.
