@@ -2,8 +2,8 @@ import { claimText, getClaim } from '@workspace/website-claims';
 
 /**
  * Results from the founder's public-sector work before Applied Policy Systems.
- * Every figure comes from a public report, linked in `source`.
- * Do not add a result without a public source.
+ * Figures are source-verified; any owner-reported context is labeled.
+ * Do not add a result without a matching shared claim.
  */
 export interface ProofPoint {
   figure: string;
@@ -26,7 +26,7 @@ export const PROOF: ProofPoint[] = [
     figure: claimText('results.navigator-count'),
     label: 'benefit navigators placed at free tax sites',
     context:
-      `Maryland DHS, 2025. Graham designed the model and wrote the application for ${claimText('results.navigator-cash-match')} in state matching funds. The first cohort served ${claimText('results.navigator-jurisdictions')} jurisdictions.`,
+      `Maryland DHS, 2025. Graham designed the model and wrote the application for the owner-reported ${claimText('results.navigator-cash-match')} in state matching funds. The first cohort served ${claimText('results.navigator-jurisdictions')} jurisdictions.`,
     sourceLabel: getClaim('results.navigator-count').sources[0].label,
     source: getClaim('results.navigator-count').sources[0].url!,
   },

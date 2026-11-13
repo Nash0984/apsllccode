@@ -24,6 +24,12 @@ test('APS proof uses the shared register values and source links', () => {
   assert.equal(PROOF[4].source, getClaim('results.yepi-pathways-eitc-refunds').sources[0].url);
 });
 
+test('APS labels owner-reported context separately from source-verified outcomes', () => {
+  assert.equal(getClaim('results.navigator-count').status, 'source_verified');
+  assert.equal(getClaim('results.navigator-cash-match').status, 'user_reported');
+  assert.match(PROOF[1].context, /owner-reported/);
+});
+
 test('Philadelphia citywide and provider claims keep their source scopes', () => {
   const sourceUrl = getClaim('results.yepi-sites').sources[0].url;
   const scopedClaims = [
