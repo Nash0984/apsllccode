@@ -12,6 +12,9 @@ export interface SendEmailBinding {
 
 export interface Env {
   EMAIL: SendEmailBinding;
+  CONTACT_SEND_LIMITER: {
+    limit(options: { key: string }): Promise<{ success: boolean }>;
+  };
 }
 
 /** Request body the LLC site sends through the service binding. */
@@ -31,7 +34,12 @@ const MAX_BODY_BYTES = 512 * 1024;
 function respond(status: number, body: Record<string, unknown>, requestId: string): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "content-type": "application/json", "x-request-id": requestId },
+    headers: {
+      "content-type": "application/json",
+      "x-request-id": requestId,
+      "cache-control": "no-store",
+      ...((status === 429 || status === 503) ? { "Retry-After": "60" } : {}),
+    },
   });
 }
 
@@ -112,6 +120,19 @@ export default {
     }
     const parsed = parseMailRequest(parsedBody.body);
     if (typeof parsed === "string") return respond(400, { ok: false, error: parsed }, requestId);
+
+    try {
+      // One fixed recipient budget. Rotating client IPs, reply-to addresses or
+      // submission content cannot obtain a fresh allowance.
+      const decision = await env.CONTACT_SEND_LIMITER.limit({ key: "contact:recipient" });
+      if (decision.success !== true) {
+        return respond(429, { ok: false, error: "Too many messages. Please try again later." }, requestId);
+      }
+    } catch {
+      // No send when the limiter fails; never log provider errors or form data.
+      console.error(JSON.stringify({ event: "mailer.limit_unavailable", requestId }));
+      return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
+    }
 
     try {
       await env.EMAIL.send({ from: SENDER, to: RECEIVER, ...parsed });

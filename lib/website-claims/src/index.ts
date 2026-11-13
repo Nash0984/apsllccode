@@ -1,4 +1,8 @@
-export type ClaimStatus = "source_verified" | "user_reported" | "needs_confirmation";
+export type ClaimStatus =
+  | "source_verified"
+  | "user_reported"
+  | "needs_confirmation"
+  | "placeholder";
 
 export interface ClaimSource {
   type: "public_source" | "owner_reported";
@@ -25,8 +29,8 @@ const ownerSource: ClaimSource = {
 };
 const mdhsSnapSource: ClaimSource = {
   type: "public_source",
-  label: "Maryland DHS, March 19, 2026",
-  url: "https://dhs.maryland.gov/targeted-outreach-narrows-snap-enrollment-gap-for-maryland-sun-bucks-families/",
+  label: "Maryland DHS and mRelief, Impact Report: MD SUN Bucks to SNAP Cross Enrollment Campaign",
+  url: "https://dhs.maryland.gov/documents/Public%20Assistance/SUN%20Bucks/Impact-Report-MD-SUN-Bucks.pdf",
 };
 const mdhsNavigatorSource: ClaimSource = {
   type: "public_source",
@@ -43,9 +47,9 @@ const chopSource: ClaimSource = {
   label: "NEJM Catalyst, March 17, 2021",
   url: "https://doi.org/10.1056/CAT.20.0594",
 };
-const irsEtacSource: ClaimSource = {
+const irsEtaacAppointmentSource: ClaimSource = {
   type: "public_source",
-  label: "IRS announcement of ETAC member appointments",
+  label: "IRS ETAAC appointment announcement, IR-2024-238",
   url: "https://www.irs.gov/newsroom/irs-electronic-tax-administration-advisory-committee-selects-10-new-members",
 };
 
@@ -57,6 +61,7 @@ function ownerClaim(
     numericValue?: number;
     formats?: Record<string, string>;
     reviewQuestion?: string;
+    reviewedAt?: string;
   } = {},
 ): ClaimRecord {
   return {
@@ -64,7 +69,7 @@ function ownerClaim(
     display,
     status: options.status ?? "user_reported",
     sources: [ownerSource],
-    reviewedAt: REVIEWED_AT,
+    reviewedAt: options.reviewedAt ?? REVIEWED_AT,
     ...(options.numericValue === undefined ? {} : { numericValue: options.numericValue }),
     ...(options.formats ? { formats: options.formats } : {}),
     ...(options.reviewQuestion ? { reviewQuestion: options.reviewQuestion } : {}),
@@ -80,17 +85,35 @@ function publicClaim(
     numericValue?: number;
     formats?: Record<string, string>;
     reviewQuestion?: string;
+    sourceScope?: string;
+    reviewedAt?: string;
   } = {},
 ): ClaimRecord {
   return {
     id,
     display,
     status: options.status ?? "needs_confirmation",
-    sources: [source],
-    reviewedAt: REVIEWED_AT,
+    sources: [options.sourceScope ? { ...source, scope: options.sourceScope } : source],
+    reviewedAt: options.reviewedAt ?? REVIEWED_AT,
     ...(options.numericValue === undefined ? {} : { numericValue: options.numericValue }),
     ...(options.formats ? { formats: options.formats } : {}),
     ...(options.reviewQuestion ? { reviewQuestion: options.reviewQuestion } : {}),
+  };
+}
+
+function placeholderClaim(id: string, display: string, reviewQuestion: string): ClaimRecord {
+  return {
+    id,
+    display,
+    status: "placeholder",
+    sources: [
+      {
+        type: "owner_reported",
+        label: "Owner requested a placeholder; the historical figure remains unverified.",
+      },
+    ],
+    reviewedAt: "2026-11-13",
+    reviewQuestion,
   };
 }
 
@@ -107,9 +130,7 @@ export const CLAIMS = {
   }),
   "career.aps-founded": ownerClaim("career.aps-founded", "March 2026"),
   "career.aps-range": ownerClaim("career.aps-range", "Mar 2026–Present", {
-    status: "needs_confirmation",
     formats: { years: "2026 to present" },
-    reviewQuestion: "Confirm the APS role start date and that the position is still current.",
   }),
   "career.aps-company": ownerClaim("career.aps-company", "Applied Policy Systems LLC"),
   "career.aps-title": ownerClaim("career.aps-title", "Founder"),
@@ -171,37 +192,31 @@ export const CLAIMS = {
     { formats: { short: "Outreach Specialist to Policy Coordinator" } },
   ),
   "career.practitioner-network": ownerClaim("career.practitioner-network", "10,000+", {
-    status: "needs_confirmation",
     numericValue: 10000,
-    reviewQuestion: "Confirm the practitioner network reach figure.",
   }),
   "career.direct-file-committees": ownerClaim("career.direct-file-committees", "both", {
-    status: "needs_confirmation",
-    reviewQuestion: "Confirm service on both IRS Direct File national stakeholder committees.",
   }),
   "career.vita-petition": ownerClaim("career.vita-petition", "$45 million", {
     numericValue: 45000000,
   }),
   "career.grant-total": ownerClaim("career.grant-total", "$2.2 million+", {
-    status: "needs_confirmation",
     numericValue: 2200000,
-    reviewQuestion: "Confirm the total grant amount managed at Campaign for Working Families.",
   }),
-  "career.etac-start": publicClaim("career.etac-start", "September 2024", irsEtacSource, {
-    status: "needs_confirmation",
-    reviewQuestion: "Confirm the current status of the IRS advisory committee appointment.",
+  "career.etac-start": publicClaim("career.etac-start", "September 2024", irsEtaacAppointmentSource, {
+    status: "source_verified",
   }),
-  "career.etac-term-end": publicClaim("career.etac-term-end", "September 2027", irsEtacSource, {
-    status: "needs_confirmation",
-    reviewQuestion: "Confirm the current term end date for the IRS advisory committee appointment.",
-  }),
-  "career.etac-years": publicClaim("career.etac-years", "2024–2027", irsEtacSource, {
-    status: "needs_confirmation",
-    reviewQuestion: "Confirm the current IRS advisory committee appointment term.",
+  "career.etac-term-end": publicClaim(
+    "career.etac-term-end",
+    "September 2027",
+    irsEtaacAppointmentSource,
+    { status: "source_verified" },
+  ),
+  "career.etac-years": publicClaim("career.etac-years", "2024–2027", irsEtaacAppointmentSource, {
+    status: "source_verified",
   }),
   "career.etac-service-label": ownerClaim(
     "career.etac-service-label",
-    "IRS Electronic Tax Administration Advisory Committee, State/Government Subgroup",
+    "IRS Electronic Tax Administration Advisory Committee (ETAAC), State/Government Subgroup",
   ),
   "career.education": ownerClaim("career.education", "B.A. in History, Dickinson College", {
     formats: { sentence: "Bachelor of Arts in History from Dickinson College" },
@@ -209,10 +224,6 @@ export const CLAIMS = {
   "career.vita-certification": ownerClaim(
     "career.vita-certification",
     "Current IRS VITA/TCE Advanced certification; first certified in 2016",
-    {
-      status: "needs_confirmation",
-      reviewQuestion: "Confirm the current IRS VITA/TCE Advanced credential and original certification year.",
-    },
   ),
   "career.ntuf-board": ownerClaim(
     "career.ntuf-board",
@@ -227,9 +238,8 @@ export const CLAIMS = {
     "170,700",
     mdhsSnapSource,
     {
-      status: "needs_confirmation",
+      status: "source_verified",
       numericValue: 170700,
-      reviewQuestion: "Confirm the SUN Bucks-to-SNAP outreach reach figure.",
     },
   ),
   "results.sunbucks-enrolled": publicClaim(
@@ -237,9 +247,8 @@ export const CLAIMS = {
     "2,700+",
     mdhsSnapSource,
     {
-      status: "needs_confirmation",
+      status: "source_verified",
       numericValue: 2700,
-      reviewQuestion: "Confirm the SUN Bucks-to-SNAP enrollment figure.",
     },
   ),
   "results.sunbucks-benefits": publicClaim(
@@ -247,9 +256,8 @@ export const CLAIMS = {
     "about $5.5 million",
     mdhsSnapSource,
     {
-      status: "needs_confirmation",
+      status: "source_verified",
       numericValue: 5500000,
-      reviewQuestion: "Confirm the six-month benefits estimate for SUN Bucks-to-SNAP outreach.",
     },
   ),
   "results.sunbucks-campaign-period": publicClaim(
@@ -257,9 +265,8 @@ export const CLAIMS = {
     "September 9 to 17, 2025",
     mdhsSnapSource,
     {
-      status: "needs_confirmation",
+      status: "source_verified",
       formats: { year: "2025" },
-      reviewQuestion: "Confirm the SUN Bucks-to-SNAP campaign dates.",
     },
   ),
   "results.sunbucks-jurisdictions": publicClaim(
@@ -267,9 +274,8 @@ export const CLAIMS = {
     "24",
     mdhsSnapSource,
     {
-      status: "needs_confirmation",
+      status: "source_verified",
       numericValue: 24,
-      reviewQuestion: "Confirm the Maryland jurisdiction count for the SUN Bucks campaign.",
     },
   ),
   "results.navigator-count": publicClaim(
@@ -277,9 +283,8 @@ export const CLAIMS = {
     "15",
     mdhsNavigatorSource,
     {
-      status: "needs_confirmation",
+      status: "source_verified",
       numericValue: 15,
-      reviewQuestion: "Confirm the first-cohort navigator count.",
     },
   ),
   "results.navigator-jurisdictions": publicClaim(
@@ -287,19 +292,16 @@ export const CLAIMS = {
     "4",
     mdhsNavigatorSource,
     {
-      status: "needs_confirmation",
+      status: "source_verified",
       numericValue: 4,
       formats: { word: "four" },
-      reviewQuestion: "Confirm the first-cohort jurisdiction count.",
     },
   ),
   "results.navigator-cash-match": ownerClaim(
     "results.navigator-cash-match",
-    "up to $400,000",
+    "$400,000",
     {
-      status: "needs_confirmation",
       numericValue: 400000,
-      reviewQuestion: "Confirm the approved state-match amount for the navigator model.",
     },
   ),
   "results.navigator-cohort-year": publicClaim(
@@ -307,24 +309,24 @@ export const CLAIMS = {
     "2025",
     mdhsNavigatorSource,
     {
-      status: "needs_confirmation",
       numericValue: 2025,
-      reviewQuestion: "Confirm the year of the first navigator cohort.",
+      status: "source_verified",
+      sourceScope:
+        "The September 2026 release identifies the prior year's initial cohort of 15 navigators across four jurisdictions as the 2025 cohort.",
+      reviewedAt: "2026-11-13",
     },
   ),
   "results.yepi-tax-year": publicClaim("results.yepi-tax-year", "2017", cityEitcSource, {
-    status: "needs_confirmation",
+    status: "source_verified",
     numericValue: 2017,
-    reviewQuestion: "Confirm the tax year for the You Earned It Philly results.",
   }),
   "results.yepi-returns": publicClaim(
     "results.yepi-returns",
     "26,000+",
     cityEitcSource,
     {
-      status: "needs_confirmation",
+      status: "source_verified",
       numericValue: 26000,
-      reviewQuestion: "Confirm the tax-year 2017 You Earned It Philly return count.",
     },
   ),
   "results.yepi-refunds": publicClaim(
@@ -332,10 +334,9 @@ export const CLAIMS = {
     "$36 million",
     cityEitcSource,
     {
-      status: "needs_confirmation",
-    numericValue: 36,
+      status: "source_verified",
+      numericValue: 36,
       formats: { compact: "$36M" },
-      reviewQuestion: "Confirm the tax-year 2017 You Earned It Philly federal refund total.",
     },
   ),
   "results.yepi-fees-avoided": publicClaim(
@@ -343,9 +344,8 @@ export const CLAIMS = {
     "$7.2 million",
     cityEitcSource,
     {
-      status: "needs_confirmation",
+      status: "source_verified",
       numericValue: 7200000,
-      reviewQuestion: "Confirm the tax-year 2017 preparation fees avoided estimate.",
     },
   ),
   "results.yepi-sites": publicClaim(
@@ -353,9 +353,35 @@ export const CLAIMS = {
     "20",
     cityEitcSource,
     {
-      status: "needs_confirmation",
       numericValue: 20,
-      reviewQuestion: "Confirm the number of City sites included in the tax-year 2017 campaign.",
+      status: "source_verified",
+      sourceScope:
+        "The report says 20 City-sponsored sites served the overall tax-year 2017 campaign; Campaign for Working Families operated 19 and Pathways PA operated one.",
+      reviewedAt: "2026-11-13",
+    },
+  ),
+  "results.yepi-cwf-sites": publicClaim(
+    "results.yepi-cwf-sites",
+    "19",
+    cityEitcSource,
+    {
+      numericValue: 19,
+      status: "source_verified",
+      sourceScope:
+        "The report identifies Campaign for Working Families as the operator of 19 of the 20 City-sponsored sites in the tax-year 2017 campaign.",
+      reviewedAt: "2026-11-13",
+    },
+  ),
+  "results.yepi-pathways-sites": publicClaim(
+    "results.yepi-pathways-sites",
+    "1",
+    cityEitcSource,
+    {
+      numericValue: 1,
+      status: "source_verified",
+      sourceScope:
+        "The report identifies Pathways PA as the operator of one of the 20 City-sponsored sites in the tax-year 2017 campaign.",
+      reviewedAt: "2026-11-13",
     },
   ),
   "results.yepi-eitc-refunds": publicClaim(
@@ -363,9 +389,35 @@ export const CLAIMS = {
     "$10.6 million",
     cityEitcSource,
     {
-      status: "needs_confirmation",
       numericValue: 10600000,
-      reviewQuestion: "Confirm the tax-year 2017 EITC refund amount.",
+      status: "source_verified",
+      sourceScope:
+        "The report gives $614,019 in Pathways PA EITC refunds and $10,028,938 for Campaign for Working Families, totaling about $10.6 million.",
+      reviewedAt: "2026-11-13",
+    },
+  ),
+  "results.yepi-cwf-eitc-refunds": publicClaim(
+    "results.yepi-cwf-eitc-refunds",
+    "$10,028,938",
+    cityEitcSource,
+    {
+      numericValue: 10028938,
+      status: "source_verified",
+      sourceScope:
+        "The report attributes $10,028,938 in tax-year 2017 EITC refunds to Campaign for Working Families, which operated 19 of the 20 City-sponsored sites.",
+      reviewedAt: "2026-11-13",
+    },
+  ),
+  "results.yepi-pathways-eitc-refunds": publicClaim(
+    "results.yepi-pathways-eitc-refunds",
+    "$614,019",
+    cityEitcSource,
+    {
+      numericValue: 614019,
+      status: "source_verified",
+      sourceScope:
+        "The report attributes $614,019 in tax-year 2017 EITC refunds to Pathways PA, which operated one of the 20 City-sponsored sites.",
+      reviewedAt: "2026-11-13",
     },
   ),
   "results.yepi-mailings": publicClaim(
@@ -373,17 +425,17 @@ export const CLAIMS = {
     "27,615",
     cityEitcSource,
     {
-      status: "needs_confirmation",
       numericValue: 27615,
-      reviewQuestion: "Confirm the number of residents reached by the tax-year 2017 mailings.",
+      status: "source_verified",
+      sourceScope:
+        "The report states that 27,615 likely EITC-eligible residents received direct mail; it separately notes over 1,000 letters based on IRS data.",
+      reviewedAt: "2026-11-13",
     },
   ),
   "results.virtual-launch-time": {
-    ...ownerClaim("results.virtual-launch-time", "within two weeks", {
-      status: "needs_confirmation",
-      numericValue: 2,
-      formats: { title: "two weeks" },
-      reviewQuestion: "Confirm the two-week online launch timing separately from the return count.",
+    ...ownerClaim("results.virtual-launch-time", "within four weeks", {
+      numericValue: 4,
+      formats: { title: "four weeks" },
     }),
     sources: [
       ownerSource,
@@ -391,7 +443,22 @@ export const CLAIMS = {
         type: "public_source",
         label: "GetYourRefund archived partner list",
         url: "https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us",
-        scope: "Confirms partnership only; it does not verify launch timing.",
+        scope: "Confirms partnership only; full-operations timing is owner-confirmed.",
+      },
+    ],
+  },
+  "results.virtual-partnership-time": {
+    ...ownerClaim("results.virtual-partnership-time", "within two weeks", {
+      numericValue: 2,
+      formats: { title: "two weeks" },
+    }),
+    sources: [
+      ownerSource,
+      {
+        type: "public_source",
+        label: "GetYourRefund archived partner list",
+        url: "https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us",
+        scope: "Confirms the CWF partnership only; the two-week timing is owner-confirmed.",
       },
     ],
   },
@@ -419,9 +486,8 @@ export const CLAIMS = {
     "337",
     chopSource,
     {
-      status: "needs_confirmation",
+      status: "source_verified",
       numericValue: 337,
-      reviewQuestion: "Confirm the Children's Hospital partnership return count against the cited study.",
     },
   ),
   "results.chop-refunds": publicClaim(
@@ -429,9 +495,8 @@ export const CLAIMS = {
     "nearly $700,000",
     chopSource,
     {
-      status: "needs_confirmation",
+      status: "source_verified",
       numericValue: 700000,
-      reviewQuestion: "Confirm the Children's Hospital partnership refund estimate against the cited study.",
     },
   ),
   "results.chop-years": ownerClaim("results.chop-years", "2", { numericValue: 2 }),
@@ -440,16 +505,19 @@ export const CLAIMS = {
     "2021",
     chopSource,
     {
-      status: "needs_confirmation",
       numericValue: 2021,
-      reviewQuestion: "Confirm the publication year for the Children's Hospital partnership results.",
+      status: "source_verified",
+      sourceScope: "NEJM Catalyst lists the article as published online and in its March 17, 2021 issue.",
+      reviewedAt: "2026-11-13",
     },
   ),
   "results.bdt-benefit-programs": ownerClaim("results.bdt-benefit-programs", "20+", {
     numericValue: 20,
+    reviewedAt: "2026-11-13",
   }),
   "results.bdt-outreach-specialists": ownerClaim("results.bdt-outreach-specialists", "10+", {
     numericValue: 10,
+    reviewedAt: "2026-11-13",
   }),
 } satisfies Record<string, ClaimRecord>;
 
@@ -507,6 +575,7 @@ export function validateClaimRegister(): string[] {
     "source_verified",
     "user_reported",
     "needs_confirmation",
+    "placeholder",
   ]);
   const reviewedAtPattern = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -516,8 +585,17 @@ export function validateClaimRegister(): string[] {
     if (!allowedStatuses.has(record.status)) errors.push(`Claim status is invalid: ${key}.`);
     if (!record.sources.length) errors.push(`Claim has no source or owner-reported basis: ${key}.`);
     if (!reviewedAtPattern.test(record.reviewedAt)) errors.push(`Claim has no valid review date: ${key}.`);
-    if (record.status === "needs_confirmation" && !record.reviewQuestion?.trim()) {
+    if (
+      (record.status === "needs_confirmation" || record.status === "placeholder") &&
+      !record.reviewQuestion?.trim()
+    ) {
       errors.push(`Claim needs confirmation but has no question: ${key}.`);
+    }
+    if (record.status === "placeholder" && !/^\[.+\bTBD\]$/i.test(record.display)) {
+      errors.push(`Placeholder claim must use an explicit [TBD] display value: ${key}.`);
+    }
+    if (record.status === "placeholder" && record.numericValue !== undefined) {
+      errors.push(`Placeholder claim cannot carry a numeric value: ${key}.`);
     }
     for (const source of record.sources) {
       if (source.type === "public_source" && (!source.url || !/^https:\/\//.test(source.url))) {
@@ -530,6 +608,6 @@ export function validateClaimRegister(): string[] {
 
 export function claimsNeedingConfirmation(): Array<{ id: ClaimId; question: string }> {
   return (Object.entries(CLAIMS) as Array<[ClaimId, ClaimRecord]>)
-    .filter(([, record]) => record.status === "needs_confirmation")
+    .filter(([, record]) => record.status === "needs_confirmation" || record.status === "placeholder")
     .map(([id, record]) => ({ id, question: record.reviewQuestion! }));
 }

@@ -6,6 +6,14 @@ compatibility_date = "2026-04-09"
 workers_dev = false
 preview_urls = false
 
+# Native Worker binding: created by Wrangler with this Worker deployment;
+# no namespace provisioning or additional Pages binding is required.
+# Approximate ceiling per Cloudflare location, not a strict worldwide quota.
+[[ratelimits]]
+name = "CONTACT_SEND_LIMITER"
+namespace_id = "1004"
+simple = { limit = 20, period = 60 }
+
 # The binding can only send to this verified address, so the Worker cannot be used to email anyone else.
 [[send_email]]
 name = "EMAIL"

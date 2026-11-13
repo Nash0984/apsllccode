@@ -1,44 +1,104 @@
 # Deployment
 
-Each site is a Cloudflare Pages project that builds from the `main` branch. Every pull request gets a preview deployment, and the Cloudflare bot posts its URL on the PR.
+Cloudflare is the existing hosting target. Do not replace Pages Functions or
+the mail Worker with a generic static deployment.
+
+Successful website deployments exist, but a published page is not proof that
+contact delivery, AI bindings or release monitoring are operationally approved.
+Changes are published only with the owner's explicit decision. Automatic
+Cloudflare deployments are enabled: pushing a watched branch can publish.
 
 ## LLC site: Pages project `apsllccode`
 
-| Setting | Value |
+| Setting | Current configuration |
 | --- | --- |
-| Root directory | `apps/llc` |
-| Build command | `cd ../.. && npm ci && npm run build -w @aps/llc` |
-| Build output directory | `dist` |
-| Environment variable | `SKIP_DEPENDENCY_INSTALL=1`, because the build command installs from the root lockfile |
-| Environment variable | `NODE_VERSION=22` |
-| Build watch paths | `apps/llc/*`, `packages/*`, `package-lock.json` |
-| Secret | `GEMINI_API_KEY` |
-| Optional variable | `GEMINI_MODEL`, to override the default Gemini model |
-| Service binding | `MAILER` to the `aps-mailer` Worker, declared in `apps/llc/wrangler.toml` |
+| Root directory | `apps/llc` (compatibility symlink to `artifacts/applied-policy-systems`) |
+| Build command | `cd ../.. && pnpm install --frozen-lockfile && pnpm run build:llc` |
+| Build output directory | `dist`, relative to the configured root |
+| Dependency installation | `SKIP_DEPENDENCY_INSTALL=1` when using the explicit install command |
+| Supported repository runtime | Node 24, pnpm 10.26.1 |
+| Existing watch paths | `apps/llc/*`, `apps/mailer/*`, `packages/*`, `package.json`, `package-lock.json`, `artifacts/applied-policy-systems/**`, `pnpm-lock.yaml` |
+| Required AI secret | `GEMINI_API_KEY` |
+| Optional model override | `GEMINI_MODEL` |
+| Contact service | `MAILER` to `aps-mailer`, declared in the LLC Wrangler config |
 
-Without `GEMINI_API_KEY`, every `/api/ai/*` endpoint returns HTTP 503. The rest of the site keeps working.
+**Runtime discrepancy:** a read-only Cloudflare inspection on November 13, 2026
+reported `NODE_VERSION=26` in both build environments, while this repository
+requires Node `>=24 <25`. The supported target is Node 24. A prior successful
+build does not resolve this mismatch. Align the remote build setting as part
+of an approved configuration change; do not loosen the repository's engine
+requirement to conceal it.
+
+The watch list above is observed configuration, not a completeness guarantee.
+Shared inputs such as `pnpm-workspace.yaml` and `lib/website-claims/**` also
+affect builds and must be considered when reviewing future build triggers.
+
+AI endpoints return an explicit unavailable response when required secrets or
+limiter bindings are missing. Their inputs must be synthetic; a successful
+website build does not test paid model calls.
 
 ## Contact form email
 
-`POST /api/contact` calls the `aps-mailer` Worker through the `MAILER` service binding. The Worker sends with a Cloudflare `send_email` binding that is locked to one sender, `noreply@appliedpolicysystems.com`, and one receiver, `graham@appliedpolicysystems.com`. No email API key is stored anywhere.
+With the declared bindings deployed, `POST /api/contact` calls the `aps-mailer`
+Worker through `MAILER`. Its `send_email` binding is locked to one configured
+sender and receiver. The local development gateway uses its separately approved
+Gmail path. Neither path should be tested with real mail without approval.
 
-Deploy the Worker after changing `apps/mailer`:
+The mail Worker's `CONTACT_SEND_LIMITER` binding is declared in
+`apps/mailer/wrangler.toml`; deploying the Worker creates that binding. No manual
+namespace creation or additional required Pages limiter is needed.
+
+The handler's three-per-client and twenty-total limits are per isolate and reset
+on restart. The Worker's native twenty-per-minute limit is approximate and per
+Cloudflare location, not a strict global quota. Local tests and a Wrangler
+dry-run do not verify live activation. Distributed-budget and delivery-alert
+work must be reviewed and merged before being described as part of the current
+main-branch implementation.
+
+The Worker reference command is:
 
 ```sh
-npm run deploy -w @aps/mailer
+pnpm --filter @aps/mailer run deploy
 ```
 
+This is a reference, **not approval to run a release**. Verify the deployed
+bindings and monitoring under an owner-approved release process first.
+
 {% hint style="danger" %}
-Do not enable inbound Email Routing on `appliedpolicysystems.com`. It replaces the Google Workspace MX records and stops mail to the Google inboxes.
+Do not enable inbound Email Routing on `appliedpolicysystems.com`. It replaces
+the Google Workspace MX records and stops mail to the Google inboxes.
 {% endhint %}
 
 ## Portfolio: Pages project `grahamoneill`
 
-| Setting | Value |
+| Setting | Current configuration |
 | --- | --- |
 | Root directory | `apps/portfolio` |
 | Build command | `node build.mjs` |
+| Build output directory | `dist` |
+| Existing watch paths | `apps/portfolio/*` |
+| Supported repository runtime | Node 24 |
+
+This Pages project builds the **original static portfolio**, not the interactive
+artifact under `artifacts/personal-portfolio`. Changing that target is a separate
+release decision. The same inspection reported Node 26 here as well.
+
+## Release checks
+
+1. Run the local checks in [Code quality](code-quality.md).
+2. Resolve remote CI/account restrictions and verify the exact release commit.
+3. Review runtime versions, build triggers and required deployed bindings.
+4. Obtain the owner's release decision; a Git push can publish.
+5. Verify both website routes and assets after the approved release. Test
+   delivery or paid AI calls only within an explicitly approved scope.
+
+Cloudflare references:
+[build tools and version overrides](https://developers.cloudflare.com/pages/configuration/build-image/),
+[monorepos](https://developers.cloudflare.com/pages/configuration/monorepos/),
+[service bindings](https://developers.cloudflare.com/pages/functions/bindings/#service-bindings),
+and [rate-limit accuracy](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 
 ## Redirects
 
-`apps/llc/public/_redirects` sends the old URLs `/capabilities*`, `/expertise`, `/research*`, `/insights`, `/prototypes` and `/field` to their new pages with HTTP 301.
+The LLC's `public/_redirects` retains legacy URL redirects such as
+`/capabilities*`, `/expertise`, `/research*`, `/insights`, `/prototypes` and `/field`.

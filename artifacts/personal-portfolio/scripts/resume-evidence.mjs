@@ -5,7 +5,7 @@ import {
   validateClaimRegister,
 } from "@workspace/website-claims";
 
-const STATUSES = new Set(["source_verified", "user_reported", "needs_confirmation"]);
+const STATUSES = new Set(["source_verified", "user_reported", "needs_confirmation", "placeholder"]);
 
 export function collectResumeClaims(value, prefix = "") {
   if (typeof value === "string") return [{ path: prefix, value }];
@@ -19,6 +19,17 @@ export function collectResumeClaims(value, prefix = "") {
     });
   }
   return [];
+}
+
+export function getOwnerReportedResumeClaims(resume, evidence) {
+  const resolvedResume = resolveClaimReferences(resume);
+  return (evidence.claims ?? [])
+    .filter((claim) => claim.status === "user_reported")
+    .map((claim) => ({
+      path: claim.path,
+      text: getValueAtPath(resolvedResume, claim.path),
+      basis: claim.basis,
+    }));
 }
 
 function getValueAtPath(value, path) {

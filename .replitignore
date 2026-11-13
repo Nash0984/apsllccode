@@ -4,3 +4,6 @@
 # No need to store the pnpm store twice.
 .local
 /generated-artifacts/
+
+# Preserve the historical import in Git without shipping duplicate old source.
+/.migration-backup/

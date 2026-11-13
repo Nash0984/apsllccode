@@ -35,6 +35,15 @@ Emails a contact form submission to the site owner through the `aps-mailer` Work
 * **Validation failure:** HTTP 400 with `success: false` and a message asking for every field.
 * **Mail failure:** the mailer's status code, with `success: false` and the owner's email address.
 
+* **Too many messages:** `429`, `success: false`, a safe retry message and
+  `Retry-After` in seconds. The handler allows three valid submissions per client
+  and twenty total in a sixty-second window per running isolate. Delivery
+  failures consume attempts. The mail Worker also has a twenty-per-minute
+  native Cloudflare ceiling shared by recipient within each Cloudflare location;
+  this is approximate, not a strict global quota. Limiter outages in the Worker
+  return `503` without sending. See the contact abuse-control evidence in
+  `docs/engineering-quality-review.md` for deployment and development limits.
+
 The contact page also has a hidden `website` field. Bots fill it in; when it is set, the browser reports success without calling the API.
 
 ## `POST /api/ai/evaluate`

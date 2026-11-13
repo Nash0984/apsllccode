@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { onRequestPost } from "../../functions/api/contact.ts";
+import { createContactHandler } from "../../functions/api/contact.ts";
 import { post } from "../helpers.ts";
 import { CONTACT_LIMITS, topicPrefix } from "../../server/contactLimits.ts";
 
@@ -27,6 +27,8 @@ function quietly<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 test("POST /api/contact", async (t) => {
+  let onRequestPost = createContactHandler();
+  t.beforeEach(() => { onRequestPost = createContactHandler(); });
   await t.test("returns 400 for missing fields", async () => {
     const res = await onRequestPost({ request: post("/api/contact", { name: "Ana" }), env: {} });
     assert.strictEqual(res.status, 400);

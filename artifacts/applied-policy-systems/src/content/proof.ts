@@ -38,4 +38,20 @@ export const PROOF: ProofPoint[] = [
     sourceLabel: getClaim('results.yepi-refunds').sources[0].label,
     source: getClaim('results.yepi-refunds').sources[0].url!,
   },
+  {
+    figure: claimText('results.yepi-cwf-eitc-refunds'),
+    label: 'in EITC refunds attributed to Campaign for Working Families',
+    context:
+      `City of Philadelphia, tax year 2017. Campaign for Working Families operated ${claimText('results.yepi-cwf-sites')} of the ${claimText('results.yepi-sites')} City sites.`,
+    sourceLabel: getClaim('results.yepi-cwf-eitc-refunds').sources[0].label,
+    source: getClaim('results.yepi-cwf-eitc-refunds').sources[0].url!,
+  },
+  {
+    figure: claimText('results.yepi-pathways-eitc-refunds'),
+    label: 'in EITC refunds attributed to Pathways PA',
+    context:
+      `City of Philadelphia, tax year 2017. Pathways PA operated ${claimText('results.yepi-pathways-sites')} of the ${claimText('results.yepi-sites')} City sites.`,
+    sourceLabel: getClaim('results.yepi-pathways-eitc-refunds').sources[0].label,
+    source: getClaim('results.yepi-pathways-eitc-refunds').sources[0].url!,
+  },
 ];

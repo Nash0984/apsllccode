@@ -10,7 +10,7 @@ Read the root `AGENTS.md` for portable project instructions and `.agents/memory/
 
 ## Development
 
-- Node 22+; install with `pnpm install --frozen-lockfile`.
+- Node 24 and pnpm 10.26.1; install with `pnpm install --frozen-lockfile`.
 - LLC frontend: `artifacts/applied-policy-systems`, managed web workflow,
   preview `/`. `apps/llc` is a compatibility symlink, not a second source tree.
 - API: managed API Server workflow, routing `/api` to the existing development
@@ -35,16 +35,19 @@ hot-reload; restart the API workflow after backend changes.
   Preserve the fixed sender/recipient, account check, no automatic send retries,
   validation, Origin policy and safe failures. Removing the flag disables email;
   valid submissions then report 503, not success.
-- Production uses the unchanged Cloudflare `MAILER` binding to `aps-mailer`.
-  The expected disconnected local binding warning is harmless because the
-  gateway handles development contact POSTs.
+- The source declares the Cloudflare `MAILER` binding to `aps-mailer`.
+  Cloudflare now reports successful website deployments, but that does not
+  establish a verified mail Worker, live contact delivery or an owner-approved
+  release process. The local gateway handles contact POSTs independently.
 - Do not send real test email without approval. Do not log submissions,
   provider bodies or credentials.
 - Do not enable inbound Cloudflare Email Routing: it would replace the
   domain's Google Workspace MX records.
-- Do not deploy, purchase domains, change DNS or production credentials during
-  this migration. Cloudflare's old npm build commands need an owner-controlled
-  update before future builds from the pnpm workspace; see the migration notes.
+- Do not publish, purchase domains, change DNS or create production credentials
+  without the user's decision. The owner updated the LLC Pages build command and
+  watch paths for the pnpm workspace. Cloudflare auto-deployment is enabled, so
+  a push can publish changes. See the migration notes and current verification
+  record; never equate hosting status with approved operational readiness.
 
 ## Checks and setup
 

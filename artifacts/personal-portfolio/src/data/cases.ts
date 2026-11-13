@@ -84,7 +84,7 @@ export const CASES: CaseStudy[] = [
       'I managed the awareness contract from the request for proposals through vendor selection and monitoring.',
       'I wrote and edited the City’s EITC reports.',
     ],
-    outcome: `In tax year ${claimText('results.yepi-tax-year')}: ${claimText('results.yepi-returns')} returns, ${claimText('results.yepi-refunds')} in federal refunds, including ${claimText('results.yepi-eitc-refunds')} in EITC, and ${claimText('results.yepi-fees-avoided')} in preparation fees avoided. Mailings reached ${claimText('results.yepi-mailings')} residents likely to be eligible.`,
+    outcome: `In tax year ${claimText('results.yepi-tax-year')}: ${claimText('results.yepi-returns')} returns, ${claimText('results.yepi-refunds')} in federal refunds, including ${claimText('results.yepi-eitc-refunds')} in citywide EITC refunds across ${claimText('results.yepi-sites')} City sites. Provider results: Campaign for Working Families operated ${claimText('results.yepi-cwf-sites')} sites and reported ${claimText('results.yepi-cwf-eitc-refunds')} in EITC refunds; Pathways PA operated ${claimText('results.yepi-pathways-sites')} site and reported ${claimText('results.yepi-pathways-eitc-refunds')}. The campaign avoided ${claimText('results.yepi-fees-avoided')} in preparation fees, and mailings reached ${claimText('results.yepi-mailings')} residents likely to be eligible.`,
     source: {
       label: getClaim('results.yepi-refunds').sources[0].label,
       href: getClaim('results.yepi-refunds').sources[0].url!,
@@ -102,10 +102,10 @@ export const CASES: CaseStudy[] = [
     },
     context: 'COVID-19 closed the in-person free tax sites in March 2020, in the middle of filing season.',
     did: [
-      'I brought Campaign for Working Families into Code for America’s GetYourRefund pilot as an early partner.',
-      `I worked with site managers to build a virtual filing workflow that was running ${claimText('results.virtual-launch-time')}.`,
+      `I secured Campaign for Working Families’ GetYourRefund partnership ${claimText('results.virtual-partnership-time')} of site closures.`,
+      `I worked with site managers to build a virtual filing workflow that was running ${claimText('results.virtual-launch-time')} of closures.`,
     ],
-    outcome: `The workflow was live ${claimText('results.virtual-launch-time')} of site closures and handled ${claimText('results.virtual-return-count')} virtual returns over ${claimText('results.virtual-seasons', 'filing')}.`,
+    outcome: `Full virtual operations through CWF’s website were live ${claimText('results.virtual-launch-time')} of closures and handled ${claimText('results.virtual-return-count')} virtual returns over ${claimText('results.virtual-seasons', 'filing')}.`,
     source: {
       label: 'GetYourRefund archived partner list (partnership only; timing and count are owner-reported)',
       href: 'https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us',
