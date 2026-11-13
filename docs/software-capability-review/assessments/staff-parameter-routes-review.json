@@ -1,0 +1,68 @@
+{
+  "schema_kind": "direct_source_content_review_session",
+  "repository": "Nash0984/jawnarch",
+  "branch": "main",
+  "observed_head_for_traceability_only": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+  "method": "Main-agent complete untruncated reads. Source-level handler/library analysis only. No server, seed, migration, database query or test from the reviewed repository was executed. Mounting, client behavior and remaining dependencies are separate pending review.",
+  "files": [
+    {
+      "id": "LIVE-ADMIN-BENEFIT-CORE",
+      "path": "artifacts/jawn-iee/source/api/routes/admin/adminBenefitParamsCore.routes.ts",
+      "sha256": "bd2d913961bd54ddafa1cf74e2321725ce78f6f08ba395df3efd2aee061b0605",
+      "start_line": 1,
+      "end_line": 653,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "Defines role-guarded benefit-parameter reads, fiscal-year status and the FNS PER benchmark, plus platform-admin create/update handlers for SNAP allotments and deductions with Zod validation and audit logging. The combined read reconstructs migrated Medicaid/SNAP limit row shapes from approved federal/null-jurisdiction program_parameters and annotates records from the latest 500 matching audit events. The PER read falls back to 3.8 when the stored value is absent/non-numeric; this is not independently verified policy. Direct Medicaid create/update handlers deliberately return 410 with an unresolved lifecycle-publisher explanation. Mutations precede awaited audit calls; no encompassing transaction is present in this module. No delete handler is defined here. Source-defined routes are not proof of mounting, usable staff UI, live rows or a complete policy-release lifecycle."
+    },
+    {
+      "id": "LIVE-ADMIN-BENEFIT-EXT",
+      "path": "artifacts/jawn-iee/source/api/routes/admin/adminBenefitParamsExt.routes.ts",
+      "sha256": "1ebed43221055ea85fb4fdfd40acd12a48f91062d8fc498cd489a735f783fa74",
+      "start_line": 1,
+      "end_line": 604,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "Defines platform-admin create/update of FPL rows, create/update of Summer EBT limits, and get/upsert of JSON-valued program_rules with validation and audit events. SEBT insert requires explicit user tenant scope, and both create/update check overlapping date windows; the update overlap query uses the stored row's tenant. SNAP income-limit create/update endpoints are retired with 410 responses directing clients to /api/admin/policy-params. Program-rule upsert stores a generic object and optional program/jurisdiction metadata; storing the object does not establish its evaluator semantics. No delete handler is defined here. FPL table writes are distinct from the versioned-policy-data FPL reader already inspected, so edit-to-calculation propagation cannot be inferred from the shared label."
+    },
+    {
+      "id": "LIVE-ADMIN-PROGRAM-RULES",
+      "path": "artifacts/jawn-iee/source/api/routes/admin/adminProgramRules.routes.ts",
+      "sha256": "45e5cab8b0a380d500bd3643a3a3a3479406cd242d2923522b842bfbb763ffde",
+      "start_line": 1,
+      "end_line": 538,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "Defines jurisdiction/platform-admin threshold and error-gate configuration upserts using global or jurisdiction-suffixed program_rules keys. The threshold validator accepts a fraction from 0.05 to 0.95 despite an API-description claim of 0-100. Gate configuration shallow-merges submitted top-level sections with existing JSON, retaining omitted sections but not proving field-level merging within a replaced section. GET of the similarly named gate-config path returns prediction confidence/cold-start status through a dynamic service import rather than the stored configuration object. Platform-admin EITC create/patch handlers write rates and audit changes without explicitly assigning the approval fields required by the inspected EITC reader; defaults, other approval workflows and actual row usability remain unverified. A separate platform-admin state-tax-credit patch delegates to adminConfigService and treats audit failure as nonfatal. No delete handler is defined here; runtime calibration accuracy and complete white-label behavior are not established."
+    },
+    {
+      "id": "LIVE-POLICY-PARAMETERS-MANIFEST",
+      "path": "lib/policy-parameters/package.json",
+      "sha256": "eddb067f51391ec3c36c9e8e122800bb9ca23a6b518b1ee7eb1ca76d23d3b136",
+      "start_line": 1,
+      "end_line": 26,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "Declares the private ESM @workspace/policy-parameters package, a TypeScript public entry and four JSON data subpath exports. It declares Zod and script entry points for literal checking, inventory and tests. None of those scripts was executed. Export declarations and script presence are not proof of data correctness, tested behavior or production readiness."
+    },
+    {
+      "id": "LIVE-POLICY-PARAMETERS-PUBLIC-API",
+      "path": "lib/policy-parameters/source/index.ts",
+      "sha256": "12e50c2abd0747608135dec888f62474fa7c8bf9cd6157ecc2f70be678e2890a",
+      "start_line": 1,
+      "end_line": 78,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "Public barrel exports identifier normalization, federal guideline scopes, typed versioned policy models/manual-review errors, authority/catalog lookups, income-tax and tax-credit parameters, state tax parameters, FPL, SNAP, SSI and Summer EBT helpers from focused modules. The barrel supplies the actual package interface imported by the jurisdiction and limit readers. Individual module contents and JSON policy data remain separately pending; this export map is not proof of their implementation or completeness."
+    }
+  ],
+  "material_claim_locations": [
+    {"file_id": "LIVE-ADMIN-BENEFIT-CORE", "claim": "Medicaid writes deliberately return 410", "line_ranges": [[33, 41], [636, 651]]},
+    {"file_id": "LIVE-ADMIN-BENEFIT-CORE", "claim": "SNAP allotment and deduction create/update handlers write records and then audit", "line_ranges": [[389, 634]]},
+    {"file_id": "LIVE-ADMIN-BENEFIT-EXT", "claim": "Retired SNAP limit writers redirect by 410 response", "line_ranges": [[161, 174], [470, 482]]},
+    {"file_id": "LIVE-ADMIN-BENEFIT-EXT", "claim": "SEBT writer tenant/date-window handling", "line_ranges": [[265, 376], [386, 460]]},
+    {"file_id": "LIVE-ADMIN-PROGRAM-RULES", "claim": "Threshold is a validated fraction, not the API description's percentage", "line_ranges": [[29, 38]]},
+    {"file_id": "LIVE-ADMIN-PROGRAM-RULES", "claim": "Configuration merge replaces submitted sections at the top level", "line_ranges": [[240, 293]]},
+    {"file_id": "LIVE-ADMIN-PROGRAM-RULES", "claim": "EITC create handler does not explicitly assign reader-required approval metadata", "line_ranges": [[370, 399]]}
+  ],
+  "not_reviewed_by_this_session": [
+    "The 4813-line BenefitParameters.tsx staff page was located and measured, not content-assessed.",
+    "Router mounting and competing API namespaces remain to be inspected.",
+    "An early regex import preflight produced false positives from comments and package export keys; those diagnostics are discarded, not recorded as genuine missing sources. Structural import checking is required."
+  ]
+}

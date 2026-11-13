@@ -1613,33 +1613,33 @@ income-verification-screens,0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b,src/support
 income-verification-screens,0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b,src/tenancy,2,structurally indexed; selective behavior review in source index and prior notes
 income-verification-screens,0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b,tests,34,structurally indexed; selective behavior review in source index and prior notes
 income-verification-screens,0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b,tests/helpers,1,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client,109,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src,107,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/_shared,1,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components,89,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/per,11,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/per/dashboard,10,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/qc,16,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/qc/modern,11,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/qc/modern/steps,8,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/shared,1,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/snap,1,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/ui,48,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/wizard,6,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/config,1,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/contexts,2,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/hooks,4,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/lib,4,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/pages,2,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/pages/admin,1,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/pages/supervisor,1,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,scripts,1,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,server,1,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src,28,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/config,2,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/engine,6,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/infrastructure,6,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/kernel,2,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/services,4,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/shared,1,structurally indexed; selective behavior review in source index and prior notes
-ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/types,2,structurally indexed; selective behavior review in source index and prior notes
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client,109,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src,107,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/_shared,1,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components,89,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/per,11,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/per/dashboard,10,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/qc,16,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/qc/modern,11,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/qc/modern/steps,8,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/shared,1,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/snap,1,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/ui,48,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/components/wizard,6,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/config,1,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/contexts,2,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/hooks,4,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/lib,4,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/pages,2,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/pages/admin,1,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,client/src/pages/supervisor,1,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,scripts,1,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,server,1,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src,28,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/config,2,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/engine,6,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/infrastructure,6,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/kernel,2,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/services,4,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/shared,1,excluded from further review by user direction; prior findings retained
+ogqc1,a34c03c635994bfea9819d8865ae0508f0827074,src/types,2,excluded from further review by user direction; prior findings retained

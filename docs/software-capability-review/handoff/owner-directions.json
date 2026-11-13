@@ -1,0 +1,21 @@
+{
+  "provenance": "Owner statements retained in this conversation and accepted gap records; not substitute file-content evidence.",
+  "directions": [
+    {"id": "OD-01", "rule": "Do not narrow the original source universe or completion requirements to declare success.", "current": true},
+    {"id": "OD-02", "rule": "Consider the total retained research across turns before deciding feasibility; if completion is not reasonable, stop research and preserve atomic details for another agent.", "current": true},
+    {"id": "OD-03", "rule": "Review current GitHub branches. Nothing pinned should guide the review; observed hashes/revisions are traceability only.", "evidence": "../current-source-direction.json"},
+    {"id": "OD-04", "rule": "Search seed and migration contents, including TS, SQL and JSON, because research-derived rules were often loaded there. The broad search remains unfinished."},
+    {"id": "OD-05", "rule": "Owner describes the design as database-driven, white-label and easily updatable by nontechnical staff. Retain as design intent pending implementation tracing; do not flatten every rule to a sentence or infer runtime behavior from labels."},
+    {"id": "OD-06", "rule": "Owner expects at least 5,000, possibly 10,000 rule bodies. This is a discovery target, not a verified count or capability count."},
+    {"id": "OD-07", "rule": "Earlier archive findings may be recorded as unrecovered and work may proceed. Owner confirmation does not replace inspectable per-file evidence.", "evidence": "../drive-archive-register.json"},
+    {"id": "OD-08", "rule": "Record unavailable account-wide GitHub access and continue; authenticated CLI fallback was approved. Do not keep asking to reconnect.", "evidence": "../access-limitations.json"},
+    {"id": "OD-09", "rule": "SQLite schema only; no real household/taxpayer row inspection.", "evidence": "../sqlite-schema-observations.json"},
+    {"id": "OD-10", "rule": "Ignore Nash0984/ogqc1 and the identical embedded QC sidecar archive in Nash0984/og2; preserve completed earlier findings.", "evidence": "../scope-exclusions.json"},
+    {"id": "OD-11", "rule": "Preserve the two missing publication-source declarations as design intent, not verified implementation.", "evidence": "../catalogue-source-gap.json"},
+    {"id": "OD-12", "rule": "Record the missing installed PolicyEngine package as a limitation and continue; workbook-recovered third-party text is not the missing installation.", "evidence": "../policyengine-source-gap.json"},
+    {"id": "OD-13", "rule": "Use exact repository or project titles and list sources beyond GitHub.", "evidence": "../non-github-sources.json"},
+    {"id": "OD-14", "rule": "Pause at every new unresolved expected-source gap; record exact expected item, checks, outcome, classification and resume point. Accepted dispositions need not be reopened merely to ask again."},
+    {"id": "OD-15", "rule": "Earlier direction resumed exhaustive review rather than treating a current-run time estimate as impossibility. Original scope remains preserved.", "current": false, "supersedes_stopping_decision": true},
+    {"id": "OD-16", "rule": "Final direction: reuse the earlier findings already retained; do not look for them again. Wrap up with the recorded research and accurate incomplete coverage. Stop further recovery searches and source analysis; preserve the original remaining requirements and exact continuation point.", "current": true}
+  ]
+}

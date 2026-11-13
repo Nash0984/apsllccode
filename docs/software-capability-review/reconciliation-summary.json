@@ -32,5 +32,17 @@
     "jawn-policy-reference": 93,
     "jawn-quality-control": 293,
     "jawn-vita-efile-diy": 230
+  },
+  "user_directed_design_dispositions": {
+    "count": 2,
+    "evidence_ref": "catalogue-source-gap.json",
+    "status": "documented design intent retained; missing implementation evidence not repaired or promoted"
+  },
+  "catalogue_count_discrepancy": {
+    "pinned_repository_document_says": 389,
+    "actual_unique_records_in_catalogue_file": 388,
+    "user_disposition": "Record the 388 catalog entries actually found; do not invent or promote a 389th entry without a source. Search for additional rule bodies first in Nash0984/jawnarch, which the user identifies as the largest repository.",
+    "rule_body_inventory_is_separate": true,
+    "evidence": "catalogue-count-inconsistency.json"
   }
 }

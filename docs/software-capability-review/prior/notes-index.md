@@ -1,6 +1,6 @@
 # Preserved prior analysis notes
 
-These notes are preserved, not promoted to verified facts. Some citations use line numbers from former concatenated inputs, not original files; do not use those as GitHub line anchors. Raw input bundles were not retained durably. Consult current pinned source and source-evidence.json before reusing a consequential claim. Email/sample identifiers are omitted where detected.
+These notes are preserved, not promoted to verified facts. Some citations use line numbers from former concatenated inputs, not original files; do not use those as GitHub line anchors. The preservation pass located the earlier cached evidence extracts and manifest; their portable copies, hashes, redactions and original locations are recorded in [the cache output index](../handoff/cache-output-index.json). This recovers analysis inputs, not proof that every source file was reviewed. Consult current branches and exact matching source identities before reusing a consequential claim; earlier source versions establish historical findings only. Email/sample identifiers are omitted where detected.
 
 - [body-burden-engagement-0](notes/body-burden-engagement-0.md)
 - [body-iee-evidence-0](notes/body-iee-evidence-0.md)

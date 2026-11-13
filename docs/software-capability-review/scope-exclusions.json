@@ -1,0 +1,28 @@
+{
+  "recorded_date": "2026-11-13",
+  "user_direction": "Ignore ogqc1",
+  "exclusions": [
+    {
+      "repository": "ogqc1",
+      "revision": "a34c03c635994bfea9819d8865ae0508f0827074",
+      "scope": "exclude this sidecar from further active review; preserve existing findings and file identities",
+      "known_tracked_files": 148,
+      "existing_direct_full_file_assessments": 25,
+      "existing_prior_document_inspections": 1,
+      "remaining_unassessed_files": 122,
+      "remaining_file_disposition": "excluded_from_further_review_by_user_direction; not content assessed",
+      "equivalent_archive_origin": {
+        "repository": "og2",
+        "revision": "584310cb36bb774e987e2658d8c7f95f871de42f",
+        "path": "jawn-qc-sidecar.tar.gz",
+        "identity_evidence": "S21",
+        "handling": "retain exact-content relationship; do not circumvent exclusion by reviewing this same sidecar through the embedded archive",
+        "other_og2_files_excluded": false
+      },
+      "outstanding_seed_instruction": "sidecar-seed-gap.json",
+      "issue_fixed_or_source_recovered": false
+    }
+  ],
+  "all_original_inventory_occurrences_preserved": true,
+  "exhaustive_original_scope_claimed": false
+}

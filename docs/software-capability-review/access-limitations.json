@@ -1,0 +1,51 @@
+{
+  "recorded_date": "2026-11-12",
+  "github": {
+    "account_wide_inventory_status": "inaccessible",
+    "user_reports_connection_connected": true,
+    "integration_handle": "github_5689e068_api",
+    "connector_name": "github-source-control",
+    "integration_lookup_status": "connect",
+    "authorized_attachment_result": "attached",
+    "sdk_execution_result": "listConnections returned no connection; no SDK repository listing was obtained",
+    "cli_fallback_authorized_by_user": true,
+    "cli_check": "gh auth status --hostname github.com",
+    "cli_result": "You are not logged into any accounts on github.com",
+    "user_direction": "Record limitation and continue",
+    "coverage_boundary": "six retained software snapshots; prior seven-repository enumeration retained as historical evidence, not a newly reproduced complete account listing",
+    "smallest_missing_source": "a complete authorized repository listing, including ownership/access scope and pagination",
+    "credentials_exposed": false
+  },
+  "replit": {
+    "account_wide_inventory_status": "inaccessible",
+    "accessible_scope": "four registered artifacts in this workspace",
+    "accessible_inventory": "workspace-artifacts.json",
+    "supported_account_listing_routes": ["Native Agent findResources, documented in past-work-on-replit", "Replit Admin API for Account Team-workspace scope"],
+    "admin_api_access_requirement": "account-admin API key",
+    "prior_user_reports_key_unavailable": true,
+    "key_present_on_latest_check": true,
+    "latest_check_date": "2026-11-13",
+    "latest_check_ref": "agent-project-discovery.json",
+    "user_identified_related_replit_project": "jawnarch",
+    "replit_project_content_access": "not available in this execution context; user directed use of verified GitHub source Nash0984/jawnarch",
+    "latest_check_summary": "Native project-discovery skill found and read, but its documented findResources call failed because the function is not defined in this execution context; no listing obtained",
+    "admin_request_check_ref": "replit-project-listing.json",
+    "admin_request_result": "HTTP 401, unauthenticated; no listing obtained",
+    "current_disposition": "User directed the review to continue with the existing inventory. Keep the unavailable native callback and absence of an account-wide listing explicit; no completeness claim.",
+    "smallest_missing_source": "a native project inventory with pagination and its personal/team/shared visibility scope, or an equivalent supplied export",
+    "native_documented_scope": "Owned personal-workspace projects or group-accessible team-workspace projects, excluding person-to-person shared projects",
+    "admin_endpoint_scope": "The authenticated Account's Team-workspace projects only; personal-workspace, deleted, admin-hidden and cross-Account projects are excluded",
+    "account_wide_completeness_claimed": false
+  },
+  "local_sqlite": {
+    "user_direction": "Inspect schema only",
+    "inspection_completed": "table names and column names/types through read-only SQLite connections",
+    "stored_rows_queried": false,
+    "database_files": 11,
+    "associated_wal_files": 8,
+    "associated_shm_files": 8,
+    "observations": "sqlite-schema-observations.json",
+    "per_file_statuses": "workspace-state-files.json",
+    "scope_limit": "no stored trace, rate-limit, alarm, household or contact records read; WAL/SHM bodies not assessed"
+  }
+}
