@@ -22,5 +22,10 @@
     },
     "allowImportingTsExtensions": true,
     "noEmit": true
-  }
+  },
+  "references": [
+    {
+      "path": "../../lib/website-claims"
+    }
+  ]
 }

@@ -163,8 +163,8 @@ export default function Demos() {
   return (
     <>
       <Seo
-        title="Demos: policy-to-decision simulations"
-        description="Step through dated, synthetic simulations of income verification and SNAP quality control, with every rule step and human action visible. Separate AI experiments are labelled as limited and non-decisional."
+        title="Demos: sample workflows and AI experiments"
+        description="We show dated, synthetic simulations of SNAP income verification and quality-control workflows. Our separate AI experiments are limited and non-decisional."
         path="/demos"
       />
       <div className="site-page-head demos-head" id="demos-overview">

@@ -139,7 +139,7 @@ export default function Contact() {
 
   return (
     <GridContainer className="padding-y-6">
-      <Seo title="Contact" description="Contact Applied Policy Systems about program workflows, source-linked requirements or tax and benefit system prototypes." path="/contact" />
+      <Seo title="Contact" description="Contact us to discuss program workflows, source-linked requirements or tax and benefit system prototypes." path="/contact" />
       <h1 className="font-heading-2xl margin-top-0">Contact</h1>
       <p className="usa-intro measure-5">
         Tell us about the program, the system and the deadline.

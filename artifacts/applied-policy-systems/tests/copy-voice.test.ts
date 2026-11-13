@@ -9,6 +9,10 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   const home = readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8");
   const about = readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8");
   const servicesPage = readFileSync(new URL("../src/pages/Services.tsx", import.meta.url), "utf8");
+  const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
+  const terms = readFileSync(new URL("../src/pages/Terms.tsx", import.meta.url), "utf8");
+  const notFound = readFileSync(new URL("../src/pages/NotFound.tsx", import.meta.url), "utf8");
+  const seo = readFileSync(new URL("../src/components/Seo.tsx", import.meta.url), "utf8");
   const contact = readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8");
   const demos = readFileSync(new URL("../src/pages/Demos.tsx", import.meta.url), "utf8");
   const sandbox = readFileSync(new URL("../src/components/Sandbox.tsx", import.meta.url), "utf8");
@@ -23,7 +27,7 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.doesNotMatch(`${home}\n${servicesPage}`, /Three ways we help/);
   assert.match(home, /Building or improving a public-service system/);
   assert.match(home, /From policy to tools people can use/);
-  assert.match(about, /founded in Pennsylvania in March 2026/);
+  assert.match(about, /founded in Pennsylvania in \{claimText\("career\.aps-founded"\)\}/);
   assert.match(about, /Prototypes help teams inspect the\s+logic; they do not make program decisions/);
   assert.match(about, /width-full height-auto radius-lg shadow-2/);
   assert.deepStrictEqual(
@@ -71,8 +75,69 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(html, /og:description" content="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes\./);
   assert.match(html, /twitter:description" content="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes\./);
   assert.doesNotMatch(html, /Benefits eligibility and policy expertise/);
+  assert.match(servicesPage, /description="We map program workflows/);
+  assert.match(about, /description="We connect tax and benefit program rules/);
+  assert.match(demos, /description="We show dated, synthetic simulations/);
+  assert.match(contact, /description="Contact us to discuss program workflows/);
+  assert.match(privacy, /description="What information this website collects/);
+  assert.match(terms, /description="Terms for using the Applied Policy Systems website/);
+  assert.match(notFound, /<title>Page not found \| Applied Policy Systems<\/title>/);
+  assert.match(notFound, /name="description"/);
+  assert.match(notFound, /property="og:description"/);
+  assert.match(notFound, /name="twitter:description"/);
+  assert.match(seo, /name="twitter:title" content=\{fullTitle\}/);
+  assert.match(seo, /name="twitter:description" content=\{description\}/);
   assert.match(t("simulators.policyManual.header.subtitle"), /suggests a rule from a limited set/);
   assert.match(t("simulators.policyManual.chat.unknownResponse"), /No likely rule matched/);
+});
+
+test("APS SEO descriptions use company voice where natural and stay page-specific", () => {
+  const pageSources = {
+    home: readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8"),
+    services: readFileSync(new URL("../src/pages/Services.tsx", import.meta.url), "utf8"),
+    about: readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8"),
+    contact: readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8"),
+    demos: readFileSync(new URL("../src/pages/Demos.tsx", import.meta.url), "utf8"),
+    privacy: readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8"),
+    terms: readFileSync(new URL("../src/pages/Terms.tsx", import.meta.url), "utf8"),
+  };
+  const descriptions = Object.fromEntries(
+    Object.entries(pageSources).map(([page, source]) => {
+      const match = source.match(/<Seo\b[\s\S]*?\bdescription="([^"]+)"/);
+      assert.ok(match, `${page} should provide an SEO description`);
+      return [page, match[1]];
+    }),
+  );
+  const seo = readFileSync(new URL("../src/components/Seo.tsx", import.meta.url), "utf8");
+
+  assert.match(descriptions.home, /^We help\b/);
+  assert.match(descriptions.services, /^We map\b/);
+  assert.match(descriptions.about, /^We connect tax and benefit program rules\b/);
+  assert.match(descriptions.contact, /^Contact us to discuss program workflows\b/);
+  assert.match(descriptions.privacy, /^What information\b/);
+  assert.match(descriptions.terms, /^Terms for using\b/);
+  assert.match(descriptions.demos, /^We show dated, synthetic simulations\b/);
+  assert.equal(
+    new Set(Object.values(descriptions)).size,
+    Object.keys(descriptions).length,
+    "SEO descriptions should reflect their own pages rather than reuse one template",
+  );
+  assert.match(seo, /<meta name="description" content=\{description\}/);
+  assert.match(seo, /<meta property="og:description" content=\{description\}/);
+});
+
+test("APS contact feedback uses company voice without forcing it into form errors", () => {
+  const contact = readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8");
+  const validation = contact.slice(contact.indexOf("function validate"), contact.indexOf("/** Posts the form"));
+
+  assert.match(contact, /Thank you\. We’ll reply by email\./);
+  assert.match(contact, /We use what you send only to reply to you\./);
+  assert.match(contact, /Message not sent/);
+  assert.match(contact, /Your message could not be sent\./);
+  assert.match(validation, /Enter your name\./);
+  assert.match(validation, /Enter your work email\./);
+  assert.match(validation, /Choose a topic\./);
+  assert.doesNotMatch(validation, /\b(?:we|our|us)\b/i, "short validation instructions may stay neutral");
 });
 
 test("APS results are linked to public sources and prototypes stay bounded", () => {

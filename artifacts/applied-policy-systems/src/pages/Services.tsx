@@ -3,6 +3,7 @@ import { GridContainer } from '@trussworks/react-uswds';
 import { Seo } from '../components/Seo';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
+import { claimText } from '@workspace/website-claims';
 
 /** Every other service section gets a light background, so sections read as separate bands. */
 const isShadedBand = (index: number) => index % 2 === 1;
@@ -26,7 +27,7 @@ export default function Services() {
             write requirements they can check and identify questions that need a program decision.
           </p>
           <p className="measure-5">
-            Founder Graham O’Neill has 15 years of experience in benefits and tax programs, including directing the
+            Founder {claimText('identity.founder-name')} has {claimText('career.experience-years')} of experience in benefits and tax programs, including directing the
             Office of Benefits Access at the Maryland Department of Human Services.
           </p>
           <nav aria-label="Services on this page">

@@ -4,6 +4,7 @@ import { Seo } from '../components/Seo';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
 import { PROOF } from '../content/proof';
+import { claimText } from '@workspace/website-claims';
 
 export default function Home() {
   return (
@@ -23,7 +24,8 @@ export default function Home() {
             <p className="site-hero__lede">
               We help agencies and vendors trace program rules through the workflows and software that apply them. We
               tie requirements to their sources and test selected cases; small prototypes make the logic available for
-              review, not production use.
+              review, not production use. Founder {claimText('identity.founder-name')} brings {claimText('career.experience-years')} of experience across free tax filing,
+              tax credits, SNAP, Medicaid and LIHEAP.
             </p>
             <div className="site-hero__actions">
               <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">
@@ -62,7 +64,7 @@ export default function Home() {
             Results from inside the programs
           </h2>
           <p className="measure-5 font-body-md">
-            These results come from public reports.
+            {claimText('identity.founder-name')} ran benefits and tax programs for {claimText('career.experience-years')}. These results come from public reports.
           </p>
           <ul className="site-proof__list">
             {PROOF.map((point) => (
