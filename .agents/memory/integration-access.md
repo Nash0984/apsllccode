@@ -25,6 +25,12 @@ The Cloudflare connector is attached and has successfully performed account, zon
 
 **How to apply:** Read `.local/integration_skills/cloudflare_e1e86d27_mcp/SKILL.md` and use its registered Cloudflare callbacks for account/API operations. Check the integration before requesting credentials or treating Wrangler authentication as the only route. Never display API or Turnstile secret values.
 
+Cloudflare account/project read access does not prove deploy permission. The connected API and MCP routes can verify the Pages project while refusing Pages asset uploads; Wrangler can independently fail when its saved API token is invalid. For a Git-integrated Pages project, use its configured Git deployment path when authorized, and inspect the Functions build logs plus the live API response: static assets can be active even when a required service binding prevents Functions from publishing.
+
+**Why:** A production Pages deployment marked active after a Git push, but its build log reported that the configured `aps-contact-monitor` service was missing. The live contact route consequently returned the SPA HTML instead of its JSON configuration. Both Cloudflare connectors could inspect project state, but the asset upload request was denied.
+
+**How to apply:** Before calling a Cloudflare Pages release complete, verify the relevant Function route returns its expected response, not just that the Pages deployment is active. Resolve missing service bindings through their separately authorized activation path; do not treat read-only integration access as a substitute for deploy credentials.
+
 ## GitHub source access
 
 GitHub authorization and attachment can succeed while the API integration remains non-callable. Past sessions have had authenticated CLI and Git-proxy access, but those routes are not guaranteed in a new execution context. An unavailable API route does not establish that the account is disconnected or its repositories are inaccessible.
