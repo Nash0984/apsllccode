@@ -1,5 +1,23 @@
 # Engineering quality review
 
+## Current status
+
+The [repository verification record](repository-verification.md) supersedes the
+historical observations below. The latest reconciliation passed 289 tests, full
+type checks, lint, application builds, dependency/license checks and three
+security scanners. The eight exact-version license decisions are recorded and
+recognized. GitHub's remote jobs were created but could not start because of an
+account billing/spending restriction; this is not a demonstrated test failure.
+Cloudflare reports successful website deployments, but its configured Node 26
+does not match the repository's supported Node 24. Local verification is not a
+blanket release approval.
+
+## Historical review record
+
+The following records the earlier review and its then-current evidence. In
+particular, earlier statements about absent hosting or unpushed CI must not be
+used as current status. Historical results are retained rather than discarded.
+
 ## Bottom line
 
 The technical checks are now reproducible in the repository, but this is **not

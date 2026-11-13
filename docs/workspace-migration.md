@@ -22,10 +22,12 @@ Legacy `@aps/*` names are retained for these packages to preserve consumers.
 
 ## Commands
 
-Use Node 22 or newer and `pnpm install --frozen-lockfile` at the repository root.
+Use Node 24 and pnpm 10.26.1 with `pnpm install --frozen-lockfile` at the
+repository root. These are the supported versions in the root manifest and CI.
 
-- `pnpm run lint`: existing LLC and mailer checks.
-- `pnpm test`: all original application and development-adapter tests.
+- `pnpm run lint`: LLC/mailer checks, portfolio type checks and security lint.
+- `pnpm test`: application, browser, gateway and repository-tooling regressions.
+- `pnpm run ci`: full type checks, lint, tests and current application builds.
 - `pnpm run coverage`: original coverage reporting.
 - `pnpm run build:llc`: Cloudflare-compatible `dist` build.
 - `pnpm run build:portfolio`: original static generator.
@@ -74,9 +76,12 @@ remains `artifacts/applied-policy-systems/dist` (also reachable as
 `artifacts/applied-policy-systems/**` and `pnpm-lock.yaml`.
 
 The Cloudflare configuration declares a `MAILER` service binding for the contact
-Worker. The owner confirms there is no production environment or established
-release process; the configuration is not evidence that this Worker or a
-production site is deployed.
+Worker; that declaration is not evidence of deployed contact delivery.
+A later read-only reconciliation confirmed successful Cloudflare website
+deployments and automatic deployment on watched pushes. This supersedes the
+earlier absence-of-hosting assumption, not the requirement for an owner-approved
+release process. See [current verification](repository-verification.md) for
+the observed Node/runtime mismatch and remote CI blocker.
 Do not enable Cloudflare inbound Email Routing: the domain uses Google Workspace
 MX records. Replit's generic static publish target is not a replacement for
 Cloudflare Pages Functions and the mail Worker.
