@@ -12,11 +12,14 @@ export class FakeStorage implements BudgetStorage {
   failRead = false;
   failWrite = false;
   failCommit = false;
+  failAlarm = false;
+  alarmAt: number | null = null;
   private pending: Promise<unknown> = Promise.resolve();
 
   transaction<T>(closure: Parameters<BudgetStorage["transaction"]>[0]): Promise<T> {
     const result = this.pending.then(async () => {
       const data = structuredClone(this.data);
+      let alarmAt = this.alarmAt;
       const value = await closure({
         get: async <V>(key: string) => {
           if (this.failRead) throw new Error("private read failure");
@@ -26,9 +29,22 @@ export class FakeStorage implements BudgetStorage {
           if (this.failWrite) throw new Error("private write failure");
           data.set(key, structuredClone(value));
         },
+        delete: async (key: string) => {
+          if (this.failWrite) throw new Error("private delete failure");
+          return data.delete(key);
+        },
+        setAlarm: async (time: number) => {
+          if (this.failAlarm) throw new Error("private alarm failure");
+          alarmAt = time;
+        },
+        deleteAlarm: async () => {
+          if (this.failAlarm) throw new Error("private alarm failure");
+          alarmAt = null;
+        },
       });
       if (this.failCommit) throw new Error("private commit failure");
       this.data = data;
+      this.alarmAt = alarmAt;
       return value as T;
     });
     this.pending = result.catch(() => {});

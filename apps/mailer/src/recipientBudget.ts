@@ -18,6 +18,9 @@ interface ChallengeClaims {
 interface BudgetTransaction {
   get<T>(key: string): Promise<T | undefined>;
   put<T>(key: string, value: T): Promise<void>;
+  delete(key: string): Promise<boolean>;
+  setAlarm(time: number): Promise<void>;
+  deleteAlarm(): Promise<void>;
 }
 
 /** Minimal runtime contracts also used by deterministic, no-email tests. */
@@ -65,7 +68,7 @@ function readAttempts(value: unknown): number[] {
 
 /** SQLite-backed Durable Object. No PII, email bodies, or client keys are stored.
  * Transactions reserve before delivery, and output gates confirm durable writes.
- * An expired rolling window is pruned on access; no cleanup alarm is needed.
+ * Mail reservations are pruned on access; challenge hashes expire via an alarm.
  */
 export class RecipientBudget {
   private storage: BudgetStorage;
@@ -128,14 +131,38 @@ export class RecipientBudget {
       const now = Math.max(Date.now(), stored.observedAt);
       const active = stored.claims.filter((claim) => claim.expiresAt > now);
       if (active.some((claim) => claim.tokenHash === tokenHash)) {
-        await txn.put(CHALLENGE_CLAIMS_KEY, { observedAt: now, claims: active });
+        await this.saveClaims(txn, { observedAt: now, claims: active });
         return false;
       }
       if (active.length >= MAX_ACTIVE_CHALLENGE_CLAIMS) throw new Error("Challenge claim capacity reached");
       active.push({ tokenHash, expiresAt: now + CHALLENGE_CLAIM_TTL_MS });
-      await txn.put(CHALLENGE_CLAIMS_KEY, { observedAt: now, claims: active });
+      await this.saveClaims(txn, { observedAt: now, claims: active });
       return true;
     });
+  }
+
+  /** No email or budget mutation. A failed transaction throws for runtime retry. */
+  async alarm(): Promise<void> {
+    await this.storage.transaction(async (txn) => {
+      const stored = readChallengeClaims(await txn.get<unknown>(CHALLENGE_CLAIMS_KEY));
+      const now = Math.max(Date.now(), stored.observedAt);
+      await this.saveClaims(txn, {
+        observedAt: now,
+        claims: stored.claims.filter((claim) => claim.expiresAt > now),
+      });
+    });
+  }
+
+  private async saveClaims(txn: BudgetTransaction, state: ChallengeClaims): Promise<void> {
+    if (state.claims.length === 0) {
+      await txn.delete(CHALLENGE_CLAIMS_KEY);
+      await txn.deleteAlarm();
+      return;
+    }
+    // Commit the hashes and their earliest cleanup time together. New claims
+    // and duplicate requests must not postpone cleanup of older fingerprints.
+    await txn.put(CHALLENGE_CLAIMS_KEY, state);
+    await txn.setAlarm(Math.min(...state.claims.map((claim) => claim.expiresAt)));
   }
 }
 
