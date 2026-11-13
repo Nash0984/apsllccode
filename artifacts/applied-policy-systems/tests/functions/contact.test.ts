@@ -27,8 +27,8 @@ function quietly<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 test("POST /api/contact", async (t) => {
-  let onRequestPost = createContactHandler();
-  t.beforeEach(() => { onRequestPost = createContactHandler(); });
+  let onRequestPost = createContactHandler(Date.now, async () => ({ ok: true }));
+  t.beforeEach(() => { onRequestPost = createContactHandler(Date.now, async () => ({ ok: true })); });
   await t.test("returns 400 for missing fields", async () => {
     const res = await onRequestPost({ request: post("/api/contact", { name: "Ana" }), env: {} });
     assert.strictEqual(res.status, 400);

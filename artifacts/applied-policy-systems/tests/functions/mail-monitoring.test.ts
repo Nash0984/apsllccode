@@ -50,7 +50,7 @@ test("Pages waitUntil keeps reporting alive without changing the public contact 
   t.mock.method(console, "error", () => {});
   const pending: Promise<unknown>[] = [];
   let count = 0;
-  const response = await createContactHandler()({
+  const response = await createContactHandler(Date.now, async () => ({ ok: true }))({
     request: post("/api/contact", {
       name: "Synthetic Name", email: "test@example.invalid", organization: "Synthetic", message: "Fake mail only",
     }),

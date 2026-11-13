@@ -10,6 +10,11 @@ export interface RateLimiter {
 
 /** Environment variables and bindings that Cloudflare Pages passes to every function on the LLC site. */
 export interface Env {
+  /** Public widget identifier; never put the verification secret in client config. */
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
+  /** Comma-separated exact hostnames authorized for the contact widget. */
+  TURNSTILE_HOSTNAMES?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   /** Service binding to the aps-mailer Worker, set in wrangler.toml. */

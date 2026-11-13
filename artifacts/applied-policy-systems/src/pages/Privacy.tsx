@@ -22,6 +22,13 @@ export default function Privacy() {
           use them to reply to you. After the conversation is closed, we retain the email for up to 90 days and then
           delete it. The website does not keep a separate contact-submission database.
         </p>
+        <p>
+          The contact form uses Cloudflare Turnstile to reduce automated abuse. Cloudflare processes browser
+          and device signals for this security check; we send its verification token, not your message or
+          contact fields, to the verification service. See the{' '}
+          <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>.
+          If you cannot use the check, you can email us directly instead.
+        </p>
 
         <h2>Demos</h2>
         <p>

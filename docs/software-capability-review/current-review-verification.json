@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-11-13T16:39:10.356624+00:00",
+  "verified_at_utc": "2026-11-13T17:29:00.909750+00:00",
   "checks_passed": [
     "all five current repository inventories and aggregate status totals",
     "excluded sidecar archive absent from sparse working tree",
@@ -30,8 +30,8 @@
   "reconstructed_embedded_json_payloads": 389,
   "reconstructed_yaml_texts_matching_saved_digest": 10599,
   "report": "report.md",
-  "report_sha256": "73723136ce77e9f2aa0b6ccf0a78e21ac049a3fba8fb3d78674f5baf3881ee84",
-  "report_word_count": 1252,
+  "report_sha256": "085c8447063e1d73b2205e02d051a658da5bc745e39cb60cc59f1c9f6e85ff52",
+  "report_word_count": 1480,
   "word_count_method": "whitespace-delimited",
   "application_code_executed": false,
   "semantic_or_runtime_validation_claimed": false,

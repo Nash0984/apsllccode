@@ -4,6 +4,7 @@ import { CharacterCount, GridContainer } from '@trussworks/react-uswds';
 import { Seo } from '../components/Seo';
 import { CONTACT_EMAIL } from '../components/Layout';
 import { CONTACT_LIMITS, topicPrefix } from '../../server/contactLimits.ts';
+import { ContactVerification, type VerificationState } from '../components/ContactVerification';
 
 const TOPICS = [
   'Tax and benefit program operations',
@@ -50,8 +51,8 @@ function validate(data: FormData): Errors {
 }
 
 /** Posts the form to /api/contact. Throws with the server's message when it is not accepted. */
-async function sendContact(data: FormData): Promise<void> {
-  const response = await fetch('/api/contact', {
+async function sendContact(data: FormData, token: string): Promise<void> {
+  const response = await fetch(`${import.meta.env.BASE_URL}api/contact`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -59,6 +60,7 @@ async function sendContact(data: FormData): Promise<void> {
       email: field(data, 'email'),
       organization: field(data, 'organization'),
       message: `${topicPrefix(field(data, 'topic'))}${field(data, 'message')}`,
+      turnstileToken: token,
     }),
   });
   const body = (await response.json().catch(() => ({}))) as { message?: string };
@@ -68,10 +70,10 @@ async function sendContact(data: FormData): Promise<void> {
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string };
 
 /** Sends the form and returns the status to show. Bots fill the hidden "website" field; people never see it. */
-async function submitContact(data: FormData): Promise<Status> {
+async function submitContact(data: FormData, token: string): Promise<Status> {
   if (data.get('website')) return { kind: 'sent' };
   try {
-    await sendContact(data);
+    await sendContact(data, token);
     return { kind: 'sent' };
   } catch (error) {
     return { kind: 'error', message: error instanceof Error ? error.message : 'Your message could not be sent.' };
@@ -117,9 +119,12 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [errors, setErrors] = useState<Errors>({});
   const [formKey, setFormKey] = useState(0);
+  const [verificationKey, setVerificationKey] = useState(0);
+  const [verification, setVerification] = useState<VerificationState>({ ready: false, token: '' });
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status.kind === 'sending') return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const found = validate(data);
@@ -129,8 +134,15 @@ export default function Contact() {
       document.getElementById(first)?.focus();
       return;
     }
+    if (!verification.ready) {
+      setStatus({ kind: 'error', message: 'Complete bot verification or email us directly using the link above.' });
+      return;
+    }
     setStatus({ kind: 'sending' });
-    const next = await submitContact(data);
+    const next = await submitContact(data, verification.token);
+    // Tokens may have been consumed even when delivery fails. Never automatically resend.
+    setVerification({ ready: false, token: '' });
+    setVerificationKey((key) => key + 1);
     if (next.kind === 'sent') setFormKey((key) => key + 1);
     setStatus(next);
   }
@@ -267,7 +279,9 @@ export default function Contact() {
           <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
 
-        <button className="usa-button margin-top-3" type="submit" disabled={status.kind === 'sending'}>
+        <ContactVerification key={verificationKey} onChange={setVerification} />
+
+        <button className="usa-button margin-top-3" type="submit" disabled={status.kind === 'sending' || !verification.ready}>
           {status.kind === 'sending' ? 'Sending…' : 'Send message'}
         </button>
         <p className="margin-top-2">
