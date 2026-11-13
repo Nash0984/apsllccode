@@ -1,0 +1,45 @@
+{
+  "review_date": "2026-11-13",
+  "current_review_deliverable": {
+    "format": "organized project folder; no ZIP required",
+    "path": "docs/software-capability-review/",
+    "primary_review": "docs/software-capability-review/report.md",
+    "evidence_index": "docs/software-capability-review/README.md",
+    "detailed_handoff": "docs/software-capability-review/handoff/README.md"
+  },
+  "task_disposition": {
+    "task_36_merged": true,
+    "exhaustive_content_review_complete": false,
+    "owner_direction_to_stop_new_recovery_searches_preserved": true,
+    "website_edits_made_by_task_36": false
+  },
+  "historical_zip_receipt": {
+    "record": "package.json",
+    "archive_file_present_in_merged_workspace": false,
+    "interpretation": "Pre-merge task-environment receipt only; not a currently delivered or downloaded archive."
+  },
+  "unavailable_historical_payloads": [
+    {
+      "source": "generated-artifacts/software-handoff/totality-input.json",
+      "status": "Original ignored generated payload unavailable in the merged workspace."
+    },
+    {
+      "source": "generated-artifacts/software-review/non-github-sources.csv",
+      "status": "Original generated copy unavailable; separate current evidence records remain under docs/software-capability-review/."
+    },
+    {
+      "source": "generated-artifacts/software-review/seed-z3-formal-assessment.json",
+      "status": "Original ignored generated payload unavailable; not reconstructed from a different source."
+    },
+    {
+      "source": "generated-artifacts/software-review/workbook-notes-for-review.json",
+      "status": "Original ignored generated payload unavailable; not reconstructed from a different source."
+    },
+    {
+      "source": ".local/tasks/task-36.md",
+      "status": "Historical plan-copy path unavailable; the current accepted plan and amended plan copies are separately indexed."
+    }
+  ],
+  "verification_boundary": "Historical verification.json records checks performed in the task environment before merge. It is not evidence that the ZIP or every ignored generated payload exists in this checkout. The current report, indexes, ledgers, and relevant linked files remain in the review folder.",
+  "privacy_boundary": "The retained research package is for private review. Existing pattern redactions and sanitized Drive records do not certify it for public release."
+}

@@ -2,6 +2,8 @@
 
 ## Bottom line
 
+**Task 36 review and handoff:** This report is the single review starting point. The retained source evidence, inventories, analysis, remaining-work ledger, and continuation requirements are organized in this same `docs/software-capability-review/` folder. The preservation handoff explains its contents and limits. No ZIP is required for review; the earlier archive receipt referred to a generated file that was not included after merge.
+
 **Current-review correction:** Review follows current repository branches, not pinned GitHub snapshots. Current default branches of five known in-scope repositories have been fetched and inventoried; complete content and semantic assessment remain unfinished. Earlier findings retain their original evidence limits.
 
 **Your software supports a broader story than tax-time assistance: you connect public policy, program operations, people, and working software.** The portfolio should demonstrate that through real applications and specific engineering decisions. Applied Policy Systems should explain how that combination can help organizations improve public services.
@@ -80,3 +82,11 @@ The catalog contains 388 unique entries despite a declaration of 389; the discre
 Start with the integrated product, tax/VITA workflow, QC review and learned rules, and transparent SNAP calculation. Review missing-data behavior before making predictive-reliability claims. Add other projects when their source is supplied.
 
 The [evidence index](README.md) and [preservation handoff](handoff/README.md) retain earlier research, file-level records and exact remaining work. At the owner's final direction, further research and recovery searches have stopped; already-retained findings are reused. Database readers and staff-write handlers are traced separately, including retired endpoints; complete UI-to-calculation behavior remains unverified. This finalized handoff does not certify exhaustive coverage or silently remove unfinished requirements.
+
+## Final task disposition
+
+Task 36 was merged as a **preservation and findings handoff**, not as proof that its exhaustive-review requirements were met. The current record covers 11,401 file occurrences in five known repositories; 36 received full contextual assessment, while the remaining work ledger and 631 Drive archive records preserve unresolved coverage. The 388-entry capability catalogue still includes declared-only and unassessed entries; access limits, exclusions, pending validation, and unrecovered archive-level findings remain explicit.
+
+The reviewable deliverable is the contents of this project folder, starting with this report and the evidence index above. The old `handoff/package.json` ZIP receipt was not a delivered file; it is reconciled in the current [delivery-status record](handoff/delivery-status.json). Five auxiliary source payloads referenced in the historical manifest are not present in the merged workspace, and are listed there without substituting other files. The historical package-verification record is retained as historical—not represented as a current ZIP check.
+
+No subsequent website task has been started from these recommendations. Review this Task 36 record before deciding whether to continue.

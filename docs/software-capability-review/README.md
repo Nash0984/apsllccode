@@ -4,6 +4,8 @@ Review date: **12 November 2026**. This package maps the software work to possib
 
 ## Start here
 
+**Task 36 review in one place:** Read the [consolidated report](report.md) or its [standalone HTML copy](report.html) first. The complete retained review records are organized under this same `docs/software-capability-review/` folder; the [handoff status](handoff/delivery-status.json) explains what is and is not included. No ZIP is needed to review the work.
+
 **Current-source correction, 13 November:** The owner directed that nothing be pinned. Existing snapshot counts and findings below are historical, not the current review baseline. Current repository branches must be inventoried and reconciled before making current-state claims. See [the accepted direction](current-source-direction.json).
 
 **Final owner direction, 13 November:** Reuse the retained findings, do not search for earlier findings again, and wrap up. Source research has stopped and the [preservation handoff](handoff/README.md) finalizes the retained record. The exhaustive audit is **not complete**; its [full remaining requirements](handoff/requirements.json) and [exact continuation point](handoff/resume.json) remain explicit. Latest findings are in the [jurisdiction/parameter](assessments/jurisdiction-loader-review.json) and [staff-API/library](assessments/staff-parameter-routes-review.json) sessions.
