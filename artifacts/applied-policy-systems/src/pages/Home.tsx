@@ -64,7 +64,7 @@ export default function Home() {
             Results from inside the programs
           </h2>
           <p className="measure-5 font-body-md">
-            {claimText('identity.founder-name')} ran benefits and tax programs for {claimText('career.experience-years')}. These results come from public reports.
+            {claimText('identity.founder-name')} ran benefits and tax programs for {claimText('career.experience-years')}. Each linked report supports its cited program result; owner-reported context is labeled separately.
           </p>
           <ul className="site-proof__list">
             {PROOF.map((point) => (

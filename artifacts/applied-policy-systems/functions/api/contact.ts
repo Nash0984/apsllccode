@@ -15,7 +15,8 @@ const RequestSchema = z.object({
 /** A separate budget per development gateway; one module-level budget at the edge. */
 export function createContactHandler(now: () => number = Date.now) {
   const reserve = createContactBudget(now);
-  return async function handleContact({ request, env }: PagesContext): Promise<Response> {
+  return async function handleContact(context: PagesContext): Promise<Response> {
+    const { request, env } = context;
     const parsed = await parseBody(request, RequestSchema);
     if ("error" in parsed) {
       return json({ success: false, message: "Please complete every field with a valid email address." }, 400);
@@ -41,7 +42,7 @@ export function createContactHandler(now: () => number = Date.now) {
         <p style="white-space: pre-wrap;">${message}</p>
       </div>`.value,
       text: `New inquiry\n\nName: ${name}\nEmail: ${email}\nOrganization: ${organization}\n\n${message}`,
-    });
+    }, context.waitUntil?.bind(context));
 
     if ("error" in result) {
       if (result.status === 429) return contactThrottled();

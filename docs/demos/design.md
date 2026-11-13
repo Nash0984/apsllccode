@@ -7,6 +7,12 @@
 The board and these notes record the same decisions. The running browser demos
 take priority over board documentation.
 
+For the later comparison of what the demos execute, related public examples,
+and the owner's requirement to demonstrate existing application code, see the
+[13 November comparative review](comparative-review.md). It supplements this
+design history; it does not claim that the recommended working-application
+demonstrations have already been implemented.
+
 ## Visitor need
 
 Program teams need to try a representative workflow, inspect what determines

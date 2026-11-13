@@ -1,0 +1,20 @@
+# Independent alert delivery; never uses EMAIL or the contact mailer.
+name = "aps-contact-monitor"
+main = "src/monitor/index.ts"
+compatibility_date = "2026-04-09"
+workers_dev = false
+preview_urls = false
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[[durable_objects.bindings]]
+name = "CONTACT_ALERTS"
+class_name = "ContactAlerts"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ContactAlerts"]
+
+# Set CONTACT_ALERT_WEBHOOK as a Worker secret, never in this file.

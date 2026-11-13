@@ -10,7 +10,9 @@ Read the root `AGENTS.md` for portable project instructions and `.agents/memory/
 
 ## Development
 
-- Node 24 and pnpm 10.26.1; install with `pnpm install --frozen-lockfile`.
+- Node 26 and pnpm 10.26.1; install with `pnpm install --frozen-lockfile`.
+  The Replit editor's Node 24 runtime is an owner-deferred exception, documented
+  in `docs/workspace-migration.md`.
 - LLC frontend: `artifacts/applied-policy-systems`, managed web workflow,
   preview `/`. `apps/llc` is a compatibility symlink, not a second source tree.
 - API: managed API Server workflow, routing `/api` to the existing development

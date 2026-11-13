@@ -3,7 +3,16 @@ import assert from "node:assert";
 import worker, { RECEIVER, SENDER, type Env } from "../src/index.ts";
 
 function envWith(send: Env["EMAIL"]["send"]): Env {
-  return { EMAIL: { send }, CONTACT_SEND_LIMITER: { limit: async () => ({ success: true }) } };
+  return {
+    EMAIL: { send },
+    CONTACT_SEND_LIMITER: { limit: async () => ({ success: true }) },
+    RECIPIENT_BUDGET_MODE: "enforce",
+    RECIPIENT_BUDGET: {
+      idFromName: (name) => name,
+      get: () => ({ fetch: async () => Response.json({ allowed: true, retryAfter: 0 }) }),
+    },
+    CONTACT_MONITOR: { fetch: async () => new Response(null, { status: 204 }) },
+  };
 }
 
 const req = (body: unknown, method = "POST") =>
