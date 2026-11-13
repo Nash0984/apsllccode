@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.ts";
-import { RecipientBudget, checkRecipientBudget } from "../src/recipientBudget.ts";
+import {
+  CHALLENGE_CLAIM_TTL_MS,
+  MAX_ACTIVE_CHALLENGE_CLAIMS,
+  RecipientBudget,
+  checkRecipientBudget,
+  claimVerifiedChallenge,
+} from "../src/recipientBudget.ts";
 import { FakeStorage, fakeEnv, mailRequest, namespace } from "./budgetHelpers.ts";
 
 test("fresh mailer environments share exactly 20 reservations under concurrent distributed requests", async () => {
@@ -157,4 +163,46 @@ test("invalid mail never consumes persistent allowance, and object rejects unkno
   assert.equal((await object.fetch(new Request("https://budget/reserve"))).status, 404);
   assert.equal((await object.fetch(new Request("https://budget/reset", { method: "POST" }))).status, 404);
   assert.equal(storage.data.size, 0);
+});
+
+test("challenge fingerprints are atomic across fresh stubs, expire and fail closed", async (t) => {
+  let now = 200_000;
+  t.mock.method(Date, "now", () => now);
+  t.mock.method(console, "error", () => {});
+  const storage = new FakeStorage();
+  let sends = 0;
+  const env = fakeEnv(storage, async () => { sends++; });
+  const hash = "f".repeat(64);
+  const claimRequest = (tokenHash: string) => new Request("https://aps-mailer/_contact/challenge/claim", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ tokenHash }),
+  });
+
+  const claims = await Promise.all(Array.from({ length: 40 }, () =>
+    worker.fetch(claimRequest(hash), env)));
+  assert.equal(claims.filter((response) => response.status === 204).length, 1);
+  assert.equal(claims.filter((response) => response.status === 409).length, 39);
+  assert.equal(sends, 0, "claim requests never send mail");
+  const saved = storage.data.get("challenge-claims") as { claims: { tokenHash: string }[] };
+  assert.deepEqual(saved.claims.map((claim) => claim.tokenHash), [hash]);
+  assert.ok(!JSON.stringify(saved).includes("raw-token"));
+
+  now += CHALLENGE_CLAIM_TTL_MS;
+  assert.equal((await worker.fetch(claimRequest(hash), env)).status, 204);
+  const active = storage.data.get("challenge-claims") as { claims: unknown[] };
+  assert.equal(active.claims.length, 1, "expired fingerprints are pruned when the next claim arrives");
+
+  storage.failWrite = true;
+  assert.equal((await worker.fetch(claimRequest("e".repeat(64)), env)).status, 503);
+  assert.equal(sends, 0);
+  storage.failWrite = false;
+
+  now += CHALLENGE_CLAIM_TTL_MS;
+  const namespace = env.RECIPIENT_BUDGET;
+  for (let i = 0; i < MAX_ACTIVE_CHALLENGE_CLAIMS; i++) {
+    await claimVerifiedChallenge(namespace, i.toString(16).padStart(64, "0"));
+  }
+  assert.equal((await worker.fetch(claimRequest("c".repeat(64)), env)).status, 503);
+  assert.equal(sends, 0);
 });

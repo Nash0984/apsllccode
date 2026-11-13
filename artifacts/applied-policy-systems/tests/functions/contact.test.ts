@@ -5,6 +5,7 @@ import { post } from "../helpers.ts";
 import { CONTACT_LIMITS, topicPrefix } from "../../server/contactLimits.ts";
 
 const valid = { name: "Ana", email: "ana@example.gov", organization: "DHS", message: "Hello" };
+const fakeTokenHash = "a".repeat(64);
 
 /** A stand-in for the aps-mailer service binding that records each call. */
 function mailer(response: () => Response | Promise<Response>) {
@@ -13,6 +14,7 @@ function mailer(response: () => Response | Promise<Response>) {
     calls,
     binding: {
       async fetch(url: string, init?: RequestInit) {
+        if (new URL(url).pathname === "/_contact/challenge/claim") return new Response(null, { status: 204 });
         calls.push({ url, body: JSON.parse(String(init?.body)) });
         return response();
       },
@@ -27,8 +29,8 @@ function quietly<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 test("POST /api/contact", async (t) => {
-  let onRequestPost = createContactHandler(Date.now, async () => ({ ok: true }));
-  t.beforeEach(() => { onRequestPost = createContactHandler(Date.now, async () => ({ ok: true })); });
+  let onRequestPost = createContactHandler(Date.now, async () => ({ ok: true, tokenHash: fakeTokenHash }));
+  t.beforeEach(() => { onRequestPost = createContactHandler(Date.now, async () => ({ ok: true, tokenHash: fakeTokenHash })); });
   await t.test("returns 400 for missing fields", async () => {
     const res = await onRequestPost({ request: post("/api/contact", { name: "Ana" }), env: {} });
     assert.strictEqual(res.status, 400);

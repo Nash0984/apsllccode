@@ -50,17 +50,22 @@ test("Pages waitUntil keeps reporting alive without changing the public contact 
   t.mock.method(console, "error", () => {});
   const pending: Promise<unknown>[] = [];
   let count = 0;
-  const response = await createContactHandler(Date.now, async () => ({ ok: true }))({
+  const response = await createContactHandler(Date.now, async () => ({ ok: true, tokenHash: "c".repeat(64) }))({
     request: post("/api/contact", {
       name: "Synthetic Name", email: "test@example.invalid", organization: "Synthetic", message: "Fake mail only",
     }),
-    env: { CONTACT_MONITOR: { fetch: async () => {
-      count++;
-      throw new Error("monitor failure");
-    } } },
+    env: {
+      MAILER: { fetch: async (url) => new URL(url).pathname === "/_contact/challenge/claim"
+        ? new Response(null, { status: 204 })
+        : Promise.reject(new Error("private mailer outage")) },
+      CONTACT_MONITOR: { fetch: async () => {
+        count++;
+        throw new Error("monitor failure");
+      } },
+    },
     waitUntil(task) { pending.push(task); },
   });
-  assert.equal(response.status, 503);
+  assert.equal(response.status, 502);
   assert.equal((await response.json()).success, false);
   await Promise.all(pending);
   assert.equal(pending.length, 1);

@@ -1,14 +1,21 @@
 import type { Env } from "./env.ts";
 
-export type Verification = { ok: true } | { ok: false; status: 400 | 503; message: string };
+export type Verification = { ok: true; tokenHash: string } | { ok: false; status: 400 | 503; message: string };
 export type ContactVerifier = (env: Env, token: unknown) => Promise<Verification>;
 const FALLBACK = "Please email graham@appliedpolicysystems.com directly.";
+const encoder = new TextEncoder();
 const unavailable = (): Verification => ({
   ok: false, status: 503, message: `Bot verification is unavailable. ${FALLBACK}`,
 });
 const rejected = (): Verification => ({
   ok: false, status: 400, message: `Please complete a fresh bot verification and try again. ${FALLBACK}`,
 });
+
+/** Keep only a one-way fingerprint after the provider accepts the challenge. */
+async function hashContactToken(token: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", encoder.encode(token));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
 
 /** No request-controlled bypass, provider-body logging, or automatic retry. */
 export function createContactVerifier(providerFetch: typeof fetch = fetch): ContactVerifier {
@@ -39,7 +46,7 @@ export function createContactVerifier(providerFetch: typeof fetch = fetch): Cont
       if (typeof result.hostname !== "string" || !hosts.includes(result.hostname) || result.action !== "contact") {
         return rejected();
       }
-      return { ok: true };
+      return { ok: true, tokenHash: await hashContactToken(token) };
     } catch {
       return unavailable();
     }
@@ -47,3 +54,25 @@ export function createContactVerifier(providerFetch: typeof fetch = fetch): Cont
 }
 
 export const verifyContact = createContactVerifier();
+
+/** The existing private mailer binding performs the cross-isolate atomic claim. */
+export async function claimContactToken(
+  mailer: Env["MAILER"],
+  tokenHash: string,
+): Promise<"claimed" | "duplicate" | "unavailable"> {
+  if (!mailer || !/^[a-f0-9]{64}$/.test(tokenHash)) return "unavailable";
+  try {
+    const response = await mailer.fetch("https://aps-mailer/_contact/challenge/claim", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ tokenHash }),
+      signal: AbortSignal.timeout(5000),
+    });
+    await response.body?.cancel();
+    if (response.status === 204) return "claimed";
+    if (response.status === 409) return "duplicate";
+    return "unavailable";
+  } catch {
+    return "unavailable";
+  }
+}

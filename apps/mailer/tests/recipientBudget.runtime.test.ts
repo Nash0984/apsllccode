@@ -85,6 +85,15 @@ test("workerd SQLite: two mailer instances and MAILER callers share allowance ac
     const first = await getWorkerFetcher(mf, "pages-a");
     // Readiness verifies provisioning but does not spend the budget.
     assert.equal((await first.fetch("https://pages/_budget/ready")).status, 200);
+    const persistedHash = "a".repeat(64);
+    const claimInit = (tokenHash: string) => ({
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ tokenHash }),
+    });
+    assert.equal((await first.fetch(
+      "https://pages/_contact/challenge/claim", claimInit(persistedHash),
+    )).status, 204);
     for (let i = 0; i < 7; i++) {
       const request = mailRequest(i);
       assert.equal((await first.fetch(request.url, { method: "POST", body: await request.text() })).status, 200);
@@ -92,6 +101,14 @@ test("workerd SQLite: two mailer instances and MAILER callers share allowance ac
     await mf.dispose();
     mf = createRuntime();
     const callers = await Promise.all([getWorkerFetcher(mf, "pages-a"), getWorkerFetcher(mf, "pages-b")]);
+    const persistedClaims = await Promise.all(callers.map((caller) =>
+      caller.fetch("https://pages/_contact/challenge/claim", claimInit(persistedHash))));
+    assert.ok(persistedClaims.every((response) => response.status === 409), "replay state survives runtime restart");
+    const concurrentHash = "b".repeat(64);
+    const concurrentClaims = await Promise.all(callers.map((caller) =>
+      caller.fetch("https://pages/_contact/challenge/claim", claimInit(concurrentHash))));
+    assert.deepEqual(concurrentClaims.map((response) => response.status).sort(), [204, 409]);
+    assert.equal(sends, 7, "challenge claims never dispatch email");
     const responses = await Promise.all(Array.from({ length: 80 }, async (_, i) => {
       const request = mailRequest(i + 7);
       const headers: Record<string, string> = {};

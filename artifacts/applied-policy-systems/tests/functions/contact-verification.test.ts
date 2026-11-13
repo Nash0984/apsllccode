@@ -12,8 +12,37 @@ const configured = {
 };
 const valid = { name: "Synthetic", email: "test@example.org", organization: "Test", message: "Fake email only" };
 const accepted = { success: true, hostname: "example.com", action: "contact" };
+const fakeTokenHash = "d".repeat(64);
 const fakeFetch = (response: () => Response | Promise<Response>) =>
   (async () => response()) as typeof fetch;
+
+function fakeMailer(send: () => Response | Promise<Response> = () => Response.json({ ok: true })) {
+  const claimed = new Set<string>();
+  const claimBodies: unknown[] = [];
+  let transaction = Promise.resolve();
+  let sends = 0;
+  return {
+    claimBodies,
+    get sends() { return sends; },
+    binding: {
+      fetch(url: string, init?: RequestInit): Promise<Response> {
+        if (new URL(url).pathname === "/_contact/challenge/claim") {
+          const body = JSON.parse(String(init?.body)) as { tokenHash: string };
+          claimBodies.push(body);
+          const result = transaction.then(() => {
+            if (claimed.has(body.tokenHash)) return new Response(null, { status: 409 });
+            claimed.add(body.tokenHash);
+            return new Response(null, { status: 204 });
+          });
+          transaction = result.then(() => {});
+          return result;
+        }
+        sends++;
+        return Promise.resolve(send());
+      },
+    },
+  };
+}
 
 test("default production handlers fail closed without config and cannot be bypassed by client flags", async () => {
   let sends = 0;
@@ -53,7 +82,8 @@ test("verification uses a fixed endpoint, bounded timeout and no contact fields 
     assert.deepEqual(JSON.parse(String(init?.body)), { secret: configured.TURNSTILE_SECRET_KEY, response: "fake-token" });
     return Response.json(accepted);
   }) as typeof fetch);
-  assert.deepEqual(await verify(configured, "fake-token"), { ok: true });
+  const result = await verify(configured, "fake-token");
+  assert.deepEqual(result, { ok: true, tokenHash: "e1466187c844c921b622aff2197444cfdc2c87489f7a6e71cef47b31a1602ced" });
 });
 
 test("invalid, expired, replayed and wrong-context tokens never reach MAILER", async () => {
@@ -71,7 +101,11 @@ test("invalid, expired, replayed and wrong-context tokens never reach MAILER", a
     const req = post("/api/contact", { ...valid, turnstileToken: "fake-token" });
     // No Origin is not permission to skip verification.
     const response = await onRequest({ request: req, next: () => handle({
-      request: req, env: { ...configured, MAILER: { fetch: async () => { sends++; return Response.json({ ok: true }); } } },
+      request: req, env: { ...configured, MAILER: { fetch: async (url) => {
+        if (new URL(url).pathname === "/_contact/challenge/claim") return new Response(null, { status: 204 });
+        sends++;
+        return Response.json({ ok: true });
+      } } },
     }) });
     assert.equal(response.status, 400);
     assert.match((await response.json()).message, /email graham@/);
@@ -95,7 +129,11 @@ test("provider failures, invalid config and malformed responses return safe 503 
     const verify = createContactVerifier(fakeFetch(() => { calls++; return provider(); }));
     const response = await createContactHandler(Date.now, verify)({
       request: post("/api/contact", { ...valid, turnstileToken: "fake-token" }),
-      env: { ...configured, MAILER: { fetch: async () => { sends++; return Response.json({ ok: true }); } } },
+      env: { ...configured, MAILER: { fetch: async (url) => {
+        if (new URL(url).pathname === "/_contact/challenge/claim") return new Response(null, { status: 204 });
+        sends++;
+        return Response.json({ ok: true });
+      } } },
     });
     assert.equal(response.status, 503);
     assert.match((await response.json()).message, /unavailable.*email graham@/);
@@ -107,7 +145,8 @@ test("provider failures, invalid config and malformed responses return safe 503 
 test("rejected bots across fresh Pages callers leave all 20 fake recipient allowances for verified visitors", async () => {
   let remaining = 20;
   let sends = 0;
-  const env = { ...configured, MAILER: { fetch: async () => {
+  const env = { ...configured, MAILER: { fetch: async (url: string) => {
+    if (new URL(url).pathname === "/_contact/challenge/claim") return new Response(null, { status: 204 });
     assert.ok(remaining > 0);
     remaining--;
     sends++;
@@ -133,4 +172,39 @@ test("rejected bots across fresh Pages callers leave all 20 fake recipient allow
   for (let i = 1; i < 20; i++) assert.equal((await submit(`human-${i}`)).status, 200);
   assert.equal(sends, 20);
   assert.equal(remaining, 0);
+});
+
+test("simultaneous verified reuse across Pages handlers admits at most one mail dispatch", async () => {
+  const m = fakeMailer();
+  const verify = async () => ({ ok: true as const, tokenHash: fakeTokenHash });
+  const pagesIsolateA = createContactHandler(Date.now, verify);
+  const pagesIsolateB = createContactHandler(Date.now, verify);
+  const submit = (handler: typeof pagesIsolateA) => handler({
+    request: post("/api/contact", { ...valid, turnstileToken: "same-fake-token" }),
+    env: { ...configured, MAILER: m.binding },
+  });
+
+  const responses = await Promise.all([submit(pagesIsolateA), submit(pagesIsolateB)]);
+  assert.equal(m.sends, 1);
+  assert.deepEqual(responses.map((response) => response.status).sort(), [200, 400]);
+  assert.equal(m.claimBodies.length, 2);
+  assert.ok(m.claimBodies.every((body) => JSON.stringify(body) === JSON.stringify({ tokenHash: fakeTokenHash })));
+  assert.ok(!JSON.stringify(m.claimBodies).includes("same-fake-token"));
+});
+
+test("challenge claim outages fail closed before mail dispatch", async () => {
+  let sends = 0;
+  const response = await createContactHandler(Date.now, async () => ({ ok: true, tokenHash: fakeTokenHash }))({
+    request: post("/api/contact", { ...valid, turnstileToken: "fake-token" }),
+    env: {
+      ...configured,
+      MAILER: { fetch: async (url) => {
+        if (new URL(url).pathname === "/_contact/challenge/claim") return new Response(null, { status: 503 });
+        sends++;
+        return Response.json({ ok: true });
+      } },
+    },
+  });
+  assert.equal(response.status, 503);
+  assert.equal(sends, 0);
 });
