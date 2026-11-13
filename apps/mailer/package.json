@@ -6,7 +6,7 @@
   "scripts": {
     "deploy": "wrangler deploy",
     "lint": "tsc --noEmit",
-    "test": "node --test --experimental-strip-types \"tests/**/*.test.ts\""
+    "test": "node ../../scripts/check-node-runtime.mjs --preflight && node --test --experimental-strip-types \"tests/**/*.test.ts\""
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261109.1",
