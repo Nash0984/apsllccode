@@ -1,5 +1,6 @@
 /** Best-effort, per-isolate protection that needs no provisioned Pages binding.
- * The mail Worker adds a shared Cloudflare-location ceiling before delivery.
+ * The mail Worker adds a persistent worldwide recipient budget when enforced,
+ * plus an approximate Cloudflare-location ceiling before delivery.
  * Fixed windows and the aggregate ceiling bound this map to 20 entries.
  */
 export const CONTACT_WINDOW_SECONDS = 60;

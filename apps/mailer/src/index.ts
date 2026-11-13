@@ -1,3 +1,6 @@
+import { checkRecipientBudget, type RecipientBudgetNamespace } from "./recipientBudget.ts";
+export { RecipientBudget } from "./recipientBudget.ts";
+
 /** The subset of the Cloudflare send_email binding this Worker uses. */
 export interface SendEmailBinding {
   send(message: {
@@ -12,6 +15,9 @@ export interface SendEmailBinding {
 
 export interface Env {
   EMAIL: SendEmailBinding;
+  RECIPIENT_BUDGET: RecipientBudgetNamespace;
+  /** Explicit, temporary provision-only opt-out. Unknown/missing modes fail closed. */
+  RECIPIENT_BUDGET_MODE: "prepare" | "enforce";
   CONTACT_SEND_LIMITER: {
     limit(options: { key: string }): Promise<{ success: boolean }>;
   };
@@ -31,14 +37,14 @@ export const RECEIVER = "graham@appliedpolicysystems.com";
 const LIMITS = { subject: 200, html: 50_000, text: 20_000, replyTo: 320 };
 const MAX_BODY_BYTES = 512 * 1024;
 
-function respond(status: number, body: Record<string, unknown>, requestId: string): Response {
+function respond(status: number, body: Record<string, unknown>, requestId: string, retryAfter = 60): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       "content-type": "application/json",
       "x-request-id": requestId,
       "cache-control": "no-store",
-      ...((status === 429 || status === 503) ? { "Retry-After": "60" } : {}),
+      ...((status === 429 || status === 503) ? { "Retry-After": String(retryAfter) } : {}),
     },
   });
 }
@@ -108,6 +114,16 @@ export function parseMailRequest(raw: unknown): MailRequest | string {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const requestId = crypto.randomUUID();
+    // Private service-binding probe: validates durable storage without EMAIL.send.
+    if (request.method === "GET" && new URL(request.url).pathname === "/_budget/ready") {
+      try {
+        await checkRecipientBudget(env.RECIPIENT_BUDGET, true);
+        return respond(200, { ok: true, mode: env.RECIPIENT_BUDGET_MODE }, requestId);
+      } catch {
+        console.error(JSON.stringify({ event: "mailer.budget_unavailable", requestId }));
+        return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
+      }
+    }
     if (request.method !== "POST") return respond(405, { ok: false, error: "Use POST" }, requestId);
 
     const parsedBody = await readJsonBody(request);
@@ -121,6 +137,11 @@ export default {
     const parsed = parseMailRequest(parsedBody.body);
     if (typeof parsed === "string") return respond(400, { ok: false, error: parsed }, requestId);
 
+    if (env.RECIPIENT_BUDGET_MODE !== "prepare" && env.RECIPIENT_BUDGET_MODE !== "enforce") {
+      console.error(JSON.stringify({ event: "mailer.budget_misconfigured", requestId }));
+      return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
+    }
+
     try {
       // One fixed recipient budget. Rotating client IPs, reply-to addresses or
       // submission content cannot obtain a fresh allowance.
@@ -132,6 +153,21 @@ export default {
       // No send when the limiter fails; never log provider errors or form data.
       console.error(JSON.stringify({ event: "mailer.limit_unavailable", requestId }));
       return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
+    }
+
+    if (env.RECIPIENT_BUDGET_MODE === "enforce") {
+      try {
+        const decision = await checkRecipientBudget(env.RECIPIENT_BUDGET);
+        if (!decision.allowed) {
+          return respond(429, { ok: false, error: "Too many messages. Please try again later." },
+            requestId, decision.retryAfter);
+        }
+      } catch {
+        // Fail closed, including timeouts and ambiguous reservation responses.
+        // Never retry/refund: a reservation or email might already have succeeded.
+        console.error(JSON.stringify({ event: "mailer.budget_unavailable", requestId }));
+        return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
+      }
     }
 
     try {
