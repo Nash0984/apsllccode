@@ -15,12 +15,20 @@ The body of work connects public-program knowledge with software architecture, c
 | `income-verification-screens` | Applicant/caseworker income-verification screens and transparent SNAP computation | Self-contained example with dated rule selection and 26 passing calculation tests (S11–S13). Not universal program or state coverage. |
 | `JAWNmono1` | Earlier integrated implementation, architecture/vision records and community-draft rules format | Retained as substantive lineage, not discarded because capabilities overlap. Current-state bridge distinguishes built work from unfinished strategy (S18–S19). |
 | `og2` | Historical overview, declared inventory and embedded QC source snapshot | Its broad README assertions are not independently verified. The embedded archive was inspected by actual file hashes (S21). |
-| `ogqc1` | Extracted QC sidecar source and interface work | All 148 tracked files exactly match the embedded `og2` archive after removing its enclosing directory. The sidecar documents omitted case-management integrations and stubs (S20–S21). |
+| `ogqc1` | Historical findings retained; excluded from further review by user direction | All 148 tracked files exactly match the embedded `og2` archive (S21). Neither origin will be used for further sidecar review. The 122 unassessed files remain explicitly unassessed, not verified. |
 | Policy Reference | Policy source snapshots, effective periods, provenance and review concepts | Internal/supporting application; prior reviewed persistence path paused. Do not sell it as a working public source-of-truth service. |
 | North Star | Browsable specification and architecture | Demonstrates requirements/architecture communication; not a benefits-delivery product. |
 | Architecture Review and Canvas | Internal/retired engineering and design artifacts | Retained in coverage and prior notes. Not public-service product claims. |
 
 ## Capabilities by area
+
+The [QC sidecar component supplement](components/ogqc1.md) preserves completed findings only. The user excluded further review of this sidecar; the [scope amendment](scope-exclusions.json) retains every occurrence and distinguishes the exclusion from completed inspection.
+
+The [initial `Nash0984/jawnarch` component map](jawnarch-component-map.md) traces ten complete repository, server and browser entry-point files. It explains the first service boundaries and integrations without implying that the remaining files or complete user journeys have been reviewed.
+
+### Documented design work with missing implementation evidence
+
+The retained catalogue specifies authority-approved replay outcomes and controlled, digested policy releases that preserve historical decision reproducibility through rollback. The user directed keeping these ideas as design intent even though the cited implementation directory is absent at the reviewed revision. They remain architecture/specification evidence, not implemented release or replay claims. The exact requirements, source gap and accepted disposition are in [the design-intent record](catalogue-source-gap.json), with catalogue source S23.
 
 ### Policy rules and explainable calculations
 

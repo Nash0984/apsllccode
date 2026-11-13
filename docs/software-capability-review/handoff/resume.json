@@ -1,0 +1,40 @@
+{
+  "state": "finalized_retained_research_at_owner_wrap_up_direction_original_audit_incomplete",
+  "further_recovery_searches_authorized": false,
+  "resume_only_on_new_owner_direction": true,
+  "original_audit_complete": false,
+  "scope_reduced": false,
+  "active_missing_seed_pause": false,
+  "resolved_last_reference": "../alabama-source-reference-gap.json",
+  "subsequently_completed_sessions": [
+    "../assessments/jurisdiction-loader-review.json",
+    "../assessments/staff-parameter-routes-review.json"
+  ],
+  "line_22_reference_status": "Resolved to current jurisdictionRulesEngines.service.ts barrel and Alabama runtime class. Both were read completely; this is a current counterpart, not proven historical rename lineage.",
+  "last_two_completed_source_units": [
+    {"repository": "Nash0984/jawnarch", "path": "artifacts/jawn-iee/source/api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts", "sha256": "562074e23d5ee217f64b2448c2c93a8dda428b761115309599d7ec1fc7083945", "lines": [1, 11], "assessment": "LIVE-GROUP-D-REEXPORT", "finding": "Ten state-array reexports; no database writer. Direct AL reexport reconciles the current counterpart, not historical Git rename provenance."},
+    {"repository": "Nash0984/JAWNmono1", "path": "api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts", "sha256": "a93a6da7249f28715953eab89c43be66877fcbee9fb7aadf3f3eeeffecacf1d8", "lines": [1, 145], "assessment": "LIVE-MONO-GROUP-D-SEED", "finding": "Actual formalRules upsert function; insert approval/verification flags are assignments, not proof. Conflict update refreshes only four fields. Not executed; ten imported state-file bodies remain unassessed."}
+  ],
+  "first_unfinished_source_check": {
+    "repository": "Nash0984/jawnarch",
+    "path": "artifacts/jawn-benefits-portal/source/pages/admin/BenefitParameters.tsx",
+    "action": "Trace actual staff UI and API mounting. The staff page was located/measured at 4813 lines but its body has not been reviewed. Three corresponding API route modules have complete source assessments; source-defined handlers do not prove that they are mounted, usable, or controlling the versioned-policy readers. Continue the complete original source universe and workstreams below."
+  },
+  "ordered_workstreams": [
+    {"id": "R00", "work": "Read all handoff indices, original plans, owner directions and approved limitations. Validate portable payload hashes before reuse. Fragments require their complete parent and original scope."},
+    {"id": "R01", "work": "Refresh current accessible default branches through supported GitHub access and reconcile each occurrence by hash. Existing identities are observation history, not checkout pins. Reuse prior analysis only at the scope actually preserved."},
+    {"id": "R02", "work": "Perform the exact first unfinished source-reference check. Follow the mandatory stop-and-confirm rule on a genuinely new unresolved gap."},
+    {"id": "R03", "work": "Continue content-based seed/migration discovery across TS, SQL, JSON and other actual formats, not filename samples. Validate pending seedZ3FormalRules model analysis; trace loaders, rule bodies, evaluators, database reads/writes, governance, staff update UI/API, tenant configuration and white-label behavior. Same-named seeds are distinct implementations."},
+    {"id": "R04", "work": "Complete implementation-context assessment or reasoned safe disposition for every remaining current-file occurrence, including hidden, internal, historical, experimental, generated, test and non-code areas. Use remaining-work.jsonl and preserve every duplicate origin."},
+    {"id": "R05", "work": "Reconcile workspace artifacts and nested sources, separately accessible Replit projects, other discoverable repositories/snapshots and all 631 archive records plus additions. Existing access limits remain precise; no account-wide coverage claim is authorized."},
+    {"id": "R06", "work": "Resolve the 31 unassessed and 27 declared-only catalogue entries against actual inspected source without promoting declarations. Preserve the two approved design-intent dispositions."},
+    {"id": "R07", "work": "Finish per-application components/data/interface/control-flow maps and whole-body lineage/overlap/readiness comparisons, then synchronize ledgers, links, report formats, measured under-1500-word BLUF and verification. Do not publish website changes."}
+  ],
+  "safe_recovery": {
+    "portable_payloads": "Use the downloadable bundle's current/, history/ and cache/ members and archive-manifest.json. The tracked indices point to generated staging paths only as original local locations; do not assume ignored caches transfer through a merge.",
+    "git": "Known-repository source transport worked; account-wide SDK/CLI enumeration did not. Source clone caches are optional, not evidence of currentness. Use exact repository names from current-repository-summary.json.",
+    "drive": "Existing native Drive connection and archive IDs are recorded. Recover exact items only as required; never execute archive code or infer contents from filenames.",
+    "sqlite": "Schema metadata only. Do not copy database contents into the handoff.",
+    "legacy_generators": "Do not run package_review.py blindly; it can restore historical pinned-source assumptions and old resume states. Manual assessment hashes must never be rewritten to match changed source bytes."
+  }
+}

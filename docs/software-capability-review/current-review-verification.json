@@ -1,0 +1,39 @@
+{
+  "verified_at_utc": "2026-11-13T16:39:10.356624+00:00",
+  "checks_passed": [
+    "all five current repository inventories and aggregate status totals",
+    "excluded sidecar archive absent from sparse working tree",
+    "current per-file count, uniqueness and status totals",
+    "export record identity, occurrence preservation, body-shape totals and saved digest agreement",
+    "empty formal bodies explicitly remain manual-review boundaries",
+    "no reviewer contact values in generated export ledger",
+    "workbook identities, all logical/physical segment mappings and recovered-text digest statuses",
+    "current Markdown report strictly below 1500 whitespace-delimited words",
+    "local links in current review documents"
+  ],
+  "repository": "Nash0984/jawnarch",
+  "branch": "main",
+  "files": 5343,
+  "per_file_status_counts": {
+    "content_assessment_pending": 5275,
+    "direct_full_file_context_assessed": 35,
+    "prior_inspection_scope_preserved": 13,
+    "model_assisted_full_content_read_analyst_validation_pending": 1,
+    "structured_payload_content_parsed_semantic_assessment_pending": 16,
+    "workbook_cells_parsed_semantic_assessment_pending": 3
+  },
+  "known_current_repository_files": 11401,
+  "known_current_repository_count": 5,
+  "saved_export_records": 1552,
+  "workbook_sheets": 23,
+  "workbook_data_rows": 94070,
+  "reconstructed_embedded_json_payloads": 389,
+  "reconstructed_yaml_texts_matching_saved_digest": 10599,
+  "report": "report.md",
+  "report_sha256": "73723136ce77e9f2aa0b6ccf0a78e21ac049a3fba8fb3d78674f5baf3881ee84",
+  "report_word_count": 1252,
+  "word_count_method": "whitespace-delimited",
+  "application_code_executed": false,
+  "semantic_or_runtime_validation_claimed": false,
+  "whole_task_complete": false
+}

@@ -2,6 +2,8 @@
 
 ## Bottom line
 
+**Current-review correction:** Review follows current repository branches, not pinned GitHub snapshots. Current default branches of five known in-scope repositories have been fetched and inventoried; complete content and semantic assessment remain unfinished. Earlier findings retain their original evidence limits.
+
 **Your software supports a broader story than tax-time assistance: you connect public policy, program operations, people, and working software.** The portfolio should demonstrate that through real applications and specific engineering decisions. Applied Policy Systems should explain how that combination can help organizations improve public services.
 
 Use JAWN as one integrated flagship, supported by distinct examples from tax preparation and VITA operations, quality-control review, transparent benefit calculations, and predictive work. Do not turn its browser and mobile channels into separate products, or describe every overlapping repository as an unrelated application.
@@ -12,7 +14,7 @@ These are recommendations for your review, not new website claims already publis
 
 **The strongest evidence is your ability to translate complicated public-program work into understandable, traceable workflows.**
 
-- **Policy into calculations:** The standalone SNAP application calculates income tests, deductions and benefits with dated rule sets and explanations for each step. Its 26 calculation tests passed in this review. That demonstrates domain modelling and testing, not proof that every jurisdictional policy is covered.
+- **Policy into calculations:** The standalone SNAP application calculates income tests, deductions and benefits with dated rule sets and explanations for each step. Its 26 calculation tests passed in the earlier review. That demonstrates domain modelling and testing, not proof that every jurisdictional policy is covered.
 - **Tax preparation and administration:** The VITA application contains intake, preparation, tax-document generation, site and volunteer administration, certification checks, consent, signatures, independent quality review, and filing-queue logic. These are substantial examples of operational software, not merely a tax calculator.
 - **Services across programs:** JAWN contains household-based and tax-linked cross-enrollment screening, including energy assistance. The tax-linked pathway checks consent. Source-dependent screening can request manual review rather than fabricate missing policy values.
 - **Applied prediction:** The QC platform contains code for learning readable review rules, testing them against later-period cases, and producing a worklist with a blinded comparison group. JAWN also contains churn prediction, forecasting, and an interpretable administrative-burden index. These are different methods and should be described separately.
@@ -22,13 +24,13 @@ These are recommendations for your review, not new website claims already publis
 
 **JAWN is one software package; its related standalone and historical implementations explain additional work and design choices.**
 
-The current JAWN architecture connects IEE, Portal, and Mobile. It also identifies standalone tax/VITA and QC applications as product candidates with separate boundaries. Those candidates remain valuable engineering examples without being described as established commercial offerings.
+The inspected JAWN architecture connects IEE, Portal, and Mobile. It also identifies standalone tax/VITA and QC applications as product candidates with separate boundaries. Those candidates remain valuable engineering examples without being described as established commercial offerings.
 
 The separate QC platform has its own review, supervisory and director workflow. Its second-look implementation is more specific than a generic “AI risk score”: it records missing inputs, preserves model and code identity, and separates suggestions from human findings.
 
 The standalone SNAP application offers a particularly clear, self-contained calculation example.
 
-The older JAWN repositories retain architectural and policy work. An actual content comparison also confirmed that the QC archive inside `og2` exactly matches all 148 tracked files in `ogqc1`. Both origins are preserved; that exact match is not generalized to the other QC applications.
+The older JAWN repositories retain architectural and policy work. The user excluded `ogqc1` from further review. Its inventory and completed findings remain preserved, including the exact match to the QC archive in `og2`; neither origin is now a route to additional sidecar review. Other `og2` material remains in scope. This exclusion does not imply complete content coverage.
 
 The internal policy-reference, architecture, specification and design tools remain in the detailed record. They show research and engineering support work, but should not be advertised as live public-service products.
 
@@ -67,7 +69,9 @@ The QC platform's newer readiness record documents checks of 16 policy figures, 
 
 The Administrative Churn Index uses hand-set weights. Some failed data queries become numeric defaults, which can distort its score. That limits reliability claims; it does not erase the work represented by the implementation.
 
-The review covers six current software-repository snapshots, all nine JAWN artifacts and the retained archive register. Your confirmation of the prior Drive review is preserved without repeating it. A complete live inventory of all your other development projects was not available. Structural coverage is not a claim that every function was independently tested.
+The historical package covers six repository snapshots and nine JAWN artifacts. The review now follows current branches: 11,401 file occurrences across five known repositories. There are 36 recorded full contextual assessments: 35 in `Nash0984/jawnarch` and one in `Nash0984/JAWNmono1`, alongside preserved earlier bounded findings. Sixteen saved exports contain 1,552 records: 580 formal expressions, 195 expression trees, 776 parameter values and one manual-review placeholder. Parsing them is not proof of correct or active rules. Three workbooks preserve 389 embedded JSON payloads and 10,599 third-party PolicyEngine YAML texts whose reconstructed bytes match their saved digests; these are not automatically Graham-authored rules. The installed PolicyEngine package remains unavailable, with your approved limitation recorded. Your 5,000–10,000 rule-body expectation remains separate from verified counts.
+
+The catalog contains 388 unique entries despite a declaration of 389; the discrepancy remains visible. All 631 Drive archive IDs remain listed, but earlier archive-by-archive findings are unrecovered. Four workspace artifacts are registered. GitHub account-wide enumeration and complete Replit-project coverage remain unavailable; the separate Replit project `jawnarch` is not assumed identical to GitHub. `Nash0984/ogqc1` remains excluded, with 122 files explicitly unreviewed. Two declarations retain design intent without implementation evidence. Full content and semantic coverage are unfinished. No website was changed.
 
 ## Recommended next steps
 
@@ -75,4 +79,4 @@ The review covers six current software-repository snapshots, all nine JAWN artif
 
 Start with the integrated product, tax/VITA workflow, QC review and learned rules, and transparent SNAP calculation. Review missing-data behavior before making predictive-reliability claims. Add other projects when their source is supplied.
 
-The [evidence index](README.md) preserves the complete plan, capability catalogue, source references, directory coverage, version comparisons, earlier findings, verification results and unresolved questions.
+The [evidence index](README.md) and [preservation handoff](handoff/README.md) retain earlier research, file-level records and exact remaining work. At the owner's final direction, further research and recovery searches have stopped; already-retained findings are reused. Database readers and staff-write handlers are traced separately, including retired endpoints; complete UI-to-calculation behavior remains unverified. This finalized handoff does not certify exhaustive coverage or silently remove unfinished requirements.

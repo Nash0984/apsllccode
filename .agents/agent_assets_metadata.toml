@@ -33,14 +33,14 @@ content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.d
 id = "u7-BcHcrtt68_PJAqSNuV"
 uri = "file://docs/software-capability-review/report.html"
 type = "html"
-title = "Software review — findings for both websites"
-description = "Plain-language, bottom-line-first report under 1,500 words."
+title = "Task 36 — Software research report"
+description = "The merged plain-language report for both websites. This is a preserved research handoff, not a completed exhaustive source audit."
 logical_id = "13223d0e-2540-41c0-831b-fbfe9a4e1391"
-content_hash = "sha256:9cc41001bc83102d80162745db6ed6c6be5a07402ecc27f4a3a6c71018aa2c3e"
-size = 9119
-mtime_ms = 1794497664164
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/13223d0e-2540-41c0-831b-fbfe9a4e1391/fbb5b1b9-2b3b-492a-94f2-09fd313ef8e5"
-storage_version_token = "1794497666597827"
+content_hash = "sha256:4699d9c9233e6757ef34f3424d1f4d776e7a78a5825912416f3bce0dcdc20e48"
+size = 11108
+mtime_ms = 1794588476554
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/13223d0e-2540-41c0-831b-fbfe9a4e1391/54031744-82f4-4321-be7c-fba5a317d9ad"
+storage_version_token = "1794588667336112"
 content_type = "text/html"
 
 [[outputs]]
@@ -70,3 +70,17 @@ mtime_ms = 1794583536052
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/b5d2085b-6db7-4e7f-8576-92cd1d718db7/48f4024c-0e27-47e7-bef5-90416c7b6c40"
 storage_version_token = "1794583594353487"
 content_type = "text/html"
+
+[[outputs]]
+id = "gtW294Zx75WcDnUeIsyAz"
+uri = "file://generated-artifacts/software-handoff/software-evidence-handoff.zip"
+type = "unspecified"
+title = "Software research — preserved evidence and handoff"
+description = "Private research packet with the 1,252-word report, retained findings, file-level ledgers, verification, and exact remaining work. Integrity checks passed; the original exhaustive audit is incomplete."
+logical_id = "0367b147-3e02-469c-a10f-7559a2e8818c"
+content_hash = "sha256:36264e7c01faf311fb3ff1e16614f1f12abb04d6870c18c728e5d5fd1a0992be"
+size = 14533679
+mtime_ms = 1794587955772
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/0367b147-3e02-469c-a10f-7559a2e8818c/a2d5a36a-a8e3-4520-b1d0-8a1c20fd2bec"
+storage_version_token = "1794587988431444"
+content_type = "application/octet-stream"

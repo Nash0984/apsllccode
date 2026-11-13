@@ -1,0 +1,211 @@
+{
+  "observed_at_utc": "2026-11-13T13:59:26.889111+00:00",
+  "source_repository": "Nash0984/jawnarch",
+  "source_branch": "main",
+  "scope": "all records in sixteen retained export files; not all rules in the repository",
+  "files": [
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-001.json",
+      "sha256": "710dfe6a252d16a86ce62ce2581f89b92d7279059804771205ff23cdabf99a8d",
+      "bytes": 230138,
+      "records": 100,
+      "body_types": {
+        "smt_expression": 100
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-002.json",
+      "sha256": "d1d3b4c3ee65946fd590db25cffbdb044241d34e39f4d1b34db1c05d983922e8",
+      "bytes": 245509,
+      "records": 100,
+      "body_types": {
+        "smt_expression": 100
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-003.json",
+      "sha256": "78ae78e3815a8b1ff98681ff7f2587d186de9fb2d157f7d984d25d0f76117de8",
+      "bytes": 249921,
+      "records": 100,
+      "body_types": {
+        "smt_expression": 100
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-004.json",
+      "sha256": "390ff0aab45c1171d741b9185b69c6b98277520edb3a648a07b2731578dc5738",
+      "bytes": 226702,
+      "records": 100,
+      "body_types": {
+        "smt_expression": 99,
+        "empty_formal_body": 1
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-005.json",
+      "sha256": "c41d402215b7732e147a5d34c5b50df23384196c909647e7aa3ff263b9e9bed3",
+      "bytes": 227652,
+      "records": 100,
+      "body_types": {
+        "smt_expression": 100
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-006.json",
+      "sha256": "753815a335b82e23e926aea2b587a20cbfc6ef576800fb7aa6a65b52174a96e0",
+      "bytes": 181596,
+      "records": 81,
+      "body_types": {
+        "smt_expression": 81
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-001.json",
+      "sha256": "fea80dae6ac3d71d486828a1e37e7d22f53522575ccc85c4bf04398125e9859a",
+      "bytes": 266776,
+      "records": 100,
+      "body_types": {
+        "expression_tree": 46,
+        "parameter_value": 54
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-002.json",
+      "sha256": "636c2010642bd21f2285a76051be5a68440e078d94a9f9de9b6fc53aa56ad30e",
+      "bytes": 241517,
+      "records": 100,
+      "body_types": {
+        "expression_tree": 29,
+        "parameter_value": 71
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-003.json",
+      "sha256": "96149a54ebaa33278cb4e5a656146dd51ba0098098afd507425124cf95e5ea43",
+      "bytes": 244843,
+      "records": 100,
+      "body_types": {
+        "parameter_value": 78,
+        "expression_tree": 22
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-004.json",
+      "sha256": "9e30775119150f2f11252bceb4c61245e58e5a3cc80f3d6d91de7314c5da7909",
+      "bytes": 255379,
+      "records": 100,
+      "body_types": {
+        "expression_tree": 40,
+        "parameter_value": 60
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-005.json",
+      "sha256": "5c08eeb4dbaeb1b5d2485baae2eaf823de81dff850c028b89d2b7b12df41002f",
+      "bytes": 248962,
+      "records": 100,
+      "body_types": {
+        "parameter_value": 59,
+        "expression_tree": 41
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-006.json",
+      "sha256": "2e0ddbebbfdd1c933ae925fc00682b43be0075fa227e9d75dc0d4c04aa1b7c5c",
+      "bytes": 253005,
+      "records": 100,
+      "body_types": {
+        "parameter_value": 85,
+        "expression_tree": 15
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-007.json",
+      "sha256": "5513b8a8fe7e5ae7c0f127d1b1698c952839628c5d49b4e0a257fc5e58e2e486",
+      "bytes": 249955,
+      "records": 100,
+      "body_types": {
+        "parameter_value": 99,
+        "expression_tree": 1
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-008.json",
+      "sha256": "72cb123c96935117235f0729b21a3221c65982815b5af4fdcc7ee366f461a4f8",
+      "bytes": 243341,
+      "records": 100,
+      "body_types": {
+        "parameter_value": 100
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-009.json",
+      "sha256": "ec6a2120597fe617feb6a4842376fb31208140af994b490fb05221578cada6b2",
+      "bytes": 242182,
+      "records": 100,
+      "body_types": {
+        "parameter_value": 100
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-010.json",
+      "sha256": "db58d3a896cf723a2339070bf52f2d911085eeba420676196eddf26e7117ffaf",
+      "bytes": 170698,
+      "records": 71,
+      "body_types": {
+        "parameter_value": 70,
+        "expression_tree": 1
+      },
+      "body_syntax_errors": 0,
+      "inspection_status": "all structured records and bodies parsed; semantic and runtime review pending"
+    }
+  ],
+  "record_occurrences": 1552,
+  "body_types": {
+    "smt_expression": 580,
+    "empty_formal_body": 1,
+    "expression_tree": 195,
+    "parameter_value": 776
+  },
+  "body_comparison_groups": {
+    "empty_formal_body": 1,
+    "expression_tree": 195,
+    "parameter_value": 245,
+    "smt_expression": 219
+  },
+  "identities_do_not_merge_origins": true,
+  "semantic_assessment_complete": false,
+  "current_runtime_or_approval_status_established": false,
+  "stored_exports_are_not_live_database_queries": true,
+  "privacy": "No reviewer contact values or agency/database row IDs are included."
+}

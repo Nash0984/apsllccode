@@ -1,0 +1,751 @@
+{
+  "repository": "Nash0984/jawnarch",
+  "branch": "main",
+  "workbooks": [
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-policy-rule-inventory.xlsx",
+      "sha256": "4a234c50273c39f32eb76cf645fd6bab2bf9ef99736e9fca631e70049c6ed002",
+      "sheets": [
+        {
+          "name": "Read me",
+          "zip_member": "xl/worksheets/sheet1.xml",
+          "member_sha256": "581dfc99a146802342949a8a6dc67fbeb972f0b01f5b73ae05bfb02ae7cf6355",
+          "data_rows": 33,
+          "cells_decoded": 102,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Item",
+            "Detail",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 33
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Verified findings",
+          "zip_member": "xl/worksheets/sheet2.xml",
+          "member_sha256": "80d549d6b3b86bb9eb1ade0181bee20791d4b63c0be5bd50c628ef53d4701074",
+          "data_rows": 11,
+          "cells_decoded": 72,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "ID",
+            "Claim",
+            "Evidence",
+            "Paths",
+            "Lines",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 11
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Source families",
+          "zip_member": "xl/worksheets/sheet3.xml",
+          "member_sha256": "cb3afd8de57f7d6d9fa8ef3f1983cc1950c2662947acb8d37b9c406d723c7fb6",
+          "data_rows": 36,
+          "cells_decoded": 185,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Family",
+            "Exact path/root",
+            "Representation",
+            "Content",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 36
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Decision evidence",
+          "zip_member": "xl/worksheets/sheet4.xml",
+          "member_sha256": "79483ee5aafe290661d1d23bcaa2764f9b8c9a5bde745e63f8a2cfafbae6bad1",
+          "data_rows": 35,
+          "cells_decoded": 252,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Table/function/type",
+            "What it stores",
+            "Writer/reader",
+            "Source evidence",
+            "Limits",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 35
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Workspace file paths",
+          "zip_member": "xl/worksheets/sheet5.xml",
+          "member_sha256": "5dbe9e392c801741ee8dd8797ed2d0fa8bcb14e4f2db6eacc904f5a5517802b9",
+          "data_rows": 6348,
+          "cells_decoded": 62870,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Product",
+            "Bytes",
+            "Decimal KB",
+            "SHA256",
+            "Format",
+            "Processing",
+            "Marker counts",
+            "Limit",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 6348
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Authored function locations",
+          "zip_member": "xl/worksheets/sheet6.xml",
+          "member_sha256": "3afdd269f7b35139497f7d9307acea9fdc6b41952dab41e5391929581ac407b8",
+          "data_rows": 40798,
+          "cells_decoded": 326392,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Start line",
+            "End line",
+            "Function/method",
+            "Syntax kind",
+            "Parameters",
+            "Declared return",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 40798
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Rule-shaped objects",
+          "zip_member": "xl/worksheets/sheet7.xml",
+          "member_sha256": "03bf953d7a8848efaf9bc0bc52a02cce2aeb2da9e60c17cca5185dff4e1c396c",
+          "data_rows": 2718,
+          "cells_decoded": 21752,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Line/JSON locator",
+            "Representation",
+            "Identifier/expression",
+            "Shape keys/action",
+            "Logic initializer",
+            "Evidence limit",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 2718
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "SQL and ORM declarations",
+          "zip_member": "xl/worksheets/sheet8.xml",
+          "member_sha256": "9993ceae1f65a58eb1b0d0b4303c1ef93563db307e8a2813e53a71e967bc1105",
+          "data_rows": 2232,
+          "cells_decoded": 15631,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Line",
+            "Declaration",
+            "Table/function",
+            "Fields/limit",
+            "Source SHA256",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 2232
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Structured rule payloads",
+          "zip_member": "xl/worksheets/sheet9.xml",
+          "member_sha256": "cddf7bfca39e258bc498c913a3a1e50c28bd18b48b745b3a20b62aa02238c4e7",
+          "data_rows": 391,
+          "cells_decoded": 2744,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Locator",
+            "Representation",
+            "Complete parsed payload",
+            "Source SHA256",
+            "Evidence limit",
+            "segment"
+          ],
+          "embedded_sources": {
+            "status_encoding": "T=complete original text reconstructed and advertised SHA-256 matches; J=complete embedded JSON payload decoded (not original file identity); M=digest mismatch",
+            "record_statuses_in_logical_order": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+            "first_data_physical_row": 2,
+            "split_records": [
+              {
+                "logical_record_index": 376,
+                "first_physical_row": 378,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 382,
+                "first_physical_row": 385,
+                "parts": 2
+              }
+            ],
+            "record_scope": "Every logical record is represented; semantic review remains pending.",
+            "representation_counts": {
+              "Ontology rule / Zen node": 372,
+              "YAML parameter document": 17
+            },
+            "mismatches": [],
+            "logical_records": 389,
+            "status_counts": {
+              "J": 389
+            },
+            "locator_rule": "Logical index is zero-based. Its first Excel row is 2 + index + sum(parts-1 for preceding split_records). Each original path and advertised digest remains in that worksheet row; never replace it with a guessed package path."
+          },
+          "segment_values": {
+            "1/1": 387,
+            "1/2": 2,
+            "2/2": 2
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Duplicate candidates",
+          "zip_member": "xl/worksheets/sheet10.xml",
+          "member_sha256": "f10a1f4304ad87adb86dd5abad87804ee5655f3a689f34d6c5e2466ba512d611",
+          "data_rows": 750,
+          "cells_decoded": 4506,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Comparison",
+            "Digest",
+            "File count",
+            "Exact path",
+            "Limit",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 750
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Compressed corpus coverage",
+          "zip_member": "xl/worksheets/sheet11.xml",
+          "member_sha256": "e6dab97d419f6c5420382e0a1b1ff3a37e02b14fed03c1ab4e5a646211f7d0e1",
+          "data_rows": 5,
+          "cells_decoded": 36,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact archive path",
+            "All parsed records",
+            "Record types",
+            "Matched paths",
+            "Evidence limit",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 5
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Archived matched paths",
+          "zip_member": "xl/worksheets/sheet12.xml",
+          "member_sha256": "8d4843ca59e92411fc9feabffe97d42a41a76f1577c82d50b422aea515f7da08",
+          "data_rows": 5084,
+          "cells_decoded": 25425,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Archive",
+            "Recorded source path",
+            "Match records",
+            "Evidence limit",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 5084
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Workbook source sheets",
+          "zip_member": "xl/worksheets/sheet13.xml",
+          "member_sha256": "1bb1d5ec384850c42293d039a307e1b2ac5ffddb40df96636e799fc55f48a856",
+          "data_rows": 364,
+          "cells_decoded": 2190,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact workbook",
+            "Sheet",
+            "All iterated rows",
+            "Source/metadata",
+            "SHA256",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 364
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Saved rule value snapshots",
+          "zip_member": "xl/worksheets/sheet14.xml",
+          "member_sha256": "30a0e91ac19f337561c7e37f36e4111d1999fb763e8774a850c1a2a258724a08",
+          "data_rows": 1425,
+          "cells_decoded": 9982,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact workbook",
+            "Sheet",
+            "Source row",
+            "Recorded source identity",
+            "Selected non-personal values",
+            "Limit",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 1425
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "PDF text coverage",
+          "zip_member": "xl/worksheets/sheet15.xml",
+          "member_sha256": "7d93fd9c1e8463db26858ccb826d7db5bf3bb7e19755ea8c737eb7401df89616",
+          "data_rows": 10,
+          "cells_decoded": 88,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Pages",
+            "Text characters",
+            "Empty-text pages",
+            "Image references",
+            "Marker counts",
+            "SHA256",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 10
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Excluded roots",
+          "zip_member": "xl/worksheets/sheet16.xml",
+          "member_sha256": "8edae50b2ecd05da0154b378bc6117a5da6ae6225171e24557aa53c207be0379",
+          "data_rows": 33,
+          "cells_decoded": 102,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact root",
+            "Explicit boundary",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 33
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Processing issues",
+          "zip_member": "xl/worksheets/sheet17.xml",
+          "member_sha256": "094cdc018fe1f2b02e4228ceb54cffac3652741c59bac2dbd4f6d975695d4505",
+          "data_rows": 1,
+          "cells_decoded": 8,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Operation",
+            "Unresolved failure",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 1
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        }
+      ],
+      "macros_present_not_executed": false,
+      "external_relationships_not_followed": 0
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/policyengine-us-candidate-corpus.xlsx",
+      "sha256": "764c080253fb12e857300e5c59d8c1315ea65d1716fe184722fbf1d5142ee909",
+      "sheets": [
+        {
+          "name": "Read me",
+          "zip_member": "xl/worksheets/sheet1.xml",
+          "member_sha256": "1054f781cc32fa63aa277b9ab3709677ea1680aa1659d789ec7f7baa7fc3f6c2",
+          "data_rows": 5,
+          "cells_decoded": 18,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Item",
+            "Detail",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 5
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Exact file paths",
+          "zip_member": "xl/worksheets/sheet2.xml",
+          "member_sha256": "dcc258849449e878189fe8e8fea849342151d3db4efc472e458783de2bbf3e5c",
+          "data_rows": 17256,
+          "cells_decoded": 120799,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Bytes",
+            "Decimal KB",
+            "SHA256",
+            "Format",
+            "Processing",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 17256
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Python function locations",
+          "zip_member": "xl/worksheets/sheet3.xml",
+          "member_sha256": "45c7542336ca9766bc48856efdcd8118726a5eeb782121f754afd740ad7d8cab",
+          "data_rows": 5878,
+          "cells_decoded": 35274,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Start line",
+            "End line",
+            "Function",
+            "Parameters",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 5878
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Complete parameter YAML",
+          "zip_member": "xl/worksheets/sheet4.xml",
+          "member_sha256": "8dea83acbf538bba519468cff2ebe77a2d340f472776cbe2d8198adca46fd96e",
+          "data_rows": 5985,
+          "cells_decoded": 35916,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Representation",
+            "Complete original YAML source",
+            "Source SHA256",
+            "Evidence limit",
+            "segment"
+          ],
+          "embedded_sources": {
+            "status_encoding": "T=complete original text reconstructed and advertised SHA-256 matches; J=complete embedded JSON payload decoded (not original file identity); M=digest mismatch",
+            "record_statuses_in_logical_order": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+            "first_data_physical_row": 2,
+            "split_records": [
+              {
+                "logical_record_index": 82,
+                "first_physical_row": 84,
+                "parts": 4
+              },
+              {
+                "logical_record_index": 1077,
+                "first_physical_row": 1082,
+                "parts": 6
+              },
+              {
+                "logical_record_index": 3544,
+                "first_physical_row": 3554,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 3545,
+                "first_physical_row": 3556,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 3549,
+                "first_physical_row": 3561,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4884,
+                "first_physical_row": 4897,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4885,
+                "first_physical_row": 4899,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 5206,
+                "first_physical_row": 5221,
+                "parts": 8
+              },
+              {
+                "logical_record_index": 5240,
+                "first_physical_row": 5262,
+                "parts": 2
+              }
+            ],
+            "record_scope": "Every logical record is represented; semantic review remains pending.",
+            "representation_counts": {
+              "parameter YAML source": 5964
+            },
+            "mismatches": [],
+            "logical_records": 5964,
+            "status_counts": {
+              "T": 5964
+            },
+            "locator_rule": "Logical index is zero-based. Its first Excel row is 2 + index + sum(parts-1 for preceding split_records). Each original path and advertised digest remains in that worksheet row; never replace it with a guessed package path."
+          },
+          "segment_values": {
+            "1/1": 5955,
+            "1/4": 1,
+            "2/4": 1,
+            "3/4": 1,
+            "4/4": 1,
+            "1/6": 1,
+            "2/6": 1,
+            "3/6": 1,
+            "4/6": 1,
+            "5/6": 1,
+            "6/6": 1,
+            "1/2": 6,
+            "2/2": 6,
+            "1/8": 1,
+            "2/8": 1,
+            "3/8": 1,
+            "4/8": 1,
+            "5/8": 1,
+            "6/8": 1,
+            "7/8": 1,
+            "8/8": 1
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        }
+      ],
+      "macros_present_not_executed": false,
+      "external_relationships_not_followed": 0
+    },
+    {
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/policyengine-us-policy-tests.xlsx",
+      "sha256": "534c0cb4e75db8ed475d895bad3b8cfc50808ba5e6b865468eb35943ad35f12a",
+      "sheets": [
+        {
+          "name": "Read me",
+          "zip_member": "xl/worksheets/sheet1.xml",
+          "member_sha256": "b96df39e27d221852329bf94f06c37ec14f743050406b7f2b59e90457dcbe84a",
+          "data_rows": 4,
+          "cells_decoded": 15,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Item",
+            "Detail",
+            "segment"
+          ],
+          "segment_values": {
+            "1/1": 4
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        },
+        {
+          "name": "Complete test and other YAML",
+          "zip_member": "xl/worksheets/sheet2.xml",
+          "member_sha256": "a843f88c3614436ae2f41a50c86a12a601f0f8e431c6ef5eb2df6d2a2c3cc57f",
+          "data_rows": 4668,
+          "cells_decoded": 28014,
+          "formula_cells_not_executed": 0,
+          "headers": [
+            "Exact path",
+            "Representation",
+            "Complete original YAML source",
+            "Source SHA256",
+            "Evidence limit",
+            "segment"
+          ],
+          "embedded_sources": {
+            "status_encoding": "T=complete original text reconstructed and advertised SHA-256 matches; J=complete embedded JSON payload decoded (not original file identity); M=digest mismatch",
+            "record_statuses_in_logical_order": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+            "first_data_physical_row": 2,
+            "split_records": [
+              {
+                "logical_record_index": 0,
+                "first_physical_row": 2,
+                "parts": 3
+              },
+              {
+                "logical_record_index": 1,
+                "first_physical_row": 5,
+                "parts": 4
+              },
+              {
+                "logical_record_index": 917,
+                "first_physical_row": 924,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 1968,
+                "first_physical_row": 1976,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 2272,
+                "first_physical_row": 2281,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 2281,
+                "first_physical_row": 2291,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 2803,
+                "first_physical_row": 2814,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 2853,
+                "first_physical_row": 2865,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 3443,
+                "first_physical_row": 3456,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 3956,
+                "first_physical_row": 3970,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4349,
+                "first_physical_row": 4364,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4356,
+                "first_physical_row": 4372,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4358,
+                "first_physical_row": 4375,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4424,
+                "first_physical_row": 4442,
+                "parts": 6
+              },
+              {
+                "logical_record_index": 4425,
+                "first_physical_row": 4448,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4426,
+                "first_physical_row": 4450,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4427,
+                "first_physical_row": 4452,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4429,
+                "first_physical_row": 4455,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4431,
+                "first_physical_row": 4458,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4448,
+                "first_physical_row": 4476,
+                "parts": 2
+              },
+              {
+                "logical_record_index": 4586,
+                "first_physical_row": 4615,
+                "parts": 3
+              },
+              {
+                "logical_record_index": 4588,
+                "first_physical_row": 4619,
+                "parts": 3
+              },
+              {
+                "logical_record_index": 4591,
+                "first_physical_row": 4624,
+                "parts": 3
+              }
+            ],
+            "record_scope": "Every logical record is represented; semantic review remains pending.",
+            "representation_counts": {
+              "test/other YAML source": 4635
+            },
+            "mismatches": [],
+            "logical_records": 4635,
+            "status_counts": {
+              "T": 4635
+            },
+            "locator_rule": "Logical index is zero-based. Its first Excel row is 2 + index + sum(parts-1 for preceding split_records). Each original path and advertised digest remains in that worksheet row; never replace it with a guessed package path."
+          },
+          "segment_values": {
+            "1/3": 4,
+            "2/3": 4,
+            "3/3": 4,
+            "1/4": 1,
+            "2/4": 1,
+            "3/4": 1,
+            "4/4": 1,
+            "1/1": 4612,
+            "1/2": 17,
+            "2/2": 17,
+            "1/6": 1,
+            "2/6": 1,
+            "3/6": 1,
+            "4/6": 1,
+            "5/6": 1,
+            "6/6": 1
+          },
+          "inspection_status": "all cell values decoded; large-sheet semantic assessment pending"
+        }
+      ],
+      "macros_present_not_executed": false,
+      "external_relationships_not_followed": 0
+    }
+  ],
+  "coverage": "All worksheet cells decoded; content parsing is not a completed semantic review.",
+  "source_not_replaced": "Retained exports do not substitute for the unavailable original PolicyEngine package.",
+  "safety": "No formula, macro, external relationship, package or source module executed."
+}
