@@ -6,6 +6,18 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { mailRequest } from "./budgetHelpers.ts";
 
+async function getWorkerFetcher(runtime: Miniflare, name: string) {
+  // Miniflare 5's ReplaceWorkersTypes currently maps Fetcher to Request.
+  // Keep the workaround local and verify the actual service-binding contract.
+  const worker: unknown = await runtime.getWorker(name);
+  assert.ok(
+    worker !== null && typeof worker === "object" &&
+    "fetch" in worker && typeof worker.fetch === "function",
+    `Worker ${name} must expose fetch`,
+  );
+  return worker as { fetch: typeof import("miniflare").fetch };
+}
+
 test("workerd SQLite: two mailer instances and MAILER callers share allowance across runtime restart", { timeout: 45_000 }, async () => {
   const root = fileURLToPath(new URL("../../../generated-artifacts/", import.meta.url));
   await mkdir(root, { recursive: true });
@@ -70,7 +82,7 @@ test("workerd SQLite: two mailer instances and MAILER callers share allowance ac
   let mf: Miniflare | undefined;
   try {
     mf = createRuntime();
-    const first = await mf.getWorker("pages-a");
+    const first = await getWorkerFetcher(mf, "pages-a");
     // Readiness verifies provisioning but does not spend the budget.
     assert.equal((await first.fetch("https://pages/_budget/ready")).status, 200);
     for (let i = 0; i < 7; i++) {
@@ -79,7 +91,7 @@ test("workerd SQLite: two mailer instances and MAILER callers share allowance ac
     }
     await mf.dispose();
     mf = createRuntime();
-    const callers = await Promise.all([mf.getWorker("pages-a"), mf.getWorker("pages-b")]);
+    const callers = await Promise.all([getWorkerFetcher(mf, "pages-a"), getWorkerFetcher(mf, "pages-b")]);
     const responses = await Promise.all(Array.from({ length: 80 }, async (_, i) => {
       const request = mailRequest(i + 7);
       const headers: Record<string, string> = {};

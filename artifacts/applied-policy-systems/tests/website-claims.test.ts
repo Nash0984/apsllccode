@@ -1,7 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { claimText, getClaim } from '@workspace/website-claims';
+import { claimText, getClaim, validateOutcomeClaimFreshness } from '@workspace/website-claims';
 import { PROOF } from '../src/content/proof.ts';
+
+test('APS source-verified proof outcomes require manual review within the shared window', () => {
+  const id = 'results.sunbucks-enrolled';
+  const claim = { ...getClaim(id), reviewedAt: '2026-11-13' };
+  const claims = { [id]: claim };
+  assert.deepEqual(validateOutcomeClaimFreshness(new Date('2027-11-13T23:59:59Z'), claims), []);
+  assert.match(
+    validateOutcomeClaimFreshness(new Date('2027-11-14T00:00:00Z'), claims)[0],
+    /overdue: results\.sunbucks-enrolled/,
+  );
+  assert.equal(claim.status, 'source_verified');
+  assert.equal(claim.reviewedAt, '2026-11-13');
+});
 
 test('APS proof uses the shared register values and source links', () => {
   assert.equal(PROOF[0].figure, claimText('results.sunbucks-enrolled'));
