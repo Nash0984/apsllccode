@@ -42,9 +42,10 @@ hot-reload; restart the API workflow after backend changes.
   provider bodies or credentials.
 - Do not enable inbound Cloudflare Email Routing: it would replace the
   domain's Google Workspace MX records.
-- Do not deploy, purchase domains, change DNS or production credentials during
-  this migration. Cloudflare's old npm build commands need an owner-controlled
-  update before future builds from the pnpm workspace; see the migration notes.
+- Do not publish, purchase domains, change DNS or production credentials without
+  the user's decision. The owner updated the LLC Pages build command and watch
+  paths for the pnpm workspace; the settings change did not publish a new
+  release. See the migration notes.
 
 ## Checks and setup
 

@@ -62,16 +62,16 @@ The unused database and Express scaffold files remain available, but are not
 substitutes for the original services.
 
 The Wrangler configs, Pages project name, mailer service binding, production
-headers, redirects, secrets, domains and DNS have not changed. Do not publish
-or modify production settings as part of this migration.
+headers, redirects, secrets, domains and DNS remain unchanged. The owner updated
+the `apsllccode` Pages build command to use the pnpm workspace and added the
+current application directory and pnpm lockfile to its build watch paths. This
+settings-only change did not start a build or publish a new release.
 
-**Future Cloudflare builds:** the old documented `npm ci` / `@aps/llc` workspace
-build command is incompatible with the scaffold's pnpm-only installation.
-When the owner chooses to update production builds, use repository-root
-`pnpm install --frozen-lockfile && pnpm run build:llc`; the output remains
-`artifacts/applied-policy-systems/dist` (also reachable as `apps/llc/dist`).
-Include `artifacts/applied-policy-systems/**` and `pnpm-lock.yaml` in build
-watch paths. These are documented requirements, not changes made to Cloudflare.
+The `apsllccode` Pages build runs from `apps/llc` with
+`cd ../.. && pnpm install --frozen-lockfile && pnpm run build:llc`; the output
+remains `artifacts/applied-policy-systems/dist` (also reachable as
+`apps/llc/dist`). Its watch paths retain the existing entries and include
+`artifacts/applied-policy-systems/**` and `pnpm-lock.yaml`.
 
 Production continues to send mail through the Cloudflare `MAILER` binding.
 Do not enable Cloudflare inbound Email Routing: the domain uses Google Workspace
