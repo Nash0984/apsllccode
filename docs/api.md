@@ -30,10 +30,21 @@ Emails a contact form submission to the site owner through the `aps-mailer` Work
 | `email` | valid email, at most 320 characters |
 | `organization` | 1 to 200 characters |
 | `message` | 1 to 10,000 characters |
+| `turnstileToken` | production: fresh Turnstile token, at most 2048 characters |
 
 * **Success:** `{"success": true, "message": "Thank you. Your message was sent."}`
 * **Validation failure:** HTTP 400 with `success: false` and a message asking for every field.
 * **Mail failure:** the mailer's status code, with `success: false` and the owner's email address.
+* **Bot verification:** before MAILER dispatch, server-side Siteverify must accept
+  the token with action `contact` and an exact configured hostname. Missing,
+  invalid, expired or duplicate tokens return `400`; unconfigured/unavailable
+  verification returns `503`. Both provide direct-email guidance. The approved
+  Gmail development gateway omits Cloudflare verification explicitly in code,
+  never through a request-controlled flag.
+* **Public widget configuration:** `GET /api/contact` returns
+  `{"mode":"turnstile","siteKey":"<public key>"}` without secrets, or `503` when
+  unavailable. The development gateway returns `{"mode":"development"}`.
+  Responses are not cached. See `docs/contact-budget-rollout.md` before release.
 
 * **Too many messages:** `429`, `success: false`, a safe retry message and
   `Retry-After` in seconds. The handler allows three valid submissions per client

@@ -4,16 +4,18 @@ import { html, json, parseBody } from "@aps/shared/http";
 import type { PagesContext } from "../../server/env.ts";
 import { CONTACT_LIMITS } from "../../server/contactLimits.ts";
 import { contactThrottled, createContactBudget } from "../../server/contactAbuse.ts";
+import { verifyContact, type ContactVerifier } from "../../server/contactVerification.ts";
 
 const RequestSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(CONTACT_LIMITS.name),
   email: z.string().trim().email("Invalid email format").max(CONTACT_LIMITS.email),
   organization: z.string().trim().min(1, "Organization is required").max(CONTACT_LIMITS.organization),
   message: z.string().trim().min(1, "Message is required").max(CONTACT_LIMITS.message),
+  turnstileToken: z.unknown().optional(),
 });
 
 /** A separate budget per development gateway; one module-level budget at the edge. */
-export function createContactHandler(now: () => number = Date.now) {
+export function createContactHandler(now: () => number = Date.now, verify: ContactVerifier = verifyContact) {
   const reserve = createContactBudget(now);
   return async function handleContact(context: PagesContext): Promise<Response> {
     const { request, env } = context;
@@ -27,6 +29,10 @@ export function createContactHandler(now: () => number = Date.now) {
     // replaces it with the socket address rather than trusting caller headers.
     const retryAfter = reserve(request.headers.get("CF-Connecting-IP")?.trim() || "unknown");
     if (retryAfter !== undefined) return contactThrottled(retryAfter);
+
+    // A rejected or unavailable challenge must never reach MAILER or its worldwide budget.
+    const verification = await verify(env, parsed.data.turnstileToken);
+    if (verification.ok === false) return json({ success: false, message: verification.message }, verification.status);
 
     const result = await sendSiteEmail(env, {
       replyTo: email,
@@ -59,4 +65,15 @@ export function createContactHandler(now: () => number = Date.now) {
 const handleContact = createContactHandler();
 export async function onRequestPost(context: PagesContext): Promise<Response> {
   return handleContact(context);
+}
+
+/** Runtime public configuration keeps the widget and Pages environment paired. */
+export function onRequestGet({ env }: PagesContext): Response {
+  const configured = Boolean(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_HOSTNAMES?.trim());
+  const response = json(configured ? { mode: "turnstile", siteKey: env.TURNSTILE_SITE_KEY } : {
+    mode: "unavailable",
+    message: "Bot verification is unavailable. Please email graham@appliedpolicysystems.com directly.",
+  }, configured ? 200 : 503);
+  response.headers.set("cache-control", "no-store");
+  return response;
 }

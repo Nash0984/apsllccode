@@ -16,7 +16,7 @@ function request(ip?: string, index = 0) {
 test("direct requests without Origin cannot bypass client limits by changing content or forwarded headers", async () => {
   let time = 1000;
   let sends = 0;
-  const handle = createContactHandler(() => time);
+  const handle = createContactHandler(() => time, async () => ({ ok: true }));
   const env = { MAILER: { fetch: async () => { sends++; return Response.json({ ok: true }); } } };
   const submit = (index: number) => {
     const req = request("192.0.2.1", index);
@@ -38,7 +38,7 @@ test("direct requests without Origin cannot bypass client limits by changing con
 });
 
 test("missing client IP shares a conservative budget rather than bypassing it", async () => {
-  const handle = createContactHandler();
+  const handle = createContactHandler(Date.now, async () => ({ ok: true }));
   let sends = 0;
   const env = { MAILER: { fetch: async () => { sends++; return Response.json({ ok: true }); } } };
   for (let i = 0; i < 4; i++) {
@@ -50,7 +50,7 @@ test("missing client IP shares a conservative budget rather than bypassing it", 
 test("aggregate budget bounds a concurrent burst across changing clients and resets at expiry", async () => {
   let time = 1000;
   let sends = 0;
-  const handle = createContactHandler(() => time);
+  const handle = createContactHandler(() => time, async () => ({ ok: true }));
   const env = { MAILER: { fetch: async () => { sends++; return Response.json({ ok: true }); } } };
   const responses = await Promise.all(Array.from({ length: 25 }, (_, i) =>
     handle({ request: request(`192.0.2.${i}`, i), env })));
@@ -62,7 +62,7 @@ test("aggregate budget bounds a concurrent burst across changing clients and res
 
 test("delivery failures consume attempts, return safe errors and are never retried", async () => {
   let sends = 0;
-  const handle = createContactHandler();
+  const handle = createContactHandler(Date.now, async () => ({ ok: true }));
   const env = { MAILER: { fetch: async () => { sends++; throw new Error("private provider details"); } } };
   const original = console.error;
   console.error = () => {};
@@ -78,7 +78,7 @@ test("delivery failures consume attempts, return safe errors and are never retri
 
 test("propagates mail Worker throttling and outages without exposing its response", async () => {
   for (const status of [429, 503]) {
-    const handle = createContactHandler();
+    const handle = createContactHandler(Date.now, async () => ({ ok: true }));
     let sends = 0;
     const binding: Fetcher = { fetch: async () => { sends++; return new Response("private upstream data", { status }); } };
     const response = await handle({ request: request(), env: { MAILER: binding } });
