@@ -11,6 +11,7 @@ function envWith(send: Env["EMAIL"]["send"]): Env {
       idFromName: (name) => name,
       get: () => ({ fetch: async () => Response.json({ allowed: true, retryAfter: 0 }) }),
     },
+    CONTACT_MONITOR: { fetch: async () => new Response(null, { status: 204 }) },
   };
 }
 

@@ -15,6 +15,9 @@ export interface SendEmailBinding {
 
 export interface Env {
   EMAIL: SendEmailBinding;
+  CONTACT_MONITOR?: {
+    fetch(input: string, init?: RequestInit): Promise<Response>;
+  };
   RECIPIENT_BUDGET: RecipientBudgetNamespace;
   /** Explicit, temporary provision-only opt-out. Unknown/missing modes fail closed. */
   RECIPIENT_BUDGET_MODE: "prepare" | "enforce";
@@ -112,7 +115,7 @@ export function parseMailRequest(raw: unknown): MailRequest | string {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: { waitUntil(promise: Promise<unknown>): void }): Promise<Response> {
     const requestId = crypto.randomUUID();
     // Private service-binding probe: validates durable storage without EMAIL.send.
     if (request.method === "GET" && new URL(request.url).pathname === "/_budget/ready") {
@@ -124,6 +127,11 @@ export default {
         return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
       }
     }
+    const report = async (outcome: "sent" | "rate_limited" | "limiter_unavailable" | "delivery_failed") => {
+      const task = reportOutcome(env, outcome);
+      if (ctx) ctx.waitUntil(task);
+      else await task;
+    };
     if (request.method !== "POST") return respond(405, { ok: false, error: "Use POST" }, requestId);
 
     const parsedBody = await readJsonBody(request);
@@ -139,6 +147,7 @@ export default {
 
     if (env.RECIPIENT_BUDGET_MODE !== "prepare" && env.RECIPIENT_BUDGET_MODE !== "enforce") {
       console.error(JSON.stringify({ event: "mailer.budget_misconfigured", requestId }));
+      await report("limiter_unavailable");
       return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
     }
 
@@ -147,11 +156,14 @@ export default {
       // submission content cannot obtain a fresh allowance.
       const decision = await env.CONTACT_SEND_LIMITER.limit({ key: "contact:recipient" });
       if (decision.success !== true) {
+        console.warn(JSON.stringify({ event: "mailer.rate_limited", requestId }));
+        await report("rate_limited");
         return respond(429, { ok: false, error: "Too many messages. Please try again later." }, requestId);
       }
     } catch {
       // No send when the limiter fails; never log provider errors or form data.
       console.error(JSON.stringify({ event: "mailer.limit_unavailable", requestId }));
+      await report("limiter_unavailable");
       return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
     }
 
@@ -159,6 +171,8 @@ export default {
       try {
         const decision = await checkRecipientBudget(env.RECIPIENT_BUDGET);
         if (!decision.allowed) {
+          console.warn(JSON.stringify({ event: "mailer.rate_limited", requestId }));
+          await report("rate_limited");
           return respond(429, { ok: false, error: "Too many messages. Please try again later." },
             requestId, decision.retryAfter);
         }
@@ -166,16 +180,37 @@ export default {
         // Fail closed, including timeouts and ambiguous reservation responses.
         // Never retry/refund: a reservation or email might already have succeeded.
         console.error(JSON.stringify({ event: "mailer.budget_unavailable", requestId }));
+        await report("limiter_unavailable");
         return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
       }
     }
 
     try {
       await env.EMAIL.send({ from: SENDER, to: RECEIVER, ...parsed });
+      console.info(JSON.stringify({ event: "mailer.sent", requestId }));
+      await report("sent");
       return respond(200, { ok: true }, requestId);
     } catch {
       console.error(JSON.stringify({ event: "mailer.send_failed", requestId }));
+      await report("delivery_failed");
       return respond(502, { ok: false, error: "Email delivery failed" }, requestId);
     }
   },
 };
+
+async function reportOutcome(env: Env, outcome: string): Promise<void> {
+  if (!env.CONTACT_MONITOR) {
+    console.error(JSON.stringify({ event: "contact_monitor.unconfigured", source: "mailer" }));
+    return;
+  }
+  try {
+    const response = await env.CONTACT_MONITOR.fetch("https://contact-monitor/outcome", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ outcome }), signal: AbortSignal.timeout(2000),
+    });
+    await response.body?.cancel();
+    if (!response.ok) throw new Error("monitor unavailable");
+  } catch {
+    console.error(JSON.stringify({ event: "contact_monitor.ingest_failed", source: "mailer" }));
+  }
+}
