@@ -3,10 +3,11 @@
 ## Bottom line
 
 The technical checks are now reproducible in the repository, but this is **not
-a blanket production approval**. Remote CI activation, license decisions,
-contact-form abuse protection and current deployment health need separate
-evidence. No application credentials were copied into CI and no release was
-triggered.
+a blanket launch approval**. The project owner confirms that no production
+environment or established release process exists. Remote CI activation,
+license decisions and contact-form edge-limit activation need separate
+evidence. No application credentials were copied into CI and nothing was
+deployed.
 
 ## Verified service facts
 
@@ -19,10 +20,10 @@ triggered.
 - Semaphore organization discovery worked, but project reads returned
   “Semaphore MCP read tools are disabled for this organization.” No existing
   pipeline could be inspected and no duplicate Semaphore project was created.
-- The inspected GitHub commit had a failed Cloudflare Pages build check. This
-  is an observed external result, not a diagnosis of the current deployed site.
-  Its build logs and current production health still need deployment-specific
-  investigation before release.
+- An inspected GitHub commit had a failed Cloudflare Pages build check. This
+  was an observed external result, not evidence of a production site; the
+  project owner confirms no production environment or established release
+  process exists.
 - No Codacy result was present in the inspected latest-commit checks/statuses.
   The existing configuration is retained, but its live integration and continuous
   SAST enforcement are unverified.
@@ -42,7 +43,7 @@ test portability, contact/AI handling and documentation. Findings:
 | LLC lacked real browser smoke coverage | Added all public routes at phone/desktop widths |
 | Stale/overstated quality documentation | Replaced with current scope, executable commands and enforcement limits |
 | No independently runnable source-security lint | Added focused ESLint rules to the local/CI gate, with tests proving unsafe code is rejected |
-| Contact form lacks contact-specific abuse limiting | **Open:** origin validation is not a rate limit; direct anonymous requests can still flood the fixed recipient |
+| Contact form lacks contact-specific abuse limiting | Added per-client and aggregate handler budgets plus a native mail Worker ceiling; local tests and Wrangler dry-run verify the implementation, not deployment or activation |
 
 Boundary clarification after inspecting the running workflow: the API artifact's
 development entrypoint wraps the Pages development harness and approved mail
@@ -57,33 +58,38 @@ Those results do not dismiss the review's logic-level abuse finding.
 
 ## License decisions still required
 
-The current inventory contains 620 packages. Eight package entries require
-review under the conservative policy:
+The current inventory contains 620 packages. Eight package entries had required
+review; their current uses have since been explicitly approved by the project
+owner and recorded in `scripts/license-reviews.json`:
 
 - Three first-party development plugins have missing license metadata.
 - `@img/sharp-libvips-linux-x64` declares LGPL-3.0-or-later.
 - `axe-core`, `lightningcss` and its Linux binary declare MPL-2.0.
 - `caniuse-lite` declares CC-BY-4.0.
 
-Inspect actual license texts, whether code is modified/distributed, and required
-notices. This is a review queue, not a claim that these dependencies must be
-removed. No legal exceptions or approvals were invented. The strict gate is
-expected to remain red until these decisions are resolved.
+The records preserve reported metadata, including unknown values; they do not
+invent SPDX identifiers or claim that package licenses changed. Any change in
+versions, use or distribution needs a fresh review. Per the owner's direction,
+the license review is not a blocking routine validation. Release decisions
+still require the appropriate license review.
 
 ## Operating procedure
 
-1. Run the registered typecheck, test, build, dependency and license validations.
+1. Run the registered typecheck, test, build and dependency validations. Review
+   the non-blocking license inventory separately.
 2. Review fresh security findings and significant security/data changes
    independently. Do not send user submissions or credentials to review tools.
 3. Push the reviewed changes when authorized, then confirm each GitHub job runs
    against that commit. A local result is not remote execution evidence.
 4. Confirm the external source-scanning integration and merge controls available
    to the repository. Do not claim mandatory approval where it cannot be enforced.
-5. Resolve contact abuse protection using an edge-supported control, test it,
-   and verify the deployed binding/rule. Do not silently disable the live form
-   by requiring a binding that has not been provisioned.
-6. Inspect the failed Cloudflare build and verify production separately before
-   making a release decision.
+5. Before any future launch, establish an owner-approved deployment process.
+   The mail Worker's native limiter is declared in its Wrangler config; no
+   additional Pages binding or manually created namespace is needed. Verify
+   deployed bindings only if a deployment is later created; local implementation
+   and dry-run evidence do not prove live activation.
+6. Investigate the failed Cloudflare build before deciding whether to establish
+   a production deployment.
 
 This review does not reopen the separate repository-evidence investigation.
 It also does not require connecting unrelated email, calendar, maps, design or
@@ -105,12 +111,40 @@ AI-observability services to a website quality pipeline.
   override uses the patched version, verified by lint and rule regressions.
 - New direct quality-tool dependencies declare MIT or Apache-2.0 licenses.
   They are development tools, not new application integrations.
-- Six named Replit validations are registered: typecheck, lint, test, build,
-  dependencies and licenses. The strict license command fails as intended on
-  the eight unresolved entries. No unreviewed exceptions were added.
+- Five named Replit validations are registered: typecheck, lint, test, build
+  and dependencies. The license checker passes with the eight recorded owner
+  approvals; CI preserves an informational inventory.
 - Both website previews returned HTTP 200 after workflow restarts, and the
   actual development Pages `/api/health` endpoint returned its healthy response.
 
 The GitHub workflow, scheduled checks, Trivy action and Dependabot configuration
 have not yet been executed remotely from these workspace changes. Local passing
 results must not be reported as a remotely passing or enforced pipeline.
+
+## Contact abuse-control evidence
+
+- The contact handler reserves a budget before each delivery attempt: three valid
+  submissions per client and twenty overall in a sixty-second fixed window.
+  These counters are bounded and synchronous, but are **per isolate**, reset on
+  restart, and are not a distributed or persistent quota.
+- The mail Worker's Wrangler config declares Cloudflare's native rate limiter:
+  twenty delivery attempts per sixty seconds on one fixed recipient key. It
+  counts failures too and rejects before calling the email binding. Cloudflare's
+  limit is approximate and per location, not a strict worldwide cap. It is
+  configured, not confirmed active in a deployed Worker.
+- No new Pages binding is required. Local handler limits and the development
+  Gmail path are available in the current workspace; no production mail Worker
+  or deployed contact path has been verified.
+- Development uses the same handler budget and overwrites caller-supplied IP
+  headers with the socket address. Users behind the development proxy may share
+  its small client allowance; this is deliberately conservative.
+- Regression tests use fake mail providers only. They cover direct requests
+  without Origin, changing form content/IP headers, concurrency, expiry,
+  thresholds, upstream throttling, unavailable limiters and failed deliveries.
+  The existing form displays the returned error and retains input for retry.
+- `wrangler deploy --dry-run` accepted the mail Worker configuration and reported
+  `CONTACT_SEND_LIMITER` as twenty requests per sixty seconds. This validates
+  configuration only; no Worker was deployed and no real email was sent.
+- Cloudflare references:
+  [native rate limits and accuracy](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
+  and [Pages service bindings](https://developers.cloudflare.com/pages/functions/bindings/#service-bindings).

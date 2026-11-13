@@ -35,17 +35,18 @@ hot-reload; restart the API workflow after backend changes.
   Preserve the fixed sender/recipient, account check, no automatic send retries,
   validation, Origin policy and safe failures. Removing the flag disables email;
   valid submissions then report 503, not success.
-- Production uses the unchanged Cloudflare `MAILER` binding to `aps-mailer`.
-  The expected disconnected local binding warning is harmless because the
-  gateway handles development contact POSTs.
+- The source declares the Cloudflare `MAILER` binding to `aps-mailer`, but the
+  owner confirms there is no production environment or established release
+  process. Do not imply that the Worker or a production site is deployed. The
+  local development gateway handles contact POSTs independently.
 - Do not send real test email without approval. Do not log submissions,
   provider bodies or credentials.
 - Do not enable inbound Cloudflare Email Routing: it would replace the
   domain's Google Workspace MX records.
-- Do not publish, purchase domains, change DNS or production credentials without
-  the user's decision. The owner updated the LLC Pages build command and watch
-  paths for the pnpm workspace; the settings change did not publish a new
-  release. See the migration notes.
+- Do not publish, purchase domains, change DNS or create production credentials
+  without the user's decision. The owner updated the LLC Pages build command and
+  watch paths for the pnpm workspace; this did not create a production site or
+  establish a release process. See the migration notes.
 
 ## Checks and setup
 

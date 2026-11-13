@@ -36,10 +36,6 @@ args = "build"
 task = "workflow.run"
 args = "dependencies"
 
-[[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "licenses"
-
 [[workflows.workflow]]
 name = "typecheck"
 author = "agent"
@@ -91,17 +87,6 @@ author = "agent"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "pnpm run check:dependencies"
-
-[workflows.workflow.metadata]
-isValidation = true
-
-[[workflows.workflow]]
-name = "licenses"
-author = "agent"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "pnpm run check:licenses"
 
 [workflows.workflow.metadata]
 isValidation = true

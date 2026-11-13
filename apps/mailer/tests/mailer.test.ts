@@ -3,7 +3,7 @@ import assert from "node:assert";
 import worker, { RECEIVER, SENDER, type Env } from "../src/index.ts";
 
 function envWith(send: Env["EMAIL"]["send"]): Env {
-  return { EMAIL: { send } };
+  return { EMAIL: { send }, CONTACT_SEND_LIMITER: { limit: async () => ({ success: true }) } };
 }
 
 const req = (body: unknown, method = "POST") =>
@@ -12,6 +12,47 @@ const req = (body: unknown, method = "POST") =>
 const valid = { subject: "Hi", html: "<p>Hi</p>", text: "Hi", replyTo: "a@example.gov" };
 
 test("mailer worker", async (t) => {
+  await t.test("enforces a fixed recipient budget before sending, even when reply-to changes", async () => {
+    let sends = 0;
+    let checks = 0;
+    const keys: string[] = [];
+    const env = envWith(async () => { sends++; });
+    env.CONTACT_SEND_LIMITER = { limit: async ({ key }) => {
+      keys.push(key);
+      return { success: ++checks <= 20 };
+    } };
+    const responses = await Promise.all(Array.from({ length: 25 }, (_, i) =>
+      worker.fetch(req({ ...valid, replyTo: `sender${i}@example.org` }), env)));
+    assert.strictEqual(responses.filter((r) => r.status === 200).length, 20);
+    assert.strictEqual(sends, 20);
+    assert.deepStrictEqual([...new Set(keys)], ["contact:recipient"]);
+    for (const response of responses.filter((r) => r.status === 429)) {
+      assert.strictEqual(response.headers.get("retry-after"), "60");
+      assert.strictEqual(response.headers.get("cache-control"), "no-store");
+      assert.strictEqual((await response.json()).ok, false);
+    }
+  });
+
+  await t.test("fails safely without sending when the limiter is missing or throws", async () => {
+    const originalError = console.error;
+    const logs: string[] = [];
+    console.error = (entry) => { logs.push(String(entry)); };
+    try {
+      for (const limiter of [undefined, { limit: async () => { throw new Error("private limiter failure"); } }]) {
+        const env = envWith(async () => assert.fail("must not send"));
+        // Exercise a misconfigured runtime despite the compile-time contract.
+        Object.assign(env, { CONTACT_SEND_LIMITER: limiter });
+        const response = await worker.fetch(req(valid), env);
+        assert.strictEqual(response.status, 503);
+        assert.strictEqual((await response.json()).error, "Email service temporarily unavailable");
+      }
+      assert.ok(logs.every((entry) => entry.includes("mailer.limit_unavailable")));
+      assert.ok(logs.every((entry) => !entry.includes("private limiter failure")));
+    } finally {
+      console.error = originalError;
+    }
+  });
+
   await t.test("sends to the fixed receiver from the fixed sender", async () => {
     const sent: unknown[] = [];
     const res = await worker.fetch(req(valid), envWith(async (m) => { sent.push(m); }));

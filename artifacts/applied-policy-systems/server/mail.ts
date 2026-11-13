@@ -22,6 +22,8 @@ export async function sendSiteEmail(env: Env, message: SiteEmail): Promise<Email
       body: JSON.stringify(message),
     });
     if (response.ok) return { ok: true };
+    if (response.status === 429) return { ok: false, status: 429, error: "Email rate limit exceeded" };
+    if (response.status === 503) return { ok: false, status: 503, error: "Email service unavailable" };
     console.error(JSON.stringify({ event: "mailer_failed", status: response.status }));
   } catch {
     console.error(JSON.stringify({ event: "mailer_unreachable" }));

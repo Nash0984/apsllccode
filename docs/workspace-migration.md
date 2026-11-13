@@ -52,7 +52,7 @@ It uses pnpm's incremental, versioned dependency store rather than wiping
 `node_modules` or rejecting dependency updates while previews are active.
 Workflow reconciliation follows installation; failures must not be ignored.
 
-## Explicit scaffold differences and production compatibility
+## Explicit scaffold differences and Cloudflare configuration
 
 The automatic migration scripts did not detect the nested Cloudflare layout.
 The app has no application database, so no database schema push was performed.
@@ -61,8 +61,8 @@ generated hooks or Express rewrites would alter this runtime unnecessarily.
 The unused database and Express scaffold files remain available, but are not
 substitutes for the original services.
 
-The Wrangler configs, Pages project name, mailer service binding, production
-headers, redirects, secrets, domains and DNS remain unchanged. The owner updated
+The Wrangler configs, Pages project name, mailer service binding, headers,
+redirects, secrets, domains and DNS remain unchanged. The owner updated
 the `apsllccode` Pages build command to use the pnpm workspace and added the
 current application directory and pnpm lockfile to its build watch paths. This
 settings-only change did not start a build or publish a new release.
@@ -73,7 +73,10 @@ remains `artifacts/applied-policy-systems/dist` (also reachable as
 `apps/llc/dist`). Its watch paths retain the existing entries and include
 `artifacts/applied-policy-systems/**` and `pnpm-lock.yaml`.
 
-Production continues to send mail through the Cloudflare `MAILER` binding.
+The Cloudflare configuration declares a `MAILER` service binding for the contact
+Worker. The owner confirms there is no production environment or established
+release process; the configuration is not evidence that this Worker or a
+production site is deployed.
 Do not enable Cloudflare inbound Email Routing: the domain uses Google Workspace
 MX records. Replit's generic static publish target is not a replacement for
 Cloudflare Pages Functions and the mail Worker.
