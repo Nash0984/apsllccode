@@ -22,8 +22,17 @@ Legacy `@aps/*` names are retained for these packages to preserve consumers.
 
 ## Commands
 
-Use Node 24 and pnpm 10.26.1 with `pnpm install --frozen-lockfile` at the
-repository root. These are the supported versions in the root manifest and CI.
+Use Node 26 and pnpm 10.26.1 with `pnpm install --frozen-lockfile` at the
+repository root. The root `.nvmrc`, both Pages app roots, CI, and both Cloudflare
+Pages projects select major 26, accepting later Node 26 patch releases. Full CI
+has passed on the official Node 26.13.1 runtime; a subsequent hosted Pages build
+has not been verified.
+
+**Deferred Replit runtime setup:** the Replit module still provides Node 24,
+despite the Node 26 application requirement. Its managed package index rejected
+the Node 26 package. At the owner's request, finish and verify the runtime setup
+after migrating away from Replit, or have another coding agent (Gemini or Claude)
+apply it. Do not treat the current Replit runtime as aligned with CI and Pages.
 
 - `pnpm run lint`: LLC/mailer checks, portfolio type checks and security lint.
 - `pnpm test`: application, browser, gateway and repository-tooling regressions.
@@ -81,7 +90,8 @@ A later read-only reconciliation confirmed successful Cloudflare website
 deployments and automatic deployment on watched pushes. This supersedes the
 earlier absence-of-hosting assumption, not the requirement for an owner-approved
 release process. See [current verification](repository-verification.md) for
-the observed Node/runtime mismatch and remote CI blocker.
+the historical runtime observations and remote CI blocker. The Node 26 target
+and deferred Replit exception above supersede the earlier Node 24 target.
 Do not enable Cloudflare inbound Email Routing: the domain uses Google Workspace
 MX records. Replit's generic static publish target is not a replacement for
 Cloudflare Pages Functions and the mail Worker.
