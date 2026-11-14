@@ -172,6 +172,34 @@ Exact reviewed PR heads, in number order:
 `63d88e9ee0c86c655b1a2d21921f3a6b3b07a8c6`,
 `0736ae0292051305e35a66eaa04b7ac546a6b749`.
 
+### CI replacement access check — November 14, 2026
+
+The five action-update proposals above would update GitHub Actions, not replace
+it. If replacing the blocked hosted CI service is approved, **Semaphore is the
+recommended candidate**, using the existing connection rather than adding
+another provider.
+
+- GitHub's repository API confirms this access route has `admin`, `maintain`,
+  `push`, `pull` and `triage` permission on `Nash0984/apsllccode`. The separately
+  authorized GitHub integration was also attached to this environment.
+- Semaphore's connected API now answers project listing with HTTP 200. The
+  complete single-page response lists `income-verification-screens`,
+  `qc_platform` and `jawnarch`, but no `apsllccode` project. This supersedes the
+  earlier observation that Semaphore project reads were disabled; it does not
+  prove project-creation permission or available execution credits.
+- Official [connection](https://docs.semaphore.io/using-semaphore/connect-github)
+  and [project](https://docs.semaphore.io/using-semaphore/projects) documentation
+  confirms GitHub repository integration, pull-request/push triggers and reported
+  status checks. The Semaphore GitHub App must have access to this repository;
+  any missing installation grant remains to be verified during setup.
+- A replacement must preserve Node 26, the existing tests/lint/builds,
+  dependency audit, license inventory and security scanning. Verify its results
+  on the exact reviewed commit before changing required checks or retiring the
+  old workflow. Merely posting a successful status would not establish this.
+- No Semaphore project, pipeline, paid capacity, GitHub branch rule or release
+  configuration was changed. Provider migration remains a separate approval
+  from the previous proposal to update five GitHub Actions.
+
 ## Bottom line — historical inspection below
 
 **The merged local workspace is healthy; publishing remains no-go until the
