@@ -2,15 +2,16 @@
 
 ## Current status
 
-The [repository verification record](repository-verification.md) supersedes the
-historical observations below. The latest reconciliation passed 289 tests, full
-type checks, lint, application builds, dependency/license checks and three
-security scanners. The eight exact-version license decisions are recorded and
-recognized. GitHub's remote jobs were created but could not start because of an
-account billing/spending restriction; this is not a demonstrated test failure.
-Cloudflare reports successful website deployments, but its configured Node 26
-does not match the repository's supported Node 24. Local verification is not a
-blanket release approval.
+The [repository verification record](repository-verification.md) is the
+authoritative current status; the observations and counts below are historical.
+The repository now targets Node 26. The owner approved Semaphore as the
+replacement for GitHub Actions and separately authorized disabling the
+non-operational Actions quality workflow. That workflow is now disabled, not
+deleted. Semaphore project creation, YAML validation and artifact-retention
+configuration succeeded through the connected API. Actual execution and any
+remaining activation limits must be checked in the verification record; setup
+success alone is not proof that CI works. Local verification is not a blanket
+release approval.
 
 ## Historical review record
 
