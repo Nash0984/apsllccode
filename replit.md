@@ -13,6 +13,8 @@ Read the root `AGENTS.md` for portable project instructions and `.agents/memory/
 - Node 26 and pnpm 10.26.1; install with `pnpm install --frozen-lockfile`.
   The base editor module provides Node 24; managed workflows use
   `bash scripts/with-node-runtime.sh` to select the official Node 26 runtime.
+  New ordinary Shells activate it automatically through `.config/bashrc`;
+  reopen older shells. Agent/workflow contexts retain the explicit launcher.
   On a fresh environment run `bash scripts/setup-node-runtime.sh`; see
   `docs/workspace-migration.md`. Do not remove the launcher just because the
   base module supplies pnpm: its absolute shebang also selects the older Node.

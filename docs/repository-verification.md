@@ -51,7 +51,9 @@ directory. No application dependency or lockfile was added or replaced.
 All four managed development services now run under Node 26.13.1, verified
 from their actual running executables. The validation workflows also select
 the agreed runtime. The platform's base Node-24 module remains for its tools;
-bare editor-shell commands need the documented launcher or an activated shell.
+new ordinary interactive shells now activate Node 26 automatically through the
+project startup hook. A fresh shell verified both Node and pnpm under Node 26.
+Agent/noninteractive entrypoints retain the explicit launcher.
 The launcher runs pnpm itself under Node 26, including nested pnpm calls.
 
 Fresh verification on Node 26 passed the full `pnpm run ci` sequence:
