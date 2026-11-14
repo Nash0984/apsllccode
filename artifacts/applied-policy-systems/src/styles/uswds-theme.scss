@@ -1,6 +1,7 @@
 // Applied Policy Systems theme on the U.S. Web Design System.
 // Colors and fonts are set through USWDS theme settings, so every component
-// keeps its tested contrast and states. See https://designsystem.digital.gov/documentation/settings/
+// uses USWDS tokens and states; custom combinations still need contrast and interaction checks.
+// See https://designsystem.digital.gov/documentation/settings/
 // Brand: deep teal (cyan family) with a warm gold accent. Type: Merriweather headings, Public Sans body.
 @use "uswds-core" with (
   $theme-font-path: "@uswds-dist/fonts",
@@ -36,7 +37,8 @@
 
 @forward "uswds";
 
-// Touch targets: buttons, text inputs and selects are at least 44px tall (WCAG 2.2, 2.5.5 target size).
+// Aim for 44px-high controls (WCAG 2.2 SC 2.5.5, enhanced/AAA).
+// The AA target-size criterion is SC 2.5.8; height alone does not establish conformance.
 // USWDS 3 draws them at about 40px.
 .usa-button {
   min-height: 2.75rem;

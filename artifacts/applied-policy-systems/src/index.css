@@ -94,6 +94,7 @@
   --aps-teal-dark: #0b4778;
   --aps-ink: #112f4e;
   --aps-gold: #ffbe2e;
+  --aps-gold-light: #ffe396; /* USWDS gold-10v, for small text on dark backgrounds. */
   --aps-mist: #e7f6f8;
 }
 
@@ -105,6 +106,11 @@
   gap: 0.75rem;
   color: var(--aps-ink);
   text-decoration: none;
+}
+
+/* Preserve the USWDS header layout while supplying a DOM container for the mobile focus trap. */
+.site-navigation {
+  display: contents;
 }
 
 .site-brand:hover {
@@ -140,6 +146,10 @@
 
 .site-eyebrow--dark {
   color: var(--aps-teal);
+}
+
+.site-hero .site-eyebrow {
+  color: var(--aps-gold-light);
 }
 
 .site-hero {
