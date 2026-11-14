@@ -200,7 +200,8 @@ Completed service changes:
 - Committed the pipeline, isolated CI tool bootstraps and current quality
   documentation locally, and pushed only `ci/semaphore-quality`. This branch
   includes the current unpublished local application work so the hosted checks
-  assess the actual current code. Production `main` was not pushed or merged.
+  assess the actual current code. Production `main` was not pushed or merged
+  during this initial test-branch phase; the later CI-only merge is below.
 
 **Verified result: all three blocks passed**, with native GitHub success statuses
 on tested commit `2b820a012d7b62ef4df9b61ece17c798011a447d`:
@@ -255,11 +256,35 @@ pointing to the previous commits. These are skipped records, not publications.
 The Cloudflare-specific `[CF-Pages-Skip]` marker was retained; Semaphore received
 the main push and started its own workflow normally.
 
-The main workflow is
+The first main workflow is
 [available here](https://jawn.semaphoreci.com/workflows/b173c98f-39d3-4316-a2c7-06fa9e8bbd5b?pipeline_id=f305a2f6-52a5-40f6-9488-e28991519195).
-Its final result and weekly activation must be recorded before closeout.
-The weekly task is prepared for Mondays at 09:23 UTC with `scheduled: false`;
-enable its schedule only after the main run passes. GitHub's protection
+Dependencies and scanning passed, but workspace quality correctly failed on a
+mobile-menu assertion. The test read `aria-expanded` after the new route heading
+rendered but before React's route effect closed the menu and transferred focus.
+This was not ignored or resolved by rerunning an unchanged failing test.
+
+[The corrective test-only pull request](https://github.com/Nash0984/apsllccode/pull/49)
+retained every assertion and added a bounded wait for the actual menu/focus
+outcome, not a sleep or whole-test retry. It also removed the hardcoded Replit
+Chromium path. Tests use Playwright's managed browser or standard explicit
+browser environment overrides. No Replit package, SDK, runtime API, application
+code, package manifest or lockfile was introduced or changed.
+
+All eight focused browser tests passed locally, and all six native Semaphore
+push/PR statuses passed for candidate
+`6b312c1e97e36d40436f63648276291a55f44a3a` before it was merged as
+`64913f35047bede1c26b4a4409d8a24d564df33e`. Its automatic main run is
+[available here](https://jawn.semaphoreci.com/workflows/5cb2f229-f8c3-49e9-8681-45f36c730131?pipeline_id=d3e15dc2-f77c-42e6-aad9-761cdf0807f9).
+All three main-branch native statuses passed: workspace quality,
+dependency/license checks, and vulnerability/secret/configuration scanning.
+Cloudflare also marked this corrective merge `is_skipped: true` for both sites;
+both canonical live deployments remained unchanged.
+
+After that successful main run, the existing weekly task was enabled for
+Mondays at 09:23 UTC. A fresh provider read confirmed `scheduled: true`,
+`status: ACTIVE`, branch `main` and pipeline `.semaphore/semaphore.yml`.
+This establishes the schedule configuration, not a claim that a future
+scheduled run has already executed. GitHub's protection
 and ruleset APIs return a plan restriction
 for this private repository, despite administrator access. No merge enforcement,
 billing change, repository-visibility change or production release is claimed.
