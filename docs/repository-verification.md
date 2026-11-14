@@ -1,5 +1,65 @@
 # Repository verification
 
+## Current preparation update — November 14, 2026
+
+**Release remains no-go.** Git review/preparation, current-LTS alignment and
+incremental verification are owner-approved. A push is not approved: pushing
+the deployment-linked branch can publish changes. Canvas reconciliation is
+deferred; no snapshot has been refreshed or represented as current.
+
+This update supplements, rather than replaces, the dated inspection below.
+
+### Verified in this preparation pass
+
+- Local `main` is 30 commits ahead of the freshly inspected GitHub `main`
+  (`4a9ebc74ea218d103539171f61c0e99eacc17db6`); no push was made.
+  The outgoing comparison contains 123 changed files, including application,
+  mailer, CI, runtime and evidence/review changes—not documentation alone.
+  These counts describe the snapshot before this update, not future checkpoints.
+- `git fsck --full --no-dangling` and the outgoing `git diff --check` passed.
+  No merge, history rewrite, cleanup deletion or dependency installation occurred.
+- The existing runtime check passed on Node 24.22.1. **This verifies the current
+  Node-24 configuration, not the approved Node-26 target.**
+- `pnpm run check:dependencies` reported no known vulnerabilities.
+  `pnpm run check:licenses` examined 621 installed packages, including eight
+  previously owner-reviewed exceptions; none required new review.
+  The outgoing dependency lockfile is unchanged.
+
+### Runtime alignment is blocked, not completed
+
+The approved target is the current suitable LTS, Node 26, accepting supported
+patch updates rather than freezing an exact patch release. The root engine
+range, version files and guard still select Node 24. Do not make the newer-LTS
+guidance agree with 24 merely to conceal this discrepancy.
+
+Replit's managed module catalog currently offers Node through major 24.
+An installation attempt for the documented `nodejs_26` system dependency failed:
+the package is absent from the managed index. Independently, Nix evaluation
+reported that the configured `stable-26_05` channel path is missing and the
+fallback package set has no `nodejs_26` attribute. Consequently, the documented
+Nix suggestion has **not** been demonstrated to work in this environment.
+
+No runtime or guard was changed, preserving the running previews. Choosing a
+different provisioning approach or temporarily retaining an older target
+requires explaining this constraint to the owner first. No fresh Node-26
+compatibility suite was run; neither dependency metadata nor historical results
+establishes present Node-26 compatibility.
+
+### Release implications still requiring resolution
+
+The outgoing Pages contact handler now requires the mailer's shared challenge
+claim endpoint before dispatch. Releasing Pages before the matching mailer can
+make valid contact submissions fail closed with `503`. The mailer must be
+provisioned, deployed and privately verified in the order documented in
+[contact-budget-rollout.md](contact-budget-rollout.md), under separate release
+authorization. No real test email or provider mutation occurred in this pass.
+
+Before requesting push authorization, finish the outgoing-change review and
+applicable checks on the resolved runtime, verify current hosting prerequisites,
+and present the exact release impact. Earlier statements about hosted settings,
+remote CI blockers or live delivery below remain historical until freshly
+verified; they are not newly certified by this update.
+
 ## Bottom line
 
 **The merged local workspace is healthy; publishing remains no-go until the
