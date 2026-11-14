@@ -172,7 +172,49 @@ Exact reviewed PR heads, in number order:
 `63d88e9ee0c86c655b1a2d21921f3a6b3b07a8c6`,
 `0736ae0292051305e35a66eaa04b7ac546a6b749`.
 
-### CI replacement access check — November 14, 2026
+### Approved Semaphore migration — November 14, 2026
+
+The owner approved replacing GitHub Actions with Semaphore and then explicitly
+authorized disabling Actions even before the replacement passed. The repository
+`Engineering quality` workflow (`416865712`) is now `disabled_manually`;
+configuration and historical runs are preserved. Dynamic Copilot and Dependabot
+workflows were not disabled.
+
+Completed service changes:
+
+- Created the private Semaphore project `apsllccode`
+  (`ceb0089b-6c3a-445a-802c-0c24af7a3333`) through the existing API connection,
+  using its GitHub App integration. Enabled branch, PR and forked-PR triggers,
+  with no application secrets or fork secret allow-list.
+- Enabled native block-level status reporting and a two-week job-artifact
+  retention rule. Semaphore accepted the pipeline YAML through its validator.
+- Changed only preview branch filtering on Cloudflare projects `apsllccode` and
+  `grahamoneill`: allow all other branches, exclude `ci/semaphore-quality`.
+  Both retain production branch `main` and production deployments enabled.
+- Committed the pipeline, isolated CI tool bootstraps and current quality
+  documentation locally, and pushed only `ci/semaphore-quality`. This branch
+  includes the current unpublished local application work so the hosted checks
+  assess the actual current code. Production `main` was not pushed or merged.
+
+The first real workflow proved that GitHub webhook delivery and native status
+reporting work, but its jobs could not start on legacy E1 machines. Semaphore's
+current machine documentation identifies F1/R1 as the recommended generations;
+the pipeline now uses `f1-standard-2` with Ubuntu 24.04. The follow-up workflow
+started against `0b6850f2d83c0d926c0e7e827e5f993a17a19082`.
+Its final outcome must be recorded below before calling the replacement proven.
+
+Main-branch activation and weekly scheduling remain separate from test-branch
+verification: the new pipeline files must reach `main` through the authorized
+release process. GitHub's protection and ruleset APIs return a plan restriction
+for this private repository, despite administrator access. No merge enforcement,
+billing change, repository-visibility change or production release is claimed.
+
+Service rollback, if directed: re-enable Actions workflow `416865712`; restore
+the two Pages projects' preview setting to `all` and remove the added branch
+exclusion; disable Semaphore triggers. Do not delete unrelated projects, history
+or artifacts.
+
+### CI replacement access check — before approval, November 14, 2026
 
 The five action-update proposals above would update GitHub Actions, not replace
 it. If replacing the blocked hosted CI service is approved, **Semaphore is the
