@@ -1,0 +1,276 @@
+{
+  "schema_kind": "direct_source_content_review_session",
+  "repository": "Nash0984/jawnarch",
+  "branch": "main",
+  "observed_head_for_traceability_only": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+  "source_root": "generated-artifacts/repository-review/jawnarch",
+  "source_url_prefix": "https://github.com/Nash0984/jawnarch/blob/main/",
+  "preceding_assessment": "qc-submission-intake-persistence.json",
+  "inspection_status": "direct_full_file_context_assessed",
+  "ledger_reconciliation_pending": true,
+  "method": "Complete direct reads connect previously assessed HTTP intake and ingestion callers to actual CSV normalization, adapter selection, evaluation dispatch, parameter selection, staff governance UI and mounted admin routes, tenant model governance, remote transport boundaries and the shared SNAP tree interpreter. The entire 3394-line evaluator, including its retired commented implementation, was read; two truncated read ranges were explicitly recovered. No source application, source test, migration or SQL statement was executed; no real case records or credentials were read. This assesses software behavior and does not duplicate the other agent's rule-body inventory.",
+  "model_assistance": {
+    "role": "Rejected navigation aid, not assessment evidence",
+    "input": "Complete numbered qcEvaluator.ts with no truncation",
+    "disposition": "The response omitted requested coverage spans, confused retired code with active execution and overstated hash immutability. It was not accepted or credited. Complete direct source reading and the implementation-context findings below replace it; no unvalidated model conclusion is used."
+  },
+  "files": [
+    {
+      "id": "QC3-EVALUATOR",
+      "path": "artifacts/jawn-quality-control/source/api/qcEvaluator.ts",
+      "sha256": "0a61be5810f7ab068969bbed5501df68b16745f1c999fec50c6b9c4873068818",
+      "start_line": 1,
+      "end_line": 3394,
+      "finding": "Actual current path is procedural program-specific checks plus a separately attached imported SNAP tree advisory, not a Z3 invocation. Lines 279-2327 retain a large block-commented handwritten jurisdiction tree and walker; lines 2350-2452 retain the retired proxy feature builder. These are historical implementations, not current execution. Active SNAP checks gross/net thresholds and selected ABAWD evidence; TANF and Medicaid checks are narrower documentation checks. LIHEAP throws an explicit missing-standard error. WIC checks income and nutrition metadata. SSI uses household size >=2 as its couple proxy and does not mark absent asset metadata unknown. CCDF missing licensing/activity evidence, SEBT missing participation/verification evidence, EITC missing Form 8867 and VITA missing PTIN evidence can enter satisfied or applied branches rather than establish affirmative verification. Section8 checks utility allowance and presence, not age/validity, of HQS date. PHL checks selected income/determination evidence; residency information is not independent residency verification. Risk is critical-count*35 + warning-count*12, capped at 100; status derives from those counts. Hand-built violation/satisfied strings produce SAT/UNSAT/UNKNOWN labels under solver='rule-engine'. Audit hash is an ordinary digest of selected result fields, not immutable storage or a signature. Predicted error rate is risk/100 with fixed 0.88 confidence, not established calibrated performance. Production entry normalizes program/state for model authorization only, then passes the original input into exact-uppercase dispatch. Threshold loading is outside its evaluator catch. Missing threshold objects/recognized evaluator parameter errors produce an explicit unknown/manual-review result, but threshold-loader or model-authorization exceptions propagate."
+    },
+    {
+      "id": "QC3-CSV",
+      "path": "artifacts/jawn-quality-control/source/adapters/CsvBatchAdapter.ts",
+      "sha256": "a409ad467f96b31bc1fe2564431c1b42d3e8330d6731b9930ef4020e884a0f8e",
+      "start_line": 1,
+      "end_line": 317,
+      "finding": "Implements inline/file CSV parsing and configurable field maps/defaults/transforms. HTTP caller rejects file paths even though adapter also offers a file-stream method. Parser supports quoted cells and escaped quotes on one physical line, not quoted multiline CSV; it does not enforce balanced quotes or equal row widths. Canonical headers are a mapping fallback. Missing program can default to configured program or SNAP before normalization; missing income becomes zero, numeric coercion is not comprehensive required-field validation, and Boolean('false') is true unless an explicit transform converts it. testConnection checks configured map entries, not file content or successful ingestion. Non-case-addressable fetch methods return null/empty data. Crucially normalized metadata.originalRow retains parsed source field values. rawPayload:{} in the caller does NOT mean source row fields were discarded; exact original CSV bytes are a different retention question."
+    },
+    {
+      "id": "QC3-ADAPTER-REGISTRY",
+      "path": "artifacts/jawn-quality-control/source/adapters/adapterRegistry.ts",
+      "sha256": "c00ba8dbebb7a51cfa56bf6660b26658bd9e3ef99de35f8f12185d76cd61eb9e",
+      "start_line": 1,
+      "end_line": 262,
+      "finding": "Registers JawnNative, GenericRest and CSV constructors; actual remote adapter implementations remain separate assessment dependencies. Tenant-scoped database hydration replaces only that tenant's cached configurations/instances, ignores unsupported adapter types and selects active configurations. Resolver requires a registered configuration; detectAdapter chooses the first matching cached tenant configuration without an explicit priority, and the loading query has no ordering. Registry invalidation/removal/reset are implemented. Single/multiple-case ingestion explicitly hydrates configurations; previously assessed inline CSV ingestion does not and can construct its own default CSV adapter after resolution failure. Therefore the registry's no-default intent is not a universal statement about all ingestion paths."
+    },
+    {
+      "id": "QC3-STORAGE-SCHEMA",
+      "path": "artifacts/jawn-quality-control/source/infrastructure/qcPlatform.schema.ts",
+      "sha256": "2212e9d5c4e963055196487638ca00c1b1409bb8f7d7e8dc2dc1d63fb0ac9144",
+      "start_line": 1,
+      "end_line": 358,
+      "finding": "Defines separate adapter configuration, intake batch/record, ordinary result, tenant key, aggregate submission audit and model revision/approval/lifecycle relations. Batch uniqueness is tenant+idempotency key; records hold normalized case and evaluation JSON, while ordinary submission retrieval uses qc_results. Adapter auth is a JSON field declaration, not evidence of encryption or a vault. API key storage declares only a hash/prefix, scopes, expiry and revocation. Model streams retain event sequence, coordinate/revision identities and evidence digests. ORM definitions do not prove actual installed SQL types, RLS predicates, grants, append-only enforcement or data. The batch-record reference is declared varchar against a uuid batch ID in this source schema; reconcile with actual migrations rather than infer deployed database failure."
+    },
+    {
+      "id": "QC3-PARAMETERS",
+      "path": "artifacts/jawn-quality-control/source/ml/qcThresholds.loader.ts",
+      "sha256": "736a993c551e274d56436dddc66b815e8122969ba043e357c11a7be6de822be3",
+      "start_line": 1,
+      "end_line": 444,
+      "finding": "Contains two distinct parameter paths. QC-owned SQL lookup uses exact jurisdiction/program/key/date, non-superseded owner-approved rows and required provenance, detects overlapping applicable rows, returns null for absence and throws QcPolicyReadError for read/integrity failures. Jurisdiction is uppercased; program is passed through, including literal lowercase tanf/vita convenience calls. Program coverage is deliberately string-valued, not restricted to an enum or convenience getters. Calendar dates reject overflow and cents/percentage readers validate numeric representation. The legacy evaluator's complete threshold-set loader instead uses shared federal policy-parameter functions for SNAP/WIC/SSI, explicitly US-scoped SNAP/WIC inputs and household sizes 1-8; it does not call the QC SQL lookup to assemble that set. Optional as-of exists here, but production evaluator calls without the case date, tenant or jurisdiction. Shared getter failures can throw before a null result and occur outside the caller's evaluator catch. Exact seed/rule bodies and shared parameter-provider internals remain separate source assessments."
+    },
+    {
+      "id": "QC3-MODEL-GOVERNANCE",
+      "path": "artifacts/jawn-quality-control/source/services/qcModelConfig.service.ts",
+      "sha256": "e6cc45d9deceb28e3e9b0707f5f8cb136064e24cbe4f30e2f23eba61e51a20ac",
+      "start_line": 1,
+      "end_line": 581,
+      "finding": "Execution gate resolves registered model identity, then requires tenant/jurisdiction lifecycle activation or rollback, matching revision and latest matching-digest approval. Lookup failures explicitly return unavailable, not approved defaults. Configuration creation, approval/revocation, listing, activation/deactivation and rollback are implemented with tenant database context and selected advisory transaction locks. Approval checks version/digest and configuration ownership; revocation rejects a stale approval identity. Rollback requires a recorded prior lifecycle entry. Automated calibration mutation throws. List output is assembled separately and is not equivalent to runtime identity checks. getConfig returns static calibration constants; unavailable configurations carry defaults but available=false. Deterministic evaluateCaseWithCurrentParameters uses this service as a gate only: it does not consume returned configurable weights/amplifier/risk threshold in its fixed-count risk calculation. Approval evidence digests/references are stored and compared, not independently validated as empirical results by this module. Append-only method design is not proof of database-enforced immutability."
+    },
+    {
+      "id": "QC3-MODEL-IDENTITY",
+      "path": "artifacts/jawn-quality-control/source/ml/modelIdentityRegistry.ts",
+      "sha256": "d0ab54a2eec2b1c020734f291ba0ba2bb01501e46f601bbea00543d82aef0077",
+      "start_line": 1,
+      "end_line": 79,
+      "finding": "Static product-local version/digest registry distinguishes executable source identity from trained binary weights. SNAP names a cross-product source bundle including QC, IEE and the shared kernel; other entries name predictor source paths. Lookup trims/uppercases program. This file returns declared digests; it does not itself recalculate current bytes or demonstrate every named source bundle still matches its declared digest. Those identity verification/build checks and predictor bodies remain to be reconciled before claiming enforced automatic change detection or empirical model validity."
+    },
+    {
+      "id": "QC4-NATIVE-ADAPTER",
+      "path": "artifacts/jawn-quality-control/source/adapters/JawnNativeAdapter.ts",
+      "sha256": "cb8b0a9a6416d11465e618df80af846ff1d4117513f8ecc3119d9e7e4351ba46",
+      "start_line": 1,
+      "end_line": 130,
+      "finding": "Actual native adapter delegates case, household, income, issuance, worker, outcome, source-feature and history projections to the versioned IEE case-data contract using its tenant, not shared application tables. Constructor configuration is retained but not used to select transport; deployment-level contract configuration controls it. Connection test performs the analytics probe and reports unavailable on failure. Presence of implemented projections is not evidence that deployment credentials, provider publication or real agency connectivity are available."
+    },
+    {
+      "id": "QC4-REST-ADAPTER",
+      "path": "artifacts/jawn-quality-control/source/adapters/GenericRestAdapter.ts",
+      "sha256": "8a3364d0916c1b1c021e6ace1a4bcc55e68c9fa3928cc926011341037fcb8a18",
+      "start_line": 1,
+      "end_line": 353,
+      "finding": "Implements bearer/basic/custom-header/no-auth partner GETs with field maps/defaults/transforms, supplementary household/income/issuance/worker requests and program normalization. Each request checks the configured base URL and rejects redirects; unlike native contract transport this adapter sets no abort timeout. Case IDs are interpolated without URL encoding. Subresource failures are converted to empty arrays/null; missing income can consequently become gross zero rather than an explicit unavailable case. Most remote structures are cast, not comprehensively runtime-validated; numeric/cents transforms and optional-field truthiness can erase missing/zero distinctions. Missing program defaults to SNAP. Gross income sums income-record amounts without frequency conversion here. Connection test's ok means object-shaped health response; sample fetch is best effort and field-map validity is separate. This is a configured connector implementation, not proof of actual partner/agency access."
+    },
+    {
+      "id": "QC4-GOVERNANCE-UI",
+      "path": "artifacts/jawn-quality-control/source/pages/ModelGovernancePage.tsx",
+      "sha256": "8f66ffc4b8f545fc194b5878493090bcd3ef5ad1324e2dd0ff72d77d1f7f8fcf",
+      "start_line": 1,
+      "end_line": 674,
+      "finding": "Mounted page lists/filter revisions, current-approved configurations and full approval history; supervisor role controls creation, approval and revocation buttons. Forms implement pending/error feedback, reasons, digest syntax checks and query invalidation. Creation UI fixes program to SNAP, whereas API schemas/service support additional registered programs. SNAP approval uses shared static identity constants. Critical wiring difference: 'Approve and activate' sends only POST /api/admin/model-approvals; it never calls model-activations. Its mounted handler records approval only. No separate activation/rollback/deactivation control is implemented on this page. Thus an approval can succeed while a previously inactive model remains unavailable. 'Currently serving live traffic' and 'immutable' labels are UI declarations, not measured traffic or database enforcement."
+    },
+    {
+      "id": "QC4-ADMIN-ROUTES",
+      "path": "artifacts/jawn-quality-control/source/routes/admin.routes.ts",
+      "sha256": "9dd30c12dcf10789d76a21f9c784016f5c7bd5d6b9a1d26e5b8a17eb29bd6ccb",
+      "start_line": 1,
+      "end_line": 1362,
+      "finding": "Mounted server router implements guarded model revision/list/approval/revocation plus distinct activation/deactivation/rollback endpoints; context derives tenant/reviewer from authenticated QC principal, not body-supplied identity. Also implements tenant-filtered CMS CRUD/test/health, key issuance/list/revocation, aggregate audit pagination and policy-authority hold queue. CMS write-through updates adapter cache, drops stored auth when base URL changes without replacement auth, omits auth from ordinary list/get and stores supplied auth JSON directly. Connection test separately returns live ok, structural overallValid and mapping validity; overallValid does not include liveTest.ok. Empty adapter health list is healthy, not proof of a working integration. Key issuance requires allowlisted nonadministrative scopes and bounded future expiry; raw key is returned once, stored hash thereafter, revocation updates active/revokedAt. Audit query is tenant-filtered and parameterized; decimal page values are floored despite integer wording. Hold queue filters SNAP pending_review plus unavailable reason and returns selected identifiers/diagnostics, not household facts; total is page row count, not an independent full count. These methods do not by themselves prove installed grants, source-provider availability or test outcomes."
+    },
+    {
+      "id": "QC4-NATIVE-CONTRACT",
+      "path": "artifacts/jawn-quality-control/source/integrations/jawnApiCaseContract.ts",
+      "sha256": "6f7456f66d8f2f9a3a7917903754eeb213d21514445ce00c6f43efaef9a294f7",
+      "start_line": 1,
+      "end_line": 481,
+      "finding": "Implements explicit contract readiness and tenant-bound POST transport with 1-30 second configured timeout/default 8 seconds, shared approval predicate, exact contract version/scope/provenance, declared readiness and deployment-bound tenant. Missing authorization/readiness, wrong tenant, envelope/selected projection validation failure and timeout produce structured unavailable error, not shared-DB/empty fallback. Probe actually calls a side-effect-free analytics operation when configured. Outcomes/history/features/issuances have selected Zod validation, but general case/household/income/worker bodies are not comprehensively validated here; only issuance projection explicitly compares returned case IDs against requested case ID. Feature probabilities are finite, not range-calibrated by this schema. Native base URL is trusted deployment configuration, not the tenant-configured generic URL policy. Legacy requireJawnApiCaseContract always throws and is not a successful transport call. Provider route and shared domain-contract definitions remain separate dependencies; no endpoint or credential was exercised."
+    },
+    {
+      "id": "QC4-OUTBOUND-POLICY",
+      "path": "artifacts/jawn-quality-control/source/adapters/outboundUrlPolicy.ts",
+      "sha256": "1e38c4ca10e908fcadac846ebf08eec4de5efea2d1efadef2a9697fef37fa687",
+      "start_line": 1,
+      "end_line": 160,
+      "finding": "Actual tenant CMS policy requires HTTPS, rejects userinfo/query/fragment and localhost, optionally restricts exact hosts and blocks listed IPv4/IPv6 special ranges. Each request checks all resolved DNS addresses before fetch. IPv4/IPv6 BlockLists are separate to avoid mapped-address false matches. DNS is resolved again by fetch and is not pinned to the checked address; retain the documented time-of-check/connect limitation and do not claim that hostname allowlisting alone proves a permitted host cannot rebind. No network lookup was run in this review."
+    },
+    {
+      "id": "QC4-PORTABLE-IDENTITY",
+      "path": "artifacts/jawn-quality-control/source/ml/snapModelIdentity.ts",
+      "sha256": "874d7f66b23ce11ce4276e17a66125684ffb46a6ec6ce7282b00f16ff3ec0713",
+      "start_line": 1,
+      "end_line": 17,
+      "finding": "Exports SNAP version/digest and enumerated implementation files directly from the registry; throws if manifest paths are absent. It does not hash files at runtime. Header's focused-test statement is a test lead, not an executed or inspected test in this assessment."
+    },
+    {
+      "id": "QC4-GOVERNANCE-SCHEMAS",
+      "path": "artifacts/jawn-quality-control/source/services/modelGovernance.schemas.ts",
+      "sha256": "d9b3032d0b9626a1789a7f9ec01f9f9be13b869f3b8fc0cb8fdc13dd4d2a91e3",
+      "start_line": 1,
+      "end_line": 84,
+      "finding": "Actual HTTP schemas trim/uppercase registered supported program and jurisdiction, constrain reasons/version lengths and finite positive weights summing to one, risk threshold strictly between zero/one, positive sample counts and lowercase 64-hex digests. Approval additionally matches registered executable version/digest. Strict objects reject extra identity fields. Configuration/activation IDs are bounded strings here, not UUID syntax validation; downstream database may reject invalid IDs. Schema validates evidence-reference presence and digest format, not underlying evaluation contents. Configuration endpoint is broader than SNAP-only creation UI."
+    },
+    {
+      "id": "QC4-CONNECTION-VALIDATION",
+      "path": "artifacts/jawn-quality-control/source/services/validation.service.ts",
+      "sha256": "3ad4def9cf2d2d5ada77f6d302517061633bac5d66af495865f784dcdc8f5a72",
+      "start_line": 1,
+      "end_line": 234,
+      "finding": "Implements mapping/default presence diagnostics, optional-field warnings, sample preview and static generic REST URL/auth/default-program checks. Required map fields are case/program/jurisdiction/household size, not substantive numeric ranges or evidence validity. Missing mapped payload values produce warnings, not validation errors; preview does not apply actual adapter transforms and defaults program to SNAP. Config checks cover bearer/basic required values but do not fully validate custom API-key auth or every runtime-cast config field. Mapping diagnostics exposed by test endpoint are not an enforced full validation pass on every ingested case."
+    },
+    {
+      "id": "QC4-ADAPTER-TYPES",
+      "path": "artifacts/jawn-quality-control/source/adapters/adapterTypes.ts",
+      "sha256": "c3985625a22ef18c08c62018746bf7ee3469f66c72c3a4a9efde861f359f0c11",
+      "start_line": 1,
+      "end_line": 261,
+      "finding": "Defines normalized case/person/income/issuance/worker/outcome/history/source-feature contracts, optional program-specific evidence, config/auth/mapping and optional history/features/outcomes adapter methods. Monetary fields are nominally cents but static types do not enforce integer units or conversion of weekly/annual records to monthly. Mapping comment describes CMS-to-normalized direction while actual consumers index normalized key to CMS field. Normalized feature type lacks explicit source-feature field present in the separately validated native projection; consumers and provider must be assessed at actual shapes, not inferred from header claims that raw CMS never reaches processing."
+    },
+    {
+      "id": "QC4-SHARED-CASE-CONTRACT",
+      "path": "lib/domain-contracts/source/caseDataContract.ts",
+      "sha256": "b917c2ab386bd38f0617b9520f4930388c259762fd3cf211439fe984badda2a4",
+      "start_line": 1,
+      "end_line": 81,
+      "finding": "Shared runtime Zod definitions require literal case-read version/provenance/scope in headers and version/provenance plus explicit data property in response envelope. Operations are bounded; tenant ID is trimmed/bounded and input/data bodies remain generic for operation-specific validation. Current provider-supported version list contains only this version. Comments define staged provider-first version changes, not evidence another version exists. Corroborates that the QC client checks actual envelope literals, not merely a named parser."
+    },
+    {
+      "id": "QC4-CONTRACT-AUTHORITY",
+      "path": "lib/domain-contracts/source/crossProductContractAvailability.ts",
+      "sha256": "5bc955c97c839410f422efdc8505ba87a04403a512be7087ec75fa6b7442ac50",
+      "start_line": 1,
+      "end_line": 78,
+      "finding": "Current code registry explicitly marks IEE-to-QC case-read, IEE-to-QC RAC/Z3 read and IEE-to-Mobile assignment projection discovered_unapproved. Approval predicate requires approved status, provider permission and consumer role. Therefore native QC contract readiness fails at the code-reviewed approval gate in this observed revision, even if deployment URL/token/readiness settings are supplied. The case transport and projection implementation remain real source, but are currently disabled by governance; do not present them as an authorized live integration. This is an explicit implementation disposition, not an unresolved missing-source gap or authorization to change the registry."
+    },
+    {
+      "id": "QC4-GOVERNANCE-UI-TEST",
+      "path": "artifacts/jawn-quality-control/source/pages/ModelGovernancePage.test.tsx",
+      "sha256": "0b2de31e70cf44da6e9d21f9dc3c66a1316092a703dd081f1da8ae74f11825fd",
+      "start_line": 1,
+      "end_line": 309,
+      "finding": "Inspected, not executed. Mocked API and supervisor identity cover list/filter/error, creation/reset, exact approval payload, revocation and mutation-error rendering. Approval test expects only /model-approvals and mocked success; it does not drive activation or prove the model becomes executable. It therefore does not close the source-observed approve-versus-activate wiring gap. No actual authentication, server, database or deployed traffic is exercised by these mocked tests."
+    },
+    {
+      "id": "QC4-GOVERNANCE-ROUTE-TEST",
+      "path": "artifacts/jawn-quality-control/tests/unit/adminModelGovernance.routes.test.ts",
+      "sha256": "b6143cbd89a571b86486f2aff9fe76b53edf43df3df82c9a1050619b22dc3704",
+      "start_line": 1,
+      "end_line": 347,
+      "finding": "Inspected, not executed. Supertest harness imports actual admin router but mocks identity/tenant guards, governance service, database/key generation and expiry resolution. Assertions cover normalized configuration/filters, authenticated subject propagation, approval/revocation payloads, stale digest and invalid weights/scope rejection, list/empty/error responses and key creator attribution. Mocked list states do not test actual lifecycle/latest-event SQL; mocked allow guards do not establish AAL3 or tenant rejection; no activation call is tested. These are bounded request-contract tests, not full operator-to-runtime acceptance."
+    },
+    {
+      "id": "QC4-IEE-PROVIDER",
+      "path": "artifacts/jawn-iee/source/api/routes/caseDataContract.routes.ts",
+      "sha256": "d310c1930bf8ee64c5dd0a73d80da7bf93dee4f86e220ee0b8a64785922eff8d",
+      "start_line": 1,
+      "end_line": 1030,
+      "finding": "Complete provider implements versioned read endpoint, scoped machine-key middleware, shared approval/header/request checks and authenticated-tenant equality. Current unapproved registry prevents entry to data reads. Conditional on approval, tenant-scoped nondeleted case lookup feeds household/income/worker/issuance/identity projections, determination outcomes, merged/sorted history and SNAP feature projection. Some child sources rely on the already-scoped case/household ID rather than their own tenant column; household-member query permits legacy null tenant. Persisted issuance records reject mismatched case/tenant and require positive amount plus dates; missing issuance evidence is not fabricated as zero. Fallback case values require positive benefit and effective periods. SNAP projection separates explicit source-native features from derived legacy features, rejects ratio unit mode, and preserves FNS elements only when finite/code-shaped. Monetary aliases are not universally converted here; storage-unit context needs separate schema assessment. The analytics probe is not a special metadata-only branch: without an identifier it can read the newest scoped case and its related records. This is implemented source, not an exercised or currently authorized live integration. Partial parent inspection corroborated mount at app.ts line 202 before browser session middleware; app.ts itself was read only through line 265 and receives no whole-file assessment credit."
+    },
+    {
+      "id": "QC3-SHARED-EXPORTS",
+      "path": "lib/snap-qc-model/source/index.ts",
+      "sha256": "701621d185df74ec63f84c99cb81658385fddea53f8c0a05175d215326e32703",
+      "start_line": 1,
+      "end_line": 28,
+      "finding": "Package entry exports actual shared evaluator, feature projection, display conversion, metadata and raw imported tree data. QC evaluator imports this workspace package, so shared interpreter behavior is actually connected, not merely a similarly named standalone implementation."
+    },
+    {
+      "id": "QC3-SHARED-KERNEL",
+      "path": "lib/snap-qc-model/source/model.ts",
+      "sha256": "79757df3d792408419e4566226aa0ddd734d0c7bd39ff5a6a2c0dd2a4d4f8e49",
+      "start_line": 1,
+      "end_line": 290,
+      "finding": "Active interpreter imports source-tree JSON, exposes its metadata and jurisdiction keys, normalizes supported source-native features, dispatches jurisdiction case-insensitively and walks explicit lt/gte/eq splits. Numeric comparisons require finite numbers; categorical comparisons trim/lowercase string/boolean values. Unsupported jurisdiction, missing required feature or invalid comparison value returns unavailable with partial path and reason, rather than a fabricated leaf. Success returns leaf mean error dollars, case count, ID/path and source metadata. Feature projection intentionally ignores legacy utility-category data, accepts explicit utilities_dollars and lets explicit source features override legacy mapped fields. Display conversion recursively reuses the same imported tree. No solver, fitting, probability calibration, source-PDF verification or runtime JSON structure validator is implemented here. Imported JSON definitions remain separately uncredited; reading the interpreter is not reviewing each tree body."
+    },
+    {
+      "id": "QC3-SHARED-TYPES",
+      "path": "lib/snap-qc-model/source/types.ts",
+      "sha256": "e0eb1b26eba816bda56765c3f8b00a9365dcb4abc4847a6341ca2189d4009933",
+      "start_line": 1,
+      "end_line": 113,
+      "finding": "Defines source-native features, numeric/categorical splits, recursive trees, mean-dollar leaf outputs, explicit available/unavailable results and display-tree interfaces. FY2017-2023 and nearest-whole-dollar are the represented model period/output precision, not current benefit values or an assertion of current predictive accuracy. Static types are not runtime payload validation."
+    },
+    {
+      "id": "QC3-SHARED-PACKAGE",
+      "path": "lib/snap-qc-model/package.json",
+      "sha256": "cc9b7a6f99a6bd939e95ce0b7e462d1b24139e487d7a179c14281f7d9e8f5a69",
+      "start_line": 1,
+      "end_line": 9,
+      "finding": "Private ES-module workspace package exports source/index.ts directly, corroborating the QC import-to-interpreter connection; package version alone does not establish model provenance or production deployment."
+    },
+    {
+      "id": "QC3-OWNER-SOURCE-APPROVAL",
+      "path": "lib/snap-qc-model/governance/owner-source-approval.json",
+      "sha256": "685738ad211f4132d885dc53682b456fdb5680cf2b3d7ac6a243b6077cb5469d",
+      "start_line": 1,
+      "end_line": 113,
+      "finding": "Retained owner-decision record approves human-attended SNAP source-tree advisory, expressly not automatic eligibility action. It identifies source revision, jurisdiction list and distinct IEE/QC source digests, preserves a superseded digest decision and separates tenant activation from owner source approval. It explicitly does not certify predictive performance or approve customer/agency deployment, and excludes the QC platform rule corpus. Its claims about prior boundary tests are retained provenance, not tests executed in this review or proof that all data definitions have now been inspected."
+    }
+  ],
+  "contextual_conclusions": [
+    {
+      "finding": "A real staff governance page does not complete activation through its advertised button.",
+      "evidence": ["QC4-GOVERNANCE-UI:183-309,394-674", "QC4-ADMIN-ROUTES:94-249", "QC3-MODEL-GOVERNANCE:282-342,510-559", "QC4-GOVERNANCE-UI-TEST:173-231", "QC4-GOVERNANCE-ROUTE-TEST:1-347"],
+      "meaning": "Existing full-context App assessment mounts ModelGovernancePage at /admin/model-governance; retained server assessment mounts adminRouter at /api/admin. Page's approval mutation reaches the correct mounted handler, but it records only approval; activation is a distinct implemented endpoint not called by this UI. Inspected mocked tests assert approval payloads, not actual activation. This is an implemented-but-incomplete end-to-end operator flow, not a missing source or permission to modify the application."
+    },
+    {
+      "finding": "Connector implementations preserve product boundaries but have different completeness guarantees.",
+      "evidence": ["QC4-NATIVE-ADAPTER:1-130", "QC4-NATIVE-CONTRACT:192-237,282-472", "QC4-SHARED-CASE-CONTRACT:1-81", "QC4-CONTRACT-AUTHORITY:32-78", "QC4-REST-ADAPTER:67-167,170-307", "QC4-OUTBOUND-POLICY:1-160"],
+      "meaning": "Native IEE reads implement versioned/tenant-bound HTTP with timeout and selected schema validation, but current shared authority is discovered_unapproved, so readiness fails before a request regardless of deployment settings. Generic REST uses tenant-configured, outbound-checked endpoints and partial mapping, but supplementary failures may become empty evidence. Neither implementation establishes live access, agency adoption or full provider correctness. Preserve both implementations rather than call either a mere placeholder, present the native boundary as currently enabled or claim equivalent validation."
+    },
+    {
+      "finding": "Lowercase program acceptance can bypass actual program checks.",
+      "evidence": ["QC2-ROUTER:132-161,197-215", "QC3-EVALUATOR:3104-3306,3313-3394", "QC3-MODEL-GOVERNANCE:238-256"],
+      "meaning": "Direct submit checks uppercase membership but retains the original program code. Model authorization uses the normalized code; actual evaluateCase dispatch uses the original exact-uppercase code with no default. Conditional on active model configuration and successful threshold loading, lowercase/mixed-case input can produce no program checks, verified status and zero risk with an UNKNOWN proof. This is a traced source defect, not an executed test or a new source-access blocker."
+    },
+    {
+      "finding": "Distinct QC outputs must not be collapsed into one verified prediction.",
+      "evidence": ["QC3-EVALUATOR:2337-2453,3104-3394", "QC3-SHARED-KERNEL:1-290", "QC2-TYPES:1-155"],
+      "meaning": "Procedural rule score, hand-built proof labels and imported SNAP mean-error-dollar advisory have separate semantics. Missing tree features can make the advisory unavailable without downgrading an otherwise verified procedural result. Fixed 0.88 rule-score confidence is not shared-tree empirical accuracy. Source health prose does not prove Z3 was invoked here."
+    },
+    {
+      "finding": "Governance is wired, but configuration presence is not implementation completeness.",
+      "evidence": ["QC3-EVALUATOR:3313-3394", "QC3-MODEL-GOVERNANCE:170-256,264-342,478-578", "QC3-MODEL-IDENTITY:1-79", "QC3-OWNER-SOURCE-APPROVAL:1-113"],
+      "meaning": "Production evaluation requires tenant-specific approved activation of registered identity. That gate does not make narrow documentation checks full program eligibility engines, apply configurable weights to the fixed procedural score, prove identity hashes freshly recomputed, or establish legal/empirical correctness. Owner source approval and tenant activation are separate permissions."
+    },
+    {
+      "finding": "Parameter context differs from the loader's general capability.",
+      "evidence": ["QC3-PARAMETERS:78-148,292-308,347-444", "QC3-EVALUATOR:3313-3394"],
+      "meaning": "Exact-jurisdiction/date QC SQL readers coexist with shared federal convenience getters. Current production legacy evaluation assembles US-scoped federal SNAP/WIC/SSI values for today's default date rather than forwarding each case's jurisdiction/determination date into that assembly. Do not infer historical/jurisdiction-complete evaluation from optional loader arguments or database seed existence."
+    },
+    {
+      "finding": "CSV retention and fallback now have actual adapter evidence.",
+      "evidence": ["QC3-CSV:1-317", "QC3-ADAPTER-REGISTRY:1-262", "QC2-INGESTION:237-305", "QC2-ROUTER:469-537"],
+      "meaning": "Clarifies, without rewriting prior hashes, the earlier caller-only observation: raw:{} coexists with original parsed row fields inside normalized.metadata.originalRow. Missing program may default to SNAP, and inline CSV may use an unhydrated/default adapter. Exact original bytes are not the same as parsed original fields. These behaviors are implementation facts, not proof of successful live ingestion."
+    }
+  ],
+  "next_dependencies": [
+    {"path":"lib/snap-qc-model/source/snapQcSourceTrees.json","status":"not newly credited","purpose":"Separate definition-body assessment/identity reconciliation, coordinated with the other agent rather than duplicating its inventory."}
+  ],
+  "remaining_scope": "Owner explicitly stopped further assessment and requested immediate closeout. No automatic continuation is authorized. QC prediction services, connection-management UI, CAP/reporting, remaining IEE parent/auth/schema context, installed SQL enforcement and other source/archive/catalogue obligations remain unassessed where not previously credited. Completed here are core intake-to-evaluation, staff model-governance, adapter transport and provider-source assessments, not the full QC application or original exhaustive task. Pending session overlays remain authoritative at their recorded inspection scope and are not silently promoted into consolidated coverage totals."
+}

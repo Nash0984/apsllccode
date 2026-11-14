@@ -174,6 +174,15 @@
       "finding": "A separate legacy-source normalization imports federal and jurisdiction rule arrays, retains missing dates/authority as null, and reports duplicate IDs, missing citations, dates and approved authority. It does not persist or publish rules."
     },
     {
+      "id": "LIVE-FORMAL-RAC-READER",
+      "path": "artifacts/jawn-iee/source/engine/policy/rules/formalRules.service.ts",
+      "sha256": "be6cb1bfe7893c1eaabd735cb9903b8ca800f62d86d326e12c16fa764c81f48b",
+      "start_line": 1,
+      "end_line": 236,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "The runtime service filters and reads approved, effective formal rules from jawn_iee.rac_rules; it does not import the legacy formal arrays. The separate RAC Z3 reader also loads approved rows from rac_rules. No current row or database content was queried."
+    },
+    {
       "id": "LIVE-PROGRAM-REFERENCES",
       "path": "artifacts/jawn-iee/source/api/db/authority/benefitProgramReferences.ts",
       "sha256": "1059f2a7f0a609aa12c1c4ff542b121c29a95d4cea312e00fa796932bdb9ae99",
@@ -218,6 +227,15 @@
       "ledger_status": "model_assisted_full_content_read_analyst_validation_pending",
       "inspection_status": "entire file supplied for model-assisted analysis with contacts redacted; direct reviewing-agent validation pending",
       "finding": "The complete 224,344-byte source was supplied for contextual model analysis, not executed. The resulting declaration/rule-family notes are preserved as leads in assessments/seed-formal-model-review.json. They are not counted as a completed direct contextual assessment or a verified rule total."
+    },
+    {
+      "id": "LIVE-BENEFIT-PARAMETERS-PAGE",
+      "path": "artifacts/jawn-benefits-portal/source/pages/admin/BenefitParameters.tsx",
+      "sha256": "ce85af223c2d7cea72518f5af771401d51b1f9377c53865c983c390b2072a31f",
+      "start_line": 1,
+      "end_line": 4813,
+      "inspection_status": "model-assisted full-content read with analyst validation of component structure, API routes, UI/API mismatches, role guards and source mounting; not executed",
+      "finding": "The role-protected staff page composes eight parameter tabs and five additional status/threshold panels, reads and mutates benefit and policy data through React Query, and has no delete controls. Current API sources deliberately return 410 for the page's Medicaid and SNAP income-limit create/update calls; other page controls map to separately assessed parameter, FPL, Summer EBT, EITC, and SNAP-option handlers. Browser/API mount and role middleware are traced in source, but no runtime request, live row, complete calculation propagation, or legal correctness is established. Full details and exact route line spans are in assessments/benefit-parameters-page-review.json."
     },
     {
       "id": "LIVE-GROUP-D-REEXPORT",

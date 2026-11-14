@@ -23,7 +23,7 @@ EXTERNAL = [
     ".local/tasks/software-work-drive-source-index.md",
     "docs/portfolio-software-design-record.md",
     ".agents/memory/MEMORY.md", ".agents/memory/jawn-portfolio-evidence.md",
-    ".agents/memory/rule-body-inventory.md", ".agents/memory/integration-access.md",
+    ".agents/memory/integration-access.md",
     ".agents/memory/source-review-freshness.md", ".agents/memory/evidence-generation.md",
 ]
 HISTORY_PATHS = [

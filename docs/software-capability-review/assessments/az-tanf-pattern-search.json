@@ -1,0 +1,142 @@
+{
+  "review_date": "2026-11-13",
+  "purpose": "Record a broad, case-insensitive mechanical search for Arizona TANF identifiers, code values, and predicate names. This search does not count as rule-body assessment.",
+  "case_insensitive": true,
+  "match_count_method": "ripgrep --count-matches; each textual occurrence is counted, including repeats in generated inventories, documents, and workbook-cell exports.",
+  "per_repository_pair_order": ["files_with_matches", "textual_occurrences"],
+  "scope": {
+    "repositories": [
+      {
+        "repository": "Nash0984/jawnarch",
+        "branch": "main",
+        "observed_head": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "tracked_file_occurrences": 5343,
+        "search_copy": "generated-artifacts/repository-review/jawnarch",
+        "nonexcluded_file_candidates": 5324
+      },
+      {
+        "repository": "Nash0984/qc_platform",
+        "branch": "main",
+        "observed_head": "d605b31cdedf801409908c7721b84c933fe98e2f",
+        "tracked_file_occurrences": 1142,
+        "search_copy": "generated-artifacts/repository-review/qc_platform-full",
+        "nonexcluded_file_candidates": 1141
+      },
+      {
+        "repository": "Nash0984/JAWNmono1",
+        "branch": "main",
+        "observed_head": "09aaa591140bddbbc02ff50018860e80388f34c4",
+        "tracked_file_occurrences": 4713,
+        "search_copy": "generated-artifacts/repository-review/JAWNmono1-full",
+        "nonexcluded_file_candidates": 4711
+      },
+      {
+        "repository": "Nash0984/income-verification-screens",
+        "branch": "main",
+        "observed_head": "0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b",
+        "tracked_file_occurrences": 180,
+        "search_copy": "generated-artifacts/repository-review/income-verification-screens-full",
+        "nonexcluded_file_candidates": 180
+      },
+      {
+        "repository": "Nash0984/og2",
+        "branch": "main",
+        "observed_head": "584310cb36bb774e987e2658d8c7f95f871de42f",
+        "tracked_file_occurrences": 23,
+        "search_copy": "generated-artifacts/repository-review/og2-full",
+        "nonexcluded_file_candidates": 22
+      }
+    ],
+    "workspace_artifacts": [
+      {"artifact": "API Server", "directory": "artifacts/api-server", "nonexcluded_file_candidates": 15},
+      {"artifact": "Applied Policy Systems", "directory": "artifacts/applied-policy-systems", "nonexcluded_file_candidates": 238},
+      {"artifact": "Canvas", "directory": "artifacts/mockup-sandbox", "nonexcluded_file_candidates": 83},
+      {"artifact": "Graham O’Neill — Portfolio", "directory": "artifacts/personal-portfolio", "nonexcluded_file_candidates": 120}
+    ],
+    "tracked_repository_file_occurrences": 11401,
+    "nonexcluded_file_candidates_searched": 11834,
+    "head_verification": "Each repository search copy's local Git HEAD matched the corresponding recorded observed_head."
+  },
+  "exclusions": [
+    "Nash0984/ogqc1, per the accepted owner exclusion",
+    "The embedded og2 sidecar archive and archive contents",
+    "Git internals, node_modules, caches, dist/build outputs, environment/secret files, databases, and compressed/archive files",
+    "Binary content skipped by ripgrep"
+  ],
+  "patterns": {
+    "fr_az_tanf_state_lifetime_limit": {
+      "files_with_matches": 7,
+      "textual_occurrences": 17,
+      "by_repository": {"jawnarch": [6, 16], "JAWNmono1": [1, 1]}
+    },
+    "fr_az_tanf_24_month_limit": {
+      "files_with_matches": 7,
+      "textual_occurrences": 20,
+      "by_repository": {"jawnarch": [5, 18], "JAWNmono1": [2, 2]}
+    },
+    "fr_az_tanf_income_46fpl": {
+      "files_with_matches": 7,
+      "textual_occurrences": 14,
+      "by_repository": {"jawnarch": [6, 13], "JAWNmono1": [1, 1]}
+    },
+    "fr_az_tanf_income_gross": {
+      "files_with_matches": 7,
+      "textual_occurrences": 15,
+      "by_repository": {"jawnarch": [5, 13], "JAWNmono1": [2, 2]}
+    },
+    "az_tanf_token_any_case": {
+      "files_with_matches": 32,
+      "textual_occurrences": 193,
+      "by_repository": {"jawnarch": [21, 167], "qc_platform": [1, 1], "JAWNmono1": [10, 25]}
+    },
+    "tanfCountableMonths_any_case": {
+      "files_with_matches": 122,
+      "textual_occurrences": 513,
+      "by_repository": {"jawnarch": [82, 374], "JAWNmono1": [40, 139]}
+    },
+    "azEmpowerCountableMonths_any_case": {
+      "files_with_matches": 6,
+      "textual_occurrences": 16,
+      "by_repository": {"jawnarch": [4, 13], "JAWNmono1": [2, 3]}
+    },
+    "jurisdiction_or_state_code_az_any_case": {
+      "files_with_matches": 64,
+      "textual_occurrences": 176,
+      "by_repository": {"jawnarch": [37, 117], "JAWNmono1": [27, 59]}
+    },
+    "program_code_literal_az_tanf_any_case": {
+      "files_with_matches": 8,
+      "textual_occurrences": 19,
+      "by_repository": {"jawnarch": [6, 15], "JAWNmono1": [2, 4]}
+    }
+  },
+  "code_source_context_assessed": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "engine/z3/stateRules/az.rules.ts",
+      "sha256": "f9e6a7a5ab0b856a8e2342c5e70550fee43b14887fff86a38805a3e0a2184afa",
+      "line_spans": [[72, 87], [90, 105]],
+      "finding": "Contains the 12-month body and 46% FPL body; AZ_AXIOMS is included in the JAWNmono1 formal-rule seed."
+    },
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts",
+      "sha256": "6a46c338f06612ae7e2aeee49c3e65ef3fabbcd2c5c8f7d84cfce02efa103549",
+      "line_spans": [[700, 722], [724, 739]],
+      "finding": "Contains the 24-month body and gross-income body; the unified seed calls this writer after seeding AZ_AXIOMS."
+    }
+  ],
+  "interpretation": {
+    "body_progress_credit": 0,
+    "contextual_body_assessment_record": "rule-body-context.json",
+    "mechanical_counts_are_not": [
+      "Distinct rule bodies",
+      "Semantic reviews",
+      "Duplicate resolution",
+      "Runtime wiring evidence",
+      "Evidence of active database rows"
+    ],
+    "case_and_enum_note": "Case handling differs by implementation. The jawnarch Rules-as-Code registry lowercases string codes and its Z3 query compares both sides case-insensitively. JAWNmono1 seeds stateCode='AZ' and programCode='az_tanf' but its solver queries exact equality. This mechanical search was case-insensitive and did not require enum membership.",
+    "workspace_artifacts_with_no_hits": ["API Server", "Applied Policy Systems", "Canvas", "Graham O’Neill — Portfolio"]
+  }
+}

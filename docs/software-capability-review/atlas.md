@@ -1,8 +1,39 @@
 # Capability and product atlas
 
+## Current implementation supplement — configuration, authority and execution
+
+**QC console and access boundary:** The [current QC implementation supplement](assessments/qc-browser-identity-cross-check.md) traces browser sign-in/MFA, primary-IEE proxying, per-request product-local human assignments, tenant-bound machine scopes and the mounted rule-direction check. The handler is text classification plus possible fixed benchmark lookup, not Z3 or an independent household evaluation. UI “Platform Admin” wording does not establish all-agency authority. Sixteen new full-file assessments are retained; unchanged server findings were reused at verified current identity. Actual workspace verification, persistence, prediction/governance and CAP/report pipeline bodies remain separately pending, not dismissed or credited from their route names.
+
+**Separate reference-service account:** The [current policy-reference implementation map](assessments/policy-reference-implementation.md) traces the actual browser forms, delegated IEE identity, product-local authority, source retention, publication decisions and dated parameter lookup, including the hard pause and inspected test/fixture limits. Its own publication database is not IEE's parameter table; linked Portal/QC/VITA workflows are declarations, not nineteen extra verified products. [Initial per-file evidence](assessments/policy-reference-implementation.json) and the [schema/test/configuration follow-on](assessments/policy-reference-schema-tests-config.json) preserve thirty-eight whole-file assessments. Actual authority tables/grants and snapshot immutability are now traced; fifty-five reusable UI bodies remain pending, not excluded.
+
+This supplement preserves, rather than replaces, the earlier application maps. Its evidence is the complete-file [staff/tenant flow](assessments/staff-configuration-tenant-flow.json), [gateway/startup/governance](assessments/gateway-preview-governance.json), and [database provisioning](assessments/database-provisioning-paths.json) assessments on the refreshed `jawnarch/main` source. Exact paths, hashes, source spans and GitHub links are retained there. Source-defined behavior was inspected; none of these applications, source tests or SQL operations was executed.
+
+- **Portal to IEE:** The portal has tenant-attestation, preview-header and configuration-page implementations. The local `/api` proxy preserves paths. A page's legacy parameter namespace is not automatically connected to the differently mounted top-level controller merely because both exist; the separate policy-reference proxy uses another prefix and service.
+- **Parameter lifecycle:** The top-level controller implements drafts, approval, future scheduling and soft expiry. It does not itself prove usable writes under the modern runtime's read-only parameter authority. Its reader rejects ambiguous top-priority candidates; a scheduled clone is not evidence of automatic predecessor supersession. The separately retained legacy SNAP writer deliberately throws a consolidation error.
+- **Tenant flow:** Host resolution, product/server authority and explicit audited platform impersonation select a pinned tenant lease. A strict tenant accessor differs from the fallback accessor and exported global pool-backed database. Client branding state, request headers and database session identity are not interchangeable. The inspected public branding response is narrower than the optional client branding model.
+- **Actual startup choices:** `dev` enters the real API after development database adaptation; `build` compiles that API. The manifest's `start` instead runs a separate persistence-paused server returning API/readiness failures. This source distinction does not establish which command a live deployment uses. The real listener awaits database and operational-authority checks; optional later health work is a different failure boundary.
+- **Modern authority versus raw provisioning:** Runtime URL parsing, login/session checks, exact operational table grants and managed parameter/reviewer migrations form one assessed contract. The raw SQL bundle and its loader form another retained implementation path: explicit `public` metadata/grants, older roles, broad CRUD, policy sweeps and schema/data repair. The loader executes transactionally and verifies the modern schema by default, without transforming the bundle; no invoking source call was found in the bounded code search. Do not merge these paths into a claim of successful current installation.
+- **Isolation limits established from bodies:** The complete SQL bundle contains actual parent-join and direct tenant predicates, but also shared-NULL policies, permissive parameter policies and a catch-all that does not strengthen existing policies. Its comments about restrictive jurisdiction protection are not corresponding restrictive-policy code. The narrow reference-role policy adds permissive access rather than limiting every other applicable policy. These are source findings, not observed data leakage or independent compliance certification.
+- **Reference data is not automatically one consumer path:** The SQL FPL view filters expiry but not future effective dates; its name and comments do not prove all calculators use it. Actual parameter readers, table/view consumers and the separate reference service must retain their respective selection and authority semantics.
+
+The remaining software, versions, catalogue, archive and whole-body acceptance requirements are still required. Twenty-three gateway/provisioning, thirty-eight reference-flow/schema/test/configuration and sixteen QC-access/check full-file assessments await base-ledger consolidation; this supplement does not mark the overall review complete or authorize website/demo work.
+
 ## Overall conclusion
 
 The body of work connects public-program knowledge with software architecture, calculations, operational workflows, decision support and multiple delivery channels. It should not be reduced to three unrelated cards or inflated into a list of deployed products. Source identifiers below resolve in [sources.md](sources.md).
+
+## Current-source supplement: Alabama implementations
+
+The [contextual body ledger](assessments/rule-body-context.json) and [runtime evidence](assessments/alabama-runtime-context.json) now account for all five Alabama records in both source origins. They do **not** establish complete application coverage or working eligibility determinations.
+
+| Area | JAWNmono1 | jawnarch | Boundary |
+| --- | --- | --- | --- |
+| SNAP resource predicate | Fixed 275,000-cent ceiling; elderly/disabled tier exists only in the separate calculator | Named threshold with a dated household-sensitive resolver | Canonical projection UUIDs do not match the resolver's logical-ID suffix; snapshot paths differ. No active row/facts checked. |
+| TANF | 60-month and 20%-FPL source predicates | Same source arithmetic, with a DB-driven separate income calculator | Neither separate calculator checks months; AL-prefixed FPL parameter namespaces are not normalized by the inspected helper. |
+| Child Medicaid | 312% body whose prose combines Medicaid/ALL Kids/CHIP | 146% body explicitly distinguished from CHIP, with dated documentary provenance | Source bodies, parameterized calculators, source tests and external policy truth are different evidence levels. |
+| Publication/loading | Group D seed function includes AL, but normal seedAllAxioms omits it | Registered source and approved canonical projection loader, plus a separate snapshot branch | Registration is not publication or proof of an active row; no seeds, tests or DB queries were run. |
+
+These findings refine the comparison, not the websites. They must not become public readiness or legal-accuracy claims without the remaining review and owner gate.
 
 ## Products and versions
 
