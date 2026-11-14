@@ -87,7 +87,92 @@ and present the exact release impact. Earlier statements about hosted settings,
 remote CI blockers or live delivery below remain historical until freshly
 verified; they are not newly certified by this update.
 
-## Bottom line
+## Open pull-request review — November 14, 2026
+
+**No-go for merging the seven requests as a batch.** Two target superseded
+application code. Four automation updates are conditionally acceptable from
+source review; the fifth also needs a version-comment correction. None has been
+merged, remotely approved, closed, pushed or deployed by this review.
+
+The review used full PR patches and exact head revisions, current local
+`15a0000d721db284889919baf35ade8031f9aa88`, an independent code-review pass,
+official upstream action metadata/releases/licenses, and GitHub check annotations.
+PR content was treated as review evidence, not instructions. The valid prior
+Node-26 application checks were reused; no redundant full test run was started.
+
+### Decisions and evidence
+
+| PR | Assessment | Recommendation |
+| --- | --- | --- |
+| [41: chat edge-case tests](https://github.com/Nash0984/apsllccode/pull/41) | **Do not merge unchanged.** Conflicts with GitHub main; targets old root `/api/chat`, not the current AI endpoint. Its supposedly test-only scope also removes `_redirects` and adds `_routes.json`. | Treat as superseded; preserve current redirect rules and current AI boundary tests. Close only with owner approval. |
+| [42: ResearchPage refactor](https://github.com/Nash0984/apsllccode/pull/42) | **Do not merge unchanged.** Conflicts with GitHub main; current routing redirects `/research` and does not render this component. Also changes an unrelated chat “success” test to expect failure. | Do not revive a retired page as a side effect of a refactor. Rework only if that page is intentionally restored; otherwise close as superseded with approval. |
+| [43: upload-artifact 7.0.2](https://github.com/Nash0984/apsllccode/pull/43) | **Conditionally acceptable.** Proposed commit matches the official tag; license is MIT. Existing artifact name/path/retention and permissions are retained. | Verify the license-report upload in hosted CI before adoption. |
+| [44: setup-node 7.1.0](https://github.com/Nash0984/apsllccode/pull/44) | **Conditionally acceptable.** Official tag/SHA and MIT license verified. `.nvmrc` and pnpm caching remain intact. The new token-fallback behavior does not introduce registry authentication into this workflow. | Verify hosted Node-26 selection, frozen installation and cache behavior. |
+| [45: pnpm/action-setup 6.1.1](https://github.com/Nash0984/apsllccode/pull/45) | **Conditionally acceptable.** Annotated official tag resolves to the proposed commit; MIT license verified. pnpm remains 10.26.1. The new action's own caching defaults to false, so it does not duplicate setup-node caching here. | Verify installation and cleanup on the hosted runner. |
+| [46: trivy-action 0.36.0](https://github.com/Nash0984/apsllccode/pull/46) | **Small correction required, then conditional acceptance.** Official annotated tag/SHA and Apache-2.0 license verified; existing scanner settings remain. Its inline comment still says 0.35.0. | Correct the comment to 0.36.0 and verify actual vulnerability/secret/configuration scanning. |
+| [47: checkout 7.0.1](https://github.com/Nash0984/apsllccode/pull/47) | **Conditionally acceptable.** Official tag/SHA and MIT license verified. All three jobs retain `persist-credentials: false` and existing permissions. | Verify checkout on the hosted runner. |
+
+GitHub reports 41–42 as `CONFLICTING`; 43–47 are `MERGEABLE` but `UNSTABLE`.
+These are GitHub's findings against its current main, not proof that changes
+have been integrated with the unpublished local main. Any accepted updates must
+preserve the local runtime guard and other newer workflow changes.
+
+PR 41's test expects exception details in an error response. The current
+`artifacts/applied-policy-systems/functions/api/ai/chat-detailed.ts` deliberately
+returns a fixed `502` error instead; missing AI configuration returns `503`.
+Do not transplant stale expectations that would require weakening that boundary.
+This is a defect in the proposed test contract, not a claim that the PR itself
+changes production code to leak errors.
+
+Cloudflare's [Functions routing documentation](https://developers.cloudflare.com/pages/functions/routing/)
+defines `_routes.json` as an invocation selector; its
+[redirect documentation](https://developers.cloudflare.com/pages/configuration/redirects/)
+defines `_redirects` separately. They are not interchangeable. Current
+`artifacts/applied-policy-systems/public/_redirects` includes legacy 301s and
+an explicit SPA fallback. Do not discard these on the assumption that a
+Functions invocation file preserves their behavior.
+
+### Why the automation checks are red
+
+Direct check-run annotations for each of PRs 43–47 say the job **was not
+started** because recent account payments failed or the spending limit needs
+to be increased. This is a GitHub account restriction, not evidence that the
+proposed changes failed application tests. The earlier job-log endpoint's 404
+did not prevent reading these annotations through the check-runs API.
+
+The account owner must resolve that restriction before hosted checks can
+establish readiness. No billing setting was changed, paid run initiated or
+workflow dispatched. The actions' own Node-24 bootstrap metadata is distinct
+from the repository's Node-26 application runtime.
+
+### Shipping gate for these PRs
+
+- **Pass, bounded to the proposed diffs:** no new real credential or personal
+  data; official action repositories/tag identities and permissive licenses
+  checked; no new user-owned resources, database or production data migration.
+- **Blocked:** obsolete/conflicting application proposals, the stale Trivy
+  comment, and unexecuted hosted verification. Source review is not a full audit
+  of every upstream action's bundled dependencies.
+- **Held:** merging, closing PRs, publishing reviews and deployment-linked
+  synchronization require the appropriate owner authorization. Existing contact
+  release prerequisites are unchanged.
+
+Official release records:
+[uploader](https://github.com/actions/upload-artifact/releases/tag/v7.0.2),
+[Node setup](https://github.com/actions/setup-node/releases/tag/v7.1.0),
+[pnpm setup](https://github.com/pnpm/action-setup/releases/tag/v6.1.1),
+[Trivy](https://github.com/aquasecurity/trivy-action/releases/tag/v0.36.0),
+[checkout](https://github.com/actions/checkout/releases/tag/v7.0.1).
+Exact reviewed PR heads, in number order:
+`467d77e88cc954ebce13a248e4812a9a2fbfdd77`,
+`0783bf63799560dab185b01a33e7a244dd2a9dee`,
+`a3f383b122565c4c52a99aa466f4bb892f456b00`,
+`85f0a7436f379ffee91262a66bc0d9aabf418a30`,
+`dafaa1f5b1ab1a0d7eba9ab1872b081fbc8d06dd`,
+`63d88e9ee0c86c655b1a2d21921f3a6b3b07a8c6`,
+`0736ae0292051305e35a66eaa04b7ac546a6b749`.
+
+## Bottom line — historical inspection below
 
 **The merged local workspace is healthy; publishing remains no-go until the
 external blockers below are resolved.** All seven recently reported merge commits
