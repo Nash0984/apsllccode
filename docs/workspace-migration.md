@@ -28,11 +28,32 @@ Pages projects select major 26, accepting later Node 26 patch releases. Full CI
 has passed on the official Node 26.13.1 runtime; a subsequent hosted Pages build
 has not been verified.
 
-**Deferred Replit runtime setup:** the Replit module still provides Node 24,
-despite the Node 26 application requirement. Its managed package index rejected
-the Node 26 package. At the owner's request, finish and verify the runtime setup
-after migrating away from Replit, or have another coding agent (Gemini or Claude)
-apply it. Do not treat the current Replit runtime as aligned with CI and Pages.
+**Replit runtime setup:** the base module still provides Node 24, but the
+managed development and validation workflows now select official Node 26
+through `scripts/with-node-runtime.sh`. The earlier deferral has been superseded.
+The module catalog and configured Nix channel could not supply 26; that was
+not evidence that Node 26 itself was unavailable.
+
+On a fresh environment, run `bash scripts/setup-node-runtime.sh`. It uses the
+upstream MIT-licensed nvm version manager recommended by Node.js, installs the
+latest binary patch of the major in `.nvmrc`, and verifies the archive's SHA-256
+against nodejs.org. Run it again deliberately to take later patch updates.
+Toolchain downloads remain in ignored `generated-artifacts/toolchains/`, not
+Git or deployed website assets. Installation requires upstream HTTPS access.
+
+For manual commands in the base Replit shell, prefix the command, for example:
+`bash scripts/with-node-runtime.sh pnpm run ci`. Alternatively, open a selected
+shell with `bash scripts/with-node-runtime.sh bash`. Bare `node` in an
+unactivated editor shell can still report 24; this is not the application's
+runtime. On CI or another machine already running Node 26 the launcher uses
+that native runtime without downloading anything.
+
+The launcher exposes only the installed Nix `libatomic` library when required,
+not an entire older GCC library directory. It also runs the existing pnpm
+JavaScript entrypoint under the selected Node, avoiding its Nix Node-24 shebang.
+It never silently downgrades, downloads on workflow startup, changes credentials
+or weakens the package preflight guard. If a required runtime/library is missing,
+it stops with an error rather than using an unverified fallback.
 
 - `pnpm run lint`: LLC/mailer checks, portfolio type checks and security lint.
 - `pnpm test`: application, browser, gateway and repository-tooling regressions.

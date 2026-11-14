@@ -17,20 +17,22 @@ This update supplements, rather than replaces, the dated inspection below.
   mailer, CI, runtime and evidence/review changes—not documentation alone.
   These counts describe the snapshot before this update, not future checkpoints.
 - `git fsck --full --no-dangling` and the outgoing `git diff --check` passed.
-  No merge, history rewrite, cleanup deletion or dependency installation occurred.
-- The existing runtime check passed on Node 24.22.1. **This verifies the current
-  Node-24 configuration, not the approved Node-26 target.**
+  No merge, history rewrite, cleanup deletion or application dependency
+  installation occurred.
+- At the start of preparation, the existing runtime check passed on Node 24.22.1.
+  That verified the then-current Node-24 configuration, not the Node-26 target;
+  the fresh Node-26 verification is recorded below.
 - `pnpm run check:dependencies` reported no known vulnerabilities.
   `pnpm run check:licenses` examined 621 installed packages, including eight
   previously owner-reviewed exceptions; none required new review.
   The outgoing dependency lockfile is unchanged.
 
-### Runtime alignment is blocked, not completed
+### Runtime installation limitation resolved in the same preparation
 
 The approved target is the current suitable LTS, Node 26, accepting supported
 patch updates rather than freezing an exact patch release. The root engine
-range, version files and guard still select Node 24. Do not make the newer-LTS
-guidance agree with 24 merely to conceal this discrepancy.
+range and version files now select Node 26. The configuration guard derives
+its expected major from the declared engine range rather than hard-coding 24.
 
 Replit's managed module catalog currently offers Node through major 24.
 An installation attempt for the documented `nodejs_26` system dependency failed:
@@ -39,11 +41,34 @@ reported that the configured `stable-26_05` channel path is missing and the
 fallback package set has no `nodejs_26` attribute. Consequently, the documented
 Nix suggestion has **not** been demonstrated to work in this environment.
 
-No runtime or guard was changed, preserving the running previews. Choosing a
-different provisioning approach or temporarily retaining an older target
-requires explaining this constraint to the owner first. No fresh Node-26
-compatibility suite was run; neither dependency metadata nor historical results
-establishes present Node-26 compatibility.
+**Those failures established limitations of those installation routes, not
+unavailability of Node 26.** Following the owner's correction, upstream nvm
+installed the official Node 26.13.1 Linux binary and verified its archive
+checksum against nodejs.org. The MIT-licensed version manager and downloaded
+runtime remain outside Git and deployment assets in the ignored toolchain
+directory. No application dependency or lockfile was added or replaced.
+
+All four managed development services now run under Node 26.13.1, verified
+from their actual running executables. The validation workflows also select
+the agreed runtime. The platform's base Node-24 module remains for its tools;
+bare editor-shell commands need the documented launcher or an activated shell.
+The launcher runs pnpm itself under Node 26, including nested pnpm calls.
+
+Fresh verification on Node 26 passed the full `pnpm run ci` sequence:
+type checks, lint/security lint, application and tooling tests, both site
+builds and the API build. Focused runtime/allow-list tests and security lint
+also passed after the final development-loader adjustment. Real Node 24 was
+confirmed to fail the Node-26 preflight; the guard was not bypassed.
+Both website previews rendered successfully after restart, and the API's
+private local Pages runtime reported its health endpoint ready.
+
+The native-library path needed by the alternative runtime is explicitly
+allowed into the development subprocess; unrelated credentials and
+`NODE_OPTIONS` remain excluded by the existing environment boundary tests.
+Only `libatomic` is exposed from Nix, avoiding substitution of an older
+`libstdc++`. Setup is repeatable through
+`bash scripts/setup-node-runtime.sh`; ordinary workflow startup never downloads
+a runtime silently. See [workspace-migration.md](workspace-migration.md#commands).
 
 ### Release implications still requiring resolution
 
@@ -54,8 +79,8 @@ provisioned, deployed and privately verified in the order documented in
 [contact-budget-rollout.md](contact-budget-rollout.md), under separate release
 authorization. No real test email or provider mutation occurred in this pass.
 
-Before requesting push authorization, finish the outgoing-change review and
-applicable checks on the resolved runtime, verify current hosting prerequisites,
+Before requesting push authorization, finish the outgoing-change review,
+verify current hosting prerequisites,
 and present the exact release impact. Earlier statements about hosted settings,
 remote CI blockers or live delivery below remain historical until freshly
 verified; they are not newly certified by this update.

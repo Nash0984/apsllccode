@@ -42,7 +42,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "pnpm run typecheck"
+args = "bash scripts/with-node-runtime.sh pnpm run typecheck"
 
 [workflows.workflow.metadata]
 isValidation = true
@@ -53,7 +53,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "pnpm run lint"
+args = "bash scripts/with-node-runtime.sh pnpm run lint"
 
 [workflows.workflow.metadata]
 isValidation = true
@@ -64,7 +64,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "pnpm test"
+args = "bash scripts/with-node-runtime.sh pnpm test"
 
 [workflows.workflow.metadata]
 isValidation = true
@@ -75,7 +75,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "pnpm run build:sites && pnpm --filter @workspace/api-server run build"
+args = "bash scripts/with-node-runtime.sh bash -c 'pnpm run build:sites && pnpm --filter @workspace/api-server run build'"
 
 [workflows.workflow.metadata]
 isValidation = true
@@ -86,7 +86,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "pnpm run check:dependencies"
+args = "bash scripts/with-node-runtime.sh pnpm run check:dependencies"
 
 [workflows.workflow.metadata]
 isValidation = true
