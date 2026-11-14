@@ -41,12 +41,16 @@ against nodejs.org. Run it again deliberately to take later patch updates.
 Toolchain downloads remain in ignored `generated-artifacts/toolchains/`, not
 Git or deployed website assets. Installation requires upstream HTTPS access.
 
-For manual commands in the base Replit shell, prefix the command, for example:
-`bash scripts/with-node-runtime.sh pnpm run ci`. Alternatively, open a selected
-shell with `bash scripts/with-node-runtime.sh bash`. Bare `node` in an
-unactivated editor shell can still report 24; this is not the application's
-runtime. On CI or another machine already running Node 26 the launcher uses
-that native runtime without downloading anything.
+New ordinary Replit Shells automatically activate Node 26 through the project's
+`.config/bashrc`; bare `node` and `pnpm` commands use it without a manual prefix.
+Reopen an existing shell to pick up the startup change. A fresh interactive
+shell was verified to select Node 26.13.1 and run pnpm itself under that runtime.
+
+Replit skips this interactive startup hook for agent/workflow contexts. Those
+entrypoints retain the launcher, for example
+`bash scripts/with-node-runtime.sh pnpm run ci`. Both paths source the same
+activation logic. On CI or another machine already running Node 26 the launcher
+uses that native runtime without downloading anything.
 
 The launcher exposes only the installed Nix `libatomic` library when required,
 not an entire older GCC library directory. It also runs the existing pnpm
