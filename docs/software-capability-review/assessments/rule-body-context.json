@@ -1,0 +1,2346 @@
+{
+  "review_date": "2026-11-13",
+  "purpose": "Count substantive progress by actual rule bodies traced in source and implementation context, not IDs extracted or records repackaged.",
+  "source_baseline": {
+    "repository": "Nash0984/jawnarch",
+    "branch": "main",
+    "observed_at_utc": "2026-11-13T16:35:09.950931+00:00",
+    "observed_head_for_traceability_only": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+    "current_source_snapshot": "generated-artifacts/repository-review/jawnarch",
+    "identity_register": "current-jawnarch-files.jsonl"
+  },
+  "counting_rule": "Count one contextual body assessment per logical rule ID and expression, after tracing its origins into relevant fact construction and evaluator code. Identical origins of that rule share credit; different expressions under one ID remain separate. Different jurisdiction/rule IDs can share formula text but require different implementation contexts; report that textual duplication separately. Record unverified links explicitly. Declaration/ID extraction, model extracts, comments, parsed records, and file counts are not body progress.",
+  "bodies_assessed_in_implementation_context": 37,
+  "distinct_expression_texts": 25,
+  "record_layout": "Read body_reviews here plus every body_reviews array in body_review_batches. Batch sources supply exact repository/path/hash for source-occurrence references. Totals cover all records, not only the inline historical array.",
+  "body_review_batches": [
+    {"record":"ar-co-body-batch.json","body_count":17,"scope":"Arkansas core bodies and both Colorado core/governed source families, including resource variants and separate loader/calculator contexts"}
+  ],
+  "current_context_amendment": {
+    "record": "alabama-runtime-context.json",
+    "scope": "The current non-snapshot jawnarch loader exposes projection UUIDs as id, whereas the resource resolver matches logical suffixes against id. Logical-ID resource transformation is conditional, not established for canonical loaded rows. The FPL normalizer does not map AL/AZ prefixed benefit codes to canonical benefit codes. These are observed source-path differences, not enum-based exclusions.",
+    "correction": "Earlier statements that (assert true) is unsupported/skipped are withdrawn: the bare-identifier parser accepts true and calls ctx.Bool.const('true'). Solver semantics were not executed or verified. Also, 'distinct expressions' was imprecise: the 20 contextual logical-rule/body assessments cover 18 different formula strings, with federal/AZ Medicaid and federal/AL TANF sharing text but different selection contexts.",
+    "history": "The supporting change record preserves this correction; no earlier source identity or historical payload hash was rewritten."
+  },
+  "body_reviews": [
+    {
+      "rule_id": "fr_fed_ssi_earned_income_exclusion",
+      "progress_credit": 1,
+      "source_expression": "(assert (= countableEarnedIncome (div earnedIncome 2)))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts",
+          "sha256": "fe143a9c8c74a826569b8547ee47cd93b3ee1af21e72a28d11989ad3b7f04d03",
+          "line_span": [804, 819],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts#L804-L819"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+          "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7",
+          "line_span": [663, 678],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts#L663-L678"
+        }
+      ],
+      "body_and_description_finding": "Both independently located source occurrences use the same division predicate. Their descriptions say the first $65 is subtracted before halving, but the predicate itself halves the entire earnedIncome value. The body does not encode that subtraction. The reviewed gateway input is named earnedIncomeCents; this pass did not establish an upstream $65 adjustment, so it does not claim whether some other path adjusts the value or whether the rule is legally correct.",
+      "implementation_context": [
+        {
+          "role": "Current rule-source registry",
+          "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+          "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+          "line_span": [241, 247],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L241-L247",
+          "finding": "The registered federal baseline source is the axiomData occurrence. Registration is a source inventory, not proof that this body was published to the runtime table."
+        },
+        {
+          "role": "Gateway fact construction",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts",
+          "sha256": "7b5f35bbc941dc41ed58416d9dbae6f58859d7b108ca771939433a4a04fd9fa8",
+          "line_span": [707, 723],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts#L707-L723",
+          "finding": "For SSI, the gateway derives countableEarnedIncome as floor(earnedIncomeCents / 2) and supplies both values to the solver path. This matches the halving expression, not the described first-$65 subtraction."
+        },
+        {
+          "role": "Runtime rule loading",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [190, 253],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L190-L253",
+          "finding": "The runtime loader reads approved Z3 rules from jawn_iee.rac_rules and maps content.z3Logic; it does not import this source array."
+        },
+        {
+          "role": "Rule evaluation",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [2672, 2693],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L2672-L2693",
+          "finding": "The source contains a division-equality evaluator that compares the derived result with floor(source / divisor), matching this expression. This is code-path inspection, not an executed test."
+        },
+        {
+          "role": "Separate normalization path",
+          "path": "artifacts/jawn-iee/source/api/db/authority/formalEligibilityRules.ts",
+          "sha256": "07a5516c4eaa642bc5cca1ce10a6c9534461f4a52fa079d75d7aacc7820d18fc",
+          "line_span": [1, 163],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/formalEligibilityRules.ts#L1-L163",
+          "finding": "This separate legacy normalizer imports formal arrays but does not persist or publish them. Its presence does not establish a runtime row."
+        },
+        {
+          "role": "RAC publication boundary",
+          "path": "artifacts/jawn-iee/source/api/db/authority/referenceReconciliation.ts",
+          "sha256": "14d066bbf0b06cea7c376cac0f859f9fd95ab572564691219ed214833a8dec64",
+          "line_span": [588, 700],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/referenceReconciliation.ts#L588-L700",
+          "finding": "The examined writer function projects approved pending drafts into rac_rules; this section does not show direct ingestion from the static source registry. No database row was queried."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "source_file_full_assessment": "The 4,332-line seedZ3FormalRules.ts remains model-assisted with direct analyst validation pending overall. This one body-level assessment does not promote the entire file to fully assessed.",
+      "migration_gap": "The missing 20260722120002 seedProgramParameters migration remains a separate unresolved source-to-database limitation and did not block this body assessment."
+    },
+    {
+      "rule_id": "fr_fed_medicaid_magi_138",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts",
+          "sha256": "fe143a9c8c74a826569b8547ee47cd93b3ee1af21e72a28d11989ad3b7f04d03",
+          "line_span": [214, 228],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts#L214-L228"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+          "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7",
+          "line_span": [73, 86],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts#L73-L86"
+        }
+      ],
+      "body_and_description_finding": "The two source origins contain the same 138%-of-FPL expression. The Medicaid service calculates an annual MAGI value and passes it to the facade; the case-assertion builder maps magiIncomeCents directly to magiIncome without unit conversion. In the examined facade/gateway assertion path, no federalPovertyLevel fact is built for MEDICAID. The fallback cross-multiply evaluator only compares this expression when both named facts exist. Therefore, this review did not find the required FPL fact in this source path; it does not infer a runtime result or legal correctness.",
+      "implementation_context": [
+        {
+          "role": "Medicaid caller",
+          "path": "artifacts/jawn-iee/source/programs/medicaid/medicaidRulesEngine.service.ts",
+          "sha256": "61770312c80079d45ed515d18ba89962a243e8c339af5c449a38a4b394f30cfc",
+          "line_span": [1103, 1148],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/programs/medicaid/medicaidRulesEngine.service.ts#L1103-L1148",
+          "finding": "The service computes a result first, then supplies annual MAGI cents and adjusted household size to eligibilityEngineFacade.adjudicate for hybrid verification."
+        },
+        {
+          "role": "Facade dispatch",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts",
+          "sha256": "9d69c9cae7f49da03ec30bf6b96992fcedb010d4e023df0d78adba5d0c0db01a",
+          "line_span": [458, 510],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts#L458-L510",
+          "finding": "The adjudicate contract dispatches to the hybrid gateway; bypass behavior is configuration-dependent. The Medicaid service uses the returned result for hybridVerification and citations, while its separately calculated eligibility result remains the returned result."
+        },
+        {
+          "role": "Case assertion mapping",
+          "path": "artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts",
+          "sha256": "11770d271fede37caed18e7ed6b8e5abd64048cc548431768cba4c425c4d878c",
+          "line_span": [482, 509],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts#L482-L509",
+          "finding": "The persisted assertion is named magiIncome and receives String(magiIncomeCents), with no conversion in this block. The in-memory fallback has a parallel mapping at lines 728-735."
+        },
+        {
+          "role": "Gateway assertion path",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts",
+          "sha256": "7b5f35bbc941dc41ed58416d9dbae6f58859d7b108ca771939433a4a04fd9fa8",
+          "line_span": [609, 780],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts#L609-L780",
+          "finding": "The gateway creates persisted or in-memory case assertions and shows explicit FPL injection for CHIP and annual-FPL injection for NSLP/LIFELINE, but not MEDICAID in this section. A targeted identifier search found no federalPovertyLevel fact construction in the Medicaid case-assertion or gateway path."
+        },
+        {
+          "role": "Fallback expression evaluator",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [2645, 2670],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L2645-L2670",
+          "finding": "The cross-multiply evaluator compares the two assertions only if it finds both predicate names. This implementation excerpt does not establish a result when the FPL fact is absent."
+        },
+        {
+          "role": "Separate state-derived fact implementation",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts",
+          "sha256": "2f9c2aa8818b360bcc7fefd57dfc6e5c2b0f0a1dbf144aa203044fcdc5b45429",
+          "line_span": [527, 567],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts#L527-L567",
+          "finding": "A separate MD/PA Medicaid provider emits magiIncome after dividing the cents field by 100 and emits monthly-dollar federalPovertyLevel. The bounded usage scan found this module imported by autoEvaluate for jurisdiction-program lists, not a provider call in the traced facade/gateway path; it is not assumed to supply these assertions here."
+        },
+        {
+          "role": "Runtime rule loading",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [190, 253],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L190-L253",
+          "finding": "The rule loader queries approved Z3 rows from jawn_iee.rac_rules using requested jurisdiction and program. No current database row was queried."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "activation_and_effect": "The body is a registered source occurrence and is referenced by the Medicaid hybrid-verification path. This does not prove a matching approved row exists or that the predicate alters the primary calculated eligibility result.",
+      "source_file_full_assessment": "The 4,332-line seedZ3FormalRules.ts remains model-assisted with direct analyst validation pending overall. This body-level assessment does not promote the entire file to fully assessed.",
+      "unresolved_implementation_context": "The focused source path supplies magiIncome but did not reveal a corresponding federalPovertyLevel fact; the current fallback matcher requires both. Other possible fact sources and actual solver execution remain unverified."
+    },
+    {
+      "rule_id": "fr_fed_snap_gross_income",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= grossMonthlyIncome snapGrossIncomeLimitCents))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts",
+          "sha256": "fe143a9c8c74a826569b8547ee47cd93b3ee1af21e72a28d11989ad3b7f04d03",
+          "line_span": [173, 184],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts#L173-L184"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+          "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7",
+          "line_span": [32, 42],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts#L32-L42"
+        }
+      ],
+      "body_and_description_finding": "Both source occurrences use the same monthly gross income <= resolved household SNAP limit comparison. In the advisory engine, stageLoad queries approved rows but its returned bundle is discarded; PolicySnapshotService independently loads approved, effective SNAP rows and supplies snapshot.rules to stageVerify. The adjudication gateway also creates a SNAP snapshot and passes its rules to z3Solver. The limit is parameterized in integer cents. However, the typed household input carries grossMonthlyIncomeCents, while both assertion paths use a builder that creates GrossMonthlyIncome only from a separate grossMonthlyIncome property. Neither focused path shows the body receiving its operand from the cents field. A separate conversion helper changes cents to dollars for a later calculation input; unit compatibility in the solver assertion path is not established.",
+      "implementation_context": [
+        {
+          "role": "Current federal-baseline source registry",
+          "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+          "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+          "line_span": [241, 247],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L241-L247",
+          "finding": "The registered federal source imports the axiomData federal baseline. This is provenance, not proof of a corresponding active database row."
+        },
+        {
+          "role": "Advisory route",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts",
+          "sha256": "9d69c9cae7f49da03ec30bf6b96992fcedb010d4e023df0d78adba5d0c0db01a",
+          "line_span": [405, 455],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts#L405-L455",
+          "finding": "screen() returns an advisory contract and routes to _preview; it is distinct from adjudicate()."
+        },
+        {
+          "role": "Adjudication entrypoint",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts",
+          "sha256": "9d69c9cae7f49da03ec30bf6b96992fcedb010d4e023df0d78adba5d0c0db01a",
+          "line_span": [751, 770],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts#L751-L770",
+          "finding": "adjudicate routes household facts to NeuroSymbolicHybridGateway.verifyEligibility; it is separate from screen()."
+        },
+        {
+          "role": "Neuro-symbolic pipeline call",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts",
+          "sha256": "9d69c9cae7f49da03ec30bf6b96992fcedb010d4e023df0d78adba5d0c0db01a",
+          "line_span": [804, 836],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts#L804-L836",
+          "finding": "_preview passes request.householdFacts unchanged to neuroSymbolicEngine.evaluate."
+        },
+        {
+          "role": "Pipeline sequence",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts",
+          "sha256": "d6b0d20228c6441f73d1a9fa92c6844376584e08c9c271ee0880775996b98042",
+          "line_span": [931, 959],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L931-L959",
+          "finding": "evaluate awaits stageLoad without retaining its returned bundle, then creates a separate policy snapshot, asserts original householdFacts, builds normalized income context, verifies against snapshot.rules, and calculates afterward."
+        },
+        {
+          "role": "Unused stageLoad result",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts",
+          "sha256": "d6b0d20228c6441f73d1a9fa92c6844376584e08c9c271ee0880775996b98042",
+          "line_span": [1094, 1217],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L1094-L1217",
+          "finding": "stageLoad queries approved, date-active Z3 rows and returns a mapped bundle, but evaluate discards that return. This query is not the rule source passed to stageVerify."
+        },
+        {
+          "role": "Snapshot rule loader used by verification",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts",
+          "sha256": "541e13c72818658192ac804b8c20a28dc2276ec3560d6200955134ed13abb3b7",
+          "line_span": [1266, 1353],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts#L1266-L1353",
+          "finding": "loadApprovedSnapRules independently queries approved, effective Z3 rows along an explicit jurisdiction chain, requires z3Logic/citation/effective date, and returns the rules used in the snapshot; the current row was not queried."
+        },
+        {
+          "role": "Snapshot creation",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts",
+          "sha256": "541e13c72818658192ac804b8c20a28dc2276ec3560d6200955134ed13abb3b7",
+          "line_span": [1383, 1447],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts#L1383-L1447",
+          "finding": "The SNAP snapshot calls loadApprovedSnapRules and builds its authority/threshold context; stageSnapshot returns this snapshot to stageVerify."
+        },
+        {
+          "role": "Adjudication snapshot-to-solver path",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts",
+          "sha256": "7b5f35bbc941dc41ed58416d9dbae6f58859d7b108ca771939433a4a04fd9fa8",
+          "line_span": [1414, 1435],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts#L1414-L1435",
+          "finding": "SNAP adjudication creates the same policy snapshot and passes its rules to z3Solver; whether this body is present in the active snapshot was not queried."
+        },
+        {
+          "role": "Adjudication rule consumption",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [700, 734],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L700-L734",
+          "finding": "When snapshot rules are supplied, the solver consumes those rule bodies and filters them by the application date instead of loading a separate canonical set."
+        },
+        {
+          "role": "Typed income input and assertion creation",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/hybridGateway/types.ts",
+          "sha256": "a5125d64684e1c6de0c4e4fc5bb3cb68a9a3e6b9c392eb04f08bb4f52dcf458d",
+          "line_span": [170, 175],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/hybridGateway/types.ts#L170-L175",
+          "finding": "The declared input exposes grossMonthlyIncomeCents as integer cents, not grossMonthlyIncome."
+        },
+        {
+          "role": "Separate state-calculation input mapping",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts",
+          "sha256": "d6b0d20228c6441f73d1a9fa92c6844376584e08c9c271ee0880775996b98042",
+          "line_span": [259, 310],
+          "call_site_line_span": [625, 666],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L259-L310",
+          "call_site_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L625-L666",
+          "finding": "toStateEligibilityInput converts grossMonthlyIncomeCents to grossMonthlyIncome dollars for a calculation input. This is separate from, and not called by, the reviewed stageAssert block."
+        },
+        {
+          "role": "Stage assertion mapping",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts",
+          "sha256": "d6b0d20228c6441f73d1a9fa92c6844376584e08c9c271ee0880775996b98042",
+          "line_span": [1268, 1317],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L1268-L1317",
+          "finding": "stageAssert passes the original householdFacts object to caseAssertionService and forwards the returned assertions; this block adds no gross-income mapping."
+        },
+        {
+          "role": "Adjudication assertion construction",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts",
+          "sha256": "7b5f35bbc941dc41ed58416d9dbae6f58859d7b108ca771939433a4a04fd9fa8",
+          "line_span": [612, 644],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts#L612-L644",
+          "finding": "The adjudication gateway passes the same raw household facts to caseAssertionService and uses its in-memory builder only if database assertion creation fails."
+        },
+        {
+          "role": "Case assertion income predicate",
+          "path": "artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts",
+          "sha256": "11770d271fede37caed18e7ed6b8e5abd64048cc548431768cba4c425c4d878c",
+          "line_span": [282, 290],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts#L282-L290",
+          "finding": "The builder emits GrossMonthlyIncome only when household.grossMonthlyIncome is present. The typed cents field is not read in this block."
+        },
+        {
+          "role": "Policy limit resolution",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/normalizedIncomeContext.ts",
+          "sha256": "da76d6df65699f5a993b66d56879c45a69f03354744c48e8ed9a0babbbd12dcc",
+          "line_span": [355, 482],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/normalizedIncomeContext.ts#L355-L482",
+          "finding": "The normalizer validates monthly gross income in cents, resolves the income percentage, computes grossIncomeLimitCents, and retains FPL/monthly values in cents."
+        },
+        {
+          "role": "Parameter assertion binding",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.ts",
+          "sha256": "657068d313e7dea6f1fa298653048922a6244ee848189cd19f6ab99834fbd52d",
+          "line_span": [97, 109],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.ts#L97-L109",
+          "finding": "The resolver accepts the normalized gross limit and produces system assertions."
+        },
+        {
+          "role": "Exact limit predicate and unit",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.ts",
+          "sha256": "657068d313e7dea6f1fa298653048922a6244ee848189cd19f6ab99834fbd52d",
+          "line_span": [174, 187],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.ts#L174-L187",
+          "finding": "snapGrossIncomeLimitCents receives grossIncomeLimitCents unchanged, and resolveProgramIncomeZ3Rules builds the comparison using grossMonthlyIncome and that cents predicate."
+        },
+        {
+          "role": "Stage verification and solver call",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts",
+          "sha256": "d6b0d20228c6441f73d1a9fa92c6844376584e08c9c271ee0880775996b98042",
+          "line_span": [1373, 1492],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L1373-L1492",
+          "finding": "stageVerify adds parameter assertions and sends its assertion array plus parameterized snapshot rules to z3Solver. The SNAP branch adds parameter values but no grossMonthlyIncome derived fact."
+        },
+        {
+          "role": "Rule parameterization",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/programIncomeZ3ParameterBinding.ts",
+          "sha256": "8310e1a51791a5eeffa1b480765ceca501291167abb5e46ebaadc266ecbb1dc9",
+          "line_span": [82, 203],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/programIncomeZ3ParameterBinding.ts#L82-L203",
+          "finding": "The SNAP income rule is selected by ruleId/fieldName and rewritten to compare grossMonthlyIncome against snapGrossIncomeLimitCents."
+        },
+        {
+          "role": "Fallback variable comparison",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [2733, 2757],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L2733-L2757",
+          "finding": "The fallback compares variable values only when both named assertions are found; this code was not executed."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "The advisory path and SNAP adjudication both use PolicySnapshotService rules; the gateway passes its snapshot rules to z3Solver. This source trace establishes a possible shared rule path, not that the current database row exists or was used in a run.",
+      "related_variants_not_counted": "The source search found related NY/NYC SNAP formulas in distinct files. They are not treated as exact duplicates or included in this federal-body count.",
+      "source_file_full_assessment": "The 4,332-line seedZ3FormalRules.ts remains model-assisted with direct analyst validation pending overall. This body-level assessment does not promote the entire file to fully assessed.",
+      "unresolved_implementation_context": "Neither the typed advisory assertion path nor the focused HybridGateway fact builder shows grossMonthlyIncome being derived from grossMonthlyIncomeCents. Parameter limits and later calculations use distinct cents/dollars boundaries. Active rows, extra extracted facts, and solver execution were not checked."
+    },
+    {
+      "rule_id": "fr_fed_snap_net_income",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= netMonthlyIncome snapNetIncomeLimitCents))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts",
+          "sha256": "fe143a9c8c74a826569b8547ee47cd93b3ee1af21e72a28d11989ad3b7f04d03",
+          "line_span": [186, 197],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts#L186-L197"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+          "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7",
+          "line_span": [45, 56],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts#L45-L56"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts",
+          "sha256": "fe143a9c8c74a826569b8547ee47cd93b3ee1af21e72a28d11989ad3b7f04d03",
+          "line_span": [1555, 1569],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts#L1555-L1569",
+          "occurrence_note": "AXIOM_ENRICHMENTS carries the same comparison plus nonnegative net-income and positive-limit assertions and check-sat in a full SMT-LIB program; tracked separately from the two z3Logic occurrences."
+        }
+      ],
+      "body_and_description_finding": "The two z3Logic occurrences use the same netMonthlyIncome <= snapNetIncomeLimitCents predicate. AXIOM_ENRICHMENTS contains that comparison plus nonnegative-income and positive-limit constraints. The advisory engine discards stageLoad's returned bundle; PolicySnapshotService independently loads approved, effective SNAP rows and supplies snapshot.rules to stageVerify. The adjudication gateway also creates a SNAP snapshot and passes its rules to z3Solver. The runtime binder explicitly selects netMonthlyIncome as the left operand and supplies a household-specific net limit in cents. The typed household input exposes netMonthlyIncomeCents, but both assertion paths pass the raw object to builders that read only netMonthlyIncome; neither derives netMonthlyIncome from the cents field or deductions. The normalizer returns gross, earned and unearned income plus the limit, not a net monthly total. The later calculation adapter does not map netMonthlyIncomeCents. Neither focused typed path shows the body receiving its operand, and matching units are not established.",
+      "implementation_context": [
+        {
+          "role": "Current federal-baseline source registry",
+          "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+          "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+          "line_span": [241, 247],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L241-L247",
+          "finding": "The registered federal source imports the axiomData federal baseline. This is provenance, not proof of a corresponding active database row."
+        },
+        {
+          "role": "Formal-array normalization and enrichment disposition",
+          "path": "artifacts/jawn-iee/source/api/db/authority/formalEligibilityRules.ts",
+          "sha256": "07a5516c4eaa642bc5cca1ce10a6c9534461f4a52fa079d75d7aacc7820d18fc",
+          "line_span": [8, 19],
+          "additional_line_span": [162, 163],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/formalEligibilityRules.ts#L8-L19",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/formalEligibilityRules.ts#L162-L163",
+          "finding": "FEDERAL_AXIOMS is imported into a normalizer that produces records but does not write formal_rules. AXIOM_ENRICHMENTS is explicitly voided; a bounded current-source usage search found no other consumer, so its full SMT-LIB entry is not evidence of runtime execution."
+        },
+        {
+          "role": "Advisory route",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts",
+          "sha256": "9d69c9cae7f49da03ec30bf6b96992fcedb010d4e023df0d78adba5d0c0db01a",
+          "line_span": [405, 455],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts#L405-L455",
+          "finding": "screen() is an advisory route distinct from adjudicate()."
+        },
+        {
+          "role": "Pipeline order",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts",
+          "sha256": "d6b0d20228c6441f73d1a9fa92c6844376584e08c9c271ee0880775996b98042",
+          "line_span": [931, 959],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L931-L959",
+          "finding": "evaluate discards the stageLoad bundle, then creates a separate policy snapshot, asserts input, builds normalized income context, verifies, and only then calculates."
+        },
+        {
+          "role": "Typed net-income input",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/hybridGateway/types.ts",
+          "sha256": "a5125d64684e1c6de0c4e4fc5bb3cb68a9a3e6b9c392eb04f08bb4f52dcf458d",
+          "line_span": [170, 175],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/hybridGateway/types.ts#L170-L175",
+          "finding": "The declared household input exposes netMonthlyIncomeCents in integer cents, not netMonthlyIncome."
+        },
+        {
+          "role": "Stage assertion input and fallback",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts",
+          "sha256": "d6b0d20228c6441f73d1a9fa92c6844376584e08c9c271ee0880775996b98042",
+          "line_span": [1280, 1317],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L1280-L1317",
+          "finding": "stageAssert passes householdFacts unchanged to assertion creation and also uses the same raw input for the in-memory fallback."
+        },
+        {
+          "role": "Database-backed assertion mapping",
+          "path": "artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts",
+          "sha256": "11770d271fede37caed18e7ed6b8e5abd64048cc548431768cba4c425c4d878c",
+          "line_span": [292, 300],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts#L292-L300",
+          "finding": "NetMonthlyIncome is emitted only from household.netMonthlyIncome; the builder labels it a calculation but copies the supplied value and performs no deductions here."
+        },
+        {
+          "role": "In-memory assertion mapping",
+          "path": "artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts",
+          "sha256": "11770d271fede37caed18e7ed6b8e5abd64048cc548431768cba4c425c4d878c",
+          "line_span": [511, 535],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts#L511-L535",
+          "finding": "The fallback assertion builder likewise reads netMonthlyIncome, not netMonthlyIncomeCents."
+        },
+        {
+          "role": "Income normalization and limit",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/normalizedIncomeContext.ts",
+          "sha256": "da76d6df65699f5a993b66d56879c45a69f03354744c48e8ed9a0babbbd12dcc",
+          "line_span": [355, 485],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/normalizedIncomeContext.ts#L355-L485",
+          "finding": "The normalizer computes netIncomeLimitCents from the household-size FPL monthly amount, but its returned context has no net household-income field; it includes gross, earned and unearned amounts."
+        },
+        {
+          "role": "SNAP parameter assertion",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.ts",
+          "sha256": "657068d313e7dea6f1fa298653048922a6244ee848189cd19f6ab99834fbd52d",
+          "line_span": [97, 109],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.ts#L97-L109",
+          "finding": "The resolved netIncomeLimitCents is accepted as a system-parameter input."
+        },
+        {
+          "role": "Net limit value and unit",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.ts",
+          "sha256": "657068d313e7dea6f1fa298653048922a6244ee848189cd19f6ab99834fbd52d",
+          "line_span": [174, 186],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.ts#L174-L186",
+          "finding": "snapNetIncomeLimitCents receives the required net-income limit in cents and is emitted as a system assertion."
+        },
+        {
+          "role": "SNAP net operand selection",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/programIncomeZ3ParameterBinding.ts",
+          "sha256": "8310e1a51791a5eeffa1b480765ceca501291167abb5e46ebaadc266ecbb1dc9",
+          "line_span": [16, 29],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/programIncomeZ3ParameterBinding.ts#L16-L29",
+          "finding": "The SNAP net binding explicitly chooses netMonthlyIncome as its left operand."
+        },
+        {
+          "role": "Rule parameterization",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/programIncomeZ3ParameterBinding.ts",
+          "sha256": "8310e1a51791a5eeffa1b480765ceca501291167abb5e46ebaadc266ecbb1dc9",
+          "line_span": [163, 203],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/programIncomeZ3ParameterBinding.ts#L163-L203",
+          "finding": "The bound source rule becomes netMonthlyIncome <= snapNetIncomeLimitCents."
+        },
+        {
+          "role": "Unused stageLoad result",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts",
+          "sha256": "d6b0d20228c6441f73d1a9fa92c6844376584e08c9c271ee0880775996b98042",
+          "line_span": [1094, 1217],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L1094-L1217",
+          "finding": "stageLoad reads approved, date-active rules into a bundle, but evaluate discards that return. This is not the rule source passed to stageVerify."
+        },
+        {
+          "role": "Snapshot rule loader used by verification",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts",
+          "sha256": "541e13c72818658192ac804b8c20a28dc2276ec3560d6200955134ed13abb3b7",
+          "line_span": [1266, 1353],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts#L1266-L1353",
+          "finding": "loadApprovedSnapRules independently queries approved, effective Z3 rows along the jurisdiction chain, requires executable logic/citation/effective date, and returns the rules used by the snapshot; the current row was not queried."
+        },
+        {
+          "role": "Snapshot creation",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts",
+          "sha256": "541e13c72818658192ac804b8c20a28dc2276ec3560d6200955134ed13abb3b7",
+          "line_span": [1383, 1447],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts#L1383-L1447",
+          "finding": "The SNAP snapshot invokes loadApprovedSnapRules and supplies its rules to stageVerify."
+        },
+        {
+          "role": "Adjudication snapshot-to-solver path",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts",
+          "sha256": "7b5f35bbc941dc41ed58416d9dbae6f58859d7b108ca771939433a4a04fd9fa8",
+          "line_span": [612, 644],
+          "call_site_line_span": [1414, 1435],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts#L612-L644",
+          "call_site_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts#L1414-L1435",
+          "finding": "The gateway builds assertions from the same household input, creates the SNAP snapshot, and passes snapshot rules to z3Solver. The current rule row was not queried."
+        },
+        {
+          "role": "Adjudication entrypoint",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts",
+          "sha256": "9d69c9cae7f49da03ec30bf6b96992fcedb010d4e023df0d78adba5d0c0db01a",
+          "line_span": [751, 770],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts#L751-L770",
+          "finding": "adjudicate calls the hybrid gateway with the supplied household facts; this is separate from advisory screen()."
+        },
+        {
+          "role": "Adjudication rule consumption",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [700, 734],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L700-L734",
+          "finding": "The solver consumes supplied SNAP snapshot bodies and applies temporal filtering."
+        },
+        {
+          "role": "Stage verification and evaluator call",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts",
+          "sha256": "d6b0d20228c6441f73d1a9fa92c6844376584e08c9c271ee0880775996b98042",
+          "line_span": [1443, 1492],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L1443-L1492",
+          "finding": "The SNAP verification branch adds resolved parameter assertions, then passes its assertions and parameterized rules to z3Solver; it does not add a netMonthlyIncome derived fact."
+        },
+        {
+          "role": "Separate calculation input",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts",
+          "sha256": "d6b0d20228c6441f73d1a9fa92c6844376584e08c9c271ee0880775996b98042",
+          "line_span": [259, 310],
+          "call_site_line_span": [625, 666],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L259-L310",
+          "call_site_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts#L625-L666",
+          "finding": "The later state-calculation adapter converts gross and earned cents to dollars and derives unearned income; it does not copy netMonthlyIncomeCents, and the pipeline calls this after stageVerify."
+        },
+        {
+          "role": "Fallback evaluator",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [2733, 2757],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L2733-L2757",
+          "finding": "The fallback compares the variable only when both named assertions are found; this path was not executed."
+        },
+        {
+          "role": "Parameterized-rule test",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3ParameterBinding.test.ts",
+          "sha256": "9693c8aa2ec6dbea222944fd56996553a636c192ffa76fbaf441d798eca779d5",
+          "line_span": [29, 68],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3ParameterBinding.test.ts#L29-L68",
+          "finding": "The test source asserts the parameterized net comparison across four jurisdictions, but was not run."
+        },
+        {
+          "role": "Parameter-assertion test",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.test.ts",
+          "sha256": "888aca1e8733cc1021b30d8c13e4d5ab7447a601b98330cb2d3f766424f2bc2b",
+          "line_span": [5, 41],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.test.ts#L5-L41",
+          "finding": "The test source supplies net-limit cents and checks system-assertion behavior; it was not run and does not prove the household net operand is present."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "The advisory path and SNAP adjudication both use PolicySnapshotService rules; the gateway passes its snapshot rules to z3Solver. This source trace establishes a possible shared rule path, not that the current database row exists or was used in a run.",
+      "related_variants_not_counted": "AXIOM_ENRICHMENTS at seedZ3FormalRules.ts#L1555-L1569 is preserved as an alternate full-SMT representation with additional constraints; formalEligibilityRules.ts imports and explicitly voids it, and the bounded source usage scan found no other consumer. It is not counted as a separate runtime body.",
+      "source_file_full_assessment": "The 4,332-line seedZ3FormalRules.ts remains model-assisted with direct analyst validation pending overall. This body-level assessment does not promote the entire file to fully assessed.",
+      "unresolved_implementation_context": "Neither the typed advisory assertion path nor the focused HybridGateway fact builder shows netMonthlyIncome being derived from netMonthlyIncomeCents or allowable deductions. The active RAC row, extra extracted facts, solver outcome, and legal correctness were not checked."
+    },
+    {
+      "rule_id": "fr_fed_tanf_lifetime_limit",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= tanfCountableMonths 60))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts",
+          "sha256": "fe143a9c8c74a826569b8547ee47cd93b3ee1af21e72a28d11989ad3b7f04d03",
+          "line_span": [199, 212],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts#L199-L212"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+          "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7",
+          "line_span": [58, 70],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts#L58-L70"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts",
+          "sha256": "fe143a9c8c74a826569b8547ee47cd93b3ee1af21e72a28d11989ad3b7f04d03",
+          "line_span": [1700, 1712],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts#L1700-L1712",
+          "representation": "AXIOM_ENRICHMENTS full-SMT alternate"
+        }
+      ],
+      "body_and_description_finding": "The formal-array and federal-baseline bodies both use <=60, so exactly 60 months satisfies the written predicate. Their description says the restriction applies at 60 or more months; that text/body boundary differs and is recorded without making a legal conclusion. The AXIOM_ENRICHMENTS copy adds tanfCountableMonths >= 0 before the same <=60 check. The federal predicate itself does not encode state-specific limits or hardship handling.",
+      "implementation_context": [
+        {
+          "role": "Federal baseline source registry",
+          "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+          "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+          "line_span": [241, 247],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L241-L247",
+          "finding": "The registry names the federal axiom source; this is provenance, not evidence of an active database row."
+        },
+        {
+          "role": "Formal source normalization and alternate disposition",
+          "path": "artifacts/jawn-iee/source/api/db/authority/formalEligibilityRules.ts",
+          "sha256": "07a5516c4eaa642bc5cca1ce10a6c9534461f4a52fa079d75d7aacc7820d18fc",
+          "line_span": [8, 19],
+          "additional_line_span": [162, 163],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/formalEligibilityRules.ts#L8-L19",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/formalEligibilityRules.ts#L162-L163",
+          "finding": "The normalizer imports the rule source but does not persist rows; AXIOM_ENRICHMENTS is explicitly voided, and a bounded use scan found no other consumer."
+        },
+        {
+          "role": "Adjudication entrypoint",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts",
+          "sha256": "9d69c9cae7f49da03ec30bf6b96992fcedb010d4e023df0d78adba5d0c0db01a",
+          "line_span": [751, 770],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts#L751-L770",
+          "finding": "adjudicate routes the request through NeuroSymbolicHybridGateway.verifyEligibility with the supplied household facts."
+        },
+        {
+          "role": "Canonical approved-rule loader",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [190, 255],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L190-L255",
+          "finding": "For non-SNAP adjudication, the solver loads approved Z3 rows from jawn_iee.rac_rules for the exact jurisdiction and program. The active row was not queried."
+        },
+        {
+          "role": "Solver assertion and rule selection",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [652, 662],
+          "additional_line_span": [700, 734],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L652-L662",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L700-L734",
+          "finding": "The solver uses prebuilt assertions when supplied and otherwise reads case assertions; without snapshot rules it calls the canonical loader and filters by application date."
+        },
+        {
+          "role": "Gateway assertion creation and solver call",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts",
+          "sha256": "7b5f35bbc941dc41ed58416d9dbae6f58859d7b108ca771939433a4a04fd9fa8",
+          "line_span": [612, 644],
+          "call_site_line_span": [1414, 1435],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts#L612-L644",
+          "call_site_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts#L1414-L1435",
+          "finding": "The gateway builds assertions from householdFacts and invokes the solver; TANF does not receive the SNAP snapshot argument, so the solver uses the approved RAC loader."
+        },
+        {
+          "role": "Declared household month input",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/hybridGateway/types.ts",
+          "sha256": "a5125d64684e1c6de0c4e4fc5bb3cb68a9a3e6b9c392eb04f08bb4f52dcf458d",
+          "line_span": [210, 223],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/hybridGateway/types.ts#L210-L223",
+          "finding": "HouseholdFactsInput exposes optional monthsReceived, not tanfCountableMonths."
+        },
+        {
+          "role": "Assertion-builder TANF field",
+          "path": "artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts",
+          "sha256": "11770d271fede37caed18e7ed6b8e5abd64048cc548431768cba4c425c4d878c",
+          "line_span": [78, 85],
+          "additional_line_span": [688, 697],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts#L78-L85",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts#L688-L697",
+          "finding": "The builder accepts tanfTimeLimitMonths and emits TANFTimeLimitMonths; it does not read the declared monthsReceived field or emit tanfCountableMonths."
+        },
+        {
+          "role": "Automatic adjudication fact construction",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/autoEvaluate.service.ts",
+          "sha256": "4ef0523bee4f8236038fc20c99a5d68b1c60379f05fc648ba2f3ffb469922731",
+          "line_span": [334, 347],
+          "call_site_line_span": [377, 425],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/autoEvaluate.service.ts#L334-L347",
+          "call_site_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/autoEvaluate.service.ts#L377-L425",
+          "finding": "The automatic submission path reads household size, total income and assets, builds facts without monthsReceived, then calls facade.adjudicate."
+        },
+        {
+          "role": "Defined but uncalled TANF derived-fact helper",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts",
+          "sha256": "2f9c2aa8818b360bcc7fefd57dfc6e5c2b0f0a1dbf144aa203044fcdc5b45429",
+          "line_span": [507, 524],
+          "additional_line_span": [563, 564],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts#L507-L524",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts#L563-L564",
+          "finding": "The MD/PA helper can map monthsReceived to tanfCountableMonths, defaulting a missing value to zero. A bounded current-source usage search found no caller of getDerivedFacts; this is not evidence that the mapping runs."
+        },
+        {
+          "role": "TANF calculation input and local time-limit evaluator",
+          "path": "artifacts/jawn-iee/source/programs/tanf/tanfRulesEngine.service.ts",
+          "sha256": "28bb981d227500122b75f8a9d8d76acd2f2048a8cfb02c46d4b3a45eb7f7b0e2",
+          "line_span": [69, 88],
+          "additional_line_span": [225, 242],
+          "additional_line_span_2": [462, 495],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/programs/tanf/tanfRulesEngine.service.ts#L69-L88",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/programs/tanf/tanfRulesEngine.service.ts#L225-L242",
+          "additional_source_link_2": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/programs/tanf/tanfRulesEngine.service.ts#L462-L495",
+          "finding": "The separate TANF engine accepts monthsReceived and loads active time-limit rows from the database. It rejects when remaining months are <=0 and bypasses the check for a hardship exemption; no database values were read."
+        },
+        {
+          "role": "MD adapter and hybrid proof input",
+          "path": "artifacts/jawn-iee/source/engine/policy/adapters/rulesEngineAdapter.service.ts",
+          "sha256": "08157dd70926eb4d54f0979d30c8cc0decd1c726a58ddcf21b420da858641c43",
+          "line_span": [487, 513],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/adapters/rulesEngineAdapter.service.ts#L487-L513",
+          "finding": "The MD TANF adapter forwards monthsReceivedBenefits to the local TANF engine. That engine's subsequent facade.adjudicate request omits monthsReceived and fvoWaiverActive from householdFacts."
+        },
+        {
+          "role": "Multi-state adapter limit handling",
+          "path": "artifacts/jawn-iee/source/engine/policy/adapters/rulesEngineAdapter.service.ts",
+          "sha256": "08157dd70926eb4d54f0979d30c8cc0decd1c726a58ddcf21b420da858641c43",
+          "line_span": [936, 1018],
+          "additional_line_span": [1030, 1085],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/adapters/rulesEngineAdapter.service.ts#L936-L1018",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/adapters/rulesEngineAdapter.service.ts#L1030-L1085",
+          "finding": "This adapter accepts monthsReceivedBenefits and passes it to the gateway, but its local _meetsTimeLimit value is not included in isEligible. A verified gateway result can override the local result; the gateway assertion mapping for tanfCountableMonths is not found."
+        },
+        {
+          "role": "State-engine dispatch",
+          "path": "artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.dispatch.ts",
+          "sha256": "4afd17d5513e362670fcddd2ede060ea828b2b77c7d6b8fccad306b5501498de",
+          "line_span": [273, 291],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.dispatch.ts#L273-L291",
+          "finding": "A separate dispatch path routes TANF to the jurisdiction-specific engine. The state engine implementations and their month-history inputs are not reconciled in this body record."
+        },
+        {
+          "role": "Reporting-only month source",
+          "path": "artifacts/jawn-iee/source/compliance/reporting/tanfFederalReporting.service.ts",
+          "sha256": "b5ab73df75aac74b6c925e68a32bc1d22b8c7e5bde688584f100778941f65a02",
+          "line_span": [565, 584],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/compliance/reporting/tanfFederalReporting.service.ts#L565-L584",
+          "finding": "Federal reporting reads appData.monthsReceived into countableMonths; no connection from that report path to the eligibility solver was found."
+        },
+        {
+          "role": "Separate static TANF snapshot path",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts",
+          "sha256": "541e13c72818658192ac804b8c20a28dc2276ec3560d6200955134ed13abb3b7",
+          "line_span": [38, 50],
+          "additional_line_span": [919, 932],
+          "additional_line_span_2": [1362, 1381],
+          "additional_line_span_3": [1448, 1450],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts#L38-L50",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts#L919-L932",
+          "additional_source_link_2": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts#L1362-L1381",
+          "additional_source_link_3": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts#L1448-L1450",
+          "finding": "The static TANF snapshot rule uses monthsReceived <=60, but the non-SNAP snapshot path then requests thresholds that are configured only for SNAP and throws for TANF; this is not a verified execution route for the body."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "Current jawn-iee TypeScript source",
+          "pattern": "monthsReceived|tanfCountableMonths|tanfTimeLimitMonths|TANFTimeLimitMonths",
+          "result": "Found separate state-specific Z3 bodies with different limits. Arizona's 12- and 24-month bodies are now assessed separately; other state-specific bodies remain unassessed."
+        },
+        {
+          "scope": "Current jawn-iee TypeScript source",
+          "pattern": "getDerivedFacts|mdPaTanfFacts",
+          "result": "Found helper definitions and registrations but no call site; no runtime derived-fact execution is claimed."
+        },
+        {
+          "scope": "Current jawn-iee test source",
+          "pattern": "tanfCountableMonths|fr_fed_tanf_lifetime_limit",
+          "result": "No matching test source found by this bounded exact-name search; no tests were run."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "This is a source-to-solver path assessment, not proof that an approved TANF row exists or that the body was executed. The gateway can load an approved row by exact jurisdiction/program, but the inspected typed fact builders do not connect monthsReceived to tanfCountableMonths. Other local and jurisdiction engines are distinct paths.",
+      "related_variants_not_counted": "The AXIOM_ENRICHMENTS full-SMT copy adds a nonnegative constraint and is explicitly voided by formalEligibilityRules.ts; it is an alternate representation, not a separate runtime body. Current source search also finds state-specific bodies with different limits; none are counted here. The static TANF PolicySnapshot formula and the local TANF engine are separate implementations, not duplicate source occurrences.",
+      "source_file_full_assessment": "The 4,332-line seedZ3FormalRules.ts remains model-assisted with direct analyst validation pending overall. This body-level assessment does not promote the entire file or the state-specific rule files to fully assessed.",
+      "unresolved_implementation_context": "No persisted family-history source was traced into the typed autoEvaluate facts. Adapter payloads can carry monthsReceivedBenefits, but the MD hybrid proof omits it and the multi-state gateway has no traced predicate mapping. The Arizona 12- and 24-month source bodies are now separately assessed; other state-specific evaluators remain pending. The approved row, exact caller population, runtime solver outcome, and legal correctness remain unverified."
+    },
+    {
+      "rule_id": "fr_az_tanf_state_lifetime_limit",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= tanfCountableMonths 12))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+          "sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3",
+          "line_span": [74, 93],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts#L74-L93"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts",
+          "sha256": "13992c8d3e7ee135e9eb8923820f50a204d6225719d00256b2135adde3559055",
+          "line_span": [74, 93],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts#L74-L93"
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "engine/z3/stateRules/az.rules.ts",
+          "sha256": "f9e6a7a5ab0b856a8e2342c5e70550fee43b14887fff86a38805a3e0a2184afa",
+          "line_span": [72, 87],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/az.rules.ts#L72-L87"
+        }
+      ],
+      "body_and_description_finding": "Both occurrences use the same ID and <=12 expression. The axiomData description says the limit applies to state-funded months while federally funded months may continue to 60; the predicate itself constrains one variable and does not encode a funding-source distinction. The description's claim that this is the most restrictive of 24 jurisdictions was not independently checked.",
+      "implementation_context": [
+        {
+          "role": "Axiom-data source registration",
+          "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+          "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+          "line_span": [14, 17],
+          "additional_line_span": [178, 183],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L14-L17",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L178-L183",
+          "finding": "The registry imports AZ_AXIOMS from axiomData/az and registers that array under axiomData/az. Registry presence does not prove an approved database row."
+        },
+        {
+          "role": "Historical seed entrypoint",
+          "path": "artifacts/jawn-iee/source/api/db/seeds/seedAllAxioms.ts",
+          "sha256": "26cd0894c0a17c5c714b068a0e86c4a00ef81f5a3f593506fa169dd82f90030d",
+          "line_span": [1, 12],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/seeds/seedAllAxioms.ts#L1-L12",
+          "finding": "This file re-exports source records and says it does not write formal_rules; reviewed drafts are published separately. It is not evidence of this body's publication."
+        },
+        {
+          "role": "Approved runtime rule loader",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [190, 215],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L190-L215",
+          "finding": "The solver loads approved Z3 rows from jawn_iee.rac_rules by exact jurisdiction and program. It does not import the static engine/z3 AZ array; no live row was queried."
+        },
+        {
+          "role": "AZ state-engine input type",
+          "path": "artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.shared.ts",
+          "sha256": "95c1a4138b091f79454c45746a08de98db12897e94040fba28b14d478a0df433",
+          "line_span": [106, 130],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.shared.ts#L106-L130",
+          "finding": "StateEligibilityInput has no monthsReceived or countable-month field."
+        },
+        {
+          "role": "Hybrid state-input construction",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/rulesEngine.service.ts",
+          "sha256": "8c35fce3e1f29965625f2384772a373e5706b9887b56ae7164b99140ad791982",
+          "line_span": [1352, 1367],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/rulesEngine.service.ts#L1352-L1367",
+          "finding": "The state-calculator call constructs its input without household TANF month history."
+        },
+        {
+          "role": "TANF jurisdiction dispatch",
+          "path": "artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.dispatch.ts",
+          "sha256": "4afd17d5513e362670fcddd2ede060ea828b2b77c7d6b8fccad306b5501498de",
+          "line_span": [273, 290],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.dispatch.ts#L273-L290",
+          "finding": "The local state-engine route dispatches TANF to the selected jurisdiction calculator, including Arizona."
+        },
+        {
+          "role": "Arizona TANF evaluator",
+          "path": "artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/az.rulesEngine.ts",
+          "sha256": "1a8a578aa21bf9178d37d9979df6988fe9fb3cf34450d893db3d97119a513d80",
+          "line_span": [144, 218],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/az.rulesEngine.ts#L144-L218",
+          "finding": "The local AZ TANF method calculates income and dependent-child checks, then sets eligibility from those checks. Its returned citation mentions a 12-month limit, but no month-history input or time-limit condition is evaluated."
+        },
+        {
+          "role": "Related TANF derived-fact helper",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts",
+          "sha256": "2f9c2aa8818b360bcc7fefd57dfc6e5c2b0f0a1dbf144aa203044fcdc5b45429",
+          "line_span": [507, 524],
+          "additional_line_span": [561, 565],
+          "additional_line_span_2": [616, 625],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts#L507-L524",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts#L561-L565",
+          "additional_source_link_2": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts#L616-L625",
+          "finding": "A helper maps monthsReceived to tanfCountableMonths for MD and PA, defaulting a missing value to 0. AZ is not registered to that helper, and the earlier bounded call-site search found no invocation of getDerivedFacts."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 AZ seed and exact-code solver path",
+          "path": "api/db/seeds/seedZ3Axioms.ts",
+          "sha256": "e8f220a00881ccf12287f1ed0b8e99da595e133a071e3eb4589d9d276bf1adb0",
+          "line_span": [57, 103],
+          "additional_source_path": "api/db/seeds/seedAllAxioms.ts",
+          "additional_source_sha256": "fb71e26f34e3f281dfe8b1e3838e5c5539a87b3c3f53d81f409013a32bf95aec",
+          "additional_line_span": [64, 72],
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedAllAxioms.ts#L64-L72",
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedZ3Axioms.ts#L57-L103",
+          "finding": "AZ_AXIOMS is included in the formalRules upsert. The unified seed calls both this AZ_AXIOMS seed and the separate multi-state AZ TANF seed. JAWNmono1's solver compares stateCode/programCode by exact equality; its AZ seed values are AZ and az_tanf. No seed was run and no database row was checked."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 rule input construction",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [1043, 1116],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1043-L1116",
+          "finding": "The real solver creates variables from case assertion predicate names. A bounded exact-name search found no tanfCountableMonths or AZ-specific month binding in this solver file; assertion population and runtime evaluation remain unverified."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 AZ rule test source",
+          "path": "tests/unit/stateRulesConformance.test.ts",
+          "sha256": "e9d96defca25fa175e0bd0ad8867479b5b7fe869a9a4ba1440e236a186540729",
+          "line_span": [180, 203],
+          "additional_line_span": [443, 478],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L180-L203",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L443-L478",
+          "finding": "The test source includes AZ_AXIOMS and checks the TANF income-threshold label and multiplier. It does not establish a month-history binding; tests were not run."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "Current jawn-iee source",
+          "pattern": "fr_az_tanf_state_lifetime_limit",
+          "result": "Found two same-ID occurrences with the same <=12 expression: axiomData/az.rules.ts and engine/z3/jurisdictionRules/az.rules.ts. They are one body with two origins, not two progress credits."
+        },
+        {
+          "scope": "Current source implementation outside rule-definition directories",
+          "pattern": "tanfCountableMonths|azEmpowerCountableMonths",
+          "result": "The only focused mapping is the MD/PA derived-fact helper; no Arizona month input, registration, or expression binding was found in the inspected engine path."
+        },
+        {
+          "scope": "Current jawn-iee test source",
+          "pattern": "fr_az_tanf_state_lifetime_limit|tanfCountableMonths",
+          "result": "No matching test source was returned by this bounded exact-name search; no tests were run."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "The JAWNmono1 seed runner includes this body in its formalRules upsert, but execution and active rows were not checked. Its solver uses exact AZ/az_tanf matching; no AZ month-history binding was found in the focused solver search. The jawnarch axiomData registry and local AZ evaluator remain separate paths.",
+      "related_variants_not_counted": "The federal <=60 predicate is a separate body. The distinct 24-month Arizona predicate is assessed separately below; its source relationship remains unresolved rather than being folded into this 12-month body.",
+      "source_file_full_assessment": "Only this body and its focused source/evaluator context were assessed; the AZ source files and state-rule corpus remain incomplete.",
+      "unresolved_implementation_context": "The state-funded meaning of tanfCountableMonths is not established by the predicate or typed AZ input. JAWNmono1's seed path contains a separate 24-month body under the same AZ/az_tanf key; no precedence, actual seed execution, active row, or month-fact binding was verified. Continue with the bodies kept separate; enum membership is not required for source review."
+    },
+    {
+      "rule_id": "fr_az_tanf_24_month_limit",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= azEmpowerCountableMonths 24))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-tanf.rules.ts",
+          "sha256": "53a7a0d0e394fee019ec8c5a37a566d7239e8032737a0ef3a1681666bcfd5766",
+          "line_span": [4, 21],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-tanf.rules.ts#L4-L21"
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "api/db/seeds/seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts",
+          "sha256": "6a46c338f06612ae7e2aeee49c3e65ef3fabbcd2c5c8f7d84cfce02efa103549",
+          "line_span": [700, 722],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts#L700-L722"
+        }
+      ],
+      "body_and_description_finding": "This separate AZ TANF body caps azEmpowerCountableMonths at 24. Its description says months are cumulative within any 60-month period and cites a separate federal 60-month ceiling, but the expression itself only compares one variable to 24; it does not encode a rolling window or a second federal ceiling.",
+      "implementation_context": [
+        {
+          "role": "Generated governed-rule aggregation",
+          "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-index.ts",
+          "sha256": "cbce4ef1e4b73ca957235398a0a7149b598a9a7d6066125fb47d044c7d33e4f9",
+          "line_span": [81, 82],
+          "additional_line_span": [128, 129],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-index.ts#L81-L82",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-index.ts#L128-L129",
+          "finding": "The aggregation imports and spreads the 24-month body into the combined governed AZ rule array."
+        },
+        {
+          "role": "Separate Rules-as-Code source registration",
+          "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+          "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+          "line_span": [482, 487],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L482-L487",
+          "finding": "The combined governed array is registered under governed/ga-wa-co-nj-de-ma-nc-tn-az, separately from axiomData/az, which contains the 12-month body. No source-priority rule was found in these entries."
+        },
+        {
+          "role": "Source publication boundary",
+          "path": "artifacts/jawn-iee/source/api/db/seeds/seedAllAxioms.ts",
+          "sha256": "26cd0894c0a17c5c714b068a0e86c4a00ef81f5a3f593506fa169dd82f90030d",
+          "line_span": [1, 12],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/seeds/seedAllAxioms.ts#L1-L12",
+          "finding": "The entrypoint is a source index, not a database writer; the code says reviewed drafts are published separately. Publication state was not checked."
+        },
+        {
+          "role": "Approved runtime rule loader",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [190, 215],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L190-L215",
+          "finding": "The runtime Z3 loader reads approved database rows for exact jurisdiction and program; no database row was queried to identify which AZ limit, if either, is active."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 combined AZ rule seed and loader",
+          "path": "api/db/seeds/seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts",
+          "sha256": "6a46c338f06612ae7e2aeee49c3e65ef3fabbcd2c5c8f7d84cfce02efa103549",
+          "line_span": [700, 722],
+          "additional_source_path": "api/db/seeds/seedAllAxioms.ts",
+          "additional_source_sha256": "fb71e26f34e3f281dfe8b1e3838e5c5539a87b3c3f53d81f409013a32bf95aec",
+          "additional_line_span": [64, 72],
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedAllAxioms.ts#L64-L72",
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts#L700-L722",
+          "finding": "The separate seed inserts the 24-month row, while seedAllAxioms also inserts AZ_AXIOMS, including the 12-month row. The exact stateCode/programCode query can select all approved matching rows; it assigns no source-family priority. Seed execution and active rows were not verified."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 month-fact construction",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [1043, 1116],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1043-L1116",
+          "finding": "Only case-assertion predicate names create solver variables. The focused solver search found no azEmpowerCountableMonths binding; this body is not proven to receive household month history."
+        },
+        {
+          "role": "Arizona evaluator and input",
+          "path": "artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/az.rulesEngine.ts",
+          "sha256": "1a8a578aa21bf9178d37d9979df6988fe9fb3cf34450d893db3d97119a513d80",
+          "line_span": [144, 218],
+          "additional_source_path": "artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.shared.ts",
+          "additional_source_sha256": "95c1a4138b091f79454c45746a08de98db12897e94040fba28b14d478a0df433",
+          "additional_line_span": [106, 130],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/az.rulesEngine.ts#L144-L218",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.shared.ts#L106-L130",
+          "finding": "The AZ state calculator uses income and dependent-child checks; its typed input has no monthsReceived field and the method has no time-limit condition."
+        },
+        {
+          "role": "Hybrid state-input construction",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/rulesEngine.service.ts",
+          "sha256": "8c35fce3e1f29965625f2384772a373e5706b9887b56ae7164b99140ad791982",
+          "line_span": [1352, 1367],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/rulesEngine.service.ts#L1352-L1367",
+          "finding": "The composed state-calculator input omits TANF month history."
+        },
+        {
+          "role": "TANF jurisdiction dispatch",
+          "path": "artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.dispatch.ts",
+          "sha256": "4afd17d5513e362670fcddd2ede060ea828b2b77c7d6b8fccad306b5501498de",
+          "line_span": [273, 290],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.dispatch.ts#L273-L290",
+          "finding": "The local engine route invokes the state calculator for TANF and jurisdiction."
+        },
+        {
+          "role": "Derived-fact registration boundary",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts",
+          "sha256": "2f9c2aa8818b360bcc7fefd57dfc6e5c2b0f0a1dbf144aa203044fcdc5b45429",
+          "line_span": [507, 524],
+          "additional_line_span": [561, 565],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts#L507-L524",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts#L561-L565",
+          "finding": "The only inspected monthsReceived-to-tanfCountableMonths helper is registered for MD and PA, not AZ; no mapping for azEmpowerCountableMonths was found."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "Current jawn-iee source",
+          "pattern": "fr_az_tanf_24_month_limit|azEmpowerCountableMonths",
+          "result": "Found one 24-month body in the generated governed-rules source and its aggregate registration. No evaluator-side binding for azEmpowerCountableMonths was found in the focused implementation search."
+        },
+        {
+          "scope": "Current jawn-iee test source",
+          "pattern": "fr_az_tanf_24_month_limit|azEmpowerCountableMonths",
+          "result": "No matching test source was returned by this bounded exact-name search; no tests were run."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "The JAWNmono1 database seed includes this body and the current jawnarch governed source aggregates it. JAWNmono1's seed runner also includes the separate 12-month array; its exact-match loader selects all approved rows for AZ/az_tanf without source-family priority. Neither seed execution nor an active row was verified. The local AZ calculator does not evaluate either month predicate.",
+      "related_variants_not_counted": "The 12-month expression in axiomData/az.rules.ts and engine/z3/jurisdictionRules/az.rules.ts is a separate same-expression body with two origins, recorded above. The federal <=60 body is another independent rule.",
+      "source_file_full_assessment": "Only this body and its focused registry/input/evaluator context were assessed; the generated governed-rule corpus remains incomplete.",
+      "unresolved_implementation_context": "The two FY2026 bodies use different variables and statutory citations. JAWNmono1 can seed both under the same exact AZ/az_tanf key, but no live rows, caller values, or month-history binding was checked. Preserve them separately; enum membership is not a prerequisite for source review."
+    },
+    {
+      "rule_id": "fr_az_tanf_income_46fpl",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= (* 100 monthlyGrossIncome) (* 46 federalPovertyLevel)))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "engine/z3/stateRules/az.rules.ts",
+          "sha256": "f9e6a7a5ab0b856a8e2342c5e70550fee43b14887fff86a38805a3e0a2184afa",
+          "line_span": [90, 105],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/az.rules.ts#L90-L105"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+          "sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3",
+          "line_span": [95, 110],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts#L95-L110"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts",
+          "sha256": "13992c8d3e7ee135e9eb8923820f50a204d6225719d00256b2135adde3559055",
+          "line_span": [95, 110],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts#L95-L110"
+        }
+      ],
+      "body_and_description_finding": "The same cross-multiply expression appears under the same ID in JAWNmono1 and twice in jawnarch. The description frames this as an approximately 46% FPL income screen, but the expression itself only compares monthlyGrossIncome with federalPovertyLevel; it does not define units, household-size lookup, or a source for either value.",
+      "implementation_context": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 AZ source and seed registration",
+          "path": "engine/z3/stateRules/az.rules.ts",
+          "sha256": "f9e6a7a5ab0b856a8e2342c5e70550fee43b14887fff86a38805a3e0a2184afa",
+          "line_span": [90, 105],
+          "additional_source_path": "api/db/seeds/seedZ3Axioms.ts",
+          "additional_source_sha256": "e8f220a00881ccf12287f1ed0b8e99da595e133a071e3eb4589d9d276bf1adb0",
+          "additional_line_span": [57, 103],
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedZ3Axioms.ts#L57-L103",
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/az.rules.ts#L90-L105",
+          "finding": "AZ_AXIOMS is included in the formalRules upsert; api/db/seed.ts includes seedAllAxioms in its seed-step list. The seed assigns approved/valid flags, but no seed was executed and no live row was checked."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 exact-code rule loader",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [389, 445],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L389-L445",
+          "finding": "The solver applies only its listed string aliases, then queries stateCode/programCode by exact equality and filters approved, valid, effective rows. AZ_TANF is not in the alias map; the seed's AZ/az_tanf pair matches only when those exact values reach this path."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 variable construction and expression parser",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [1043, 1116],
+          "additional_line_span": [1385, 1412],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1043-L1116",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1385-L1412",
+          "finding": "The solver recognizes this cross-multiply form and creates integer variables, but assertion values must constrain them. The focused source search found no Arizona-specific monthlyGrossIncome/federalPovertyLevel assertion mapping; absent those facts the expression is not tied to applicant values."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 test source",
+          "path": "tests/unit/stateRulesConformance.test.ts",
+          "sha256": "e9d96defca25fa175e0bd0ad8867479b5b7fe869a9a4ba1440e236a186540729",
+          "line_span": [180, 203],
+          "additional_line_span": [443, 478],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L180-L203",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L443-L478",
+          "finding": "The test source includes AZ_AXIOMS and asserts a TANF income screen and matching FPL label/multiplier. These tests were not run and do not establish runtime input binding or legal accuracy."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 source-file duplicate relationship",
+          "path": "engine/z3/stateRules/az.rules.ts",
+          "sha256": "f9e6a7a5ab0b856a8e2342c5e70550fee43b14887fff86a38805a3e0a2184afa",
+          "line_span": [90, 105],
+          "additional_source_path": "artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts",
+          "additional_source_repository": "Nash0984/jawnarch",
+          "additional_source_sha256": "13992c8d3e7ee135e9eb8923820f50a204d6225719d00256b2135adde3559055",
+          "additional_line_span": [95, 110],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/az.rules.ts#L90-L105",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts#L95-L110",
+          "finding": "The expression and ID are the same across these origins. They are recorded as one body with separate repository and source-registration contexts."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "Current JAWNmono1 solver/runtime source",
+          "pattern": "monthlyGrossIncome|federalPovertyLevel|fr_az_tanf_income_46fpl",
+          "result": "The rule names occur in seed/source code and generic parser examples, but no Arizona-specific case-assertion mapping was found in the focused solver path."
+        },
+        {
+          "scope": "Current JAWNmono1 test source",
+          "pattern": "AZ_AXIOMS|TANF income screen",
+          "result": "A cross-state conformance test checks the AZ income rule name and 46% multiplier; no tests were run."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "This records the source expression, seed pathway, exact-code lookup, and generic parser support. It does not prove a seed ran, a row is active, case facts are bound, or the threshold is legally correct.",
+      "related_variants_not_counted": "The repeated jawnarch axiomData and static Z3 entries and the JAWNmono1 state-rule entry share the same ID and expression, so they count as one body with multiple origins. The 12- and 24-month predicates are different bodies.",
+      "source_file_full_assessment": "The expression and focused seed, loader, variable, and test contexts were assessed. The containing source files and broader rule corpora remain incomplete.",
+      "unresolved_implementation_context": "No AZ-specific construction of monthlyGrossIncome and federalPovertyLevel case assertions was traced. Exact code casing is required in the JAWNmono1 query. Database state, runtime invocation, and legal accuracy remain unverified."
+    },
+    {
+      "rule_id": "fr_az_tanf_income_gross",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "api/db/seeds/seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts",
+          "sha256": "6a46c338f06612ae7e2aeee49c3e65ef3fabbcd2c5c8f7d84cfce02efa103549",
+          "line_span": [724, 739],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts#L724-L739"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-tanf-variant-2.rules.ts",
+          "sha256": "6e57346b09e3620a142ed4850c6c1bca0a72f5696baf6f9c1384b6a7ed86b48f",
+          "line_span": [6, 23],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-tanf-variant-2.rules.ts#L6-L23"
+        }
+      ],
+      "body_and_description_finding": "Both sources use the same ID and variable-to-variable inequality. Their description says the threshold is stored for household size in tanf_income_limits; the body contains only tanfPaymentStandard and does not define how that value is selected or passed.",
+      "implementation_context": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 multi-state seed registration",
+          "path": "api/db/seeds/seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts",
+          "sha256": "6a46c338f06612ae7e2aeee49c3e65ef3fabbcd2c5c8f7d84cfce02efa103549",
+          "line_span": [700, 739],
+          "additional_source_path": "api/db/seeds/seedAllAxioms.ts",
+          "additional_source_sha256": "fb71e26f34e3f281dfe8b1e3838e5c5539a87b3c3f53d81f409013a32bf95aec",
+          "additional_line_span": [64, 72],
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedAllAxioms.ts#L64-L72",
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts#L700-L739",
+          "finding": "The same seed array includes the 24-month body and this income body, and seedAllAxioms invokes it after the AZ_AXIOMS seed. It upserts rows by ID and assigns approved/valid flags; no seed execution or database row was checked."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 exact-code rule loader",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [389, 445],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L389-L445",
+          "finding": "The solver selects approved, valid, effective rules using exact stateCode/programCode equality and returns all rows matching the key. The seed's AZ/az_tanf values are not dependent on enum membership."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "JAWNmono1 variable construction and expression parser",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [1043, 1116],
+          "additional_line_span": [1414, 1440],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1043-L1116",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1414-L1440",
+          "finding": "The generic parser handles the variable-to-variable comparison and creates integer variables, but applicant values must arrive as case assertions. A focused search found no AZ-specific tanfPaymentStandard assertion binding in the Z3 path."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "jawnarch governed source aggregation",
+          "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-index.ts",
+          "sha256": "cbce4ef1e4b73ca957235398a0a7149b598a9a7d6066125fb47d044c7d33e4f9",
+          "line_span": [36, 36],
+          "additional_line_span": [82, 82],
+          "additional_line_span_2": [129, 129],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-index.ts#L36",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-index.ts#L82",
+          "finding": "The JAWNmono1-style variant-2 file is imported and spread into jawnarch's governed aggregation. This establishes source aggregation, not active publication or runtime database state."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "Current JAWNmono1 solver/runtime source",
+          "pattern": "monthlyGrossIncome|tanfPaymentStandard|fr_az_tanf_income_gross",
+          "result": "No AZ-specific case-assertion construction for tanfPaymentStandard was found in the focused Z3 path; monthlyGrossIncome appears in generic solver examples and other application code."
+        },
+        {
+          "scope": "Current JAWNmono1 tests",
+          "pattern": "fr_az_tanf_income_gross",
+          "result": "No exact-name test source was found in the bounded search; tests were not run."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "The body is present in a JAWNmono1 database seed and in jawnarch's governed aggregate. The body parser can form the comparison, but no household-specific threshold binding, actual seed execution, or active row was verified.",
+      "related_variants_not_counted": "The JAWNmono1 seed and jawnarch variant-2 source share the same ID and expression and count as one body with separate origins. This income screen is distinct from the 46% FPL body and the two time-limit bodies.",
+      "source_file_full_assessment": "Only the body and focused seed, aggregation, loader, and variable construction were assessed; both repositories' larger source files and rule collections remain incomplete.",
+      "unresolved_implementation_context": "The description names maxGrossIncome/tanf_income_limits while the body reads tanfPaymentStandard. No household-size lookup into the Z3 case assertions was traced; current database state, runtime execution, and legal correctness remain unverified."
+    },
+    {
+      "rule_id": "fr_az_snap_gross_income_185fpl",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "engine/z3/stateRules/az.rules.ts",
+          "sha256": "f9e6a7a5ab0b856a8e2342c5e70550fee43b14887fff86a38805a3e0a2184afa",
+          "line_span": [38, 52],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/az.rules.ts#L38-L52"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+          "sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3",
+          "line_span": [38, 56],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts#L38-L56"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts",
+          "sha256": "13992c8d3e7ee135e9eb8923820f50a204d6225719d00256b2135adde3559055",
+          "line_span": [38, 56],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts#L38-L56"
+        }
+      ],
+      "body_and_description_finding": "The formal body implements the gross-income cross-multiply predicate at 185% FPL in JAWNmono1 and both current jawnarch AZ sources. The IDs and expressions match across all three origins, but jurisdiction-code casing differs. The body itself does not define units or construct monthlyGrossIncome or federalPovertyLevel.",
+      "implementation_context": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "AZ formal-rule seed registration",
+          "path": "api/db/seeds/seedZ3Axioms.ts",
+          "sha256": "e8f220a00881ccf12287f1ed0b8e99da595e133a071e3eb4589d9d276bf1adb0",
+          "line_span": [57, 103],
+          "additional_source_path": "api/db/seeds/seedAllAxioms.ts",
+          "additional_source_sha256": "fb71e26f34e3f281dfe8b1e3838e5c5539a87b3c3f53d81f409013a32bf95aec",
+          "additional_line_span": [64, 72],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedZ3Axioms.ts#L57-L103",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedAllAxioms.ts#L64-L72",
+          "finding": "AZ_AXIOMS is included in the formalRules seed array; seedAllAxioms invokes the AZ seed. The normal api/db/seed.ts runner includes seedAllAxioms, but no seed was executed and no live row was checked."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "normal database seed runner",
+          "path": "api/db/seed.ts",
+          "sha256": "d96af6ed2dea530a6cf29136cac90585d6214851c1de3301cc6e8fecb39a0942",
+          "line_span": [125, 132],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seed.ts#L125-L132",
+          "finding": "The routine database seed-step list invokes seedAllAxioms; this is source wiring only, not evidence that the seed ran in any environment."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "formal-rule lookup",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [389, 445],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L389-L445",
+          "finding": "The solver applies its listed aliases and then filters approved, valid, effective rows by stateCode/programCode. The source seed uses AZ/az_snap; no active row, caller key or source-family priority was checked."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "symbolic variables and expression parsing",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [1043, 1116],
+          "additional_line_span": [1385, 1412],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1043-L1116",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1385-L1412",
+          "finding": "The generic parser can create integer variables for this cross-multiply form. A focused source search found no Arizona-specific case-assertion mapping from applicant values to monthlyGrossIncome/federalPovertyLevel; without such assertions the formal body is not tied to the local calculation inputs."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "separate Arizona SNAP calculation path",
+          "path": "engine/policy/adapters/stateRulesEngines.service.ts",
+          "sha256": "1a16744f75fcced5bf6a7f156016e44d8d387f940e063c63773da1d1723dd7f7",
+          "line_span": [6272, 6350],
+          "additional_line_span": [518, 547],
+          "additional_line_span_2": [13729, 13734],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/policy/adapters/stateRulesEngines.service.ts#L6272-L6350",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/policy/adapters/stateRulesEngines.service.ts#L518-L547",
+          "additional_source_link_2": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/policy/adapters/stateRulesEngines.service.ts#L13729-L13734",
+          "finding": "The AZ registry selects ArizonaRulesEngine. Its separate SNAP method compares input.grossMonthlyIncome with a 185%-of-household-FPL limit, then applies a 100% net test and deductions. The FPL helper reads the current-year household value through regulationCache and fails closed on database connectivity errors. The code does not establish that this calculation invokes the seeded Z3 body."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "cross-state body and adapter checks",
+          "path": "tests/unit/stateRulesConformance.test.ts",
+          "sha256": "e9d96defca25fa175e0bd0ad8867479b5b7fe869a9a4ba1440e236a186540729",
+          "line_span": [54, 60],
+          "additional_line_span": [284, 295],
+          "additional_line_span_2": [421, 439],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L54-L60",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L284-L295",
+          "additional_source_link_2": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L421-L439",
+          "finding": "Test source expects AZ's SNAP gross threshold to be 185% and checks both the formal rule label and the legacy adapter's FPL call. Tests were not run; these source-level assertions do not establish runtime input binding or policy accuracy."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "Rules-as-Code source registration",
+          "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+          "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+          "line_span": [178, 183],
+          "additional_source_path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+          "additional_source_repository": "Nash0984/jawnarch",
+          "additional_source_sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3",
+          "additional_line_span": [38, 56],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L178-L183",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts#L38-L56",
+          "finding": "The lowercase az/az_snap axiomData source is registered as source family axiomData/az. Registration is source wiring, not proof of an approved published row."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "case-normalizing approved-rule loader",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [190, 245],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L190-L245",
+          "finding": "The RAC query lowercases jurisdiction and program codes and returns the z3Logic from approved rows. No live row was queried."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "five current repository snapshots and four workspace artifacts",
+          "pattern": "fr_az_snap_gross_income_185fpl",
+          "result": "The same ID and expression occur in the JAWNmono1 state-rule file and two jawnarch AZ sources; the two jawnarch source origins use lower-case jurisdiction values."
+        },
+        {
+          "scope": "current JAWNmono1 Z3 input construction",
+          "pattern": "monthlyGrossIncome|federalPovertyLevel|fr_az_snap_gross_income_185fpl",
+          "result": "Generic parser examples exist, but no AZ-specific Z3 assertion mapping was found. The separate ArizonaRulesEngine directly uses grossMonthlyIncome and household-size FPL."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "The formal body is included in the source seed and has generic parser support. Separately, the current source contains an AZ SNAP calculator that applies a 185% FPL gross test to applicant input. No seed execution, active row, or direct Z3-to-calculator invocation was verified.",
+      "related_variants_not_counted": "The two jawnarch source origins and JAWNmono1 source have the same ID and expression and count once. The local ArizonaRulesEngine is a separate calculation path, not another formal Z3 body.",
+      "source_file_full_assessment": "This body and its focused seed, loader, parser, Arizona calculator, and test contexts were assessed; the source files and broader state-rule corpus remain incomplete.",
+      "unresolved_implementation_context": "The formal predicate's monthlyGrossIncome and federalPovertyLevel are not traced to case assertions. The separate AZ calculator uses its own grossMonthlyIncome input and current-year FPL lookup. Active database state, execution and legal accuracy remain unverified."
+    },
+    {
+      "rule_id": "fr_az_snap_resource_waived_bbce",
+      "body_variant": "JAWNmono1 finite resource ceiling",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= resourceCents 999999999))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "engine/z3/stateRules/az.rules.ts",
+          "sha256": "f9e6a7a5ab0b856a8e2342c5e70550fee43b14887fff86a38805a3e0a2184afa",
+          "line_span": [55, 68],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/az.rules.ts#L55-L68"
+        }
+      ],
+      "body_and_description_finding": "This JAWNmono1 source variant gives the resource-waiver ID a finite upper bound on resourceCents. The body does not define the variable's units or constrain it to values below that ceiling, so the expression alone is not an unconditional waiver over an unrestricted integer domain. Two jawnarch origins use the same ID but a different assert-true expression and are assessed as a separate body.",
+      "implementation_context": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "AZ formal-rule seed registration",
+          "path": "api/db/seeds/seedZ3Axioms.ts",
+          "sha256": "e8f220a00881ccf12287f1ed0b8e99da595e133a071e3eb4589d9d276bf1adb0",
+          "line_span": [57, 103],
+          "additional_source_path": "api/db/seeds/seedAllAxioms.ts",
+          "additional_source_sha256": "fb71e26f34e3f281dfe8b1e3838e5c5539a87b3c3f53d81f409013a32bf95aec",
+          "additional_line_span": [64, 72],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedZ3Axioms.ts#L57-L103",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedAllAxioms.ts#L64-L72",
+          "finding": "The AZ_AXIOMS array containing this body enters the formalRules seed path and the normal seed runner. No seed was run and no active row was checked."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "normal database seed runner",
+          "path": "api/db/seed.ts",
+          "sha256": "d96af6ed2dea530a6cf29136cac90585d6214851c1de3301cc6e8fecb39a0942",
+          "line_span": [125, 132],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seed.ts#L125-L132",
+          "finding": "The routine seed-step list invokes seedAllAxioms; no database seed execution was performed."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "generic variable construction and parser",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [1043, 1116],
+          "additional_line_span": [1385, 1412],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1043-L1116",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1385-L1412",
+          "finding": "The generic solver constructs symbolic integer variables and handles comparisons, but the bounded AZ search found no applicant-resource assertion mapped to resourceCents."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "separate Arizona SNAP calculation path",
+          "path": "engine/policy/adapters/stateRulesEngines.service.ts",
+          "sha256": "1a16744f75fcced5bf6a7f156016e44d8d387f940e063c63773da1d1723dd7f7",
+          "line_span": [6272, 6350],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/policy/adapters/stateRulesEngines.service.ts#L6272-L6350",
+          "finding": "Arizona SNAP uses gross/net income tests and deductions; this method contains no asset/resource test. This establishes behavior in the separate class, not a direct call to this formal axiom."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "BBCE resource-axiom presence check",
+          "path": "tests/unit/stateRulesConformance.test.ts",
+          "sha256": "e9d96defca25fa175e0bd0ad8867479b5b7fe869a9a4ba1440e236a186540729",
+          "line_span": [321, 337],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L321-L337",
+          "finding": "The test source checks that BBCE states have a SNAP axiom whose name says resource test waived, or a selected zero-resource form. It does not assert that this body's finite bound is equivalent to an unrestricted waiver. Tests were not run."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "five current repository snapshots and four workspace artifacts",
+          "pattern": "fr_az_snap_resource_waived_bbce|resourceCents 999999999",
+          "result": "The exact ID occurs in the JAWNmono1 source with a finite ceiling and in two jawnarch AZ sources with (assert true); the different expressions are separate body variants."
+        },
+        {
+          "scope": "current JAWNmono1 AZ SNAP implementation",
+          "pattern": "resourceCents|assets|resource",
+          "result": "The ArizonaRulesEngine SNAP method contains no resource/asset comparison. No resourceCents-to-case-assertion binding was found in the focused Z3 path."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "The formal body is seed-eligible and is considered a BBCE resource-waiver axiom by a source-level conformance test. The separate Arizona SNAP calculation has no asset comparison. No seed, active row, or formal-body invocation was verified.",
+      "related_variants_not_counted": "The jawnarch assert-true expression is a different formal body under the same ID and is recorded separately. The separate ArizonaRulesEngine behavior is not another formal source body.",
+      "source_file_full_assessment": "This body and focused seed, symbolic-input, local-engine, and test context were assessed; full-file and whole-corpus review remains incomplete.",
+      "unresolved_implementation_context": "The finite resourceCents bound and absent unit/input binding are unresolved. The runtime class does not check assets, but its relationship to the seeded formal body is unverified. Do not claim legal correctness."
+    },
+    {
+      "rule_id": "fr_az_snap_resource_waived_bbce",
+      "body_variant": "jawnarch tautology source variant",
+      "progress_credit": 1,
+      "source_expression": "(assert true)",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+          "sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3",
+          "line_span": [58, 71],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts#L58-L71"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts",
+          "sha256": "13992c8d3e7ee135e9eb8923820f50a204d6225719d00256b2135adde3559055",
+          "line_span": [58, 71],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts#L58-L71"
+        }
+      ],
+      "body_and_description_finding": "Both jawnarch AZ source files use the same ID and unconditional assert-true expression; this differs from JAWNmono1's finite resourceCents ceiling under that ID. The description says the resource test is waived. The axiom itself adds no resource predicate.",
+      "implementation_context": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "Rules-as-Code source registration",
+          "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+          "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+          "line_span": [178, 183],
+          "additional_source_path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+          "additional_source_repository": "Nash0984/jawnarch",
+          "additional_source_sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3",
+          "additional_line_span": [58, 71],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L178-L183",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts#L58-L71",
+          "finding": "The lowercase `az`/`az_snap` axiomData body is registered as source family axiomData/az. A separate static Z3 source file contains the same assert-true body with uppercase AZ. Neither source occurrence proves an approved database row."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "historical source index boundary",
+          "path": "artifacts/jawn-iee/source/api/db/seeds/seedAllAxioms.ts",
+          "sha256": "26cd0894c0a17c5c714b068a0e86c4a00ef81f5a3f593506fa169dd82f90030d",
+          "line_span": [1, 12],
+          "additional_source_path": "artifacts/jawn-iee/source/api/db/seeds/seedZ3Axioms.ts",
+          "additional_source_sha256": "93a39a8077ad01e1e90ee7471bb25c256a9b683da0328d1943b62227fcde8ac5",
+          "additional_line_span": [1, 10],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/seeds/seedAllAxioms.ts#L1-L12",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/seeds/seedZ3Axioms.ts#L1-L10",
+          "finding": "The old seed entrypoint explicitly says not to write formal_rules from here; it exports the source registry, while reviewed drafts are published through the Rules-as-Code API. The Z3 seed file re-exports AZ_AXIOMS from axiomData. This is provenance, not evidence of a current publication."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "case-normalizing approved-rule loader",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [190, 245],
+          "additional_line_span": [170, 188],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L190-L245",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L170-L188",
+          "finding": "The RAC query lowercases jurisdiction/program codes, selects approved Z3 rows, and returns the z3Logic string stored in content. The focused loader source does not transform the expression."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "SNAP resource-waiver normalization",
+          "path": "artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.ts",
+          "sha256": "17cde087d2822c7492be19f0f289acda4461440b8e0c7b9cc2d7081173d45e84",
+          "line_span": [35, 39],
+          "additional_line_span": [138, 145],
+          "additional_line_span_2": [242, 250],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.ts#L35-L39",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.ts#L138-L145",
+          "additional_source_link_2": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.ts#L242-L250",
+          "finding": "For an input whose id is this logical AZ rule ID, the waiver suffix regex replaces z3Logic with (assert true), without adding a resource assertion. The approved canonical loader instead supplies a projection UUID as id; that path does not match this suffix. Snapshot IDs and canonical-row IDs must not be conflated. See alabama-runtime-context.json."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "Z3 body evaluation; corrected literal handling",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [877, 886],
+          "additional_line_span": [1516, 1532],
+          "additional_line_span_2": [1726, 1753],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L877-L886",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L1516-L1532",
+          "additional_source_link_2": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L1726-L1753",
+          "finding": "Correction: the bare-identifier parser at lines 1739-1751 matches (assert true) and creates a Boolean symbol named true. The earlier unsupported/skipped interpretation was incorrect. The resolver call exists, but logical-ID matching is not established on the projection-UUID loader branch. No AZ solver run was performed."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "generic waiver parameterization test",
+          "path": "artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.test.ts",
+          "sha256": "e5533778fec151d16d5860b4b9f15675dc48419272becbba4ebe964a25870d00",
+          "line_span": [76, 93],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.test.ts#L76-L93",
+          "finding": "The test source checks a different NYC waiver ID with a finite sentinel; the resolver returns assert true and adds no assertions. This exercises the generic waiver pattern, not the AZ row. Tests were not run."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "five current repository snapshots and four workspace artifacts",
+          "pattern": "fr_az_snap_resource_waived_bbce",
+          "result": "Three code origins were found: the JAWNmono1 finite-cap body and two jawnarch assert-true bodies. The jawnarch source origins have the same expression and count as one body."
+        },
+        {
+          "scope": "jawnarch resource resolver and Z3 body builder",
+          "pattern": "SNAP_RESOURCE_WAIVER_RULE|assert true|buildRuleConstraint",
+          "result": "With a matching logical ID, the resolver emits assert true. The builder's bare-identifier branch accepts the true token; the earlier skipped-rule interpretation is withdrawn. The canonical-row loader supplies a projection UUID, so suffix matching on that path is not established. No runtime result was observed."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "The registry contains the AZ source and the loader lowercases codes. Resource rewriting requires a logical id, but the canonical loader supplies a projection UUID; no match on that branch is established. Correction: the bare-identifier builder accepts (assert true) and creates a Boolean symbol named true, rather than visibly skipping it. No solver semantics, approved row, invocation or test result was verified; see alabama-runtime-context.json.",
+      "related_variants_not_counted": "The two jawnarch source copies share one assert-true expression and count once. JAWNmono1's finite-cap expression under the same ID is a separate body, recorded separately. The generic waiver test uses a different jurisdiction ID.",
+      "source_file_full_assessment": "This jawnarch expression and focused registry, loader, resource resolver, body-builder and test contexts were assessed; the containing files and broader rule set remain incomplete.",
+      "unresolved_implementation_context": "The source families disagree on the body expression under the same rule ID. The intended no-resource-check behavior is not demonstrated as a true solver assertion; static code points to a skipped-rule path. Actual approved data and execution remain unverified."
+    },
+    {
+      "rule_id": "fr_az_medicaid_magi_138fpl",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "engine/z3/stateRules/az.rules.ts",
+          "sha256": "f9e6a7a5ab0b856a8e2342c5e70550fee43b14887fff86a38805a3e0a2184afa",
+          "line_span": [109, 123],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/az.rules.ts#L109-L123"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+          "sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3",
+          "line_span": [115, 130],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts#L115-L130"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts",
+          "sha256": "13992c8d3e7ee135e9eb8923820f50a204d6225719d00256b2135adde3559055",
+          "line_span": [115, 130],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts#L115-L130"
+        }
+      ],
+      "body_and_description_finding": "This same 138% cross-multiply body and ID occur in JAWNmono1 and both jawnarch AZ source files; the expression is identical while jurisdiction-code casing differs. The formal body does not define either operand or encode the separate Arizona engine's three eligibility categories. Citations were not independently validated.",
+      "implementation_context": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "AZ formal-rule seed registration",
+          "path": "api/db/seeds/seedZ3Axioms.ts",
+          "sha256": "e8f220a00881ccf12287f1ed0b8e99da595e133a071e3eb4589d9d276bf1adb0",
+          "line_span": [57, 103],
+          "additional_source_path": "api/db/seeds/seedAllAxioms.ts",
+          "additional_source_sha256": "fb71e26f34e3f281dfe8b1e3838e5c5539a87b3c3f53d81f409013a32bf95aec",
+          "additional_line_span": [64, 72],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedZ3Axioms.ts#L57-L103",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedAllAxioms.ts#L64-L72",
+          "finding": "AZ_AXIOMS containing this body is included in the formalRules seed runner. No database seed was executed and no active row was checked."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "normal database seed runner",
+          "path": "api/db/seed.ts",
+          "sha256": "d96af6ed2dea530a6cf29136cac90585d6214851c1de3301cc6e8fecb39a0942",
+          "line_span": [125, 132],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seed.ts#L125-L132",
+          "finding": "The normal seed-step list invokes seedAllAxioms; this records source wiring, not an active formalRules row."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "formal-rule lookup and symbolic parser",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [389, 445],
+          "additional_line_span": [1043, 1116],
+          "additional_line_span_2": [1385, 1412],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L389-L445",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1043-L1116",
+          "additional_source_link_2": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1385-L1412",
+          "finding": "The generic solver can parse cross-multiplication, but the focused current-code search found no AZ-specific case-assertion mapping from applicant inputs to magiIncome/federalPovertyLevel. No active matching row or call path was checked."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "separate Arizona AHCCCS calculation path",
+          "path": "engine/policy/adapters/stateRulesEngines.service.ts",
+          "sha256": "1a16744f75fcced5bf6a7f156016e44d8d387f940e063c63773da1d1723dd7f7",
+          "line_span": [6428, 6476],
+          "additional_line_span": [518, 547],
+          "additional_line_span_2": [13729, 13734],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/policy/adapters/stateRulesEngines.service.ts#L6428-L6476",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/policy/adapters/stateRulesEngines.service.ts#L518-L547",
+          "additional_source_link_2": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/policy/adapters/stateRulesEngines.service.ts#L13729-L13734",
+          "finding": "The registered Arizona engine calculates the adult threshold at 138% FPL, uses 156% for pregnancy and 200% for children, derives magiIncome from grossMonthlyIncome minus 5%, and compares it with a household-size FPL limit fetched through regulationCache. This is a separate calculator; no direct call to the formal Z3 body was found."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "Medicaid threshold conformance test source",
+          "path": "tests/unit/stateRulesConformance.test.ts",
+          "sha256": "e9d96defca25fa175e0bd0ad8867479b5b7fe869a9a4ba1440e236a186540729",
+          "line_span": [523, 552],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L523-L552",
+          "finding": "AZ is included among full-expansion states and the test source expects a 138% Medicaid rule label. This checks source-level threshold presence, not income binding, category coverage, policy accuracy, or runtime results; tests were not run."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "Rules-as-Code source registration",
+          "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+          "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+          "line_span": [178, 183],
+          "additional_source_path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+          "additional_source_repository": "Nash0984/jawnarch",
+          "additional_source_sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3",
+          "additional_line_span": [115, 130],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L178-L183",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts#L115-L130",
+          "finding": "The lowercase az/az_medicaid source is registered under axiomData/az. This is a source-family registration, not proof of an approved published row."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "case-normalizing approved-rule loader",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [190, 245],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L190-L245",
+          "finding": "The RAC query lowercases jurisdiction and program codes and returns the z3Logic from approved rows. No active row was queried."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "five current repository snapshots and four workspace artifacts",
+          "pattern": "fr_az_medicaid_magi_138fpl",
+          "result": "The same ID and expression occur in the JAWNmono1 source and both jawnarch AZ source files; jurisdiction-code casing differs."
+        },
+        {
+          "scope": "current JAWNmono1 Z3 input construction",
+          "pattern": "magiIncome|federalPovertyLevel|fr_az_medicaid_magi_138fpl",
+          "result": "Generic parser references and the formal body were found, but no AZ-specific Z3 case-assertion mapping was identified. The separate Arizona engine computes MAGI directly from grossMonthlyIncome."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "The body enters the formal seed source and can be parsed symbolically. The separate Arizona engine has applicant-input logic for adult, pregnancy, and child categories, but no evidence links that calculation to this formal body. No active row, seed execution, or caller assertion was checked.",
+      "related_variants_not_counted": "The JAWNmono1 and two jawnarch source origins share one expression and count once. The Arizona engine's category-specific calculator is a separate implementation path, not another formal body.",
+      "source_file_full_assessment": "This formal body and focused seed, loader/parser, Arizona engine, and test context were assessed; source files and other jurisdiction bodies remain incomplete.",
+      "unresolved_implementation_context": "The formal body's magiIncome value is not traced to a case assertion. The Arizona engine derives a 5%-reduced income and uses different limits for adult, pregnancy, and child categories. The relationship between paths, active data, runtime behavior, and legal accuracy remains unverified."
+    },
+    {
+      "rule_id": "fr_al_snap_gross_income_130fpl",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "engine/z3/stateRules/al.rules.ts",
+          "sha256": "63b1a27f2901ef7b5b2d0c638720ffacacaf45247d43f02503ab85e5506cbf63",
+          "line_span": [32, 50],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/al.rules.ts#L32-L50"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts",
+          "sha256": "c33d66f91804657dbaf5d64fe7363aca8a0075c24d2b615f3d92a5c2bbae860e",
+          "line_span": [32, 51],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts#L32-L51"
+        }
+      ],
+      "body_and_description_finding": "The two current source bodies have the same integer cross-multiply expression and threshold, with JAWNmono1 storing stateCode AL/programCode al_snap and jawnarch storing lowercase jurisdictionCode al/programCode al_snap. The predicate itself neither constructs monthlyGrossIncome nor federalPovertyLevel, asserts their units or non-negativity, nor links either to case facts.",
+      "implementation_context": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "Group D state-rule seed inclusion and upsert",
+          "path": "api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts",
+          "sha256": "a93a6da7249f28715953eab89c43be66877fcbee9fb7aadf3f3eeeffecacf1d8",
+          "line_span": [33, 57],
+          "additional_line_span": [97, 124],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts#L33-L57",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts#L97-L124",
+          "finding": "The seeder imports AL_AXIOMS and spreads it into ALL_GROUP_D_AXIOMS. If invoked, it upserts each row with isVerified/isValid true and status approved. This source shows conditional seed behavior, not that it ran."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "documented versus executable seed-runner wiring",
+          "path": "api/db/seeds/seedAllAxioms.ts",
+          "sha256": "fb71e26f34e3f281dfe8b1e3838e5c5539a87b3c3f53d81f409013a32bf95aec",
+          "line_span": [30, 33],
+          "additional_line_span": [50, 90],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedAllAxioms.ts#L30-L33",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedAllAxioms.ts#L50-L90",
+          "finding": "The header lists the Group D seeder as step 10, but the executable import list has no Group D import and the function body does not call it. The comment is not evidence that the AL axioms enter this runner."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "normal database seed-step caller",
+          "path": "api/db/seed.ts",
+          "sha256": "d96af6ed2dea530a6cf29136cac90585d6214851c1de3301cc6e8fecb39a0942",
+          "line_span": [123, 132],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seed.ts#L123-L132",
+          "finding": "The normal seed-step list calls seedAllAxioms; therefore the Group D omission in that function means this AL source is not shown on the normal seed path. The standalone Group D seeder may be invoked separately; no seed was run."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "formal-rule query and code matching",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [410, 445],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L410-L445",
+          "finding": "The solver uppercases codes only for the explicit alias-map lookup, then queries stateCode and programCode by exact equality. AL/AL and al_snap are the source values; code-case interoperability depends on the caller using those exact stored values. No active row or caller invocation was checked."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "generic cross-multiply parser and symbolic-variable creation",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [1385, 1412],
+          "additional_line_span": [1043, 1116],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1385-L1412",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1043-L1116",
+          "finding": "The parser recognizes this cross-multiply shape and creates symbolic integers when absent. A focused case-insensitive search found the AL body and other program configuration but no AL-specific assertion binding these two symbolic names to applicant case facts."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "separate Alabama SNAP calculation path",
+          "path": "engine/policy/adapters/stateRulesEngines.service.ts",
+          "sha256": "1a16744f75fcced5bf6a7f156016e44d8d387f940e063c63773da1d1723dd7f7",
+          "line_span": [9592, 9698],
+          "additional_line_span": [518, 548],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/policy/adapters/stateRulesEngines.service.ts#L9592-L9698",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/policy/adapters/stateRulesEngines.service.ts#L518-L548",
+          "finding": "AlabamaRulesEngine directly compares applicant gross income with a 130% household-FPL limit and also applies a 100% net test plus $2,750/$4,250 asset limits. FPL comes from the current-year database-backed helper, which fails closed on database connectivity errors. No direct call to this formal Z3 body was found."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "static threshold and adapter conformance test source",
+          "path": "tests/unit/stateRulesConformance.test.ts",
+          "sha256": "e9d96defca25fa175e0bd0ad8867479b5b7fe869a9a4ba1440e236a186540729",
+          "line_span": [24, 56],
+          "additional_line_span": [180, 205],
+          "additional_line_span_2": [284, 295],
+          "additional_line_span_3": [340, 375],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L24-L56",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L180-L205",
+          "additional_source_link_2": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L284-L295",
+          "additional_source_link_3": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/unit/stateRulesConformance.test.ts#L340-L375",
+          "finding": "The test imports AL_AXIOMS, includes it in AXIOM_SETS, expects AL gross SNAP at 130% FPL, and checks the registry class exists. This verifies source consistency if run; it does not establish formal-row seeding, input binding, runtime behavior or policy accuracy. Tests were not run."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "Rules-as-Code source registration",
+          "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+          "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+          "line_span": [14, 17],
+          "additional_line_span": [164, 172],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L14-L17",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L164-L172",
+          "finding": "The registry imports AL_AXIOMS and registers axiomData/al. This establishes a source-family entry, not an approved published rule row."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "case-normalizing approved-rule loader and cross-multiply evaluator",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [190, 245],
+          "additional_line_span": [1858, 1882],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L190-L245",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L1858-L1882",
+          "finding": "The loader lowercases jurisdiction/program codes and returns approved Z3 content; the evaluator parses cross-multiply constraints and creates integer variables when missing. No live row or case-input assertion was checked."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "five current repository snapshots and four workspace artifacts",
+          "pattern": "fr_al_snap_gross_income_130fpl",
+          "result": "Two current code origins were found, in JAWNmono1 and jawnarch, with the same body expression. Additional crosswalk, workbook, and generated-report appearances are not separate code-body assessments."
+        },
+        {
+          "scope": "JAWNmono1 Alabama Z3 input construction",
+          "pattern": "al_snap|monthlyGrossIncome|federalPovertyLevel",
+          "result": "The formal body and generic parser support are present; no AL-specific case-fact assertion binding was found in the focused source search."
+        },
+        {
+          "scope": "JAWNmono1 normal seed wiring",
+          "pattern": "seedMnWiOrWvKyMoLaScAlArZ3Axioms",
+          "result": "The Group D seeder is defined and references appear in source comments, but seedAllAxioms does not import or invoke it. The normal seed runner calls seedAllAxioms. No seed was executed."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "The expression is present in both current source families and the jawnarch RAC source registry. JAWNmono1's Group D seeder contains a database upsert, but its normal seedAllAxioms runner omits that function despite the header listing it; no active row or separate direct invocation was checked. Both solvers can parse the expression shape, but case-input binding and runtime behavior remain unverified.",
+      "related_variants_not_counted": "The JAWNmono1 and jawnarch source files share one body expression and count once. The AlabamaRulesEngine calculator is a separate calculation path, not a third formal body. Crosswalk/workbook text copies are not independent code origins.",
+      "source_file_full_assessment": "This body and focused source, seed, registry, loader/evaluator, separate calculator, FPL helper, and test contexts were assessed; the containing files and other Alabama rule bodies remain incomplete.",
+      "unresolved_implementation_context": "JAWNmono1's normal seed runner does not call the Group D seeder, so current database availability is not established from the routine path. Neither an active row nor AL-specific case-assertion binding was checked. The separate calculator uses its own household inputs and FPL path; direct integration with the formal Z3 body and legal accuracy remain unverified."
+    },
+    {
+      "rule_id": "fr_al_snap_resource_limit",
+      "body_variant": "JAWNmono1 fixed 275000-cent body",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= resourceCents 275000))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "engine/z3/stateRules/al.rules.ts",
+          "sha256": "63b1a27f2901ef7b5b2d0c638720ffacacaf45247d43f02503ab85e5506cbf63",
+          "line_span": [51, 67],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/al.rules.ts#L51-L67"
+        }
+      ],
+      "body_and_description_finding": "The expression hard-caps resourceCents at 275000 for every modeled case. The same object's description additionally says households with an elderly or disabled member qualify for $4,250, but this single predicate has no household-status branch or alternate limit.",
+      "implementation_context": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "Group D state-rule seed inclusion and upsert",
+          "path": "api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts",
+          "sha256": "a93a6da7249f28715953eab89c43be66877fcbee9fb7aadf3f3eeeffecacf1d8",
+          "line_span": [33, 57],
+          "additional_line_span": [97, 124],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts#L33-L57",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts#L97-L124",
+          "finding": "The seeder includes AL_AXIOMS and would upsert this fixed body as approved if invoked. Its source function exists, but execution was not checked."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "normal seed-runner omission",
+          "path": "api/db/seeds/seedAllAxioms.ts",
+          "sha256": "fb71e26f34e3f281dfe8b1e3838e5c5539a87b3c3f53d81f409013a32bf95aec",
+          "line_span": [30, 33],
+          "additional_line_span": [50, 90],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedAllAxioms.ts#L30-L33",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seeds/seedAllAxioms.ts#L50-L90",
+          "finding": "The header lists the Group D seed as step 10, but the function does not import or call it."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "normal database seed caller",
+          "path": "api/db/seed.ts",
+          "sha256": "d96af6ed2dea530a6cf29136cac90585d6214851c1de3301cc6e8fecb39a0942",
+          "line_span": [123, 132],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/api/db/seed.ts#L123-L132",
+          "finding": "The production seed-step list calls seedAllAxioms, which omits Group D. No seed was run; a separate direct invocation was not investigated or assumed."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "exact formal-rule lookup and state/program matching",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [410, 445],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L410-L445",
+          "finding": "The stateCode and programCode query uses exact equality after a limited alias map. This seed's AL/al_snap values require matching caller codes; no active row was checked."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "numeric-comparison parser branch",
+          "path": "engine/z3/z3ParserBranches.ts",
+          "sha256": "ea627830f277d9e0c7919b3466e183058c9dafc0c509df4796ce794a16f7c475",
+          "line_span": [16, 23],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3ParserBranches.ts#L16-L23",
+          "finding": "The parser registry includes a variable-to-integer `<=` pattern matching this expression."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "numeric-threshold constraint builder",
+          "path": "engine/z3/z3Solver.service.ts",
+          "sha256": "45845a6c91195443a3ec0e0bb12bcf2deb3df99a04d3e8c9963bc0ff9bb60316",
+          "line_span": [1293, 1310],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/z3Solver.service.ts#L1293-L1310",
+          "finding": "The builder converts variable-to-integer comparisons into a Z3 constraint, creating the integer variable if absent. This is parser capability, not proof of correct case inputs."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "stored case-assertion lookup",
+          "path": "cases/determinations/caseAssertion.service.ts",
+          "sha256": "e1b54a41ff26f9d689c240ea5840a976dc251a0c49c55da26ba62f47b62a0bf3",
+          "line_span": [906, 922],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/cases/determinations/caseAssertion.service.ts#L906-L922",
+          "finding": "The formal solver's program query returns already stored case assertions matching caseId, stateCode, and programCode; it does not derive resourceCents from a household field here."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "derived resource-fact registry scope",
+          "path": "engine/hybrid/eligibilityEngine/derivedAssertions.ts",
+          "sha256": "38d27f994902a73541dce2a52548c4e3b0e573398e96cdbee2711a52e1bfc251",
+          "line_span": [273, 355],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/hybrid/eligibilityEngine/derivedAssertions.ts#L273-L355",
+          "finding": "The resourceCents derivation in this registry is for MD/PA SNAP only; no AL SNAP derived-fact registration appears in the inspected registration range. This does not rule out an externally stored case assertion."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "separate Alabama SNAP calculator",
+          "path": "engine/policy/adapters/stateRulesEngines.service.ts",
+          "sha256": "1a16744f75fcced5bf6a7f156016e44d8d387f940e063c63773da1d1723dd7f7",
+          "line_span": [9592, 9698],
+          "additional_line_span": [518, 548],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/policy/adapters/stateRulesEngines.service.ts#L9592-L9698",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/policy/adapters/stateRulesEngines.service.ts#L518-L548",
+          "finding": "The separate AlabamaRulesEngine uses 275000 cents standard and 425000 for elderly/disabled applicants, alongside gross and net tests. It derives monthly FPL from the current-year database-backed helper and fails closed on connectivity errors. This does not make the fixed formal body tier-aware."
+        },
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "role": "Alabama calculator test source",
+          "path": "tests/integration/stateRulesEnginesMnWiOrWvKyMoLaScAlAr.test.ts",
+          "sha256": "131e7aff796096e84bc3c27a74494e8de08d8efaa9d5f78981d82c14a838ef0c",
+          "line_span": [682, 723],
+          "additional_line_span": [87, 111],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/integration/stateRulesEnginesMnWiOrWvKyMoLaScAlAr.test.ts#L682-L723",
+          "additional_source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/tests/integration/stateRulesEnginesMnWiOrWvKyMoLaScAlAr.test.ts#L87-L111",
+          "finding": "The AL calculator tests include standard-limit rejection above $2,750. Shared setup inserts $2,750/$4,250 asset-limit rows for each state, but no AL elderly/disabled assertion was found in the focused AL test section. Tests were not run."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "five current repository snapshots and four workspace artifacts",
+          "pattern": "fr_al_snap_resource_limit",
+          "result": "Two source code origins share this ID but not its expression: JAWNmono1's fixed 275000 ceiling and jawnarch's parameterized expression. Crosswalk/workbook copies are not code-body origins."
+        },
+        {
+          "scope": "JAWNmono1 Alabama Z3 input construction",
+          "pattern": "AL|al_snap|resourceCents|countableResourcesCents",
+          "result": "The fixed predicate is parseable. The focused derived-fact registry maps resourceCents for MD/PA, not AL; formal evaluation reads stored case assertions. No AL-specific input mapping or active row was checked."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "This JAWNmono1 source variant imposes one fixed 275000-cent bound. The separate Alabama calculator has an elderly/disabled tier, but is not shown invoking this body. The normal seed runner omits Group D; no active formal row or case input was verified.",
+      "related_variants_not_counted": "jawnarch's expression uses snapApplicableResourceLimitCents and is recorded as a distinct body under the same ID. The separate calculator and copied workbook/crosswalk records do not count as additional formal body expressions.",
+      "source_file_full_assessment": "This body and focused seed, normal runner, loader, parser, stored-assertion, derived-fact, calculator and test contexts were assessed; the containing files and other Alabama rule bodies remain incomplete.",
+      "unresolved_implementation_context": "The formal body has no elderly/disabled branch and the main seed runner does not call its Group D seeder. No AL-specific resourceCents fact source or active row was verified. The separate calculator's tier behavior is not linked to this formal body. Policy and legal accuracy remain unassessed."
+    },
+    {
+      "rule_id": "fr_al_snap_resource_limit",
+      "body_variant": "jawnarch parameterized resource body",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts",
+          "sha256": "c33d66f91804657dbaf5d64fe7363aca8a0075c24d2b615f3d92a5c2bbae860e",
+          "line_span": [52, 68],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts#L52-L68"
+        }
+      ],
+      "body_and_description_finding": "This differs from the JAWNmono1 fixed 275000-cent expression under the same ID. jawnarch's source body compares resources with a named parameter; its source description still states $2,750 standard/$4,250 elderly-disabled limits.",
+      "implementation_context": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "Rules-as-Code source registration",
+          "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+          "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+          "line_span": [14, 17],
+          "additional_line_span": [164, 172],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L14-L17",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts#L164-L172",
+          "finding": "The registry imports AL_AXIOMS and registers axiomData/al. This is source registration, not proof of an approved live row."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "case-normalizing approved-rule loader and resource-parameter call",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [190, 245],
+          "additional_line_span": [877, 903],
+          "additional_line_span_2": [988, 1018],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L190-L245",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L877-L903",
+          "additional_source_link_2": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L988-L1018",
+          "finding": "The loader lowercases jurisdiction/program codes and reads approved Z3 rows. The solver calls the resource resolver before unresolved-policy checks; unresolved parameters force manual review/UNKNOWN rather than a solver result. No active row was queried."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "household-tier parameter resolution and expression rewrite",
+          "path": "artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.ts",
+          "sha256": "17cde087d2822c7492be19f0f289acda4461440b8e0c7b9cc2d7081173d45e84",
+          "line_span": [35, 43],
+          "additional_line_span": [150, 215],
+          "additional_line_span_2": [242, 250],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.ts#L35-L43",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.ts#L150-L215",
+          "additional_source_link_2": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.ts#L242-L250",
+          "finding": "The suffix matcher recognizes this rule. The resolver requires unambiguous hasElderlyMember and hasDisabledMember facts, calls the dated federal SNAP resource-limit lookup, validates any existing parameter fact, adds snapApplicableResourceLimitCents, and rewrites the constraint to use it. Missing or conflicting facts require manual review."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "effective federal SNAP resource-parameter source",
+          "path": "lib/policy-parameters/source/snapParameters.ts",
+          "sha256": "38b4f8f2cdea0c282078161b0ff924aefa2b2c1271b998526c44d7d0860e826a",
+          "line_span": [210, 226],
+          "additional_source_path": "lib/policy-parameters/source/data/federal-benefit-parameters.json",
+          "additional_source_repository": "Nash0984/jawnarch",
+          "additional_source_sha256": "4d4e75f859381b09ce9c810508ef1adaf0ffd00677f126353d3913dce8b5c0e6",
+          "additional_line_span": [345, 372],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/lib/policy-parameters/source/snapParameters.ts#L210-L226",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/lib/policy-parameters/source/data/federal-benefit-parameters.json#L345-L372",
+          "finding": "The helper selects standard versus elderlyOrDisabled from the US parameter table by effective date. That table lists $3,000/$4,500 through 2026-09-30 and $3,000/$4,750 from 2026-10-01. The source body description still says $2,750/$4,250. This is a discrepancy between current project data and description, not an independent legal validation."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "parameter resolver test source",
+          "path": "artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.test.ts",
+          "sha256": "e5533778fec151d16d5860b4b9f15675dc48419272becbba4ebe964a25870d00",
+          "line_span": [32, 74],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.test.ts#L32-L74",
+          "finding": "The test uses a PA resource ID, selects 475000 cents for an elderly household at 2026-10-22, and expects manual review when household facts are missing. It exercises generic resolver behavior, not Alabama. Tests were not run."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "dated parameter regression test source",
+          "path": "lib/policy-parameters/source/index.test.ts",
+          "sha256": "1ea398ea57b287ae89a5360a11b701fdd967df022b9c296a95ad173c10103623",
+          "line_span": [415, 432],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/lib/policy-parameters/source/index.test.ts#L415-L432",
+          "finding": "The test source expects 4500 for elderly/disabled households on 2026-09-30 and 4750 from 2026-10-01. Tests were not run; the data citation was not independently checked."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "unresolved numeric resource-limit guard",
+          "path": "artifacts/jawn-iee/source/engine/z3/unresolvedFplPolicyGuard.ts",
+          "sha256": "1abb19d90ad4365b435778ca18592af02f9c74bd8b20623cbd9ad3ea4dea6d92",
+          "line_span": [10, 29],
+          "additional_source_path": "artifacts/jawn-iee/source/engine/z3/unresolvedFplPolicyGuard.test.ts",
+          "additional_source_repository": "Nash0984/jawnarch",
+          "additional_source_sha256": "910d06f7826710b36d7f2ddbdb3b301af2e72f2a58cc2e9f98195e64e7b3bc56",
+          "additional_line_span": [94, 104],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/unresolvedFplPolicyGuard.ts#L10-L29",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/unresolvedFplPolicyGuard.test.ts#L94-L104",
+          "finding": "The guard flags literal numeric SNAP resource ceilings as unresolved policy values, and its test source checks that behavior. The resolver should replace this parameterized source expression before evaluation; this check is not evidence of execution."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "parameterized constraint parser",
+          "path": "artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts",
+          "sha256": "1ea1b2d39411a7b40729828bb37ae5f13c582b6427cdacd84c166a33c810f3f6",
+          "line_span": [1893, 1910],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L1893-L1910",
+          "finding": "The solver's variable-to-variable comparison branch creates integer variables as needed and encodes the parameterized <= constraint. Runtime values still depend on assertions."
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "role": "derived resource-fact registry scope",
+          "path": "artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts",
+          "sha256": "2f9c2aa8818b360bcc7fefd57dfc6e5c2b0f0a1dbf144aa203044fcdc5b45429",
+          "line_span": [470, 505],
+          "additional_line_span": [561, 605],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts#L470-L505",
+          "additional_source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts#L561-L605",
+          "finding": "This derived-facts module creates resourceCents for MD/PA SNAP and registers no AL SNAP fact producer. The resource resolver adds the limit parameter but not the resource value; no AL input assertion or active case was checked."
+        }
+      ],
+      "bounded_searches": [
+        {
+          "scope": "five current repository snapshots and four workspace artifacts",
+          "pattern": "fr_al_snap_resource_limit",
+          "result": "The JAWNmono1 fixed expression and jawnarch parameterized expression are the only two current source-code origins found for this ID; copied workbook and crosswalk payloads were not credited."
+        },
+        {
+          "scope": "jawnarch resource resolver, parameter source, solver guard and derived facts",
+          "pattern": "snapApplicableResourceLimitCents|resourceCents|hasElderlyMember|hasDisabledMember",
+          "result": "The threshold is selected from dated federal parameter data and missing household-tier facts require review. The focused derived-facts registry has MD/PA resource mapping but no AL registration; an AL resourceCents source was not found in that code path."
+        }
+      ],
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "adjudication_scope": "jawnarch registers this body. With a logical rule ID the resource resolver adds a dated household-sensitive threshold, but the approved canonical loader supplies a projection UUID and its id does not match that suffix. The prefixed AL_SNAP income path also lacks canonical normalization. No approved AL row, submitted facts, runtime result or independent policy validation was checked; see alabama-runtime-context.json.",
+      "related_variants_not_counted": "The JAWNmono1 fixed 275000-cent expression is a separate body variant under the same ID and is recorded separately. jawnarch's two source layers do not create additional body credit because only axiomData/al.rules.ts contains this ID as a source body.",
+      "source_file_full_assessment": "This expression and focused source registry, loader, resolver, policy table, guard, parser and test contexts were assessed; full file and broader rule review remain incomplete.",
+      "unresolved_implementation_context": "The source description still says $2,750/$4,250 while the included parameter data changes to $3,000/$4,750 for the period beginning 2026-10-01. No AL-specific resourceCents fact producer or live approved row was checked. The source parameter citation and legal accuracy remain unverified."
+    },
+    {
+      "rule_id": "fr_al_tanf_lifetime_limit",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= tanfCountableMonths 60))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "engine/z3/stateRules/al.rules.ts",
+          "sha256": "63b1a27f2901ef7b5b2d0c638720ffacacaf45247d43f02503ab85e5506cbf63",
+          "line_span": [70, 85],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/al.rules.ts#L70-L85"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts",
+          "sha256": "c33d66f91804657dbaf5d64fe7363aca8a0075c24d2b615f3d92a5c2bbae860e",
+          "line_span": [71, 88],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts#L71-L88"
+        }
+      ],
+      "body_and_description_finding": "The expression permits 60 countable months, uses one supplied integer, and encodes no exception or tolling. Both source origins share this expression.",
+      "implementation_context_record": "alabama-runtime-context.json#body_findings/fr_al_tanf_lifetime_limit",
+      "adjudication_scope": "The numeric comparison is parseable. JAWNmono1's normal Group D seed omission remains. Neither separate AL TANF calculator tests month history; their citations do not implement it. No AL month-fact binding, active row, boundary-test result or legal accuracy was established.",
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "source_file_full_assessment": "Body and shared dependency contexts assessed; no new whole-file credit."
+    },
+    {
+      "rule_id": "fr_al_tanf_income_20fpl",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= (* 100 monthlyGrossIncome) (* 20 federalPovertyLevel)))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "engine/z3/stateRules/al.rules.ts",
+          "sha256": "63b1a27f2901ef7b5b2d0c638720ffacacaf45247d43f02503ab85e5506cbf63",
+          "line_span": [86, 102],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/al.rules.ts#L86-L102"
+        },
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts",
+          "sha256": "c33d66f91804657dbaf5d64fe7363aca8a0075c24d2b615f3d92a5c2bbae860e",
+          "line_span": [89, 108],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts#L89-L108"
+        }
+      ],
+      "body_and_description_finding": "Both sources use the same 20%-FPL cross-multiplication predicate. It defines neither operand and includes no dependent-child condition.",
+      "implementation_context_record": "alabama-runtime-context.json#body_findings/fr_al_tanf_income_20fpl",
+      "adjudication_scope": "The separate JAWNmono1 calculator hardcodes 20 and checks children/pregnancy; jawnarch's calculator reads the percentage from DB. Canonical TANF parameter binding would replace 20, but the inspected normalizer does not map the registered al_tanf namespace to TANF. Its non-snapshot FPL path instead records unsupported-program manual review. No active row or case facts were checked.",
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "source_file_full_assessment": "Body and shared dependency contexts assessed; no new whole-file credit."
+    },
+    {
+      "rule_id": "fr_al_medicaid_children_312fpl",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= (* 100 magiIncome) (* 312 federalPovertyLevel)))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/JAWNmono1",
+          "path": "engine/z3/stateRules/al.rules.ts",
+          "sha256": "63b1a27f2901ef7b5b2d0c638720ffacacaf45247d43f02503ab85e5506cbf63",
+          "line_span": [105, 122],
+          "source_link": "https://github.com/Nash0984/JAWNmono1/blob/main/engine/z3/stateRules/al.rules.ts#L105-L122"
+        }
+      ],
+      "body_and_description_finding": "The JAWNmono1 source combines ALL Kids/Medicaid/CHIP in its description and applies a 312%-FPL MAGI ceiling with no child/age predicate. It differs from jawnarch's 146% child-Medicaid expression and earns one distinct expression credit.",
+      "implementation_context_record": "alabama-runtime-context.json#body_findings/fr_al_medicaid_children_312fpl",
+      "adjudication_scope": "The generic builder can form this comparison; no AL-specific MAGI/FPL fact binding or active row was established, and the normal Group D seed runner omits this source. The separate calculator chooses children/pregnancy and reduces gross income 5%; no invocation of this formal body is shown. Inspected tests check names, not these thresholds.",
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "source_file_full_assessment": "Body and shared dependency contexts assessed; no new whole-file credit."
+    },
+    {
+      "rule_id": "fr_al_medicaid_children_146fpl",
+      "progress_credit": 1,
+      "source_expression": "(assert (<= (* 100 magiIncome) (* 146 federalPovertyLevel)))",
+      "source_occurrences": [
+        {
+          "repository": "Nash0984/jawnarch",
+          "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts",
+          "sha256": "c33d66f91804657dbaf5d64fe7363aca8a0075c24d2b615f3d92a5c2bbae860e",
+          "line_span": [111, 155],
+          "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts#L111-L155"
+        }
+      ],
+      "body_and_description_finding": "The jawnarch body uses 146%, separately names Medicaid children versus ALL Kids CHIP, has an explicit 2026-02-01 effective date, and includes two documentary provenance objects. Their quotes/digests were inspected as source content, not independently validated.",
+      "implementation_context_record": "alabama-runtime-context.json#body_findings/fr_al_medicaid_children_146fpl",
+      "adjudication_scope": "The registry test expects 146 rather than 312/317, but was not run. The dedicated Medicaid binder can replace a canonical MEDICAID comparison using a dated exact-jurisdiction parameter. The registered al_medicaid namespace is not normalized to that program by the inspected helper and reaches unsupported-program manual review on the non-snapshot FPL path. The separate calculator reads category percentages from DB but labels children 312%. No live row or household result was checked.",
+      "current_runtime_row_present": "not_checked",
+      "tests_executed": false,
+      "legal_accuracy_assessed": false,
+      "source_file_full_assessment": "Body and shared dependency contexts assessed; no new whole-file credit."
+    }
+  ],
+  "next_body": {
+    "repository": "Nash0984/jawnarch",
+    "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ca.rules.ts",
+    "sha256": "02acdda02536519e8daa3484357fbdcdcfa1733922e17060ce71b648270efeb1",
+    "rule_id": "fr_ca_snap_bbce_200fpl",
+    "action": "California source was read but earns no credit yet. Trace its current registry, the actual JAWNmono1 seedCaNyPaWaZ3Axioms.ts origin, additional ca-ny-pa-wa source family, input facts, loader and separate calculators. Do not invent a same-named JAWNmono1 stateRules/ca.rules.ts sibling. Arkansas/Colorado batch findings are retained separately; the full original audit remains incomplete."
+  },
+  "pause": {
+    "status": "resumed",
+    "classification": "separate current-source declarations; no legal priority selected",
+    "expected_sources": [
+      "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts#L74-L93",
+      "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-tanf.rules.ts#L4-L21"
+    ],
+    "result": "Owner clarified that pattern searching should be case-insensitive and enums are not required. The JAWNmono1 seed path contains both FY2026 AZ/az_tanf time-limit bodies with distinct IDs and variables; its solver uses exact string equality and has no source-family priority. No source was selected as legally controlling.",
+    "resume_condition": "Continue body assessment. Keep both bodies separate, record case-specific input binding and active-row status as unverified, and do not treat enum membership or unresolved comments as prerequisites."
+  },
+  "not_counted_as_progress": [
+    "Rule IDs extracted from source arrays.",
+    "Previously generated model summaries or parsed records without direct contextual validation.",
+    "The existence of a source registry entry or an unqueried database row.",
+    "Comments that describe intended behavior but are not implemented by the expression or its traced inputs."
+  ]
+}

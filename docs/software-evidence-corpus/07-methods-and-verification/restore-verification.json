@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "destination": "generated-artifacts/corpus-restore-check",
+  "restored_occurrences": 504,
+  "distinct_payloads_downloaded": 431,
+  "copies_per_occurrence": 2,
+  "verified_after_write": true,
+  "scope": "Cold restoration to a separate local directory using only the manifest and private stored payloads, without copying from original workspace records.",
+  "access_boundary": "Verified in this authorized workspace; another workspace must have private bucket access."
+}

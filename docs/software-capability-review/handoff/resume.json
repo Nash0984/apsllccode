@@ -1,24 +1,50 @@
 {
-  "state": "finalized_retained_research_at_owner_wrap_up_direction_original_audit_incomplete",
+  "state": "owner_requested_immediate_closeout_research_stopped_original_audit_incomplete",
+  "owner_closeout_direction": "No matter where you are complete the assessment now. You've been going on so long. It's obviously who will not finish unless I tell you to stop",
+  "closeout": "../closeout.md",
+  "owner_scope_reminder": "This is the full software evidence review, not a rule-body-only audit. Application components, interfaces, data/control flow, configuration, governance, tests, versions, archives and cross-project relationships remain required.",
+  "coordination_direction": "The owner states another agent is working on the rule-body inventory. Do not duplicate that inventory work or assume it establishes contextual assessment. Retain the37 existing contextual assessments here; focus this agent's next work on broader implementation evidence. No other agent's result location, coverage or completion is asserted.",
   "further_recovery_searches_authorized": false,
   "resume_only_on_new_owner_direction": true,
   "original_audit_complete": false,
-  "scope_reduced": false,
+  "scope_reduced": true,
+  "scope_change": "Owner directed immediate stop and closeout with the evidence already assessed; original exhaustive acceptance criteria are not represented as satisfied.",
   "active_missing_seed_pause": false,
   "resolved_last_reference": "../alabama-source-reference-gap.json",
   "subsequently_completed_sessions": [
     "../assessments/jurisdiction-loader-review.json",
-    "../assessments/staff-parameter-routes-review.json"
+    "../assessments/staff-parameter-routes-review.json",
+    "../assessments/staff-configuration-tenant-flow.json",
+    "../assessments/gateway-preview-governance.json",
+    "../assessments/database-provisioning-paths.json",
+    "../assessments/policy-reference-implementation.json",
+    "../assessments/policy-reference-schema-tests-config.json",
+    "../assessments/qc-browser-identity-cross-check.json",
+    "../assessments/qc-submission-intake-persistence.json",
+    "../assessments/qc-evaluation-and-model-control.json"
   ],
   "line_22_reference_status": "Resolved to current jurisdictionRulesEngines.service.ts barrel and Alabama runtime class. Both were read completely; this is a current counterpart, not proven historical rename lineage.",
   "last_two_completed_source_units": [
     {"repository": "Nash0984/jawnarch", "path": "artifacts/jawn-iee/source/api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts", "sha256": "562074e23d5ee217f64b2448c2c93a8dda428b761115309599d7ec1fc7083945", "lines": [1, 11], "assessment": "LIVE-GROUP-D-REEXPORT", "finding": "Ten state-array reexports; no database writer. Direct AL reexport reconciles the current counterpart, not historical Git rename provenance."},
-    {"repository": "Nash0984/JAWNmono1", "path": "api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts", "sha256": "a93a6da7249f28715953eab89c43be66877fcbee9fb7aadf3f3eeeffecacf1d8", "lines": [1, 145], "assessment": "LIVE-MONO-GROUP-D-SEED", "finding": "Actual formalRules upsert function; insert approval/verification flags are assignments, not proof. Conflict update refreshes only four fields. Not executed; ten imported state-file bodies remain unassessed."}
+    {"repository": "Nash0984/JAWNmono1", "path": "api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts", "sha256": "a93a6da7249f28715953eab89c43be66877fcbee9fb7aadf3f3eeeffecacf1d8", "lines": [1, 145], "assessment": "LIVE-MONO-GROUP-D-SEED", "finding": "Actual formalRules upsert function; insert approval/verification flags are assignments, not proof. Conflict update refreshes only four fields. Not executed. Imported bodies were not assessed by this seeder assessment; subsequent Alabama/Arkansas body findings are retained separately."}
   ],
+  "rule_body_context_progress": {
+    "assessed_count": 37,
+    "distinct_expression_texts": 25,
+    "assessment_record": "../assessments/rule-body-context.json",
+    "counting_rule": "Count actual bodies traced through source, fact construction and evaluator; do not count extracted IDs, comments, model summaries or parsed records.",
+    "last_assessed_rule_id": "fr_co_chip_income_260fpl",
+    "last_assessed_body_variant": "The latest17 assessments cover Arkansas and both Colorado core/governed source families; see ar-co-body-batch.json. California reads remain uncredited. Another agent owns inventory work; these contextual findings are not a substitute for that inventory.",
+    "next_rule_id": "fr_ca_snap_bbce_200fpl",
+    "pause_reason": null,
+    "reclassified_limitations": "The AZ 12/24-month bodies remain separate without a selected legal priority. Alabama's source origins differ on resource and child-Medicaid expressions; neither separate TANF calculator checks months. JAWNmono1's normal seedAllAxioms omits Group D. jawnarch's canonical loader supplies projection UUIDs where the resource matcher expects logical ID suffixes; approved snapshots preserve logical IDs instead. Its FPL normalizer does not translate AL/AZ-prefixed source programs. Correction: the bare-identifier parser accepts assert true as a named Boolean, not a visibly skipped body. No live row, fact binding, solver semantics or tests were checked. See ../assessments/alabama-runtime-context.json; enum membership and comments remain irrelevant to source discovery."
+  },
   "first_unfinished_source_check": {
     "repository": "Nash0984/jawnarch",
-    "path": "artifacts/jawn-benefits-portal/source/pages/admin/BenefitParameters.tsx",
-    "action": "Trace actual staff UI and API mounting. The staff page was located/measured at 4813 lines but its body has not been reviewed. Three corresponding API route modules have complete source assessments; source-defined handlers do not prove that they are mounted, usable, or controlling the versioned-policy readers. Continue the complete original source universe and workstreams below."
+    "paths": [
+      "artifacts/jawn-iee/source/api/app.ts"
+    ],
+    "action": "STOPPED BY OWNER; do not resume automatically. The complete QC submission/evaluation/governance/transport assessment and full IEE case-data provider assessment are retained in the final two sessions. Parent app.ts was read only through line 265; no whole-file credit is claimed. Line 266 onward is the precise interrupted read point, not the entirety of remaining task scope. Remaining prediction, reporting, configuration UI, source/schema/auth, archive and catalogue obligations remain unassessed where not otherwise credited. No global completion or deployment readiness is established."
   },
   "ordered_workstreams": [
     {"id": "R00", "work": "Read all handoff indices, original plans, owner directions and approved limitations. Validate portable payload hashes before reuse. Fragments require their complete parent and original scope."},

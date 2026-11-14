@@ -1,6 +1,8 @@
 {
   "recorded_date": "2026-11-13",
-  "status": "user_directed_use_of_current_catalogue_count_and_separate_rule_body_search",
+  "status": "observed_catalogue_discrepancy_not_a_rule_inventory_instruction",
+  "memory_guidance_correction": "memory-guidance-corrections.json",
+  "revision_is_recorded_observation_not_review_pin": true,
   "repository": "Nash0984/jawnarch",
   "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
   "conflicting_sources": [
@@ -27,18 +29,18 @@
       "content_status": "read"
     }
   ],
-  "issue": "The checked-in instruction and its checked-in catalog disagree at the same pinned revision. There is no source-backed explanation identifying one extra capability or authorizing the instruction's count as a historical baseline.",
+  "issue": "The instruction and catalog disagreed at the recorded revision. This is an observation, not a current-source recheck or a review pin. There is no source-backed explanation identifying one extra capability.",
   "owner_direction_needed": false,
   "prior_question_to_owner": "Should the 388 actual records be treated as authoritative and the 389 statement recorded as stale, or is there a specific missing 389th capability/source to locate?",
   "user_comments": [
     "There are at least 5,000 rule bodies if not 10,000 to find.",
     "Recorded as the bus you can find. Right now there are more in that repository as that's the biggest one"
   ],
-  "user_direction_interpretation": "Record the 388 catalog entries actually found; do not invent or promote a 389th entry without a source. Search for additional rule bodies first in Nash0984/jawnarch, which the user identifies as the largest repository.",
-  "comment_disposition": "The user-stated 5,000–10,000 rule-body discovery expectation and the direction to prioritize Nash0984/jawnarch are preserved in .agents/memory/rule-body-inventory.md. Rule bodies are inventoried separately from catalog capabilities. The 389 statement remains visible as an internal-document mismatch; the recorded source-backed catalog count is 388.",
+  "user_direction_interpretation": "The earlier interpretation that these comments imposed a body-search priority or defined the software review's scope is withdrawn. Preserve the observed388 records and documented389 mismatch without inventing an extra entry or treating the discrepancy as resolved.",
+  "comment_disposition": "The comments remain historical quotations, not current instructions. The owner rejected the body-related memory; its active note and index pointer were removed. See memory-guidance-corrections.json. Catalogue records, source predicates and implemented capabilities are different evidence units.",
   "already_read_before_pause": {
     "status": "content was read in this turn; its new source-ledger entries and findings have not yet been synchronized",
-    "resume_instruction": "Do not reread these exact pinned files; transfer the already completed full-file reads into the source evidence and per-file ledger before continuing.",
+    "resume_instruction": "Retain the earlier reads at their actual identity and scope. Reuse only where current content and integration context corroborate them; do not use this observation to pin the review or infer current completion.",
     "files": [
       {"path": "AGENTS.md", "lines_read": "1-6"},
       {"path": "replit.md", "lines_read": "1-253"},
@@ -52,5 +54,5 @@
       {"path": "artifacts/jawn-quality-control/server.ts", "lines_read": "1-513"}
     ]
   },
-  "resume_point": "Synchronize the saved findings for the ten full files already read, then continue the separate rule-body inventory in Nash0984/jawnarch. Keep the source-backed catalog count at 388 with the replit.md 389 statement explicitly noted. Do not treat declarations as working-feature proof. Keep Nash0984/ogqc1 excluded."
+  "resume_point": "Use handoff/resume.json for the current full software-review work allocation. Retain the observed388 records and explicit389 discrepancy at the recorded identity; do not treat declarations, historical memory or a catalogue count as working-feature proof. Preserve accepted source exclusions."
 }

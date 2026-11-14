@@ -1,5 +1,18 @@
 # Evidence package change record
 
+## 13 November 2026 — Completed the Alabama body batch and corrected runtime tracing
+
+The current register now contains **20 contextual logical-rule/body assessments and 18 formula texts**. The remaining Alabama predicates were read through source registration/seed, fact, loader, parameter, calculator and test contexts. Source differences include fixed versus parameterized resources and 312% versus 146% child Medicaid. Neither separate TANF calculator checks months.
+
+The canonical jawnarch loader's projection UUID differs from logical IDs expected by its resource matcher; its FPL helper does not normalize AL/AZ-prefixed benefit programs. The earlier claim that `(assert true)` was visibly skipped is withdrawn: the bare-identifier parser accepts it as a named Boolean. No solver run or app repair is claimed. See [current changes](current-review-change-record.md) and [runtime evidence](assessments/alabama-runtime-context.json). Older entries below preserve their historical counts and superseded interpretations, not current status. The original exhaustive task remains incomplete; the next body is Arkansas SNAP gross income.
+
+## 13 November 2026 — Paused at conflicting Arizona TANF time limits
+
+- **Body progress:** Seven rule bodies now have direct implementation-context records. The Arizona 12-month expression appears in two files and is counted once; a separate current governed-rule expression caps a different variable at 24 months.
+- **Source reconciliation:** Both AZ TANF records are registered under separate Rules-as-Code source families and carry FY2026 effective dates. The local AZ evaluator has no month-history input or time-limit check; no active database row or source priority was verified.
+- **Disposition:** Preserved both exact source bodies and paused before unrelated rule work for owner direction. No legal choice, database query, test execution or website change was made.
+- **Resume:** See `handoff/continuation-pause.json#rule_body_conflict_pause`, `handoff/resume.json` and `assessments/rule-body-context.json`.
+
 ## 13 November 2026 — Preserved source-entry and rule-inventory findings
 
 - **Content assessed:** Ten complete workspace/server/browser entry-point files and four complete historical rule-inventory records, linked as J01–J10 and R01–R04 with exact hashes and source ranges.
@@ -123,4 +136,42 @@
 - **New gap:** The solver directs `npm run db:seed-z3`; exact package-key inspection finds no such script, and targeted README inspection identifies no seeder source.
 - **Disposition:** Inconsistent operational source; paused for direction without substituting a parent-project script.
 - **Resume point:** Resolve or explicitly retain the unavailable seed-command limitation, then inspect the remaining sidecar client/schema files.
+
+## 13 November 2026 — one SSI rule body traced through implementation
+
+- **Owner direction:** Continue assessing rule bodies despite comments naming an absent migration; measure progress by bodies assessed in context, not IDs extracted or records repackaged.
+- **Body assessed:** `fr_fed_ssi_earned_income_exclusion` in both the legacy formal-seed array and current federal-baseline source. The predicate halves the full input; the description says the first $65 is subtracted before halving.
+- **Implementation context:** Traced gateway-derived SSI facts, the approved-Z3 runtime table reader, and the division-equality evaluator. The static registry does not establish a published row; no database query or test was run.
+- **Additional bodies:** `fr_fed_medicaid_magi_138` is traced through the Medicaid caller, facade, case-assertion mapping, gateway and cross-multiply evaluator. The focused path supplies MAGI but has no identified FPL fact; a separate MD/PA derived-facts module uses monthly-dollar values but was not found in this facade call path. Both SNAP gross- and net-income bodies are loaded and parameterized in the advisory screening path, but their typed cents fields are not mapped to the predicates by `stageAssert`.
+- **File accounting:** Fully read `formalRules.service.ts` and recorded its database-reader behavior; updated current file-occurrence counts and remaining-work status. The 4,332-line seed source remains pending overall.
+- **Progress:** Four rule bodies assessed in implementation context. Extracted IDs, comments, declarations and parsed records do not count.
+- **Resume point:** Trace `fr_fed_tanf_lifetime_limit` through its countable-month input, family-history source, state limits and evaluator before awarding the next body count. The missing `20260722120002` migration remains a separate unresolved limitation.
+
+## 13 November 2026 — federal TANF lifetime body traced in context
+
+- **Body assessed:** `fr_fed_tanf_lifetime_limit` across the formal array, federal baseline, and full-SMT alternate. The expression allows exactly 60 months although its description says the restriction applies at 60 or more.
+- **Implementation context:** The approved RAC loader is separate from static source normalization. The typed gateway and automatic submission facts do not map monthsReceived to tanfCountableMonths. The separate TANF calculator reads active time-limit rows and applies hardship handling; the multi-state adapter and jurisdiction-specific engines are distinct routes. No active row was queried or test run.
+- **Source boundary:** The full-SMT enrichment is explicitly voided and not treated as a runtime body. Several state-specific rule bodies use differing limits and remain unassessed. The static TANF snapshot path requests thresholds that are not configured for TANF.
+- **Progress:** Five rule bodies assessed in implementation context. Next is the Arizona 12-month state body at `engine/z3/jurisdictionRules/az.rules.ts#L74-L93`. The wider audit remains incomplete.
+
+## 13 November 2026 — AZ/TANF search measured separately from body progress
+
+- **Owner direction:** Search jurisdiction and program code patterns case-insensitively across projects; enums are not required. Keep body progress tied to source, seed, loader, inputs and evaluator.
+- **Mechanical scan:** 11,834 non-excluded file paths across five current repository snapshots and four workspace artifacts. The full per-project match matrix and exclusions are in [the search record](assessments/az-tanf-pattern-search.json); matches in generated data and comments are not semantic body counts.
+- **Case handling:** jawnarch's Rules-as-Code registry/loader normalizes code casing. JAWNmono1 seeds `AZ`/`az_tanf` and its solver uses exact equality. These behaviors are separate; no enum membership was used to find or assess the bodies.
+- **Body progress:** Nine distinct bodies assessed in implementation context. Added the 46% FPL and gross-income bodies; recorded JAWNmono1's duplicate origins for the 12- and 24-month bodies without adding duplicate credits. No seed run, live row or tests were checked.
+- **Resume:** Keep the 12/24 bodies separate and continue with `fr_az_snap_gross_income_185fpl`. The review remains incomplete.
+
+## 13 November 2026 — three AZ SNAP and Medicaid bodies traced
+
+- **Bodies:** Added implementation-context reviews for `fr_az_snap_gross_income_185fpl`, `fr_az_snap_resource_waived_bbce`, and `fr_az_medicaid_magi_138fpl`. The total is now twelve distinct bodies; source duplicates do not add credits.
+- **Runtime comparison:** Arizona's separate SNAP class applies gross and net FPL tests but has no asset comparison. The formal resource-waiver predicate is a finite upper bound despite its label. Arizona's separate Medicaid class uses adult, pregnancy and child thresholds and computes income from gross less 5%; no direct Z3-to-class linkage was verified.
+- **Test boundary:** Conformance test sources cover threshold labels/presence only. No tests, seeds or database queries were run.
+- **Next:** Continue alphabetically with Alabama's first unassessed state-rule body, `fr_al_snap_gross_income_130fpl`. The audit remains incomplete.
+
+## 13 November 2026 — same AZ waiver ID has different source bodies
+
+- **Origin reconciliation:** A focused scan found the resource-waiver ID in JAWNmono1 and two jawnarch source files. The JAWNmono1 body has a finite `resourceCents` ceiling; both jawnarch files use `(assert true)`. The two identical jawnarch origins count once; the different JAWNmono1 expression is a separate body. Total body-expression progress is thirteen.
+- **jawnarch path:** Its lowercase AZ source is registered as `axiomData/az`; the approved-rule loader compares codes case-insensitively. The resolver rewrites waiver IDs to `(assert true)`, but the constraint builder has no visible true-literal parser branch and the caller records null constraints as skipped. A generic test checks the resolver on another jurisdiction; no tests or solver run were made.
+- **Limit:** Same ID does not establish same behavior, active publication or legal correctness. Preserve both expressions and continue alphabetically with Alabama's first unassessed body.
 

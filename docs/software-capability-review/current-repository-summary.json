@@ -49,11 +49,20 @@
     }
   ],
   "tracked_file_occurrences": 11401,
+  "pending_assessment_reconciliations": [
+    "assessments/gateway-preview-governance.json",
+    "assessments/database-provisioning-paths.json",
+    "assessments/policy-reference-implementation.json",
+    "assessments/policy-reference-schema-tests-config.json",
+    "assessments/qc-browser-identity-cross-check.json"
+  ],
+  "count_scope": "Last consolidated base ledgers. Separately retained assessments marked ledger_reconciliation_pending are not yet included; merge their exact path/hash dispositions before any completion claim.",
   "per_file_status_counts": {
-    "content_assessment_pending": 11322,
-    "direct_full_file_context_assessed": 36,
+    "content_assessment_pending": 11309,
+    "direct_full_file_context_assessed": 48,
     "prior_inspection_scope_preserved": 22,
     "model_assisted_full_content_read_analyst_validation_pending": 1,
+    "model_assisted_full_content_read_analyst_validated": 1,
     "structured_payload_content_parsed_semantic_assessment_pending": 16,
     "workbook_cells_parsed_semantic_assessment_pending": 3,
     "excluded_archive_origin_no_body_reopened": 1

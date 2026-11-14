@@ -7,3 +7,6 @@
 
 # Preserve the historical import in Git without shipping duplicate old source.
 /.migration-backup/
+
+# Private research is a task deliverable, not public website content.
+/docs/software-evidence-corpus/

@@ -1,0 +1,114 @@
+{
+  "schema_kind": "direct_source_content_review_session",
+  "repository": "Nash0984/jawnarch",
+  "branch": "main",
+  "observed_head_for_traceability_only": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+  "source_root": "generated-artifacts/repository-review/jawnarch",
+  "source_url_prefix": "https://github.com/Nash0984/jawnarch/blob/main/",
+  "preceding_assessment": "gateway-preview-governance.json",
+  "method": "Complete direct reads of all six source files, including all 2,144 lines of the SQL bundle in four untruncated contiguous reads. Context includes the previously assessed database module, runtime-session validator, startup listener, RLS verifier and migrations 0027/0034/0038. No source application, database connection, SQL statement, provisioning operation or source test was executed.",
+  "inspection_status": "direct_full_file_context_assessed",
+  "ledger_reconciliation_pending": true,
+  "count_scope": "Six semantic assessments not yet merged into base occurrence-ledger status totals. Together with the preceding seventeen-file session, twenty-three assessed files await exact-identity consolidation. Neither file counts nor installation declarations establish working capabilities.",
+  "model_assistance_disposition": {
+    "status": "rejected_as_completion_evidence",
+    "input": "The complete SQL bundle plus the already directly assessed RLS verifier and migrations 0027/0034.",
+    "reason": "The optional overview omitted substantial source intervals and characterized a parameter-policy section as restrictive even though its actual CREATE POLICY statements do not specify AS RESTRICTIVE. It was not accepted, credited or used to establish findings. The analyst subsequently read the entire SQL source directly and replaced the overview with the source-grounded assessment and contiguous section account below.",
+    "additional_pending_model_assessment_created": false
+  },
+  "files": [
+    {
+      "id": "DBPATH-DEVELOPMENT-CONFIG",
+      "path": "artifacts/jawn-iee/source/api/db/developmentDatabaseConfig.ts",
+      "sha256": "ba67449de1ddde2d26d6a440a3d93983a038e2253e1c02ce5e8f8c2f9d4f2b07",
+      "start_line": 1,
+      "end_line": 84,
+      "finding": "Builds a restricted development connection from a managed PostgreSQL administrator URL. Requires its postgres username, heliumdb database and a hostname; requires a separately supplied runtime password of at least 32 characters without whitespace/NUL. Removes identity-overriding query parameters, substitutes jawn_iee_runtime and the supplied password, and validates the result against physical database heliumdb. The logical product identity is therefore distinct from the explicitly supported development physical database name. This function does not establish what secrets exist, whether the role has been provisioned or whether a connection succeeds; no credential values were obtained."
+    },
+    {
+      "id": "DBPATH-URL-CONTRACT",
+      "path": "artifacts/jawn-iee/source/api/databaseUrlContract.ts",
+      "sha256": "6225bfb3f5e22ed18be430145354e810af329e3333c14bc6fc70c52e1fcd07b6",
+      "start_line": 1,
+      "end_line": 180,
+      "finding": "Rejects absent/malformed/non-PostgreSQL URLs, raw whitespace, fragments, malformed percent encoding, multiple-host syntax and invalid explicit ports. Rejects case-insensitive identity query keys and unsupported target_session_attrs, and makes omitted port 5432 explicit rather than inheriting PGPORT. Requires direct jawn_iee_runtime username, a nonempty password without NUL and the expected physical database, default jawn_iee but overridable by the development adapter. Constructs a node-postgres Client without connecting and compares its parsed user/password/database/normalized host/port with the declared URL. This is parser-identity validation, not authentication, TLS-policy verification, role-attribute inspection or a network health check."
+    },
+    {
+      "id": "DBPATH-OPERATIONAL-CONTRACT",
+      "path": "artifacts/jawn-iee/source/api/startup/operationalDatabaseContract.ts",
+      "sha256": "7d89b781195ac0f643a97b21e5638cc942a41cf453d894746ee828cbfaf77851",
+      "start_line": 1,
+      "end_line": 40,
+      "finding": "Defines exact startup expectations for six operational relations rather than granting general CRUD: admin_config_settings SELECT/INSERT/UPDATE; integration readiness SELECT/UPDATE; readiness revisions SELECT/INSERT; ml_models and prediction_history SELECT/INSERT/UPDATE; QC gateway submissions SELECT/INSERT. Admin settings and prediction history additionally require an executable tenant helper and named tenant/product policy groups. The other relations require their named operational/QC policy groups. This is a bounded schema/authority contract, not a catalogue of all application tables or proof of ML accuracy, integration readiness or QC submission delivery."
+    },
+    {
+      "id": "DBPATH-OPERATIONAL-GUARD",
+      "path": "artifacts/jawn-iee/source/api/startup/operationalDatabaseGuard.ts",
+      "sha256": "6abadf2e522ff5fabfe619127181ecad1400407f5984e0b5ea2af41f9ada84f9",
+      "start_line": 1,
+      "end_line": 207,
+      "finding": "Reads catalog observations through the global database handle and compares the six declared operational relations with the contract. Requires existence, jawn_iee_migrations ownership, enabled/forced RLS, exact allowed privileges and the required policy-name groups; rejects extra privileges including DELETE/TRUNCATE/REFERENCES/TRIGGER and requires tenant-helper execution where specified. Checks current-database dependencies on retired jawn_api_ roles and fails if any remain. Accumulates violations into a thrown error. Its named-policy checks do not themselves prove arbitrary predicate semantics; the separate RLS verifier checks structural tenant/product predicates. The real API startup awaits this guard before listening, whereas the separately paused package-start server never imports this business startup path."
+    },
+    {
+      "id": "DBPATH-RLS-BUNDLE",
+      "path": "artifacts/jawn-iee/source/api/db/rls-policies.sql",
+      "sha256": "ca968150fc5e0b938ad10d0cf5ec827ab6fd6ce8aa57c0e1f358d7a3c91c0018",
+      "start_line": 1,
+      "end_line": 2144,
+      "finding": "A substantial operator/provisioning implementation, not merely an isolation declaration. Defines strict tenant helpers; sweeps policies; repairs schema and selected existing values; enables/forces RLS; implements direct, parent-join and nullable/shared-row policies across casework, tax/VITA, QC/PER, communications, hearings, AI/ML, signatures, health exchange and operational tables; creates an FPL view and notification index; checks selected role attributes and grants privileges. Its explicit catalog/grant schema is public and its broad application grant is to jawn_iee_app, unlike the separately assessed jawn_iee-schema/jawn_iee_runtime startup contract. No caller transformation is performed by applyRlsPolicies.ts. Do not assume this bundle proves the installed modern schema or applies on ordinary API startup. Detailed policy and safety qualifications follow."
+    },
+    {
+      "id": "DBPATH-RLS-LOADER",
+      "path": "artifacts/jawn-iee/source/api/db/applyRlsPolicies.ts",
+      "sha256": "960fa10a912b204d77a454d3147ab0dbc55c3556c610c0d2ac4da8ca4a3b2563",
+      "start_line": 1,
+      "end_line": 152,
+      "finding": "Reads the sibling SQL bundle, splits statements with line-oriented matching dollar-quote tracking, acquires the imported primary pool client and executes BEGIN, all statements, verifyRlsCoverage(client), then COMMIT. Any statement/verification failure attempts ROLLBACK, logs and throws; finally releases the client. There is no schema/role rewriting and no separate operator connection inside this function. The verifier defaults to jawn_iee while the bundle explicitly catalogs/grants public objects. The splitter handles the checked-in nested differently tagged dollar blocks by retaining the outer tag; it is not a general SQL lexer and no parser test was executed. The implementation contains no actual jawn_iee_rls_enabled conditional despite its header. A bounded whole-repository search across ts/tsx/js/mjs/cjs/py/sh/json found this definition/logging and a separate comment, not an invoking call site. That result is not proof against every dynamic/external invocation."
+    }
+  ],
+  "sql_contiguous_section_assessment": [
+    {"start_line": 1, "end_line": 211, "assessment": "Standards, intended operator execution and table inventory are documentary claims, not certification or actual installation evidence. Several exclusions are superseded by executable statements later in this same file."},
+    {"start_line": 212, "end_line": 243, "assessment": "Varchar and UUID tenant helpers reject NULL/empty/wildcard contexts. UUID overload validates the setting's textual UUID shape and compares a cast setting rather than casting the table column. No query-plan/performance claim was tested."},
+    {"start_line": 244, "end_line": 279, "assessment": "Sweeps public policies by historical name patterns or the existence of tenant_id, including otherwise named policies on tenant-bearing tables. This is destructive replacement, not the newer review migration's reject-unexpected-policy approach."},
+    {"start_line": 280, "end_line": 309, "assessment": "Conditionally disables RLS on the listed universal FNS reference relations; this exception is explicit and bounded, not a general non-code/table exclusion."},
+    {"start_line": 310, "end_line": 688, "assessment": "Schema repair adds columns/FKs and an enum, converts legacy tenant type labels, seeds two parent-jurisdiction links, backfills citations, nulls orphaned user/audit tenant references, deletes orphaned offices, replaces an integer churn tenant column and drops the old users.state_tenant_id column. Existing values can be changed or removed; guarded DDL is not evidence of harmless execution. No rows were read or changed in this review."},
+    {"start_line": 689, "end_line": 955, "assessment": "Explicit enabled/forced-RLS statements cover the core domains. Only the optional synthetic-data table loop checks table existence here; other required relations must exist for successful execution."},
+    {"start_line": 956, "end_line": 1423, "assessment": "Direct helper predicates cover many tenant-bearing relations; household members can fall back through their household profile only when their direct tenant is NULL. Calculation/determination/income/note/report/review/credential/acknowledgment relations use the specified parent joins. Missing nullable case/review links fail closed. Synthetic tables are conditionally covered. These are actual predicate bodies, not counts inferred from the inventory."},
+    {"start_line": 1424, "end_line": 1518, "assessment": "Adds hearing, e-file acknowledgment and prediction/analytics tenant policies. Defines a strict jurisdiction helper, but its accompanying claim of a restrictive jurisdiction layer is not implemented by a restrictive policy statement in this bundle."},
+    {"start_line": 1519, "end_line": 1547, "assessment": "Parameter SELECT permits federal rows or a session jurisdiction match. A separate FOR ALL policy permits non-federal matching-jurisdiction rows. Neither specifies AS RESTRICTIVE, so the policies are permissive rather than an AND layer."},
+    {"start_line": 1548, "end_line": 1599, "assessment": "Adds FTI-log isolation and shared-NULL policies for user program scopes and notice templates. NULL here passes the predicate independently of a tenant match; this must not be summarized as strict non-null tenant isolation everywhere."},
+    {"start_line": 1600, "end_line": 1651, "assessment": "Conditionally replaces fpl_canonical with a projection of federal_poverty_levels filtered only by NULL/future expiry relative to CURRENT_DATE. It does not itself exclude future effective dates, restrict a policy year or prove that all calculators consume this view."},
+    {"start_line": 1652, "end_line": 1753, "assessment": "Adds strict MCO predicates and shared-NULL predicates for X12 logs, ordinary API-key access, simulations, monitoring, encrypted Blue Button tokens, FHIR logs and referrals. API-key bootstrap adds exact digest SELECT for the migration role. No actual token/household data was accessed; predicate permissiveness is not evidence that sensitive NULL-tenant rows exist in a deployment."},
+    {"start_line": 1754, "end_line": 1796, "assessment": "Adds coverage-gap isolation, a partial expression index for notification deduplication, and strict intake-session isolation. Comments about prior backfill/deletion are historical declarations, not operations executed by this section or this review."},
+    {"start_line": 1797, "end_line": 1892, "assessment": "Adds tenant AI config, signature and operational engine/employment/RMP/solver/audit policies. Domain labels do not prove those external systems work or that legally binding artifacts meet applicable law."},
+    {"start_line": 1893, "end_line": 1919, "assessment": "Role/tenant/parameter rationale includes older names and startup-reload claims; executable loader/caller behavior, not those comments, controls the wiring assessment."},
+    {"start_line": 1920, "end_line": 1955, "assessment": "For public tables with tenant_id, enables/forces RLS and installs a strict fallback only if no policy at all exists. It does not strengthen an existing nullable or differently scoped policy merely because the table has tenant_id."},
+    {"start_line": 1956, "end_line": 2037, "assessment": "Requires four pre-existing roles, checks selected login/BYPASSRLS attributes, grants jawn_iee_app broad public CRUD/sequence access and future privileges, revokes future PUBLIC function execution, and grants current-user-owned function execution. This is not the new direct-runtime role/membership guard; the selected checks alone do not certify all role attributes or future SECURITY DEFINER grants."},
+    {"start_line": 2038, "end_line": 2074, "assessment": "Restricts policy-reference table/sequence privileges and adds selected parameter column grants, removes a legacy platform DB role if present and explicitly exempts env_health_checks from RLS. The reference service role's actual access remains the composition of grants and all applicable permissive policies, not just its final narrow SELECT policy."},
+    {"start_line": 2075, "end_line": 2113, "assessment": "Tenants get explicit selected-tenant self visibility; profiles, benefit programs and referral partners get enabled/forced direct isolation, superseding earlier inventory exclusions."},
+    {"start_line": 2114, "end_line": 2144, "assessment": "Adds another default FOR ALL parameter policy permitting federal rows or a jurisdiction derived from the selected tenant, plus a role-specific approved/effective TANF payment-standard SELECT policy. The latter is additional permissive access, not a restriction of the other public policies. With relevant write privileges, the FOR ALL federal alternative is not a database-level federal-read-only rule."}
+  ],
+  "integration_conclusions": [
+    {
+      "claim": "Separate raw provisioning code from the current runtime/migration authority contract.",
+      "evidence": ["DBPATH-RLS-BUNDLE:244-279,1920-2045", "DBPATH-RLS-LOADER:95-150", "COUPLING-RLS-VERIFIER", "COUPLING-RUNTIME-SESSION", "COUPLING-SHARED-PARAMETER-READ"],
+      "qualification": "The raw installer uses public catalog/grant references and older role names; the loader does not rewrite them and invokes the verifier's jawn_iee default. No invoking source call was found in the bounded code search. This is retained implementation with unresolved operational applicability, not proof that a current deployment installs these exact predicates or that every database is broken."
+    },
+    {
+      "claim": "This bundle does not create the restrictive product/jurisdiction predicates suggested by its commentary.",
+      "evidence": ["DBPATH-RLS-BUNDLE:1491-1547,1920-1955,2114-2144"],
+      "qualification": "Direct complete-source review and a bounded literal check found no AS RESTRICTIVE or app.product_id implementation; the jurisdiction helper is defined but not applied by another statement here. The separately assessed verifier requires a restrictive product guard. Other managed migrations and installed catalog state must not be conflated with this standalone bundle."
+    },
+    {
+      "claim": "Nullable sharing and permissive policy composition are substantive implementation choices.",
+      "evidence": ["DBPATH-RLS-BUNDLE:1537-1547,1565-1598,1681-1752,1939-1951,2120-2144"],
+      "qualification": "Do not describe all operational/sensitive tables as strict tenant-only or the role-specific reference predicate as a universal filter. Actual table privileges, other installed policies, request handlers and stored values remain necessary to establish any live exposure."
+    },
+    {
+      "claim": "Provisioning is transactional in this loader but cannot be treated as a harmless verification operation.",
+      "evidence": ["DBPATH-RLS-BUNDLE:310-688,1956-2074", "DBPATH-RLS-LOADER:108-150"],
+      "qualification": "The loader wraps mutation and catalog verification in a transaction and attempts rollback on failure. Source includes destructive schema/data operations and privilege changes. None were executed, and no original source bug was repaired by this research."
+    }
+  ],
+  "next_source_unit": "Assess the distinct policy-reference Python service's actual authorization, publication/review behavior, parameter inputs and runtime/data dependencies, reusing this runtime/provisioning account. Continue the broader application/whole-body assessment; leave rule-body inventory to its separate agent."
+}

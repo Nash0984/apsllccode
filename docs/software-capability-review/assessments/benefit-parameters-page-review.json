@@ -1,0 +1,129 @@
+{
+  "review_date": "2026-11-13",
+  "repository": "Nash0984/jawnarch",
+  "branch": "main",
+  "branch_observed_at_utc": "2026-11-13T16:35:09.950931+00:00",
+  "observed_head_for_traceability_only": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+  "assessment_method": "Full source supplied to an internal model reader without truncation, followed by analyst checks of the component map, exact route strings, selected form/mutation bodies, route mounting/authentication, and API handler dispositions against current-branch source identities. Model output is retained only as navigation; the claims below are tied to checked source.",
+  "source": {
+    "path": "artifacts/jawn-benefits-portal/source/pages/admin/BenefitParameters.tsx",
+    "bytes": 163324,
+    "lines": 4813,
+    "sha256": "ce85af223c2d7cea72518f5af771401d51b1f9377c53865c983c390b2072a31f",
+    "current_branch_register_match": true,
+    "inspection_status": "model-assisted full-content read with analyst validation of component structure and connected route behavior; source only, not executed",
+    "link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-benefits-portal/source/pages/admin/BenefitParameters.tsx"
+  },
+  "purpose_and_structure": {
+    "summary": "A role-protected staff page that reads benefit and program parameters, presents editable tables and inline panels, and submits create/update requests through the shared API client and React Query.",
+    "page_route": {
+      "path": "/admin/benefit-params",
+      "source": "artifacts/jawn-benefits-portal/source/routes/platformAdminRoutes.tsx#L98-L104",
+      "link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-benefits-portal/source/routes/platformAdminRoutes.tsx#L98-L104",
+      "guard": "RoleGuard minimumRole platform_admin inside StaffShell"
+    },
+    "main_component": "pages/admin/BenefitParameters.tsx#L4108-L4813",
+    "common_editors": [
+      {
+        "name": "EditableCell",
+        "source": "pages/admin/BenefitParameters.tsx#L233-L343",
+        "behavior": "Inline numeric editing with optional client-side min/max checks, Enter/Escape handling, and a save callback."
+      },
+      {
+        "name": "EditableDateCell",
+        "source": "pages/admin/BenefitParameters.tsx#L344-L512",
+        "behavior": "Inline date editing and save/cancel callbacks."
+      }
+    ],
+    "tabs": [
+      {"name":"AllotmentsTab","lines":[513,778],"area":"SNAP household-size maximum/minimum monthly benefit rows"},
+      {"name":"DeductionsTab","lines":[779,1110],"area":"SNAP deductions, calculation types and income-test parameters"},
+      {"name":"MedicaidTab","lines":[1111,1379],"area":"Medicaid category, household-size and FPL limit rows"},
+      {"name":"SnapIncomeLimitsTab","lines":[1380,1617],"area":"SNAP gross/net monthly income limits"},
+      {"name":"FplTab","lines":[1618,1929],"area":"Federal poverty guideline rows by year and household size"},
+      {"name":"SebtTab","lines":[1930,2234],"area":"Summer EBT fiscal-year parameters"},
+      {"name":"EitcRatesTab","lines":[2235,2568],"area":"Jurisdiction EITC match rates and refundability"},
+      {"name":"JurisdictionSnapOptionsTab","lines":[3772,4107],"area":"State SNAP utility allowances and BBCE options"}
+    ],
+    "additional_panels": [
+      {"name":"SnapQcThresholdPanel","lines":[2569,2888],"area":"Federal or jurisdiction SNAP QC error-rate threshold"},
+      {"name":"TeamCompletionTargetPanel","lines":[2889,3113],"area":"Supervisor team completion target"},
+      {"name":"FiscalYearStatusPanel","lines":[3154,3268],"area":"Displays federal fiscal-year seeding/status information"},
+      {"name":"FnsPERBenchmarkPanel","lines":[3269,3492],"area":"FNS national payment-error-rate reference value"},
+      {"name":"QcRiskThresholdPanel","lines":[3506,3771],"area":"QC pre-issuance risk gate threshold"}
+    ],
+    "references": "Panel source ranges refer to pages/admin/BenefitParameters.tsx; the main component range contains reads, mutations, error handling, and tab composition."
+  },
+  "data_and_control_flow": {
+    "main_read": "GET /api/admin/benefit-params populates the benefit data tables. Successful create/update mutations invalidate the matching React Query cache key and show toast feedback.",
+    "program_parameter_panels": "SNAP QC and team-completion panels query and mutate /api/admin/jawn-policy-reference/program-parameters; FNS PER and QC-risk panels use /api/admin/program-rules/:ruleKey; the fiscal-year panel uses /api/admin/benefit-params/fiscal-year-status.",
+    "auth_and_mounting": [
+      {
+        "path": "artifacts/jawn-benefits-portal/source/routes/platformAdminRoutes.tsx#L98-L104",
+        "sha256": "7cc910b38d621d5f792e5a5f17fa1630103de9f54b7677f0480c0e339a364d8d",
+        "finding": "The browser route renders this lazy-loaded page only inside a platform_admin RoleGuard and StaffShell."
+      },
+      {
+        "path": "artifacts/jawn-iee/source/api/routes/groups/adminRoutes.ts#L90-L105",
+        "sha256": "78d7a3c50cb8fa0e7c9cf81b8986f38f8bc3bcf2a76e8f22c0b37c815536030a",
+        "finding": "The API group mounts the admin router at /api/admin behind authedIsolated middleware."
+      },
+      {
+        "path": "artifacts/jawn-iee/source/api/routes/admin/admin.routes.ts#L1-L33",
+        "sha256": "05321b04f0946eee61771ddc947a12549535d33e540a6eb1a4ed131b6b5bc7e3",
+        "finding": "The nested router applies IEE authority, rejects security_admin, requires at least supervisor, attaches execution context, and mounts benefit-parameter core/extensions, program rules and policy parameter routes."
+      }
+    ]
+  },
+  "routes_used_by_page": [
+    {"method":"GET","path":"/api/admin/benefit-params","lines":[4112,4118],"purpose":"Load benefit table data"},
+    {"method":"PUT","path":"/api/admin/benefit-params/allotments/:id","lines":[4120,4130],"purpose":"Update allotment"},
+    {"method":"POST","path":"/api/admin/benefit-params/allotments","lines":[4151,4161],"purpose":"Create allotment"},
+    {"method":"PUT","path":"/api/admin/benefit-params/deductions/:id","lines":[4182,4192],"purpose":"Update deduction"},
+    {"method":"POST","path":"/api/admin/benefit-params/deductions","lines":[4213,4223],"purpose":"Create deduction"},
+    {"method":"PUT","path":"/api/admin/benefit-params/medicaid/:id","lines":[4244,4254],"purpose":"Update Medicaid limit (API handler returns 410 Gone)"},
+    {"method":"POST","path":"/api/admin/benefit-params/medicaid","lines":[4275,4285],"purpose":"Create Medicaid limit (API handler returns 410 Gone)"},
+    {"method":"PUT","path":"/api/admin/benefit-params/snap-income-limits/:id","lines":[4306,4316],"purpose":"Update SNAP income limit (API handler returns 410 Gone)"},
+    {"method":"POST","path":"/api/admin/benefit-params/snap-income-limits","lines":[4337,4347],"purpose":"Create SNAP income limit (API handler returns 410 Gone)"},
+    {"method":"PUT","path":"/api/admin/benefit-params/sebt/:id","lines":[4368,4384],"purpose":"Update Summer EBT row"},
+    {"method":"POST","path":"/api/admin/benefit-params/sebt","lines":[4406,4422],"purpose":"Create Summer EBT row"},
+    {"method":"PATCH","path":"/api/admin/benefit-params/eitc-rates/:id","lines":[4444,4454],"purpose":"Update EITC rate"},
+    {"method":"POST","path":"/api/admin/benefit-params/eitc-rates","lines":[4475,4485],"purpose":"Create EITC rate"},
+    {"method":"POST","path":"/api/admin/benefit-params/fpl","lines":[4543,4553],"purpose":"Create FPL row"},
+    {"method":"PUT","path":"/api/admin/benefit-params/fpl/:id","lines":[4574,4584],"purpose":"Update FPL row"},
+    {"method":"PATCH","path":"/api/admin/jawn-policy-reference/state-snap-options/:jurisdictionCode","lines":[4506,4519],"purpose":"Update jurisdiction SNAP options"},
+    {"method":"GET","path":"/api/admin/benefit-params/fiscal-year-status","lines":[3154,3164],"purpose":"Read fiscal-year status"},
+    {"method":"GET","path":"/api/admin/jawn-policy-reference/program-parameters","lines":[2584,2599],"purpose":"Read SNAP QC parameters; also used by team completion target"},
+    {"method":"PATCH","path":"/api/admin/jawn-policy-reference/program-parameters/:id","lines":[2611,2625],"purpose":"Update SNAP QC/team parameters"},
+    {"method":"POST","path":"/api/admin/jawn-policy-reference/program-parameters","lines":[2629,2650],"purpose":"Create SNAP QC/team parameters"},
+    {"method":"GET","path":"/api/admin/program-rules/:ruleKey","lines":[3276,3288],"purpose":"Read FNS PER and QC risk parameters"},
+    {"method":"PUT","path":"/api/admin/program-rules/:ruleKey","lines":[3291,3308],"purpose":"Update FNS PER and QC risk parameters"}
+  ],
+  "assessment_findings_and_limits": [
+    "The page includes create/edit controls for Medicaid limits and SNAP income limits, but the matching current API route modules deliberately return 410 for those writes. Their presence in the UI is not usable write behavior; the API assessment records the retired-route dispositions.",
+    "The page exposes no delete operation for these parameter rows.",
+    "A number of editors apply browser-side bounds, but constraints differ across fields and do not replace server validation. The UI also assumes API response shapes and permission behavior.",
+    "The interface describes several values as taking effect immediately or automatically on their effective dates. This page alone does not establish evaluator use, schedule handling, cache propagation or that edits flow into versioned policy readers.",
+    "The FNS PER, QC-risk and team-target panels include UI defaults; a displayed default is not evidence that it is an approved or legally verified value.",
+    "The page has empty, loading and error states and uses error toasts, but a rendered interface or declared endpoint is not proof of a successful live request."
+  ],
+  "related_api_evidence": [
+    {
+      "assessment": "assessments/staff-parameter-routes-review.json",
+      "sources": ["LIVE-ADMIN-BENEFIT-CORE","LIVE-ADMIN-BENEFIT-EXT","LIVE-ADMIN-PROGRAM-RULES"],
+      "scope": "Complete source review of these endpoint modules; source only, not executed."
+    },
+    {
+      "path": "artifacts/jawn-iee/source/api/routes/policyParams.routes.ts",
+      "source_link": "https://github.com/Nash0984/jawnarch/blob/main/artifacts/jawn-iee/source/api/routes/policyParams.routes.ts",
+      "scope": "Targeted source check of program-parameter and state SNAP option route definitions; no runtime call."
+    }
+  ],
+  "verification": {
+    "page_and_related_route_hashes": "Matched to per-file SHA-256 entries in current-jawnarch-files.jsonl.",
+    "tests_executed": false,
+    "browser_or_live_database_checks": false,
+    "runtime_wiring": "Browser route and API mount/auth chain traced in source; runtime operation not verified."
+  },
+  "next_resume_point": "Continue seed/migration content review and reconcile policy-parameter readers/writers and tenant behavior; do not treat this page's route declarations as proof of staff usability or calculation propagation."
+}
