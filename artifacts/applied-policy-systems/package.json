@@ -4,13 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --config vite.config.ts --host 0.0.0.0",
-    "build": "node --experimental-strip-types ../personal-portfolio/scripts/check-website-claims.mjs && vite build --config vite.config.ts",
+    "dev": "node ../../scripts/check-node-runtime.mjs --preflight && vite --config vite.config.ts --host 0.0.0.0",
+    "build": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types ../personal-portfolio/scripts/check-website-claims.mjs && vite build --config vite.config.ts",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test --experimental-strip-types \"tests/**/*.test.ts\"",
-    "dev:api": "pnpm --filter @workspace/api-server run dev",
+    "test": "node ../../scripts/check-node-runtime.mjs --preflight && node --test --experimental-strip-types \"tests/**/*.test.ts\"",
+    "dev:api": "node ../../scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/api-server run dev",
     "preview": "vite preview",
     "clean": "rm -rf dist"
   },

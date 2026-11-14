@@ -1,4 +1,8 @@
-import { checkRecipientBudget, type RecipientBudgetNamespace } from "./recipientBudget.ts";
+import {
+  checkRecipientBudget,
+  claimVerifiedChallenge,
+  type RecipientBudgetNamespace,
+} from "./recipientBudget.ts";
 export { RecipientBudget } from "./recipientBudget.ts";
 
 /** The subset of the Cloudflare send_email binding this Worker uses. */
@@ -117,6 +121,25 @@ export function parseMailRequest(raw: unknown): MailRequest | string {
 export default {
   async fetch(request: Request, env: Env, ctx?: { waitUntil(promise: Promise<unknown>): void }): Promise<Response> {
     const requestId = crypto.randomUUID();
+    // Private Pages preflight: atomically claim only a one-way challenge hash.
+    if (request.method === "POST" && new URL(request.url).pathname === "/_contact/challenge/claim") {
+      const parsed = await readJsonBody(request);
+      if (
+        !parsed.ok || typeof parsed.body !== "object" || parsed.body === null ||
+        !("tokenHash" in parsed.body) || typeof parsed.body.tokenHash !== "string" ||
+        !/^[a-f0-9]{64}$/.test(parsed.body.tokenHash)
+      ) return respond(400, { ok: false, error: "Invalid challenge claim" }, requestId);
+      try {
+        const claimed = await claimVerifiedChallenge(env.RECIPIENT_BUDGET, parsed.body.tokenHash);
+        return new Response(null, {
+          status: claimed ? 204 : 409,
+          headers: { "cache-control": "no-store" },
+        });
+      } catch {
+        console.error(JSON.stringify({ event: "mailer.challenge_claim_unavailable", requestId }));
+        return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
+      }
+    }
     // Private service-binding probe: validates durable storage without EMAIL.send.
     if (request.method === "GET" && new URL(request.url).pathname === "/_budget/ready") {
       try {

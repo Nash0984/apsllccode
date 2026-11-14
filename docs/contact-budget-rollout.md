@@ -16,6 +16,12 @@ prevent concurrent reservations or unconfirmed writes from granting extra sends.
 There is no process-local cache or reset on eviction, restart, or deployment.
 Expired timestamps are removed lazily on the next request; no alarms are required.
 
+The same object also atomically claims a SHA-256 fingerprint of each verified
+Turnstile token before Pages can call the mailer's send route. Claims expire five
+minutes after first use and are pruned on the next claim. The raw token is never
+sent to the mailer or stored. At most 500 active fingerprints are retained; a
+full or unavailable claim store fails closed rather than allowing delivery.
+
 The existing native limit remains an inexpensive, approximate per-location gate.
 The Pages per-isolate limits remain early filters. Neither is described as a
 worldwide guarantee. A single recipient object is deliberately a serialization
@@ -25,6 +31,10 @@ Managed Cloudflare Turnstile now gates the public Pages contact handler before
 worldwide recipient allowance. This reduces abuse; it does not prove every caller
 is human or prevent solved challenges from exhausting the budget. The form offers
 direct email as an alternative.
+After Siteverify accepts a token, Pages first claims its one-way fingerprint through
+the existing private `MAILER` binding. A replay receives a safe client error; an
+unavailable claim service returns `503` before the send route or worldwide delivery
+budget can be reached.
 
 On budget denial the Worker returns `429` with a bounded `Retry-After`.
 The existing Pages handler presents its standard wait-a-minute message.
@@ -85,7 +95,9 @@ existing reservations, but prepare-mode sends are not recorded globally.
 
 The approved `--email=gmail` development adapter is unchanged. It bypasses the
 Cloudflare Worker and has only the existing gateway/per-isolate protections,
-not this worldwide budget. Do not add a Cloudflare dependency to that path.
+not this worldwide budget or the shared challenge replay barrier. Its local
+preflight is a no-op and must not be treated as production replay protection.
+Do not add a Cloudflare dependency to that path.
 The development gateway alone injects an accepting verifier and reports
 `mode: "development"` on `GET /api/contact`. There is no environment, request-body,
 Origin, or header bypass in the production Pages handler. Disabling Gmail still
@@ -131,7 +143,11 @@ browser script/iframe only on the contact page; no new npm dependency is needed.
    missing configuration, provider outage, malformed response or server-secret
    failure returns `503`. Both retain direct-email guidance. No provider body,
    token, exception, message, IP, or secret is logged by this verifier.
-5. Approve a Pages release only after fake-only verification. The CSP permits
+5. The private mailer claim route is part of the new Pages flow. For a future
+   owner-approved release, update the mailer first, then Pages; Pages intentionally
+   fails closed if the claim route is missing or unavailable. No new Pages binding
+   or Durable Object namespace is required. Approve a Pages release only after
+   fake-only verification. The CSP permits
    script, frame, and connection access to exactly `https://challenges.cloudflare.com` while
    keeping `object-src 'none'`, `frame-ancestors 'none'`, and no inline-script
    exception. No CSP changes are made to the legacy portfolio.
@@ -144,20 +160,25 @@ clear them. Loading/config/script/timeouts have explicit unavailable states.
 Direct email remains available without passing verification. Privacy copy links
 Cloudflare's Turnstile Privacy Addendum.
 
-Cloudflare documents eventually consistent token-reuse detection: this is not an
-atomic worldwide replay barrier. Solving services, false negatives, concurrent
-token replay during convergence, and exhaustion of the early per-isolate gates
-remain possible. Do not describe Turnstile as replacing the strict persistent
-worldwide mail budget. The budget and existing regional/client gates remain
-unchanged; verification failures cannot reach that worldwide budget.
+Cloudflare documents eventually consistent token-reuse detection, so Siteverify by
+itself is not an atomic replay barrier. The Pages handler now hashes each accepted
+token and claims it transactionally in the mailer's existing worldwide Durable
+Object before dispatch. Concurrent submissions with the same token can therefore
+admit at most one mailer dispatch, provided the updated mailer and Pages versions
+are both running. Claims fail closed on storage errors and expire after five
+minutes. Solving services, false negatives, and exhaustion of early per-isolate
+gates remain possible. Turnstile and replay claims do not replace the strict
+persistent worldwide mail budget.
 
 Fake-only Pages tests exercise missing/malformed/oversized tokens, wrong
-hostname/action, provider errors/timeouts, sequential replay, public config,
-default fail-closed behavior, and 50 rejected callers leaving 20 fake recipient
-allowances available. Existing mailer tests independently prove the real local
-SQLite budget's persistence and concurrency. Configuration is now present, but
-this does not prove a deployed integration or inbox delivery. Never send real
-email or deploy without separate authorization.
+hostname/action, provider errors/timeouts, sequential replay, concurrent replay
+across separate Pages handlers, claim-service failure, public config, default
+fail-closed behavior, and 50 rejected callers leaving 20 fake recipient allowances
+available. Mailer tests prove atomic claims across fresh Durable Object stubs,
+expiry, capacity and storage-failure handling; the local workerd test exercises
+two Worker instances, Pages-style callers and restart persistence. The new code
+has not been deployed and these tests do not prove a live integration or inbox
+delivery. Never send real email or deploy without separate authorization.
 
 Run `pnpm --filter @aps/mailer test` for fake-only tests. Deterministic tests cover
 concurrency across fresh instances, rolling expiry, backwards clocks, restart,

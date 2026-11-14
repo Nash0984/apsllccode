@@ -78,6 +78,11 @@ the `apsllccode` Pages build command to use the pnpm workspace and added the
 current application directory and pnpm lockfile to its build watch paths. This
 settings-only change did not start a build or publish a new release.
 
+After a production Pages release, run `pnpm run smoke:aps-domains`. The check
+requests both `appliedpolicysystems.com` and `www.appliedpolicysystems.com`,
+confirms successful responses contain the Applied Policy Systems LLC page
+identity, and reports failures against the affected domain.
+
 The `apsllccode` Pages build runs from `apps/llc` with
 `cd ../.. && pnpm install --frozen-lockfile && pnpm run build:llc`; the output
 remains `artifacts/applied-policy-systems/dist` (also reachable as

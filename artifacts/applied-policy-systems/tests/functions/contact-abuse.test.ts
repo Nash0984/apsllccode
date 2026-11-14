@@ -6,6 +6,12 @@ import { onRequest } from "../../functions/_middleware.ts";
 import type { Fetcher } from "../../server/env.ts";
 
 const valid = { name: "Test", email: "test@example.org", organization: "Test", message: "Synthetic only" };
+const fakeTokenHash = "b".repeat(64);
+function fakeMailer(send: () => Response | Promise<Response>) {
+  return { fetch: async (url: string) => new URL(url).pathname === "/_contact/challenge/claim"
+    ? new Response(null, { status: 204 })
+    : send() };
+}
 function request(ip?: string, index = 0) {
   const result = post("/api/contact", { ...valid, email: `sender${index}@example.org`, message: `Message ${index}` });
   if (ip) result.headers.set("CF-Connecting-IP", ip);
@@ -16,8 +22,8 @@ function request(ip?: string, index = 0) {
 test("direct requests without Origin cannot bypass client limits by changing content or forwarded headers", async () => {
   let time = 1000;
   let sends = 0;
-  const handle = createContactHandler(() => time, async () => ({ ok: true }));
-  const env = { MAILER: { fetch: async () => { sends++; return Response.json({ ok: true }); } } };
+  const handle = createContactHandler(() => time, async () => ({ ok: true, tokenHash: fakeTokenHash }));
+  const env = { MAILER: fakeMailer(async () => { sends++; return Response.json({ ok: true }); }) };
   const submit = (index: number) => {
     const req = request("192.0.2.1", index);
     return onRequest({ request: req, next: () => handle({ request: req, env }) });
@@ -38,9 +44,9 @@ test("direct requests without Origin cannot bypass client limits by changing con
 });
 
 test("missing client IP shares a conservative budget rather than bypassing it", async () => {
-  const handle = createContactHandler(Date.now, async () => ({ ok: true }));
+  const handle = createContactHandler(Date.now, async () => ({ ok: true, tokenHash: fakeTokenHash }));
   let sends = 0;
-  const env = { MAILER: { fetch: async () => { sends++; return Response.json({ ok: true }); } } };
+  const env = { MAILER: fakeMailer(async () => { sends++; return Response.json({ ok: true }); }) };
   for (let i = 0; i < 4; i++) {
     assert.equal((await handle({ request: request(undefined, i), env })).status, i < 3 ? 200 : 429);
   }
@@ -50,8 +56,8 @@ test("missing client IP shares a conservative budget rather than bypassing it", 
 test("aggregate budget bounds a concurrent burst across changing clients and resets at expiry", async () => {
   let time = 1000;
   let sends = 0;
-  const handle = createContactHandler(() => time, async () => ({ ok: true }));
-  const env = { MAILER: { fetch: async () => { sends++; return Response.json({ ok: true }); } } };
+  const handle = createContactHandler(() => time, async () => ({ ok: true, tokenHash: fakeTokenHash }));
+  const env = { MAILER: fakeMailer(async () => { sends++; return Response.json({ ok: true }); }) };
   const responses = await Promise.all(Array.from({ length: 25 }, (_, i) =>
     handle({ request: request(`192.0.2.${i}`, i), env })));
   assert.equal(sends, 20);
@@ -62,8 +68,8 @@ test("aggregate budget bounds a concurrent burst across changing clients and res
 
 test("delivery failures consume attempts, return safe errors and are never retried", async () => {
   let sends = 0;
-  const handle = createContactHandler(Date.now, async () => ({ ok: true }));
-  const env = { MAILER: { fetch: async () => { sends++; throw new Error("private provider details"); } } };
+  const handle = createContactHandler(Date.now, async () => ({ ok: true, tokenHash: fakeTokenHash }));
+  const env = { MAILER: fakeMailer(async () => { sends++; throw new Error("private provider details"); }) };
   const original = console.error;
   console.error = () => {};
   try {
@@ -78,9 +84,13 @@ test("delivery failures consume attempts, return safe errors and are never retri
 
 test("propagates mail Worker throttling and outages without exposing its response", async () => {
   for (const status of [429, 503]) {
-    const handle = createContactHandler(Date.now, async () => ({ ok: true }));
+    const handle = createContactHandler(Date.now, async () => ({ ok: true, tokenHash: fakeTokenHash }));
     let sends = 0;
-    const binding: Fetcher = { fetch: async () => { sends++; return new Response("private upstream data", { status }); } };
+    const binding: Fetcher = { fetch: async (url) => {
+      if (new URL(url).pathname === "/_contact/challenge/claim") return new Response(null, { status: 204 });
+      sends++;
+      return new Response("private upstream data", { status });
+    } };
     const response = await handle({ request: request(), env: { MAILER: binding } });
     assert.equal(response.status, status);
     assert.equal(sends, 1);
