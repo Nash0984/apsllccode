@@ -89,6 +89,12 @@ verified; they are not newly certified by this update.
 
 ## Open pull-request review — November 14, 2026
 
+**Subsequent decision:** the owner approved Semaphore instead of upgrading
+GitHub Actions, and the quality Actions workflow is now disabled. The source
+assessments below are retained as the original review; PRs 43–47 are no longer
+the recommended route for the active CI service. See the approved migration
+result below. No PR has been closed or merged by this migration.
+
 **No-go for merging the seven requests as a batch.** Two target superseded
 application code. Four automation updates are conditionally acceptable from
 source review; the fifth also needs a version-comment correction. None has been
@@ -196,16 +202,65 @@ Completed service changes:
   includes the current unpublished local application work so the hosted checks
   assess the actual current code. Production `main` was not pushed or merged.
 
-The first real workflow proved that GitHub webhook delivery and native status
-reporting work, but its jobs could not start on legacy E1 machines. Semaphore's
-current machine documentation identifies F1/R1 as the recommended generations;
-the pipeline now uses `f1-standard-2` with Ubuntu 24.04. The follow-up workflow
-started against `0b6850f2d83c0d926c0e7e827e5f993a17a19082`.
-Its final outcome must be recorded below before calling the replacement proven.
+**Verified result: all three blocks passed**, with native GitHub success statuses
+on tested commit `2b820a012d7b62ef4df9b61ece17c798011a447d`:
 
-Main-branch activation and weekly scheduling remain separate from test-branch
-verification: the new pipeline files must reach `main` through the authorized
-release process. GitHub's protection and ruleset APIs return a plan restriction
+| Block | Actual result |
+| --- | --- |
+| Typecheck, tests and builds | Passed the full workspace command, including browser/PDF tests and application builds. No tests were disabled. |
+| Dependency audit and license inventory | No known vulnerabilities; 621 inventoried packages, eight explicitly reviewed, zero requiring additional license review. |
+| Vulnerabilities, secrets and configuration | Zero high/critical findings; raw secret matches were not uploaded. |
+
+[Successful Semaphore workflow](https://jawn.semaphoreci.com/workflows/2f48bbd9-e2ec-43cc-a331-8c9f72d8dd18?pipeline_id=b27c04a0-cfc4-4ade-9eab-75da9c215633)
+and [tested GitHub commit](https://github.com/Nash0984/apsllccode/commit/2b820a012d7b62ef4df9b61ece17c798011a447d).
+The hosted bootstrap used Node `26.13.1` and pnpm `10.26.1`.
+Native license artifact upload was also verified through the artifact API.
+
+The first workflow proved webhook delivery and status reporting but could not
+start jobs on legacy E1 machines. The current
+[machine documentation](https://docs.semaphore.io/reference/machine-types)
+recommends F1/R1; the pipeline uses `f1-standard-2` with Ubuntu 24.04. The next
+run exposed missing `pdftotext`, not a reason to weaken PDF tests. The final
+successful run explicitly installed the existing external PDF/archive test
+tools on the ephemeral runner; they are not bundled into either website.
+
+### Authorized CI-only main integration
+
+The owner subsequently authorized merging the CI files. A separate branch was
+constructed directly from GitHub main, rather than merging the development
+branch containing unpublished website work. The comparison was restricted to
+exactly six added files:
+
+- `.semaphore/semaphore.yml`
+- `scripts/ci/setup-node.sh`
+- `scripts/ci/run.sh`
+- `scripts/ci/scan.sh`
+- `scripts/check-node-runtime.mjs`
+- `docs/semaphore-ci.md`
+
+The bootstrap invokes the Node validator directly, so no package-manifest
+change or unpublished npm script is required. The isolated candidate
+`e3cbdb14004cf63dc7c767f59fa19c6cb5761e5b` passed all six native Semaphore
+push/PR statuses before [the CI-only pull request](https://github.com/Nash0984/apsllccode/pull/48)
+was merged as `eb92addbfad0f8f088af2def8f746ac3e6483e8d`.
+No application, package, lockfile or website-content change was included.
+
+The optional Copilot Actions review could not start because of the same GitHub
+account restriction; its annotation does not report a code-review defect.
+It remains separate from the successful replacement engineering checks.
+
+Cloudflare recorded the merge for both Pages projects with `is_skipped: true`,
+all build/deploy stages idle, and their canonical production deployments still
+pointing to the previous commits. These are skipped records, not publications.
+The Cloudflare-specific `[CF-Pages-Skip]` marker was retained; Semaphore received
+the main push and started its own workflow normally.
+
+The main workflow is
+[available here](https://jawn.semaphoreci.com/workflows/b173c98f-39d3-4316-a2c7-06fa9e8bbd5b?pipeline_id=f305a2f6-52a5-40f6-9488-e28991519195).
+Its final result and weekly activation must be recorded before closeout.
+The weekly task is prepared for Mondays at 09:23 UTC with `scheduled: false`;
+enable its schedule only after the main run passes. GitHub's protection
+and ruleset APIs return a plan restriction
 for this private repository, despite administrator access. No merge enforcement,
 billing change, repository-visibility change or production release is claimed.
 
