@@ -89,6 +89,12 @@ verified; they are not newly certified by this update.
 
 ## Open pull-request review — November 14, 2026
 
+**Subsequent decision:** the owner approved Semaphore instead of upgrading
+GitHub Actions, and the quality Actions workflow is now disabled. The source
+assessments below are retained as the original review; PRs 43–47 are no longer
+the recommended route for the active CI service. See the approved migration
+result below. No PR has been closed or merged by this migration.
+
 **No-go for merging the seven requests as a batch.** Two target superseded
 application code. Four automation updates are conditionally acceptable from
 source review; the fifth also needs a version-comment correction. None has been
@@ -172,7 +178,123 @@ Exact reviewed PR heads, in number order:
 `63d88e9ee0c86c655b1a2d21921f3a6b3b07a8c6`,
 `0736ae0292051305e35a66eaa04b7ac546a6b749`.
 
-### CI replacement access check — November 14, 2026
+### Approved Semaphore migration — November 14, 2026
+
+The owner approved replacing GitHub Actions with Semaphore and then explicitly
+authorized disabling Actions even before the replacement passed. The repository
+`Engineering quality` workflow (`416865712`) is now `disabled_manually`;
+configuration and historical runs are preserved. Dynamic Copilot and Dependabot
+workflows were not disabled.
+
+Completed service changes:
+
+- Created the private Semaphore project `apsllccode`
+  (`ceb0089b-6c3a-445a-802c-0c24af7a3333`) through the existing API connection,
+  using its GitHub App integration. Enabled branch, PR and forked-PR triggers,
+  with no application secrets or fork secret allow-list.
+- Enabled native block-level status reporting and a two-week job-artifact
+  retention rule. Semaphore accepted the pipeline YAML through its validator.
+- Changed only preview branch filtering on Cloudflare projects `apsllccode` and
+  `grahamoneill`: allow all other branches, exclude `ci/semaphore-quality`.
+  Both retain production branch `main` and production deployments enabled.
+- Committed the pipeline, isolated CI tool bootstraps and current quality
+  documentation locally, and pushed only `ci/semaphore-quality`. This branch
+  includes the current unpublished local application work so the hosted checks
+  assess the actual current code. Production `main` was not pushed or merged
+  during this initial test-branch phase; the later CI-only merge is below.
+
+**Verified result: all three blocks passed**, with native GitHub success statuses
+on tested commit `2b820a012d7b62ef4df9b61ece17c798011a447d`:
+
+| Block | Actual result |
+| --- | --- |
+| Typecheck, tests and builds | Passed the full workspace command, including browser/PDF tests and application builds. No tests were disabled. |
+| Dependency audit and license inventory | No known vulnerabilities; 621 inventoried packages, eight explicitly reviewed, zero requiring additional license review. |
+| Vulnerabilities, secrets and configuration | Zero high/critical findings; raw secret matches were not uploaded. |
+
+[Successful Semaphore workflow](https://jawn.semaphoreci.com/workflows/2f48bbd9-e2ec-43cc-a331-8c9f72d8dd18?pipeline_id=b27c04a0-cfc4-4ade-9eab-75da9c215633)
+and [tested GitHub commit](https://github.com/Nash0984/apsllccode/commit/2b820a012d7b62ef4df9b61ece17c798011a447d).
+The hosted bootstrap used Node `26.13.1` and pnpm `10.26.1`.
+Native license artifact upload was also verified through the artifact API.
+
+The first workflow proved webhook delivery and status reporting but could not
+start jobs on legacy E1 machines. The current
+[machine documentation](https://docs.semaphore.io/reference/machine-types)
+recommends F1/R1; the pipeline uses `f1-standard-2` with Ubuntu 24.04. The next
+run exposed missing `pdftotext`, not a reason to weaken PDF tests. The final
+successful run explicitly installed the existing external PDF/archive test
+tools on the ephemeral runner; they are not bundled into either website.
+
+### Authorized CI-only main integration
+
+The owner subsequently authorized merging the CI files. A separate branch was
+constructed directly from GitHub main, rather than merging the development
+branch containing unpublished website work. The comparison was restricted to
+exactly six added files:
+
+- `.semaphore/semaphore.yml`
+- `scripts/ci/setup-node.sh`
+- `scripts/ci/run.sh`
+- `scripts/ci/scan.sh`
+- `scripts/check-node-runtime.mjs`
+- `docs/semaphore-ci.md`
+
+The bootstrap invokes the Node validator directly, so no package-manifest
+change or unpublished npm script is required. The isolated candidate
+`e3cbdb14004cf63dc7c767f59fa19c6cb5761e5b` passed all six native Semaphore
+push/PR statuses before [the CI-only pull request](https://github.com/Nash0984/apsllccode/pull/48)
+was merged as `eb92addbfad0f8f088af2def8f746ac3e6483e8d`.
+No application, package, lockfile or website-content change was included.
+
+The optional Copilot Actions review could not start because of the same GitHub
+account restriction; its annotation does not report a code-review defect.
+It remains separate from the successful replacement engineering checks.
+
+Cloudflare recorded the merge for both Pages projects with `is_skipped: true`,
+all build/deploy stages idle, and their canonical production deployments still
+pointing to the previous commits. These are skipped records, not publications.
+The Cloudflare-specific `[CF-Pages-Skip]` marker was retained; Semaphore received
+the main push and started its own workflow normally.
+
+The first main workflow is
+[available here](https://jawn.semaphoreci.com/workflows/b173c98f-39d3-4316-a2c7-06fa9e8bbd5b?pipeline_id=f305a2f6-52a5-40f6-9488-e28991519195).
+Dependencies and scanning passed, but workspace quality correctly failed on a
+mobile-menu assertion. The test read `aria-expanded` after the new route heading
+rendered but before React's route effect closed the menu and transferred focus.
+This was not ignored or resolved by rerunning an unchanged failing test.
+
+[The corrective test-only pull request](https://github.com/Nash0984/apsllccode/pull/49)
+retained every assertion and added a bounded wait for the actual menu/focus
+outcome, not a sleep or whole-test retry. It also removed the hardcoded Replit
+Chromium path. Tests use Playwright's managed browser or standard explicit
+browser environment overrides. No Replit package, SDK, runtime API, application
+code, package manifest or lockfile was introduced or changed.
+
+All eight focused browser tests passed locally, and all six native Semaphore
+push/PR statuses passed for candidate
+`6b312c1e97e36d40436f63648276291a55f44a3a` before it was merged as
+`64913f35047bede1c26b4a4409d8a24d564df33e`. Its automatic main run is
+[available here](https://jawn.semaphoreci.com/workflows/5cb2f229-f8c3-49e9-8681-45f36c730131?pipeline_id=d3e15dc2-f77c-42e6-aad9-761cdf0807f9).
+All three main-branch native statuses passed: workspace quality,
+dependency/license checks, and vulnerability/secret/configuration scanning.
+Cloudflare also marked this corrective merge `is_skipped: true` for both sites;
+both canonical live deployments remained unchanged.
+
+After that successful main run, the existing weekly task was enabled for
+Mondays at 09:23 UTC. A fresh provider read confirmed `scheduled: true`,
+`status: ACTIVE`, branch `main` and pipeline `.semaphore/semaphore.yml`.
+This establishes the schedule configuration, not a claim that a future
+scheduled run has already executed. GitHub's protection
+and ruleset APIs return a plan restriction
+for this private repository, despite administrator access. No merge enforcement,
+billing change, repository-visibility change or production release is claimed.
+
+Service rollback, if directed: re-enable Actions workflow `416865712`; restore
+the two Pages projects' preview setting to `all` and remove the added branch
+exclusion; disable Semaphore triggers. Do not delete unrelated projects, history
+or artifacts.
+
+### CI replacement access check — before approval, November 14, 2026
 
 The five action-update proposals above would update GitHub Actions, not replace
 it. If replacing the blocked hosted CI service is approved, **Semaphore is the
