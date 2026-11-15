@@ -38,7 +38,9 @@ hot-reload; restart the API workflow after backend changes.
 - Gemini uses the existing `GEMINI_API_KEY` secret and the Pages binding
   allow-list. Never log secrets, write them to files, or forward unrelated
   Replit credentials. A missing AI key must return an explicit 503.
-- Development email was previously approved through `--email=gmail`.
+- Development backup email uses `--email=cloudflare` and the existing private
+  mailer through installed Wrangler tooling; it requires standard Cloudflare
+  authentication, not a platform connector. Production bindings are unchanged.
   Preserve the fixed sender/recipient, account check, no automatic send retries,
   validation, Origin policy and safe failures. Removing the flag disables email;
   valid submissions then report 503, not success.

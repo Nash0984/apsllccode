@@ -77,9 +77,12 @@ The API artifact runs the original development gateway and a private Wrangler
 Pages runtime, not the scaffold Express server. Functions stay beside the LLC
 source because Cloudflare discovers them there and they share policy config.
 
-The gateway preserves the approved `--email=gmail` development mode, fixed
-sender/recipient, startup account check, no retries, and safe error responses.
-Without that flag contact submissions explicitly report an unavailable service.
+The original migration preserved the then-approved `--email=gmail` development
+mode. The subsequent portability closeout replaced its platform CLI/identity
+dependency with `--email=cloudflare`, using the existing private mailer.
+It requires valid Cloudflare remote-worker authentication; if unavailable,
+the API remains available and submissions report an honest unavailable response.
+Production mailer bindings are unchanged.
 No migration verification sends real email. Gemini secrets are forwarded using
 the existing environment allow-list, never logged or written into files.
 
