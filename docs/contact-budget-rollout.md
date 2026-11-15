@@ -93,14 +93,15 @@ existing reservations, but prepare-mode sends are not recorded globally.
 
 ## Development and verification
 
-The approved `--email=gmail` development adapter is unchanged. It bypasses the
-Cloudflare Worker and has only the existing gateway/per-isolate protections,
-not this worldwide budget or the shared challenge replay barrier. Its local
-preflight is a no-op and must not be treated as production replay protection.
-Do not add a Cloudflare dependency to that path.
+Development backup email uses `--email=cloudflare` following the portability
+closeout; the former connector-backed `--email=gmail` option was removed. The local
+handler still has only gateway/per-isolate protections, not the production
+shared challenge replay barrier. Its preflight is a no-op and must not be
+treated as production replay protection. Actual sends now use the existing
+private Worker and share its recipient budget and limits.
 The development gateway alone injects an accepting verifier and reports
 `mode: "development"` on `GET /api/contact`. There is no environment, request-body,
-Origin, or header bypass in the production Pages handler. Disabling Gmail still
+Origin, or header bypass in the production Pages handler. Disabled delivery still
 returns `503` on a valid submission, never a false success. No Turnstile secrets
 need to be forwarded into this development path.
 
