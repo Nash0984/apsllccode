@@ -1,4 +1,4 @@
-modules = ["nodejs-24", "python-base-3.13"]
+modules = ["python-base-3.13", "nodejs-24"]
 
 [deployment]
 router = "application"
@@ -42,7 +42,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "bash scripts/with-node-runtime.sh pnpm run typecheck"
+args = "pnpm run typecheck"
 
 [workflows.workflow.metadata]
 isValidation = true
@@ -53,7 +53,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "bash scripts/with-node-runtime.sh pnpm run lint"
+args = "pnpm run lint"
 
 [workflows.workflow.metadata]
 isValidation = true
@@ -64,7 +64,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "bash scripts/with-node-runtime.sh pnpm test"
+args = "pnpm test"
 
 [workflows.workflow.metadata]
 isValidation = true
@@ -75,7 +75,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "bash scripts/with-node-runtime.sh bash -c 'pnpm run build:sites && pnpm --filter @workspace/api-server run build'"
+args = "pnpm run build:sites && pnpm --filter @workspace/api-server run build"
 
 [workflows.workflow.metadata]
 isValidation = true
@@ -86,7 +86,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "bash scripts/with-node-runtime.sh pnpm run check:dependencies"
+args = "pnpm run check:dependencies"
 
 [workflows.workflow.metadata]
 isValidation = true
@@ -101,6 +101,7 @@ timeoutMs = 120000
 
 [nix]
 channel = "stable-26_05"
+packages = ["nodejs-26_x", "pnpm"]
 
 [objectStorage]
 defaultBucketID = "replit-objstore-0b8ead5b-83d5-4280-8293-f3a06c6a3afe"
