@@ -73,9 +73,11 @@ Start the managed **Applied Policy Systems**, **API Server**, and
 uses Vite at `/`; the API artifact owns `/api`, and the portfolio owns
 `/personal-portfolio/`.
 There is no Vite API proxy. Ports are supplied by the managed workflows.
-The API artifact runs the original development gateway and a private Wrangler
-Pages runtime, not the scaffold Express server. Functions stay beside the LLC
-source because Cloudflare discovers them there and they share policy config.
+The API artifact's development command runs the original gateway and a private
+Wrangler Pages runtime for the LLC; this is separate from the Express service.
+The Express service currently exposes only its health route, and this workspace
+does not establish its intended client. Functions stay beside the LLC source
+because Cloudflare discovers them there and they share policy config.
 
 The original migration preserved the then-approved `--email=gmail` development
 mode. The subsequent portability closeout replaced its platform CLI/identity
@@ -97,8 +99,9 @@ The automatic migration scripts did not detect the nested Cloudflare layout.
 The app has no application database, so no database schema push was performed.
 The existing fetch clients and hand-written validation contracts were kept:
 generated hooks or Express rewrites would alter this runtime unnecessarily.
-The unused database and Express scaffold files remain available, but are not
-substitutes for the original services.
+The database scaffolding remains available. The separate Express service
+currently exposes only its health route; do not treat it as a substitute for
+the LLC Pages Functions or as a mobile backend without a linked client contract.
 
 The Wrangler configs, Pages project name, mailer service binding, headers,
 redirects, secrets, domains and DNS remain unchanged. The `apsllccode` Pages
