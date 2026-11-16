@@ -1,0 +1,52 @@
+FILE .agents/agent_assets_metadata.toml [config, ? lines]
+
+
+FILE .agents/memory/MEMORY.md [documentation, 9 lines]
+L1: - [Preview database isolation](preview-database-isolation.md) — Keep preview data isolated; the owner chose to retain the existing seeded rules unless cleanup is separately approved.
+L2: - [Replit toolchain persistence](replit-toolchain.md) — Verify pinned Node/npm separately and reload the Nix shell after system-package changes.
+L3: - [Authentication boundary](authentication-boundary.md) — Clerk migration was later authorized; preserve application-owned roles and isolate sibling-product and production identities.
+
+FILE .agents/memory/authentication-boundary.md [documentation, 31 lines]
+L1: ---
+L2: name: QC Platform authentication boundary
+L3: description: Preserve application-owned authorization and identity isolation when introducing Clerk.
+
+FILE .agents/memory/bgl-reuse-authorization.md [documentation, 9 lines]
+L1: ---
+L2: name: BGL reuse authorization
+L3: description: User-confirmed permission for intended BGL reuse, distinct from model validation and independent license verification.
+
+FILE .agents/memory/current-code-source-of-truth.md [documentation, 12 lines]
+L1: ---
+L2: name: Current code is source of truth
+L3: description: Reconcile repository documentation and snapshots with the checked-out implementation and runtime.
+
+FILE .agents/memory/document-scanner-approval.md [documentation, 20 lines]
+L1: ---
+L2: name: Document scanner approval
+L3: description: Scanner and data-boundary decisions for household and medical documents.
+
+FILE .agents/memory/manual-experience.md [documentation, 18 lines]
+L1: ---
+L2: name: Living policy manual experience
+L3: description: Product scope for modernization of the living policy manual.
+
+FILE .agents/memory/preview-database-isolation.md [documentation, 25 lines]
+L1: ---
+L2: name: Preview database isolation
+L3: description: Protect the imported QC Platform preview from injected database URLs.
+
+FILE .agents/memory/project-boundaries-and-code-provenance.md [documentation, 20 lines]
+L1: ---
+L2: name: Project boundaries and engineering posture
+L3: description: Keep QC Platform distinct and optimize its active new build against current evidence.
+
+FILE .agents/memory/replit-toolchain.md [documentation, 31 lines]
+L1: ---
+L2: name: Replit toolchain persistence
+L3: description: Why the required Node and npm must be checked separately after environment recreation.
+
+FILE .agents/memory/software-ownership.md [documentation, 21 lines]
+L1: ---
+L2: name: Software ownership
+L3: description: User-authorized ownership scope across development and live client deployments.

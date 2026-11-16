@@ -1,0 +1,145 @@
+FILE scripts/api_spec.ts [source, 118 lines]
+L21: interface Operation {
+L28: interface Contract {
+L42: export async function buildContract(): Promise<Contract> {
+L69: export async function contractText(doc: Contract): Promise<string> {
+L75: export function coverage(doc: Contract) {
+
+FILE scripts/backfill_snippet_hashes.ts [source, 38 lines]
+
+
+FILE scripts/browser_check.py [source, 171 lines]
+L23: def step(page, name, ok=True, note=""):
+LIMIT L7: # Data handled: synthetic demo users and cases only; screenshots and results.json are written to the folder named on the command line.
+
+FILE scripts/check_headers.ts [source, 406 lines]
+L17: type Syntax = {line: string} | {open: string; close: string};
+L41: export function syntaxOf(file: string, text?: string): Syntax | undefined {
+L48: interface Licensing {
+L52: interface ReuseFile {
+L61: export function licensing(): Map<string, Licensing[]> {
+L84: export interface Problem {
+L93: export const PERSONAL_DATA: {kind: string; uses: RegExp; named: RegExp}[] = [
+L122: export function codeWords(file: string, text: string): Set<string> {
+L145: export function knownReferences(): {
+L173: export function specIdExists(id: string, ids: Set<string>): boolean {
+L180: export function expectedModule(file: string): string {
+L190: export function sourceFiles(): string[] {
+L204: export function reuseOverlaps(files = sourceFiles()): Problem[] {
+L220: function knownPermissions(): Set<string> {
+L233: function leading(text: string, c: Syntax): string {
+L263: export function checkFile(
+L346: export function checkHeaders(files = sourceFiles()): Problem[] {
+L353: function fix(file: string): void {
+LIMIT L189: /** QC Platform sources only; the independent mockup artifact has its own tooling. Third-party files keep their own license. */
+LIMIT L197: !f.startsWith('artifacts/mockup-sandbox/') &&
+LIMIT L285: if (!f || /^TODO/i.test(f)) out.push(bad('@file is missing or still a TODO'));
+LIMIT L292: if (!data || /^TODO/i.test(data))
+
+FILE scripts/check_scripts.ts [source, 182 lines]
+L39: interface Problem {
+L45: export function scriptFiles(): string[] {
+L57: export function namedPaths(scripts: Record<string, string>): Set<string> {
+L68: function relativeImports(file: string, text: string): string[] {
+L88: export function check(
+L125: export function npmRuns(text: string): Set<string> {
+L133: export function checkGate(
+
+FILE scripts/ci_runner_setup.sh [source, 122 lines]
+
+
+FILE scripts/claim_software_owner.ts [source, 111 lines]
+
+
+FILE scripts/codacy_coverage.sh [source, 64 lines]
+
+
+FILE scripts/compliance_docs.ts [source, 140 lines]
+L50: export function renderControlMap(): string {
+
+FILE scripts/create_admin.ts [source, 203 lines]
+L16: type AgencyConfig,
+L35: export async function usersInAgency(
+L49: export async function activeHoldersInAgency(
+L64: class Refused extends Error {}
+L71: interface CreateAccountRefusal {
+L74: interface CreatedAccountWithGeneratedPassword {
+L78: interface CreatedAccountWithSuppliedPassword {
+L82: export function createFirstAccount(
+L88: export function createFirstAccount(
+L94: export async function createFirstAccount(
+
+FILE scripts/db_check.ts [source, 74 lines]
+L15: type Queryable,
+L21: export const FINGERPRINT = `
+L36: export async function fingerprint(
+
+FILE scripts/db_login.ts [source, 126 lines]
+L23: export type Purpose = keyof typeof GROUP;
+L33: export function scramVerifier(
+L57: export async function makeLogin(
+
+FILE scripts/db_migrate.ts [source, 29 lines]
+
+
+FILE scripts/first_admin.sh [source, 64 lines]
+
+
+FILE scripts/load_check.ts [source, 55 lines]
+L37: async function time(label: string, fn: () => Promise<unknown>, runs = 5) {
+LIMIT L9: * Data handled: synthetic demo cases only; nothing leaves the process.
+
+FILE scripts/load_test.ts [source, 234 lines]
+L35: interface Jar {
+LIMIT L9: * Data handled: synthetic demo cases and generated users only; nothing leaves the process. Results are printed and, with --write, saved to docs/LOAD_TEST.md.
+
+FILE scripts/policy_chunks_ingest.ts [source, 206 lines]
+L21: type Section,
+L26: type Embedder,
+L36: export interface IngestCounts {
+L45: export async function embeddingDimensions(db: Db): Promise<number> {
+L60: export async function ingestPolicyChunks(
+L156: export const unreadSources = (
+
+FILE scripts/preview_clamav_tls_proxy.ts [source, 48 lines]
+LIMIT L5: * @file TLS-terminates the local synthetic preview connection and forwards the ClamAV protocol to loopback clamd.
+LIMIT L8: * Data handled: scanner protocol bytes, including synthetic clean and EICAR smoke-test content. Never exposed on a public interface.
+
+FILE scripts/release_manifest.ts [source, 55 lines]
+
+
+FILE scripts/replit_env.sh [source, 68 lines]
+
+
+FILE scripts/replit_owner.sh [source, 80 lines]
+LIMIT L77: # synthetic clean and EICAR content before the app starts. Uploads still fail
+
+FILE scripts/replit_post_merge.sh [source, 23 lines]
+
+
+FILE scripts/role_sweep.py [source, 127 lines]
+LIMIT L7: # Data handled: synthetic demo users and cases only; prints failed request addresses and statuses, no case data.
+LIMIT L45: "automaticPresenceSimulation": True,
+
+FILE scripts/scan_secrets.ts [source, 67 lines]
+L42: function walk(dir: string) {
+LIMIT L38: /(example|placeholder|changeme|demo|dummy|test[-_ ]only|<[^>]+>)/i;
+
+FILE scripts/start-preview-with-clamav.sh [source, 135 lines]
+LIMIT L5: # @file Starts the synthetic Replit preview with a version-checked local ClamAV scanner behind a trusted local TLS proxy.
+LIMIT L8: # Data handled: ClamAV signatures and synthetic clean/EICAR test bytes in the local cache; no user documents are used by the smoke test.
+LIMIT L27: printf 'WARNING: local ClamAV preview scanner is unavailable (%s); starting the synthetic preview without it. Uploads remain fail-closed.\n' "${missing[*]}" >&2
+
+FILE scripts/test_tier.sh [source, 29 lines]
+LIMIT L8: # Data handled: none; it runs the tests, which use synthetic data only.
+
+FILE scripts/verify-preview-clamav.sh [source, 58 lines]
+LIMIT L8: # Data handled: clean synthetic bytes and the harmless EICAR test string, uploaded only into a throwaway embedded test database.
+LIMIT L9: # Access: synthetic-only check after scripts/start-preview-with-clamav.sh starts the local scanner; external database URLs are cleared.
+LIMIT L30: Buffer.from('QC Platform synthetic ClamAV TLS smoke test\n'),
+
+FILE scripts/verify.sh [source, 158 lines]
+LIMIT L42: # Each failed test prints "not ok" in TAP, then its error in a block that ends with "...". TODO and SKIP lines are not failures.
+LIMIT L44: failed=$(grep -E '^ *not ok' "$OUT/$name.log" | grep -cvE '# (TODO|SKIP)')
+LIMIT L48: awk '/^ *not ok/ && !/# (TODO|SKIP)/ { show = 1; match($0, /^ */); end = substr($0, 1, RLENGTH) "  ..." } show { print } show && $0 == end { show = 0 }' "$OUT/$name.log"
+LIMIT L142: grep -E "^# (tests|pass|fail|cancelled|skipped|todo)" "$OUT/tests.log" | tr '\n' ' '

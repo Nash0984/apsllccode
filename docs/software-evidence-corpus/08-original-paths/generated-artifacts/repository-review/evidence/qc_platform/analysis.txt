@@ -1,0 +1,405 @@
+FILE analysis/.gitignore [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/all-copies-areas.md [documentation, 29 lines]
+L6: # Every path ever committed, by area and copy (git, 2026-11-04)
+
+FILE analysis/jawnarch/harvest/backend-integrations.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/backend-middleware.md [documentation, 279 lines]
+L6: # JAWN back end: servers, middleware chains and layers
+L12: ## 1. Servers and versions
+L34: ## 2. Middleware chains, in mount order
+L36: ### 2.1 jawn-iee main (`artifacts/jawn-iee/source/api/app.ts`, b75fbe6cf)
+L64: ### 2.2 Older IEE versions
+L80: ### 2.3 jawn-quality-control main (`artifacts/jawn-quality-control/server.ts`)
+L97: ### 2.4 jawn-vita-efile-diy main (`artifacts/jawn-vita-efile-diy/server/app.ts`)
+L111: ### 2.5 qc_platform main (`server/app.ts`, `server/routes/gate.ts`, f2b7260)
+L124: ## 3. Route handlers per server (from backend-route-files.csv)
+L154: ## 4. Layers
+L156: ### 4.1 Code layers
+L163: ### 4.2 Database, migrations, RLS
+
+FILE analysis/jawnarch/harvest/backend-route-files.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/benefits-capabilities.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/benefits-docs.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/benefits-lineage.md [documentation, 241 lines]
+L6: # JAWN public benefits lineage, all versions (2026-01-21 to 2026-10-27)
+L25: ## 1. Generations
+L38: ## 2. Version table per product
+L42: ### IEE back end
+L55: ### Eligibility engine
+L68: ### Client portal (applicant, staff and admin in one app)
+L79: ### Mobile app (Expo / React Native)
+L90: ### Policy reference
+L102: ### Canvas
+L112: ### Architecture review
+L119: ### Other benefits-adjacent parts
+L129: ## 3. Programs (detail in benefits-capabilities.csv)
+
+FILE analysis/jawnarch/harvest/frontend-design-sources.md [documentation, 81 lines]
+L6: # JAWN front end: design sources outside the route code (read 2026-11-04)
+L10: ## 1. claude.ai artifacts
+L33: ## 2. Figma
+L40: ## 3. Miro
+L47: ## 4. Canva
+L51: ## 5. Screenshot and image folders in the repos
+
+FILE analysis/jawnarch/harvest/frontend-screens.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/frontend-stack.md [documentation, 59 lines]
+L6: # JAWN front end: stack per version (read 2026-11-04)
+L12: ## History in one paragraph
+L16: ## Per product and copy
+L43: ## Cross-version facts
+L52: ## How frontend-screens.csv was built
+
+FILE analysis/jawnarch/harvest/iee-qc-capabilities.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/iee-qc-suite.md [documentation, 139 lines]
+L6: # iee-qc-suite.md (full report)
+L10: ## 1. Locations and commit ranges (newest..oldest from `git log --all`)
+L31: ## 2. Data (A:`artifacts/jawn-iee/source/compliance/reporting/schema/qcPer.schema.ts@b75fbe6cf`, 1,766 lines)
+L40: ## 3. Module inventory by SNAP QC function
+L106: ## 4. Original and most complete; what was dropped
+L119: ## 5. qc_platform comparison
+L132: ## 6. Confidence and gaps
+
+FILE analysis/jawnarch/harvest/jawn-capabilities.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/jawn-docs-summary.md [documentation, 581 lines]
+L6: # JAWN document inventory
+L14: ## Method and limits
+L25: ## Totals by kind
+L45: ## Totals by topic
+L69: ## Totals by program
+L87: ## Outside primary documents (234)
+L328: ## qc_operations = yes (52)
+L384: ## Deleted from main (2680 documents)
+
+FILE analysis/jawnarch/harvest/jawn-docs.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/jawn-owner-requirements.md [documentation, 450 lines]
+L6: # JAWN owner requirements and decisions
+L28: ## 1. Process and agent conduct
+L55: ## 2. Greenfield and legacy
+L68: ## 3. Quality control (QC)
+L88: ## 4. Eligibility and benefits
+L107: ## 5. Rules as code and policy data
+L123: ## 6. Z3 and the neuro-symbolic engine
+L135: ## 7. Tax and VITA
+L147: ## 8. Data and database
+L160: ## 9. Security and identity
+L176: ## 10. Design, accessibility and copy
+L187: ## 11. Naming
+
+FILE analysis/jawnarch/harvest/jawn-problems.md [documentation, 267 lines]
+L6: # JAWN recurring problems the owner reported
+L18: ## Summary
+L45: ## Details
+L47: ### 1. Agent claims work that is stubbed, missing or unverified
+L67: ### 2. Work lost, then restored from backups
+L82: ### 3. Owner locked out; dev auth shortcuts
+L94: ### 4. Maryland and "state" assumptions in code
+L106: ### 5. Silent failures and silent fallbacks
+L119: ### 6. Test suite and CI cannot go green
+L132: ### 7. Dev server and build do not start
+L146: ### 8. Mockup sandbox port and alias crashes
+L153: ### 9. Duplicate and conflicting copies
+
+FILE analysis/jawnarch/harvest/jawn-system-map.md [documentation, 536 lines]
+L6: # JAWN system map (jawnarch b75fbe6cf, main, read 2026-11-04)
+L10: ## 1. Repository facts
+L27: ## 2. Product and library inventory
+L55: ### 2.1 jawn_iee (flagship backend)
+L117: ### 2.2 jawn_portal (flagship browser client)
+L152: ### 2.3 jawn_mobile
+L163: ### 2.4 jawn_qc (standalone QC)
+L184: ### 2.5 jawn_vita_efile_diy (tax)
+L206: ### 2.6 Internal tools
+L219: ## 3. Capabilities by area (main)
+L221: ### Eligibility rules and Z3
+L242: ### Rules as code and policy authority
+
+FILE analysis/jawnarch/harvest/jawn-timeline.md [documentation, 207 lines]
+L6: # JAWN timeline, 2025-08 to 2026-10
+L10: ## How to read this file
+L20: ## 2025-08 to 2025-12 (prompts only, legacy app)
+L29: ## 2026-01 (git: 186 commits, 2026-01-21 to 2026-01-23)
+L50: ## 2026-02 (no commits, no prompts)
+L54: ## 2026-03 (prompts only)
+L61: ## 2026-04 (prompts only, about 40 prompts)
+L73: ## 2026-05 (prompts only)
+L85: ## 2026-06 (prompts only)
+L93: ## 2026-07 (git restarts; 896 commits)
+L130: ## 2026-08 (305 commits)
+L144: ## 2026-09 (909 commits)
+
+FILE analysis/jawnarch/harvest/ml-capabilities.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/ml-capabilities.md [documentation, 327 lines]
+L6: # Machine learning and predictive analytics: what exists, what is planned, what qc_platform should build
+L10: ## The answer
+L33: ## How this was found
+L62: ## What qc_platform has today
+L78: ## What the JAWN code has
+L105: ## What is only planned
+L120: ## What is missing everywhere
+L130: ## Design rules from the real-world evidence
+L150: ## Decision for each capability family
+L200: ## Build order
+L223: ## Decisions for the owner
+L234: ## Governance triage (provisional)
+
+FILE analysis/jawnarch/harvest/other-repos-capabilities.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/other-repos-docs.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/other-repos-map.md [documentation, 194 lines]
+L6: # Other repos map: JAWNmono1, og2, ogqc1 (read 2026-11-04, read only)
+L8: ## 1. Lineage
+L23: ## 2. JAWNmono1
+L25: ### Purpose and products
+L35: ### Programs covered (code paths)
+L46: ### Size (main HEAD, measured with git ls-files and wc -l)
+L55: ### Data model
+L72: ### Outside services (from .env.example variable names; values not shown)
+L81: ### Test state (read only, nothing installed or run)
+L90: ### Maturity signals
+L97: ## 3. og2
+L108: ## 4. ogqc1 (jawn-qc-sidecar v0.2.0)
+
+FILE analysis/jawnarch/harvest/portal-qc-screens.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/portal-qc-screens.md [documentation, 193 lines]
+L6: # JAWN portal QC screens and the QC workflow they make
+L15: ## 1. Locations and commit ranges
+L41: ## 2. Screens
+L45: ### 2.1 JAWN portal (BP, wouter routes, StaffShell)
+L115: ### 2.2 Standalone jawn-quality-control (JQ, react-router, JQ/App.tsx:44-90)
+L123: ### 2.3 jawnmono1 sidecar (SC, wouter, App.tsx at 88fbe9151)
+L129: ### 2.4 Demos and mockups
+L137: ## 3. End-to-end workflow as the screens make it
+L174: ## 4. Comparison with qc_platform (portal/pages, portal/lib at f2b7260)
+L180: ## 5. Other findings
+L186: ## Confidence and gaps
+
+FILE analysis/jawnarch/harvest/qc-lineage.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/qc-lineage.md [documentation, 84 lines]
+L6: ### 1. Version table
+L35: ### 2. Capability lineage
+L61: ### 3. In older versions only, absent from jawnarch main and qc_platform main
+L77: ### Confidence and gaps
+
+FILE analysis/jawnarch/harvest/tax-capabilities.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/tax-docs.csv [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/harvest/tax-lineage.md [documentation, 196 lines]
+L6: # JAWN tax code lineage, all versions
+L10: ## Primary sources read
+L28: ## 1. Version table
+L53: ## 2. Lineage of the core files
+L69: ## 3. Capability summary
+L97: ## 4. Defects on current main, checked against primary sources
+L148: ## 5. What older versions had that current main lacks
+L168: ## 6. Product shape
+L174: ## 7. Instruction-shaped text found
+L179: ## Confidence and gaps
+
+FILE analysis/qc_platform/ARCHITECTURE.mmd [asset-or-data, ? lines]
+
+
+FILE analysis/qc_platform/ASSESSMENT.md [documentation, 202 lines]
+L6: # qc_platform assessment
+L10: ## Executive Summary
+L14: ## System Inventory
+L44: ### Technology fingerprint
+L58: ### Harvest sources (measured 2026-10-30, not re-run)
+L73: ## Architecture-at-a-Glance
+L102: ## Production Runtime Profile
+L106: ## Technical Debt
+L123: ### Harvest source debt (2026-10-30, not re-run)
+L129: ## Security Findings
+L152: ### Harvest sources (2026-10-30, not re-run)
+L165: ## Documentation Gaps
+
+FILE analysis/qc_platform/BASELINE.md [documentation, 1340 lines]
+L6: # qc_platform uplift baseline: Node 24.22.2 at d0595dd
+L18: ## Known failures
+L33: ## Every test
+
+FILE analysis/qc_platform/BUSINESS_RULES.md [documentation, 1621 lines]
+L6: # Business rules: SNAP quality control
+L18: ## Summary
+L34: ## P0 rules below High confidence
+L44: ## Rule areas with no code
+L54: ## Programs in release 1 with no named QC rule source
+L71: ## Findings for the rewrite
+L85: ## Sampling (7 CFR 275.10, 275.11)
+L87: ### SAM-01 Minimum annual active-case sample size, standard formula
+L96: ### SAM-02 Minimum annual active-case sample size, reduced formula with reliability certification
+L105: ### SAM-03 Minimum annual negative-case sample size, standard formula
+L114: ### SAM-04 Minimum annual negative-case sample size, reduced formula with reliability certification
+L123: ### SAM-05 Sample-size band table must be complete
+
+FILE analysis/qc_platform/DELTA_CATALOG.md [documentation, 66 lines]
+L6: # qc_platform delta catalog: Node 24.22.2 to 26.13.0, every package to newest
+L12: ## Confirmed
+L40: ## Found during the work (not from the workflow)
+L50: ## Dropped (the referee found this code does not hit it)
+
+FILE analysis/qc_platform/HARVEST_PLAYBOOK.md [documentation, 40 lines]
+L6: # Harvest playbook
+L10: ## Before the unit starts
+L17: ## Building the unit
+L26: ## Proving the unit
+L36: ## After the unit
+
+FILE analysis/qc_platform/MODERNIZATION_BRIEF.md [documentation, 274 lines]
+L6: # qc_platform modernization brief
+L29: ## 1. Objective
+L33: ## 2. Target architecture
+L94: ## 3. Phased sequence
+L118: ### Phase 0: merge and baseline (done)
+L123: ### Phase 1: harvest pilot, 7 CFR 275.16(b) triggers (done)
+L132: ### Phase 2: SNAP QC complete (`/modernize-transform`)
+L145: ### Phase 3: Extra check list on harvested models (`/modernize-transform`)
+L163: ### Phase 4: production controls (`/modernize-transform`, one control per unit)
+L174: ### Phase 5: the other 11 programs (`/modernize-transform`, one program per unit)
+L181: ### Phase 6: staff screens and design system (`/modernize-transform`, UI units)
+L189: ### Phase 7: path to a first agency (owner work with engineering support)
+
+FILE analysis/qc_platform/PLAYBOOK.md [documentation, 70 lines]
+L6: # qc_platform uplift playbook: Node 24.22.2 to 26.13.0
+L10: ## Environment facts found (not guessed)
+L20: ## Recipe for one unit
+L29: ## Patterns that worked
+L36: ## Errors met, and what fixed them
+L48: ## Pilot result: `server/iee/`
+L54: ## Dual run against BASELINE.md (2026-10-31, at 5c63886)
+L68: ## Not done yet (step 8, after Graham sees the pilot)
+
+FILE analysis/qc_platform/PREFLIGHT.md [documentation, 54 lines]
+L6: # qc_platform preflight
+L10: ## Check 0: answers from the owner, verbatim
+L23: ## Check 6: scope boundary
+L30: ## Status
+L44: ## Readiness per command
+
+FILE analysis/qc_platform/SECURITY_FINDINGS.md [documentation, 97 lines]
+L6: # Security findings: qc_platform
+L12: ## Scorecard
+L27: ## Findings
+L57: ## Dependencies
+L67: ## Refuted
+L79: ## Remediation log
+L88: ## Patch review
+
+FILE analysis/qc_platform/TOPOLOGY.html [source, 518 lines]
+L103: function fail(html) {
+L194: function fillFor(n) {
+L213: function visible(n, k, tx, ty, vw, vh) {
+L220: function draw() {
+L334: function hit(mx, my) {
+L347: function flyTo(n) {
+L389: function renderSidebar() {
+L417: function renderFlowSidebar() {
+L473: function setFlow(v) {
+LIMIT L79: <input id="search" type="search" placeholder="Search modules, stores, jobs…" autocomplete="off">
+
+FILE analysis/qc_platform/UPLIFT_NOTES.md [documentation, 71 lines]
+L6: # qc_platform uplift notes: Node 24.22.2 to 26.13.0
+L10: ## Delta to fix
+L36: ## Dual run
+L49: ## Units
+L57: ## Left for later
+L65: ## Not done on purpose (kept the diff small)
+
+FILE analysis/qc_platform/call-graph.mmd [asset-or-data, ? lines]
+
+
+FILE analysis/qc_platform/critical-path.mmd [asset-or-data, ? lines]
+
+
+FILE analysis/qc_platform/data-lineage.mmd [asset-or-data, ? lines]
+
+
+FILE analysis/qc_platform/extract_topology.py [source, 784 lines]
+L26: def load_report():
+L102: def strip_comments(text):
+L107: def literals(text):
+L112: def loc_of(text):
+L117: def domain_of(rel):
+L125: def walk(root, top, exts):
+L138: def resolve(spec, src_rel, known):
+L160: def route_regex(path):
+L166: def call_segments(call):
+L179: def pattern_fits(segs, pattern, prefix_only):
+L191: def api_matches(call, routes):
+L201: def balanced_args(text, start):
+L215: def parse_tables(schema_text):
+L235: def load_sources(root):
+L247: def module_leaf(mid, language, text, rel):
+L259: def load_modules(root, ts_files, py_files):
+L281: def is_type_only(m):
+L292: def add_runtime_names(names, target, local_names):
+L300: def ts_imports(mid, text, src, known, graph):
+L318: def py_imports(root, py_files, known, edges):
+L338: def extract_imports(root, code, mods, py_files):
+L351: def extract_routes(code):
+L365: def add_wiring(code, runtime_imports, mods, edges):
+L379: def add_portal_routes(code, runtime_imports, routes, edges):
+L397: def sql_edges(mid, lit, tables, edges):
+L408: def add_sql_tables(code, tables, edges):
+L423: def load_data_dirs(root):
+L443: def json_import_reads(mid, text, data_dirs):
+L455: def path_string_reads(text, data_dirs):
+L466: def add_data_reads(code, data_dirs, edges):
+L477: def entry_points(pkg, known, screens, route_count):
+L491: def screen_leaf(sid):
+L503: def table_leaf(name, loc):
+L515: def build_tree(mods, data_dirs, screens, tables):
+L531: def suppress_reason(mid, type_only_in, named_by_path):
+
+FILE analysis/qc_platform/security_remediation.patch [asset-or-data, ? lines]
+
+
+FILE analysis/qc_platform/topology.json [config, ? lines]
+
+
+FILE analysis/qc_platform/topology_report.py [source, 453 lines]
+L16: def fan(doc, kind, end):
+L28: def hub_observation(_doc, stats):
+L44: def core_observation(doc, stats):
+L62: def shared_tables_observation(doc, _stats):
+L78: def unresolved_observation(_doc, stats):
+L91: def test_only_observation(doc, stats):
+L105: def ml_observation(doc, _stats):
+L116: def handoff_observation(_doc, _stats):
+L137: def observations(doc, stats):
+L361: def checked_flows(leaf_ids):
+L381: def kind_counts(items):
+L389: def print_domains(doc):
+L397: def print_flows(doc, missing):
+L408: def summary(doc, stats, out_dir):
+L427: def build_doc(tree, edges, entries, leaf_ids, dead):

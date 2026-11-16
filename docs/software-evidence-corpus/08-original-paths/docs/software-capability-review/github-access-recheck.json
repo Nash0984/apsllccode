@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-13",
+  "trigger": "User requested relevant skills and integrations; discovery returned an authorized, attachable GitHub API integration.",
+  "integration_handle": "github_5689e068_api",
+  "attachment": "successful",
+  "connector_name_from_skill": "github-source-control",
+  "attempted_scope": "Paginated owner-affiliation repository inventory using SDK when available, otherwise the authenticated proxy.",
+  "execution_result": "listConnections returned zero usable connections in this execution context after attachment.",
+  "status": "credentials_withheld_in_this_context",
+  "api_request_sent": false,
+  "repository_list_obtained": false,
+  "not_an_authentication_failure": true,
+  "disposition": "Retain the previously approved account-listing limitation and continue using the exact available source snapshots. Do not request another reconnection or API key to fix credential withholding.",
+  "source_access_not_disproved": "The exact Nash0984/jawnarch pin was previously fetched using the secure Git source-control route and remains available locally."
+}

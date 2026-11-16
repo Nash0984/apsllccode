@@ -1,0 +1,690 @@
+FILE quality-control/alerts/qcAlertDispatcher.service.ts [source, 62 lines]
+L5: export interface AlertParams {
+L12: class QcAlertDispatcherService {
+L62: export const qcAlertDispatcherService = new QcAlertDispatcherService();
+
+FILE quality-control/cap/correctiveActionPlan.service.ts [source, 648 lines]
+L30: export const FNS_ERROR_RATE_THRESHOLD = 0.06;
+L33: function escXml(s: string | null | undefined): string {
+L42: function buildCapXmlBody(
+L113: interface CreateCAPInput {
+L127: interface CloseCAPInput {
+L133: interface CreateActionItemInput {
+L142: interface RollingErrorRateResult {
+L154: export const correctiveActionPlanService = {
+
+FILE quality-control/data/snapErrorRates.ts [source, 473 lines]
+L20: export interface SnapErrorRateEntry {
+L29: export const FNS_SNAP_ERROR_RATES: SnapErrorRateEntry[] = [
+
+FILE quality-control/hitl/riskScorer.service.ts [source, 316 lines]
+L25: export interface ElementScore {
+L34: export interface RiskScoreResult {
+L48: export interface AAErrorInput {
+L58: export const AA_TO_FNS310_MAP: Record<string, string[]> = {
+L77: class RiskScorerService {
+L316: export const riskScorerService = new RiskScorerService();
+
+FILE quality-control/prediction/ccdfErrorPrediction.service.ts [source, 81 lines]
+L27: type QcPredictionResult,
+L28: type InteractionFn,
+L64: class CcdfErrorPredictionService {
+L81: export const ccdfErrorPredictionService = new CcdfErrorPredictionService();
+
+FILE quality-control/prediction/churnPrediction.service.ts [source, 1045 lines]
+L26: export class MLParameterSchemaError extends Error {
+L69: export type RiskBand = 'low' | 'medium' | 'high';
+L76: export interface BurdenAttribution {
+L86: export interface CaseBurdenFeatures {
+L102: export interface ChurnPrediction {
+L118: export interface BatchChurnResult {
+L130: function sigmoid(z: number): number {
+L134: function toBand(score: number): RiskBand {
+L147: export const DISENROLLMENT_COEFFS_DEFAULT = {
+L171: export const RECIDIVISM_COEFFS_DEFAULT = {
+L183: type DisenrollmentCoeffs = typeof DISENROLLMENT_COEFFS;
+L184: type RecidivismCoeffs = typeof RECIDIVISM_COEFFS;
+L186: interface TrainedWeights {
+L206: export async function loadTrainedWeights(): Promise<void> {
+L327: export function _resetWeightsForTesting(): void {
+L338: export function resetWeightStore(): void {
+L344: export function _getWeightsLoadedAt(): Date | null {
+L353: export async function ensureChurnWeightsLoaded(): Promise<void> {
+L359: export function _getTrainedWeightsForTesting(): TrainedWeights | null {
+L363: export interface MissedAppointmentEvent {
+L371: export interface MissedAppointmentHistory {
+L386: export async function getMissedAppointmentHistory(
+L475: export async function getBurdenFeatures(caseId: string): Promise<CaseBurdenFeatures | null> {
+L543: export function computeTopBurdenAttribution(
+L577: async function getCaseContext(caseId: string): Promise<{
+L626: export async function getMissedAppointmentCount(
+L701: async function getHouseholdPriorHistory(
+L732: export async function predictDisenrollment(caseId: string): Promise<ChurnPrediction> {
+L861: export async function predictRecidivism(caseId: string): Promise<ChurnPrediction> {
+L950: export async function recordOutcome(
+L987: export async function getBatchChurnPredictions(
+L1037: export const churnPredictionService = {
+LIMIT L110: modelSource: 'db_trained' | 'hardcoded_priors';
+LIMIT L204: * Falls back to hardcoded priors on any failure or insufficient data.
+LIMIT L220: `[ChurnPrediction] Fewer than ${MIN_LABELED_OUTCOMES} labeled outcomes (found ${labeledCount}) — using hardcoded priors`,
+LIMIT L237: '[ChurnPrediction] DB model parameters missing for one or both churn models — using hardcoded priors',
+
+FILE quality-control/prediction/churnRetraining.service.ts [source, 1434 lines]
+L44: export const DEFAULT_MIN_LABELED_OUTCOMES = 100;
+L47: export const DEFAULT_MIN_AUC_ROC = 0.55;
+L54: export const DEFAULT_CONSECUTIVE_REJECTION_THRESHOLD = 3;
+L60: export const DEFAULT_MIN_F1 = 0.0;
+L69: interface ModelRetrainingResult {
+L91: export type ApprovalStatus = 'pending' | 'approved' | 'rejected' | 'auto_rejected';
+L93: interface RetrainingResult {
+L110: interface RetrainingHistoryEntry {
+L138: function sigmoid(z: number): number {
+L151: function gradientDescent(
+L198: function computeAccuracy(X: number[][], y: number[], weights: number[]): number {
+L215: export function computeAucRoc(scores: number[], labels: number[]): number {
+L247: export function computePrecisionRecallF1(
+L276: type RawDisenrollmentFeatures = {
+L293: type RawRecidivismFeatures = {
+L309: function extractDisenrollmentVector(raw: RawDisenrollmentFeatures): number[] {
+L354: function extractRecidivismVector(raw: RawRecidivismFeatures): number[] {
+L378: export async function getMinLabeledOutcomes(): Promise<number> {
+L410: export async function getMinAucRoc(): Promise<number> {
+L438: export async function getMinF1(): Promise<number> {
+L465: export async function setMinAucRoc(value: number, modifiedBy: string): Promise<void> {
+L503: export async function setMinF1(value: number, modifiedBy: string): Promise<void> {
+L541: export async function getConsecutiveRejectionThreshold(): Promise<number> {
+L574: export async function detectConsecutiveAutoRejections(threshold: number): Promise<{
+L591: export async function setMinLabeledOutcomes(value: number, modifiedBy: string): Promise<void> {
+L638: async function fitModel(
+L894: async function promoteStagedCoefficients(
+L927: export async function retrainChurnModels(
+L1015: async function persistRetrainingHistory(result: RetrainingResult): Promise<number> {
+L1145: async function writePerformanceMetrics(
+L1179: export async function approveRetrainingRun(
+L1253: export async function rejectRetrainingRun(
+L1294: export async function getPendingApprovals(): Promise<RetrainingHistoryEntry[]> {
+L1308: export async function getRetrainingHistory(limit = 50): Promise<RetrainingHistoryEntry[]> {
+L1318: function mapHistoryRow(r: typeof churnRetrainingHistory.$inferSelect): RetrainingHistoryEntry {
+LIMIT L11: *  - Coefficient warm-start from current hardcoded priors (faster convergence)
+
+FILE quality-control/prediction/deriveErrorDirection.ts [source, 69 lines]
+L24: export type ErrorDirection = 'overpayment' | 'underpayment' | 'mixed' | 'unknown';
+L26: export interface AttributionEntry {
+L33: export const DIRECTION_TOP_N = 5;
+L44: export function deriveErrorDirection(
+
+FILE quality-control/prediction/driftDetection.service.ts [source, 2774 lines]
+L40: export type ModelHealthStatus = 'green' | 'amber' | 'red' | 'no_data';
+L42: export interface ModelHealthRow {
+L66: export interface ModelHealthResult {
+L86: export async function getModelHealthStatus(days = 30): Promise<ModelHealthResult> {
+L194: export interface OutcomeStarvationModel {
+L200: export interface OutcomeStarvationCheckResult {
+L234: export async function checkOutcomeStarvation(
+L311: export async function runOutcomeStarvationWithAlerts(
+L383: export type ModelAccuracyAlertStatus = 'amber' | 'red';
+L385: export interface ModelAccuracyAlert {
+L395: export async function runDriftDetection(
+L529: export type FeatureDriftStatus = 'stable' | 'warning' | 'alert' | 'insufficient_data';
+L531: export interface FeatureDriftRow {
+L546: export interface FeatureDistributionDriftResult {
+L584: type MonitoredFeature = (typeof MONITORED_FEATURES)[number];
+L599: export const SNAP_ERROR_FEATURES = [
+L607: export type SnapErrorFeature = (typeof SNAP_ERROR_FEATURES)[number];
+L615: export const SNAP_ERROR_DRIFT_THRESHOLDS = {
+L644: export const QC_ERROR_MODELS = [
+L649: label: 'LIHEAP QC Error (UC-015)',
+L655: label: 'SSI QC Error (UC-016)',
+L661: label: 'WIC QC Error (UC-017)',
+L667: label: 'CCDF QC Error (UC-018)',
+L673: label: 'Section 8 / HCV QC Error (UC-019)',
+L679: label: 'SEBT / Summer EBT QC Error (UC-020)',
+L685: label: 'EITC / CTC QC Error (UC-021)',
+L691: label: 'Philadelphia City Programs QC Error (UC-022)',
+L695: export type QcErrorModelKey = (typeof QC_ERROR_MODELS)[number]['modelKey'];
+L704: export const QC_ERROR_DRIFT_THRESHOLDS = {
+L712: interface FeatureStats {
+L718: async function queryFeatureStats(
+L762: function classifyFeatureDrift(
+L869: export async function querySnapErrorFeatureStats(
+L929: export async function queryQcModelConfidenceStats(
+L992: export async function getFeatureDistributionDriftStatus(
+LIMIT L867: * Exported so unit tests can mock and directly exercise the query path.
+LIMIT L923: * Exported so unit tests can mock and directly exercise the query path.
+
+FILE quality-control/prediction/eitcErrorPrediction.service.ts [source, 88 lines]
+L33: type QcPredictionResult,
+L34: type InteractionFn,
+L71: class EitcErrorPredictionService {
+L88: export const eitcErrorPredictionService = new EitcErrorPredictionService();
+
+FILE quality-control/prediction/fairnessAnalysis.service.ts [source, 1774 lines]
+L24: export interface GroupMetrics {
+L36: export interface StratumResult {
+L46: export interface ParityMetrics {
+L61: export interface StatisticalTest {
+L71: export interface FairnessReport {
+L96: export const ALL_FAIRNESS_PREDICTION_TYPES = [
+L109: export type FairnessPredictionType = (typeof ALL_FAIRNESS_PREDICTION_TYPES)[number];
+L122: export interface StratumConfig {
+L136: export const PROGRAM_FAIRNESS_STRATA: Record<string, readonly StratumConfig[]> = {
+L154: description: 'Income relative to program limit — correlated with socioeconomic vulnerability',
+L165: description: 'Presence of children — correlated with familial status (RISK-AI-008)',
+L188: description: 'Income relative to program limit — correlated with socioeconomic vulnerability',
+L199: description: 'Presence of children — correlated with familial status (RISK-AI-008)',
+L590: export const PREDICTION_TYPE_TO_MODEL_NAME: Record<string, string> = {
+L603: export interface FairnessAnalysisOptions {
+L619: export function proportionZTest(p1: number, n1: number, p2: number, n2: number): number {
+L628: export function zToPValueApprox(z: number): string {
+L637: export function overallRiskLevel(
+L652: export interface RawPredictionRow {
+L666: async function fetchPredictions(
+L716: export function computeGroupMetrics(rows: RawPredictionRow[]): GroupMetrics {
+L777: export function analyzeStratum(
+L848: function buildStatisticalTests(strata: StratumResult[]): StatisticalTest[] {
+L899: async function computeSmtDemographicProxyParity(
+L929: type Row = { run_id: string; is_satisfied: boolean | null; predicate_value: string };
+L934: type Group = { total: number; unsat: number };
+L1014: async function computeSmtJurisdictionParity(
+L1030: type Group = { total: number; unsat: number };
+L1089: export async function runFairnessAnalysis(
+L1294: function buildDataQualityNote(
+L1327: export async function getLatestFairnessReport(
+L1384: export async function listFairnessReports(
+L1474: export interface SnapErrorFairnessResult {
+L1500: interface RawSnapErrorRow {
+L1531: export async function runSnapErrorFairnessAnalysis(options: {
+LIMIT L1448: * analysis when direct applicant race data is unavailable.
+LIMIT L1518: * where direct demographic data is unavailable, and Census ACS data as a
+
+FILE quality-control/prediction/featureEngineering.service.ts [source, 3546 lines]
+L18: export interface CaseFeatureVector {
+L198: export interface FeatureEngineeringResult {
+L208: interface CountRow {
+L211: interface LoadRow {
+L214: interface ErrsRow {
+L217: interface CaseIdRow {
+L220: interface ProgramAggregateRow {
+L239: async function extractCaseFeatures(caseId: number): Promise<CaseFeatureVector | null> {
+L817: async function storeFeatureSnapshot(features: CaseFeatureVector): Promise<void> {
+L831: async function computeRollingAggregates(): Promise<number> {
+L931: export function computeSignalRiskScore(features: CaseFeatureVector): number {
+L955: function resolveTopSignal(features: CaseFeatureVector): {
+L985: async function syncRiskQueueEntry(features: CaseFeatureVector, signalScore: number): Promise<void> {
+L1025: export async function runFeatureEngineeringPipeline(
+L1098: type ProgramElement = {
+L1107: type ProgramFeaturesResult = {
+L1132: export type PriorQcOutcome = {
+L1140: export type HistoricalCaseContext = {
+L1167: export async function loadHistoricalCaseContext(
+L1268: async function extractTanfFeatures(caseId: number): Promise<ProgramFeaturesResult | null> {
+L1313: description: 'Household composition verification',
+L1327: description: 'Earned income verification (IEVS/SOLQ cross-match)',
+L1337: description: 'Unearned income verification (SSA, child support, other)',
+L1348: description: 'Work activity requirements verification',
+L1367: description: 'Federal time-limit clock tracking (60-month limit)',
+L1377: description: 'Categorical eligibility basis verification',
+L1387: description: 'Benefit amount calculation verification',
+L1431: async function extractMedicaidFeatures(caseId: number): Promise<ProgramFeaturesResult | null> {
+L1485: description: 'MAGI income determination accuracy',
+L1499: description: 'MAGI household composition (tax filing unit)',
+L1509: description: 'Immigration and citizenship status verification',
+L1524: description: 'Categorical eligibility basis verification',
+L1534: description: 'MAGI deduction calculation (self-employment, other deductions)',
+L1554: description: 'Continuous eligibility and ex parte renewal verification',
+L1587: async function extractLiheapFeatures(caseId: number): Promise<ProgramFeaturesResult | null> {
+LIMIT L978: * features rather than stale or placeholder values.
+LIMIT L1128: // derivation rather than hardcoded priors.  Returns null for new households
+
+FILE quality-control/prediction/fnsElementLookup.ts [source, 108 lines]
+L27: export interface FnsElementLookupResult {
+L64: export function lookupFnsElement(code: string): FnsElementLookupResult | null {
+L95: export function riskWeightToMultiplier(code: string): number {
+L106: export function isSpecCode(code: string): boolean {
+
+FILE quality-control/prediction/forecasting.service.ts [source, 540 lines]
+L9: interface DailyCountRow {
+L14: interface DailyRateRow {
+L22: export interface ForecastPoint {
+L30: export interface ForecastResult {
+L57: function exponentialSmoothing(series: number[], alpha = ALPHA): number[] {
+L66: function linearRegressionForecast(
+L96: function computeCI(series: number[], forecast: number, multiplier = 1.28): [number, number] {
+L115: function jcFragment(codes: string[] | undefined) {
+L123: async function getDailyCaseCounts(
+L145: async function getDailyErrorRates(
+L168: async function getDailyBacklog(
+L191: function padOrFillDailySeries(
+L209: export async function forecastCaseload(
+L270: export async function forecastErrorRate(
+L329: export async function forecastBacklog(
+L387: async function storeForecastAggregation(
+L444: export async function ensureModelRegistry(): Promise<void> {
+L535: export const forecastingService = {
+
+FILE quality-control/prediction/historicalCaseIngestion.service.ts [source, 1066 lines]
+L50: export type IngestionFormat = 'CSV_GENERIC' | 'JAWN_EXPORT' | 'HHS_APDE' | 'RAW_JSON';
+L52: export interface NormalizedRecord {
+L65: export interface IngestionPreview {
+L74: export interface IngestCsvOptions {
+L84: export interface IngestionResult {
+L96: function parseCsv(text: string): { headers: string[]; rows: Array<Record<string, string>> } {
+L231: function normalizeRow(rawRow: Record<string, string>): {
+L326: function getFplRatio(incomeCents: number, householdSize: number): number {
+L331: interface ElementResult {
+L338: function computeFeaturesDirectly(record: NormalizedRecord): ElementResult[] {
+L382: function computeLiheapFeatures(record: NormalizedRecord, fplRatio: number): ElementResult[] {
+L413: description: 'Income eligibility variance',
+L419: description: 'Benefit calculation accuracy',
+L425: description: 'Categorical eligibility documentation',
+L431: description: 'Priority population targeting',
+L437: description: 'Energy crisis documentation',
+L443: function computeSsiFeatures(record: NormalizedRecord, r: Record<string, unknown>): ElementResult[] {
+L474: description: 'Wage/earned income reporting',
+L480: description: 'Financial resources/assets',
+L486: description: 'Living arrangement / ISM',
+L492: description: 'Disability currency / CDR lag',
+L498: description: 'State supplement calculation',
+L504: function computeWicFeatures(
+L530: description: 'Income eligibility (≤185% FPL)',
+L536: description: 'Nutritional risk documentation',
+L542: description: 'Adjunctive eligibility verification',
+L548: description: 'Food package category accuracy',
+L554: function computeCcdfFeatures(
+L578: description: 'Income eligibility (≤85% SMI)',
+L584: description: 'Child age + parent activity',
+L590: description: 'Provider license/authorization',
+L596: description: 'Copay schedule accuracy',
+L602: function computeSection8Features(
+L630: description: 'Unreported/understated income',
+L636: description: 'Rent/payment standard accuracy',
+
+FILE quality-control/prediction/insertPredictionHistoryRow.ts [source, 54 lines]
+L32: type PredictionHistoryDb = ReturnType<typeof getTenantDb>;
+L47: export async function insertPredictionHistoryRow(
+
+FILE quality-control/prediction/liheapErrorPrediction.service.ts [source, 85 lines]
+L26: type QcPredictionResult,
+L27: type InteractionFn,
+L68: class LiheapErrorPredictionService {
+L85: export const liheapErrorPredictionService = new LiheapErrorPredictionService();
+
+FILE quality-control/prediction/medicaidErrorPrediction.service.ts [source, 290 lines]
+L54: export interface MedicaidErrorPredictionResult {
+L76: function defaultResult(): MedicaidErrorPredictionResult {
+L92: class MedicaidErrorPredictionService {
+L290: export const medicaidErrorPredictionService = new MedicaidErrorPredictionService();
+
+FILE quality-control/prediction/ml/aiMonitoring.service.ts [source, 118 lines]
+L4: export async function getQueryAnalytics(thirtyDaysAgo: Date) {
+L47: export async function getSystemHealth(thirtyDaysAgo: Date) {
+L79: export async function getResponseQuality(thirtyDaysAgo: Date) {
+
+FILE quality-control/prediction/ml/analyticsSnapshot.service.ts [source, 668 lines]
+L38: export interface CejstTract {
+L46: export interface BenefitDesertTract {
+L57: export interface BenefitDesertReport {
+L80: function parseCsvLine(line: string): string[] {
+L115: function parseCejstCsv(): Map<string, CejstTract> {
+L224: function stateNameToAbbr(fullName: string): string {
+L237: export async function getBenefitDesertMetrics(
+L349: function jurisdictionFilter(codes: string[] | undefined) {
+L360: function jurisdictionSqlFilter(codes: string[] | undefined) {
+L369: class AnalyticsSnapshotService {
+L571: export const analyticsSnapshotService = new AnalyticsSnapshotService();
+L573: export async function getProgramDistribution(
+L591: export async function getErrorAnalysis(thirtyDaysAgo: Date) {
+L620: export async function getStaffPerformance(
+L654: export async function getProcessingBottlenecks(
+
+FILE quality-control/prediction/ml/churnTracking.service.ts [source, 781 lines]
+L34: interface ChurnContext {
+L39: interface ChurnMetrics {
+L52: interface SurgeCapacity {
+L64: interface PeerLearningMetric {
+L73: interface EntityMatch {
+L81: interface ChurnConfig {
+L89: interface ResolvedChurnContext {
+L95: class ChurnTrackingService {
+L781: export const churnTrackingService = new ChurnTrackingService();
+LIMIT L638: * Falls back to hardcoded priors if fewer than 50 labeled samples.
+
+FILE quality-control/prediction/ml/proactiveProfiling.service.ts [source, 745 lines]
+L39: type ProgramCode = (typeof PROGRAMS_TO_CHECK)[number];
+L48: interface ProfilingBatchResult {
+L86: class ProfilingService {
+L745: export const profilingService = new ProfilingService();
+
+FILE quality-control/prediction/ml/riskLogic.service.ts [source, 402 lines]
+L19: type FNS310RiskFlag,
+L26: interface RiskProfile {
+L37: export interface CaseRiskData {
+L66: export function calculateRiskFactors(caseData: CaseRiskData): string[] {
+L95: export function calculateComprehensiveRisk(caseData: CaseRiskData): {
+L116: export async function calculateCaseRisk(caseId: number): Promise<RiskProfile> {
+L156: export const FEDERAL_PER_THRESHOLD = 0.65;
+L158: export interface ProgrammaticErrorRiskResult {
+L177: class ProgrammaticErrorRiskScorer {
+L276: export const programmaticErrorRiskScorer = new ProgrammaticErrorRiskScorer();
+L293: interface RiskFactor {
+L316: export async function explainRiskScore(caseId: number): Promise<{
+L338: description: 'Verified income disagrees with self-report by >10%.',
+L350: description: 'Case is active but no procedural notices have been sent.',
+L363: description: 'Processing delays detected (>10 days).',
+
+FILE quality-control/prediction/mlPipeline.service.ts [source, 162 lines]
+L14: export class MlPipelineService {
+L162: export const mlPipelineService = new MlPipelineService();
+
+FILE quality-control/prediction/monitoredModels.config.ts [source, 288 lines]
+L31: export type MetricProvenance = 'prior' | 'empirical';
+L33: interface MonitoredModel {
+L58: export const MONITORED_MODELS: ReadonlyArray<MonitoredModel> = [
+L232: export async function getMonitoredModels(dbInstance?: typeof globalDb): Promise<MonitoredModel[]> {
+LIMIT L251: // DB unavailable (e.g. cold-start race, test environment without DB).
+
+FILE quality-control/prediction/outcomeLabeler.service.ts [source, 252 lines]
+L48: interface PgExecuteResult {
+L52: interface OutcomeLabelingResult {
+L69: async function labelDisenrollmentOutcomes(): Promise<{
+L141: async function labelRecidivismOutcomes(): Promise<{
+L218: export async function runOutcomeLabeler(): Promise<OutcomeLabelingResult> {
+
+FILE quality-control/prediction/phlCityErrorPrediction.service.ts [source, 69 lines]
+L53: class PhlCityErrorPredictionService {
+L69: export const phlCityErrorPredictionService = new PhlCityErrorPredictionService();
+
+FILE quality-control/prediction/qcAccuracyReport.service.ts [source, 134 lines]
+L27: export type AccuracyReportProgram = 'SNAP' | 'TANF' | 'MEDICAID';
+L29: export interface QcAccuracyReport {
+L49: function roundCents(value: number | null | undefined): number | null {
+L54: function toRate(numerator: number, denominator: number): number | null {
+L59: export async function computeAccuracyReport(
+L69: type AggRow = {
+L134: export const qcAccuracyReportService = { computeAccuracyReport };
+
+FILE quality-control/prediction/qcModelConfig.service.ts [source, 282 lines]
+L33: export interface QcModelConfig {
+L89: export interface ProgramQcConfig {
+L97: export interface ProgramQcDefaults {
+L104: class QcModelConfigService {
+L282: export const qcModelConfigService = new QcModelConfigService();
+LIMIT L54: * run against 20 synthetic closed cases per program (Task #5657, 2026-05-27).
+
+FILE quality-control/prediction/qcOutcomeLabeler.service.ts [source, 385 lines]
+L38: export interface WritePerOutcomeParams {
+L47: export interface RetrainingResult {
+L95: class QcOutcomeLabelerService {
+L240: export const qcOutcomeLabelerService = new QcOutcomeLabelerService();
+L270: export async function retrainModel(programCode: string): Promise<RetrainingResult | null> {
+L275: type SampleRow = {
+L372: export async function alertOutOfWindowRows(
+
+FILE quality-control/prediction/qcPredictionBase.ts [source, 267 lines]
+L35: export interface QcPredictionResult {
+L59: export interface ProgramBaseAmounts {
+L66: export type InteractionFn = (
+L71: export interface RunProgramPredictionParams {
+L92: export async function runProgramPrediction(
+L216: export function computeWeightedComposite(
+L228: export function computeRiskBand(composite: number, threshold: number): 'low' | 'medium' | 'high' {
+L234: export function computeErrorAmount(
+L248: export function computeConfidence(composite: number, maxConfidence: number): number {
+L253: function buildDefault(params: RunProgramPredictionParams): QcPredictionResult {
+
+FILE quality-control/prediction/qcWeightCalibration.service.ts [source, 316 lines]
+L44: export interface ProgramCalibrationMeta {
+L52: export const PROGRAM_CALIBRATION_REGISTRY: ProgramCalibrationMeta[] = [
+L137: export interface CalibrationResult {
+L162: export async function calibrateProgram(meta: ProgramCalibrationMeta): Promise<CalibrationResult> {
+L172: type CalibrationRow = {
+L178: interface CalibrationQueryResult {
+L295: export async function calibrateAllPrograms(): Promise<CalibrationResult[]> {
+L316: export const qcWeightCalibrationService = { calibrateProgram, calibrateAllPrograms };
+
+FILE quality-control/prediction/schema/ai.schema.ts [source, 191 lines]
+L28: export const hitlReviewQueue = pgTable(
+L69: export const transactionLogs = pgTable(
+L109: export const hitlOverrideLogs = pgTable('hitl_override_logs', {
+L127: export const hitlReviewQueueRelations = relations(hitlReviewQueue, ({ one }) => ({
+L138: export type HitlReviewItem = typeof hitlReviewQueue.$inferSelect;
+L140: export type InsertHitlReviewItem = typeof hitlReviewQueue.$inferInsert;
+L143: export type TransactionLog = typeof transactionLogs.$inferSelect;
+L145: export type InsertTransactionLog = typeof transactionLogs.$inferInsert;
+L151: export const hybridGatewayAuditLogs = pgTable(
+L189: export type HybridGatewayAuditLog = typeof hybridGatewayAuditLogs.$inferSelect;
+L191: export type InsertHybridGatewayAuditLog = typeof hybridGatewayAuditLogs.$inferInsert;
+
+FILE quality-control/prediction/schema/ee.schema.ts [source, 585 lines]
+L29: export const aiveTestCases = pgTable('aive_test_cases', {
+L49: export type AIVETestCase = typeof aiveTestCases.$inferSelect;
+L50: export type InsertAIVETestCase = typeof aiveTestCases.$inferInsert;
+L53: export type MAIVETestCase = AIVETestCase;
+L55: export type InsertMAIVETestCase = InsertAIVETestCase;
+L60: export const aiveTestRuns = pgTable('aive_test_runs', {
+L77: export type AIVETestRun = typeof aiveTestRuns.$inferSelect;
+L78: export type InsertAIVETestRun = typeof aiveTestRuns.$inferInsert;
+L81: export type MAIVETestRun = AIVETestRun;
+L83: export type InsertMAIVETestRun = InsertAIVETestRun;
+L88: export const aiveEvaluations = pgTable('aive_evaluations', {
+L117: export type AIVEEvaluation = typeof aiveEvaluations.$inferSelect;
+L118: export type InsertAIVEEvaluation = typeof aiveEvaluations.$inferInsert;
+L121: export type MAIVEEvaluation = AIVEEvaluation;
+L123: export type InsertMAIVEEvaluation = InsertAIVEEvaluation;
+L129: export const eeSyntheticCases = pgTable(
+L161: export type EeSyntheticCase = typeof eeSyntheticCases.$inferSelect;
+L163: export type InsertEeSyntheticCase = typeof eeSyntheticCases.$inferInsert;
+L165: export const eeSyntheticAbawd = pgTable(
+L202: export type EeSyntheticAbawd = typeof eeSyntheticAbawd.$inferSelect;
+L204: export type InsertEeSyntheticAbawd = typeof eeSyntheticAbawd.$inferInsert;
+L210: export const eeDatasets = pgTable('ee_datasets', {
+L229: export type EeDataset = typeof eeDatasets.$inferSelect;
+L231: export type InsertEeDataset = typeof eeDatasets.$inferInsert;
+L233: export const eeDatasetFiles = pgTable('ee_dataset_files', {
+L248: export type EeDatasetFile = typeof eeDatasetFiles.$inferSelect;
+L250: export type InsertEeDatasetFile = typeof eeDatasetFiles.$inferInsert;
+L252: export const eeClients = pgTable(
+L302: export type EeClient = typeof eeClients.$inferSelect;
+L304: export type InsertEeClient = typeof eeClients.$inferInsert;
+L310: export const crossEnrollmentOpportunities = pgTable(
+L339: export type CrossEnrollmentOpportunity = typeof crossEnrollmentOpportunities.$inferSelect;
+L341: export type InsertCrossEnrollmentOpportunity = typeof crossEnrollmentOpportunities.$inferInsert;
+L343: export const crossEnrollmentAuditEvents = pgTable('cross_enrollment_audit_events', {
+L367: export type CrossEnrollmentAuditEvent = typeof crossEnrollmentAuditEvents.$inferSelect;
+LIMIT L126: // EE SYNTHETIC DATA TABLES (live: eeSyntheticCases, eeSyntheticAbawd)
+LIMIT L129: export const eeSyntheticCases = pgTable(
+LIMIT L130: 'ee_synthetic_cases',
+LIMIT L157: uniqueIndex('ee_synthetic_cases_case_number_key').on(table.caseNumber),
+
+FILE quality-control/prediction/schema/mlPlatform.schema.ts [source, 370 lines]
+L17: export const predictionHistory = pgTable(
+L56: export type PredictionHistory = typeof predictionHistory.$inferSelect;
+L58: export type InsertPredictionHistory = typeof predictionHistory.$inferInsert;
+L60: export const mlModels = pgTable('ml_models', {
+L74: export type MlModel = typeof mlModels.$inferSelect;
+L76: export type InsertMlModel = typeof mlModels.$inferInsert;
+L78: export const analyticsAggregations = pgTable('analytics_aggregations', {
+L98: export type AnalyticsAggregation = typeof analyticsAggregations.$inferSelect;
+L100: export type InsertAnalyticsAggregation = typeof analyticsAggregations.$inferInsert;
+L108: export const predictiveProfiles = pgTable('predictive_profiles', {
+L129: export type PredictiveProfile = typeof predictiveProfiles.$inferSelect;
+L130: export type InsertPredictiveProfile = typeof predictiveProfiles.$inferInsert;
+L143: export const aiFairnessReports = pgTable(
+L172: export type AiFairnessReport = typeof aiFairnessReports.$inferSelect;
+L173: export type InsertAiFairnessReport = typeof aiFairnessReports.$inferInsert;
+L186: export const churnRetrainingHistory = pgTable(
+L226: export type ChurnRetrainingHistory = typeof churnRetrainingHistory.$inferSelect;
+L227: export type InsertChurnRetrainingHistory = typeof churnRetrainingHistory.$inferInsert;
+L242: export const snapDriftOutcomeChecks = pgTable(
+L269: export type SnapDriftOutcomeCheck = typeof snapDriftOutcomeChecks.$inferSelect;
+L270: export type InsertSnapDriftOutcomeCheck = typeof snapDriftOutcomeChecks.$inferInsert;
+L293: export const qcDriftOutcomeChecks = pgTable(
+L322: export type QcDriftOutcomeCheck = typeof qcDriftOutcomeChecks.$inferSelect;
+L323: export type InsertQcDriftOutcomeCheck = typeof qcDriftOutcomeChecks.$inferInsert;
+L340: export const modelPerformanceMetrics = pgTable(
+L369: export type ModelPerformanceMetric = typeof modelPerformanceMetrics.$inferSelect;
+L370: export type InsertModelPerformanceMetric = typeof modelPerformanceMetrics.$inferInsert;
+
+FILE quality-control/prediction/schema/testPatterns.schema.ts [source, 211 lines]
+L19: export const documentProcessingStatusEnum = pgEnum('document_processing_status', [
+L33: export const snapTestOutcomeEnum = pgEnum('snap_test_outcome', [
+L39: export const multiProgramTestOutcomeEnum = pgEnum('multi_program_test_outcome', [
+L44: export const multiProgramTypeEnum = pgEnum('multi_program_type', [
+L57: export const snapTestCases = pgTable(
+L94: export const insertSnapTestCaseSchema = createInsertSchema(snapTestCases);
+L95: export const selectSnapTestCaseSchema = createSelectSchema(snapTestCases);
+L96: export type SnapTestCase = typeof snapTestCases.$inferSelect;
+L97: export type InsertSnapTestCase = typeof snapTestCases.$inferInsert;
+L103: export const multiProgramTestCases = pgTable(
+L145: export const insertMultiProgramTestCaseSchema = createInsertSchema(multiProgramTestCases);
+L146: export const selectMultiProgramTestCaseSchema = createSelectSchema(multiProgramTestCases);
+L147: export type MultiProgramTestCase = typeof multiProgramTestCases.$inferSelect;
+L148: export type InsertMultiProgramTestCase = typeof multiProgramTestCases.$inferInsert;
+L150: export const documentProcessingStates = pgTable(
+L194: export const documentStateMachineConfig = {
+L208: export const insertDocumentProcessingStateSchema = createInsertSchema(documentProcessingStates);
+L209: export const selectDocumentProcessingStateSchema = createSelectSchema(documentProcessingStates);
+L210: export type DocumentProcessingState = typeof documentProcessingStates.$inferSelect;
+L211: export type InsertDocumentProcessingState = typeof documentProcessingStates.$inferInsert;
+
+FILE quality-control/prediction/sebtErrorPrediction.service.ts [source, 67 lines]
+L51: class SebtErrorPredictionService {
+L67: export const sebtErrorPredictionService = new SebtErrorPredictionService();
+
+FILE quality-control/prediction/section8ErrorPrediction.service.ts [source, 92 lines]
+L30: type QcPredictionResult,
+L31: type InteractionFn,
+L74: class Section8ErrorPredictionService {
+L92: export const section8ErrorPredictionService = new Section8ErrorPredictionService();
+
+FILE quality-control/prediction/snapErrorPrediction.service.ts [source, 1850 lines]
+L44: export function specRiskWeight(elementCode: string): number {
+L60: export interface SnapErrorGateConfig {
+L181: export const DEFAULT_SNAP_ERROR_GATE_CONFIG: SnapErrorGateConfig = {
+L294: export interface SnapErrorPredictionResult {
+L359: class SnapErrorPredictionService {
+L1850: export const snapErrorPredictionService = new SnapErrorPredictionService();
+LIMIT L312: * Capped at 0.95. Absent when features unavailable.
+
+FILE quality-control/prediction/snapQcFeatureVector.ts [source, 459 lines]
+L25: export type SnapQcUnitMode = 'ratio' | 'dollar_per_person';
+L27: export interface SnapQcStateConfig {
+L45: export const SNAP_QC_STATE_CONFIGS: Record<string, SnapQcStateConfig> = {
+L145: function getFpl130Monthly(householdSize: number): number {
+L151: function getMaxBenefitDollars(householdSize: number): number {
+L168: export interface SnapQcFeatureVector {
+L243: interface CaseRow {
+L252: interface CountRow {
+L256: function safeNum(v: unknown, fallback = 0): number {
+L276: export async function buildSnapQcFeatureVector(
+
+FILE quality-control/prediction/snapQcTrees.ts [source, 2944 lines]
+L34: export interface SnapQcTreeResult {
+L56: export function traverseDcTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L108: export function traverseMdTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L167: export function traverseArTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L220: export function traverseDeTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L273: export function traverseGaTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L326: export function traverseIlTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L379: export function traverseKyTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L433: export function traverseMaTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L488: export function traverseMsTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L541: export function traverseNeTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L594: export function traverseNvTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L647: export function traverseNyTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L700: export function traverseOhTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L753: export function traverseScTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L806: export function traverseTnTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L862: export function traversePaTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L914: export function traverseNmTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L966: export function traverseVaTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1019: export function traverseAlTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1072: export function traverseAkTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1124: export function traverseAzTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1177: export function traverseCaTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1231: export function traverseCoTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1283: export function traverseCtTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1335: export function traverseFlTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1387: export function traverseGuTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1440: export function traverseHiTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1492: export function traverseIdTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1544: export function traverseInTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1597: export function traverseIaTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1653: export function traverseKsTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1705: export function traverseLaTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1758: export function traverseMeTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+L1810: export function traverseMiTree(fv: SnapQcFeatureVector): SnapQcTreeResult {
+
+FILE quality-control/prediction/ssiErrorPrediction.service.ts [source, 88 lines]
+L28: type QcPredictionResult,
+L29: type InteractionFn,
+L67: class SsiErrorPredictionService {
+L88: export const ssiErrorPredictionService = new SsiErrorPredictionService();
+
+FILE quality-control/prediction/tanfErrorPrediction.service.ts [source, 279 lines]
+L47: export interface TanfErrorPredictionResult {
+L69: function defaultResult(): TanfErrorPredictionResult {
+L85: class TanfErrorPredictionService {
+L279: export const tanfErrorPredictionService = new TanfErrorPredictionService();
+
+FILE quality-control/prediction/vitaErrorPrediction.service.ts [source, 235 lines]
+L56: export interface VitaErrorPredictionResult {
+L78: function defaultResult(): VitaErrorPredictionResult {
+L94: class VitaErrorPredictionService {
+L235: export const vitaErrorPredictionService = new VitaErrorPredictionService();
+
+FILE quality-control/prediction/wicErrorPrediction.service.ts [source, 68 lines]
+L52: class WicErrorPredictionService {
+L68: export const wicErrorPredictionService = new WicErrorPredictionService();
+
+FILE quality-control/review/qcReportSerializer.ts [source, 147 lines]
+L78: export function serializeFns810ToCsv(report: Fns810Report): string {
+L120: export function serializeFns811ToCsv(records: Fns811CaseRecord[]): string {
+
+FILE quality-control/review/qcStatisticalReport.service.ts [source, 524 lines]
+L46: export interface Fns810Report {
+L77: export interface Fns811CaseRecord {
+L120: export interface Fns810Params {
+L127: export interface Fns811Params {
+L147: function decimalToCents(value: unknown): number {
+L160: function toInt(value: unknown, fallback = 0): number {
+L166: function deriveErrorCause(errorElementCode: string | null): string {
+L212: export async function generateFns810(params: Fns810Params): Promise<Fns810Report> {
+L404: export async function generateFns811(params: Fns811Params): Promise<Fns811CaseRecord[]> {
+
+FILE quality-control/review/roleProgramAccess.service.ts [source, 1180 lines]
+L24: export interface ProgramAccess {
+L33: export interface RoleProgramMapping {
+L60: description: 'View own SNAP application status and benefits',
+L68: description: 'View own TANF application status and benefits',
+L76: description: 'View own Medicaid application status and coverage',
+L84: description: 'View own LIHEAP/Energy Assistance application status and assistance',
+L92: description: 'View own tax return status through VITA',
+L112: description: 'Screen clients for SNAP eligibility, assist with applications',
+L120: description: 'Screen clients for TANF eligibility, provide referrals',
+L128: description: 'Assist with Medicaid applications and renewals',
+L136: description: 'Assist with energy assistance applications',
+L144: description: 'Screen for tax credits, refer to VITA sites',
+L173: description: 'Process TANF applications and work participation activities',
+L181: description: 'Process Medicaid applications with HIPAA compliance',
+L189: description: 'Process LIHEAP/Energy Assistance applications and determine benefit amounts',
+L197: description: 'View SSI status for categorical eligibility verification',
+L217: description: 'Review SNAP cases for accuracy, conduct QC sampling',
+L225: description: 'Review TANF cases for work participation accuracy',
+L233: description: 'Review Medicaid cases for eligibility accuracy',
+L241: description: 'Review LIHEAP/Energy Assistance cases for compliance and accuracy',
+L261: description: 'Approve SNAP decisions, supervise worker caseloads',
+L269: description: 'Approve TANF sanctions and good cause determinations',
+L277: description: 'Approve Medicaid complex cases and appeals',
+L285: description: 'Approve LIHEAP/Energy Assistance crisis grants and high-benefit cases',
+L293: description: 'Approve tax return submissions as certified reviewer',
+L313: description: 'Configure SNAP policies, manage FNS state options',
+L321: description: 'Configure TANF policies and work requirements',
+L329: description: 'Configure Medicaid eligibility groups and policies',
+L337: description: 'Configure LIHEAP/Energy Assistance benefit levels and vendor contracts',
+L345: description: 'Manage VITA site configurations and volunteer access',
+L353: description: 'View SSI state supplement configurations',
+L373: description: 'Full SNAP system administration across all tenants',
+L381: description: 'Full TANF system administration across all tenants',
+L389: description: 'Full Medicaid system administration with HIPAA oversight',
+L406: description: 'Full SSI integration administration',

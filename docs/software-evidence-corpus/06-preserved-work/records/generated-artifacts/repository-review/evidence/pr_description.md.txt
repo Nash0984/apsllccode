@@ -1,0 +1,4 @@
+FILE pr_description.md [documentation, 5 lines]
+L1: 🔒 Fix potential hardcoded secrets in test file
+L3: 🎯 **What:** The `developmentDatabaseConfig.test.ts` file contained hardcoded string literals (e.g. `'never-print-this-password'.repeat(2)`) used as values for sensitive variables like passwords in uni
+L4: ⚠️ **Risk:** Hardcoded strings in tests associated with variables named like a password or secret can trigger security scanners, leading to false positives and lowering confidence in the security of t

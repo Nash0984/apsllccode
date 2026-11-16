@@ -1,0 +1,16 @@
+FILE .replit_integration_files/client/src/hooks/use-auth.ts [source, 47 lines]
+L4: async function fetchUser(): Promise<User | null> {
+L20: async function logout(): Promise<void> {
+L24: export function useAuth() {
+
+FILE .replit_integration_files/client/src/lib/auth-utils.ts [source, 17 lines]
+L1: export function isUnauthorizedError(error: Error): boolean {
+L6: export function redirectToLogin(toast?: (options: { title: string; description: string; variant: string }) => void) {
+L9: title: "Unauthorized",
+L10: description: "You are logged out. Logging in again...",
+
+FILE .replit_integration_files/shared/models/auth.ts [source, 29 lines]
+L6: export const sessions = pgTable(
+L18: export const users = pgTable("users", {
+L28: export type UpsertUser = typeof users.$inferInsert;
+L29: export type User = typeof users.$inferSelect;

@@ -1,0 +1,948 @@
+FILE artifacts/jawn-iee/source/quality-control/alerts/qcAlertDispatcher.service.ts [source, 64 lines]
+L6: export interface AlertParams {
+L13: class QcAlertDispatcherService {
+L64: export const qcAlertDispatcherService = new QcAlertDispatcherService();
+
+FILE artifacts/jawn-iee/source/quality-control/cap/capAutoFlagSweep.service.ts [source, 287 lines]
+L48: export interface CAPAutoFlagSweepResult {
+L54: async function getProgramAdminEmails(tenantId: string): Promise<string[]> {
+L81: async function trySendEmail(params: {
+L104: function buildAutoFlagNotification(params: {
+L164: export async function runCAPAutoFlagSweep(): Promise<CAPAutoFlagSweepResult> {
+LIMIT L92: message.includes('not configured') ||
+LIMIT L95: logger.warn(`${LOG_CTX} Email not configured — notification skipped`, {
+
+FILE artifacts/jawn-iee/source/quality-control/cap/capOverdueSweep.service.ts [source, 471 lines]
+L54: export const CAP_APPROACHING_WINDOW_DAYS = 14;
+L65: export interface CAPSweepResult {
+L73: async function getRecipientEmails(
+L105: async function trySendEmail(params: {
+L139: export async function runCAPOverdueSweep(
+LIMIT L116: message.includes('not configured') ||
+LIMIT L119: logger.warn(`${LOG_CTX} Email not configured — notification skipped`, {
+
+FILE artifacts/jawn-iee/source/quality-control/cap/correctiveActionPlan.service.ts [source, 696 lines]
+L30: export const FNS_ERROR_RATE_THRESHOLD = 0.06;
+L33: function escXml(s: string | null | undefined): string {
+L42: function buildCapXmlBody(
+L113: interface CreateCAPInput {
+L127: interface CloseCAPInput {
+L133: interface CreateActionItemInput {
+L142: interface RollingErrorRateResult {
+L154: export const correctiveActionPlanService = {
+
+FILE artifacts/jawn-iee/source/quality-control/data/programImproperPayments.ts [source, 1294 lines]
+L48: export interface ProgramImproperPaymentEntry {
+L66: export const PROGRAM_IMPROPER_PAYMENT_RATES: ProgramImproperPaymentEntry[] = [
+L620: export interface ProgramStateBreakdownEntry {
+L644: export const MEDICAID_PERM_STATE_BREAKDOWNS: ProgramStateBreakdownEntry[] = [
+L959: export const CHIP_PERM_STATE_BREAKDOWNS: ProgramStateBreakdownEntry[] = [
+L1278: export function getProgramRates(
+L1289: export function getLatestProgramRate(
+
+FILE artifacts/jawn-iee/source/quality-control/data/snapErrorRates.ts [source, 2421 lines]
+L69: export interface SnapErrorRateEntry {
+L79: export type YoyTrend = 'increased' | 'improved' | 'unchanged';
+L89: export function computeYoyTrend(
+L106: export function buildSparklineData(
+L125: export function formatSparklineAriaLabel(
+L133: export const FNS_SNAP_ERROR_RATES: SnapErrorRateEntry[] = [
+
+FILE artifacts/jawn-iee/source/quality-control/data/snapNationalHistory.ts [source, 309 lines]
+L59: export interface SnapNationalHistoryEntry {
+L91: export const SNAP_NATIONAL_HISTORY: SnapNationalHistoryEntry[] = [
+L282: export const CURRENT_NATIONAL_SNAP_PER: SnapNationalHistoryEntry =
+L289: export type HR1CostShareTier =
+L296: export function getHR1Tier(paymentErrorRatePct: number): HR1CostShareTier {
+L304: export const HR1_COST_SHARE_RATES: Record<HR1CostShareTier, number> = {
+
+FILE artifacts/jawn-iee/source/quality-control/generated/.gitkeep [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-iee/source/quality-control/hitl/riskScorer.service.ts [source, 310 lines]
+L25: export interface ElementScore {
+L34: export interface RiskScoreResult {
+L48: export interface AAErrorInput {
+L58: export const AA_TO_FNS310_MAP: Record<string, string[]> = {
+L77: class RiskScorerService {
+L310: export const riskScorerService = new RiskScorerService();
+
+FILE artifacts/jawn-iee/source/quality-control/hitl/unifiedRiskEngine.service.ts [source, 508 lines]
+L19: type CaseRiskData,
+L20: type ProgrammaticErrorRiskResult,
+L25: type FNS310ErrorCode,
+L26: type FNS310RiskFlag,
+L36: type CaseRiskData,
+L40: type FNS310RiskFlag,
+L56: export interface UnifiedRiskResult {
+L88: export type ScanOptions = {
+L95: export interface RiskEvidenceValidation {
+L102: function finiteNumber(value: unknown): value is number {
+L111: export function validateRiskEvidence(
+L186: export interface HITLBlockResult {
+L206: export function shouldBlockForHITL(caseData: CaseRiskData): HITLBlockResult {
+L220: export async function scanAndScore(
+L506: export const unifiedRiskEngine = {
+LIMIT L243: riskFactors: ['RISK_EVIDENCE_UNAVAILABLE'],
+LIMIT L248: `Risk evidence unavailable (${evidence.reason}); manual review required before queueing, recommendation, or adverse action.`,
+LIMIT L255: pathway: ['risk_evidence_unavailable'],
+LIMIT L348: // Record a synthetic Z3 trace for the HITL path so the audit record is
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/aciInsertFailureMonitor.ts [source, 87 lines]
+L38: export const ACI_INSERT_MONITOR_WINDOW = 100;
+L45: export const ACI_INSERT_ALERT_THRESHOLD = 0.2;
+L56: export function recordAciInsertAttempt(succeeded: boolean): void {
+L70: export function getAciInsertFailureStats(): {
+L84: export function resetAciInsertMonitor(): void {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/administrativeChurnIndex.pure.test.ts [test, 42 lines]
+L17: test('IEE ACI pure evaluator returns normalized score, band, and decision', () => {
+L33: test('IEE ACI pure evaluator rejects non-finite feature values', () => {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/administrativeChurnIndex.service.ts [source, 890 lines]
+L101: export const AciStoredParamsSchema = z.object({
+L113: export type AciStoredParams = z.infer<typeof AciStoredParamsSchema>;
+L129: export type ChurnTypeClassification =
+L136: export interface AciSubscaleScores {
+L149: export interface AdminChurnIndexResult {
+L171: export interface AdministrativeChurnFeatures {
+L184: export interface AdministrativeChurnEvaluation {
+L201: interface SubscaleResult {
+L214: async function scoreHistoricalChurn(caseId: number): Promise<SubscaleResult> {
+L270: async function scoreAdminEventBurden(caseId: number): Promise<SubscaleResult> {
+L356: async function scoreFplCliffProximity(caseId: number): Promise<{
+L422: async function scoreOutreachNonResponse(
+L509: async function scoreCrossProgramIsolation(
+L566: async function fetchEligibilityConfidence(
+L606: function classifyChurnType({
+L646: function rankDrivers(subscales: AciSubscaleScores): string[] {
+L682: export function evaluateAdministrativeChurn(
+L755: export async function computeAdministrativeChurnIndex(
+L888: export const administrativeChurnIndexService = {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/ccdfErrorPrediction.service.ts [source, 95 lines]
+L31: type QcPredictionResult,
+L32: type InteractionFn,
+L68: export function evaluateCcdfParity(input: import('./ssiErrorPrediction.service').ThinWrapperParityInput) {
+L78: class CcdfErrorPredictionService {
+L95: export const ccdfErrorPredictionService = new CcdfErrorPredictionService();
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/churnPrediction.service.ts [source, 1135 lines]
+L26: export class MLParameterSchemaError extends Error {
+L69: export type RiskBand = 'low' | 'medium' | 'high' | 'unknown';
+L76: export interface BurdenAttribution {
+L86: export interface CaseBurdenFeatures {
+L102: export interface ChurnPrediction {
+L119: export interface BatchChurnResult {
+L132: function sigmoid(z: number): number {
+L136: function toBand(score: number): RiskBand {
+L149: export const DISENROLLMENT_COEFFS_DEFAULT = {
+L173: export const RECIDIVISM_COEFFS_DEFAULT = {
+L185: type DisenrollmentCoeffs = typeof DISENROLLMENT_COEFFS;
+L186: type RecidivismCoeffs = typeof RECIDIVISM_COEFFS;
+L188: interface TrainedWeights {
+L208: export async function loadTrainedWeights(): Promise<void> {
+L341: export function _resetWeightsForTesting(): void {
+L352: export function resetWeightStore(): void {
+L358: export function _getWeightsLoadedAt(): Date | null {
+L367: export async function ensureChurnWeightsLoaded(): Promise<void> {
+L373: export function _getTrainedWeightsForTesting(): TrainedWeights | null {
+L377: export interface MissedAppointmentEvent {
+L385: export interface MissedAppointmentHistory {
+L400: export async function getMissedAppointmentHistory(
+L501: export async function getBurdenFeatures(
+L573: export function computeTopBurdenAttribution(
+L615: async function getCaseContext(caseId: string): Promise<{
+L667: export async function getMissedAppointmentCount(
+L748: async function getHouseholdPriorHistory(
+L779: export async function predictDisenrollment(
+L934: export async function predictRecidivism(
+L1038: export async function recordOutcome(
+L1075: export async function getBatchChurnPredictions(
+L1127: export const churnPredictionService = {
+LIMIT L110: modelSource: 'db_trained' | 'hardcoded_priors';
+LIMIT L111: predictionStatus?: 'available' | 'unavailable';
+LIMIT L123: predictionStatus?: 'available' | 'unavailable';
+LIMIT L206: * Falls back to hardcoded priors on any failure or insufficient data.
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/churnRetraining.service.ts [source, 1460 lines]
+L45: export const DEFAULT_MIN_LABELED_OUTCOMES = 100;
+L48: export const DEFAULT_MIN_AUC_ROC = 0.55;
+L55: export const DEFAULT_CONSECUTIVE_REJECTION_THRESHOLD = 3;
+L61: export const DEFAULT_MIN_F1 = 0.0;
+L70: interface ModelRetrainingResult {
+L92: export type ApprovalStatus =
+L95: interface RetrainingResult {
+L112: interface RetrainingHistoryEntry {
+L140: function sigmoid(z: number): number {
+L153: function gradientDescent(
+L201: function computeAccuracy(
+L222: export function computeAucRoc(scores: number[], labels: number[]): number {
+L254: export function computePrecisionRecallF1(
+L286: type RawDisenrollmentFeatures = {
+L303: type RawRecidivismFeatures = {
+L319: function extractDisenrollmentVector(raw: RawDisenrollmentFeatures): number[] {
+L369: function extractRecidivismVector(raw: RawRecidivismFeatures): number[] {
+L393: export async function getMinLabeledOutcomes(): Promise<number> {
+L429: export async function getMinAucRoc(): Promise<number> {
+L460: export async function getMinF1(): Promise<number> {
+L490: export async function setMinAucRoc(
+L531: export async function setMinF1(
+L572: export async function getConsecutiveRejectionThreshold(): Promise<number> {
+L608: export async function detectConsecutiveAutoRejections(
+L630: export async function setMinLabeledOutcomes(
+L680: async function fitModel(
+L871: async function promoteStagedCoefficients(
+L904: export async function retrainChurnModels(
+L1009: async function persistRetrainingHistory(
+L1151: async function writePerformanceMetrics(
+L1185: export async function approveRetrainingRun(
+L1259: export async function rejectRetrainingRun(
+L1302: export async function getPendingApprovals(): Promise<RetrainingHistoryEntry[]> {
+L1316: export async function getRetrainingHistory(
+L1328: function mapHistoryRow(
+LIMIT L11: *  - Coefficient warm-start from current hardcoded priors (faster convergence)
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/deriveErrorDirection.ts [source, 70 lines]
+L24: export type ErrorDirection =
+L27: export interface AttributionEntry {
+L34: export const DIRECTION_TOP_N = 5;
+L45: export function deriveErrorDirection(
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/detailedModelParity.evaluator.test.ts [test, 52 lines]
+L23: test('IEE detailed model evaluators run finite pure domain scoring', () => {
+L39: test('IEE SNAP tree adapter fails closed on missing source-native inputs', () => {
+LIMIT L43: predictionStatus: 'unavailable',
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/driftDetection.service.ts [source, 3072 lines]
+L56: async function getDriftAlertRecipients(): Promise<Array<{ id: string }>> {
+L76: export type ModelHealthStatus = 'green' | 'amber' | 'red' | 'no_data';
+L78: export interface ModelHealthRow {
+L102: export interface ModelHealthResult {
+L122: export async function getModelHealthStatus(
+L241: export interface OutcomeStarvationModel {
+L247: export interface OutcomeStarvationCheckResult {
+L281: export async function checkOutcomeStarvation(
+L358: export async function runOutcomeStarvationWithAlerts(
+L441: export type ModelAccuracyAlertStatus = 'amber' | 'red';
+L443: export interface ModelAccuracyAlert {
+L453: export async function runDriftDetection(
+L592: export type FeatureDriftStatus =
+L595: export interface FeatureDriftRow {
+L610: export interface FeatureDistributionDriftResult {
+L648: type MonitoredFeature = (typeof MONITORED_FEATURES)[number];
+L663: export const SNAP_ERROR_FEATURES = [
+L671: export type SnapErrorFeature = (typeof SNAP_ERROR_FEATURES)[number];
+L679: export const SNAP_ERROR_DRIFT_THRESHOLDS = {
+L708: export const QC_ERROR_MODELS = [
+L713: label: 'LIHEAP QC Error (UC-015)',
+L719: label: 'SSI QC Error (UC-016)',
+L725: label: 'WIC QC Error (UC-017)',
+L731: label: 'CCDF QC Error (UC-018)',
+L737: label: 'Section 8 / HCV QC Error (UC-019)',
+L743: label: 'SEBT / Summer EBT QC Error (UC-020)',
+L749: label: 'EITC / CTC QC Error (UC-021)',
+L755: label: 'Philadelphia City Programs QC Error (UC-022)',
+L759: export type QcErrorModelKey = (typeof QC_ERROR_MODELS)[number]['modelKey'];
+L768: export const QC_ERROR_DRIFT_THRESHOLDS = {
+L776: interface FeatureStats {
+L782: async function queryFeatureStats(
+L826: function classifyFeatureDrift(
+L954: export async function querySnapErrorFeatureStats(
+L1014: export async function queryQcModelConfidenceStats(
+LIMIT L952: * Exported so unit tests can mock and directly exercise the query path.
+LIMIT L1008: * Exported so unit tests can mock and directly exercise the query path.
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/eitcErrorPrediction.service.ts [source, 102 lines]
+L37: type QcPredictionResult,
+L38: type InteractionFn,
+L75: export function evaluateEitcParity(input: import('./ssiErrorPrediction.service').ThinWrapperParityInput) {
+L85: class EitcErrorPredictionService {
+L102: export const eitcErrorPredictionService = new EitcErrorPredictionService();
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/fairnessAnalysis.service.ts [source, 1906 lines]
+L24: export interface GroupMetrics {
+L36: export interface StratumResult {
+L46: export interface ParityMetrics {
+L61: export interface StatisticalTest {
+L71: export interface FairnessReport {
+L96: export const ALL_FAIRNESS_PREDICTION_TYPES = [
+L109: export type FairnessPredictionType =
+L123: export interface StratumConfig {
+L137: export const PROGRAM_FAIRNESS_STRATA: Record<string, readonly StratumConfig[]> =
+L634: export const PREDICTION_TYPE_TO_MODEL_NAME: Record<string, string> = {
+L647: export interface FairnessAnalysisOptions {
+L663: export function proportionZTest(
+L677: export function zToPValueApprox(z: number): string {
+L686: export function overallRiskLevel(
+L703: export interface RawPredictionRow {
+L717: async function fetchPredictions(
+L769: export function computeGroupMetrics(rows: RawPredictionRow[]): GroupMetrics {
+L830: export function analyzeStratum(
+L901: function buildStatisticalTests(strata: StratumResult[]): StatisticalTest[] {
+L959: async function computeSmtDemographicProxyParity(
+L989: type Row = {
+L998: type Group = { total: number; unsat: number };
+L1082: async function computeSmtJurisdictionParity(
+L1100: type Group = { total: number; unsat: number };
+L1160: export async function runFairnessAnalysis(
+L1387: function buildDataQualityNote(
+L1422: export async function getLatestFairnessReport(
+L1495: export async function listFairnessReports(
+L1585: export interface SnapErrorFairnessResult {
+L1611: interface RawSnapErrorRow {
+L1642: export async function runSnapErrorFairnessAnalysis(options: {
+L1859: function buildSnapErrorDataQualityNote(
+L1901: export const fairnessAnalysisService = {
+LIMIT L1559: * analysis when direct applicant race data is unavailable.
+LIMIT L1629: * where direct demographic data is unavailable, and Census ACS data as a
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/featureEngineering.service.ts [source, 4558 lines]
+L42: export interface CaseFeatureVector {
+L224: export interface FeatureEngineeringResult {
+L234: interface CountRow {
+L237: interface LoadRow {
+L240: interface ErrsRow {
+L243: interface CaseIdRow {
+L246: interface ProgramAggregateRow {
+L265: async function extractCaseFeatures(
+L925: async function storeFeatureSnapshot(
+L942: async function computeRollingAggregates(): Promise<number> {
+L1049: export function computeSignalRiskScore(features: CaseFeatureVector): number {
+L1073: function resolveTopSignal(features: CaseFeatureVector): {
+L1118: async function syncRiskQueueEntry(
+L1162: export async function runFeatureEngineeringPipeline(
+L1251: type ProgramElement = {
+L1260: type ProgramFeaturesResult = {
+L1285: export type PriorQcOutcome = {
+L1293: export type HistoricalCaseContext = {
+L1320: export async function loadHistoricalCaseContext(
+L1431: async function extractTanfFeatures(
+L1493: description: 'Household composition verification',
+L1507: description: 'Earned income verification (IEVS/SOLQ cross-match)',
+L1517: description: 'Unearned income verification (SSA, child support, other)',
+L1532: description: 'Work activity requirements verification',
+L1551: description: 'Federal time-limit clock tracking (60-month limit)',
+L1561: description: 'Categorical eligibility basis verification',
+L1571: description: 'Benefit amount calculation verification',
+L1619: async function extractMedicaidFeatures(
+L1696: description: 'MAGI income determination accuracy',
+L1711: description: 'MAGI household composition (tax filing unit)',
+L1721: description: 'Immigration and citizenship status verification',
+L1736: description: 'Residency verification',
+L1767: description: 'Continuous eligibility and ex parte renewal verification',
+L1789: description: 'Benefit amount calculation accuracy',
+L1810: description: 'Timely action — processing within regulatory deadlines',
+LIMIT L336: '[FeatureEngineering] Case risk unavailable; refusing low-risk default',
+LIMIT L1111: * features rather than stale or placeholder values.
+LIMIT L1196: '[FeatureEngineering] Risk queue sync skipped: risk unavailable',
+LIMIT L1281: // derivation rather than hardcoded priors.  Returns null for new households
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/fnsElementLookup.ts [source, 112 lines]
+L31: export interface FnsElementLookupResult {
+L68: export function lookupFnsElement(code: string): FnsElementLookupResult | null {
+L99: export function riskWeightToMultiplier(code: string): number {
+L110: export function isSpecCode(code: string): boolean {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/forecasting.service.ts [source, 608 lines]
+L9: interface DailyCountRow {
+L14: interface DailyRateRow {
+L22: export interface ForecastPoint {
+L30: export interface ForecastResult {
+L57: function exponentialSmoothing(series: number[], alpha = ALPHA): number[] {
+L66: function linearRegressionForecast(
+L96: function computeCI(
+L120: function jcFragment(codes: string[] | undefined, qualified = false) {
+L135: async function getDailyCaseCounts(
+L157: export async function getDailyErrorRates(
+L182: async function getDailyBacklog(
+L205: function padOrFillDailySeries(
+L223: export async function forecastCaseload(
+L303: export async function forecastErrorRate(
+L377: export async function forecastBacklog(
+L451: async function storeForecastAggregation(
+L510: export async function ensureModelRegistry(): Promise<void> {
+L603: export const forecastingService = {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/historicalCaseIngestion.service.ts [source, 1282 lines]
+L61: export type IngestionFormat =
+L64: export interface NormalizedRecord {
+L79: export interface IngestionPreview {
+L88: export interface IngestCsvOptions {
+L98: export interface IngestionResult {
+L114: function parseCsv(text: string): {
+L254: function normalizeRow(rawRow: Record<string, string>): {
+L360: function getPolicyContext(record: NormalizedRecord): {
+L384: function getFplRatio(record: NormalizedRecord): number {
+L406: interface ElementResult {
+L413: function computeFeaturesDirectly(record: NormalizedRecord): ElementResult[] {
+L456: function computeLiheapFeatures(
+L506: description: 'Income eligibility variance',
+L512: description: 'Benefit calculation accuracy',
+L518: description: 'Categorical eligibility documentation',
+L524: description: 'Priority population targeting',
+L530: description: 'Energy crisis documentation',
+L536: function computeSsiFeatures(
+L576: description: 'Wage/earned income reporting',
+L582: description: 'Financial resources/assets',
+L588: description: 'Living arrangement / ISM',
+L594: description: 'Disability currency / CDR lag',
+L600: description: 'State supplement calculation',
+L606: function computeWicFeatures(
+L640: description: 'Income eligibility (≤185% FPL)',
+L646: description: 'Nutritional risk documentation',
+L652: description: 'Adjunctive eligibility verification',
+L658: description: 'Food package category accuracy',
+L664: function computeCcdfFeatures(
+L705: description: 'Income eligibility (≤85% SMI)',
+L711: description: 'Child age + parent activity',
+L717: description: 'Provider license/authorization',
+L723: description: 'Copay schedule accuracy',
+L729: function computeSection8Features(
+L763: description: 'Unreported/understated income',
+LIMIT L1012: predictionStatus: 'unavailable',
+LIMIT L1013: unavailableReason:
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/insertPredictionHistoryRow.ts [source, 60 lines]
+L32: type InsertPredictionHistory,
+L35: type PredictionHistoryDb = ReturnType<typeof getTenantDb>;
+L50: export async function insertPredictionHistoryRow(
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/liheapErrorPrediction.service.ts [source, 111 lines]
+L30: type QcPredictionResult,
+L31: type InteractionFn,
+L72: class LiheapErrorPredictionService {
+L89: export const liheapErrorPredictionService = new LiheapErrorPredictionService();
+L91: export interface LiheapPurePredictionInput {
+L96: export function evaluateLiheapPurePrediction(input: LiheapPurePredictionInput) {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/medicaidErrorPrediction.service.ts [source, 393 lines]
+L27: type ErrorDirection,
+L68: export interface MedicaidErrorPredictionResult {
+L91: function defaultResult(): MedicaidErrorPredictionResult {
+L108: export interface MedicaidPurePredictionInput {
+L115: export interface MedicaidPurePredictionOutput {
+L122: export class MedicaidErrorPredictionService {
+L359: export const medicaidErrorPredictionService =
+L362: export function evaluateMedicaidPurePrediction(
+LIMIT L71: predictionStatus: 'available' | 'unavailable';
+LIMIT L95: predictionStatus: 'unavailable',
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/medicaidPermElements.ts [source, 42 lines]
+L25: export const MEDICAID_PERM_ELEMENT_CODES = [
+L38: export type MedicaidPermCode = (typeof MEDICAID_PERM_ELEMENT_CODES)[number];
+L40: export function isMedicaidPermCode(code: string): code is MedicaidPermCode {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/ml/aiMonitoring.service.ts [source, 120 lines]
+L4: export async function getQueryAnalytics(thirtyDaysAgo: Date) {
+L47: export async function getSystemHealth(thirtyDaysAgo: Date) {
+L81: export async function getResponseQuality(thirtyDaysAgo: Date) {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/ml/analyticsSnapshot.service.ts [source, 704 lines]
+L41: export interface CejstTract {
+L49: export interface BenefitDesertTract {
+L60: export interface BenefitDesertReport {
+L77: function parseCsvLine(line: string): string[] {
+L112: function parseCejstCsv(): Map<string, CejstTract> {
+L226: function stateNameToAbbr(fullName: string): string {
+L239: export async function getBenefitDesertMetrics(
+L362: function jurisdictionFilter(codes: string[] | undefined) {
+L373: function jurisdictionSqlFilter(codes: string[] | undefined) {
+L382: class AnalyticsSnapshotService {
+L598: export const analyticsSnapshotService = new AnalyticsSnapshotService();
+L600: export async function getProgramDistribution(
+L618: export async function getErrorAnalysis(thirtyDaysAgo: Date) {
+L656: export async function getStaffPerformance(
+L690: export async function getProcessingBottlenecks(
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/ml/churnTracking.service.ts [source, 829 lines]
+L30: interface ChurnContext {
+L35: interface ChurnMetrics {
+L48: interface SurgeCapacity {
+L60: interface PeerLearningMetric {
+L69: interface EntityMatch {
+L77: interface ChurnConfig {
+L85: interface ResolvedChurnContext {
+L91: class ChurnTrackingService {
+L829: export const churnTrackingService = new ChurnTrackingService();
+LIMIT L678: * Falls back to hardcoded priors if fewer than 50 labeled samples.
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/ml/proactiveProfiling.service.ts [source, 842 lines]
+L42: type ProgramCode = (typeof PROGRAMS_TO_CHECK)[number];
+L44: interface EitcProfileTaxFacts {
+L60: interface ProfilingBatchResult {
+L98: class ProfilingService {
+L842: export const profilingService = new ProfilingService();
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/ml/riskLogic.service.ts [source, 451 lines]
+L21: type FNS310RiskFlag,
+L28: interface RiskProfile {
+L39: export interface CaseRiskData {
+L68: export function calculateRiskFactors(caseData: CaseRiskData): string[] {
+L101: export function calculateComprehensiveRisk(caseData: CaseRiskData): {
+L122: export async function calculateCaseRisk(caseId: number): Promise<RiskProfile> {
+L170: export interface ProgrammaticErrorRiskResult {
+L189: class ProgrammaticErrorRiskScorer {
+L315: export const programmaticErrorRiskScorer = new ProgrammaticErrorRiskScorer();
+L332: interface RiskFactor {
+L355: export async function explainRiskScore(caseId: number): Promise<{
+L386: description: 'Verified income disagrees with self-report by >10%.',
+L398: description: 'Case is active but no procedural notices have been sent.',
+L411: description: 'Processing delays detected (>10 days).',
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/mlPipeline.service.ts [source, 338 lines]
+L20: export class MlPipelineService {
+L338: export const mlPipelineService = new MlPipelineService();
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/modelIdentityRegistry.behavior.test.ts [test, 107 lines]
+L15: test('SNAP model digest covers source data and every runtime producer/evaluator', () => {
+L72: test(`${programCode} requires exact local executable authority`, () => {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/modelIdentityRegistry.ts [source, 76 lines]
+L11: export interface IeeModelIdentity {
+L21: export const IEE_QC_MODEL_IDENTITIES: Readonly<Record<string, IeeModelIdentity>> = {
+L74: export function getIeeModelIdentity(programCode: string): IeeModelIdentity | undefined {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/modelPromotion.gates.test.ts [test, 52 lines]
+L15: test('model promotion requires all governance gates', () => {
+L22: test('training and review by the same person is rejected', () => {
+L31: test('unknown fairness or drift evidence blocks promotion', () => {
+L45: test('missing or failed accuracy cannot be promoted', () => {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/modelPromotion.gates.ts [source, 57 lines]
+L1: export interface ModelPromotionGateInput {
+L18: export interface ModelPromotionGateResult {
+L23: export function evaluateModelPromotionGates(
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/monitoredModels.config.ts [source, 321 lines]
+L31: export type MetricProvenance = 'prior' | 'empirical';
+L33: interface MonitoredModel {
+L58: export const MONITORED_MODELS: ReadonlyArray<MonitoredModel> = [
+L253: export async function getMonitoredModels(
+LIMIT L274: // DB unavailable (e.g. cold-start race, test environment without DB).
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/outcomeLabeler.service.ts [source, 252 lines]
+L48: interface PgExecuteResult {
+L52: interface OutcomeLabelingResult {
+L69: async function labelDisenrollmentOutcomes(): Promise<{
+L141: async function labelRecidivismOutcomes(): Promise<{
+L218: export async function runOutcomeLabeler(): Promise<OutcomeLabelingResult> {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/phlCityErrorPrediction.service.ts [source, 89 lines]
+L35: type QcPredictionResult,
+L60: export function evaluatePhlCityParity(input: import('./ssiErrorPrediction.service').ThinWrapperParityInput) {
+L70: class PhlCityErrorPredictionService {
+L88: export const phlCityErrorPredictionService =
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/predictiveAnalytics.safety.test.ts [test, 16 lines]
+L8: test('a missing prediction never becomes low risk', () => {
+L13: test('only a real numeric model score can produce low risk', () => {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/predictiveAnalytics.service.ts [source, 178 lines]
+L25: export type RiskBand = 'low' | 'medium' | 'high' | 'critical' | 'unknown';
+L26: export type PredictionStatus = 'available' | 'partial' | 'unavailable';
+L28: export interface PredictiveAnalyticsResult {
+L57: export function scoreToRiskBand(score: number): RiskBand {
+L64: export function deriveOverallBand(
+L87: export async function getPredictiveProfile(
+L176: export const predictiveAnalyticsService = {
+LIMIT L26: export type PredictionStatus = 'available' | 'partial' | 'unavailable';
+LIMIT L34: status: 'available' | 'unavailable';
+LIMIT L40: status: 'available' | 'unavailable';
+LIMIT L46: status: 'available' | 'unavailable';
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/predictiveCorrection.failClosed.test.ts [test, 359 lines]
+L21: test('unsupported programs fail closed without invoking SNAP', async () => {
+L34: test('integrated dispatch cannot relabel an unavailable program prediction as available', () => {
+L46: test('integrated dispatch binds the requested model to stored case identity', () => {
+L98: test('missing and unsupported jurisdictions fail closed before model access', async () => {
+L116: test('risk extraction failure cannot silently synchronize a low-risk queue entry', () => {
+L125: test('supported zero-dollar results are represented as available, not unavailable', () => {
+L136: test('unavailable predictions cannot generate nudges or success audits', () => {
+L149: test('direct consumers preserve unavailable risk evidence for portal and nudges', () => {
+L165: test('no-touch automation cannot treat missing risk evidence as low risk', () => {
+L178: test('unified risk scans fail closed when case or jurisdiction evidence is absent', () => {
+L190: test('risk evidence validator accepts complete case evidence only', () => {
+L234: test('PQA assessment response preserves available zero versus manual review', () => {
+L256: test('scanAndScore exercises the runtime evidence gate and case authority', async () => {
+L334: test('ML endpoint requires explicit program and jurisdiction', () => {
+L342: test('0.65 internal heuristic never blocks and has no federal PER authority', () => {
+LIMIT L21: test('unsupported programs fail closed without invoking SNAP', async () => {
+LIMIT L28: assert.equal(result.predictionStatus, 'unavailable');
+LIMIT L29: assert.equal(result.unavailableReason, 'UNSUPPORTED_PROGRAM');
+LIMIT L31: assert.equal(result.modelState, 'UNAVAILABLE');
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/qcAccuracyReport.service.ts [source, 177 lines]
+L30: export type AccuracyReportProgram = 'SNAP' | 'TANF' | 'MEDICAID';
+L32: export interface QcAccuracyReport {
+L64: function roundCents(value: number | null | undefined): number | null {
+L69: function toRate(numerator: number, denominator: number): number | null {
+L74: export async function computeAccuracyReport(
+L84: type AggRow = {
+L177: export const qcAccuracyReportService = {computeAccuracyReport};
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/qcModelConfig.service.ts [source, 304 lines]
+L34: export interface QcModelConfig {
+L90: export interface ProgramQcConfig {
+L98: export interface ProgramQcDefaults {
+L105: class QcModelConfigService {
+L304: export const qcModelConfigService = new QcModelConfigService();
+LIMIT L55: * run against 20 synthetic closed cases per program (Task #5657, 2026-05-27).
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/qcOutcomeLabeler.service.ts [source, 403 lines]
+L38: export interface WritePerOutcomeParams {
+L47: export interface RetrainingResult {
+L95: class QcOutcomeLabelerService {
+L255: export const qcOutcomeLabelerService = new QcOutcomeLabelerService();
+L285: export async function retrainModel(
+L292: type SampleRow = {
+L390: export async function alertOutOfWindowRows(
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/qcPredictionBase.ts [source, 290 lines]
+L26: type ProgramQcDefaults,
+L32: type ErrorDirection,
+L41: export interface QcPredictionResult {
+L66: export interface ProgramBaseAmounts {
+L73: export type InteractionFn = (
+L78: export interface RunProgramPredictionParams {
+L99: export async function runProgramPrediction(
+L232: export function computeWeightedComposite(
+L244: export function computeRiskBand(
+L253: export function computeErrorAmount(
+L267: export function computeConfidence(
+L275: function buildDefault(params: RunProgramPredictionParams): QcPredictionResult {
+LIMIT L44: predictionStatus: 'available' | 'unavailable';
+LIMIT L279: predictionStatus: 'unavailable',
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/qcThresholds.loader.ts [source, 212 lines]
+L35: type PolicyAsOf,
+L47: export async function getSnapGrossIncomeLimitCents(
+L62: export async function getSnapResourceLimitCents(
+L72: export async function getSsiResourceLimitCents(
+L83: export async function getSsiFbrCents(
+L94: export async function getTanfStateMaxCents(
+L111: export type QcAnomalyProgram = 'snap' | 'tanf' | 'medicaid' | 'chip' | 'vita';
+L113: interface AnomalyRow {
+L118: async function fetchAnomalyRow(
+L141: export async function getQcAnomalyThresholdCents(
+L178: export async function getQcAnomalyThresholdPct(
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/qcThresholds.policy-parameters.test.ts [test, 73 lines]
+L20: test('SSI QC values resolve their federal source without unrelated program reads', async () => {
+L31: test('QC cannot replace an uncovered SSI period with a current amount', async () => {
+L38: test('TANF QC reads the actual household size rather than clamping it to eight', async () => {
+L54: test('TANF QC preserves a recorded zero and propagates missing policy', async () => {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/qcWeightCalibration.service.ts [source, 361 lines]
+L45: export interface ProgramCalibrationMeta {
+L53: export const PROGRAM_CALIBRATION_REGISTRY: ProgramCalibrationMeta[] = [
+L167: export interface CalibrationResult {
+L192: export async function calibrateProgram(
+L204: type CalibrationRow = {
+L210: interface CalibrationQueryResult {
+L334: export async function calibrateAllPrograms(): Promise<CalibrationResult[]> {
+L358: export const qcWeightCalibrationService = {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/schema/ai.schema.ts [source, 215 lines]
+L30: export const hitlReviewQueue = pgTable(
+L71: export const transactionLogs = pgTable(
+L118: export const hitlOverrideLogs = pgTable('hitl_override_logs', {
+L138: export const hitlReviewQueueRelations = relations(
+L152: export type HitlReviewItem = typeof hitlReviewQueue.$inferSelect;
+L154: export type InsertHitlReviewItem = typeof hitlReviewQueue.$inferInsert;
+L157: export type TransactionLog = typeof transactionLogs.$inferSelect;
+L159: export type InsertTransactionLog = typeof transactionLogs.$inferInsert;
+L165: export const hybridGatewayAuditLogs = pgTable(
+L212: export type HybridGatewayAuditLog = typeof hybridGatewayAuditLogs.$inferSelect;
+L214: export type InsertHybridGatewayAuditLog =
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/schema/eligibilityEngineEvaluation.schema.ts [source, 634 lines]
+L30: export const aiveTestCases = pgTable('aive_test_cases', {
+L52: export type AIVETestCase = typeof aiveTestCases.$inferSelect;
+L53: export type InsertAIVETestCase = typeof aiveTestCases.$inferInsert;
+L56: export type MAIVETestCase = AIVETestCase;
+L58: export type InsertMAIVETestCase = InsertAIVETestCase;
+L63: export const aiveTestRuns = pgTable('aive_test_runs', {
+L80: export type AIVETestRun = typeof aiveTestRuns.$inferSelect;
+L81: export type InsertAIVETestRun = typeof aiveTestRuns.$inferInsert;
+L84: export type MAIVETestRun = AIVETestRun;
+L86: export type InsertMAIVETestRun = InsertAIVETestRun;
+L91: export const aiveEvaluations = pgTable('aive_evaluations', {
+L122: export type AIVEEvaluation = typeof aiveEvaluations.$inferSelect;
+L123: export type InsertAIVEEvaluation = typeof aiveEvaluations.$inferInsert;
+L126: export type MAIVEEvaluation = AIVEEvaluation;
+L128: export type InsertMAIVEEvaluation = InsertAIVEEvaluation;
+L134: export const eeSyntheticCases = pgTable(
+L168: export type EeSyntheticCase = typeof eeSyntheticCases.$inferSelect;
+L170: export type InsertEeSyntheticCase = typeof eeSyntheticCases.$inferInsert;
+L172: export const eeSyntheticAbawd = pgTable(
+L213: export type EeSyntheticAbawd = typeof eeSyntheticAbawd.$inferSelect;
+L215: export type InsertEeSyntheticAbawd = typeof eeSyntheticAbawd.$inferInsert;
+L221: export const eeDatasets = pgTable('ee_datasets', {
+L242: export type EeDataset = typeof eeDatasets.$inferSelect;
+L244: export type InsertEeDataset = typeof eeDatasets.$inferInsert;
+L246: export const eeDatasetFiles = pgTable('ee_dataset_files', {
+L261: export type EeDatasetFile = typeof eeDatasetFiles.$inferSelect;
+L263: export type InsertEeDatasetFile = typeof eeDatasetFiles.$inferInsert;
+L265: export const eeClients = pgTable(
+L315: export type EeClient = typeof eeClients.$inferSelect;
+L317: export type InsertEeClient = typeof eeClients.$inferInsert;
+L323: export const crossEnrollmentOpportunities = pgTable(
+L354: export type CrossEnrollmentOpportunity =
+L357: export type InsertCrossEnrollmentOpportunity =
+L360: export const crossEnrollmentAuditEvents = pgTable(
+L387: export type CrossEnrollmentAuditEvent =
+LIMIT L131: // EE SYNTHETIC DATA TABLES (live: eeSyntheticCases, eeSyntheticAbawd)
+LIMIT L134: export const eeSyntheticCases = pgTable(
+LIMIT L135: 'ee_synthetic_cases',
+LIMIT L164: uniqueIndex('ee_synthetic_cases_case_number_key').on(table.caseNumber),
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/schema/mlPlatform.schema.ts [source, 429 lines]
+L17: export const predictionHistory = pgTable(
+L62: export type PredictionHistory = typeof predictionHistory.$inferSelect;
+L64: export type InsertPredictionHistory = typeof predictionHistory.$inferInsert;
+L72: export const qcGatewaySubmissions = pgTable(
+L94: export type QcGatewaySubmission = typeof qcGatewaySubmissions.$inferSelect;
+L95: export type InsertQcGatewaySubmission =
+L98: export const mlModels = pgTable('ml_models', {
+L112: export type MlModel = typeof mlModels.$inferSelect;
+L114: export type InsertMlModel = typeof mlModels.$inferInsert;
+L116: export const analyticsAggregations = pgTable('analytics_aggregations', {
+L138: export type AnalyticsAggregation = typeof analyticsAggregations.$inferSelect;
+L140: export type InsertAnalyticsAggregation =
+L149: export const predictiveProfiles = pgTable('predictive_profiles', {
+L170: export type PredictiveProfile = typeof predictiveProfiles.$inferSelect;
+L171: export type InsertPredictiveProfile = typeof predictiveProfiles.$inferInsert;
+L184: export const aiFairnessReports = pgTable(
+L216: export type AiFairnessReport = typeof aiFairnessReports.$inferSelect;
+L217: export type InsertAiFairnessReport = typeof aiFairnessReports.$inferInsert;
+L230: export const churnRetrainingHistory = pgTable(
+L278: export type ChurnRetrainingHistory = typeof churnRetrainingHistory.$inferSelect;
+L279: export type InsertChurnRetrainingHistory =
+L295: export const snapDriftOutcomeChecks = pgTable(
+L322: export type SnapDriftOutcomeCheck = typeof snapDriftOutcomeChecks.$inferSelect;
+L323: export type InsertSnapDriftOutcomeCheck =
+L347: export const qcDriftOutcomeChecks = pgTable(
+L376: export type QcDriftOutcomeCheck = typeof qcDriftOutcomeChecks.$inferSelect;
+L377: export type InsertQcDriftOutcomeCheck =
+L395: export const modelPerformanceMetrics = pgTable(
+L426: export type ModelPerformanceMetric =
+L428: export type InsertModelPerformanceMetric =
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/schema/testPatterns.schema.ts [source, 200 lines]
+L19: export const documentProcessingStatusEnum = jawnIeeSchema.enum(
+L36: export const snapTestOutcomeEnum = jawnIeeSchema.enum('snap_test_outcome', [
+L42: export const multiProgramTestOutcomeEnum = jawnIeeSchema.enum(
+L47: export const multiProgramTypeEnum = jawnIeeSchema.enum('multi_program_type', [
+L61: export const multiProgramTestCases = pgTable(
+L121: export const insertMultiProgramTestCaseSchema = createInsertSchema(
+L124: export const selectMultiProgramTestCaseSchema = createSelectSchema(
+L127: export type MultiProgramTestCase = typeof multiProgramTestCases.$inferSelect;
+L128: export type InsertMultiProgramTestCase =
+L131: export const documentProcessingStates = pgTable(
+L177: export const documentStateMachineConfig = {
+L191: export const insertDocumentProcessingStateSchema = createInsertSchema(
+L194: export const selectDocumentProcessingStateSchema = createSelectSchema(
+L197: export type DocumentProcessingState =
+L199: export type InsertDocumentProcessingState =
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/sebtErrorPrediction.service.ts [source, 84 lines]
+L34: type QcPredictionResult,
+L58: export function evaluateSebtParity(input: import('./ssiErrorPrediction.service').ThinWrapperParityInput) {
+L68: class SebtErrorPredictionService {
+L84: export const sebtErrorPredictionService = new SebtErrorPredictionService();
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/section8ErrorPrediction.service.ts [source, 109 lines]
+L34: type QcPredictionResult,
+L35: type InteractionFn,
+L78: export function evaluateSection8Parity(input: import('./ssiErrorPrediction.service').ThinWrapperParityInput) {
+L88: class Section8ErrorPredictionService {
+L108: export const section8ErrorPredictionService =
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/snapErrorPrediction.service.ts [source, 2215 lines]
+L25: type ErrorDirection,
+L38: export const SUPPORTED_SNAP_JURISDICTIONS = new Set(
+L42: type GovernedModelRow = {
+L48: type ProgramPredictionAvailability = {
+L52: export function isAvailableProgramPrediction(
+L58: function canonicalProgram(program: string): string {
+L66: export function caseIdentityMatchesRequestedModel(
+L86: export function isGovernedModelFor(
+L113: export function specRiskWeight(elementCode: string): number {
+L120: export interface SnapPurePredictionInput {
+L125: export function evaluateSnapPurePrediction(input: SnapPurePredictionInput) {
+L172: export interface SnapErrorGateConfig {
+L309: export const DEFAULT_SNAP_ERROR_GATE_CONFIG: SnapErrorGateConfig = {
+L442: export interface SnapErrorPredictionResult {
+L515: class SnapErrorPredictionService {
+L2215: export const snapErrorPredictionService = new SnapErrorPredictionService();
+LIMIT L49: predictionStatus?: 'available' | 'unavailable';
+LIMIT L127: if (tree.predictionStatus === 'unavailable') {
+LIMIT L129: predictionStatus: 'unavailable' as const,
+LIMIT L444: unavailableReason?: string;
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/snapQcEligibilitySignal.test.ts [test, 50 lines]
+L4: describe('SNAP QC source-tree eligibility boundary', () => {
+L5: it('never treats the attended source-tree advisory as an eligibility probability', () => {
+L16: it('does not invent a probability when only a risk band is available', () => {
+L24: it('rejects legacy, unavailable, or invalid numeric outputs', () => {
+LIMIT L24: it('rejects legacy, unavailable, or invalid numeric outputs', () => {
+LIMIT L33: predictionStatus: 'unavailable',
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/snapQcEligibilitySignal.ts [source, 17 lines]
+L6: export interface SnapQcPredictionSignal {
+L13: export function getSnapQcEligibilityProbability(
+LIMIT L7: predictionStatus: 'available' | 'unavailable';
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/snapQcFeatureVector.ts [source, 473 lines]
+L38: export type SnapQcUnitMode = 'dollar_per_person';
+L40: export interface SnapQcStateConfig {
+L119: export const SNAP_QC_STATE_CONFIGS: Record<string, SnapQcStateConfig> =
+L133: export interface SnapQcFeatureVector {
+L213: interface CaseRow {
+L222: interface CountRow {
+L226: function safeNum(v: unknown, fallback = 0): number {
+L246: export async function buildSnapQcFeatureVector(
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/snapQcIncomeFeatures.test.ts [test, 27 lines]
+L5: test('SNAP monetary features use monthly dollars per household member', () => {
+L10: test('SNAP monetary feature conversion rejects invalid amounts and sizes', () => {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/snapQcIncomeFeatures.ts [source, 19 lines]
+L8: export function monthlyDollarsPerHouseholdMember(
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/snapQcTrees.ts [source, 68 lines]
+L11: export type SnapQcTreeResult = SnapQcEvaluation;
+L13: export const SnapQcTreeResultSchema = z.discriminatedUnion(
+L48: export const SNAP_QC_TREE_REGISTRY = new Map<
+L58: export function traverseSnapQcTree(
+LIMIT L32: predictionStatus: z.literal('unavailable'),
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/ssiErrorPrediction.service.ts [source, 114 lines]
+L32: type QcPredictionResult,
+L33: type InteractionFn,
+L71: export interface ThinWrapperParityInput {
+L76: export function evaluateSsiParity(input: ThinWrapperParityInput) {
+L93: class SsiErrorPredictionService {
+L114: export const ssiErrorPredictionService = new SsiErrorPredictionService();
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/tanfErrorPrediction.service.ts [source, 367 lines]
+L27: type ErrorDirection,
+L51: export interface TanfErrorPredictionResult {
+L74: function defaultResult(): TanfErrorPredictionResult {
+L91: export interface TanfPurePredictionInput {
+L98: export interface TanfPurePredictionOutput {
+L105: export class TanfErrorPredictionService {
+L334: export const tanfErrorPredictionService = new TanfErrorPredictionService();
+L336: export function evaluateTanfPurePrediction(
+LIMIT L54: predictionStatus: 'available' | 'unavailable';
+LIMIT L78: predictionStatus: 'unavailable',
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/thinWrapperParity.evaluator.test.ts [test, 52 lines]
+L35: test('IEE thin-wrapper parity evaluators execute finite model outputs', () => {
+L45: test('IEE model-specific pure interactions are applied', () => {
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/vitaErrorPrediction.service.ts [source, 298 lines]
+L30: type ErrorDirection,
+L59: export interface VitaErrorPredictionResult {
+L82: function defaultResult(): VitaErrorPredictionResult {
+L99: export interface VitaPurePredictionInput {
+L105: export interface VitaPurePredictionOutput {
+L112: export class VitaErrorPredictionService {
+L268: export const vitaErrorPredictionService = new VitaErrorPredictionService();
+L270: export function evaluateVitaPurePrediction(
+LIMIT L62: predictionStatus: 'available' | 'unavailable';
+LIMIT L86: predictionStatus: 'unavailable',
+
+FILE artifacts/jawn-iee/source/quality-control/prediction/wicErrorPrediction.service.ts [source, 94 lines]
+L34: type QcPredictionResult,
+L59: class WicErrorPredictionService {
+L75: export const wicErrorPredictionService = new WicErrorPredictionService();
+L77: export interface WicPurePredictionInput {
+L82: export function evaluateWicPurePrediction(input: WicPurePredictionInput) {
+
+FILE artifacts/jawn-iee/source/quality-control/qc-capability.manifest.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/quality-control/qcCapabilityEvidence.test.ts [test, 32 lines]
+L8: test('IEE QC behavior contract exposes the complete local catalog', () => {
+L26: test('IEE pure QC contracts are deterministic and fail closed', () => {
+LIMIT L26: test('IEE pure QC contracts are deterministic and fail closed', () => {
+
+FILE artifacts/jawn-iee/source/quality-control/qcCapabilityParityOutcomes.test.ts [test, 23 lines]
+L9: test('IEE executes equivalent deterministic QC capability operations', () => {
+L21: test('IEE does not claim non-equivalent capabilities as parity-covered', () => {
+
+FILE artifacts/jawn-iee/source/quality-control/qcCapabilityParityOutcomes.ts [source, 91 lines]
+L5: type CaseFeatureVector,
+L8: export const coveredQcCapabilityIdentities = [
+L14: export const omittedQcCapabilityIdentities = [
+L78: export function runQcCapabilityParityOutcomes() {
+
+FILE artifacts/jawn-iee/source/quality-control/qcModelParityOutcomes.test.ts [test, 24 lines]
+L13: function assertFinite(value: unknown): void {
+L19: test('IEE runs every model identity through a normalized pure evaluator', () => {
+
+FILE artifacts/jawn-iee/source/quality-control/qcModelParityOutcomes.ts [source, 90 lines]
+L15: export const QC_MODEL_FIXTURE_ID = 'qc-model-pure-v1';
+L42: function assertFinite(value: unknown, path = 'result'): void {
+L52: export function runQcModelParityFixture(fixtureId = QC_MODEL_FIXTURE_ID) {
+
+FILE artifacts/jawn-iee/source/quality-control/qcParityFixtures.ts [source, 18 lines]
+L4: export function runQcParityFixture(fixtureId: string) {
+
+FILE artifacts/jawn-iee/source/quality-control/review/qcReportSerializer.ts [source, 150 lines]
+L81: export function serializeFns810ToCsv(report: Fns810Report): string {
+L123: export function serializeFns811ToCsv(records: Fns811CaseRecord[]): string {
+
+FILE artifacts/jawn-iee/source/quality-control/review/qcStatisticalReport.service.ts [source, 557 lines]
+L46: export interface Fns810Report {
+L77: export interface Fns811CaseRecord {
+L120: export interface Fns810Params {
+L127: export interface Fns811Params {
+L147: function decimalToCents(value: unknown): number {
+L161: function toInt(value: unknown, fallback = 0): number {
+L167: function deriveErrorCause(errorElementCode: string | null): string {
+L213: export async function generateFns810(
+L425: export async function generateFns811(
+
+FILE artifacts/jawn-iee/source/quality-control/review/roleProgramAccess.service.ts [source, 1261 lines]
+L24: export interface ProgramAccess {
+L33: export interface RoleProgramMapping {
+L60: description: 'View own SNAP application status and benefits',
+L68: description: 'View own TANF application status and benefits',
+L76: description: 'View own Medicaid application status and coverage',
+L93: description: 'View own tax return status through VITA',
+L122: description: 'Screen clients for TANF eligibility, provide referrals',
+L130: description: 'Assist with Medicaid applications and renewals',
+L138: description: 'Assist with energy assistance applications',
+L146: description: 'Screen for tax credits, refer to VITA sites',
+L184: description: 'Process Medicaid applications with HIPAA compliance',
+L201: description: 'View SSI status for categorical eligibility verification',
+L225: description: 'Review SNAP cases for accuracy, conduct QC sampling',
+L233: description: 'Review TANF cases for work participation accuracy',
+L241: description: 'Review Medicaid cases for eligibility accuracy',
+L270: description: 'Approve SNAP decisions, supervise worker caseloads',
+L278: description: 'Approve TANF sanctions and good cause determinations',
+L286: description: 'Approve Medicaid complex cases and appeals',
+L303: description: 'Approve tax return submissions as certified reviewer',
+L323: description: 'Configure SNAP policies, manage FNS state options',
+L331: description: 'Configure TANF policies and work requirements',
+L339: description: 'Configure Medicaid eligibility groups and policies',
+L356: description: 'Manage VITA site configurations and volunteer access',
+L364: description: 'View SSI state supplement configurations',
+L384: description: 'Full SNAP system administration across all tenants',
+L392: description: 'Full TANF system administration across all tenants',
+L400: description: 'Full Medicaid system administration with HIPAA oversight',
+L417: description: 'Full SSI integration administration',
+L425: description: 'Full VITA system administration with FTI compliance',
+L532: description: 'Assist with energy assistance applications and referrals',
+L1109: class RoleProgramAccessService {
+L1261: export const roleProgramAccessService = new RoleProgramAccessService();
+
+FILE artifacts/jawn-iee/source/quality-control/schema/improperPaymentRates.schema.ts [source, 133 lines]
+L35: export const improperPaymentRates = pgTable(
+L95: export const improperPaymentStateBreakdowns = pgTable(
+
+FILE artifacts/jawn-iee/source/quality-control/schema/qcAnomalyThresholds.schema.ts [source, 70 lines]
+L34: export const qcAnomalyThresholds = pgTable(

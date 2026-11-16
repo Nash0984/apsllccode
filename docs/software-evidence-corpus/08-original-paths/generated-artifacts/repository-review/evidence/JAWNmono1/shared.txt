@@ -1,0 +1,674 @@
+FILE shared/INDEX.md [documentation, 112 lines]
+L1: # `shared/` — Shared Types, Schema, and Constants
+L9: ## Subdirectories
+L23: ## Top-level files
+L39: ## `schema/`
+L48: ## `models/`
+L56: ## `config/`
+L66: ## `constants/`
+L78: ## `interfaces/`
+L95: ## `types/`
+L108: ## `competitiveIntelligence/`
+
+FILE shared/README.md [documentation, 1 lines]
+L1: This document has moved. See [docs/reference/SHARED_UTILITIES.md](../docs/reference/SHARED_UTILITIES.md) for the canonical version.
+
+FILE shared/apiEndpoints.ts [source, 316 lines]
+L2: export interface APIEndpoint {
+L22: export const API_CATEGORIES = [
+L40: export type APICategory = (typeof API_CATEGORIES)[number];
+L42: export const API_ENDPOINTS: APIEndpoint[] = [
+L45: path: '/api/auth/user',
+L47: description: 'Get current authenticated user',
+L56: path: '/api/auth/login',
+L58: description: 'Authenticate user credentials',
+L66: path: '/api/auth/logout',
+L68: description: 'End user session',
+L75: path: '/api/cases',
+L77: description: 'List all cases for the current user/organization',
+L90: path: '/api/cases/:id',
+L92: description: 'Get case details by ID',
+L100: path: '/api/cases',
+L102: description: 'Create a new case',
+L110: path: '/api/documents',
+L112: description: 'List all documents',
+L119: path: '/api/documents/upload',
+L121: description: 'Upload a document for AI processing',
+L128: path: '/api/eligibility/check',
+L130: description: 'Run eligibility check using neuro-symbolic hybrid gateway',
+L138: path: '/api/households',
+L140: description: 'List households',
+L147: path: '/api/households/:id',
+L149: description: 'Get household details',
+L156: path: '/api/navigator/clients',
+L158: description: 'List navigator clients',
+L166: path: '/api/navigator/organizations',
+L168: description: 'List navigator organizations',
+L175: path: '/api/qc/reviews',
+L177: description: 'List QC reviews',
+L185: path: '/api/qc/reviews',
+L187: description: 'Create a new QC review',
+L195: path: '/api/risk/assess',
+
+FILE shared/auth/rbac.ts [source, 50 lines]
+L34: type UserRole,
+
+FILE shared/citations/citationResolver.ts [source, 1055 lines]
+L23: export type CitationSourceType = 'federal' | 'state' | 'local';
+L28: export interface JurisdictionCitation {
+L39: export interface ResolvedCitation {
+L151: export const PROGRAM_JURISDICTION_CITATIONS: Record<
+L927: export const FEDERAL_FLOOR_CITATIONS_FOR_SEED: Record<
+L941: function getFederalFallback(programCode: string, _jurisdictionCode: string): ResolvedCitation {
+L972: export function resolveCitation(programCode: string, jurisdictionCode: string): ResolvedCitation {
+L1007: export function resolveAllCitations(
+L1033: export function hasJurisdictionCitation(programCode: string, jurisdictionCode: string): boolean {
+L1046: export function getRegisteredProgramCodes(): string[] {
+L1053: export function getRegisteredJurisdictions(programCode: string): string[] {
+LIMIT L939: * federal-law placeholder when the program code is not in FEDERAL_FLOOR_CITATIONS.
+
+FILE shared/citations/schema.ts [source, 109 lines]
+L29: export const programJurisdictionCitations = pgTable(
+L92: export type ProgramJurisdictionCitation = typeof programJurisdictionCitations.$inferSelect;
+L93: export type InsertProgramJurisdictionCitation = typeof programJurisdictionCitations.$inferInsert;
+L95: export const insertProgramJurisdictionCitationSchema = createInsertSchema(
+L107: export const selectProgramJurisdictionCitationSchema = createSelectSchema(
+
+FILE shared/competitiveIntelligence/assessments.ts [source, 2060 lines]
+L16: export const LAST_FULL_REVIEW = '2026-06-14';
+L22: export const JURISDICTION_COUNT = 47;
+L23: export const STATE_ADAPTER_COUNT = 20;
+L24: export const BENEFIT_PROGRAM_COUNT = 35;
+L26: export const SCHEMA_VERSION = '1.1.0';
+L28: export type AudienceKey =
+L36: type KanoClass = 'basic' | 'performance' | 'delighter';
+L37: type ScoreValue = 'full' | 'partial' | 'none';
+L38: type RefreshMode = 'manual' | 'refreshable';
+L39: type IpModel =
+L46: interface CompetitorProfile {
+L60: export interface ScoringDimension {
+L80: interface JawnModule {
+L91: interface AdjacentMarket {
+L104: export const COMPETITORS: CompetitorProfile[] = [
+L359: export const DIMENSIONS: ScoringDimension[] = [
+L365: label: 'Formal Verification (Z3 SMT Solver)',
+L401: label: 'Rules-as-Code (Open, DB-First)',
+L437: label: 'DB-First Fail-Closed Policy Engine (ADR-010)',
+L467: label: 'Multi-Program Single Engine (12 programs)',
+L500: label: 'OBBBA Work Requirements Compliance (enacted July 2025)',
+L533: label: 'Pro-Applicant Denial Prevention Gate',
+L564: label: 'Full Case FSM (Change Reporting, Claims, Certif. Docket)',
+L593: label: 'Fair Hearing & Appeals (7 CFR 273.15 / APA §554)',
+L622: label: 'CI-Certified Role Readiness (check:lifecycle-smoke)',
+L653: label: 'FNS Quality Control (FNS 310 — 48 elements)',
+L682: label: 'MITA Maturity / MES Certification Readiness',
+L711: label: 'Statutory Citation Coverage (100%)',
+L742: label: 'Health Interoperability (FHIR R4, X12 270/271, T-MSIS)',
+L776: label: 'State E&E Legacy Adapter Library (20 adapters)',
+L810: label: 'Developer & Partner API Ecosystem (218+ endpoints)',
+L839: label: 'EBT Fintech Partnership (Propel)',
+L870: label: 'VITA / MeF Pipeline (Form 8879, Form 1040, MFJ)',
+L901: label: 'State EITC + Combined Federal/State EITC Banner',
+L932: label: 'WebAuthn/FIDO2 AAL3 for Privileged Roles',
+LIMIT L410: 'engine/policy/ — RAC Draft/Approve lifecycle (commitRacDraft()), formal_rules DB table, policy engine OAuth with 29-day cache. DB-first fail-closed per ADR-010. Beeck Center DBN (Dec 2025): "neither 
+LIMIT L434: id: 'a3-db-first-fail-closed',
+LIMIT L437: label: 'DB-First Fail-Closed Policy Engine (ADR-010)',
+LIMIT L442: 'Full = ALL policy parameters read from DB at runtime; throws DATABASE_UNAVAILABLE on connectivity failure (case routes to manual review — never serves stale amounts). Partial = some params from DB, s
+
+FILE shared/config/eitcduediligence.ts [source, 250 lines]
+L22: export const PENALTY_PER_FAILURE_TY2025 = 650;
+L24: export interface Requirement {
+L34: export interface Form8867Question {
+L40: export interface Form8867Part {
+L46: export interface SafeHarborItem {
+L56: export const REQUIREMENTS: Requirement[] = [
+L59: title: 'Complete and Submit Form 8867',
+L70: title: 'Compute the Credit and Complete Required Worksheets',
+L81: title: 'Knowledge Requirement — Ask Adequate Questions',
+L93: title: 'Retain Records for 3 Years',
+L105: export const FORM_8867_PARTS: Form8867Part[] = [
+L108: title: 'All Taxpayers',
+L126: title: 'EITC-Specific Questions',
+L167: title: 'CTC / ACTC / ODC and AOTC Questions',
+L185: title: 'Head of Household Questions',
+L197: title: 'OBBBA Qualifying Certificate (New — TY2025)',
+L209: export const SAFE_HARBOR_ITEMS: SafeHarborItem[] = [
+
+FILE shared/config/eitcfederaltables.ts [source, 444 lines]
+L23: export interface EitcBracketParams {
+L34: export interface StateEitcRow {
+L43: export interface ObbbaChange {
+L55: export const EITC_PARAMS: Record<number, EitcBracketParams> = {
+L63: label: '0 Children',
+L73: label: '1 Child',
+L83: label: '2 Children',
+L93: label: '3+ Children',
+L104: export const EITC_PARAMS_TY2026: Record<number, EitcBracketParams> = {
+L112: label: '0 Children',
+L122: label: '1 Child',
+L132: label: '2 Children',
+L142: label: '3+ Children',
+L147: export const STATE_EITC_DATA: StateEitcRow[] = [
+L408: export const OBBBA_CHANGES: ObbbaChange[] = [
+L410: title: 'CTC Raised to $2,200',
+L417: title: 'EITC Pre-Certification Requirement (New)',
+L424: title: 'EITC Max Credit (3+ Children): $8,050',
+L431: title: 'SNAP ABAWD Work Requirement Age Expanded',
+L438: title: 'Medicaid Work Requirements (States Must Implement by Oct 2026)',
+
+FILE shared/config/index.ts [source, 51 lines]
+L27: export const APP_VERSION = 'v10.0.0' as const;
+L28: export const COMPLIANCE_STANDARD = 'Federal Standard' as const;
+L29: export const BRAND_NAME = 'JAWN' as const;
+L30: export const BRAND_FULL_NAME = 'Joint Access Welfare Network' as const;
+L31: export const CURRENT_FISCAL_YEAR = 'FY2026' as const;
+L32: export const DEFAULT_TAX_YEAR = 2025 as const;
+L33: export const GATEWAY_ENGINE_VERSION = '3.0.0' as const;
+L35: export const PLATFORM_DESCRIPTION =
+L40: export const THESIS_CITATION = {
+L41: title: 'Legally Grounded Explainability in Public-Benefit Decision Systems',
+
+FILE shared/config/programs.ts [source, 439 lines]
+L1: export const SUPPORTED_STATES = [
+L13: export type StateCode = (typeof SUPPORTED_STATES)[number];
+L15: export const SUPPORTED_STATE_NAMES: Record<StateCode, string> = {
+L28: export function getStateName(stateCode: string): string {
+L32: export function isValidState(stateCode: string): stateCode is StateCode {
+L36: export const BENEFIT_PROGRAMS = [
+L50: export type ProgramCode = (typeof BENEFIT_PROGRAMS)[number];
+L52: export const PROGRAM_DISPLAY_NAMES: Record<ProgramCode, string> = {
+L67: export const PROGRAM_SHORT_NAMES: Record<ProgramCode, string> = {
+L82: export function getProgramDisplayName(programCode: string, stateCode?: string): string {
+L89: export const STATE_ENERGY_PROGRAMS: Record<
+L234: export const DEFAULT_ENERGY_PROGRAM = {
+L242: export function getEnergyProgramDisplayName(stateCode: string): string {
+L249: export function getEnergyProgramAcronym(stateCode: string): string {
+L256: export function getEnergyProgramName(stateCode: string): string {
+L260: export const SUPPORTED_PROGRAMS_BY_STATE: Record<StateCode, ProgramCode[]> = {
+L333: export function getSupportedPrograms(stateCode: string): ProgramCode[] {
+L337: export function isProgramSupportedInState(programCode: string, stateCode: string): boolean {
+L342: export const STATE_AGENCY_CONFIG: Record<
+L424: export function getAgencyConfig(stateCode: string) {
+L428: export const STATE_E_AND_E_SYSTEMS: Record<StateCode, { name: string; description: string }> = {
+
+FILE shared/config/qcsidecardemosdatasets.ts [source, 1669 lines]
+L16: export type DemoData = {
+L55: export const DEMO_DATA_PA: DemoData = {
+L132: export const DEMO_DATA_OH: DemoData = {
+L209: export const DEMO_DATA_TX: DemoData = {
+L286: export const DEMO_DATA_NY: DemoData = {
+L363: export const DEMO_DATA_CA: DemoData = {
+L440: export const DEMO_DATA_FL: DemoData = {
+L517: export const DEMO_DATA_IL: DemoData = {
+L594: export const DEMO_DATA_GA: DemoData = {
+L671: export const DEMO_DATA_MD: DemoData = {
+L748: export const DEMO_DATA_NJ: DemoData = {
+L825: export const DEMO_DATA_WA: DemoData = {
+L902: export const DEMO_DATA_MN: DemoData = {
+L979: export const DEMO_DATA_MO: DemoData = {
+L1056: export const DEMO_DATA_NC: DemoData = {
+L1133: export const DEMO_DATA_ME: DemoData = {
+L1210: export const DEMO_DATA_AZ: DemoData = {
+L1287: export const DEMO_DATA_CO: DemoData = {
+L1364: export const DEMO_DATA_VA: DemoData = {
+L1441: export const DEMO_DATA_NM: DemoData = {
+L1518: export const DEMO_DATA_UT: DemoData = {
+L1595: export const DEMO_DATA_ID: DemoData = {
+
+FILE shared/config/regulatory.ts [source, 1018 lines]
+L1: export const FPL_2025_BASE_AMOUNTS = [
+L4: export const FPL_2025_ADDITIONAL_PERSON = 5380;
+L5: export const FPL_CITATION =
+L7: export const FPL_EFFECTIVE_DATE = '2024-01-17' as const;
+L9: export const FPL_CY2025_BASE_AMOUNTS = [
+L12: export const FPL_CY2025_ADDITIONAL_PERSON = 5500;
+L13: export const FPL_CY2025_CITATION =
+L15: export const FPL_CY2025_EFFECTIVE_DATE = '2025-01-31' as const;
+L35: export const FPL_CY2026_BASE_AMOUNTS = [
+L38: export const FPL_CY2026_ADDITIONAL_PERSON = 5680;
+L39: export const FPL_CY2026_CITATION =
+L41: export const FPL_CY2026_EFFECTIVE_DATE = '2026-10-01' as const;
+L43: export type FPLGuidelineYear = 'FY2025' | 'CY2025' | 'CY2026';
+L45: export const ALASKA_FPL_MULTIPLIER = 1.25;
+L46: export const HAWAII_FPL_MULTIPLIER = 1.15;
+L48: export function getFederalPovertyLevel(
+L76: export function getFPLPercentage(
+L86: export const STATUTORY_HIERARCHY_LEVELS = ['federal', 'state', 'local'] as const;
+L87: export type StatutoryLevel = (typeof STATUTORY_HIERARCHY_LEVELS)[number];
+L89: export const INCOME_DISCREPANCY_TOLERANCE_PERCENT = 10;
+L90: export const INCOME_DISCREPANCY_TOLERANCE_ABSOLUTE = 50;
+L91: export const POLICY_ENGINE_VARIANCE_TOLERANCE_PERCENT = 2;
+L93: export const SNAP_CFR_CITATIONS = {
+L130: export const MEDICAID_REASONABLE_COMPAT_THRESHOLD_DEFAULT = 10;
+L138: export const MEDICAID_REASONABLE_COMPAT_CFR = '42 CFR 435.952; 42 CFR 435.945(a)' as const;
+L140: export const MEDICAID_CFR_CITATIONS = {
+L162: export const TANF_CFR_CITATIONS = {
+L181: export const ENERGY_CFR_CITATIONS = {
+L198: export const TAX_IRC_CITATIONS = {
+L204: title: 'Earned Income Tax Credit',
+L209: title: 'Child Tax Credit',
+L214: title: 'American Opportunity Tax Credit',
+L219: title: "Saver's Credit",
+L224: title: 'Premium Tax Credit',
+L229: title: 'Child and Dependent Care Credit',
+
+FILE shared/constants/README.md [documentation, 1 lines]
+L1: This document has moved. See [docs/reference/CONSTANTS.md](../../docs/reference/CONSTANTS.md) for the canonical version.
+
+FILE shared/constants/eeDictionary.ts [source, 277 lines]
+L10: export const EE_FIELD_MAPPING: Record<
+L26: description: 'Primary case identifier',
+L33: description: 'State jurisdiction code',
+L40: description: 'Benefit program type',
+L47: description: 'Date of eligibility determination',
+L54: description: 'E&E system eligibility result',
+L61: description: 'Monthly benefit amount (integer cents)',
+L68: description: 'Reason for denial if ineligible',
+L75: description: 'Total household members',
+L83: description: 'SNAP assistance unit size',
+L90: description: 'Total gross income (integer cents)',
+L98: description: 'Income from employment (integer cents)',
+L106: description: 'Non-employment income (integer cents)',
+L114: description: 'Primary income source type',
+L121: description: 'Payment frequency',
+L128: description: 'Total countable assets (integer cents)',
+L136: description: 'Cash and checking (integer cents)',
+L143: description: 'Standard SNAP deduction (integer cents)',
+L151: description: '20% earned income deduction (integer cents)',
+L159: description: 'Medical expenses over $35 (integer cents)',
+L167: description: 'Dependent care costs (integer cents)',
+L175: description: 'Child support paid (integer cents)',
+L183: description: 'Shelter costs (integer cents)',
+L191: description: 'Whether shelter cap applies',
+L198: description: 'SUA/LUA/TELEPHONE',
+L206: description: 'Immigration status',
+L214: description: 'State residency confirmed',
+L222: description: 'ID verification complete',
+L230: description: 'Work requirements satisfied',
+L238: description: 'Able-bodied adult status',
+L246: description: 'Higher ed enrollment',
+L254: description: 'Disability determination',
+L261: description: 'Household has 60+ or disabled member',
+L268: description: 'Categorical eligibility status',
+L275: description: 'Homeless household indicator',
+
+FILE shared/constants/fnsEtActivityCodes.ts [source, 82 lines]
+L15: export const FNS_ET_ACTIVITY_CODES = {
+L18: label: 'Job Search and Job Search Training',
+L26: label: 'Education',
+L34: label: 'Work Experience',
+L42: label: 'On-the-Job Training',
+L50: label: 'Vocational Training and Job Skills Training',
+L58: label: 'Workfare',
+L66: label: 'Community Service',
+L74: export type FnsEtActivityCode = keyof typeof FNS_ET_ACTIVITY_CODES;
+L76: export const FNS_ET_CODE_LIST: readonly FnsEtActivityCode[] = Object.keys(
+L80: export function isFnsEtActivityCode(code: string): code is FnsEtActivityCode {
+
+FILE shared/constants/jurisdictionPrefixRules.ts [source, 33 lines]
+L12: export interface JurisdictionPrefixRule {
+L23: export const JURISDICTION_PREFIX_RULES: JurisdictionPrefixRule[] = [
+
+FILE shared/constants/languageOptions.ts [source, 89 lines]
+L14: export const BCP47_LANGUAGE_OPTIONS = [
+L32: export type BCP47LanguageCode = (typeof BCP47_LANGUAGE_OPTIONS)[number]['code'];
+L34: export const BCP47_CODE_TO_LABEL: Record<string, string> = Object.fromEntries(
+L48: export const UI_SUPPORTED_LANGUAGES = [
+L62: export type UISupportedLanguage = (typeof UI_SUPPORTED_LANGUAGES)[number];
+L69: export function normaliseToBcp47(value: string): string {
+
+FILE shared/constants/programManual.ts [source, 23 lines]
+L12: export const MANUAL_PROGRAM_SLUGS = [
+L21: export type ManualProgramSlug = (typeof MANUAL_PROGRAM_SLUGS)[number];
+L23: export const VALID_MANUAL_PROGRAMS = new Set<string>(MANUAL_PROGRAM_SLUGS);
+
+FILE shared/featureMetadata.ts [source, 1264 lines]
+L1: export interface Feature {
+L11: export interface FeatureMetadata extends Feature {
+L16: export const FEATURE_CATEGORIES = [
+L38: export type FeatureCategory = (typeof FEATURE_CATEGORIES)[number];
+L40: export const AI_POWERED_FEATURES = [
+L57: export const FEATURE_CATALOG: Feature[] = [
+L61: description: 'Automatically extract information from uploaded documents using Gemini AI',
+L78: description: 'Real-time risk scoring and case prioritization',
+L86: description: 'FNS-compliant QC review workflow with error tracking',
+L94: description: 'Free tax preparation with cross-enrollment benefit screening',
+L102: description: 'Transform statutory language into executable Z3 logic',
+L110: description: 'Staff training tracking and competency assessment',
+L118: description: 'Complete case lifecycle management with audit trails',
+L126: description: 'Quick multi-program eligibility pre-screening',
+L134: description: 'Rapid household eligibility estimate',
+L142: description: 'Comprehensive household data collection and analysis',
+L150: description: 'Detect eligible benefits across programs during intake',
+L158: description: 'Document and identity verification for applicants',
+L166: description: 'AI-guided application intake with auto-population',
+L174: description: 'AI co-pilot for eligibility workers during intake',
+L182: description: '8-step public SNAP application form',
+L190: description: 'Prioritized queue for document verification',
+L198: description: 'Instant SAT/UNSAT document validation',
+L206: description: 'Required documents tracker per program',
+L214: description: 'Public AI-assisted document submission',
+L222: description: 'AI extraction with human verification',
+L230: description: 'Primary eligibility worker workspace',
+L238: description: 'Dense operational view for active caseload',
+L246: description: 'Full case list with search and filters',
+L254: description: 'Cases awaiting action or verification',
+L262: description: 'Cases approaching certification deadlines',
+L270: description: 'Cases with outstanding documentation',
+L278: description: 'Applicant self-service portal',
+L286: description: 'Current benefit status and history for applicants',
+L294: description: 'Full-service applicant portal',
+LIMIT L1247: description: 'Policy impact simulation',
+
+FILE shared/interfaces/aigateway.ts [source, 268 lines]
+L1: export type OperationType =
+L15: export interface ExtractedFact {
+L27: export interface RuleViolation {
+L36: export interface FormalRuleInfo {
+L44: export interface StatutorySourceInfo {
+L51: export interface OntologyTermInfo {
+L58: export interface RulesAsCodeContext {
+L66: export interface SymbolicVerificationResult {
+L80: export interface AuditTrailEntry {
+L91: export interface HybridVerificationResult {
+L125: export interface HouseholdFactsInput {
+L167: export interface EligibilityVerificationInput {
+L175: export interface IncomeVerificationInput {
+L184: export interface ConsistencyCheckInput {
+L197: export interface TaxCreditFactsInput {
+L216: export interface TaxCreditVerificationInput {
+L222: export interface TaxCreditVerificationResult {
+L249: export interface ExplanationResult {
+L255: export interface PolicyQueryResult {
+L261: export interface IAiGateway {
+
+FILE shared/interfaces/audit.ts [source, 89 lines]
+L3: export interface AuditLogOptions {
+L18: export interface AuditLogEntry {
+L29: export interface ErrorLogEntry {
+L43: export interface RequestLogEntry {
+L58: export interface PerformanceLogEntry {
+L67: export interface AuditQuery {
+L77: export interface DateRange {
+L82: export interface IAuditService {
+
+FILE shared/interfaces/auth.ts [source, 39 lines]
+L3: export interface AuthResult {
+L9: export interface RegisterInput {
+L17: export interface LoginInput {
+L22: export interface Session {
+L29: export interface TokenPair {
+L34: export interface IAuthService {
+
+FILE shared/interfaces/eligibility.ts [source, 50 lines]
+L1: export interface BaseEligibilityRequest {
+L8: export interface NeuroSymbolicEligibilityRequest {
+L30: export interface DigitalTwinEligibilityRequest {
+
+FILE shared/interfaces/executioncontext.ts [source, 24 lines]
+L1: export interface ExecutionContext {
+L16: export interface PartialExecutionContext {
+
+FILE shared/interfaces/index.ts [source, 7 lines]
+
+
+FILE shared/interfaces/notification.ts [source, 46 lines]
+L3: export interface CreateNotificationParams {
+L15: export interface INotificationService {
+
+FILE shared/interfaces/ontology.ts [source, 39 lines]
+L1: export interface OntologyConcept {
+L12: export interface OntologyRule {
+L25: export interface OntologyCondition {
+L32: export interface IOntologyService {
+
+FILE shared/models/auth.ts [source, 138 lines]
+L22: export const sessions = pgTable(
+L35: export const users = pgTable(
+L112: export type UpsertUser = typeof users.$inferInsert;
+L113: export type User = typeof users.$inferSelect;
+L130: export interface AuthUser extends User {
+
+FILE shared/monitoring.ts [source, 170 lines]
+L8: export interface CircuitBreakerEvent {
+L15: export interface CircuitBreakerMetrics {
+L22: export interface MonitoringDashboardMetrics {
+L35: export interface EngineMetrics {
+L72: export interface GatewayMetrics {
+L83: export interface ErrorMetrics {
+L90: export interface SecurityMetrics {
+L98: export interface PerformanceMetrics {
+L106: export interface EFilingMetrics {
+L120: export interface AIMetrics {
+L129: export interface CacheMetrics {
+L145: export interface HealthMetrics {
+
+FILE shared/permissions.ts [source, 832 lines]
+L26: export const PERMISSIONS = {
+L144: export type Permission = keyof typeof PERMISSIONS;
+L535: function computeInheritedPermissions(role: UserRole): Set<Permission> {
+L564: export const ROLE_PERMISSIONS: Record<UserRole, Set<Permission>> = {
+L607: export const STAFF_DESIGNATIONS = {
+L612: export type StaffDesignation = keyof typeof STAFF_DESIGNATIONS;
+L618: export interface DesignationCheckUser {
+L633: export function hasDesignation(
+L646: export function hasPermission(role: string, permission: Permission): boolean {
+L659: export function hasAllPermissions(role: string, permissions: Permission[]): boolean {
+L666: export function hasAnyPermission(role: string, permissions: Permission[]): boolean {
+L673: export function getPermissionsForRole(role: string): Permission[] {
+L681: export function getRolesWithPermission(permission: Permission): UserRole[] {
+L688: export function getMinimumRoleForPermission(permission: Permission): UserRole | null {
+L730: export const ROLE_SOD_CONFLICTS: ReadonlyArray<
+L769: export function checkRoleSoDConflict(
+L784: export const PERMISSION_CATEGORIES = {
+
+FILE shared/programCaseConfig.ts [source, 750 lines]
+L33: export interface ProgramCaseConfig {
+L458: export const PROGRAM_CASE_CONFIG: Record<ProgramType | 'lifeline', ProgramCaseConfig> = {
+L723: export function getProgramCaseConfig(programCode: string): ProgramCaseConfig | undefined {
+L730: export type LegacyAppealCitation = {
+L740: export function toLegacyAppealCitation(cfg: ProgramCaseConfig): LegacyAppealCitation {
+
+FILE shared/programs.ts [source, 231 lines]
+L1: export interface ProgramDefinition {
+L8: export const PROGRAM_DEFINITIONS: ProgramDefinition[] = [
+L11: label: 'SNAP',
+L19: label: 'TANF',
+L25: label: 'LIHEAP',
+L32: label: 'Child Care',
+L38: label: 'VITA',
+L44: label: 'Summer EBT',
+L51: label: 'Section 8',
+L59: label: 'NSLP',
+L65: label: 'Lifeline',
+L71: label: 'CDCC',
+L77: label: 'AOTC',
+L83: label: 'AOC (Tax)',
+L89: label: 'LLC (Tax)',
+L95: label: "Saver's Credit",
+L101: label: 'Dependent Care (Tax)',
+L107: label: 'CalEITC',
+L113: label: 'DC EITC',
+L119: label: 'VA EITC',
+L125: label: 'IN EITC',
+L131: label: 'MI EITC',
+L137: label: 'NM EITC',
+L143: label: 'PA EITC',
+L149: label: 'PHL BSRP',
+L155: label: 'PHL City ID',
+L161: label: 'PHL SPLASH',
+L167: label: 'PHL UESF',
+L173: label: 'PHL Tax Freeze',
+L179: label: 'PHL Homestead',
+L185: label: 'PHL LOOP',
+L191: label: 'PHL Senior Freeze',
+L197: label: 'PHL TAP',
+L203: label: 'PHL WRAP',
+L209: label: 'PHL Wage Tax Refund',
+
+FILE shared/qcConstants.ts [source, 50 lines]
+L1: export const ERROR_CATEGORY_LABELS: Record<string, string> = {
+L13: export const QC_REVIEW_STATUSES = [
+L21: export type QCReviewStatus = (typeof QC_REVIEW_STATUSES)[number];
+L23: export const QC_FINDING_TYPES = [
+L31: export type QCFindingType = (typeof QC_FINDING_TYPES)[number];
+L33: export const ERROR_SEVERITY_LEVELS = {
+L40: export const FNS_ERROR_CODES: Record<
+
+FILE shared/qcRegressionTrees.ts [source, 2415 lines]
+L27: export interface RegressionTreeNode {
+L37: export interface RegressionTree {
+L45: export interface RegressionTreesResponse {
+L61: export const SNAP_QC_CART_TREES: RegressionTree[] = [
+L2415: export const SNAP_QC_CART_SOURCE = 'Published SNAP QC CART regression tree research (FY2017-2023)';
+
+FILE shared/sandboxPersonaCatalog.ts [source, 74 lines]
+L22: export const EXPECTED_TENANTED_ROLE_KEYS: ReadonlySet<string> = new Set([
+L55: export const EXPECTED_NULL_TENANT_ROLE_KEYS: ReadonlySet<string> = new Set([
+L67: export const SEEDED_DEV_JUR_CODES: readonly string[] = ['federal', 'pa', 'md', 'phl'];
+L74: export const CROSS_JURISDICTION_CODE = 'cross-jurisdiction';
+LIMIT L63: * 'cross-jurisdiction' is the synthetic bucket for null-tenant roles.
+LIMIT L70: * The synthetic jurisdiction key used in /api/auth/dev-accounts for null-tenant
+
+FILE shared/schema.ts [source, 75 lines]
+
+
+FILE shared/schema/README.md [documentation, 1 lines]
+L1: This document has moved. See [docs/reference/SCHEMA.md](../../docs/reference/SCHEMA.md) for the canonical version.
+
+FILE shared/schema/enums.ts [source, 1475 lines]
+L29: export const USER_ROLES = [
+L54: export type UserRole = (typeof USER_ROLES)[number];
+L59: export const ROLE_LEVEL: Record<UserRole, number> = {
+L90: export const ROLE_HIERARCHY = ROLE_LEVEL;
+L113: export const LATERAL_ROLES: ReadonlySet<UserRole> = new Set([
+L136: export const ROLE_DISPLAY_NAMES: Record<UserRole, string> = {
+L164: export const ROLE_DESCRIPTIONS: Record<UserRole, string> = {
+L205: export const STAFF_ROLES: UserRole[] = [
+L233: export const ADMIN_ROLES: UserRole[] = [
+L243: export const QC_ROLES: UserRole[] = [
+L251: export const TRAINING_ROLES: UserRole[] = [
+L262: export const LEGACY_ROLE_MAP: Record<string, UserRole> = {
+L279: export function hasMinimumRole(userRole: string, minimumRole: UserRole): boolean {
+L297: export function isStaffRole(role: string): boolean {
+L304: export function isAdminRole(role: string): boolean {
+L311: export function isValidRole(role: string): role is UserRole {
+L316: export const userRoleSchema = z.enum(USER_ROLES);
+L322: export const roleEnum = pgEnum('role', [
+L347: export const caseStatusEnum = pgEnum('case_status', [
+L374: export const determinationVerificationPathEnum = pgEnum('determination_verification_path', [
+L384: export const programEnum = pgEnum('program', [
+L433: export const ALL_PROGRAMS = [
+L477: export type ProgramType = (typeof ALL_PROGRAMS)[number];
+L479: export const PROGRAM_DISPLAY_NAMES: Record<ProgramType, string> = {
+L523: export const PROGRAM_FEDERAL_AUTHORITY: Record<ProgramType, string> = {
+L584: export const tenantTypeEnum = pgEnum('tenant_type', [
+L594: export const verificationStatusEnum = pgEnum('verification_status', [
+L601: export const conceptTypeEnum = pgEnum('concept_type', [
+L611: export const modalityEnum = pgEnum('modality', ['obligation', 'permission', 'prohibition']);
+L613: export const jurisdictionEnum = pgEnum('jurisdiction', [
+L663: export const ALL_JURISDICTIONS = [
+L712: export type JurisdictionCode = (typeof ALL_JURISDICTIONS)[number];
+L728: export const SUPPORTED_STATE_CODES = [
+L778: export type SupportedStateCode = (typeof SUPPORTED_STATE_CODES)[number];
+L786: export const PREFLIGHT_PROGRAMS = ['SNAP', 'MEDICAID', 'TANF', 'LIHEAP', 'SSI'] as const;
+LIMIT L377: 'db_unavailable_unverified',
+
+FILE shared/snapErrorRates.ts [source, 482 lines]
+L20: export interface SnapErrorRateEntry {
+L29: export const SUPPORTED_FISCAL_YEARS = ['FY2023'] as const;
+L30: export type SupportedFiscalYear = (typeof SUPPORTED_FISCAL_YEARS)[number];
+L478: export const SNAP_ERROR_RATES_BY_YEAR: Record<string, SnapErrorRateEntry[]> = {
+L482: export const FNS_SNAP_ERROR_RATES: SnapErrorRateEntry[] = FY2023_RATES;
+
+FILE shared/statusConstants.ts [source, 325 lines]
+L14: export const CASE_STATUSES = [
+L34: export type CaseStatus = (typeof CASE_STATUSES)[number];
+L36: export const CASE_STATUS_LABELS: Record<CaseStatus, string> = {
+L56: export const CASE_STATUS_COLORS: Record<CaseStatus, { bg: string; text: string; border: string }> =
+L133: export const WORKFLOW_GATE_STATUSES = [
+L141: export type WorkflowGateStatus = (typeof WORKFLOW_GATE_STATUSES)[number];
+L143: export const WORKFLOW_GATE_STATUS_LABELS: Record<WorkflowGateStatus, string> = {
+L151: export const WORKFLOW_GATE_STATUS_COLORS: Record<
+L166: export const REVIEW_STATUSES = [
+L177: export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
+L179: export const REVIEW_STATUS_LABELS: Record<ReviewStatus, string> = {
+L194: export const DOCUMENT_PROCESSING_STATUSES = [
+L204: export type DocumentProcessingStatus = (typeof DOCUMENT_PROCESSING_STATUSES)[number];
+L206: export const DOCUMENT_PROCESSING_STEPS = [
+L215: export type DocumentProcessingStep = (typeof DOCUMENT_PROCESSING_STEPS)[number];
+L217: export const DOCUMENT_STATUSES = ['pending', 'processing', 'processed', 'failed'] as const;
+L219: export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];
+L221: export function getDocumentStatusIcon(
+L230: export function getDocumentStatusColorClass(status: string): string {
+L247: export const APPLICATION_STATUSES = [
+L259: export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
+L261: export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
+L277: export const RISK_LEVELS = ['low', 'medium', 'high', 'critical'] as const;
+L279: export type RiskLevel = (typeof RISK_LEVELS)[number];
+L281: export const RISK_LEVEL_COLORS: Record<RiskLevel, { bg: string; text: string }> = {
+L295: export function getCaseStatusLabel(status: string): string {
+L302: export function getCaseStatusColor(status: string): { bg: string; text: string; border: string } {
+L312: export function isTerminalCaseStatus(status: string): boolean {
+L316: export function requiresAction(status: string): boolean {
+
+FILE shared/types/eedictionary.ts [source, 482 lines]
+L16: export const StateCodeEnum = z.enum(['MD', 'UT', 'IN', 'MI']);
+L17: export type StateCode = z.infer<typeof StateCodeEnum>;
+L19: export const ProgramCodeEnum = z.enum(['snap', 'medicaid', 'tanf', 'liheap', 'ssi']);
+L20: export type ProgramCode = z.infer<typeof ProgramCodeEnum>;
+L22: export const CitizenshipStatusEnum = z.enum([
+L31: export type CitizenshipStatus = z.infer<typeof CitizenshipStatusEnum>;
+L33: export const IncomeTypeCodeEnum = z.enum([
+L46: export type IncomeTypeCode = z.infer<typeof IncomeTypeCodeEnum>;
+L48: export const IncomeFrequencyCodeEnum = z.enum([
+L57: export type IncomeFrequencyCode = z.infer<typeof IncomeFrequencyCodeEnum>;
+L59: export const UtilityStandardCodeEnum = z.enum(['SUA', 'LUA', 'TELEPHONE', 'NONE', 'ACTUAL']);
+L60: export type UtilityStandardCode = z.infer<typeof UtilityStandardCodeEnum>;
+L62: export const AbawdStatusEnum = z.enum(['EXEMPT', 'COMPLIANT', 'NON_COMPLIANT', 'NOT_APPLICABLE']);
+L63: export type AbawdStatus = z.infer<typeof AbawdStatusEnum>;
+L65: export const DisabilityStatusEnum = z.enum([
+L73: export type DisabilityStatus = z.infer<typeof DisabilityStatusEnum>;
+L75: export const StudentStatusEnum = z.enum([
+L84: export type StudentStatus = z.infer<typeof StudentStatusEnum>;
+L86: export const RelationshipCodeEnum = z.enum([
+L97: export type RelationshipCode = z.infer<typeof RelationshipCodeEnum>;
+L105: export const HouseholdMemberSchema = z.object({
+L122: export type HouseholdMember = z.infer<typeof HouseholdMemberSchema>;
+L124: export const HouseholdSchema = z.object({
+L132: export type Household = z.infer<typeof HouseholdSchema>;
+L134: export const IncomeSourceSchema = z.object({
+L145: export type IncomeSource = z.infer<typeof IncomeSourceSchema>;
+L147: export const FinancialsSchema = z.object({
+L159: export type Financials = z.infer<typeof FinancialsSchema>;
+L161: export const DeductionsSchema = z.object({
+L175: export type Deductions = z.infer<typeof DeductionsSchema>;
+L177: export const EligibilityFactorsSchema = z.object({
+L195: export type EligibilityFactors = z.infer<typeof EligibilityFactorsSchema>;
+L197: export const EEEDeterminationSchema = z.object({
+L206: export type EEEDetermination = z.infer<typeof EEEDeterminationSchema>;
+L208: export const DeterminationRequestSchema = z.object({
+
+FILE shared/types/fns310.ts [source, 58 lines]
+L21: export interface Fns310ElementSpec {
+L41: export interface Fns310Element extends Fns310ElementSpec {
+
+FILE shared/types/qcreviewschema.ts [source, 42 lines]
+L17: export const QCDataQuestionApiSchema = z.object({
+L26: export const QCReviewApiSchema = z.object({
+L41: export type QCReviewApiShape = z.infer<typeof QCReviewApiSchema>;
+L42: export type QCDataQuestionApiShape = z.infer<typeof QCDataQuestionApiSchema>;
+
+FILE shared/types/taxcredits.ts [source, 12 lines]
+L1: export interface ScreenerCreditParams {
+
+FILE shared/types/workstatus.ts [source, 109 lines]
+L43: export type SafeWorkStatus = Pick<
+L90: type _PiiExcludedFields = never;
+L103: type _UnclassifiedFields = Exclude<
+
+FILE shared/utils/fnsEtQcGrouping.ts [source, 77 lines]
+L17: type FnsEtActivityCode,
+L20: export interface PartnerSubmissionRow {
+L26: export interface EtComponentQcGroup {
+L43: export function groupPartnerSubmissionsByEtComponent(submissions: PartnerSubmissionRow[]): {

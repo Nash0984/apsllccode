@@ -1,0 +1,165 @@
+{
+  "task_ref": "94",
+  "state": "rule_body_review_continues_after_owner_case_and_enum_direction_migration_gap_retained",
+  "phase": "formal_rule_body_content_review",
+  "review_complete": false,
+  "classification": "missing",
+  "expected_source": "generated-artifacts/software-review/seed-z3-formal-assessment.json",
+  "expected_original_sha256": "919348a5d6727d988e1b5cb446a6313d65359233d949b6f6ab8d3da5fe04968a",
+  "expected_original_bytes": 3680,
+  "indexed_copy": "generated-artifacts/software-handoff/payloads/cache/c5edead6b0d4d7b0ac81205923fc3e3217fffc65a9b361a07940089434e70837-seed-z3-formal-assessment.json",
+  "bounded_checks": [
+    "Read delivery-status.json, resume.json, owner-directions.json, external-input-index.json, totality-assessment.json and requirements.json.",
+    "Checked only the five original paths already enumerated in delivery-status.json; all were absent.",
+    "Read the exact formal-seed entries in preservation-manifest.json and cache-output-index.json; both identify the same original hash, size and indexed copy.",
+    "Checked the exact indexed formal-seed copy path; it was absent.",
+    "Read the formal-seed references in rule-source-context.md and its exact linked assessments/seed-formal-model-review.json record."
+  ],
+  "actual_result": "The original formal-seed assessment and its indexed copy are absent. A related pending model assessment is retained at assessments/seed-formal-model-review.json. Its existence does not establish identity with the missing original; it was not substituted or promoted to validated evidence.",
+  "prior_disposition": "delivery-status.json records the original as unavailable. The owner subsequently selected Authorize targeted recovery for this exact payload. That permission does not authorize recovery of other missing payloads, substitution, or a waiver.",
+  "targeted_recovery": {
+    "authorization": "Owner response to the continuation question: Authorize targeted recovery.",
+    "outcome": "not_recovered",
+    "checks": [
+      "Checked the exact original and staged-copy paths in local all-reference Git history and reflog history; no path history was returned.",
+      "Checked those two exact paths at all 16 research commits already listed in history-index.json; no candidate payload was returned.",
+      "Checked history-index.json for the exact filename or original SHA-256; no matching version entry was present.",
+      "Searched retained research/output directories for the exact filename or 3680-byte candidates; none were returned.",
+      "Searched workspace filenames for the exact original basename and staged-copy suffix, excluding Git internals and dependency/cache directories; no copy was found.",
+      "Checked finding-parents.jsonl for the exact filename and original hash; neither was present.",
+      "Checked the exact historical handoff ZIP path from package.json; the ZIP was absent as already documented.",
+      "Computed six ordinary JSON serialization candidates from the separately retained model analysis, varying indentation and terminal newline; none matched the original hash. No candidate was saved or substituted."
+    ],
+    "boundaries": "No broad Git-object recovery, external Drive search, conversation recovery, source application execution, or unrelated task work was performed. Historical indices and hashes remain unchanged."
+  },
+  "affected_requirements": [
+    "Continuation acceptance: individually reconcile all five unavailable historical payloads without substituting different records or rewriting hashes; a missing necessary payload blocks its affected requirement.",
+    "Q01: reconcile prior findings and requirements at their actual identity and scope.",
+    "Q10: validate the pending formal-rule model assessment without treating model output as verified source analysis."
+  ],
+  "docs_and_github_check": {
+    "authorization": "Owner direction: Look in docs directory here and the GitHub version.",
+    "repository": "Nash0984/apsllccode",
+    "branch": "main",
+    "observed_at_utc": "2026-11-13T20:30:20.405209+00:00",
+    "observed_commit": "4a9ebc74ea218d103539171f61c0e99eacc17db6",
+    "transport": "Existing authenticated Git proxy; read-only remote listing and fetch. No checkout, push or external content mutation.",
+    "local_docs_result": "No 3680-byte file exists under docs. Exact filename/hash and distinctive model-content searches locate the retained assessment and index references, not the original payload.",
+    "github_docs_result": "The observed current main branch contains 152 docs files. No filename or exact-size candidate for the original was found. Content search for the original filename/hash and distinctive model finding returns the retained assessment and two preservation indices.",
+    "retained_assessment": {
+      "path": "docs/software-capability-review/assessments/seed-formal-model-review.json",
+      "bytes": 4131,
+      "sha256": "105a20b11ab5dfe3586a1596cebe98e21a00c6695aba7574d045e9fbf7789949",
+      "local_and_github_bytes_identical": true,
+      "source_link": "https://github.com/Nash0984/apsllccode/blob/main/docs/software-capability-review/assessments/seed-formal-model-review.json",
+      "inspection": "Complete GitHub copy read; pending analyst-validation status and source identity retained. This does not prove identity with the separate missing 3680-byte payload."
+    },
+    "exact_original_and_staged_paths_in_github": "Both absent at the observed current main branch.",
+    "outcome": "Related retained findings corroborated in local docs and GitHub; exact original payload not recovered."
+  },
+  "focused_folder_followup": {
+    "authorization": "Owner specified docs/software-capability-review.",
+    "checks": "Enumerated all 154 files under docs, including nested directories; checked for the exact SHA-256 and original path, filename variants, 3680-byte candidates and distinctive model findings. Inspected formal-seed references in current-content-assessments.json, rule-source-context.md and complete matching finding-parent records; searched finding-parent text for the retained assessment's declaration names and distinctive findings.",
+    "result": "No 3680-byte candidate, exact original, alternate filename copy or embedded assessment body was found anywhere under docs. The separately linked 4131-byte pending assessment and preservation metadata are present. GitHub main contains the same 154-file documents tree; the exact original and staged payload are absent there too.",
+    "interpretation": "The requested full docs-directory check is complete. Its retained assessment is distinct from the exact missing historical payload; no source substitution or hash change is justified."
+  },
+  "repository_review_followup": {
+    "authorization": "Owner specified generated-artifacts/repository-review.",
+    "checks": "Enumerated 12,772 files within that directory; checked the exact basename, all exact-size 3,680-byte candidates, the original SHA-256, and distinctive assessment phrases.",
+    "result": "No exact basename or matching SHA-256 was found. The sole 3,680-byte file is an unrelated HelpFloatingButton.tsx source with a different hash. Phrase matches are unrelated repository source/research records; none is the formal-seed assessment payload.",
+    "scope": "No directories outside generated-artifacts/repository-review were searched in this follow-up."
+  },
+  "direction_needed": "No further direction is required to continue source-body review. The owner directed case-insensitive searches across project code values, clarified that enums are not required, and said to continue measuring actual bodies in implementation context. Keep the 12- and 24-month bodies separate without selecting a legal priority. The missing migration and unavailable historical model-output payload remain separate limitations.",
+  "resume_point": "20 contextual logical-rule/body assessments cover 18 formula texts; the five Alabama records in each origin now have body dispositions. Continue with fr_ar_snap_gross_income_130fpl in JAWNmono1 engine/z3/stateRules/ar.rules.ts. See ../assessments/rule-body-context.json and ../assessments/alabama-runtime-context.json for source identities, resource/Medicaid variants, projection-ID versus logical-ID matching and FPL namespace limitations. Correction: the bare-identifier builder accepts assert true as a named Boolean; the earlier unsupported/skipped interpretation is withdrawn. No live rows, solver semantics or tests were verified. The mechanical scan earns no body credit and the migration/historical payload gaps remain separate.",
+  "work_performed_after_owner_directed_evidence_search": [
+    "Located the exact 224344-byte seedZ3FormalRules.ts source in generated-artifacts/repository-review and confirmed its SHA-256 matches both the retained model assessment and the current-branch per-file ledger.",
+    "Recorded bounded analyst validation of model findings separately from the unavailable original model-output payload.",
+    "Read and reviewed the complete 4813-line BenefitParameters.tsx through a full-content model pass followed by analyst validation of component structure, routes, API behavior and mounting/authentication.",
+    "Updated the content-assessment, current-source and remaining-work records for the page without changing any source hash.",
+    "Inspected the current seedProgramParameters.ts header and found its exact migration reference; checked the current migration directory and exact filename/content across owner-directed docs and generated-artifacts/repository-review.",
+    "Directly assessed the SSI rule body by comparing its current source occurrences and tracing gateway facts and solver evaluation. The description and equation differ on the first-$65 offset; active row presence and tests were not checked.",
+    "Directly assessed the Medicaid MAGI body through its service caller, facade, assertion mapping, gateway and cross-multiply evaluator. The focused path provides MAGI but no identified FPL fact; runtime rows and tests were not checked.",
+    "Directly assessed the SNAP gross-income body through the advisory facade, typed cents input, assertion builder, normalized limit, parameter binder, rule loader and solver call. The typed input's cents field is not mapped to the body predicate in stageAssert; active rows and tests were not checked.",
+    "Directly assessed the SNAP net-income body through both source expressions, its full-SMT enrichment, typed input, assertion builders, FPL-derived limit, parameter binder, and advisory/adjudication solver paths. No typed net operand or deduction calculation is visible in the focused assertions; live rows and tests were not checked.",
+    "Directly assessed the federal TANF lifetime body across the formal array, federal baseline, and full-SMT alternate; traced approved RAC loading, typed fact construction, automatic and adapter routes, a separate database-driven TANF calculator, reporting-only month fields, and the static snapshot failure. The <=60 body admits 60, no inspected typed path maps monthsReceived to tanfCountableMonths, and state-specific evaluators remain pending. No database rows or tests were queried/run.",
+    "Assessed the Arizona 12-month TANF predicate in both axiomData and static Z3 source occurrences; traced its registry entry, the MD/PA-only monthsReceived helper, typed AZ input, Z3 loader, and local AZ calculator. The duplicate same-expression occurrences count as one body.",
+    "Assessed the separate governed Arizona 24-month predicate and traced its generated aggregation and separate registry entry. The two current FY2026 source families remain distinct; no active row or legal priority was established.",
+    "Ran a case-insensitive mechanical search across five current repository snapshots and four workspace artifacts, including AZ/az jurisdiction or state fields, az_tanf program-code literals, four rule IDs, and the two month-variable names. Recorded per-project file/match counts; these hits contributed zero body-progress credit.",
+    "Read the current JAWNmono1 AZ source rules, both seed writers, unified seed runner, exact-code Z3 loader, variable construction, expression parser, and relevant test source. Added two distinct AZ income-body reviews and recorded duplicate 12/24 source origins without promoting seed intent to live rows.",
+    "Earlier batch: assessed AZ gross, two resource-waiver variants and Medicaid, followed by AL gross. Its then-current count of 14 contextual bodies was historical, not the current total. The skipped-true interpretation from that batch is superseded by the direct parser correction below.",
+    "Assessed the two distinct AL resource expressions, shared AL TANF lifetime/income bodies, and distinct JAWNmono1 312% versus jawnarch 146% child-Medicaid bodies. Traced normal seed omission, case-fact registries, canonical versus snapshot loading, FPL/resolver namespaces, dated parameters, separate calculators and directly relevant test source. Corrected resource-ID matching and the assert-true parser interpretation. Current progress is 20 contextual bodies/18 formula texts; no new whole-file credit or executed behavior is claimed."
+  ],
+  "rule_body_conflict_pause": {
+    "status": "reclassified_as_nonblocking_for_source_body_review",
+    "expected_sources": [
+      {
+        "path": "Nash0984/jawnarch main: artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts#L74-L93",
+        "sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3",
+        "body": "fr_az_tanf_state_lifetime_limit",
+        "expression": "(assert (<= tanfCountableMonths 12))"
+      },
+      {
+        "path": "Nash0984/jawnarch main: artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-tanf.rules.ts#L4-L21",
+        "sha256": "53a7a0d0e394fee019ec8c5a37a566d7239e8032737a0ef3a1681666bcfd5766",
+        "body": "fr_az_tanf_24_month_limit",
+        "expression": "(assert (<= azEmpowerCountableMonths 24))"
+      }
+    ],
+    "observed_at_utc": "2026-11-13T22:58:40Z",
+    "bounded_checks": [
+      "Read both complete rule objects and their exact current source identities; confirmed both carry FY2026 effective dates, jurisdiction AZ, program az_tanf, and lifetime_limit type.",
+      "Read the current Rules-as-Code registry entries: axiomData/az registers the 12-month source, while governed/ga-wa-co-nj-de-ma-nc-tn-az separately registers the 24-month aggregation.",
+      "Read the generated governed aggregation imports and array spreads for the 24-month body; searched exact body IDs and variable names in current source and tests.",
+      "Read the AZ StateEligibilityInput, TANF dispatcher, hybrid state-input construction and AZ evaluator. The focused path has no month-history field or time-limit condition; its output citation mentions 12 months without enforcing it.",
+      "Read the MD/PA derived-fact helper: it maps monthsReceived to tanfCountableMonths for MD/PA only and defaults missing history to 0; no AZ registration or focused call site was found.",
+      "Read the Z3 loader: approved rows are queried from jawn_iee.rac_rules by exact jurisdiction and program. No live row was queried, no tests were run, and no legal source was independently checked."
+    ],
+    "actual_result": "Two separately registered current source families contain different Arizona TANF time limits for FY2026. The local AZ evaluator does not enforce either body. Available source code does not establish which declaration has priority or which approved database row is active.",
+    "classification": "inconsistent and authority-ambiguous current-source declarations",
+    "affected_requirements": [
+      "Reconcile all current rule-body sources and state-specific implementations without silently selecting one.",
+      "Trace rule bodies through source registration, month-history input, evaluator, governance and active runtime selection.",
+      "Preserve exact source identities and distinguish source declarations from wired or approved behavior."
+    ],
+    "owner_followup": "The owner directed broad case-insensitive searches of jurisdiction/program codes and clarified enums are not required. This authorizes source review to continue; it does not choose a legal authority or establish an active database row.",
+    "additional_current_source_result": "JAWNmono1 stores AZ and az_tanf, seeds both time-limit rows with distinct IDs, and its solver uses exact string equality. The jawnarch registry/loader separately normalizes codes case-insensitively. Neither path gives source-family priority.",
+    "direction_needed": "No additional direction is needed to continue assessing source bodies. Preserve both as distinct unresolved source variants; do not make a legal determination.",
+    "resume_point": "Continue with the next unassessed body in the current JAWNmono1 AZ source. The 12/24 comparison remains a documented implementation limitation, not an active pause."
+  },
+  "current_pause": {
+    "expected_source": "Nash0984/jawnarch current main: artifacts/jawn-iee/migrations/20260722120002_seed_program_parameters_noop/migration.sql",
+    "expected_from": "artifacts/jawn-iee/source/api/db/authority/sources/seedProgramParameters.ts#L1-L8 states that the same typed values are inserted into program_parameters by migration 20260722120002.",
+    "current_branch_observation": {
+      "repository": "Nash0984/jawnarch",
+      "branch": "main",
+      "observed_at_utc": "2026-11-13T16:35:09.950931+00:00",
+      "observed_head_for_traceability_only": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+      "migration_directory": "artifacts/jawn-iee/migrations",
+      "tracked_sql_migrations": 42
+    },
+    "bounded_checks": [
+      "Searched the exact basename in the current repository-review/jawnarch source snapshot; no migration file was found.",
+      "Searched the exact basename under all generated-artifacts/repository-review and docs; no file was found.",
+      "Searched the exact migration identifier in those owner-directed directories; matches were limited to the current seed source and two retained operations records.",
+      "Checked the current migration directory; its tracked SQL files are numbered 0000 through 0041 and none has the cited identifier.",
+      "Read the exact retained evidence at generated-artifacts/repository-review/jawnarch/operations/database-reconciliation-evidence-2026-09-27.md#L887-L900 and database-content-recheck-2026-09-28.md#L295-L304. The former says an archived copy of this path contained SELECT 1 and no inserts; the latter says the migration was absent from the checked-in IEE migration directory. These are historical evidence, not the missing current source."
+    ],
+    "actual_result": "The referenced executable SQL migration is absent from the current source inventory and from the exact owner-directed folder checks. The checked historical notes describe an archived no-op but do not provide the current branch migration body.",
+    "classification": "missing current source; historical documentation corroborates that this exact path was previously absent from a checked-in migration directory, while a separately archived no-op is not current-source evidence",
+    "affected_requirements": [
+      "Trace database-driven rules through seeds/migrations and actual seed/runtime behavior.",
+      "Account for every expected current source file with exact identity and content status.",
+      "Reconcile program-parameter source rows to the migration that the current source claims inserts them."
+    ],
+    "owner_direction": "Don't let comments block rule bodies.",
+    "disposition": "The missing migration remains an unresolved current-source gap for tracing seed insertion and provenance. It does not block direct assessment of actual formal-rule body content. Continue only on that authorized source-analysis work; do not claim the migration exists, replace it with the archived no-op, or mark the affected seed-to-database requirement complete.",
+    "resume_point": "Continue with actual rule-body content in seedZ3FormalRules.ts. Return to this exact migration path for owner disposition after rule-body assessment."
+  },
+  "state_scope": "The top-level expected_source and hash fields retain the earlier missing formal-seed model-output payload record. current_pause preserves the unresolved migration gap, which does not block direct body review. rule_body_conflict_pause preserves the Arizona source comparison and owner direction; it no longer pauses body work.",
+  "work_not_performed": [
+    "No application code, database rows, or tests were executed.",
+    "No completion validator or implementation test was run.",
+    "No website edits, demo work, publication or external mutation."
+  ],
+  "historical_records": "The missing-payload hashes and prior recovery checks remain unchanged. Current body counts and the resume point were updated after owner direction; no database rows or tests were run."
+}

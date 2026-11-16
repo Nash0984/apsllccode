@@ -1,0 +1,8 @@
+FILE eslint.config.js [source, 843 lines]
+L53: // In React component test files (.test.tsx / .spec.tsx), describe('MyComponent')
+L143: "In .tsx test files, flag describe('PascalName') when PascalName is not imported. " +
+L194: export const localPlugin = {
+LIMIT L41: // ── local/no-vi-mock-inline-comment ──────────────────────────────────────────
+LIMIT L42: // vi.mock() is statically analysed and hoisted by Vitest before execution.
+LIMIT L61: // import (e.g. mocked via vi.mock, accessed through db, etc.), so applying the
+LIMIT L69: const noViMockInlineComment = {

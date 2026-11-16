@@ -1,0 +1,514 @@
+FILE artifacts/jawn-iee/source/documents/classification/documentClassification.service.ts [source, 222 lines]
+L20: export type DocumentType =
+L40: export interface DocumentClassificationResult {
+L94: class DocumentClassificationService {
+L221: export const documentClassificationService =
+
+FILE artifacts/jawn-iee/source/documents/classification/documentReprocessing.service.ts [source, 587 lines]
+L24: export const REPROCESS_REASONS = {
+L34: type ReprocessReason =
+L37: interface ReprocessResult {
+L46: class DocumentReprocessingService {
+L485: export const documentReprocessingService = new DocumentReprocessingService();
+L487: export async function listDocumentReviews(
+L531: export async function getDocumentReviewById(reviewId: number) {
+L539: export async function getDocumentById(docId: string) {
+L547: export async function updateDocumentReviewDecision(
+
+FILE artifacts/jawn-iee/source/documents/classification/documentStateMachine.service.ts [source, 219 lines]
+L8: type DocStatus = keyof typeof documentStateMachineConfig;
+L27: class DocumentStateMachineService {
+L219: export const documentStateMachineService = new DocumentStateMachineService();
+
+FILE artifacts/jawn-iee/source/documents/classification/documentTypeTraining.service.ts [source, 247 lines]
+L6: interface ClassificationFeedback {
+L15: interface TrainingStats {
+L57: class DocumentTypeTrainingService {
+L247: export const documentTypeTrainingService = new DocumentTypeTrainingService();
+
+FILE artifacts/jawn-iee/source/documents/classification/intelligentDocumentStore.service.ts [source, 163 lines]
+L15: export class IntelligentDocumentStoreService {
+L162: export const intelligentDocumentStoreService =
+
+FILE artifacts/jawn-iee/source/documents/completion/documentCompletionNotification.service.ts [source, 309 lines]
+L38: export const DOC_COMPLETE_NOTIFICATION_TYPE = 'document_checklist_complete';
+L50: export const REQUIRED_TYPES_BY_PROGRAM: Readonly<Record<string, string[]>> = {
+L91: export async function notifyIfDocumentsComplete(
+LIMIT L191: // getAppBaseUrl() throws in production when APP_URL is not configured, so
+
+FILE artifacts/jawn-iee/source/documents/extraction/INDEX.md [documentation, 35 lines]
+L1: # documents/extraction/
+L5: ## Files
+L7: ### `aptReporting.service.ts`
+L13: ### `caperAptReporting.service.ts`
+L21: ### `fns310Elements.service.ts`
+L29: ### `fns380XmlService.ts`
+
+FILE artifacts/jawn-iee/source/documents/extraction/aptReporting.service.ts [source, 698 lines]
+L10: function isValidUUID(id: string): boolean {
+L16: function resolveContext() {
+L29: function resolveState(queryStateCode?: string): {
+L40: function buildTenantFilter(tenantUUID: string | null) {
+L47: async function getAPTThresholds(tenantId: string, jurisdictionCode: string) {
+L73: function calculateConfidenceInterval(
+L97: async function fetchReports(params: {
+L142: async function fetchSummary(params: {
+L232: async function fetchFiscalYears() {
+L260: async function fetchEscalationStatus(queryStateCode?: string) {
+L347: async function createReport(
+L449: async function updateReport(id: string, data: Record<string, unknown>) {
+L466: async function calculateFromCases(
+L690: export const aptReportingService = {
+
+FILE artifacts/jawn-iee/source/documents/extraction/caperAptReporting.service.ts [source, 1466 lines]
+L35: export type QcErrorCategory =
+L46: type FNS310ErrorCode =
+L73: export interface CAPERHouseholdCharacteristics {
+L118: export interface APTRecord {
+L154: interface SampleFrameStats {
+L183: interface WeeklyBlindReviewConfig {
+L210: title: 'Household Composition',
+L217: title: 'Citizenship/Immigration',
+L218: description: 'Citizenship status, qualified alien, sponsor deeming',
+L223: title: 'Work Registration',
+L230: title: 'Student Eligibility',
+L231: description: 'Higher education student eligibility and exemptions',
+L236: title: 'SSN Verification',
+L237: description: 'Social Security Number provision and verification',
+L242: title: 'Residency',
+L243: description: 'State residency requirements',
+L248: title: 'Liquid Resources',
+L249: description: 'Bank accounts, cash, stocks, bonds evaluation',
+L254: title: 'Vehicle Resources',
+L255: description: 'Licensed and unlicensed vehicle value assessment',
+L260: title: 'Transfer of Resources',
+L261: description: 'Improper resource transfers within 3 months',
+L266: title: 'Categorical Eligibility',
+L267: description: 'CE/BBCE status determination',
+L272: title: 'Gross Income Error',
+L273: description: 'Incorrect gross income calculation exceeding 130% FPL test',
+L278: title: 'Earned Income',
+L279: description: 'Wages, self-employment, training allowances',
+L284: title: 'Unearned Income',
+L291: title: 'Sponsor Deeming',
+L292: description: 'Non-citizen sponsor income/resources deeming',
+L297: title: 'Net Income Error',
+L298: description: 'Net income after deductions — 100% FPL test',
+L303: title: 'Earned Income Deduction',
+L304: description: '20% earned income deduction calculation',
+
+FILE artifacts/jawn-iee/source/documents/extraction/fns310Elements.service.ts [source, 1988 lines]
+L12: export class MissingJurisdictionError extends Error {
+L27: export const FNS_310_ELEMENT_GROUPS = {
+L39: export interface Fns380NatureCode {
+L245: function buildNatureCodes(elementCode: string): Fns380NatureCode[] {
+L265: export const FNS_380_NATURE_CODES: Record<string, Fns380NatureCode[]> =
+L274: function naturesFor(elementCode: string): string[] {
+L295: export const NATURE_CODE_INTERVENTIONS: Record<string, string> = {
+L389: export const FNS_310_ELEMENTS_SPECIFICATION = [
+L1167: export const ERROR_TO_ELEMENT_MAPPING: Record<string, string[]> = {
+L1206: export class FNS310ElementsService {
+L1619: export class QcDynamicAnalysisService {
+L1987: export const fns310ElementsService = new FNS310ElementsService();
+L1988: export const qcDynamicAnalysisService = new QcDynamicAnalysisService();
+
+FILE artifacts/jawn-iee/source/documents/extraction/fns380XmlService.ts [source, 957 lines]
+L31: export class FNS380ValidationError extends Error {
+L59: export const FNS380SubmissionParamsSchema = z.object({
+L103: export const FNS380CaseReviewSchema = z.object({
+L135: export interface FNS380SubmissionParams {
+L142: export interface FNS380BatchParams {
+L152: export interface FNS380CaseReview {
+L194: export interface FNS380SubmissionResult {
+L318: export function validateXml(xml: string): string[] {
+L454: function escapeXml(value: string | null | undefined): string {
+L464: function formatDecimal(value: string | null | undefined): string {
+L470: function generateSubmissionId(): string {
+L484: function serializeCaseReview(review: FNS380CaseReview): string {
+L556: function buildFns380Xml(
+L616: class Fns380XmlService {
+L957: export const fns380XmlService = new Fns380XmlService();
+LIMIT L37: * (noData=true) or write a .error.txt placeholder (noData=false).
+LIMIT L708: // FNS-388 field-level validation failure — write a .error.txt placeholder so
+LIMIT L730: `Month ${sampleMonth} failed FNS-388 field-level validation — error placeholder written`,
+
+FILE artifacts/jawn-iee/source/documents/mailroom/mailroom.service.ts [source, 149 lines]
+L18: export class MailroomService {
+L149: export const mailroomService = new MailroomService();
+
+FILE artifacts/jawn-iee/source/documents/mailroom/pdfSplitter.ts [source, 48 lines]
+L8: export const GEMINI_PDF_INLINE_LIMIT_BYTES = 20 * 1024 * 1024; // 20 MB
+L26: export async function splitPdfIntoPages(pdfBuffer: Buffer): Promise<Buffer[]> {
+L46: export function needsSplitting(pdfBuffer: Buffer): boolean {
+
+FILE artifacts/jawn-iee/source/documents/output/caseNotesPdf.service.ts [source, 338 lines]
+L21: export type CaseNoteFilter = 'z3' | 'ai' | 'all';
+L23: export interface CaseNoteRow {
+L35: interface ParsedNote {
+L41: function parseNoteContent(content: string): ParsedNote {
+L57: function noteMatchesFilter(note: CaseNoteRow, filter: CaseNoteFilter): boolean {
+L72: export class CaseNotesPdfService {
+L338: export const caseNotesPdfService = new CaseNotesPdfService();
+
+FILE artifacts/jawn-iee/source/documents/output/crossProgramQC.service.ts [source, 418 lines]
+L21: export interface ProgramQcSummary {
+L37: export interface CascadeInteraction {
+L49: export interface PermReviewQueueItem {
+L96: export class CrossProgramQCService {
+L418: export const crossProgramQCService = new CrossProgramQCService();
+LIMIT L250: // an empty result set — fail closed rather than leak cross-tenant data.
+
+FILE artifacts/jawn-iee/source/documents/output/deskAid.service.ts [source, 3006 lines]
+L19: interface JurisdictionDeskAidConfig {
+L35: export type WorkflowContext = 'cbo_navigator' | 'eligibility_worker';
+L37: export interface GenerationOptions {
+L45: export interface TemplateFilters {
+L54: export interface VerificationResult {
+L63: export interface DeskAidTemplateWithSections extends DeskAidTemplate {
+L67: export interface DeskAidSuggestion {
+L105: function hexToRgb(hex: string): [number, number, number] {
+L117: function sanitizePdfText(text: string): string {
+L136: export class DeskAidService {
+L1524: title: 'Income Verification Quick Reference',
+L1529: title: 'Shelter & Utility Deductions Guide',
+L1534: title: 'Household Composition Rules',
+L1539: title: 'Employment & ABAWD Verification',
+L1544: title: 'Resource Assessment Desk Aid',
+L1549: title: 'Categorical Eligibility Decision Guide',
+L1554: title: 'SNAP Deductions Checklist',
+L1559: title: 'Net Income Calculation Reference',
+L1564: title: 'Immigration Status & Eligibility Guide',
+L1569: title: 'Overpayment Detection & Recovery',
+L1574: title: 'EITC & Tax Credit Eligibility Guide',
+L1579: title: 'Medicaid Ex Parte Renewal Checklist',
+L2102: title: 'SSI Federal Benefit Rate — FY2026 (est.)',
+L2126: title: 'EITC Income Eligibility Limits — TY2025',
+L2200: label: 'Government-issued photo ID',
+L2207: label: 'Proof of state residency (last 30 days)',
+L2214: label: 'Proof of income for all household members',
+L2221: label: 'Social Security numbers or immigration docs',
+L2233: label: 'Bank/asset statements (if over $2,750)',
+L2244: label: 'Birth certificates for all children',
+L2254: label: 'Current utility/heating bill',
+L2263: label: 'Proof of pregnancy, postpartum status, or child age',
+L2273: label: 'Proof of age (65+), blindness, or disability determination',
+L2288: label: 'Social Security number',
+L2295: label: 'Proof of US citizenship or qualifying immigration status',
+
+FILE artifacts/jawn-iee/source/documents/output/deskAidContext.service.ts [source, 404 lines]
+L31: export interface QcAlert {
+L40: export interface DeskAidLiveContext {
+L72: export const CATEGORY_INTEL: Record<
+L77: label: 'Income Verification',
+L82: label: 'Shelter & Utilities',
+L94: label: 'Household Composition',
+L105: label: 'Employment & ABAWD Work',
+L110: label: 'Resource / Asset Assessment',
+L115: label: 'Categorical Eligibility',
+L120: label: 'Deduction Calculation',
+L125: label: 'Net Income Calculation',
+L130: label: 'Immigration Status',
+L141: label: 'Overpayment / Claims',
+L146: label: 'Medicaid Renewal',
+L151: label: 'EITC / Tax Credit',
+L217: export class DeskAidContextService {
+L385: export const deskAidContextService = new DeskAidContextService();
+L393: export function checklistItemIsElevated(
+
+FILE artifacts/jawn-iee/source/documents/output/hr1CostShare.ts [source, 303 lines]
+L60: export type HR1CostShareTier = 'clean' | 'standard' | 'elevated' | 'high';
+L62: export interface HR1CostShareResult {
+L84: export interface MurkowskiExemptionStatus {
+L93: export interface HR1CostShareOptions {
+L149: export function getMurkowskiExemptionStatus(
+L178: export function calculateHR1CostShare(
+
+FILE artifacts/jawn-iee/source/documents/output/obbbLiability.ts [source, 91 lines]
+L16: export type OBBBTier = 'standard' | 'enhanced_oversight' | 'positive_liability';
+L18: export interface OBBBLiabilityResult {
+L40: export function calculateOBBBLiability(
+
+FILE artifacts/jawn-iee/source/documents/output/pdf.service.ts [source, 286 lines]
+L9: interface FormMap {
+L43: export function resolveFormId(formId: string): string {
+L51: async function resolveAgencyName(tenantId?: string): Promise<string> {
+L70: export class PdfService {
+L286: export const pdfService = new PdfService();
+LIMIT L41: *   4. Fall through — return unchanged; caller will receive "Form not configured" error
+LIMIT L78: if (!formConfig) throw new Error(`Form ${formId} not configured`);
+
+FILE artifacts/jawn-iee/source/documents/output/qcCalcSheetPdf.service.ts [source, 534 lines]
+L14: export interface QCCalcSheetPdfData {
+L53: class QCCalcSheetPdfService {
+L366: label: 'Line 32: Thrifty Food Plan',
+L371: label: 'Line 33: 30% of Net Income',
+L376: label: 'Line 34: Benefit Amount',
+L534: export const qcCalcSheetPdfService = new QCCalcSheetPdfService();
+
+FILE artifacts/jawn-iee/source/documents/output/qcCaseReview.service.ts [source, 1356 lines]
+L29: type HybridVerificationResult,
+L30: type HouseholdFactsInput,
+L38: export interface QCIncomeEntry {
+L51: export interface QCDataQuestion {
+L60: export interface QCFPLComparison {
+L71: export interface QCCalcSheetData {
+L105: export type FNS310ErrorType = 'COMP_I' | 'COMP_II' | 'NO_ERROR';
+L106: export type FNS310ErrorClassification =
+L109: export interface FNS310ElementCode {
+L127: export interface QCHybridVerification {
+L145: export interface QCReviewData {
+L164: function policyAsOfForSampleMonth(sampleMonth: string): {
+L188: class QCCaseReviewService {
+L1135: description: 'Wages/Earned Income Verification',
+L1152: description: 'Benefit Allotment Calculation',
+L1356: export const qcCaseReviewService = new QCCaseReviewService();
+
+FILE artifacts/jawn-iee/source/documents/output/qcTenantAccess.test.ts [test, 44 lines]
+L5: test('QC tenant access fails closed when a non-admin has no tenant context', () => {
+L16: test('QC tenant access permits matching tenant resources only', () => {
+L35: test('QC platform administrators retain explicit cross-tenant access', () => {
+
+FILE artifacts/jawn-iee/source/documents/output/qcTenantAccess.ts [source, 21 lines]
+L3: export interface QCTenantAccessInput {
+L13: export function hasQCTenantAccess({
+
+FILE artifacts/jawn-iee/source/documents/pqa/aordFreeze.service.ts [source, 275 lines]
+L31: export interface AordFreezeRecord {
+L41: export interface AordFreezeStatus {
+L54: async function ensureTable(): Promise<void> {
+L71: function toInt(v: unknown): number {
+L75: class AordFreezeService {
+L275: export const aordFreezeService = new AordFreezeService();
+
+FILE artifacts/jawn-iee/source/documents/pqa/constants.ts [source, 76 lines]
+L3: export function getDefaultCorrectionDeadlines(): Map<
+L14: description: 'Income changes must be acted upon within 10 days of report',
+L20: description: 'Deduction corrections within 30 days',
+L26: description: 'Household changes reported within 10 days',
+L32: description: 'Categorical eligibility verification',
+L38: description: 'Resource limit violations',
+L44: description: 'Work requirement compliance',
+L50: description: 'Citizenship/immigration status verification',
+L56: description: 'Benefit calculation errors',
+L62: description: 'Procedural compliance issues',
+L68: description: 'Missing or inadequate documentation',
+
+FILE artifacts/jawn-iee/source/documents/pqa/docReprocessing.service.ts [source, 403 lines]
+L27: export interface WorkVerificationExtraction {
+L45: export interface ImageQualityResult {
+L55: export interface WorkVerificationProcessResult {
+L108: class PerDocReprocessingService {
+L403: export const perDocReprocessingService = new PerDocReprocessingService();
+LIMIT L143: issues: ['Quality analysis unavailable'],
+
+FILE artifacts/jawn-iee/source/documents/pqa/ebtDormancy.service.ts [source, 329 lines]
+L41: export interface EbtDormancyScanResult extends PQAScanResult {
+L47: export interface DormantCase {
+L56: async function addDormantCaseToQueue(
+L140: class EbtDormancyService {
+L329: export const ebtDormancyService = new EbtDormancyService();
+
+FILE artifacts/jawn-iee/source/documents/pqa/helpers.ts [source, 165 lines]
+L11: export function analyzeErrorType(
+L57: export function calculatePriority(
+L67: export function mapViolationToErrorType(violation: {
+L128: export function mapRowToQueueItem(row: PerQueueDbRow): PQAQueueItem {
+
+FILE artifacts/jawn-iee/source/documents/pqa/index.ts [source, 34 lines]
+
+
+FILE artifacts/jawn-iee/source/documents/pqa/pqaAnalytics.service.ts [source, 1123 lines]
+L69: export interface TrainingModuleMatch {
+L83: export interface RiskQueueItem {
+L98: export interface RiskQueueResponse {
+L105: function classifyRiskLevel(score: number, config: PERConfig): string {
+L112: class PQAAnalyticsService {
+L1123: export const pqaAnalyticsService = new PQAAnalyticsService();
+LIMIT L32: * `pqaAnalyticsService` (the singleton), and unit tests can mock the class.
+
+FILE artifacts/jawn-iee/source/documents/pqa/pqaAuditor.service.ts [source, 1950 lines]
+L56: class PQAuditorService {
+L435: description: 'Default deadline',
+L1531: description: 'Wages/Earned Income',
+L1536: description: 'Shelter Costs',
+L1541: description: 'Total Gross Income',
+L1563: description: 'Categorical Eligibility',
+L1575: description: 'ABAWD Status',
+L1587: description: 'Benefit Allotment Calculation',
+L1762: export const pqaAuditorService = new PQAuditorService();
+L1764: export async function getPerConfigDeadlines() {
+L1771: export async function insertPerConfigDeadline(
+L1781: export type PerConfigDeadlineUpdate = {
+L1792: export async function updatePerConfigDeadline(
+L1806: export async function getPerPriorityThresholds() {
+L1813: export async function insertPerPriorityThreshold(
+L1823: export type PerPriorityThresholdUpdate = {
+L1832: export async function updatePerPriorityThreshold(
+L1846: export async function getPerErrorTypeMappings() {
+L1853: export async function insertPerErrorTypeMapping(
+L1863: export type PerErrorTypeMappingUpdate = {
+L1873: export async function updatePerErrorTypeMapping(
+L1887: export async function getSnapAssetLimits() {
+L1895: export async function getSnapIncomeLimits(_benefitProgramId?: string) {
+L1914: export async function getMedicaidIncomeLimits(
+L1943: export async function getSsiProgramLimits() {
+
+FILE artifacts/jawn-iee/source/documents/pqa/pqaConfig.service.ts [source, 116 lines]
+L7: export async function getCorrectionDeadlines(): Promise<
+L30: export async function getPriorityThresholds(): Promise<Record<string, number>> {
+L54: export async function getActiveConfig(): Promise<PQAConfig> {
+L83: export async function getQCVerificationStandards(): Promise<QCStandards> {
+
+FILE artifacts/jawn-iee/source/documents/pqa/types.ts [source, 257 lines]
+L3: export const ROOT_CAUSE_TAXONOMY = {
+L6: label: 'Agency Error',
+L7: description: 'Agency failed to follow established policy or procedure',
+L19: label: 'Client Error',
+L33: label: 'System Error',
+L47: label: 'Policy Error',
+L48: description: 'Policy misinterpretation, ambiguity, or outdated guidance',
+L60: label: 'Documentation Error',
+L61: description: 'Missing, incomplete, or incorrect case documentation',
+L73: export type RootCauseCategory = keyof typeof ROOT_CAUSE_TAXONOMY;
+L75: export interface PerQueueDbRow {
+L104: export interface PerStatsCountRow {
+L109: export interface PerPriorityRow {
+L114: export interface PerErrorTypeRow {
+L119: export interface PerComplianceRow {
+L124: export interface PerQcRow {
+L130: export interface PerAvgTimeRow {
+L134: export interface CorrectionDeadlineConfig {
+L141: export interface Z3Violation {
+L148: export type ProgramType = (typeof cases.program.enumValues)[number];
+L150: export type PQAErrorType =
+L162: export type PQAErrorCategory =
+L169: export type PQAPriority = 'critical' | 'high' | 'medium' | 'low';
+L171: export type PQAStatus =
+L180: export interface PQAQueueItem {
+L209: export interface PQAScanResult {
+L216: export interface PQACorrectionInput {
+L226: export interface QCStandards {
+L241: export interface PQAConfig {
+L257: export type PERConfig = PQAConfig;
+
+FILE artifacts/jawn-iee/source/documents/retention/documentRetentionScheduler.ts [source, 159 lines]
+L24: class DocumentRetentionScheduler {
+L159: export const documentRetentionScheduler = new DocumentRetentionScheduler();
+
+FILE artifacts/jawn-iee/source/documents/schema/documents.schema.ts [source, 510 lines]
+L29: export const documents = pgTable(
+L128: export const documentTypes = pgTable('document_types', {
+L140: export type DocumentType = typeof documentTypes.$inferSelect;
+L142: export type InsertDocumentType = typeof documentTypes.$inferInsert;
+L144: export const documentReviewQueue = pgTable(
+L186: export const documentVersions = pgTable(
+L217: export type Document = typeof documents.$inferSelect;
+L219: export type InsertDocument = typeof documents.$inferInsert;
+L221: export type DocumentVersion = typeof documentVersions.$inferSelect;
+L223: export type InsertDocumentVersion = typeof documentVersions.$inferInsert;
+L225: export type DocumentRequirementRule =
+L228: export const documentChunks = pgTable(
+L261: export type DocumentChunk = typeof documentChunks.$inferSelect;
+L263: export type InsertDocumentChunk = typeof documentChunks.$inferInsert;
+L265: export const extractionJobs = pgTable(
+L291: export type ExtractionJob = typeof extractionJobs.$inferSelect;
+L293: export type InsertExtractionJob = typeof extractionJobs.$inferInsert;
+L295: export const ruleExtractionLogs = pgTable(
+L325: export type RuleExtractionLog = typeof ruleExtractionLogs.$inferSelect;
+L327: export type InsertRuleExtractionLog = typeof ruleExtractionLogs.$inferInsert;
+L329: export const verificationRequirementsMet = pgTable(
+L370: export const documentVerifications = pgTable('document_verifications', {
+L422: export const documentRequirementTemplates = pgTable(
+L459: export type InsertDocumentRequirementTemplate =
+L461: export type SelectDocumentRequirementTemplate =
+L467: export const documentClassificationFeedback = pgTable(
+L493: export type InsertDocumentClassificationFeedback =
+L495: export type SelectDocumentClassificationFeedback =
+L502: export const DOCUMENT_SOURCES = {
+L509: export type DocumentSource =
+
+FILE artifacts/jawn-iee/source/documents/verification/UnifiedDocumentService.ts [source, 219 lines]
+L33: function detectMimeType(filePath: string): string {
+L38: function detectTaxDocType(filePath: string): string | null {
+L57: class UnifiedDocumentService {
+L219: export const unifiedDocumentService = new UnifiedDocumentService();
+
+FILE artifacts/jawn-iee/source/documents/verification/document.repository.ts [source, 111 lines]
+L10: export async function getDocument(
+L21: export async function embedDocumentChunkById(id: number): Promise<boolean> {
+L61: export interface DocumentChunkSearchResult {
+L86: export async function searchDocumentChunksByEmbedding(
+
+FILE artifacts/jawn-iee/source/documents/verification/documentCompleteness.service.ts [source, 202 lines]
+L26: export interface CompletenessInput {
+L32: export interface CompletenessResult {
+L98: function getStalenessWindowDays(
+L108: function isStale(
+L121: export class DocumentCompletenessService {
+L202: export const documentCompletenessService = new DocumentCompletenessService();
+
+FILE artifacts/jawn-iee/source/documents/verification/documentProofValidation.service.ts [source, 1152 lines]
+L34: export type ProofRequirementType =
+L48: export type ProofValidityStatus = 'SAT' | 'UNSAT' | 'NEEDS_REVIEW' | 'ERROR';
+L57: export interface PreClassifiedResult {
+L66: export interface ProofValidationRequest {
+L92: export interface HouseholdContext {
+L99: export interface PerProgramResult {
+L104: export interface ProofValidationResult {
+L135: export interface ExtractedProofFact {
+L142: export interface ViolationTrace {
+L150: export interface LegalCitation {
+L351: class DocumentProofValidationService {
+L916: title: 'SNAP Application Processing',
+L921: title: 'TANF Verification Requirements',
+L926: title: 'Medicaid Verification Procedures',
+L931: title: 'CHIP Eligibility Verification',
+L937: title: 'SSI Income and Resource Verification',
+L943: title: 'OHEP Verification Requirements',
+L949: title: 'LIHEAP Eligibility Verification',
+L955: title: 'WIC Certification and Verification',
+L961: title: 'CCDF Eligibility Verification',
+L967: title: 'Summer EBT Eligibility Verification',
+L973: title: 'Housing Choice Voucher Eligibility Verification',
+L979: title: 'VITA Tax Preparation Verification',
+L985: title: 'Earned Income Tax Credit Verification',
+L991: title: 'Child Tax Credit Verification',
+L1151: export const documentProofValidationService =
+
+FILE artifacts/jawn-iee/source/documents/verification/documentVerdictEngine.service.ts [source, 561 lines]
+L31: export type VerdictOutcome = 'ACCEPTED' | 'REJECTED' | 'NEEDS_REVIEW';
+L33: export interface DocumentVerdictInput {
+L40: export interface RequirementResult {
+L48: export interface DocumentVerdict {
+L60: export const STALENESS_DAYS: Record<
+L108: export const STALENESS_DAYS_FEDERAL: Record<ProofRequirementType, number> = {
+L123: function getStalenessWindowDays(
+L155: export const DOC_TYPE_TO_REQUIREMENTS: Record<string, ProofRequirementType[]> =
+L223: function getDefaultPrograms(jurisdictionCode: string): string[] {
+L231: function isIdentityDocument(subType: string): boolean {
+L235: function computeAgeDays(
+L244: function isExpired(
+L252: function checkRequirement(
+L366: async function persistVerdicts(
+L419: class DocumentVerdictEngineService {
+L561: export const documentVerdictEngine = new DocumentVerdictEngineService();
+
+FILE artifacts/jawn-iee/source/documents/verification/evaluation.service.ts [source, 94 lines]
+L11: class EvaluationService {
+L94: export const evaluationService = new EvaluationService();
+
+FILE artifacts/jawn-iee/source/documents/verification/ports/DocumentVerificationPort.ts [source, 31 lines]
+L1: export interface DocumentField {
+L8: export interface VerificationRule {
+L16: export interface DocumentVerificationResult {
+L25: export interface DocumentVerificationPort {
+
+FILE artifacts/jawn-iee/source/documents/verification/ports/adapters/DocumentVisionAdapter.ts [source, 82 lines]
+L12: export class DocumentVisionAdapter implements DocumentVerificationPort {
+L82: export const documentVisionAdapter = new DocumentVisionAdapter();
+
+FILE artifacts/jawn-iee/source/documents/verification/qc-browser-ceremony-blocked.md [documentation, 25 lines]
+L1: # jawn_qc browser login and MFA ceremony — blocked
+L5: ## Browser observation
+L12: ## Server observation
+L19: ## Evidence still required

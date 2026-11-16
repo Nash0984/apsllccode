@@ -1,0 +1,20 @@
+FILE frontend/staffAuth.css [source, 10 lines]
+LIMIT L5: .cl-formFieldInput::placeholder { color: #595959; opacity: 1; }
+
+FILE frontend/staffAuth.jsx [source, 191 lines]
+L15: function stripBase(path) {
+L25: export async function waitForStaffAuth() {
+L33: export async function signOutStaff() {
+L37: function SessionBridge() {
+L45: async function api(path, body) {
+L54: function Home() {
+L68: function Access({ setup = false }) {
+L85: async function submit(event, owner) {
+L129: function ClerkProviderWithRoutes({ renderPages }) {
+L175: <Route path="/sign-in/*?"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /></Route>
+L176: <Route path="/sign-up/*?"><SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} /></Route>
+L177: <Route path="/setup.html"><Access setup /></Route>
+L178: <Route path="/staff-access"><Access /></Route>
+L179: <Route path="/" component={Home} />
+L180: <Route><h1>Page not found</h1><a href="/">Return home</a></Route>
+LIMIT L183: <footer className="footer"><div className="footer-inner">Staff identity is managed by Clerk. Agency authorization is enforced separately. Synthetic records only.</div></footer>

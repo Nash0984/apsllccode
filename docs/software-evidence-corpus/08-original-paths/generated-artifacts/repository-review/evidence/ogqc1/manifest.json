@@ -1,0 +1,1591 @@
+{
+  "commit": "a34c03c635994bfea9819d8865ae0508f0827074",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 36,
+      "sha256": "d15f232be465c9c8646f8af762131180e79f266aaac444919a5493efcaa4cb38",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": "README.md",
+      "bytes": 9921,
+      "sha256": "a15f1714db1488504d8e9e948de4f8f7674b3f04c8f29a8ea92a9c403b1a00bf",
+      "kind": "documentation",
+      "lines": 148,
+      "content_scanned": true
+    },
+    {
+      "path": "client/index.html",
+      "bytes": 494,
+      "sha256": "44b9ecc6e00ff2cf36c1e11047b70edf1efa80a84e10e82df417bb97f8dc1ffd",
+      "kind": "source",
+      "lines": 13,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/App.tsx",
+      "bytes": 1245,
+      "sha256": "5791c47ed8741dd7e3c7b93a5aa47bebf968d9096c0825a098186bf3cbfac354",
+      "kind": "source",
+      "lines": 38,
+      "content_scanned": true,
+      "symbols_found": 6,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/_shared/qcConstants.ts",
+      "bytes": 1186,
+      "sha256": "911574fdbab98bb644dfee921180ebbd3445a5d2c09b435e7e1cf20ff7f78575",
+      "kind": "source",
+      "lines": 46,
+      "content_scanned": true,
+      "symbols_found": 7,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/AIGuardrails.tsx",
+      "bytes": 12279,
+      "sha256": "690dc53fddb987624501598312f12747a13194f89dc2ac156ce5cbc12b617921",
+      "kind": "source",
+      "lines": 311,
+      "content_scanned": true,
+      "symbols_found": 9,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/AppShell.tsx",
+      "bytes": 393,
+      "sha256": "852c5e76824e0286d3c6b694f11baf59de907d76b3dfb61648cd00aa6eb6d866",
+      "kind": "source",
+      "lines": 17,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/Header.tsx",
+      "bytes": 819,
+      "sha256": "8e1e1b033e7d0deafd4cdf8638426e4f8aed511b8c45cd5b41b87dfd4523eed8",
+      "kind": "source",
+      "lines": 23,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/PolicyChatWidget.tsx",
+      "bytes": 770,
+      "sha256": "2b0654a2d09118b04cfbb71bd60fdc12fd19dedd1d96943870b7c7336a556141",
+      "kind": "source",
+      "lines": 23,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/QueryStateHandler.tsx",
+      "bytes": 2375,
+      "sha256": "9982f7b949805059798a20e8ceae129787768fbee3492b5cd08177ae21e0bf03",
+      "kind": "source",
+      "lines": 84,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/RiskAnalysis.tsx",
+      "bytes": 7146,
+      "sha256": "8a13767b1fd5024741467d72945d489ac1bb028188354f92e694cbf7338bbf8b",
+      "kind": "source",
+      "lines": 177,
+      "content_scanned": true,
+      "symbols_found": 5,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/per/TrainingImpactTracing.tsx",
+      "bytes": 26485,
+      "sha256": "a6de6026d3d31d319eaeda22bed694c60817b4a2011a7054fc7a17d3b20f0b1f",
+      "kind": "source",
+      "lines": 683,
+      "content_scanned": true,
+      "symbols_found": 13,
+      "limit_markers_found": 4
+    },
+    {
+      "path": "client/src/components/per/dashboard/FFYComplianceCard.tsx",
+      "bytes": 4797,
+      "sha256": "2a97f5bf2cd5f6f1e132b42380436ab4bcbf09ef15d283d627acae82ebb44abf",
+      "kind": "source",
+      "lines": 126,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/per/dashboard/PERQueueStatsPanel.tsx",
+      "bytes": 8968,
+      "sha256": "70142b2c7b8a593145d214cedd9ac9c413ccada61612531e5754a7a12dfd4fb7",
+      "kind": "source",
+      "lines": 209,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/per/dashboard/PermComplianceTab.tsx",
+      "bytes": 4579,
+      "sha256": "62df9864710de3d11369d76089c966f9fe2f820d2238f40c1b9fff8e60019ed6",
+      "kind": "source",
+      "lines": 111,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/per/dashboard/RiskQueueTab.tsx",
+      "bytes": 7204,
+      "sha256": "e5af51bc056b313047bc461f9b477bdf483a69264962bed6a29b0c9b3a8379a8",
+      "kind": "source",
+      "lines": 167,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/per/dashboard/SolutionsHubTab.tsx",
+      "bytes": 12026,
+      "sha256": "48451c0e88a47328d992fb54ab674569fbdd884b8cb8062f7a5d357437ec982c",
+      "kind": "source",
+      "lines": 207,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/per/dashboard/SupervisorDashboardTab.tsx",
+      "bytes": 18300,
+      "sha256": "dcb56adb33babf663255a438248a9fb066ab72ded8969c13ae242f4b37161b78",
+      "kind": "source",
+      "lines": 411,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "client/src/components/per/dashboard/_stubs.tsx",
+      "bytes": 1972,
+      "sha256": "a698ffe00f369b4270ef435653c17cf39c0e190d98718ed910a76c014c975f84",
+      "kind": "source",
+      "lines": 62,
+      "content_scanned": true,
+      "symbols_found": 11,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "client/src/components/per/dashboard/index.ts",
+      "bytes": 1201,
+      "sha256": "0e665781e527ca5b466df683f8b5807749ee0685c8c5dfbfe68da88ebead9f89",
+      "kind": "source",
+      "lines": 34,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "client/src/components/per/dashboard/types.ts",
+      "bytes": 8258,
+      "sha256": "f9b9a89d2f54b515033a474540de9518f5996cd82ccdda43c6d82b568964cf17",
+      "kind": "source",
+      "lines": 352,
+      "content_scanned": true,
+      "symbols_found": 23,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/per/dashboard/utils.ts",
+      "bytes": 1361,
+      "sha256": "b1080655bedfb9bdd9f4346844d038c8583d73a93caa3fdd16d7375b57b8ad3c",
+      "kind": "source",
+      "lines": 43,
+      "content_scanned": true,
+      "symbols_found": 7,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/qc/QCDataQuestionsTable.tsx",
+      "bytes": 3671,
+      "sha256": "0f667656370ddb55fef4e208338119931d324714e7cc09c78ee8798259d6962c",
+      "kind": "source",
+      "lines": 84,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 3
+    },
+    {
+      "path": "client/src/components/qc/QCFNS380FaceSheet.tsx",
+      "bytes": 7205,
+      "sha256": "6379b853b52657e3cb703da026e779f2a2d73334c21ad7ada75a0d8b79a92c6d",
+      "kind": "source",
+      "lines": 165,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 6
+    },
+    {
+      "path": "client/src/components/qc/QCHeaderTabs.tsx",
+      "bytes": 36498,
+      "sha256": "60c71a6bbf80245a2126826e69d390b9bebc4f69bd8561f4541c3714b6c84a4c",
+      "kind": "source",
+      "lines": 752,
+      "content_scanned": true,
+      "symbols_found": 17,
+      "limit_markers_found": 17
+    },
+    {
+      "path": "client/src/components/qc/QCIncomeSection.tsx",
+      "bytes": 9598,
+      "sha256": "943bd84eecf0e19f717dc4353246726bd9eaed9d281b50ab2dc903e45ed1fcf5",
+      "kind": "source",
+      "lines": 185,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "client/src/components/qc/modern/QCCaseReviewModern.tsx",
+      "bytes": 19344,
+      "sha256": "7e3772a2f5cf918ad14bd8ae79e202bd472e82529c589d66e41e43fef0b226ff",
+      "kind": "source",
+      "lines": 482,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/qc/modern/QCViewToggle.tsx",
+      "bytes": 1471,
+      "sha256": "d56598872723d64ba8f3103153c88f013a97295906144d6962f096bb4e899879",
+      "kind": "source",
+      "lines": 49,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/qc/modern/steps/StepBenefitCalc.tsx",
+      "bytes": 7879,
+      "sha256": "8d3ea18d73941b4e85e58071435a0c68343b935a95f5a721cde4538746013110",
+      "kind": "source",
+      "lines": 134,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/qc/modern/steps/StepCaseOverview.tsx",
+      "bytes": 8888,
+      "sha256": "3747c4a0016be93ff7ed9e5435b85317cdfe2eee6c4f74c5a7865983bf48f5a3",
+      "kind": "source",
+      "lines": 176,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 6
+    },
+    {
+      "path": "client/src/components/qc/modern/steps/StepDataQuestions.tsx",
+      "bytes": 6102,
+      "sha256": "b3242ffc3534fea07d4d6268aa7426ee3d05d2fa86f34c02ebbcad7acb96630e",
+      "kind": "source",
+      "lines": 110,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 3
+    },
+    {
+      "path": "client/src/components/qc/modern/steps/StepDeductions.tsx",
+      "bytes": 5970,
+      "sha256": "8a3317884793cbf04dfd332c3e7fbf33b1d4a750e641019270245d593214fbb0",
+      "kind": "source",
+      "lines": 103,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 3
+    },
+    {
+      "path": "client/src/components/qc/modern/steps/StepErrorDetermination.tsx",
+      "bytes": 12743,
+      "sha256": "86a4a5e75a71f75e1967ce91de6709e3c89965cf187d12d5f013d0b25626f099",
+      "kind": "source",
+      "lines": 233,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "client/src/components/qc/modern/steps/StepIncome.tsx",
+      "bytes": 9343,
+      "sha256": "25653fceb4767905c5b6a5a934bf2a33c36b9e5263c2068da5a72781e6aac878",
+      "kind": "source",
+      "lines": 169,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 8
+    },
+    {
+      "path": "client/src/components/qc/modern/steps/StepNonFinancial.tsx",
+      "bytes": 6866,
+      "sha256": "0d7e5c387e5787a694a5184dc8c45bcfb6a56d31f49af8486328353574efa332",
+      "kind": "source",
+      "lines": 122,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 3
+    },
+    {
+      "path": "client/src/components/qc/modern/steps/index.ts",
+      "bytes": 381,
+      "sha256": "08314a3844678d37a149344f893bc88cf153ac964724346f947de2c2a4cb8e9c",
+      "kind": "source",
+      "lines": 7,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/qc/modern/types.ts",
+      "bytes": 2452,
+      "sha256": "55317772df499220b370c2f4ea712aba4b6c0e192af1777e8c80115070eaa417",
+      "kind": "source",
+      "lines": 44,
+      "content_scanned": true,
+      "symbols_found": 5,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/qc/types.ts",
+      "bytes": 10160,
+      "sha256": "e3aa95dd0e34e290b44b55b860c76c8d491630ec55a23c6a546dcbbed990dc3f",
+      "kind": "source",
+      "lines": 213,
+      "content_scanned": true,
+      "symbols_found": 25,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/shared/Redact.tsx",
+      "bytes": 2050,
+      "sha256": "d22724d37cfa08d121a05eaf8a3b11147022a0880620c20cbfd9f2adfa8cc633",
+      "kind": "source",
+      "lines": 66,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/snap/HelpTooltip.tsx",
+      "bytes": 1312,
+      "sha256": "776d4865f06be6ab97e689beea33c3e4dc0acc21b97fc099332f3a75f1600cc5",
+      "kind": "source",
+      "lines": 45,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/OmnichannelAssistanceButton.tsx",
+      "bytes": 11805,
+      "sha256": "711f72e52f420f9c16251287c443c6f4ba50759f2651609a565a3a7d8524aea4",
+      "kind": "source",
+      "lines": 276,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/accordion.tsx",
+      "bytes": 1977,
+      "sha256": "6b84cb28b5c8e2129d854cffb8c5ba0161758d577db6db30a380cf593a8c0705",
+      "kind": "source",
+      "lines": 56,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/alert-dialog.tsx",
+      "bytes": 4444,
+      "sha256": "dfd268945bc9c95ec7538c3b64bcb92b0faed37c9bbc23476ae819945c6b9be4",
+      "kind": "source",
+      "lines": 139,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/alert.tsx",
+      "bytes": 1932,
+      "sha256": "6fa4bf091c3dd94a907b03af367f2621e6d7f3db7659abcb42ceb59f6b6cbe05",
+      "kind": "source",
+      "lines": 61,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/avatar.tsx",
+      "bytes": 1419,
+      "sha256": "e78b35ed76c67d8ff50603fbe0dfa4fe600097bd860d89e65beea3e16683dad8",
+      "kind": "source",
+      "lines": 50,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/badge.tsx",
+      "bytes": 1428,
+      "sha256": "e123811fcd3e50888872cf3943e140496834e361d90cf17611397689eecd49ce",
+      "kind": "source",
+      "lines": 42,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/breadcrumb.tsx",
+      "bytes": 2712,
+      "sha256": "c3d3dcb0d82fc5e91d8830bac7fead905686fe876f1f42c3ed872bb0a6b6584e",
+      "kind": "source",
+      "lines": 115,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/button.tsx",
+      "bytes": 1947,
+      "sha256": "5a0a0d0e69635fe8b82aacff6c1e4940437893e3bdd345e9ec96d39cbc87f416",
+      "kind": "source",
+      "lines": 52,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/calendar.tsx",
+      "bytes": 2760,
+      "sha256": "67d28ef21f9a701143b14bb6c9b86f2360dfc53f7411734028ede3ed8dd68b40",
+      "kind": "source",
+      "lines": 66,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/card.tsx",
+      "bytes": 1872,
+      "sha256": "651885c7612893258a0aea57916d889976099f63381d93aa695616e3f7d3cfa5",
+      "kind": "source",
+      "lines": 78,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/checkbox.tsx",
+      "bytes": 1178,
+      "sha256": "ebeef21c20a23dd843bb9dcdd222be1a1fa5b25ded260707b29fd740e9869aa2",
+      "kind": "source",
+      "lines": 27,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/collapsible.tsx",
+      "bytes": 346,
+      "sha256": "3938fe6be771476df0c70b635f651bb0cd07387ae177d16b96d91f2b01bf64fe",
+      "kind": "source",
+      "lines": 10,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/contextual-help.tsx",
+      "bytes": 1652,
+      "sha256": "3a1954472b38b660aab8df08b70fa160021665cdaeea85865c0813cc77875263",
+      "kind": "source",
+      "lines": 61,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/dialog.tsx",
+      "bytes": 3898,
+      "sha256": "6d970f9dbdf8c02c0b8cd3fbaeaa65783eabb1758140dd4c1fd81e61a270bf53",
+      "kind": "source",
+      "lines": 121,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/dropdown-menu.tsx",
+      "bytes": 7609,
+      "sha256": "aca10633792d03bb541e09ea106b5e1f3de429b69b3cade5ccfb7dca20289424",
+      "kind": "source",
+      "lines": 198,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/empty-state.tsx",
+      "bytes": 1627,
+      "sha256": "15144408a5a53fa2be0b6dddd9909e8d60658a56b255878d4ebbff9a98437a2c",
+      "kind": "source",
+      "lines": 68,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/form.tsx",
+      "bytes": 4164,
+      "sha256": "27e1fda87607953765bf471e0c38ee7c496644adb872cc9af8dd078a4b1a5c13",
+      "kind": "source",
+      "lines": 180,
+      "content_scanned": true,
+      "symbols_found": 5,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/hover-card.tsx",
+      "bytes": 1198,
+      "sha256": "c6d7e532ba61870b182feffa9bcf468c385c99784123dbb50ae13d2282bd58ea",
+      "kind": "source",
+      "lines": 29,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/info-popover.tsx",
+      "bytes": 943,
+      "sha256": "69ac31b0f1fe43e278e65e155a848160405bb52a42b0dd0760108402affcddf4",
+      "kind": "source",
+      "lines": 35,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/input.tsx",
+      "bytes": 809,
+      "sha256": "8c3797036b15bc54a1beb7451751ca1f55a3c3370ef494a75f8e3b3de9ad2d44",
+      "kind": "source",
+      "lines": 21,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "client/src/components/ui/label.tsx",
+      "bytes": 717,
+      "sha256": "21967c168fa6e3d59aa313bf5313ce6fbd478e7eaa3fbef13dba997d2cb9fb2d",
+      "kind": "source",
+      "lines": 23,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/legal-notice-collapsible.tsx",
+      "bytes": 1424,
+      "sha256": "92ac2a7cf364725a684c225fd6143241e0bcb669f04423c868725b168393442a",
+      "kind": "source",
+      "lines": 51,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/loading.tsx",
+      "bytes": 5380,
+      "sha256": "f289148d48006a3710300f7d5d6e59646cce97ff9ef4217132d3897544a01044",
+      "kind": "source",
+      "lines": 202,
+      "content_scanned": true,
+      "symbols_found": 12,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/md-alert.tsx",
+      "bytes": 2411,
+      "sha256": "ca04039b31d63751bcc3df71742ed6411f45f9e70677e1d4d2f818ca3f67495e",
+      "kind": "source",
+      "lines": 85,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/page-context-tag.tsx",
+      "bytes": 1221,
+      "sha256": "d6392078f7bbf3b553528564ae7f5501ef1471b3360751de1c37642e3f58228b",
+      "kind": "source",
+      "lines": 41,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/pagination.tsx",
+      "bytes": 2751,
+      "sha256": "6d66283fc04f3901772f15f3108bda732efc75ce878e0d8ecf8f9fc3b0c63c26",
+      "kind": "source",
+      "lines": 117,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/popover.tsx",
+      "bytes": 1280,
+      "sha256": "d853c561833e545879a56e2c4de18a92653de1e55e9e7fae463540679924ac0c",
+      "kind": "source",
+      "lines": 29,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/progress.tsx",
+      "bytes": 754,
+      "sha256": "0d1922617ff790273c34ec4709f791e173e9a5bc5cb94c92198b1842e415bfce",
+      "kind": "source",
+      "lines": 31,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/quick-actions.tsx",
+      "bytes": 3523,
+      "sha256": "429431fa8363b2a4a666ca3142ea45fbbf7f9263fbb6ef7e21b7505ce86f6ba6",
+      "kind": "source",
+      "lines": 123,
+      "content_scanned": true,
+      "symbols_found": 6,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/radio-group.tsx",
+      "bytes": 1467,
+      "sha256": "74f87531da1fde8d3c07dbd7b380ee6508a70d5c0af1c22e2d2c33d66cc79f10",
+      "kind": "source",
+      "lines": 42,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/resizable.tsx",
+      "bytes": 1687,
+      "sha256": "942790988010ef58b651223326ee528c782df7c705bb5395d4099e1dff63180f",
+      "kind": "source",
+      "lines": 49,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/scroll-area.tsx",
+      "bytes": 494,
+      "sha256": "25af669b53ff143aa64661ea1883df7ba15975108b99b835ce36349b80aa27e9",
+      "kind": "source",
+      "lines": 21,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/select.tsx",
+      "bytes": 3653,
+      "sha256": "3d3dfa7cd3abbd62cdbfad891d98daa59df0df000e966265b43518d6a1d655d9",
+      "kind": "source",
+      "lines": 91,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "client/src/components/ui/separator.tsx",
+      "bytes": 755,
+      "sha256": "1d635737a6e99be9a7b6f95a3ebd838afe695a3d9f94ab88e834f30ccda169ee",
+      "kind": "source",
+      "lines": 28,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/sheet.tsx",
+      "bytes": 4377,
+      "sha256": "9f1819f15d79ea94575174b629edea673d13144b412359b4cf88a5e076530942",
+      "kind": "source",
+      "lines": 140,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/sidebar.tsx",
+      "bytes": 23567,
+      "sha256": "fcf9c1332e49671509ed9aeb2c334939d0765014d17aec3156d18ecb3b1be0f4",
+      "kind": "source",
+      "lines": 771,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/skeleton.tsx",
+      "bytes": 261,
+      "sha256": "a72a9d8fc1c1999b5411a33391c5e70048863c5865629077280e943ca85689a8",
+      "kind": "source",
+      "lines": 15,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/slider.tsx",
+      "bytes": 1077,
+      "sha256": "61e959d046f72e295d73a822b9afc7cc87ec6d1007905f2572e6117d7b2067b6",
+      "kind": "source",
+      "lines": 26,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/status-badge.tsx",
+      "bytes": 1960,
+      "sha256": "0a8f549c7448a94684b190b30ec85b4ca9250173adb51693add48cd2d52ca1f7",
+      "kind": "source",
+      "lines": 81,
+      "content_scanned": true,
+      "symbols_found": 10,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/switch.tsx",
+      "bytes": 1144,
+      "sha256": "6c654ca1677db52fcff12a7dc6e5225c2853682f07aa08c2efeb72ccf8840046",
+      "kind": "source",
+      "lines": 26,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/table.tsx",
+      "bytes": 2765,
+      "sha256": "1da243956282c040db49d5718d2f0093a705fbbdfa3a25f51c1a31a069c45093",
+      "kind": "source",
+      "lines": 117,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/tabs.tsx",
+      "bytes": 1883,
+      "sha256": "d9958fd005db42bcca4f2c12ede63500e74f1a9bd82ddc3a6bf6fcb369706f07",
+      "kind": "source",
+      "lines": 53,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/textarea.tsx",
+      "bytes": 694,
+      "sha256": "6f408cc941c62b05b613b90bf37fdabbf931474aee37ec74ccd5b16582a21cf6",
+      "kind": "source",
+      "lines": 21,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "client/src/components/ui/toast.tsx",
+      "bytes": 4890,
+      "sha256": "adcb61696495f272e990fbc6c6071f2f6c666716c84a7084a67337e87f9db10e",
+      "kind": "source",
+      "lines": 125,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/toaster.tsx",
+      "bytes": 777,
+      "sha256": "a6df21d77b586ca1468e38052bd58e44c056721a40a48c8a0cc8fb5edbd39f65",
+      "kind": "source",
+      "lines": 33,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/toggle.tsx",
+      "bytes": 1527,
+      "sha256": "c9a401b2e134f28d870f3f44330b9d91d66bd2ac7ced3ad67039a2bb3d52e8f0",
+      "kind": "source",
+      "lines": 43,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/tooltip.tsx",
+      "bytes": 1209,
+      "sha256": "2f26d20816448c630faccbda5ae9b4fe47c36f1fb14dbbd85b6652b7c24c1d51",
+      "kind": "source",
+      "lines": 30,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/ui/verification-stamp.tsx",
+      "bytes": 2257,
+      "sha256": "c74f199c8ad1d1ed877b3dfd22fbe2b740a177ce78f1ef4137269d282a6f1dba",
+      "kind": "source",
+      "lines": 82,
+      "content_scanned": true,
+      "symbols_found": 7,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/wizard/WizardContextRibbon.tsx",
+      "bytes": 1851,
+      "sha256": "9629d05c296e8e83a573084f82b81d1b3cd22ba929237c9fdbd11dca032b5bd9",
+      "kind": "source",
+      "lines": 55,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/wizard/WizardNavigationFooter.tsx",
+      "bytes": 2787,
+      "sha256": "092f778585e2731daf6f135e5bad2b593bf074243e5c3076d0d8e636f0ee7796",
+      "kind": "source",
+      "lines": 86,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/wizard/WizardStepLayout.tsx",
+      "bytes": 3090,
+      "sha256": "4df9c8da8e41cdcce9e619df3b3aa7c988abdf5c492d3f8cbe1c5d33007ec726",
+      "kind": "source",
+      "lines": 100,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/wizard/WizardStepProgressBar.tsx",
+      "bytes": 3486,
+      "sha256": "cf59039ebad8cc4ea4c119b9c847081a111f6348a22e796ddf201bfa4f27eaf3",
+      "kind": "source",
+      "lines": 78,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/wizard/index.ts",
+      "bytes": 341,
+      "sha256": "02b4129ea02b217f0f81f3b7d0c3389ffbb10c4fb41713f734c3b3a1e8882001",
+      "kind": "source",
+      "lines": 5,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/components/wizard/types.ts",
+      "bytes": 516,
+      "sha256": "6d1f2fe4aa6308060e0d44ef56e9640f4e77159a632218c44a550d33aeb54382",
+      "kind": "source",
+      "lines": 25,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/config/pageRegistry.ts",
+      "bytes": 605,
+      "sha256": "ce1abad556db194b977fbfd27c927b0aa685cf1264afe4bbeef0a6167e320a02",
+      "kind": "source",
+      "lines": 25,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/contexts/LanguageContext.tsx",
+      "bytes": 934,
+      "sha256": "d53e8ae08945675b524ec8d3ce65785ace40596d53c515539daf71a1a0291fb1",
+      "kind": "source",
+      "lines": 34,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/contexts/TenantContext.tsx",
+      "bytes": 1251,
+      "sha256": "6c9fec325fe8bc77306a37dfac9f658ccb1e80cf5da4c89527661788618458e8",
+      "kind": "source",
+      "lines": 61,
+      "content_scanned": true,
+      "symbols_found": 5,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/hooks/use-auth.ts",
+      "bytes": 868,
+      "sha256": "91ec3f1e1775e54dc0c2a26c0f43394d4326b673794365d2d1cdcf6d6a07977b",
+      "kind": "source",
+      "lines": 39,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/hooks/use-toast.ts",
+      "bytes": 2238,
+      "sha256": "209819c54de2f843b30a60400eb77954c6d6fa3d247f95b27ef7eff85a965914",
+      "kind": "source",
+      "lines": 89,
+      "content_scanned": true,
+      "symbols_found": 8,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/hooks/useJurisdiction.ts",
+      "bytes": 1486,
+      "sha256": "8fe0ce4ca15aa7d9b8a9b85d344a6211bfe8102436ad47533cd34c79875dd5bd",
+      "kind": "source",
+      "lines": 53,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/hooks/useTenant.ts",
+      "bytes": 133,
+      "sha256": "488b7d8e545d1d3b93b505aca2ac59f0ed22a1577d163ddddcd0ce2b9ae727b4",
+      "kind": "source",
+      "lines": 2,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/index.css",
+      "bytes": 1779,
+      "sha256": "0b77092342e767310c05d85c3711a2671c802c05b33b1381d4814c9043d869e9",
+      "kind": "source",
+      "lines": 64,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/lib/exportUtils.ts",
+      "bytes": 1587,
+      "sha256": "1897e8efe8313a8378943a6d684d87d09d8d04b6f94067786c6de41954d463d3",
+      "kind": "source",
+      "lines": 47,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/lib/formatCurrency.ts",
+      "bytes": 8703,
+      "sha256": "0961ce12c611690dd1c5c369f84e262448395632adcdf4792fc8fb0dbf50b8b4",
+      "kind": "source",
+      "lines": 229,
+      "content_scanned": true,
+      "symbols_found": 13,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/lib/queryClient.ts",
+      "bytes": 3783,
+      "sha256": "a684520f14a999581fd89225e6cda0c2a7f95202e9cec299e89365568f1a3a04",
+      "kind": "source",
+      "lines": 151,
+      "content_scanned": true,
+      "symbols_found": 11,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/lib/utils.ts",
+      "bytes": 169,
+      "sha256": "4acbc7165a8d54738ff62b51414e772c08fe78434e524e6d8770180d3ba2925f",
+      "kind": "source",
+      "lines": 6,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/main.tsx",
+      "bytes": 938,
+      "sha256": "4340c562e89c31f556cdda3d36d6c1ec13c1d0c627dd965730ce16677d1e0ed9",
+      "kind": "source",
+      "lines": 30,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/pages/admin/PerDashboard.tsx",
+      "bytes": 60612,
+      "sha256": "95113b1ad0de2e7472eb4dc4dfdc1f533ec598857d3c8f40a9144eef1cdc18e6",
+      "kind": "source",
+      "lines": 1128,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/src/pages/supervisor/SupervisorCockpit.tsx",
+      "bytes": 42039,
+      "sha256": "2ec7940a8c0b4053a3dce426b14ccb548026f866da41f379ee69af64208787dd",
+      "kind": "source",
+      "lines": 948,
+      "content_scanned": true,
+      "symbols_found": 14,
+      "limit_markers_found": 6
+    },
+    {
+      "path": "client/src/version.ts",
+      "bytes": 440,
+      "sha256": "ff1e21cfeb7b8f5571803dc10f37bbdaf5460f32e154b0e8dee4e9736a71a777",
+      "kind": "source",
+      "lines": 15,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "client/tsconfig.json",
+      "bytes": 712,
+      "sha256": "99b582fb8c21170fbeb8e9fb65bcf370d5123b892230ea51502a83954cc82273",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "drizzle.config.ts",
+      "bytes": 1175,
+      "sha256": "b5648ec0037826421bdc88180962188cec1ada0ffe5421c296e8bcce31fffb58",
+      "kind": "source",
+      "lines": 36,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 252854,
+      "sha256": "043096904badd33df35f1c26e8605aef12f34b7a43d3b4e5848ac89647487865",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "package.json",
+      "bytes": 2758,
+      "sha256": "f3face5b2942a9231deb995abb908b212aeb4768d895a8e5943b1ff01205f849",
+      "kind": "config",
+      "lines": 81,
+      "content_scanned": true
+    },
+    {
+      "path": "postcss.config.js",
+      "bytes": 81,
+      "sha256": "e32657baf631d7c5f4dc67b4b2ee0ec8e7d5b3c41860e09cddce7c0377cd80bc",
+      "kind": "source",
+      "lines": 6,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "scripts/anti-coupling-guard.sh",
+      "bytes": 2624,
+      "sha256": "b21c26b0eee382fd0730ffea63be257993ada927b97255afaa704441fb223bcc",
+      "kind": "source",
+      "lines": 78,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "server/api.ts",
+      "bytes": 11546,
+      "sha256": "6c60c8b8fe2e5b9f8488f17464aa8e62ea679fd43378f5510e197a0a0736ddc7",
+      "kind": "source",
+      "lines": 311,
+      "content_scanned": true,
+      "symbols_found": 49,
+      "limit_markers_found": 5
+    },
+    {
+      "path": "src/config/federalBenefitTables.ts",
+      "bytes": 1817,
+      "sha256": "6145fa180b95d371a4ed3c9776840e257ff34ca3f9c909bd259cb1915e724552",
+      "kind": "source",
+      "lines": 55,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/config/riskProfiles.ts",
+      "bytes": 2723,
+      "sha256": "c891acd14c217145873e3b65960904ed9f365a8b66ff4042a61ebc9db1085c26",
+      "kind": "source",
+      "lines": 101,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/crossProgramQC.schema.ts",
+      "bytes": 9835,
+      "sha256": "43f6848398e777d168c650ce548ded9f57db365e204fa26bc2a9ca67d0d69b4e",
+      "kind": "source",
+      "lines": 192,
+      "content_scanned": true,
+      "symbols_found": 20,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/engine/fns310PolicyRules.service.ts",
+      "bytes": 13686,
+      "sha256": "f9011a0f2042b67dfe733164891fcc67da2acb387f07560d8ccdbdfe952b0473",
+      "kind": "source",
+      "lines": 322,
+      "content_scanned": true,
+      "symbols_found": 11,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/engine/glassBoxEnforcer.service.ts",
+      "bytes": 5326,
+      "sha256": "4eb5817194263bc047b1d6c452c6113f856db6dc080e6e689e2f15d35526f485",
+      "kind": "source",
+      "lines": 168,
+      "content_scanned": true,
+      "symbols_found": 7,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/engine/index.ts",
+      "bytes": 1208,
+      "sha256": "9351599c8e4d52dee4cba9c3fe697835eba746275685d7b2394931f8832f333b",
+      "kind": "source",
+      "lines": 29,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/engine/riskLogic.service.ts",
+      "bytes": 23331,
+      "sha256": "216c5909486d735ca5c4ac439e425e11d5a00856d41972b7d9060e1a2c688e78",
+      "kind": "source",
+      "lines": 669,
+      "content_scanned": true,
+      "symbols_found": 25,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "src/engine/snapErrorPrediction.service.ts",
+      "bytes": 10388,
+      "sha256": "be18db9b5ce58bd5f21a443521a04441cb8310ec8fc7a3bbfd857797712c1fcd",
+      "kind": "source",
+      "lines": 240,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "src/engine/z3Solver.service.ts",
+      "bytes": 54512,
+      "sha256": "de7ede4e359d63545a6cc33d25e4688c654cc76fd968f45fabd437a0a3c0f782",
+      "kind": "source",
+      "lines": 1568,
+      "content_scanned": true,
+      "symbols_found": 15,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "src/enums.ts",
+      "bytes": 3330,
+      "sha256": "7e9ff64d2d256971eeaba742959a443a58607d2d5ebacac028ccc9eea5281d5c",
+      "kind": "source",
+      "lines": 155,
+      "content_scanned": true,
+      "symbols_found": 10,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/infrastructure/ai.schema.ts",
+      "bytes": 3096,
+      "sha256": "5511d7e93b202e74e43f993490406adbea8f9d8e8f580800699c7584c9373e5c",
+      "kind": "source",
+      "lines": 84,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/infrastructure/benefits.schema.ts",
+      "bytes": 2266,
+      "sha256": "6d89b23dea0e31eae53b5d06ffdf1d3b874a0a03e4991401922114985768e61f",
+      "kind": "source",
+      "lines": 67,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/infrastructure/communications.schema.ts",
+      "bytes": 2145,
+      "sha256": "7cafd6dd405d183c04f56af8150b2e71dc0ca16a0c95688ee65023ca2966525d",
+      "kind": "source",
+      "lines": 62,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/infrastructure/jurisdictions.schema.ts",
+      "bytes": 942,
+      "sha256": "5c1044c0850aa1ccdc75c35e22f1e2f23440c0d8c4ac020578b14e5e8f3cdc6f",
+      "kind": "source",
+      "lines": 27,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/infrastructure/policy.schema.ts",
+      "bytes": 15395,
+      "sha256": "721b1f1645085e6735649db6187c96d7c602805e09e89c5170f371247c5fbfe1",
+      "kind": "source",
+      "lines": 310,
+      "content_scanned": true,
+      "symbols_found": 20,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/infrastructure/tenancy.schema.ts",
+      "bytes": 1136,
+      "sha256": "abde694eb1e349e25212f475955a26b32e668328c1de04ba313b1f7c1212a0d1",
+      "kind": "source",
+      "lines": 37,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/kernel/db.ts",
+      "bytes": 1001,
+      "sha256": "2f1be7490f80697718dca6e5a6074152eca7f369cd223a6b30250c058b612034",
+      "kind": "source",
+      "lines": 33,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/kernel/logger.ts",
+      "bytes": 1569,
+      "sha256": "a6366ef15cae70f702d8ca7fb6300d0298100ff23956da008c51308cdf85d206",
+      "kind": "source",
+      "lines": 53,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/mlPlatform.schema.ts",
+      "bytes": 7559,
+      "sha256": "63b798cf73acbb76620b7a632d99ec5c44f96c0471eeae903474b0b1a00f982b",
+      "kind": "source",
+      "lines": 174,
+      "content_scanned": true,
+      "symbols_found": 15,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/qcPer.schema.ts",
+      "bytes": 67396,
+      "sha256": "d594042395ed7eef91a02e63e4adb21d99492fc600769e67617cdc1eaf875f5a",
+      "kind": "source",
+      "lines": 1432,
+      "content_scanned": true,
+      "symbols_found": 98,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/schema.ts",
+      "bytes": 2395,
+      "sha256": "b37b10d624c76e366af2ddd9bb6bd1b6634687943e3286f01a64593bfe4eda5e",
+      "kind": "source",
+      "lines": 41,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/services/caseAssertion.stub.ts",
+      "bytes": 1163,
+      "sha256": "bd3658b9e7cd29305fdff5e9c586dba1bedc75868a3b327215f89a5447d63535",
+      "kind": "source",
+      "lines": 33,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/services/featureEngineering.stub.ts",
+      "bytes": 1586,
+      "sha256": "80dc83e49f48744921bc644e8bd1ce16c43097df64f4b2e2abaf632bd3ace0a8",
+      "kind": "source",
+      "lines": 51,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/services/snapBenefitConfig.stub.ts",
+      "bytes": 1084,
+      "sha256": "4616695e223a2d4909cfcec3dd36096c8154389ae22b9260f29ccbf5a5b294f1",
+      "kind": "source",
+      "lines": 29,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/services/violationTrace.stub.ts",
+      "bytes": 1262,
+      "sha256": "2e72a70276a8137890a250346c696ea853de27f26b369761cc6d547e51460e59",
+      "kind": "source",
+      "lines": 39,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/shared/executionContext.ts",
+      "bytes": 449,
+      "sha256": "ac9b4e0ad942b2c67cdc71d4777cfbae6a63f74ede36e5dc9adcaf197768f884",
+      "kind": "source",
+      "lines": 16,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/types/hybridGateway.types.ts",
+      "bytes": 3079,
+      "sha256": "c78e9ee09034aa0c454fcf2a0ab3e433facd01a9119ab9c597d578caed46c4d5",
+      "kind": "source",
+      "lines": 123,
+      "content_scanned": true,
+      "symbols_found": 9,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/types/rulesEngine.types.ts",
+      "bytes": 714,
+      "sha256": "f7b1b9ef439c359b36f760144c1409ebec9f26f82b122495fb346b05ed2da247",
+      "kind": "source",
+      "lines": 22,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tailwind.config.ts",
+      "bytes": 3415,
+      "sha256": "6272bef74dcf8ef20ed1e4d28af8e90f94d0237364d9292ca4d9f3a6d7bd6aa5",
+      "kind": "source",
+      "lines": 99,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 718,
+      "sha256": "0a3d1d0846735ccdf65d4442b12cdeb3e3d2316a1fd5dd71dfca3c2ef7317e11",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 693,
+      "sha256": "f30115209aafdc29201e959cfcab61e1c7ea8a3b9ffe478cf9fbcf90f80e37ef",
+      "kind": "source",
+      "lines": 29,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    }
+  ],
+  "directories": [
+    {
+      "path": "client",
+      "tracked_file_count": 109
+    },
+    {
+      "path": "client/src",
+      "tracked_file_count": 107
+    },
+    {
+      "path": "client/src/_shared",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "client/src/components",
+      "tracked_file_count": 89
+    },
+    {
+      "path": "client/src/components/per",
+      "tracked_file_count": 11
+    },
+    {
+      "path": "client/src/components/per/dashboard",
+      "tracked_file_count": 10
+    },
+    {
+      "path": "client/src/components/qc",
+      "tracked_file_count": 16
+    },
+    {
+      "path": "client/src/components/qc/modern",
+      "tracked_file_count": 11
+    },
+    {
+      "path": "client/src/components/qc/modern/steps",
+      "tracked_file_count": 8
+    },
+    {
+      "path": "client/src/components/shared",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "client/src/components/snap",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "client/src/components/ui",
+      "tracked_file_count": 48
+    },
+    {
+      "path": "client/src/components/wizard",
+      "tracked_file_count": 6
+    },
+    {
+      "path": "client/src/config",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "client/src/contexts",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "client/src/hooks",
+      "tracked_file_count": 4
+    },
+    {
+      "path": "client/src/lib",
+      "tracked_file_count": 4
+    },
+    {
+      "path": "client/src/pages",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "client/src/pages/admin",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "client/src/pages/supervisor",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "scripts",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "server",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "src",
+      "tracked_file_count": 28
+    },
+    {
+      "path": "src/config",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "src/engine",
+      "tracked_file_count": 6
+    },
+    {
+      "path": "src/infrastructure",
+      "tracked_file_count": 6
+    },
+    {
+      "path": "src/kernel",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "src/services",
+      "tracked_file_count": 4
+    },
+    {
+      "path": "src/shared",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "src/types",
+      "tracked_file_count": 2
+    }
+  ]
+}

@@ -1,0 +1,630 @@
+FILE artifacts/jawn-north-star/.replit-artifact/artifact.toml [config, 28 lines]
+L1: kind = "data-app"
+L2: previewPath = "/jawn-north-star/"
+L3: title = "JAWN North Star"
+L4: description = "A browsable technical specification dashboard for JAWN's target public-service platform: active products, program and jurisdiction evidence, real user workflows, real-world analogs, cross-product rules and compliance needs, a
+L5: version = "1.0.0"
+L6: id = "artifacts/jawn-north-star"
+L7: router = "path"
+L8: 
+L9: [[services]]
+L10: name = "web"
+L11: paths = [ "/jawn-north-star/" ]
+L12: localPort = 24971
+L13: 
+L14: [services.development]
+L15: run = "pnpm --filter @workspace/jawn-north-star run dev"
+L16: 
+L17: [services.production.build]
+L18: args = [ "pnpm", "--filter", "@workspace/jawn-north-star", "run", "build" ]
+L19: 
+L20: [services.production.run]
+L21: args = [ "pnpm", "--filter", "@workspace/jawn-north-star", "run", "serve" ]
+L22: 
+L23: [services.health.startup]
+L24: path = "/jawn-north-star/health"
+L25: 
+L26: [services.env]
+L27: PORT = "24971"
+L28: BASE_PATH = "/jawn-north-star/"
+
+FILE artifacts/jawn-north-star/components.json [config, ? lines]
+
+
+FILE artifacts/jawn-north-star/config/sourceScope.ts [source, 127 lines]
+L22: export function inspectSource(relativePath: string, text: string): SourceFile {
+L73: async function walk(directory: string): Promise<string[]> {
+L93: export async function collectSourceScope(workspace: string, onFile?: (file: string) => void): Promise<SourceScope> {
+L108: export function sourceScopePlugin(workspace: string): Plugin {
+
+FILE artifacts/jawn-north-star/database/baseline.sql [source, 52 lines]
+
+
+FILE artifacts/jawn-north-star/index.html [source, 21 lines]
+
+
+FILE artifacts/jawn-north-star/package.json [config, 81 lines]
+{"name": "@workspace/jawn-north-star", "scripts": {"dev": "tsx server/index.ts", "build": "vite build --config vite.config.ts", "serve": "NODE_ENV=production tsx server/index.ts", "typecheck": "tsc -p tsconfig.json --noEmit"}, "dependencies": {"pg": "^8.23.1", "tsx": "catalog:", "zod": "^4.6.7"}}
+
+FILE artifacts/jawn-north-star/public/favicon.svg [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-north-star/public/robots.txt [documentation, 2 lines]
+L1: User-agent: *
+L2: Allow: /
+
+FILE artifacts/jawn-north-star/server/handler.ts [source, 103 lines]
+L8: type NextHandler = (req: IncomingMessage, res: ServerResponse) => void;
+L9: type Options = { basePath: string; store: ModelStore; publicDir?: string; development?: NextHandler };
+L18: function json(res: ServerResponse, status: number, value: unknown, head: boolean) {
+L23: export function createHandler({ basePath, store, publicDir, development }: Options) {
+LIMIT L58: event: 'north_star_model_unavailable', requestId,
+LIMIT L61: return json(res, 503, { message: 'The published North Star model is unavailable.', requestId }, head);
+LIMIT L66: if (!publicDir) return json(res, 503, { message: 'Interface unavailable', requestId }, head);
+LIMIT L100: return json(res, 500, { message: 'Interface unavailable', requestId }, head);
+
+FILE artifacts/jawn-north-star/server/index.ts [source, 49 lines]
+L37: function stop() {
+LIMIT L16: console.error(JSON.stringify({ event: 'north_star_database_configuration_unavailable' }));
+LIMIT L18: read: async () => { throw new Error('Database configuration unavailable'); },
+
+FILE artifacts/jawn-north-star/server/modelStore.ts [source, 103 lines]
+L5: export const EXPECTED_DATABASE = 'jawn_north_star';
+L6: export const EXPECTED_ROLE = 'jawn_north_star_runtime';
+L8: export function verifiedConnectionString(raw: string): string {
+L24: export type PublishedRow = {
+L35: export function validatePublishedRow(row: PublishedRow | undefined): PublishedModel {
+L55: export const publishedQuery = `
+L72: export type ModelStore = { read: () => Promise<PublishedModel>; close: () => Promise<void> };
+L74: export function createModelStore(raw: string | undefined): ModelStore {
+LIMIT L37: throw new Error('North Star database boundary or publication unavailable');
+LIMIT L75: if (!raw) throw new Error('North Star database connection not configured');
+
+FILE artifacts/jawn-north-star/src/App.tsx [source, 385 lines]
+L10: type ProductId,
+L61: function App() {
+
+FILE artifacts/jawn-north-star/src/architecture-explorer.css [source, 83 lines]
+
+
+FILE artifacts/jawn-north-star/src/capability-scope.css [source, 79 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/Ambition.tsx [source, 31 lines]
+L4: export function Ambition() {
+
+FILE artifacts/jawn-north-star/src/components/ArchitectureExplorer.tsx [source, 166 lines]
+L11: export default function ArchitectureExplorer({ onJump, onInspectSource, query = '' }: { onJump: (sectionId: string) => void; onInspectSource: (path: string) => void; query?: string }) {
+
+FILE artifacts/jawn-north-star/src/components/ArchitectureTargetDoc.tsx [source, 51 lines]
+L4: function Ref({ a }: { a: Analogue }) {
+L10: export function TargetDoc({ t, onJump, onInspectSource, headingLevel = 'h3' }: { t: ArchitectureTarget; onJump: (id: string) => void; onInspectSource: (path: string) => void; headingLevel?: 'h3' | 'h4' }) {
+
+FILE artifacts/jawn-north-star/src/components/CapabilityScope.tsx [source, 216 lines]
+L8: interface AuthorityRequirement {
+L14: interface CatalogCapability {
+L27: interface CatalogGroup { id: string; name: string; description: string }
+L37: export const capabilityInventoryCounts = {
+L47: export function filterCapabilities(query: string): CatalogCapability[] {
+L66: function List({ items, empty }: { items: string[]; empty: string }) {
+L72: function Entry({ item }: { item: CatalogCapability }) {
+L111: export default function CapabilityScope({ query }: { query: string }) {
+
+FILE artifacts/jawn-north-star/src/components/Hero.tsx [source, 109 lines]
+L7: function DecisionIllustration() {
+L64: export function Hero({ query, onQuery, resultsText, onJump }: { query: string; onQuery: (v: string) => void; resultsText: string; onJump: (id: string) => void }) {
+LIMIT L101: placeholder="Search this specification…"
+
+FILE artifacts/jawn-north-star/src/components/Legend.tsx [source, 32 lines]
+L3: export type EvidenceKind = 'direction' | 'snapshot' | 'history';
+L12: export function Kind({ kind }: { kind: EvidenceKind }) {
+L16: export function Legend() {
+
+FILE artifacts/jawn-north-star/src/components/ModelLoadState.tsx [source, 46 lines]
+L3: export function ModelLoadState({ state, onRetry }: { state: 'loading' | 'error'; onRetry: () => void }) {
+L31: export function PublicationStamp({ revisionId, publishedAt, digest }: { revisionId: string; publishedAt: string; digest: string }) {
+LIMIT L18: <p>The published North Star model is unavailable. No older or partial model is substituted. Try again; if this continues, the service connection needs attention.</p>
+LIMIT L34: const short = hex ? (hex.length > 14 ? `${hex.slice(0, 12)}…` : hex) : 'unavailable';
+LIMIT L39: {date ? <span>Published <time dateTime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time></span> : <span>Publication date unavailable</span>}
+
+FILE artifacts/jawn-north-star/src/components/Registers.tsx [source, 95 lines]
+L6: type Item = { code: string; name: string; family?: string; note?: string; kind?: string };
+L7: interface Props {
+L17: export function Registers(p: Props) {
+LIMIT L28: <div className="register-toolbar"><h3>Program catalog</h3><label className="sr-only" htmlFor="program-filter">Filter program codes</label><input id="program-filter" value={p.programQuery} onChange={(e
+LIMIT L36: <div className="register-toolbar"><h3>Jurisdiction catalog</h3><label className="sr-only" htmlFor="jurisdiction-filter">Filter jurisdiction codes</label><input id="jurisdiction-filter" value={p.jurisd
+
+FILE artifacts/jawn-north-star/src/components/SafeSourceLink.tsx [source, 20 lines]
+L3: export function SafeSourceLink({ path, url, children }: { path?: string; url?: string; children: ReactNode }) {
+
+FILE artifacts/jawn-north-star/src/components/SourceScopeEvidence.tsx [source, 98 lines]
+L12: function FileRow({ file }: { file: SourceFile }) {
+L37: function ProductGroup({ id, root, files, total }: { id: string; root: string; files: SourceFile[]; total: number }) {
+L60: export default function SourceScopeEvidence({ query }: { query: string }) {
+
+FILE artifacts/jawn-north-star/src/components/Sources.tsx [source, 66 lines]
+L9: export function Sources({ q }: { q: string }) {
+
+FILE artifacts/jawn-north-star/src/components/StandardsCrosswalk.tsx [source, 135 lines]
+L6: type Standard = NorthStarContent['standardsCrosswalk'][number];
+L7: type CodeSurface = NorthStarContent['codeSurfaces'][number];
+L21: export function StandardsCrosswalk({
+
+FILE artifacts/jawn-north-star/src/components/architectureLayout.ts [source, 51 lines]
+L3: export const STORE = 'jawn-north-star-layout-v1';
+L4: export const clamp = (n: number) => Math.min(84, Math.max(16, n));
+L5: export const round = (n: number) => Math.round(n * 10) / 10;
+L8: export function parseLayout(raw: string | null, defaultLayout: Record<string, Point>): { layout: Record<string, Point>; error: string } {
+L38: export function loadLayout(defaultLayout: Record<string, Point>): { layout: Record<string, Point>; error: string } {
+L46: export function download(name: string, type: string, body: string) {
+
+FILE artifacts/jawn-north-star/src/components/error-boundary.tsx [source, 106 lines]
+L3: type ComponentType,
+L4: type ErrorInfo,
+L5: type ReactNode,
+L8: export interface ErrorFallbackProps {
+L13: interface ErrorBoundaryProps {
+L20: interface ErrorBoundaryState {
+L24: function toError(value: unknown): Error {
+L38: function DefaultFallback({ error, resetError }: ErrorFallbackProps) {
+L67: export class ErrorBoundary extends Component<
+
+FILE artifacts/jawn-north-star/src/components/ui/accordion.tsx [source, 54 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/alert-dialog.tsx [source, 138 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/alert.tsx [source, 58 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/aspect-ratio.tsx [source, 5 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/avatar.tsx [source, 49 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/badge.tsx [source, 42 lines]
+L32: export interface BadgeProps
+L36: function Badge({ className, variant, ...props }: BadgeProps) {
+
+FILE artifacts/jawn-north-star/src/components/ui/breadcrumb.tsx [source, 114 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/button-group.tsx [source, 82 lines]
+L23: function ButtonGroup({
+L39: function ButtonGroupText({
+L59: function ButtonGroupSeparator({
+
+FILE artifacts/jawn-north-star/src/components/ui/button.tsx [source, 64 lines]
+L44: export interface ButtonProps
+
+FILE artifacts/jawn-north-star/src/components/ui/calendar.tsx [source, 212 lines]
+L13: function Calendar({
+L174: function CalendarDayButton({
+
+FILE artifacts/jawn-north-star/src/components/ui/card.tsx [source, 82 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/carousel.tsx [source, 259 lines]
+L5: type UseEmblaCarouselType,
+L9: type CarouselApi = UseEmblaCarouselType[1];
+L10: type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
+L11: type CarouselOptions = UseCarouselParameters[0];
+L12: type CarouselPlugin = UseCarouselParameters[1];
+L14: type CarouselProps = {
+L21: type CarouselContextProps = {
+L32: function useCarousel() {
+L253: type CarouselApi,
+
+FILE artifacts/jawn-north-star/src/components/ui/chart.tsx [source, 366 lines]
+L8: export type ChartConfig = {
+L18: type ChartContextProps = {
+L24: function useChart() {
+L321: function getPayloadConfigFromPayload(
+
+FILE artifacts/jawn-north-star/src/components/ui/checkbox.tsx [source, 27 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/collapsible.tsx [source, 11 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/command.tsx [source, 152 lines]
+LIMIT L46: 'flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
+
+FILE artifacts/jawn-north-star/src/components/ui/context-menu.tsx [source, 197 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/dialog.tsx [source, 119 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/drawer.tsx [source, 115 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/dropdown-menu.tsx [source, 200 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/empty.tsx [source, 103 lines]
+L4: function Empty({ className, ...props }: React.ComponentProps<'div'>) {
+L17: function EmptyHeader({ className, ...props }: React.ComponentProps<'div'>) {
+L45: function EmptyMedia({
+L60: function EmptyTitle({ className, ...props }: React.ComponentProps<'div'>) {
+L70: function EmptyDescription({ className, ...props }: React.ComponentProps<'p'>) {
+L83: function EmptyContent({ className, ...props }: React.ComponentProps<'div'>) {
+
+FILE artifacts/jawn-north-star/src/components/ui/field.tsx [source, 243 lines]
+L9: function FieldSet({ className, ...props }: React.ComponentProps<'fieldset'>) {
+L23: function FieldLegend({
+L43: function FieldGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L80: function Field({
+L96: function FieldContent({ className, ...props }: React.ComponentProps<'div'>) {
+L109: function FieldLabel({
+L127: function FieldTitle({ className, ...props }: React.ComponentProps<'div'>) {
+L140: function FieldDescription({ className, ...props }: React.ComponentProps<'p'>) {
+L155: function FieldSeparator({
+L185: function FieldError({
+
+FILE artifacts/jawn-north-star/src/components/ui/form.tsx [source, 178 lines]
+L8: type ControllerProps,
+L9: type FieldPath,
+L10: type FieldValues,
+L17: type FormFieldContextValue<
+L68: type FormItemContextValue = {
+
+FILE artifacts/jawn-north-star/src/components/ui/hover-card.tsx [source, 26 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/input-group.tsx [source, 167 lines]
+L8: function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L57: function InputGroupAddon({
+L97: function InputGroupButton({
+L116: function InputGroupText({ className, ...props }: React.ComponentProps<'span'>) {
+L128: function InputGroupInput({
+L144: function InputGroupTextarea({
+
+FILE artifacts/jawn-north-star/src/components/ui/input-otp.tsx [source, 68 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/input.tsx [source, 21 lines]
+LIMIT L10: 'flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground plac
+
+FILE artifacts/jawn-north-star/src/components/ui/item.tsx [source, 192 lines]
+L7: function ItemGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L18: function ItemSeparator({
+L53: function Item({
+L90: function ItemMedia({
+L105: function ItemContent({ className, ...props }: React.ComponentProps<'div'>) {
+L118: function ItemTitle({ className, ...props }: React.ComponentProps<'div'>) {
+L131: function ItemDescription({ className, ...props }: React.ComponentProps<'p'>) {
+L145: function ItemActions({ className, ...props }: React.ComponentProps<'div'>) {
+L155: function ItemHeader({ className, ...props }: React.ComponentProps<'div'>) {
+L168: function ItemFooter({ className, ...props }: React.ComponentProps<'div'>) {
+
+FILE artifacts/jawn-north-star/src/components/ui/kbd.tsx [source, 28 lines]
+L3: function Kbd({ className, ...props }: React.ComponentProps<'kbd'>) {
+L18: function KbdGroup({ className, ...props }: React.ComponentProps<'div'>) {
+
+FILE artifacts/jawn-north-star/src/components/ui/label.tsx [source, 25 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/menubar.tsx [source, 253 lines]
+L6: function MenubarMenu({
+L12: function MenubarGroup({
+L18: function MenubarPortal({
+L24: function MenubarRadioGroup({
+L30: function MenubarSub({
+
+FILE artifacts/jawn-north-star/src/components/ui/navigation-menu.tsx [source, 127 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/pagination.tsx [source, 116 lines]
+L36: type PaginationLinkProps = {
+
+FILE artifacts/jawn-north-star/src/components/ui/popover.tsx [source, 30 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/progress.tsx [source, 27 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/radio-group.tsx [source, 41 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/resizable.tsx [source, 44 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/scroll-area.tsx [source, 45 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/select.tsx [source, 158 lines]
+LIMIT L21: 'flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background data-[placeholder]:text-muted-foregroun
+
+FILE artifacts/jawn-north-star/src/components/ui/separator.tsx [source, 28 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/sheet.tsx [source, 139 lines]
+L51: interface SheetContentProps
+
+FILE artifacts/jawn-north-star/src/components/ui/sidebar.tsx [source, 726 lines]
+L34: type SidebarContextProps = {
+L46: function useSidebar() {
+L55: function SidebarProvider({
+L153: function Sidebar({
+L255: function SidebarTrigger({
+L281: function SidebarRail({ className, ...props }: React.ComponentProps<'button'>) {
+L307: function SidebarInset({ className, ...props }: React.ComponentProps<'main'>) {
+L321: function SidebarInput({
+L335: function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
+L346: function SidebarFooter({ className, ...props }: React.ComponentProps<'div'>) {
+L357: function SidebarSeparator({
+L371: function SidebarContent({ className, ...props }: React.ComponentProps<'div'>) {
+L385: function SidebarGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L396: function SidebarGroupLabel({
+L417: function SidebarGroupAction({
+L440: function SidebarGroupContent({
+L454: function SidebarMenu({ className, ...props }: React.ComponentProps<'ul'>) {
+L465: function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>) {
+L498: function SidebarMenuButton({
+L548: function SidebarMenuAction({
+L580: function SidebarMenuBadge({
+L602: function SidebarMenuSkeleton({
+L640: function SidebarMenuSub({ className, ...props }: React.ComponentProps<'ul'>) {
+L655: function SidebarMenuSubItem({
+L669: function SidebarMenuSubButton({
+
+FILE artifacts/jawn-north-star/src/components/ui/skeleton.tsx [source, 15 lines]
+L3: function Skeleton({
+
+FILE artifacts/jawn-north-star/src/components/ui/slider.tsx [source, 25 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/sonner.tsx [source, 31 lines]
+L6: type ToasterProps = React.ComponentProps<typeof Sonner>;
+L19: description: 'group-[.toast]:text-muted-foreground',
+
+FILE artifacts/jawn-north-star/src/components/ui/spinner.tsx [source, 15 lines]
+L4: function Spinner({ className, ...props }: React.ComponentProps<'svg'>) {
+
+FILE artifacts/jawn-north-star/src/components/ui/switch.tsx [source, 26 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/table.tsx [source, 119 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/tabs.tsx [source, 52 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/textarea.tsx [source, 21 lines]
+LIMIT L11: 'flex min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ri
+
+FILE artifacts/jawn-north-star/src/components/ui/toast.tsx [source, 126 lines]
+L112: type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>;
+L114: type ToastActionElement = React.ReactElement<typeof ToastAction>;
+L117: type ToastProps,
+L118: type ToastActionElement,
+
+FILE artifacts/jawn-north-star/src/components/ui/toaster.tsx [source, 33 lines]
+L11: export function Toaster() {
+
+FILE artifacts/jawn-north-star/src/components/ui/toggle-group.tsx [source, 60 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/toggle.tsx [source, 42 lines]
+
+
+FILE artifacts/jawn-north-star/src/components/ui/tooltip.tsx [source, 31 lines]
+
+
+FILE artifacts/jawn-north-star/src/content/README.md [documentation, 78 lines]
+L1: # North Star model and publication
+L3: ## One shared reading source
+L22: ## Review and publish
+L44: ## Runtime connection and health
+L65: ## Presentation and observations remain separate
+
+FILE artifacts/jawn-north-star/src/content/north-star.json [config, ? lines]
+
+
+FILE artifacts/jawn-north-star/src/content/overview.json [config, ? lines]
+
+
+FILE artifacts/jawn-north-star/src/data/PublishedModelContext.tsx [source, 39 lines]
+L8: type State = { kind: 'loading' | 'error' } | { kind: 'ready'; value: PublishedModel };
+L10: export function PublishedModelProvider({ children }: { children: ReactNode }) {
+L30: export function usePublishedModel(): PublishedModel {
+L36: export function useNorthStarView() {
+
+FILE artifacts/jawn-north-star/src/data/catalog.ts [source, 184 lines]
+L1: export type ProductId =
+L9: export type ProgramFamily =
+L19: export interface ProgramCatalogEntry {
+L26: export interface JurisdictionCatalogEntry {
+L32: export const programCatalog: readonly ProgramCatalogEntry[] = [
+L94: export const ieeJurisdictionCodes: readonly string[] = [
+L102: export const jurisdictionCatalog: readonly JurisdictionCatalogEntry[] =
+L154: export const ieeStaticProgramMap: Readonly<Record<string, readonly string[]>> =
+L169: export const qcSnapJurisdictionCodes: readonly string[] = [
+L177: export const qcProgramCodes: readonly string[] = [
+L182: export const vitaStateCreditCodes: readonly string[] = [
+
+FILE artifacts/jawn-north-star/src/data/northStarContent.ts [source, 104 lines]
+L34: export const northStarContentSchema = z.object({
+L104: export type NorthStarContent = z.infer<typeof northStarContentSchema>;
+
+FILE artifacts/jawn-north-star/src/data/northStarMarkdown.ts [source, 51 lines]
+L4: export function toMarkdown(model: NorthStarContent): string {
+
+FILE artifacts/jawn-north-star/src/data/northStarModel.ts [source, 43 lines]
+L3: export type ArchitectureTarget = NorthStarContent['targets'][number];
+L4: export type Handoff = NorthStarContent['handoffs'][number];
+L5: export type ResearchLens = NorthStarContent['researchLenses'][number];
+L6: export type Analogue = ArchitectureTarget['analogue'];
+L7: export type Point = { x: number; y: number };
+L9: export function createNorthStarView(model: NorthStarContent) {
+
+FILE artifacts/jawn-north-star/src/data/overview.ts [source, 13 lines]
+L4: export const overviewSchema = z.object({
+L13: export type Overview = z.infer<typeof overviewSchema>;
+
+FILE artifacts/jawn-north-star/src/data/publication.ts [source, 46 lines]
+L5: export const documentSchema = z.object({
+L11: export const publishedModelSchema = z.object({
+L21: export type ModelDocument = z.infer<typeof documentSchema>;
+L22: export type PublishedModel = z.infer<typeof publishedModelSchema>;
+L25: export function canonicalJson(value: unknown): string {
+L36: export async function fetchPublishedModel(url: string, signal: AbortSignal, fetcher: typeof fetch = fetch) {
+LIMIT L38: if (!response.ok) throw new Error('Published model unavailable');
+
+FILE artifacts/jawn-north-star/src/data/sectionLinkTargets.ts [source, 6 lines]
+L1: export const sectionLinkTargets = [
+
+FILE artifacts/jawn-north-star/src/data/technicalSpecification.ts [source, 1102 lines]
+L3: export interface EvidenceReference {
+L11: export interface ProductProfile {
+L23: export interface Analogue {
+L34: export interface CoverageEvidence {
+L42: export interface UserJourney {
+L50: export interface SpecificationRequirement {
+L56: export interface DataContract {
+L62: export interface CurrentFinding {
+L69: export const specificationMetadata = {
+L70: title: 'JAWN North Star technical specification',
+L87: export const products: readonly ProductProfile[] = [
+L248: export const coverageEvidence: readonly CoverageEvidence[] = [
+L328: export const analogues: readonly Analogue[] = [
+L466: export const userJourneys: readonly UserJourney[] = [
+L582: export const architectureRequirements: readonly SpecificationRequirement[] = [
+L669: export const dataContracts: readonly DataContract[] = [
+L801: export const currentFindings: readonly CurrentFinding[] = [
+L803: title: 'Program and jurisdiction code sources disagree',
+L810: label: 'Program schema and configuration',
+L811: path: 'artifacts/jawn-iee/source/shared/schema/programs.ts',
+L815: label: 'Jurisdiction schema and static map',
+L816: path: 'artifacts/jawn-iee/source/shared/schema/enums.ts',
+L820: label: 'October 19 capture report',
+L821: path: 'outputs/policy-content-capture-2026-10-19/capture-report.md',
+L828: title: 'The IEE copies are not equivalent',
+L835: label: 'IEE copy inventory',
+L836: path: 'outputs/iee-helium-copy-inventory-2026-10-19/README.md',
+L841: label: 'Policy capture report',
+L842: path: 'outputs/policy-content-capture-2026-10-19/capture-report.md',
+L849: title: 'QC scope is narrower than a program list suggests',
+L856: label: 'QC program code list',
+L857: path: 'artifacts/jawn-quality-control/source/shared/programCodes.ts',
+L861: label: 'QC evaluator',
+L862: path: 'artifacts/jawn-quality-control/source/api/qcEvaluator.ts',
+L866: label: 'Policy capture report',
+LIMIT L457: type: 'Open-source rules-as-code and policy simulation',
+LIMIT L461: 'Simulation results are not government authority and do not substitute for source verification, agency approval, or a person’s eligibility determination.',
+LIMIT L577: 'Expired, missing, or conflicting source evidence is shown as unavailable, not replaced with a guess.',
+LIMIT L609: 'A rule cannot be activated for an as-of date without its source, scope, units, date evidence, and the exact released record; missing or conflicting information yields an explicit unavailable/unknown 
+
+FILE artifacts/jawn-north-star/src/hooks/use-mobile.tsx [source, 21 lines]
+L5: export function useIsMobile() {
+
+FILE artifacts/jawn-north-star/src/hooks/use-toast.ts [source, 187 lines]
+L7: type ToasterToast = ToastProps & {
+L23: function genId() {
+L28: type ActionType = typeof actionTypes;
+L30: type Action =
+L48: interface State {
+L70: export const reducer = (state: State, action: Action): State => {
+L129: function dispatch(action: Action) {
+L136: type Toast = Omit<ToasterToast, 'id'>;
+L138: function toast({ ...props }: Toast) {
+L167: function useToast() {
+
+FILE artifacts/jawn-north-star/src/hooks/useSectionLinks.ts [source, 91 lines]
+L5: export function readSectionLink(hash: string): string | null {
+L15: export function writeSectionLink(id: string) {
+L24: export function useSectionLinks(): string {
+
+FILE artifacts/jawn-north-star/src/index.css [source, 368 lines]
+LIMIT L154: .search-wrap input::placeholder { color: #66777a; }
+
+FILE artifacts/jawn-north-star/src/lib/utils.ts [source, 7 lines]
+L5: export function cn(...inputs: ClassValue[]) {
+
+FILE artifacts/jawn-north-star/src/main.tsx [source, 18 lines]
+
+
+FILE artifacts/jawn-north-star/src/model-load-state.css [source, 22 lines]
+
+
+FILE artifacts/jawn-north-star/src/pages/not-found.tsx [source, 23 lines]
+L4: export default function NotFound() {
+
+FILE artifacts/jawn-north-star/src/sourceScope.types.ts [source, 30 lines]
+L1: export interface SourceDeclaration {
+L7: export interface SourceRoute {
+L14: export interface SourceFile {
+L21: export interface SourceProduct {
+L27: export interface SourceScope {
+
+FILE artifacts/jawn-north-star/src/sourceScope.virtual.d.ts [source, 4 lines]
+
+
+FILE artifacts/jawn-north-star/src/standards-crosswalk.css [source, 214 lines]
+
+
+FILE artifacts/jawn-north-star/tests/browser-verification.md [test, 92 lines]
+L1: # North Star browser verification
+L8: ## Result
+L12: ## Verified behavior
+L22: ## Original findings before the navigation fix
+L30: ## Navigation recheck after the App.tsx fix
+L41: ## Browser evidence
+L43: ### Final small-screen navigation visibility adjustment
+L59: ## New capability-scope recheck — 2026-10-25
+L72: ## Final corrections and verification — 2026-10-25
+L81: ## Final visual/editorial regression recheck — 2026-10-25
+
+FILE artifacts/jawn-north-star/tests/northStarModel.test.ts [test, 143 lines]
+L19: test('model views refer to real targets, products and navigation destinations', () => {
+L44: test('every research lens resolves to an actual document and valid line range', () => {
+L57: test('documentation exports contain every target, practitioner, research reference and handoff', () => {
+L76: test('local layout accepts known finite positions and never alters model semantics', () => {
+L95: test('content validation rejects unsupported claims and broken references instead of falling back', () => {
+L113: test('search uses the model and attached research rather than a fixed target list', () => {
+L121: test('standards crosswalk covers products, validates official links and never implies conformance', () => {
+
+FILE artifacts/jawn-north-star/tests/publication.test.ts [test, 69 lines]
+L21: test('published revision binds narrative, diagram, searches and exports to one validated document', async () => {
+L31: test('missing publication, wrong database/role, excessive privileges and digest changes fail closed', () => {
+L44: test('browser rejects unavailable, malformed, unrecognized, oversized or tampered responses; no JSON fallback', async () => {
+L52: test('provider-neutral PostgreSQL configuration preserves connection options and rejects other products and roles', () => {
+L66: test('canonical digests are independent of JSON object key ordering, not array order', () => {
+LIMIT L31: test('missing publication, wrong database/role, excessive privileges and digest changes fail closed', () => {
+LIMIT L44: test('browser rejects unavailable, malformed, unrecognized, oversized or tampered responses; no JSON fallback', async () => {
+LIMIT L46: response({ message: 'unavailable' }, 503), response('{'), response({}),
+LIMIT L53: // Synthetic credential values and hostname only; they cannot connect to a live database.
+
+FILE artifacts/jawn-north-star/tests/sectionLinks.test.ts [test, 14 lines]
+L5: test('every declared chapter and nested reading link is recognized', () => {
+L9: test('accepts encoded known links but rejects malformed or arbitrary fragments', () => {
+
+FILE artifacts/jawn-north-star/tests/server.test.ts [test, 116 lines]
+L23: async function withServer(
+L38: test('HTTP serves one published revision, readiness and liveness; rejects writes and unknown APIs', async () => {
+L62: test('database errors leave liveness available, return generic 503 and log no exception contents', async (t) => {
+L80: test('development-only root-relative platform scripts reach Vite without opening other root paths', async () => {
+L93: test('production file serving confines paths, serves built assets, and never falls back to HTML for an API', async () => {
+LIMIT L19: published_at: '2026-10-25T10:00:00.000Z', source_reference: 'synthetic HTTP test fixture',
+LIMIT L64: t.mock.method(console, 'error', (message: string) => logged.push(message));
+LIMIT L77: assert.ok(logged.every((line) => !line.includes('private') && JSON.parse(line).event === 'north_star_model_unavailable'));
+LIMIT L89: requests++; res.setHeader('Content-Type', 'text/javascript'); res.end('/* synthetic development script */');
+
+FILE artifacts/jawn-north-star/tests/sourceScope.test.ts [test, 80 lines]
+L8: test('extracts named exports and literal direct route registrations, not comments or secrets', () => {
+L11: '// router.get("/not-a-route", handler)',
+L16: 'app.get("/cases/:id", handler);',
+L20: 'router.get(dynamicPath, handler);',
+L21: 'app.use("/api/cases", middleware, caseRouter);',
+L22: 'app.use(globalErrorHandler);',
+L38: test('Python contributes a file fingerprint, not fabricated TypeScript symbols', () => {
+L45: test('captures the actual IEE root mounts without mistaking them for HTTP endpoints', async () => {
+L55: test('walks only application roots, excludes tests/docs/generated files, and fingerprints deterministically', async () => {
+
+FILE artifacts/jawn-north-star/tsconfig.json [config, ? lines]
+
+
+FILE artifacts/jawn-north-star/vite.config.ts [source, 70 lines]

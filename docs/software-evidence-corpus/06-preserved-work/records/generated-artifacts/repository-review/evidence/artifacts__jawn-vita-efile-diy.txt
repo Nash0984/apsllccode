@@ -1,0 +1,2307 @@
+FILE artifacts/jawn-vita-efile-diy/.replit-artifact/artifact.toml [config, 35 lines]
+L1: kind = "web"
+L2: previewPath = "/jawn-vita-efile-diy/"
+L3: title = "jawn_vita_efile_diy"
+L4: description = "Standalone jawn_vita_efile_diy assisted and self-directed tax preparation and e-filing product."
+L5: version = "1.0.0"
+L6: id = "artifacts/vita-efile"
+L7: router = "path"
+L8: 
+L9: [[services]]
+L10: name = "web"
+L11: paths = [ "/jawn-vita-efile-diy/" ]
+L12: localPort = 18702
+L13: 
+L14: [services.development]
+L15: run = "pnpm --filter @workspace/jawn_vita_efile_diy run dev"
+L16: 
+L17: [services.production.build]
+L18: args = ["pnpm", "--filter", "@workspace/jawn_vita_efile_diy", "run", "build"]
+L19: 
+L20: [services.production.run]
+L21: args = ["node", "--enable-source-maps", "artifacts/jawn-vita-efile-diy/dist/server/index.js"]
+L22: 
+L23: [services.production.run.env]
+L24: NODE_ENV = "production"
+L25: 
+L26: [services.health.startup]
+L27: path = "/jawn-vita-efile-diy/api/health"
+L28: 
+L29: [services.env]
+L30: jawn_vita_efile_diy_database_role = "jawn_vita_efile_diy_runtime"
+L31: PORT = "18702"
+L32: jawn_vita_efile_diy_port = "18702"
+L33: jawn_vita_efile_diy_base_path = "/jawn-vita-efile-diy"
+L34: BASE_PATH = "/jawn-vita-efile-diy/"
+L35: jawn_vita_efile_diy_serve_client = "1"
+
+FILE artifacts/jawn-vita-efile-diy/README.md [documentation, 355 lines]
+L1: # VITA E-File Application
+L5: ## Overview
+L9: ## Features
+L11: ### Tax Calculation Engine
+L21: ### E-Filing Infrastructure
+L28: ### VITA Workflow
+L36: ## API Contract
+L62: ### Return authorization
+L71: ### Signer-identity enforcement (no artifact forgery)
+L98: ### Retention tenant scoping
+L107: ### Concurrency-safe audit chain
+L114: ## Directory Structure
+
+FILE artifacts/jawn-vita-efile-diy/compliance/FTI_DATA_FLOW_AND_RETENTION_REVIEW.md [documentation, 123 lines]
+L1: # VITA E-File Product — FTI Data-Flow and Retention Review
+L9: ## 1. Product boundary
+L20: ## 2. FTI data flow (authoritative)
+L32: ### Prohibited flows (enforced, not just documented)
+L49: ## 3. Access controls
+L63: ## 4. Auditability
+L80: ## 5. Transmission, rejection, retry, correction
+L91: ## 6. Retention
+L99: ## 7. Residual risks / conditions of release
+
+FILE artifacts/jawn-vita-efile-diy/compliance/POST_FILING_OPERATIONS_AND_READINESS.md [documentation, 90 lines]
+L1: # Post-filing operations and staged readiness
+L7: ## Runbook and monitoring
+L41: ## Capability reconciliation
+L66: ## Non-authoritative pattern survey
+L77: ## Primary sources and AI boundary
+
+FILE artifacts/jawn-vita-efile-diy/docs/POSTGRES_FILING_SMOKE.md [documentation, 60 lines]
+L1: # PostgreSQL filing release smoke
+L13: ## What it proves
+L42: ## Installation correction and existing data
+
+FILE artifacts/jawn-vita-efile-diy/index.html [source, 16 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/migrations/0000_jawn_vita_efile_diy_baseline.sql [source, 825 lines]
+LIMIT L542: extraction_status varchar(32) NOT NULL DEFAULT 'unavailable',
+LIMIT L545: CONSTRAINT taxpayer_tax_documents_extraction CHECK (extraction_status = 'unavailable')
+LIMIT L625: -- Automated extraction is intentionally unavailable in the standalone VITA
+LIMIT L633: WHERE extraction_status = 'unavailable';
+
+FILE artifacts/jawn-vita-efile-diy/migrations/0001_require_explicit_human_tenant.sql [source, 10 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/migrations/0002_drop_tenant_id_defaults.sql [source, 25 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/migrations/0003_vita_role_identifier_rename.sql [source, 29 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/migrations/0004_taxpayer_consent_details.sql [source, 80 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/migrations/0005_reviewed_return_hash.sql [source, 9 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/package.json [config, 62 lines]
+{"name": "@workspace/jawn_vita_efile_diy", "description": "jawn_vita_efile_diy - standalone tax preparation platform with IRS MeF integration", "scripts": {"dev": "tsx server/developmentPreview.ts", "build": "vite build && tsc -p tsconfig.server.json --noEmit && esbuild server/index.ts --bundle --platform=node --format=esm --alias:@shared=./shared --packages=external --outfile=dist/server/index.js", "start": "node server/persistencePausedServer.mjs", "typecheck": "pnpm run check:types", "check:types": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.client.json --noEmit", "test": "tsx --test tests/services/ieeBenefitScreeningReferral.service.test.ts tests/services/ieeBenefitScreeningReferral.routes.test.ts server/tax/neuroSymbolicHybridGateway.test.ts server/tax/authority/programs/state/jurisdiction-eitc-tables.test.ts && vitest run", "test:browser:documents": "playwright test --config playwright.config.ts", "test:watch": "vitest", "audit:accessibility": "tsx scripts/accessibility-audit.ts", "ops:post-filing-backup-rehearsal": "tsx scripts/post-filing-backup-rehearsal.ts", "db:migrate": "tsx server/migrate.ts", "db:baseline-checksum:update": "tsx server/update-baseline-checksum.ts"}, "dependencies": {"@google-cloud/storage": "^8.4.0", "@simplewebauthn/server": "^13.3.3", "@simplewebauthn/browser": "^13.3.0", "@sentry/node": "^11.8.0", "@workspace/document-security": "workspace:*", "@workspace/policy-parameters": "workspace:*", "connect-pg-simple": "^10.0.0", "drizzle-orm": "^0.45.4", "express": "^4.22.3", "express-rate-limit": "8.6.2", "express-session": "^1.19.0", "nanoid": "^5.1.16", "pdf-lib": "^1.17.1", "pg": "^8.23.1", "pg-connection-string": "^2.14.1", "react": "catalog:", "react-dom": "catalog:", "react-helmet-async": "^3.0.0", "xml2js": "^0.6.2", "zod": "^3.24.1"}}
+
+FILE artifacts/jawn-vita-efile-diy/playwright.config.ts [source, 24 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/product-boundary.json [config, 38 lines]
+L1: {
+L2:   "productId": "jawn_vita_efile_diy",
+L3:   "databaseOwnership": "dedicated_required",
+L4:   "databaseBoundary": {
+L5:     "databaseId": "jawn_vita_efile_diy",
+L6:     "schema": "jawn_vita_efile_diy",
+L7:     "runtimeRole": "jawn_vita_efile_diy_runtime",
+L8:     "migrationOwner": "jawn_vita_efile_diy_migrations",
+L9:     "backupRestoreContract": "jawn_vita_efile_diy_backup_restore",
+L10:     "retentionPolicy": "jawn_vita_efile_diy_retention",
+L11:     "auditStream": "jawn_vita_efile_diy.audit_event"
+L12:   },
+L13:   "authoritativeRecords": [
+L14:     "taxpayer",
+L15:     "taxpayer_consent",
+L16:     "intake_session",
+L17:     "tax_return",
+L18:     "tax_year_configuration",
+L19:     "tax_document",
+L20:     "tax_document_field",
+L21:     "tax_document_extraction_run",
+L22:     "preparer_assignment",
+L23:     "preparer_attestation",
+L24:     "quality_review",
+L25:     "taxpayer_signature",
+L26:     "efile_submission",
+L27:     "efile_submission_attempt",
+L28:     "efile_rejection",
+L29:     "tax_return_correction",
+L30:     "vita_site",
+L31:     "vita_sponsor",
+L32:     "volunteer_certification",
+L33:     "audit_event"
+L34:   ],
+L35:   "serverSideAccessRequired": true,
+L36:   "directClientDatabaseAccessAllowed": false,
+L37:   "implementationStatus": "implemented"
+L38: }
+
+FILE artifacts/jawn-vita-efile-diy/scripts/accessibility-audit.ts [source, 485 lines]
+L21: interface AuditIssue {
+L36: interface AuditReport {
+L52: function extractTextContent(
+L91: function checkReadability(file: string, content: string): AuditIssue[] {
+L152: function checkARIA(file: string, content: string): AuditIssue[] {
+L242: function checkHeadingHierarchy(file: string, content: string): AuditIssue[] {
+L291: function checkTouchTargets(file: string, content: string): AuditIssue[] {
+L332: function scanDirectory(dir: string): string[] {
+L335: function scan(directory: string) {
+L364: async function runAudit(): Promise<AuditReport> {
+L404: function displayReport(report: AuditReport) {
+L472: async function main() {
+LIMIT L73: // Extract text from string literals in labels, placeholders, etc.
+LIMIT L75: /(?:label|placeholder|aria-label|title)=["']([^"']+)["']/g,
+
+FILE artifacts/jawn-vita-efile-diy/scripts/post-filing-backup-rehearsal.ts [source, 146 lines]
+L12: export const RPO_TARGET_HOURS = 24;
+L13: export const RTO_TARGET_HOURS = 4;
+L16: export function validateDisposableTarget(target: string): URL {
+L27: export function backupAgeHours(backupTimestamp: Date, now = new Date()): number {
+L31: export function rehearsalResult(input: {
+L64: function databaseArgs(parsed: URL, maintenanceDb = 'postgres'): string[] {
+L72: export function usage(): string {
+L76: export async function runRehearsal(argv: string[], now = new Date()): Promise<Record<string, unknown>> {
+
+FILE artifacts/jawn-vita-efile-diy/server/app.ts [source, 307 lines]
+L11: type Request,
+L12: type Response,
+L13: type NextFunction,
+L14: type Express,
+L60: type ProtectedRouterName = keyof typeof protectedApiRouters;
+L61: type ProtectedRouteBinding = {
+L79: export const VITA_API_ROUTE_AUTHORIZATION_BINDINGS = [
+L82: path: '/api/tax',
+L87: path: '/api/vita',
+L93: path: '/api/post-filing',
+L103: path: '/api/integrations/iee',
+L108: path: '/api/tax',
+L119: export function assertCompleteVitaRouteBindings(
+L158: export function resolveArtifactBasePath(
+L184: export function stripArtifactBasePath(
+L200: export function createApp(
+L214: app.use((req, _res, next) => {
+L221: app.use((_req: Request, res: Response, next: NextFunction) => {
+L238: app.use((req: Request, res: Response, next: NextFunction) => {
+L245: app.use(express.json({ limit: '2mb' }));
+L246: app.use(express.urlencoded({ extended: false, limit: '2mb' }));
+L249: app.use(
+L252: app.use(attachUser);
+L253: app.use(tenantContext);
+L256: app.get('/api/health', (_req: Request, res: Response) => {
+L269: app.use('/api/auth', authRoutes);
+L273: app.use('/api/vita', createHelpSearchRouter());
+L275: app.use(binding.path, requireAuth, protectedApiRouters[binding.router]);
+L287: app.use(express.static(clientDist));
+L288: app.get('*', (req: Request, res: Response, next: NextFunction) => {
+L301: app.use(notFoundHandler);
+L302: app.use(errorHandler);
+
+FILE artifacts/jawn-vita-efile-diy/server/compliance/admin.routes.ts [source, 272 lines]
+L20: router.use(requireAuth, requireRole('vita_site_coordinator', 'admin'));
+L23: router.get('/site/dashboard', async (req, res, next) => {
+L189: router.get('/audit/reconstruct/:returnId', async (req, res, next) => {
+L209: router.post('/retention/sweep', async (req, res, next) => {
+L222: router.post('/retention/purge/:sessionId', async (req, res, next) => {
+L247: router.post('/legal-hold/:sessionId', async (req, res, next) => {
+
+FILE artifacts/jawn-vita-efile-diy/server/compliance/audit.ts [source, 466 lines]
+L37: async function withTenantLock<T>(
+L56: export interface AuditInput {
+L67: function canonicalize(obj: unknown): string {
+L80: function sha256(input: string): string {
+L84: function auditIntegrityKey(): string {
+L98: export function assertAuditIntegrityConfigured(): void {
+L102: function authenticatedDigest(input: string): string {
+L110: function verifyDigest(stored: string, input: string): boolean {
+L123: function advisoryLockKey(tenantId: string): string {
+L131: async function getLastHash(
+L150: export async function recordAudit(input: AuditInput): Promise<AuditLog | null> {
+L250: export async function recordRequiredAudit(
+L269: export async function recordRequiredDenialAudit(
+L293: export function audit(action: string, resourceType?: string) {
+L378: export interface ReconstructedEvent {
+L392: export interface ReconstructionResult {
+L403: export async function auditReconstruction(
+LIMIT L267: * persist immediately and fail closed.
+
+FILE artifacts/jawn-vita-efile-diy/server/compliance/operations.routes.ts [source, 473 lines]
+L16: type CertificationRecord,
+L20: router.use(requireAuth, requireRole('vita_site_coordinator', 'admin'));
+L64: function tenant(req: any): string {
+L67: function fail(statusCode: number, message: string): never {
+L70: function body<T>(schema: z.ZodType<T>, input: unknown): T {
+L75: async function audited(req: any, action: string, resourceType: string, resourceId: string, rollback?: () => Promise<void>) {
+L82: function notFound(_res: unknown): never {
+L85: function requireAssignmentQualification(
+L118: async function ensureCertificationChangePreservesAssignments(
+L177: router.get('/site/operations', async (req, res, next) => {
+L214: router.post('/sponsors', async (req, res, next) => {
+L222: router.patch('/sponsors/:id', async (req, res, next) => {
+L232: router.delete('/sponsors/:id', async (req, res, next) => {
+L244: router.post('/sites', async (req, res, next) => {
+L253: router.patch('/sites/:id', async (req, res, next) => {
+L275: router.delete('/sites/:id', async (req, res, next) => {
+L290: router.post('/certifications', async (req, res, next) => {
+L304: router.patch('/certifications/:id', async (req, res, next) => {
+L322: router.delete('/certifications/:id', async (req, res, next) => {
+L334: router.post('/assignments', async (req, res, next) => {
+L355: router.patch('/assignments/:id', async (req, res, next) => {
+L389: router.delete('/assignments/:id', async (req, res, next) => {
+L398: router.post('/site-hours', async (req, res, next) => {
+L407: router.patch('/site-hours/:id', async (req, res, next) => {
+L423: router.delete('/site-hours/:id', async (req, res, next) => {
+L471: router.use(auditOperationFailure);
+
+FILE artifacts/jawn-vita-efile-diy/server/compliance/postFiling.routes.ts [source, 170 lines]
+L13: router.use(requireAuth);
+L37: function tenant(req: any) { return requireProductTenantId(req.tenant?.tenantId); }
+L38: function fail(statusCode: number, message: string, code?: string): never {
+L44: async function getCase(req: any, id: string) {
+L51: async function event(req: any, caseId: string, eventType: string, note?: string, visible = false) {
+L56: function can(req: any, list: string[]) { return list.includes(req.user.role); }
+L58: router.get('/cases', async (req,res,next) => { try {
+L71: router.post('/cases', async (req,res,next) => { try {
+L106: router.get('/cases/:id', async(req,res,next)=>{try{const item=await getCase(req,req.params.id); const events=await db.select().from(postFilingCaseEvents).where(and(eq(postFilingCaseEvents.tenantId,tenant(req)),eq(postFilingCaseEve
+L107: router.patch('/cases/:id', async(req,res,next)=>{try{
+L152: router.post('/cases/:id/notes', async(req,res,next)=>{try{const item=await getCase(req,req.params.id); const parsed=noteInput.safeParse(req.body);if(!parsed.success)fail(400,'Invalid note');const taxpayerVisible=parsed.data.visibi
+L153: router.get('/cases/:id/history', async(req,res,next)=>{try{const item=await getCase(req,req.params.id);const rows=await db.select().from(postFilingCaseEvents).where(and(eq(postFilingCaseEvents.tenantId,tenant(req)),eq(postFilingCa
+L154: router.get('/report', async(req,res,next)=>{try{if(!can(req,roles.coordinator))fail(403,'Admin access required');const t=tenant(req);const counts=await db.select({category:postFilingCases.category,status:postFilingCases.status,cou
+L155: router.get('/readiness', async(req,res,next)=>{try{if(!can(req,roles.coordinator))fail(403,'Admin access required');const kinds=['code','database','irs_authorization','backup_restore','retention_authority','accessibility','securit
+L156: router.use(async (error: any, req: any, _res: any, next: any) => {
+
+FILE artifacts/jawn-vita-efile-diy/server/compliance/retention.service.ts [source, 242 lines]
+L24: export function computeRetentionDeadline(
+L39: export async function sweepExpired(
+L92: export async function sweepExpiredAllTenants(
+L113: export async function purge(
+L188: export async function setLegalHold(
+L231: export const retentionService = {
+
+FILE artifacts/jawn-vita-efile-diy/server/compliance/sod.ts [source, 148 lines]
+L22: export async function resolvePreparer(
+L52: export function enforceSeparationOfDuties() {
+L133: export async function assertDifferentReviewer(
+LIMIT L83: // Fail CLOSED on lookup error.
+LIMIT L98: code: 'SOD_LOOKUP_UNAVAILABLE',
+
+FILE artifacts/jawn-vita-efile-diy/server/contracts/ieeReferral.v1.json [config, ? lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/server/databaseUrlContract.ts [source, 197 lines]
+L3: export const VITA_DATABASE_NAME = 'jawn_vita_efile_diy';
+L4: export const VITA_RUNTIME_ROLE = 'jawn_vita_efile_diy_runtime';
+L25: function assertWellFormedEncoding(value: string, settingName: string): void {
+L33: function assertValidExplicitPort(value: string, settingName: string): void {
+L69: function parsePostgresUrl(value: string, settingName: string): URL {
+L113: function decodedComponent(
+L125: export function validateVitaRuntimeUrl(value: string | undefined): string {
+L157: export function validateVitaMigrationUrl(value: string): string {
+L179: export function assertVitaMigrationIdentity(
+
+FILE artifacts/jawn-vita-efile-diy/server/developmentPreview.ts [source, 81 lines]
+L60: async function shutdown(signal?: NodeJS.Signals): Promise<void> {
+L68: function failPreview(message: string): void {
+
+FILE artifacts/jawn-vita-efile-diy/server/filing/consent.routes.ts [source, 703 lines]
+L24: type Irc7216ConsentType,
+L29: type AuthContext,
+L42: router.use(requireAuth);
+L95: type TaxpayerConsentBody = z.infer<typeof taxpayerConsentBody>;
+L102: function sendError(
+L119: async function isOwningTaxpayer(
+L150: function consentTypeError(
+L169: function parseTaxpayerConsent(
+L198: function taxpayerConsentHandler(consentType: Irc7216ConsentType) {
+L280: async function returnGivenForSignature(ret: FederalTaxReturn): Promise<boolean> {
+L320: async function refusedAfterReturnGivenForSignature(
+L356: router.post('/consent', async (req, res, next) => {
+L423: router.post('/consent/use', taxpayerConsentHandler('use'));
+L426: router.post('/consent/disclose', taxpayerConsentHandler('disclosure'));
+L431: router.get('/consent', requireRole('taxpayer'), async (req, res, next) => {
+L456: router.post('/consent/:id/revoke', async (req, res, next) => {
+L490: router.post('/signature', async (req, res, next) => {
+L618: router.post(
+L662: router.post(
+L688: router.get('/:returnId/readiness', async (req, res, next) => {
+
+FILE artifacts/jawn-vita-efile-diy/server/filing/consentSignature.service.ts [source, 674 lines]
+L42: type TaxpayerConsentDetails,
+L68: export const BENEFITS_CROSS_ENROLLMENT_CONSENT_ARTIFACT = {
+L72: export const BENEFITS_CROSS_ENROLLMENT_FORM_VERSION =
+L80: export const VITA_CONSENT_TYPES = [
+L86: export type VitaConsentType = (typeof VITA_CONSENT_TYPES)[number];
+L88: function signingKey(): string {
+L99: export function hashDocument(content: string): string {
+L103: export function computeHmac(
+L114: export interface CaptureConsentInput {
+L129: function assertKnownConsentArtifact(input: CaptureConsentInput): void {
+L146: function consentRow(
+L165: export async function captureConsent(
+L198: export interface RecordSignatureInput {
+L211: export async function recordSignature(
+L255: export function filingDocumentFor(
+L267: export function signedReturnContent(ret: FederalTaxReturn): string {
+L283: export function verifySignature(
+L303: export async function recordPreparerAttestation(
+L361: export async function voidFilingApprovals(
+L402: export async function recordQualityReview(
+L525: function hasOwnerEfileConsent(
+L536: export interface QueueReadiness {
+L551: export async function assertReadyForQueue(
+L660: export const consentSignatureService = {
+LIMIT L93: 'Signature key not configured. Set AUDIT_HMAC_KEY (or jawn_vita_efile_diy_signature_key) before signing.',
+
+FILE artifacts/jawn-vita-efile-diy/server/filing/eFileQueueService.ts [source, 1113 lines]
+L47: interface ValidationResult {
+L56: interface SubmissionResult {
+L65: export class EFileQueueService {
+L1113: export const eFileQueueService = new EFileQueueService();
+LIMIT L35: * - Integration points for IRS/Maryland APIs (placeholder)
+LIMIT L337: // Never store a placeholder as Form 502 XML; the Maryland return
+LIMIT L562: : 'MeF transmission unavailable',
+LIMIT L1039: * PLACEHOLDER: Generate Form 1040 XML for IRS e-filing
+
+FILE artifacts/jawn-vita-efile-diy/server/filing/efile.routes.ts [source, 176 lines]
+L16: router.use(requireAuth);
+L20: router.post(
+L55: router.post(
+L99: router.get('/:returnId/status', async (req, res, next) => {
+L120: router.post(
+L152: router.post(
+
+FILE artifacts/jawn-vita-efile-diy/server/filing/mefTransmission.service.ts [source, 627 lines]
+L50: export type TransmissionClassification =
+L53: export interface TransmitResult {
+L64: function backoffMs(attempt: number): number {
+L69: export const MEF_NOT_CONFIGURED = 'MEF_NOT_CONFIGURED';
+L71: function getEndpoint(): string {
+L115: export interface MefAcknowledgement {
+L122: function elementText(value: unknown): string | undefined {
+L138: export async function parseMefAcknowledgement(
+L181: class MefTransmissionService {
+L625: export const mefTransmissionService = new MefTransmissionService();
+LIMIT L6: *   configured" error (NEVER a silent mock success).
+LIMIT L83: 'MeF transmission is not configured. Set jawn_vita_efile_diy_mef_endpoint to the approved https IRS MeF endpoint. ' +
+LIMIT L84: 'Transmission will not proceed (no mock/simulated submissions).',
+
+FILE artifacts/jawn-vita-efile-diy/server/filing/returnAccess.ts [source, 194 lines]
+L29: export const SENT_RETURN_STATUSES: readonly string[] = [
+L35: export interface AuthContext {
+L42: export interface AuthorizeReturnOptions {
+L51: export class AuthorizationError extends Error {
+L63: function notFound(): AuthorizationError {
+L71: export async function authorizeReturn(
+L179: export function authContextFromRequest(req: Request): AuthContext {
+
+FILE artifacts/jawn-vita-efile-diy/server/filing/returnDocumentData.ts [source, 324 lines]
+L12: type JsonRecord = Record<string, any>;
+L14: export function record(value: unknown): JsonRecord {
+L20: export function numberValue(...values: unknown[]): number {
+L28: function filingStatus(value: unknown): TaxHouseholdInput['filingStatus'] {
+L47: export function buildReturnDocumentData(federalReturn: any, marylandReturn?: any) {
+
+FILE artifacts/jawn-vita-efile-diy/server/filing/returns.routes.ts [source, 386 lines]
+L15: type VITATaxInput,
+L28: router.use(requireAuth);
+L38: async function combinePdfBuffers(buffers: Buffer[]): Promise<Buffer> {
+L50: router.get('/', async (req, res, next) => {
+L67: router.get(
+L164: function refuseReturnFields(
+L180: function refuseLockedReturn(
+L198: router.get('/:id', async (req, res, next) => {
+L213: router.post(
+L277: router.patch(
+L324: router.post(
+
+FILE artifacts/jawn-vita-efile-diy/server/filing/taxpayerConsent.service.ts [source, 299 lines]
+L30: export const IRC_7216_CONSENT_TYPES = ['use', 'disclosure'] as const;
+L31: export type Irc7216ConsentType = (typeof IRC_7216_CONSENT_TYPES)[number];
+L38: export const IRC_7216_FORM_VERSIONS: Record<Irc7216ConsentType, string> = {
+L50: export function isIrc7216ConsentType(
+L60: export function consentExpiresAt(signedAt: Date, requested?: Date): Date {
+L68: export interface TaxpayerConsentDetails {
+L78: function consentDetailsError(message: string): Error {
+L86: export function assertTaxpayerConsentDetails(
+L133: export function detailColumns(details: TaxpayerConsentDetails | undefined) {
+L151: export function endsAfterSigningDate(
+L162: export function endOfDay(isoDate: string): Date {
+L167: export function consentCopy(record: ConsentRecord) {
+L185: export interface ListReturnConsentsInput {
+L197: function pastConsent(record: ConsentRecord) {
+L217: export async function listReturnConsents(input: ListReturnConsentsInput) {
+L233: function consentInTenant(consentId: string, tenantId: string) {
+L240: export interface RevokeConsentInput {
+L246: function revokeError(message: string, code: string, statusCode: number): Error {
+L254: export async function revokeConsent(
+
+FILE artifacts/jawn-vita-efile-diy/server/help/helpSearch.routes.ts [source, 94 lines]
+L23: export const HELP_SEARCH_LIMIT = 30;
+L25: export const HELP_SEARCH_WINDOW_MS = 60_000;
+L48: export function createHelpSearchRouter(): Router {
+L66: router.get('/search', limiter, (req: Request, res: Response) => {
+
+FILE artifacts/jawn-vita-efile-diy/server/identity/auth.routes.ts [source, 278 lines]
+L36: router.get('/initial-admin/status', (_req, res) => {
+L53: router.post('/authority/appointments', async (req, res, next) => {
+L88: router.post('/authority/invitations/activate', async (req, res, next) => {
+L126: interface PasskeyRegistrant {
+L133: async function passkeyRegistrant(req: Request): Promise<PasskeyRegistrant | null> {
+L144: async function pendingPasskeyUser(req: Request) {
+L154: function denyPasskeyStep(res: Response, code: 'MFA_LOGIN_REQUIRED' | 'INVALID_CREDENTIALS'): void {
+L162: async function signInWithPasskey(
+L174: router.get('/mfa/registration/options', async (req, res, next) => {
+L186: router.post('/mfa/registration/verify', async (req, res, next) => {
+L200: router.get('/mfa/authentication/options', async (req, res, next) => {
+L212: router.post('/mfa/authentication/verify', async (req, res, next) => {
+L228: router.get('/authority/users', requireAuth, requireRole('admin'), async (req, res, next) => {
+L240: router.post('/authority/users/:id/grant', requireAuth, requireRole('admin'), async (req, res, next) => {
+L249: router.post('/authority/users/:id/revoke', requireAuth, requireRole('admin'), async (req, res, next) => {
+L256: router.post('/authority/users/:id/suspend', requireAuth, requireRole('admin'), async (req, res, next) => {
+L263: router.post('/authority/users/:id/restore', requireAuth, requireRole('admin'), async (req, res, next) => {
+L270: router.post('/login', (req, res, next) => {
+L273: router.post('/logout', requireAuth, (req, res, next) => {
+L276: router.get('/me', requireAuth, meHandler);
+LIMIT L64: message: 'Authority registrar is unavailable',
+
+FILE artifacts/jawn-vita-efile-diy/server/identity/auth.ts [source, 750 lines]
+L80: export function validateInitialAdminPassword(
+L98: export function constantTimeSecretMatches(
+L113: function digestSecret(value: string): string {
+L123: export async function appointTenantAuthority(input: {
+L213: export async function activateAuthorityInvitation(input: {
+L338: function webauthnConfig() {
+L350: export async function beginWebAuthnRegistration(userId: string, tenantId: string) {
+L373: export async function completeWebAuthnRegistration(userId: string, tenantId: string, response: unknown) {
+L406: export async function beginWebAuthnAuthentication(userId: string, tenantId: string) {
+L425: export async function completeWebAuthnAuthentication(userId: string, tenantId: string, response: unknown) {
+L456: export type ManagedVitaRole = (typeof MANAGED_ROLES)[number];
+L458: export async function changeTenantUserAuthority(input: {
+L494: function resolveSessionSecret(): string {
+L504: export function buildSessionMiddleware(
+L540: export const attachUser: RequestHandler = async (req, _res, next) => {
+L578: export function requireAuth(
+L599: export function regenerateSession(req: Request): Promise<void> {
+L606: export async function loginHandler(req: Request, res: Response): Promise<void> {
+L717: export async function logoutHandler(
+L742: export function meHandler(req: Request, res: Response): void {
+LIMIT L234: code: 'INVITATION_UNAVAILABLE',
+LIMIT L266: code: 'INVITATION_UNAVAILABLE',
+
+FILE artifacts/jawn-vita-efile-diy/server/identity/rbac.ts [source, 189 lines]
+L22: export const VITA_ROLE_AUTHORIZATION = {
+L69: export type VitaRole = keyof typeof VITA_ROLE_AUTHORIZATION;
+L72: export const PASSKEY_ROLES = (
+L80: export function roleRequiresPasskey(role: string | null | undefined): boolean {
+L84: export function requireRole(...roles: VitaRole[]) {
+LIMIT L109: action: 'VITA_AUTHORIZATION_BINDING_UNAVAILABLE',
+LIMIT L125: code: 'AUTHORIZATION_BINDING_UNAVAILABLE',
+
+FILE artifacts/jawn-vita-efile-diy/server/index.ts [source, 91 lines]
+L74: function shutdown(signal: string): void {
+
+FILE artifacts/jawn-vita-efile-diy/server/intake/intake.routes.ts [source, 205 lines]
+L17: router.use(requireAuth);
+L68: router.post(
+L118: router.get('/', async (req, res, next) => {
+L143: router.get('/:id', async (req, res, next) => {
+L156: router.patch(
+
+FILE artifacts/jawn-vita-efile-diy/server/intake/intakeAccess.ts [source, 131 lines]
+L16: export interface IntakeAuthContext {
+L23: export class IntakeAuthorizationError extends Error {
+L36: function notFound(): IntakeAuthorizationError {
+L44: export function intakeAuthContextFromRequest(req: Request): IntakeAuthContext {
+L61: export async function authorizeIntakeSession(
+
+FILE artifacts/jawn-vita-efile-diy/server/intake/storage.ts [source, 391 lines]
+L37: export interface DocumentQuery {
+L44: export interface IStorage {
+L89: export class PostgresStorage implements IStorage {
+L389: export const storage: IStorage = new PostgresStorage();
+
+FILE artifacts/jawn-vita-efile-diy/server/intake/taxpayerDocuments.routes.ts [source, 354 lines]
+L29: router.use(requireAuth);
+L102: function owner(req: Parameters<typeof authContextFromRequest>[0], requested?: string) {
+L107: router.get('/documents', async (req, res, next) => {
+L118: router.post('/documents/upload-url', async (req, res, next) => {
+L128: router.post('/documents', async (req, res, next) => {
+L217: router.get('/documents/:id/file', async (req, res, next) => {
+L239: router.get('/objects/*', async (req, res, next) => {
+L263: router.patch('/documents/:id/review', requireRole(...staff), audit('VITA_TAX_DOCUMENT_REVIEW', 'taxpayer_tax_document'), async (req, res, next) => {
+L287: router.post('/documents/:id/extract', async (req, res, next) => {
+L311: router.get('/document-requests', async (req, res, next) => {
+L322: router.post('/document-requests', requireRole(...staff), audit('VITA_DOCUMENT_REQUEST_CREATE', 'taxpayer_document_request'), async (req, res, next) => {
+L337: router.patch('/document-requests/:id', async (req, res, next) => {
+LIMIT L14: import { TAX_DOCUMENT_EXTRACTION_UNAVAILABLE } from './taxpayerDocuments.service';
+LIMIT L208: res.status(201).json({ document: rows[0], extraction: TAX_DOCUMENT_EXTRACTION_UNAVAILABLE });
+LIMIT L211: try { await cleanupObject(); } catch { /* orphan reconciliation handles unavailable cleanup */ }
+LIMIT L301: ...TAX_DOCUMENT_EXTRACTION_UNAVAILABLE,
+
+FILE artifacts/jawn-vita-efile-diy/server/intake/taxpayerDocuments.service.ts [source, 15 lines]
+L7: export const TAX_DOCUMENT_EXTRACTION_UNAVAILABLE = {
+L13: export function extractionUnavailable(): typeof TAX_DOCUMENT_EXTRACTION_UNAVAILABLE {
+LIMIT L7: export const TAX_DOCUMENT_EXTRACTION_UNAVAILABLE = {
+LIMIT L10: 'Automated extraction is unavailable. A qualified preparer must review and enter the tax document values manually before filing.',
+LIMIT L13: export function extractionUnavailable(): typeof TAX_DOCUMENT_EXTRACTION_UNAVAILABLE {
+LIMIT L14: return TAX_DOCUMENT_EXTRACTION_UNAVAILABLE;
+
+FILE artifacts/jawn-vita-efile-diy/server/intake/vitaIdentityVerificationService.ts [source, 295 lines]
+L18: export interface IdVerificationResult {
+L44: export interface SsnVerificationResult {
+L57: export interface SelfieMatchResult {
+L75: export async function verifyIdDocument(
+L125: export async function verifySsnCard(
+L165: export async function matchSelfieToId(
+L198: export async function calculateOverallVerificationScore(
+L288: export const vitaIdentityVerificationService = {
+LIMIT L136: // Placeholder implementation - in production would use Gemini Vision
+LIMIT L172: // Placeholder - in production would use Gemini Vision for face comparison
+
+FILE artifacts/jawn-vita-efile-diy/server/intake/vitaIngestion.service.ts [source, 57 lines]
+L4: export class VitaIngestionService {
+
+FILE artifacts/jawn-vita-efile-diy/server/intake/vitaSearch.service.ts [source, 256 lines]
+L16: export interface VitaSearchResult {
+L28: export interface VitaSearchOptions {
+L60: function tokenize(text: string): string[] {
+L66: export class VitaSearchService {
+
+FILE artifacts/jawn-vita-efile-diy/server/intake/vitaSlaBreachTracker.ts [source, 344 lines]
+L22: export interface SlaStatus {
+L35: export interface SlaBreachSummary {
+L47: function calculateBusinessDays(startDate: Date, endDate: Date): number {
+L66: export function checkSessionSlaStatus(session: {
+L118: export async function scanForSlaBreaches(): Promise<SlaBreachSummary> {
+L182: export async function updateSlaBreachStatus(): Promise<{
+L249: export async function getSlaMetrics(): Promise<{
+L280: export async function getSessionsNeedingAttention(
+L303: export async function recordClientResponse(sessionId: string): Promise<void> {
+L320: export async function recordOutgoingCommunication(
+L334: export const vitaSlaBreachTracker = {
+
+FILE artifacts/jawn-vita-efile-diy/server/intake/vitaWorkflowStateMachine.ts [source, 450 lines]
+L14: export const VITA_WORKFLOW_STATES = [
+L46: export type VitaWorkflowState = (typeof VITA_WORKFLOW_STATES)[number];
+L49: export const STATES_BY_STAGE: Record<string, VitaWorkflowState[]> = {
+L78: export const STAGES = ['intake', 'prep', 'review', 'file'] as const;
+L79: export type VitaStage = (typeof STAGES)[number];
+L82: export function getStageFromState(state: VitaWorkflowState): VitaStage {
+L91: export const EXCLUDED_FROM_SLA: VitaWorkflowState[] = [
+L100: export const EXCLUDED_FROM_CAPACITY: VitaWorkflowState[] = [
+L111: export const INCLUDED_IN_CAPACITY = VITA_WORKFLOW_STATES.filter(
+L116: export const COMPLETED_STATES: VitaWorkflowState[] = [
+L130: export const ALLOWABLE_STATES_BY_ROLE: Record<
+L179: export const TERMINAL_STATES: VitaWorkflowState[] = [
+L191: export class VitaWorkflowStateMachine {
+L413: export interface VitaStateTransitionEvent {
+L430: export const STATE_TRANSITION_ACTIONS: Partial<
+
+FILE artifacts/jawn-vita-efile-diy/server/integrations/ieeBenefitScreeningReferral.routes.ts [source, 151 lines]
+L12: export const ReferralRequestSchema = z
+L26: router.use(requireAuth);
+L35: router.post(
+L94: router.post(
+
+FILE artifacts/jawn-vita-efile-diy/server/integrations/ieeBenefitScreeningReferral.service.ts [source, 365 lines]
+L15: export const BENEFIT_SCREENING_CONTRACT_VERSION = '1.0.0' as const;
+L16: export const BENEFIT_SCREENING_PURPOSE =
+L24: export interface BenefitReferralDeliveryResult {
+L34: export async function deliverBenefitScreeningReferral(
+L76: export interface BenefitScreeningReferral {
+L96: export interface ReferralActor {
+L102: export interface BenefitScreeningReferralInput {
+L113: export interface ReferralRepository {
+L199: export interface ReferralDependencies {
+L205: function invalid(code: string, message: string, statusCode = 422): Error {
+L214: export async function issueBenefitScreeningReferral(
+LIMIT L307: 'SCREENING_INPUT_UNAVAILABLE',
+LIMIT L308: 'The VITA income screening input is unavailable; no referral was issued',
+
+FILE artifacts/jawn-vita-efile-diy/server/migrate.ts [source, 329 lines]
+L23: async function assertMigrationRole(client: pg.PoolClient): Promise<void> {
+L50: async function inspectMigrationState(
+L113: async function loadApplied(
+L130: async function assertRunnerLedgerPrivileges(client: pg.PoolClient): Promise<void> {
+L196: async function run(): Promise<void> {
+LIMIT L235: if (!identity.rows[0]) throw new Error('VITA migration database identity is unavailable');
+
+FILE artifacts/jawn-vita-efile-diy/server/migrationLedger.ts [source, 62 lines]
+L20: function findMigrationsDirectory(): string {
+L30: export interface VitaMigration {
+L37: export const VITA_MIGRATION_IDS = [
+L46: export function discoverVitaMigrations(): VitaMigration[] {
+
+FILE artifacts/jawn-vita-efile-diy/server/persistencePausedServer.mjs [source, 57 lines]
+LIMIT L16: status: 'unavailable',
+
+FILE artifacts/jawn-vita-efile-diy/server/platform/databaseConfig.ts [source, 23 lines]
+L7: export interface VitaDatabaseEnvironment {
+L11: export function createVitaPoolConfig(
+
+FILE artifacts/jawn-vita-efile-diy/server/platform/db.ts [source, 598 lines]
+L24: export interface VitaStartupEvidence {
+L40: function hasProductSearchPath(searchPath: string | null): boolean {
+L49: export function assertVitaRuntimeEvidence(role: VitaStartupEvidence): void {
+L93: export function isDatabaseConfigured(): boolean {
+L102: export function getPool(): Pool {
+L109: function getDb(): NodePgDatabase<typeof schema> {
+L117: export function getTenantDatabase(): NodePgDatabase<typeof schema> | undefined {
+L120: export function getCurrentTenantId(): string | undefined {
+L129: export interface TenantDatabaseContext {
+L134: export async function beginTenantDatabaseContext(
+L180: export async function withTenantDatabaseContext<T>(
+L219: export async function withAuthenticationBootstrap<T>(
+L249: export async function withInitialAdminDatabaseContext<T>(
+L286: export async function assertRestrictedDatabaseRole(): Promise<void> {
+L357: export async function assertTenantRlsCoverage(): Promise<void> {
+L504: export function assertVitaSchemaEvidence(
+L572: export const db = new Proxy({} as NodePgDatabase<typeof schema>, {
+L584: export const pool = new Proxy({} as Pool, {
+L592: export async function closeDatabase(): Promise<void> {
+LIMIT L570: * setup, which throws a clear error only if the DB is not configured.
+
+FILE artifacts/jawn-vita-efile-diy/server/platform/errorHandler.ts [source, 306 lines]
+L31: export interface HttpError extends Error {
+L42: function isUniqueViolation(err: unknown): boolean {
+L50: export function notFoundHandler(req: Request, res: Response): void {
+L60: interface ErrorBody {
+L66: function statusFor(err: HttpError): { status: number; conflict: boolean } {
+L74: function bodyFor(err: HttpError, status: number, conflict: boolean): ErrorBody {
+L96: export function errorHandler(
+L140: export function scrubErrorEvent<T extends Sentry.Event>(event: T): T {
+L235: export function startErrorReporting(
+L304: export function attachErrorReporting(app: Express): void {
+
+FILE artifacts/jawn-vita-efile-diy/server/platform/integrationGuard.ts [source, 111 lines]
+L20: function buildAllowlist(): Set<string> {
+L44: function extractHost(input: unknown): string | null {
+L58: export function installIntegrationGuard(): void {
+L109: export function getAllowlistForTest(): string[] {
+
+FILE artifacts/jawn-vita-efile-diy/server/platform/logger.service.ts [source, 180 lines]
+L15: type LogLevel = 'debug' | 'info' | 'warn' | 'error';
+L36: interface QueryError extends Error {
+L41: function isQueryError(value: Error): value is QueryError {
+L52: function removeQueryParams(value: string): string {
+L57: function maskStrings(value: string): string {
+L61: export interface RedactedError {
+L72: export function redactError(value: Error): RedactedError {
+L99: export function redact(
+L110: function redactScalar(value: unknown): unknown {
+L118: function redactObject(value: object, seen: WeakSet<object>): unknown {
+L129: function safeStringify(obj: unknown): string {
+L137: function emit(
+L159: export interface Logger {
+L167: export function createLogger(name?: string): Logger {
+L178: export const logger = createLogger('vita');
+
+FILE artifacts/jawn-vita-efile-diy/server/platform/objectStorage.ts [source, 176 lines]
+L24: export class InvalidObjectPathError extends Error {}
+L25: export class ObjectNotFoundError extends Error {}
+L27: function capabilityKey(): string {
+L33: function signCapability(payload: string): string {
+L37: function privateDir(): string {
+L42: function bucketPath(value: string): { bucket: string; name: string } {
+L49: export function normalizePrivateObjectPath(raw: string): string {
+L64: export async function requestUploadURL(tenantId: string, userId: string, metadata: { name: string; size: number; contentType: string }): Promise<{ uploadURL: string; objectPath: string; uploadCapability: string }> {
+L93: export async function consumeIssuedObjectCapability(
+L133: export async function getPrivateObject(path: string): Promise<File> {
+L142: export async function verifyPrivateObject(file: File, expected: { size: number; contentType: string }): Promise<{ valid: boolean; checksum: string }> {
+L164: export async function deletePrivateObject(file: File): Promise<void> {
+L168: export async function pipePrivateObject(file: File, res: import('express').Response, filename: string): Promise<void> {
+LIMIT L39: if (!value) throw new Error('PRIVATE_OBJECT_DIR is not configured');
+
+FILE artifacts/jawn-vita-efile-diy/server/platform/productRouteBinding.ts [source, 28 lines]
+L3: export const VITA_PRODUCT_ID = 'jawn_vita_efile_diy' as const;
+L10: export function hasVitaProductBinding(
+L16: export function rejectWrongProductBinding(
+
+FILE artifacts/jawn-vita-efile-diy/server/platform/requestTransactionState.ts [source, 28 lines]
+L3: export const requestTransactionFailed = Symbol.for(
+L11: type RequestWithTransactionTasks = Request & {
+L15: export function deferUntilAfterRollback(
+L23: export async function runAfterRollbackTasks(req: Request): Promise<void> {
+
+FILE artifacts/jawn-vita-efile-diy/server/platform/startupGate.ts [source, 15 lines]
+L7: export async function runStartupBoundaryChecks(
+
+FILE artifacts/jawn-vita-efile-diy/server/platform/tenantContext.ts [source, 114 lines]
+L15: export function requireProductTenantId(
+L27: export async function tenantContext(
+L107: export function isSameTenant(
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/catalog/vita-rule-catalog.ts [source, 120 lines]
+L1: export interface VitaRuleTypeDefinition {
+L15: export const VITA_RULE_CATALOG: readonly VitaRuleTypeDefinition[] = [
+L19: label: 'Federal income tax',
+L28: label: 'Standard deduction',
+L31: description: 'Standard deduction amounts by filing status and tax year.',
+L36: label: 'Self-employment tax',
+L39: description: 'Schedule C net-profit and self-employment-tax rules.',
+L44: label: 'Earned Income Tax Credit',
+L53: label: 'Child Tax Credit',
+L56: description: 'CTC and refundable additional child tax credit rules.',
+L61: label: 'Education credits',
+L64: description: 'American Opportunity and Lifetime Learning credit rules.',
+L69: label: 'Maryland income tax',
+L72: description: 'Maryland taxable-income and state tax-bracket rules.',
+L77: label: 'Maryland county tax',
+L80: description: 'County surtax rates and local residency applicability.',
+L85: label: 'Maryland credits',
+L88: description: 'Maryland EITC, CTC, and other state credit rules.',
+L93: label: 'Filing eligibility',
+L102: label: 'Return validation',
+L105: description: 'Cross-field validation before review or transmission.',
+L110: label: 'MeF business rules',
+L118: export function isVitaRuleType(value: string): boolean {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/certification-rules.ts [source, 116 lines]
+L7: export interface Z3RuleRow {
+L16: export const VITA_Z3_RULES: Z3RuleRow[] = [
+L102: export const VITA_RAC_RULES = VITA_Z3_RULES.map((rule) => ({
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/citations/vita-rule-citations.ts [source, 28 lines]
+L22: export const VITA_RULE_CITATIONS: Readonly<Record<string, string>> = {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/citations/vita-statutory-sources.ts [source, 636 lines]
+L18: export interface VITAStatutorySource {
+L32: export const FEDERAL_TAX_SOURCES: VITAStatutorySource[] = [
+L39: title: 'Tax Imposed - Federal Income Tax Rates',
+L52: title: 'Child Tax Credit',
+L65: title: 'Additional Child Tax Credit (ACTC)',
+L78: title: 'Earned Income Tax Credit (EITC)',
+L91: title: 'Taxable Income Defined - Standard Deduction',
+L104: title: 'American Opportunity and Lifetime Learning Credits',
+L117: title: 'Self-Employment Tax',
+L132: title: 'EITC - Regulations',
+L145: title: 'Child Tax Credit - Regulations',
+L158: title: 'Standard Deduction - Regulations',
+L173: title: 'Your Federal Income Tax (For Individuals)',
+L185: title: 'Tax Guide for Small Business (Schedule C)',
+L197: title: 'Earned Income Credit (EIC)',
+L209: title: 'Tax Benefits for Education',
+L221: title: 'Child Tax Credit',
+L233: title: 'VITA/TCE Volunteer Resource Guide',
+L244: title: 'VITA/TCE Training Guide',
+L253: export const MARYLAND_TAX_SOURCES: VITAStatutorySource[] = [
+L259: title: 'Maryland Income Tax Rates',
+L271: title: 'Maryland Earned Income Tax Credit',
+L284: title: 'Maryland Child Tax Credit',
+L297: title: 'Maryland Income Tax - Computation',
+L308: title: 'Maryland County Income Tax',
+L319: title: 'Resident Income Tax Return Instructions',
+L328: export const PENNSYLVANIA_TAX_SOURCES: VITAStatutorySource[] = [
+L334: title: 'Pennsylvania Personal Income Tax Rate',
+L346: title: 'Pennsylvania Tax Forgiveness Credit',
+L358: title: 'Pennsylvania Property Tax/Rent Rebate Program',
+L370: title: 'Pennsylvania Personal Income Tax Return Instructions',
+L380: export const VIRGINIA_TAX_SOURCES: VITAStatutorySource[] = [
+L386: title: 'Virginia Income Tax Rates',
+L398: title: 'Virginia Earned Income Tax Credit',
+L411: title: 'Resident Individual Income Tax Return Instructions',
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/index.ts [source, 13 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/parameters/README.md [documentation, 57 lines]
+L1: # VITA tax parameter publication inputs
+L15: ## How the calculator reads them today
+L27: ## Publication review, tax year 2025
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/parameters/manifest.json [config, ? lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/parameters/tax_ctc.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/parameters/tax_eitc.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/parameters/tax_pa40.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/federal/income-tax/history/tax-year-source-2020-2024.json [config, ? lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/maryland/income-tax/current/maryland-worksheets.ts [source, 303 lines]
+L52: export type MarylandFilingStatus =
+L84: export function getMarylandPublishedStateTaxCents(
+L120: function filingGroup(status: MarylandFilingStatus) {
+L133: function assertMoney(value: number, nonnegative = true) {
+L141: function assertCount(value: number) {
+L147: function parameters(year: number) {
+L166: export function calculateMarylandTaxableIncome(input: {
+L200: export function calculateMarylandCountyTax(input: {
+L250: export function calculateMarylandEitc(input: {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/maryland/income-tax/current/tax-rules-engine.ts [source, 1590 lines]
+L4: type TaxCreditFactsInput,
+L26: function toPolicyFilingStatus(filingStatus: string): string {
+L69: export interface VITATaxInput {
+L97: export interface VITATaxResult {
+L182: class VITATaxRulesEngine {
+L1590: export const vitaTaxRulesEngine = new VITATaxRulesEngine();
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/ctc-variant-2/ca/state-tax-credits-ca-tax-ctc-variant-2.rules.ts [source, 27 lines]
+L6: export const STATE_TAX_CREDITS_CA_TAX_CTC_VARIANT_2_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/ctc/ca/state-tax-credits-ca-tax-ctc.rules.ts [source, 27 lines]
+L6: export const STATE_TAX_CREDITS_CA_TAX_CTC_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc-variant-2/ca/state-tax-credits-ca-tax-eitc-variant-2.rules.ts [source, 27 lines]
+L6: export const STATE_TAX_CREDITS_CA_TAX_EITC_VARIANT_2_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc-variant-2/dc/state-tax-credits-dc-tax-eitc-variant-2.rules.ts [source, 33 lines]
+L6: export const STATE_TAX_CREDITS_DC_TAX_EITC_VARIANT_2_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc-variant-2/in/state-tax-credits-in-tax-eitc-variant-2.rules.ts [source, 28 lines]
+L6: export const STATE_TAX_CREDITS_IN_TAX_EITC_VARIANT_2_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc-variant-2/md/state-tax-credits-md-tax-eitc-variant-2.rules.ts [source, 28 lines]
+L6: export const STATE_TAX_CREDITS_MD_TAX_EITC_VARIANT_2_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc-variant-2/mi/state-tax-credits-mi-tax-eitc-variant-2.rules.ts [source, 28 lines]
+L6: export const STATE_TAX_CREDITS_MI_TAX_EITC_VARIANT_2_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc-variant-2/nm/state-tax-credits-nm-tax-eitc-variant-2.rules.ts [source, 28 lines]
+L6: export const STATE_TAX_CREDITS_NM_TAX_EITC_VARIANT_2_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc-variant-2/oh/state-tax-credits-oh-tax-eitc-variant-2.rules.ts [source, 29 lines]
+L6: export const STATE_TAX_CREDITS_OH_TAX_EITC_VARIANT_2_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc-variant-2/pa/state-tax-credits-pa-tax-eitc-variant-2.rules.ts [source, 28 lines]
+L6: export const STATE_TAX_CREDITS_PA_TAX_EITC_VARIANT_2_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc-variant-2/va/state-tax-credits-va-tax-eitc-variant-2.rules.ts [source, 28 lines]
+L6: export const STATE_TAX_CREDITS_VA_TAX_EITC_VARIANT_2_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc/ca/state-tax-credits-ca-tax-eitc.rules.ts [source, 25 lines]
+L6: export const STATE_TAX_CREDITS_CA_TAX_EITC_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc/dc/state-tax-credits-dc-tax-eitc.rules.ts [source, 30 lines]
+L6: export const STATE_TAX_CREDITS_DC_TAX_EITC_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc/in/state-tax-credits-in-tax-eitc.rules.ts [source, 24 lines]
+L6: export const STATE_TAX_CREDITS_IN_TAX_EITC_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc/md/state-tax-credits-md-tax-eitc.rules.ts [source, 25 lines]
+L6: export const STATE_TAX_CREDITS_MD_TAX_EITC_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc/mi/state-tax-credits-mi-tax-eitc.rules.ts [source, 25 lines]
+L6: export const STATE_TAX_CREDITS_MI_TAX_EITC_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc/nm/state-tax-credits-nm-tax-eitc.rules.ts [source, 24 lines]
+L6: export const STATE_TAX_CREDITS_NM_TAX_EITC_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc/oh/state-tax-credits-oh-tax-eitc.rules.ts [source, 23 lines]
+L4: export const STATE_TAX_CREDITS_OH_TAX_EITC_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc/pa/state-tax-credits-pa-tax-eitc.rules.ts [source, 23 lines]
+L6: export const STATE_TAX_CREDITS_PA_TAX_EITC_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/eitc/va/state-tax-credits-va-tax-eitc.rules.ts [source, 24 lines]
+L6: export const STATE_TAX_CREDITS_VA_TAX_EITC_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/jurisdiction-eitc-tables.test.ts [test, 48 lines]
+L13: test('uses tax-year federal and California EITC parameters', () => {
+L36: test('resolves education-credit phase-out amounts by filing-status group', () => {
+L43: test('requires policy data for unsupported education-credit tax years', () => {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/jurisdiction-eitc-tables.ts [source, 2 lines]
+L2: export const JURISDICTION_EITC_TAX_YEAR = 2025;
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/rule-types.ts [source, 21 lines]
+L2: export const FY2026 = new Date('2025-10-01');
+L3: export interface StateAxiom {
+L17: export interface StateAxiomSeed extends StateAxiom {}
+L18: export interface LiheapCcdfAxiom extends StateAxiom {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/state-tax-credits-index.ts [source, 66 lines]
+L45: export const STATE_TAX_CREDIT_AXIOMS: StateAxiom[] = [
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/authority/publication.ts [source, 62 lines]
+L23: export const VITA_TAX_AUTHORITY_REVISION = 'vita-tax-authority-v2';
+L24: export const VITA_TAX_AUTHORITY_EFFECTIVE_FROM = `${Math.min(...taxYears)}-01-01`;
+L25: export const VITA_TAX_AUTHORITY_EFFECTIVE_TO = `${Math.max(...taxYears)}-12-31`;
+L47: export const VITA_TAX_AUTHORITY_DIGEST = `sha256:${createHash('sha256')
+L51: export function assertTaxYearPublished(taxYear: number): void {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/certificationAuthority.service.ts [source, 86 lines]
+L5: export type CertificationLevel = 'basic' | 'advanced';
+L6: export type AssignmentDuty =
+L11: export type CertificationRecord = {
+L21: export function isCertificationActive(
+L33: export function certificationQualifiesForDuty(
+L44: export function volunteerQualifiesForDuty(
+L59: export async function getVolunteerCertifications(
+L74: export async function getBestActiveCertification(
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/form1040Generator.ts [source, 339 lines]
+L15: export interface Form1040PersonalInfo {
+L58: export interface Form1040Options {
+L66: export class Form1040Generator {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/form1040XmlGenerator.ts [source, 698 lines]
+L37: export interface Form1040XmlOptions {
+L75: function hasValidRoutingCheckDigit(routingNumber: string): boolean {
+L83: export interface ValidationError {
+L88: export class Form1040XmlGenerator {
+L698: export const form1040XmlGenerator = new Form1040XmlGenerator();
+LIMIT L541: // refund is issued by check. Never write placeholder numbers.
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/form502Generator.ts [source, 356 lines]
+L15: export interface Form502PersonalInfo {
+L42: export interface MarylandSpecificInput {
+L53: export interface Form502Options {
+L61: export interface MarylandTaxResult {
+L90: export class Form502Generator {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/form502XmlGenerator.ts [source, 524 lines]
+L48: export interface Form502XmlOptions {
+L57: export interface ValidationError {
+L62: export class Form502XmlGenerator {
+L524: export const form502XmlGenerator = new Form502XmlGenerator();
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/neuroSymbolicHybridGateway.test.ts [test, 45 lines]
+L19: test('applies EITC income boundary for filing status and child count', async () => {
+L35: test('requires manual review when the tax-year policy record is missing', async () => {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/neuroSymbolicHybridGateway.ts [source, 189 lines]
+L22: export interface TaxCreditFactsInput {
+L37: export interface TaxCreditVerificationResult {
+L59: export interface VerifyContext {
+L70: function verify(
+L165: export const neuroSymbolicHybridGateway = {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/policyEngineTaxCalculation.ts [source, 295 lines]
+L20: export interface TaxHouseholdInput {
+L85: export interface TaxCalculationResult {
+L116: export interface CombinedBenefitsTaxResult {
+L130: export class PolicyEngineTaxCalculationService {
+L292: export const policyEngineTaxCalculationService =
+LIMIT L7: * satisfied locally, an explicit error is thrown (NO silent fallbacks / mocks).
+LIMIT L234: 'Combined benefits estimation unavailable; returning tax-only result',
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/readingLevelService.ts [source, 232 lines]
+L4: interface ReadabilityMetrics {
+L13: export class ReadingLevelService {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/rulesAsCode.routes.ts [source, 138 lines]
+L10: router.use(requireRole('vita_site_coordinator', 'admin'));
+L12: router.get('/rules/catalog', (_req, res) => {
+L23: function contractConfig(): { baseUrl: string; token: string } | null {
+L32: async function forward(
+L65: router.get('/rules/drafts', async (req, res, next) => {
+L79: router.post('/rules/drafts', async (req, res, next) => {
+L109: router.post('/rules/drafts/:id/submit-review', async (req, res, next) => {
+L123: router.post('/rules/drafts/:id/review', async (req, res, next) => {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/taxDocumentExtraction.ts [source, 81 lines]
+L13: export interface TaxDocumentExtractionResult {
+L27: export interface W2Data {
+L40: export interface Form1099MISCData {
+L47: export interface Form1099NECData {
+L56: export const taxDocumentExtractionService = {
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/taxScreenerAuthority.reader.ts [source, 155 lines]
+L7: type TaxScreenerAuthoritySnapshot,
+L8: type TaxScreenerParamsRequest,
+L13: export interface TaxScreenerAuthorityPublicationRow {
+L26: export interface TaxScreenerAuthorityReader {
+L33: export function assertTaxScreenerTenant(
+L42: function fail(message: string): never {
+L46: function objectValue(value: unknown, field: string): Record<string, unknown> {
+L53: function assertProvenance(
+L84: export function snapshotFromPublicationRow(
+L116: export const databaseTaxScreenerAuthorityReader: TaxScreenerAuthorityReader = {
+LIMIT L9: TaxScreenerAuthorityUnavailableError,
+LIMIT L38: fail('Tenant-scoped VITA authority context is unavailable.');
+LIMIT L43: throw new TaxScreenerAuthorityUnavailableError(message);
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/taxScreenerParams.routes.ts [source, 62 lines]
+L12: export const TaxScreenerQuerySchema = z.object({
+L18: router.use(requireAuth);
+L20: router.get('/screener-params', async (req: Request, res: Response) => {
+LIMIT L6: TaxScreenerAuthorityUnavailableError,
+LIMIT L24: status: 'unavailable',
+LIMIT L33: status: 'unavailable',
+LIMIT L35: code: 'TAX_SCREENER_AUTHORITY_UNAVAILABLE',
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/taxScreenerParams.service.ts [source, 227 lines]
+L9: export const TAX_SCREENER_PARAMS_CONTRACT_VERSION =
+L12: export interface TaxParameterEvidence {
+L21: export interface PublishedParameter<T> {
+L26: export interface EitcRate {
+L31: export interface TaxScreenerAuthoritySnapshot {
+L41: export interface TaxScreenerParamsRequest {
+L47: export interface TaxScreenerParams {
+L66: export class TaxScreenerAuthorityUnavailableError extends Error {
+L75: function unavailable(message: string): never {
+L79: function validDate(value: string, field: string): Date {
+L87: function assertEvidence(
+L115: function numberValue(
+L127: function normalizedState(value: string | undefined): string {
+L136: export function getTaxScreenerParams(
+L215: export function resolveFpl(params: TaxScreenerParams, householdSize: number): number {
+LIMIT L56: unavailable: string[];
+LIMIT L66: export class TaxScreenerAuthorityUnavailableError extends Error {
+LIMIT L67: readonly code = 'TAX_SCREENER_AUTHORITY_UNAVAILABLE';
+LIMIT L71: this.name = 'TaxScreenerAuthorityUnavailableError';
+
+FILE artifacts/jawn-vita-efile-diy/server/tax/vitaCertificationValidation.service.ts [source, 208 lines]
+L15: export interface TaxReturnComplexity {
+L22: export interface CertificationValidationResult {
+L31: class VitaCertificationValidationService {
+L207: export const vitaCertificationValidationService =
+
+FILE artifacts/jawn-vita-efile-diy/server/types/express.d.ts [source, 25 lines]
+L5: interface Request {
+L16: interface SessionData {
+
+FILE artifacts/jawn-vita-efile-diy/server/update-baseline-checksum.ts [source, 185 lines]
+L38: function assertBaselineFileIsCurrent(): void {
+L50: function migrationConnectionString(): string {
+L61: async function assertMigrationIdentity(
+L78: async function readStoredChecksum(client: pg.PoolClient): Promise<string> {
+L93: async function replacePreviousChecksum(client: pg.PoolClient): Promise<void> {
+L106: async function updateStoredChecksum(client: pg.PoolClient): Promise<string> {
+L121: async function updateInTransaction(client: pg.PoolClient): Promise<string> {
+L135: async function releaseConnection(
+L152: async function updateBaselineChecksum(): Promise<string> {
+LIMIT L73: throw new Error('VITA migration database identity is unavailable');
+
+FILE artifacts/jawn-vita-efile-diy/shared/helpQuestions.ts [source, 115 lines]
+L13: export interface HelpQuestion {
+L20: export const COMMON_QUESTIONS: readonly HelpQuestion[] = [
+L23: title: 'What should I bring to my VITA appointment?',
+L34: title: 'Who can use free VITA tax help?',
+L41: title: 'How long until I get my refund?',
+L48: title: 'My return was rejected. What now?',
+L55: export const HELP_SEARCH_MAX_LENGTH = 200;
+L86: function words(text: string): string[] {
+L98: export function searchHelpQuestions(
+
+FILE artifacts/jawn-vita-efile-diy/shared/schema.ts [source, 1071 lines]
+L31: export const vitaSchema = pgSchema('jawn_vita_efile_diy');
+L42: export const users = vitaSchema.table('users', {
+L71: export const vitaAuthorityAppointments = vitaSchema.table(
+L97: export const vitaAuthorityInvitations = vitaSchema.table(
+L117: export const vitaWebauthnCredentials = vitaSchema.table(
+L138: export const vitaWebauthnChallenges = vitaSchema.table(
+L162: export const vitaSponsors = vitaSchema.table(
+L184: export const vitaSites = vitaSchema.table(
+L212: export const volunteerCertifications = vitaSchema.table(
+L244: export const volunteerSiteAssignments = vitaSchema.table(
+L272: export const vitaSiteHours = vitaSchema.table(
+L298: export const vitaIntakeSessions = vitaSchema.table(
+L378: export const federalTaxReturns = vitaSchema.table(
+L436: export const marylandTaxReturns = vitaSchema.table(
+L483: export const efileTransmissions = vitaSchema.table(
+L519: export const consentRecords = vitaSchema.table(
+L559: export const signatureRecords = vitaSchema.table(
+L589: export const eroAttestations = vitaSchema.table(
+L613: export const auditLogs = vitaSchema.table(
+L649: export const ftiAccessLogs = vitaSchema.table(
+L680: export const statutorySources = vitaSchema.table('statutory_sources', {
+L702: export const countyTaxRates = vitaSchema.table('county_tax_rates', {
+L715: export const benefitPrograms = vitaSchema.table('benefit_programs', {
+L729: export const documents = vitaSchema.table('documents', {
+L741: export const documentChunks = vitaSchema.table(
+L757: export const taxpayerTaxDocuments = vitaSchema.table(
+L800: export const sessionsTable = vitaSchema.table('session', {
+L809: export const postFilingCases = vitaSchema.table(
+L855: export const postFilingCaseEvents = vitaSchema.table(
+L876: export const operationalEvidence = vitaSchema.table(
+L904: export const taxScreenerAuthorityPublications = vitaSchema.table(
+L940: export type User = typeof users.$inferSelect;
+L941: export type NewUser = typeof users.$inferInsert;
+L942: export type VitaSponsor = typeof vitaSponsors.$inferSelect;
+L943: export type NewVitaSponsor = typeof vitaSponsors.$inferInsert;
+
+FILE artifacts/jawn-vita-efile-diy/source/App.tsx [source, 184 lines]
+L30: function RequireAuth({ children }: { children: ReactNode }) {
+L45: function RequireRole({
+L63: function NotFound() {
+L118: function SignedInPage({
+L133: function PathWithIdRoutes({ path }: { path: string }) {
+L156: function Routes() {
+L178: export default function App() {
+
+FILE artifacts/jawn-vita-efile-diy/source/components/Layout.tsx [source, 104 lines]
+L6: function NavLink({ to, children }: { to: string; children: ReactNode }) {
+L16: export default function Layout({ children }: { children: ReactNode }) {
+
+FILE artifacts/jawn-vita-efile-diy/source/components/ui-lite/index.tsx [source, 529 lines]
+L14: type ButtonHTMLAttributes,
+L15: type InputHTMLAttributes,
+L16: type ReactNode,
+L17: type SelectHTMLAttributes,
+L18: type TextareaHTMLAttributes,
+L24: type ButtonVariant = 'primary' | 'secondary' | 'danger';
+L26: export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+L32: export function Button({
+L76: export interface CardProps {
+L84: export function Card({
+L106: type BadgeTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+L108: export function Badge({
+L120: export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+L127: export function Input({
+L175: export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+L182: export function Textarea({
+L230: export interface SelectOption {
+L235: export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+L244: export function Select({
+L301: export interface CheckboxProps extends Omit<
+L309: export function Checkbox({ label, error, id, ...rest }: CheckboxProps) {
+L336: type AlertTone = 'info' | 'success' | 'warning' | 'danger';
+L338: export function Alert({
+L360: export interface ModalProps {
+L372: function keepFocusInside(e: KeyboardEvent, dialog: HTMLElement | null): void {
+L387: export function Modal({ open, title, onClose, children, actions }: ModalProps) {
+L444: type ToastTone = 'info' | 'success' | 'error';
+L446: interface ToastItem {
+L452: interface ToastContextValue {
+L461: export function ToastProvider({ children }: { children: ReactNode }) {
+L514: export function useToast(): ToastContextValue {
+L522: export function Spinner({ label = 'Loading…' }: { label?: string }) {
+LIMIT L241: placeholder?: string;
+LIMIT L250: placeholder,
+LIMIT L283: {placeholder ? <option value="">{placeholder}</option> : null}
+
+FILE artifacts/jawn-vita-efile-diy/source/components/ui-lite/ui-lite.css [source, 568 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/source/lib/accessibility/plainLanguageValidator.ts [source, 335 lines]
+L8: export interface PlainLanguageSuggestion {
+L15: export interface PlainLanguageResult {
+L157: export function analyzePlainLanguage(text: string): PlainLanguageResult {
+L214: function getContext(text: string, position: number, length: number): string {
+L225: export function simplifyText(text: string): string {
+L245: export function validatePlainLanguage(value: string): string | undefined {
+L262: export function getSuggestionsForField(value: string): string[] {
+L291: export function meetsPlainLanguageStandard(text: string): boolean {
+L299: export function getPlainLanguageReport(text: string): {
+
+FILE artifacts/jawn-vita-efile-diy/source/lib/accessibility/readabilityScorer.ts [source, 278 lines]
+L8: export interface ReadabilityScore {
+L23: function countSyllables(word: string): number {
+L41: function getSentences(text: string): string[] {
+L53: function getWords(text: string): string[] {
+L72: function calculateFleschReadingEase(
+L89: function calculateFleschKincaidGrade(
+L105: function generateSuggestions(
+L146: export function calculateReadability(text: string): ReadabilityScore {
+L207: export function validateTextAccessibility(text: string): {
+L226: export function getReadabilityLevel(score: number): {
+L240: description: '8th-9th grade',
+L246: description: '10th-12th grade',
+L254: description: 'College graduate',
+L264: export function validateFormFieldReadability(
+
+FILE artifacts/jawn-vita-efile-diy/source/lib/api.ts [source, 185 lines]
+L13: export interface ApiErrorShape {
+L18: export class ApiError extends Error {
+L30: export interface RequestOptions {
+L39: function withBasePath(path: string): string {
+L44: function friendlyMessageForStatus(status: number): string {
+L60: export async function apiRequest<T = unknown>(
+L116: export async function apiDownload(
+L157: export const api = {
+L181: export function errorMessage(err: unknown): string {
+
+FILE artifacts/jawn-vita-efile-diy/source/lib/auth.tsx [source, 169 lines]
+L16: type ReactNode,
+L21: type PublicKeyCredentialCreationOptionsJSON,
+L22: type PublicKeyCredentialRequestOptionsJSON,
+L26: export type UserRole =
+L34: export interface AuthUser {
+L43: interface MeResponse {
+L50: export interface AuthContextValue {
+L60: function normalizeUser(
+L75: export function AuthProvider({ children }: { children: ReactNode }) {
+L159: export function useAuth(): AuthContextValue {
+L166: export function hasRole(user: AuthUser | null, roles: UserRole[]): boolean {
+
+FILE artifacts/jawn-vita-efile-diy/source/lib/format.ts [source, 38 lines]
+L6: export function maskSsn(value: string | null | undefined): string {
+L15: export function formatCurrency(
+L25: export function formatDate(
+
+FILE artifacts/jawn-vita-efile-diy/source/lib/post-filing.ts [source, 100 lines]
+L3: export interface PFCase {
+L26: export interface PFEvent {
+L34: export interface PFAssignee {
+L40: export interface CasesResponse {
+L45: export interface CaseDetailResponse {
+L51: export async function getCases(): Promise<CasesResponse> {
+L55: export async function createCase(data: {
+L67: export async function getCaseDetail(id: string): Promise<CaseDetailResponse> {
+L71: export async function updateCase(
+L87: export async function addCaseNote(
+L94: export async function getReport(): Promise<any> {
+L98: export async function getReadiness(): Promise<any> {
+
+FILE artifacts/jawn-vita-efile-diy/source/lib/returnStatus.ts [source, 195 lines]
+L8: export type ReturnStatus =
+L17: export interface TimelineStep {
+L23: export const TIMELINE_STEPS: TimelineStep[] = [
+L26: label: 'Return prepared',
+L27: description: 'Your tax return has been filled out.',
+L31: label: 'Reviewed',
+L32: description: 'A second volunteer checked your return for accuracy.',
+L36: label: 'Signed',
+L37: description: 'You gave your consent and signed your return.',
+L41: label: 'Sent to the IRS',
+L42: description: 'Your return was sent to the IRS electronically.',
+L46: label: 'Accepted by the IRS',
+L47: description: 'The IRS accepted your return. You are all done.',
+L60: export type StepState = 'done' | 'current' | 'upcoming' | 'rejected';
+L63: export function computeTimeline(status: ReturnStatus): Array<{
+L87: export interface StatusMeta {
+L93: export function statusMeta(status: ReturnStatus): StatusMeta {
+L97: label: 'Prepared',
+L103: label: 'Reviewed',
+L109: label: 'Signed',
+L115: label: 'Sent to the IRS',
+L122: label: 'Accepted',
+L128: label: 'Needs a fix',
+L146: export function explainRejection(
+
+FILE artifacts/jawn-vita-efile-diy/source/lib/router.tsx [source, 122 lines]
+L17: type ReactNode,
+L20: function readHashPath(): string {
+L26: export interface RouterValue {
+L33: export function RouterProvider({ children }: { children: ReactNode }) {
+L68: export function useRouter(): RouterValue {
+L75: export function matchPath(
+L97: export interface LinkProps {
+L104: export function Link({ to, children, className, ...rest }: LinkProps) {
+
+FILE artifacts/jawn-vita-efile-diy/source/lib/secureStorage.ts [source, 93 lines]
+L18: export interface FtiPersistenceViolation {
+L31: export function findFtiPersistenceViolations(): FtiPersistenceViolation[] {
+L72: export function assertNoFtiPersistence(
+
+FILE artifacts/jawn-vita-efile-diy/source/lib/types.ts [source, 77 lines]
+L8: export interface TaxReturn {
+L27: export interface IntakeSession {
+L36: export interface EfileAttempt {
+L44: export interface EfileStatus {
+L54: export interface ReturnsListResponse {
+L59: export interface CorrectResponse {
+L64: export function toArray<T>(data: unknown, key?: string): T[] {
+
+FILE artifacts/jawn-vita-efile-diy/source/lib/vitaRoleLabels.ts [source, 12 lines]
+L1: export const VITA_ASSIGNMENT_ROLE_OPTIONS = [
+L7: export function getVitaRoleDisplayName(role: string): string {
+
+FILE artifacts/jawn-vita-efile-diy/source/main.tsx [source, 33 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/ConsentSignature.tsx [source, 189 lines]
+L25: interface ReturnSummary {
+L31: export default function ConsentSignature({ returnId }: { returnId: string }) {
+L78: async function submit() {
+LIMIT L54: // show a friendly summary. If it is unavailable we still allow signing.
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/ConsentToDisclose.tsx [source, 534 lines]
+L46: type ConsentFields,
+L47: type ConsentKind,
+L48: type ConsentLanguage,
+L49: type ConsentWording,
+L50: type DetailLabels,
+L51: type FieldName,
+L52: type FormErrors,
+L53: type ReturnChoice,
+L54: type SignedConsent,
+L104: function saveCopy(fileText: string, consentId: string): void {
+L113: function SignedCopy({
+L187: function focusById(id: string): void {
+L195: function PastConsents({
+L260: function useTaxpayerReturns() {
+L283: export function TaxpayerConsentForm({
+L329: function set<K extends keyof ConsentFields>(key: K, value: ConsentFields[K]) {
+L333: async function submit() {
+L532: export default function ConsentToDisclose() {
+LIMIT L430: placeholder={text.returnPlaceholder}
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/ConsentToUse.tsx [source, 584 lines]
+L30: export type ConsentLanguage = 'en' | 'es';
+L31: export type ConsentKind = 'use' | 'disclosure';
+L34: export interface ConsentWording {
+L48: export const TIGTA_STATEMENT: Record<ConsentLanguage, string> = {
+L91: export const FORM_TEXT = {
+L214: export type FieldName = keyof (typeof FORM_TEXT)['en']['errors'];
+L215: export type FormErrors = Partial<Record<FieldName, string>>;
+L217: export interface ConsentFields {
+L229: export interface PastConsent {
+L241: export interface SignedConsent extends PastConsent {
+L250: export interface ReturnChoice {
+L255: export const EMPTY_FIELDS: ConsentFields = {
+L266: export function startLanguage(): ConsentLanguage {
+L282: export function localIsoDate(daysAhead = 0): string {
+L290: export function validateConsentFields(
+L317: export function requestBody(kind: ConsentKind, fields: ConsentFields) {
+L332: export function formatDate(iso: string, lang: ConsentLanguage): string {
+L342: export function consentCopyText(
+L363: export function LanguageChoice({
+L396: export function RequiredStatements({
+L417: export function ErrorSummary({
+L461: export interface DetailLabels {
+L470: function coveredRows(
+L484: export function signedConsentRows(
+L500: export function isActive(consent: PastConsent): boolean {
+L505: export function pastConsentRows(
+L524: export function useRevokeConsent() {
+L527: async function revoke(id: string): Promise<SignedConsent | null> {
+L547: export function usePastConsents(returnId: string, kind: ConsentKind) {
+L570: async function revoke(id: string): Promise<void> {
+L582: export default function ConsentToUse() {
+LIMIT L99: returnPlaceholder: 'Choose a tax return',
+LIMIT L158: returnPlaceholder: 'Elija una declaración de impuestos',
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/EFileDashboard.tsx [source, 12 lines]
+L3: export default function EFileDashboard() {
+LIMIT L1: import StandaloneCapabilityUnavailable from './StandaloneCapabilityUnavailable';
+LIMIT L5: <StandaloneCapabilityUnavailable
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/EitcInteractiveAtlas.tsx [source, 12 lines]
+L3: export default function EitcInteractiveAtlas() {
+LIMIT L1: import StandaloneCapabilityUnavailable from './StandaloneCapabilityUnavailable';
+LIMIT L5: <StandaloneCapabilityUnavailable
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/InitialAdminSetup.tsx [source, 92 lines]
+L12: export default function InitialAdminSetup() {
+L19: async function submit(event: FormEvent) {
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/Login.tsx [source, 90 lines]
+L9: export default function Login() {
+L17: async function onSubmit(e: FormEvent) {
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/ReviewQueue.tsx [source, 388 lines]
+L17: type TaxReturn,
+L18: type ReturnsListResponse,
+L19: type CorrectResponse,
+L59: export function canSign(user: AuthUser | null, status: string): boolean {
+L63: export function canSubmit(user: AuthUser | null, status: string): boolean {
+L70: export function canRetry(user: AuthUser | null, status: string): boolean {
+L74: export function canCorrect(user: AuthUser | null, status: string): boolean {
+L82: function isSodError(err: unknown): boolean {
+L87: function ActionError({ message }: { message: string | null }) {
+L96: export default function ReviewQueue() {
+L119: async function load() {
+L137: async function runAction(
+L159: function submit(ret: TaxReturn) {
+L167: function retry(ret: TaxReturn) {
+L175: function signAsPreparer(ret: TaxReturn) {
+L191: async function submitCorrection() {
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/StandaloneCapabilityUnavailable.tsx [source, 48 lines]
+L4: export interface StandaloneCapabilityUnavailableProps {
+L16: export default function StandaloneCapabilityUnavailable({
+LIMIT L4: export interface StandaloneCapabilityUnavailableProps {
+LIMIT L13: * in this standalone product yet. This is deliberately not a mock workflow:
+LIMIT L16: export default function StandaloneCapabilityUnavailable({
+LIMIT L21: }: StandaloneCapabilityUnavailableProps) {
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/TaxpayerDashboard.tsx [source, 433 lines]
+L7: type IntakeSession,
+L8: type TaxReturn,
+L9: type ReturnsListResponse,
+L10: type EfileStatus,
+L16: function StatusBadge({ status }: { status?: string }) {
+L37: type JourneyState =
+L40: function journeyState(status: string | undefined, index: number, reported: boolean): JourneyState {
+L64: function ReturnTimeline({ status, reported }: { status?: string; reported: boolean }) {
+L120: function ReturnCard({
+L240: function RejectionNotice({ reason, code }: { reason?: string; code?: string }) {
+L257: function WaitingIntakeCard({ intake }: { intake: IntakeSession }) {
+L278: export default function TaxpayerDashboard() {
+L360: async function downloadReturn(ret: TaxReturn) {
+LIMIT L114: that service is unavailable.
+LIMIT L186: <Alert tone="warning" title="E-file status unavailable">
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaCalculator.tsx [source, 56 lines]
+L6: export default function VitaCalculator() {
+LIMIT L4: import StandaloneCapabilityUnavailable from './StandaloneCapabilityUnavailable';
+LIMIT L12: <StandaloneCapabilityUnavailable
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaChat.tsx [source, 11 lines]
+L3: export default function VitaChat() {
+LIMIT L1: import StandaloneCapabilityUnavailable from './StandaloneCapabilityUnavailable';
+LIMIT L5: <StandaloneCapabilityUnavailable
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaCounselorAssistant.tsx [source, 11 lines]
+L3: export default function VitaCounselorAssistant() {
+LIMIT L1: import StandaloneCapabilityUnavailable from './StandaloneCapabilityUnavailable';
+LIMIT L5: <StandaloneCapabilityUnavailable
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaDocuments.tsx [source, 283 lines]
+L15: interface DocumentRecord {
+L25: interface DocumentRequest {
+L42: export default function VitaDocuments() {
+L74: function chooseFile(event: ChangeEvent<HTMLInputElement>) {
+L79: async function startUpload() {
+L130: function putFile(
+LIMIT L178: <Alert tone="warning" title="Document service unavailable">
+LIMIT L200: placeholder="Not fulfilling a specific request"
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaIntake.tsx [source, 259 lines]
+L46: type Errors = Record<string, string>;
+L48: export default function VitaIntake() {
+L68: function zodErrors(err: z.ZodError): Errors {
+L77: function goToIncome() {
+L87: async function submit() {
+LIMIT L178: placeholder="Choose one"
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaKnowledgeBase.tsx [source, 135 lines]
+L8: type HelpQuestion,
+L11: interface SearchResponse {
+L15: export default function VitaKnowledgeBase() {
+L23: async function onSearch(e: FormEvent) {
+LIMIT L71: placeholder="For example: what to bring"
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaOnboarding.tsx [source, 12 lines]
+L3: export default function VitaOnboarding() {
+LIMIT L1: import StandaloneCapabilityUnavailable from './StandaloneCapabilityUnavailable';
+LIMIT L5: <StandaloneCapabilityUnavailable
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaRulesAdmin.tsx [source, 338 lines]
+L17: type RuleType = {
+L26: type Draft = {
+L37: type CatalogResponse = {
+L65: export default function VitaRulesAdmin() {
+L89: async function load() {
+L125: async function saveDraft() {
+L163: async function submitReview(id: string) {
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaSiteAdmin.tsx [source, 436 lines]
+L20: function Users(props: any) { return <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="roun
+L21: function CheckCircle(props: any) { return <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin
+L22: function Clock(props: any) { return <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="roun
+L23: function BarChart3(props: any) { return <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="
+L24: function AlertTriangle(props: any) { return <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejo
+L25: function RefreshCcw(props: any) { return <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin=
+L26: function Download(props: any) { return <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="r
+L28: type ReportPeriod = 'week' | 'month';
+L29: type OperationsTab = 'sites' | 'sponsors' | 'certifications' | 'assignments' | 'hours';
+L31: type ThroughputReport = {
+L42: type DashboardData = {
+L65: function formatSeconds(seconds: number | null): string {
+L73: function buildCsv(report: ThroughputReport): string {
+L98: function downloadCsv(csv: string, filename: string) {
+L108: function StatCard({
+L140: export default function VitaSiteAdmin() {
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaSiteAdmin/AssignmentsTab.tsx [source, 74 lines]
+L10: export function AssignmentsTab({ data, refresh }: { data: OperationsData; refresh: () => void }) {
+LIMIT L62: <Select label="Volunteer" name="volunteerUserId" required defaultValue={editing?.volunteerUserId} options={data.volunteers.map((v) => ({ value: v.id, label: v.username }))} placeholder="Select volunte
+LIMIT L63: <Select label="Site" name="siteId" required defaultValue={editing?.siteId} options={data.sites.map((s) => ({ value: s.id, label: s.name }))} placeholder="Select site" />
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaSiteAdmin/CertificationsTab.tsx [source, 150 lines]
+L7: export function CertificationsTab({ data, refresh }: { data: OperationsData; refresh: () => void }) {
+LIMIT L107: <Select label="Volunteer" name="volunteerUserId" defaultValue={editing?.volunteerUserId || ''} required options={data.volunteers.map((volunteer) => ({ value: volunteer.id, label: `${volunteer.username
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaSiteAdmin/HoursTab.tsx [source, 41 lines]
+L7: export function HoursTab({ data, refresh }: { data: OperationsData; refresh: () => void }) {
+LIMIT L34: <Select label="Site" name="siteId" required defaultValue={editing?.siteId} options={data.sites.map((site) => ({value:site.id,label:site.name}))} placeholder="Select site" />
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaSiteAdmin/SitesTab.tsx [source, 165 lines]
+L6: export function SitesTab({ data, refresh }: { data: OperationsData; refresh: () => void }) {
+LIMIT L127: placeholder="Select a sponsor"
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaSiteAdmin/SponsorsTab.tsx [source, 129 lines]
+L6: export function SponsorsTab({ data, refresh }: { data: OperationsData; refresh: () => void }) {
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/VitaSiteAdmin/types.ts [source, 74 lines]
+L1: export type Sponsor = {
+L10: export type Site = {
+L27: export type Certification = {
+L39: export type Assignment = {
+L51: export type SiteHour = {
+L60: export type Volunteer = {
+L67: export type OperationsData = {
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/legal/AccessibilityStatement.tsx [source, 145 lines]
+L3: export default function AccessibilityStatement() {
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/post-filing/CaseDetail.tsx [source, 488 lines]
+L11: export default function PostFilingCaseDetail({ id }: { id: string }) {
+L254: function NoteForm({ caseId, onSaved, isStaff = false, ui, langKey }: { caseId: string; onSaved: () => void; isStaff?: boolean; ui: any; langKey: string }) {
+L308: function UpdateModal({
+L433: function ResolveModal({ caseId, category, ui, onClose, onUpdated }: { caseId: string; category: string; ui: any; onClose: () => void; onUpdated: () => void; }) {
+LIMIT L389: placeholder="Why is this case being escalated?"
+LIMIT L479: placeholder="Explain how this case was resolved..."
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/post-filing/Dashboard.tsx [source, 461 lines]
+L40: export default function PostFilingDashboard() {
+L285: function CreateCaseModal({
+LIMIT L434: placeholder={ui.summaryPlaceholder}
+LIMIT L441: placeholder={ui.detailsPlaceholder}
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/post-filing/components.tsx [source, 58 lines]
+L4: export function StatusBadge({ status, lang = 'en' }: { status: string; lang?: string }) {
+L16: export function PriorityBadge({ priority, lang = 'en' }: { priority: string; lang?: string }) {
+L34: export function formatDate(isoString?: string, lang: string = 'en') {
+L47: export function formatDuration(seconds: number) {
+L56: export function getShortReference(id: string) {
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/post-filing/i18n.ts [source, 342 lines]
+L1: export const CATEGORY_LABELS_EN: Record<string, string> = {
+L12: export const CATEGORY_LABELS_ES: Record<string, string> = {
+L23: export const STATUS_LABELS_EN: Record<string, string> = {
+L32: export const STATUS_LABELS_ES: Record<string, string> = {
+L41: export function translateCategory(code: string, lang = 'en'): string {
+L46: export function translateStatus(code: string, lang = 'en'): string {
+L51: export function getStatusTone(
+L67: export function getCategoryGuidance(category: string, lang = 'en'): string {
+L102: export function isReturnIdRequired(category: string): boolean {
+L106: export function isDueDateRequired(category: string): boolean {
+L110: export function getResolutionCodeOptions(
+L142: label: 'Payment Arrangement Confirmed',
+L151: label: 'Identity Protection Steps Completed',
+L155: label: 'Referred to IRS Identity Support',
+L171: export const EVENT_LABELS_EN: Record<string, string> = {
+L182: export const EVENT_LABELS_ES: Record<string, string> = {
+L193: export function translateEvent(code: string, lang = 'en'): string {
+L198: export function getLocalizedError(
+L227: export const UI = {
+LIMIT L278: summaryPlaceholder: 'Brief description of the issue',
+LIMIT L280: detailsPlaceholder: 'Please provide any additional information.',
+LIMIT L335: summaryPlaceholder: 'Breve descripción del problema',
+LIMIT L337: detailsPlaceholder:
+
+FILE artifacts/jawn-vita-efile-diy/source/pages/post-filing/post-filing.css [source, 276 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/source/types/react-helmet-async.d.ts [source, 10 lines]
+L4: type HelmetComponent = ComponentType<
+L8: export const Helmet: HelmetComponent;
+L9: export const HelmetProvider: HelmetComponent;
+
+FILE artifacts/jawn-vita-efile-diy/tests/browser/taxDocumentBrowserServer.ts [test, 137 lines]
+LIMIT L29: // not configured, so the test fails with this reason instead of a timeout.
+
+FILE artifacts/jawn-vita-efile-diy/tests/browser/taxDocumentPrivacy.browser.spec.ts [test, 117 lines]
+L13: async function login(browser: Browser, username: string) {
+L24: test('keeps a real App Storage upload private across users and tenants', async ({
+
+FILE artifacts/jawn-vita-efile-diy/tests/e2e/auditReconstruction.test.ts [test, 246 lines]
+L71: function stubFetch(handler: (url: string, init: any) => any) {
+L78: function seedReturn(id: string): void {
+L122: async function driveLifecycle(returnId: string): Promise<void> {
+L181: describe('audit reconstruction', () => {
+L182: it('(a) contains all lifecycle events in chronological order', async () => {
+L211: it('(b) the hash chain verifies', async () => {
+L219: it('(c) tampering with one entry breaks verification', async () => {
+L233: it('(d) no FTI (SSN) appears in audit rows or logger output', async () => {
+LIMIT L18: vi.mock('../../server/platform/logger.service', async (importOriginal) => {
+LIMIT L35: vi.mock('drizzle-orm', async (importOriginal) => {
+LIMIT L37: const { makeDrizzleOperatorMocks } =
+LIMIT L39: return makeDrizzleOperatorMocks(actual as any);
+
+FILE artifacts/jawn-vita-efile-diy/tests/e2e/efileFailureFlow.test.ts [test, 674 lines]
+L88: function seedReturn(overrides: Record<string, any> = {}): string {
+L108: function stubFetch(handler: (url: string, init: any) => any) {
+L147: describe('MeF transmission — not configured', () => {
+L148: it("throws an explicit 'not configured' error and does NOT record a silent success", async () => {
+L166: describe('MeF transmission — transient failure', () => {
+L171: it('500 -> schedules retry with backoff, increments retryCount, records an attempt row', async () => {
+L189: it('network error is also transient and backoff grows across attempts', async () => {
+L207: describe('MeF transmission — retry cap exhaustion', () => {
+L212: it('after MAX_RETRIES transient failures the return reaches a terminal rejected state (audited)', async () => {
+L233: describe('MeF transmission — permanent rejection + correction gating', () => {
+L238: it('stores rejectCode/rejectReason, does not schedule a retry', async () => {
+L257: it('createCorrection clones a rejected return as amended requiring NEW consent/signature before queue', async () => {
+L284: it('refuses createCorrection on a draft (non-rejected/non-accepted) return', async () => {
+L292: describe('Federal MeF acknowledgement processing', () => {
+L297: it('records rejection details and treats duplicate acknowledgement delivery as a no-op', async () => {
+L328: it('does not mutate an associated Maryland return', async () => {
+L357: describe('Queue gating — consent/signature/attestation/independent review required', () => {
+L362: it('refuses to create consent without an explicit tenant context', async () => {
+L374: it('refuses a return missing all gates, then allows once every gate is satisfied', async () => {
+L418: it('SoD: reviewer === preparer is rejected (422-style error) and audited', async () => {
+L431: it('quality review with no preparer attestation fails closed', async () => {
+L438: it('production queue path fails closed when MeF is unavailable', async () => {
+L468: describe('MeF acknowledgement — only a parsed acknowledgement counts as accepted', () => {
+L504: it('a non-https endpoint is treated as not configured', async () => {
+L512: it('an acknowledgement for a different Submission ID is refused', async () => {
+L520: it('a hand-written acknowledgement that does not parse is refused', async () => {
+L528: it('an unknown-status return is settled by the retrieved acknowledgement', async () => {
+L544: describe('Resend protection', () => {
+L549: async function readyToSend(overrides: Record<string, any> = {}) {
+L571: it('isRetryable is false for accepted, rejected and unknown-status returns', () => {
+L599: it('two concurrent queue requests send the return once', async () => {
+L615: it('a signature over different XML does not pass the send check', async () => {
+L630: describe('Send failures after the request may have left', () => {
+L635: it('keeps the return queued (never resent) when bookkeeping fails after the send', async () => {
+LIMIT L12: vi.mock('../../server/platform/logger.service', () => {
+LIMIT L16: vi.mock('drizzle-orm', async (importOriginal) => {
+LIMIT L18: const { makeDrizzleOperatorMocks } =
+LIMIT L20: return makeDrizzleOperatorMocks(actual as any);
+
+FILE artifacts/jawn-vita-efile-diy/tests/fixtures/index.ts [test, 3 lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/tests/fixtures/private-tax-document.pdf [test, ? lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/tests/fixtures/taxHouseholds.ts [test, 286 lines]
+L10: export const taxHouseholds2024: Record<string, TaxHouseholdInput> = {
+
+FILE artifacts/jawn-vita-efile-diy/tests/fixtures/w2Samples.ts [test, 120 lines]
+L6: export interface Box12Code {
+L11: export interface W2Sample {
+L30: export const w2Samples: Record<string, W2Sample> = {
+LIMIT L3: * These are synthetic; SSNs are obviously fake test values.
+
+FILE artifacts/jawn-vita-efile-diy/tests/frontend/post-filing.dom.test.ts [test, 151 lines]
+L47: describe('Post-Filing React DOM Interactions', () => {
+L64: it('renders Spanish dashboard, opens modal, restores focus on close', async () => {
+L126: it('renders Spanish case detail', async () => {
+LIMIT L9: vi.mock('../../source/lib/auth', () => ({
+LIMIT L14: vi.mock('../../source/lib/post-filing', () => ({
+LIMIT L41: // mock router
+LIMIT L42: vi.mock('../../source/lib/router', () => ({
+
+FILE artifacts/jawn-vita-efile-diy/tests/frontend/post-filing.test.ts [test, 117 lines]
+L15: describe('Post-Filing Frontend Helpers', () => {
+L16: it('has all 8 categories in both languages', () => {
+L35: it('has exactly 6 statuses in both languages', () => {
+L52: it('enforces required-return logic correctly', () => {
+L58: it('enforces required-due-date logic correctly', () => {
+L66: it('returns exact backend-allowed resolution codes by category', () => {
+L90: describe('Post-Filing React SSR Flows', () => {
+L91: it('renders Spanish translated UI statically', () => {
+L106: it('contains expected accessibility semantics', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/integration/apiContract.test.ts [test, 1868 lines]
+L120: function seedUser(u: {
+L167: function seedReturn(r: {
+L218: async function login(
+L243: function stubFetch(handler: (url: string, init: any) => any) {
+L250: type LiveRoute = { method: string; path: string };
+L258: function mountedPrefix(regexp: RegExp | undefined): string {
+L276: function liveRoutes(application: ReturnType<typeof createApp>): LiveRoute[] {
+L305: function requestPathFor(routePath: string): string {
+L311: function sessionIdFromCookie(cookieHeader: string | undefined): string {
+L321: function sessionRecordFor(sid: string) {
+L395: describe('auth contract', () => {
+L396: it('login returns {user:{...}} and /me reflects the session', async () => {
+L417: it('bad credentials -> 401 error envelope', async () => {
+L426: describe('full canonical lifecycle', () => {
+L427: it('create -> list -> consent -> signature -> attest -> review -> submit -> status -> correct -> reconstruct', async () => {
+L567: describe('security negative cases', () => {
+L568: it('denies anonymous access to every live protected route and classifies public routes explicitly', async () => {
+L632: it('serves help search without sign-in and keeps other /api/vita routes guarded', async () => {
+L643: it('rejects a session bound to another product', async () => {
+L662: it('rejects expired and revoked session-store records', async () => {
+L684: it('denies an administrator session without verified MFA', async () => {
+L699: it('denies an authenticated taxpayer from an administrator-only route', async () => {
+L707: it('cross-tenant returnId -> 404 (no existence leak)', async () => {
+L715: it("taxpayer accessing another taxpayer's return -> 404", async () => {
+L724: it('taxpayer only sees their OWN returns in the list', async () => {
+L736: it('reviewer === preparer -> 422 SOD_VIOLATION', async () => {
+L751: it('reviewer without active certification -> 403 CERTIFICATION_REQUIRED', async () => {
+L807: it('unauthenticated request -> 401', async () => {
+L812: it('taxpayer cannot create returns (role gate) -> 403', async () => {
+L819: it('preparer cannot create a return from another user’s unassigned intake', async () => {
+L839: describe('consent request timing (26 CFR 301.7216-3(b)(2))', () => {
+L851: async function postConsent(returnId: string, consentType: string) {
+L874: function deniedAuditFor(returnId: string): boolean {
+L880: function seedQualityReview(returnId: string): void {
+L892: function seedTaxpayerSignature(returnId: string): void {
+LIMIT L23: vi.mock('../../server/platform/logger.service', () => {
+LIMIT L27: vi.mock('drizzle-orm', async (importOriginal) => {
+LIMIT L29: const { makeDrizzleOperatorMocks } =
+LIMIT L31: return makeDrizzleOperatorMocks(actual as any);
+
+FILE artifacts/jawn-vita-efile-diy/tests/integration/efile.test.ts [test, 748 lines]
+L29: function createTestApp(): Express {
+L31: app.use(express.json());
+L39: describe('Form XML Generators Integration Tests - Real Production Code', () => {
+L40: describe('Form1040XmlGenerator (server/tax/form1040XmlGenerator.ts)', () => {
+L41: it('should export Form1040XmlGenerator class', async () => {
+L49: it('should instantiate Form1040XmlGenerator', async () => {
+L57: it('should have generateForm1040XML method', async () => {
+L65: it('does not write placeholder bank numbers for a refund', async () => {
+L117: describe('refund direct deposit, Form 1040 lines 35b-35d', () => {
+L168: it('writes the taxpayer account with MeF element names', async () => {
+L219: it('refuses a tax year with no recorded MeF schema version', async () => {
+L224: it('should throw validation error for missing required fields', async () => {
+L248: it('should validate taxpayer SSN is required', async () => {
+L274: describe('Form502XmlGenerator (server/tax/form502XmlGenerator.ts)', () => {
+L275: it('should export Form502XmlGenerator class', async () => {
+L283: it('should instantiate Form502XmlGenerator', async () => {
+L291: it('should have generateForm502XML method', async () => {
+L299: it('should throw validation error for missing personal info', async () => {
+L319: describe('E-Filing Integration Tests - Real Production Code', () => {
+L320: describe('EFileQueueService (server/filing/eFileQueueService.ts)', () => {
+L321: it('should export EFileQueueService class', async () => {
+L329: it('should instantiate EFileQueueService', async () => {
+L337: it('should have submitForEFile method', async () => {
+L345: it('should have checkStatus method', async () => {
+L353: it('should have retryFailedSubmission method', async () => {
+L361: it('should have getPendingSubmissions method', async () => {
+L369: it('should have getFailedSubmissions method', async () => {
+L377: it('should have submitMarylandForEFile method', async () => {
+L386: describe('E-File Router (server/filing/efile.routes.ts)', () => {
+L387: it('should export a default express router', async () => {
+L394: it('should mount on an Express app without throwing', async () => {
+L397: expect(() => app.use('/api/efile', mod.default)).not.toThrow();
+L401: describe('E-File Status Validation', () => {
+L402: it('should define valid e-file status values', async () => {
+L419: it('should define valid status transitions', () => {
+LIMIT L6: vi.mock('../../server/platform/logger.service', () => {
+LIMIT L12: vi.mock('drizzle-orm', async (importOriginal) => {
+LIMIT L14: const { makeDrizzleOperatorMocks } =
+LIMIT L16: return makeDrizzleOperatorMocks(actual as any);
+
+FILE artifacts/jawn-vita-efile-diy/tests/integration/filingLifecycle.postgres.test.ts [test, 361 lines]
+L24: async function freePort(): Promise<number> {
+L35: describe('production filing lifecycle on isolated PostgreSQL', () => {
+L66: function sql(statement: string): string {
+L72: async function start(): Promise<void> {
+L89: async function stop(): Promise<void> {
+L99: function api(cookie?: string) {
+L110: async function login(username: string): Promise<string> {
+L124: async function staffLogin(username: string, userId: string): Promise<string> {
+L260: it('persists intake, consent, signature, independent review, queue attempt and sessions across production restart', async () => {
+LIMIT L63: res.end('Synthetic IRS service unavailable');
+LIMIT L207: `postgresql://jawn_vita_efile_diy_runtime:synthetic@127.0.0.1:${pgPort}/jawn_vita_efile_diy`,
+LIMIT L209: `postgresql://postgres:synthetic@127.0.0.1:${pgPort}/jawn_vita_efile_diy`,
+
+FILE artifacts/jawn-vita-efile-diy/tests/integration/intakeAccess.test.ts [test, 311 lines]
+L93: function seedUser(
+L111: function seedSession(id: string, tenantId: string, taxpayerUserId: string) {
+L123: async function login(
+L167: describe('intake tenant and ownership boundaries', () => {
+L168: it('accepts the browser intake payload and persists its allowlisted fields', async () => {
+L196: it('lists only the signed-in taxpayer\'s own intake sessions in their agency', async () => {
+L233: it('requires sign-in to list intake sessions', async () => {
+L238: it('returns non-enumerating 404 and does not patch a cross-tenant session', async () => {
+L257: it('allows same-tenant staff access but only the owning taxpayer can read', async () => {
+L277: it('lets the owning taxpayer read but not perform staff-only updates', async () => {
+L290: it('rejects protected lifecycle and compliance fields instead of mass-assigning them', async () => {
+LIMIT L13: vi.mock('../../server/platform/logger.service', () => {
+LIMIT L17: vi.mock('drizzle-orm', async (importOriginal) => {
+LIMIT L19: const { makeDrizzleOperatorMocks } =
+LIMIT L21: return makeDrizzleOperatorMocks(actual as any);
+
+FILE artifacts/jawn-vita-efile-diy/tests/integration/pdfExport.test.ts [test, 204 lines]
+L87: function seedUser(id: string, username: string, role: string) {
+L161: async function loggedIn(username: string) {
+L169: function binaryParser(
+L181: describe('taxpayer printable return export', () => {
+L182: it('allows the owner to download a combined federal and Maryland PDF', async () => {
+L198: it("does not reveal another taxpayer's return", async () => {
+LIMIT L6: vi.mock('../../server/platform/logger.service', () => {
+LIMIT L14: vi.mock('drizzle-orm', async (importOriginal) => {
+LIMIT L16: const { makeDrizzleOperatorMocks } =
+LIMIT L18: return makeDrizzleOperatorMocks(actual as any);
+
+FILE artifacts/jawn-vita-efile-diy/tests/integration/postFiling.postgres.test.ts [test, 253 lines]
+L25: describe('post-filing aggregate on restricted disposable PostgreSQL', () => {
+L78: async function verifiedAdmin() {
+L82: it('enforces contract, ownership, role gates, RLS, and append-only events', async () => {
+L135: it('fails closed for readiness until every independent gate passes', async () => {
+L149: it('keeps RLS tenant-local and prevents event mutation under the runtime role', () => {
+L155: it('rolls back a mutation when required audit persistence is revoked', async () => {
+L170: it('performs a custom-format dump and metadata-only disposable restore rehearsal', async () => {
+L200: it('db:baseline-checksum:update moves an existing database from the old baseline fingerprint once, and refuses any other', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/integration/siteAdmin.postgres.test.ts [test, 1065 lines]
+L18: function command(name: string): string {
+L30: async function availablePort(): Promise<number> {
+L47: describe('site administration with restricted PostgreSQL', () => {
+L59: async function verifiedAdminAgent(app: ReturnType<typeof createApp>) {
+L286: it('creates exactly one first administrator and permits login', () => {
+L291: it('renames existing role and assignment rows and invalidates renamed user sessions', () => {
+L350: function insertConsent(values: string): void {
+L364: it('adds IRC 7216 consent details to an existing database and keeps older rows', () => {
+L415: it('applies every migration, 0004 included, to a fresh database', () => {
+L478: it('stores and revokes a taxpayer consent to use through the runtime role', async () => {
+L530: it('lists and revokes a consent stored before 0004 through the runtime role', async () => {
+L570: it('serves tenant-local operational metrics to an administrator', async () => {
+L601: it('denies preparers and unauthenticated callers', async () => {
+L621: it('persists cross-tenant denial evidence after rolling back the request', async () => {
+L647: it('does not elevate a privileged session during password login', async () => {
+L683: it('manages tenant-local sites, certifications, hours, assignments, capacity, and audit evidence', async () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/integration/support/verifiedAdmin.ts [test, 101 lines]
+L11: type App = ReturnType<typeof createApp>;
+L14: export async function verifiedAdmin(
+L27: export async function verifiedStaff(
+L98: export function configureTestWebAuthn(): void {
+
+FILE artifacts/jawn-vita-efile-diy/tests/integration/taxCalculations.test.ts [test, 252 lines]
+L13: describe('Tax Calculations - 2024 Tax Year', () => {
+L14: describe('Filing Status', () => {
+L15: it('should use single filing status for unmarried taxpayer', () => {
+L24: it('should use married filing jointly for couple', () => {
+L32: it('should use head of household for single parent', () => {
+L40: it('runs a married-filing-jointly case through the production tax engine', async () => {
+L67: describe('Income Sources', () => {
+L68: it('should calculate total W-2 wages for single filer', () => {
+L75: it('should combine spouse wages for married filing jointly', () => {
+L85: it('should handle self-employment income', () => {
+L98: it('should handle retirement income', () => {
+L107: describe('Credits and Deductions', () => {
+L108: it('should track childcare costs for dependent care credit', () => {
+L115: it('should track education expenses for education credits', () => {
+L122: it('should track ACA health insurance for premium tax credit', () => {
+L131: it('should support itemized deductions', () => {
+L144: describe('W-2 Document Extraction', () => {
+L145: it('should extract standard W-2 data', () => {
+L154: it('should extract Maryland state tax withholding', () => {
+L162: it('should extract retirement plan contributions', () => {
+L171: it('should handle high earner with multiple box 12 codes', () => {
+L182: it('should handle restaurant worker with tips', () => {
+L193: it('should handle dual job W-2s for same person', () => {
+L210: describe('EITC Eligibility', () => {
+L211: it('should identify EITC eligible household with children', () => {
+L222: it('should exclude high earners from EITC', () => {
+L231: describe('Child Tax Credit', () => {
+L232: it('should count eligible children for CTC', () => {
+L243: describe('Test Helper Functions', () => {
+L244: it('should format tax amounts correctly', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/integration/taxpayerDocuments.postgres.test.ts [test, 172 lines]
+L44: describe('taxpayer documents on restricted PostgreSQL', () => {
+L75: async function taxpayer(username = 'tax-a') {
+L81: async function verifiedAdmin(username = 'admin-a') {
+L96: it('stores exact document linkage on successful atomic fulfillment', async () => {
+L106: it('hides wrong taxpayer/request and leaves no document row', async () => {
+L115: it('rejects an already fulfilled request without an extra document', async () => {
+L125: it('rolls back registration when audit INSERT is revoked', async () => {
+L140: it('audits metadata and file/object reads before piping', async () => {
+L154: it('allows only staff in the document tenant and audits only that download', async () => {
+LIMIT L3: * Object storage is the only mocked boundary; database, tenant transactions,
+LIMIT L15: vi.mock('../../server/platform/objectStorage', () => ({
+
+FILE artifacts/jawn-vita-efile-diy/tests/integration/taxpayerDocuments.routes.test.ts [test, 254 lines]
+L108: function app() {
+L115: describe('taxpayer document route contract', () => {
+L127: it('accepts the signed capability returned by the upload-url route', async () => {
+L152: it('returns an explicit manual-review result within the taxpayer tenant scope', async () => {
+L162: it('denies extraction for a non-owner taxpayer', async () => {
+L175: it('denies extraction when the document belongs to another tenant', async () => {
+L183: it('marks extraction completed only after qualified staff accepts review', async () => {
+L196: it('preserves review-required status for an incomplete review', async () => {
+L205: it('restores review-required when a previously completed document needs correction', async () => {
+L221: it('rejects an accepted review with a non-reviewed document status', async () => {
+L230: it('rejects a correction review that contradicts a reviewed document status', async () => {
+L239: it('rejects a malformed capability before registration', async () => {
+LIMIT L15: vi.mock('../../server/platform/db', () => ({
+LIMIT L45: vi.mock('../../server/identity/auth', () => ({
+LIMIT L62: vi.mock('../../server/identity/rbac', () => ({
+LIMIT L70: vi.mock('../../server/compliance/audit', () => ({
+
+FILE artifacts/jawn-vita-efile-diy/tests/scripts/postFilingBackupRehearsal.test.ts [test, 38 lines]
+L9: describe('post-filing backup rehearsal safety and result logic', () => {
+L10: it('refuses non-disposable and production-like targets', () => {
+L15: it('computes RPO from backup age and requires both targets for ok', () => {
+L35: it('supports help without requiring PostgreSQL', async () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/secureStorage.test.ts [test, 56 lines]
+L13: function makeStore(initial: Record<string, string> = {}): Storage {
+L31: describe('assertNoFtiPersistence', () => {
+L32: it('reports no violations when storage is empty', () => {
+L39: it('throws when localStorage contains data', () => {
+L47: it('does not throw when configured to warn only', () => {
+LIMIT L49: const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+LIMIT L54: errSpy.mockRestore();
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/auditConcurrency.test.ts [test, 149 lines]
+L42: describe('audit chain concurrency', () => {
+L43: it('does not assign a tenantless audit event to an invented tenant', async () => {
+L54: it('serializes ~20 concurrent appends for one tenant into a single linked chain', async () => {
+L107: it("keeps two tenants' chains independent under concurrency", async () => {
+L135: it('rejects a chain when it is verified with a different external key', async () => {
+LIMIT L13: vi.mock('../../server/platform/logger.service', () => {
+LIMIT L17: vi.mock('drizzle-orm', async (importOriginal) => {
+LIMIT L19: const { makeDrizzleOperatorMocks } =
+LIMIT L21: return makeDrizzleOperatorMocks(actual as any);
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/authRoutesInventory.test.ts [test, 67 lines]
+L17: function authorityUserPostRoutes(): ts.CallExpression[] {
+L40: describe('authority user operation route inventory', () => {
+L41: it('registers each operation with a static path and preserves its guarded order', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/databaseUrlContract.test.ts [test, 185 lines]
+L18: describe('jawn_vita_efile_diy PostgreSQL connection contract', () => {
+L19: it('accepts encoded runtime credentials and a URL-encoded product database', () => {
+L29: it('rejects runtime URLs with an unexpected role, database, missing password, or invalid URL', () => {
+L65: it('rejects a libpq-only target option that node-postgres would ignore', () => {
+L72: it('fails when deployment does not configure its scoped runtime URL', () => {
+L78: it('passes the validated URL and fixed search path to the PostgreSQL driver', () => {
+L93: it('does not inherit conflicting libpq environment settings', () => {
+L118: it('requires migration authority on the product database, not runtime login', () => {
+L152: it('rejects malformed component encoding and empty URL fragments', () => {
+L163: it('refuses a physically misrouted migration connection before any DDL', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/ieeBenefitScreeningReferral.routes.test.ts [test, 27 lines]
+L5: test('referral route accepts only minimum screening inputs', () => {
+L18: test('referral route rejects submitted tax or credit fields', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/ieeBenefitScreeningReferral.service.test.ts [test, 355 lines]
+L6: type ReferralRepository,
+L15: function repository(
+L53: test('issues the exact minimum-necessary VITA → IEE referral', async () => {
+L93: test('denies missing or revoked taxpayer consent', async () => {
+L108: test('rejects an expired consent before any audit or emission', async () => {
+L136: test('rejects generic and wrong-version consent artifacts', async () => {
+L157: test('issues byte-identical referrals from the same consent at different times', async () => {
+L176: test('delivering repeated issues preserves the same IEE body digest and identity', async () => {
+L219: test('denies a cross-tenant session', async () => {
+L239: test('rejects a missing product tenant before reading tenant-scoped data', async () => {
+L265: test('fails closed when required audit evidence cannot be persisted', async () => {
+L300: test('delivery fails explicitly when boundary configuration is absent', async () => {
+L317: test('delivery signs exact raw wrapper bytes and rejects non-2xx', async () => {
+LIMIT L271: throw Object.assign(new Error('audit unavailable'), {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/integrationGuard.test.ts [test, 162 lines]
+L63: describe('integration guard allowlist', () => {
+L64: it('includes the configured MeF and IEE hosts plus localhost', () => {
+L72: it('allows outbound fetch to the approved MeF host (passes through)', async () => {
+L80: it('allows outbound fetch to the approved IEE referral host', async () => {
+L89: it('allows same-origin relative URLs', async () => {
+L94: it('blocks outbound fetch to an unapproved host and audits it', async () => {
+L114: it('blocks a different unapproved host too (google)', async () => {
+L121: it('includes the SENTRY_DSN host (self-hosted GlitchTip)', () => {
+L126: describe('crash reports go through the allowlist', () => {
+L127: it('sends to the allowlisted GlitchTip host', async () => {
+L142: it('blocks a crash report to a host not on the allowlist', async () => {
+LIMIT L12: vi.mock('../../server/platform/logger.service', () => {
+LIMIT L16: vi.mock('drizzle-orm', async (importOriginal) => {
+LIMIT L18: const { makeDrizzleOperatorMocks } =
+LIMIT L20: return makeDrizzleOperatorMocks(actual as any);
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/logger.redaction.test.ts [test, 481 lines]
+L29: interface RedactedNested {
+L36: function captureStdout(): string[] {
+L47: describe('redact()', () => {
+L48: it('masks SSN-like strings (dashed and undashed) anywhere in a value', () => {
+L61: it('removes bound values from drizzle failed-query messages and stacks', () => {
+L84: function failedQuery(params: unknown[]): Error {
+L93: it('keeps later bound values out of the log when one holds a stack-frame line', () => {
+L120: it('keeps later bound values out of the log when one holds the params marker', () => {
+L135: it('keeps bound values out of the request error log line', () => {
+L172: it('redacts values of denylisted keys entirely', () => {
+L198: it('handles nested objects and arrays recursively', () => {
+L216: it('does not crash on circular references', () => {
+L224: it('redacts Error message/stack contents', () => {
+L233: describe('createLogger output', () => {
+L234: it('never emits FTI to stdout', () => {
+L251: it('masks SSN embedded in the log message itself', () => {
+L280: function expectNoTaxpayerData(serialized: string): void {
+L286: describe('crash reports (GlitchTip via Sentry SDK)', () => {
+L287: it('scrubErrorEvent keeps only safe fields and no taxpayer data', () => {
+L385: it('does not start when SENTRY_DSN is unset, blank or not an http(s) URL', () => {
+L407: it('starts with personal-data collection, tracing and sessions off', async () => {
+L431: it('sends the report with globalThis.fetch to the DSN host, with no taxpayer data in the bytes sent', async () => {
+LIMIT L4: * mocks of app code: exercises the real `redact`, captured stdout/stderr from
+LIMIT L20: vi.restoreAllMocks();
+LIMIT L38: vi.spyOn(process.stdout, 'write').mockImplementation(
+LIMIT L137: vi.spyOn(process.stderr, 'write').mockImplementation((chunk: any) => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/marylandWorksheets.test.ts [test, 200 lines]
+L10: describe('Maryland Form 502 effective worksheet parameters', () => {
+L11: it('uses published state-table amounts and the owner-approved boundary correction', () => {
+L25: it('applies the published 2024 variable and 2025 fixed standard deductions', () => {
+L55: it('phases exemptions by federal AGI and filing status, not taxable income', () => {
+L75: it('uses all county changes in the exact year instead of a generic rate', () => {
+L91: it('uses marginal Anne Arundel schedules, with a separate local-credit rate', () => {
+L114: it('uses Frederick whole-income rate bands, not marginal brackets', () => {
+L137: it('does not turn the nonrefundable state or local EIC into a refund', () => {
+L155: it('distinguishes unmarried childless filers from married childless filers', () => {
+L174: it('rejects unknown counties, unsupported periods, and invalid amounts', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/rbac.productLocal.test.ts [test, 267 lines]
+L20: describe('VITA product-local role enforcement', () => {
+L21: it('declares existing role gates without inventing canonical permission aliases', () => {
+L61: path: '/api/returns',
+L76: it('lets a taxpayer through without a passkey', async () => {
+L80: path: '/api/returns',
+L88: it('fails closed and audits an empty or unknown route binding', async () => {
+L96: path: '/api/example',
+L128: it('audits a denied admin request when required WebAuthn MFA is absent', async () => {
+L137: path: '/api/admin/operations',
+L161: it('does not grant access when required denial audit persistence fails', async () => {
+L173: path: '/api/admin/operations',
+L187: it('does not treat a global platform_admin claim as VITA authority', async () => {
+L196: path: '/api/admin/site',
+L215: it('rejects an authenticated principal bound to a different product', async () => {
+L224: path: '/api/admin/site',
+L243: it('fails closed if an identity with the wrong audience reaches requireAuth', () => {
+L263: it('does not treat a request header as a product binding', () => {
+LIMIT L3: vi.mock('../../server/compliance/audit', () => ({
+LIMIT L112: code: 'AUTHORIZATION_BINDING_UNAVAILABLE',
+LIMIT L121: action: 'VITA_AUTHORIZATION_BINDING_UNAVAILABLE',
+LIMIT L162: vi.mocked(recordRequiredAudit).mockRejectedValueOnce(
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/retentionTenantScoping.test.ts [test, 143 lines]
+L39: function seedSession(o: {
+L64: function rowById(id: string) {
+L68: describe('retention tenant scoping', () => {
+L69: it("purge of another tenant's session -> not_found, no mutation", async () => {
+L78: it("purge of own tenant's eligible session succeeds", async () => {
+L85: it("setLegalHold on another tenant's session -> not_found, no mutation", async () => {
+L93: it("setLegalHold on own tenant's session mutates", async () => {
+L100: it("sweepExpired only marks the caller's tenant rows", async () => {
+L119: it('sweepExpired respects legal hold within the tenant', async () => {
+L131: it('sweepExpired requires a tenantId', async () => {
+L135: it('platform-level sweepExpiredAllTenants marks across all tenants (internal only)', async () => {
+LIMIT L10: vi.mock('../../server/platform/logger.service', () => {
+LIMIT L14: vi.mock('drizzle-orm', async (importOriginal) => {
+LIMIT L16: const { makeDrizzleOperatorMocks } =
+LIMIT L18: return makeDrizzleOperatorMocks(actual as any);
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/returnAssignmentAccess.test.ts [test, 110 lines]
+L32: describe('VITA preparer return assignment boundary', () => {
+L50: it('allows a preparer only when the linked tenant session is assigned to that user', async () => {
+L64: it('hides another preparer assignment as a missing return and records denial', async () => {
+L87: it('fails closed for an unlinked return rather than treating it as tenant-assigned', async () => {
+L100: it('does not apply preparer assignment policy to an explicitly allowed QC reviewer', async () => {
+LIMIT L16: recordRequiredDenialAudit: vi.fn().mockResolvedValue(true),
+LIMIT L19: vi.mock('../../server/intake/storage', () => ({
+LIMIT L26: vi.mock('../../server/compliance/audit', () => ({
+LIMIT L45: fixture.getIntakeSessionForTenant.mockImplementation(async () => fixture.intakeSession);
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/returnAssignmentStorage.test.ts [test, 91 lines]
+L22: describe('VITA assigned-return list scope', () => {
+L23: it('lists only returns attached to the preparer’s tenant-local assigned sessions', async () => {
+L76: it('returns no return rows when the preparer has no assignments', async () => {
+LIMIT L4: vi.mock('drizzle-orm', async (importOriginal) => {
+LIMIT L6: const { makeDrizzleOperatorMocks } = await import('../utils/drizzleOperators');
+LIMIT L7: return makeDrizzleOperatorMocks(actual as any);
+LIMIT L9: vi.mock('../../server/platform/db', () => ({
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/startupBoundary.test.ts [test, 184 lines]
+L6: type VitaStartupEvidence,
+L74: describe('jawn_vita_efile_diy startup boundary contract', () => {
+L75: it('keeps a closed current migration catalog in ordered source parity', () => {
+L84: it('uses only the checksum runner ledger for startup and backup readiness', () => {
+L93: it('accepts complete product-scoped identity evidence', () => {
+L105: it(`rejects missing or mismatched ${field}`, () => {
+L119: it(`rejects incomplete ${field} evidence`, () => {
+L129: it('rejects a missing or non-forced-RLS table', () => {
+L149: it(`rejects unsafe ${field}`, () => {
+L159: it('rejects a tenant table without its required isolation policy', () => {
+L168: it('does not attempt to listen when the migration ledger is incomplete', async () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/taxAuthorityPublication.test.ts [test, 27 lines]
+L12: describe('VITA tax authority publication', () => {
+L13: it('selects the exact historical publication for replay', () => {
+L21: it('fails closed when a current or historical tax year is not published', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/taxScreenerAuthority.reader.test.ts [test, 92 lines]
+L20: function snapshot() {
+L32: function row(snapshotValue: unknown) {
+L47: describe('VITA tax-screener authority reader', () => {
+L48: it('rejects cross-tenant authority access', () => {
+L55: it('accepts an approved effective snapshot with matching provenance', () => {
+L64: it('rejects expired or unpublished rows', () => {
+L79: it('rejects provenance that does not match the publication row', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/taxScreenerParams.routes.test.ts [test, 23 lines]
+L4: describe('VITA tax-screener runtime route contract', () => {
+L5: it('requires a tax year and normalizes the jurisdiction', () => {
+L15: it('does not accept caller-supplied authority values', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/taxScreenerParams.service.test.ts [test, 93 lines]
+L7: type PublishedParameter,
+L8: type TaxScreenerAuthoritySnapshot,
+L25: function authority(): TaxScreenerAuthoritySnapshot {
+L43: describe('VITA tax-screener parameter contract', () => {
+L44: it('assembles an evidence-bearing aggregate and resolves larger households', () => {
+L63: it('fails closed when the published authority is unavailable', () => {
+L69: it('rejects authority outside its effective window', () => {
+L78: it('rejects a missing state authority instead of inventing a percentage', () => {
+L87: it('rejects unresolved household sizes when the increment is unavailable', () => {
+LIMIT L6: TaxScreenerAuthorityUnavailableError,
+LIMIT L63: it('fails closed when the published authority is unavailable', () => {
+LIMIT L66: ).toThrow(TaxScreenerAuthorityUnavailableError);
+LIMIT L87: it('rejects unresolved household sizes when the increment is unavailable', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/taxYearConfig.test.ts [test, 35 lines]
+L9: describe('published federal tax-year parameters', () => {
+L10: it('advertises only years with all required approved parameter families', () => {
+L14: it('uses exact tax-year and filing-status records', () => {
+L27: it('does not turn a preserved historical source table into a runtime fallback', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/taxpayerDocuments.test.ts [test, 85 lines]
+L34: describe('taxpayer document domain', () => {
+L35: it('keeps extraction explicitly unavailable without an integration', () => {
+L40: it('returns a review-required result without inventing tax values', async () => {
+L54: it('accepts only product-issued private upload paths', () => {
+L61: it('binds issued capability to registration metadata and rejects tampering', async () => {
+LIMIT L4: vi.mock('../../server/platform/db', () => ({
+LIMIT L21: TAX_DOCUMENT_EXTRACTION_UNAVAILABLE,
+LIMIT L22: extractionUnavailable,
+LIMIT L35: it('keeps extraction explicitly unavailable without an integration', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/taxpayerDocumentsMigration.test.ts [test, 66 lines]
+L14: describe('taxpayer document extraction migration upgrade', () => {
+L15: it('discovers the baseline and forward migrations in deterministic order', () => {
+L45: it('converts legacy unavailable rows before adding the new constraint', () => {
+L58: it('sets the review-required default and permits only explicit lifecycle states', () => {
+LIMIT L45: it('converts legacy unavailable rows before adding the new constraint', () => {
+LIMIT L55: expect(migration).toContain("WHERE extraction_status = 'unavailable'");
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/tenantRlsHardening.test.ts [test, 165 lines]
+L34: describe('tenant database hardening', () => {
+L35: it('checks in schema-qualified force-RLS coverage for every tenant-bearing VITA table', () => {
+L70: it('does not alter or create objects in public', () => {
+L78: it('does not treat a missing resource tenant as another tenant', () => {
+L86: it('requires an explicit product tenant for every authenticated context', () => {
+L101: it('removes database defaults that could assign human records to a placeholder tenant', () => {
+L110: it('drops every remaining tenant_id default without touching row values or unrelated defaults', () => {
+LIMIT L101: it('removes database defaults that could assign human records to a placeholder tenant', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/tenantTransactionLifecycle.test.ts [test, 204 lines]
+L33: function appWith(route: express.RequestHandler) {
+L35: app.use((req, _res, next) => {
+L45: app.use(tenantContext);
+L46: app.get('/test', route);
+L47: app.use(errorHandler);
+L58: describe('tenant request transaction lifecycle', () => {
+L59: it('commits before returning a successful response', async () => {
+L71: it('rolls back when a route reaches the error handler', async () => {
+L83: it('returns 409 and rolls back when a wrapped unique violation reaches the error handler', async () => {
+L102: it('rejects an authenticated request with no tenant before opening a tenant transaction', async () => {
+L104: app.use((req, _res, next) => {
+L114: app.use(tenantContext);
+L115: app.get('/test', (_req, res) => res.json({ ok: true }));
+L116: app.use(errorHandler);
+L125: it('does not report success when PostgreSQL rejects the commit', async () => {
+L140: it('rolls back when the client disconnects before a response completes', async () => {
+L169: it('does not write response bytes when the client disconnects after commit begins', async () => {
+LIMIT L13: vi.mock('../../server/platform/db', () => ({
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/vitaAuthorityProjection.test.ts [test, 61 lines]
+L9: describe('VITA authority projection', () => {
+L10: it('keeps certification rules and citations product-local', () => {
+L28: describe('jurisdiction EITC rules', () => {
+L31: it('checks income below the case-specific federal EITC limit', () => {
+L47: it('includes the Ohio 30% nonrefundable EITC rules', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/vitaRoleLabels.test.ts [test, 106 lines]
+L13: describe('VITA role display names', () => {
+L14: it('uses the canonical titles for each assignable product role', () => {
+L25: it('identifies an unrecognized role instead of presenting it as a known role', () => {
+L31: describe('review queue buttons by role and return status', () => {
+L72: it(`${name} matches the server rule for every role and status`, () => {
+L90: it('shows no button to a signed-out user', () => {
+L98: it('keeps Quality Reviewers off the preparer buttons and preparers off transmit', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/vitaRouteBindings.test.ts [test, 239 lines]
+L19: describe('VITA API composition-root authorization bindings', () => {
+L20: it('declares every protected route mount with a fail-closed auth guard', () => {
+L24: path: '/api/intake',
+L29: path: '/api/returns',
+L34: path: '/api',
+L39: path: '/api/efile',
+L44: path: '/api/admin',
+L49: path: '/api/admin',
+L54: path: '/api/admin',
+L59: path: '/api/post-filing',
+L64: path: '/api/tax',
+L69: path: '/api/vita',
+L74: path: '/api/integrations/iee',
+L79: path: '/api/tax',
+L92: it('keeps public health and route-specific identity ceremonies out of the protected mounts', () => {
+L100: it('assigns each mounted route module exactly once per prefix', () => {
+L107: it('fails closed if a newly mounted protected router is not bound', () => {
+L115: it('rejects unknown routers and bindings outside protected API paths', () => {
+L130: describe('VITA artifact base-path discovery', () => {
+L131: it('normalizes the root mount and a safe nested mount', () => {
+L152: it('strips only complete mount segments and preserves query strings', () => {
+L163: describe('public help search (GET /api/vita/search)', () => {
+L164: function helpApp() {
+L166: app.use('/api/vita', createHelpSearchRouter());
+L170: it('rejects an empty or missing question', async () => {
+L185: it('rejects a repeated q and a question over the length limit', async () => {
+L198: it('returns only shared help questions in the shape the page reads', async () => {
+L223: it('limits each client to HELP_SEARCH_LIMIT searches per window', async () => {
+LIMIT L20: it('declares every protected route mount with a fail-closed auth guard', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/vitaTaxEnhanced.test.ts [test, 377 lines]
+L9: describe('VITA Tax Rules Engine - Enhanced Features', () => {
+L10: describe('fail-closed authority boundaries', () => {
+L22: it('rejects an unsupported tax year instead of using a nearby configuration', async () => {
+L28: it('rejects an unknown Maryland county instead of applying a fallback rate', async () => {
+L37: it('rejects a missing Maryland county', async () => {
+L46: it('rejects a non-Maryland jurisdiction before invoking local tax calculation', async () => {
+L59: it('rejects qualifying widow(er) instead of silently treating it as married filing jointly', async () => {
+L74: describe('Schedule C - Business Income', () => {
+L75: it('should calculate self-employment tax and deduction for business income', async () => {
+L135: it('should not calculate SE tax when business has a loss', async () => {
+L163: describe('Education Credits (Form 8863)', () => {
+L164: it('should calculate American Opportunity Credit (AOC) for eligible students', async () => {
+L213: it('should calculate Lifetime Learning Credit when no students for AOC', async () => {
+L249: it('should apply phase-out for high-income taxpayers', async () => {
+L283: it('should completely phase-out credits for very high income', async () => {
+L313: describe('Combined Scenarios', () => {
+L314: it('should correctly calculate tax with both business income and education credits', async () => {
+LIMIT L10: describe('fail-closed authority boundaries', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/services/vitaWorkflowStateMachine.test.ts [test, 42 lines]
+L7: describe('VITA workflow role gates', () => {
+L8: it('uses the live identity role names', () => {
+L15: it('allows a volunteer preparer to enter preparation but not final filing', () => {
+L25: it('allows a quality reviewer to review and file', () => {
+L35: it('fails closed for unknown or retired role labels', () => {
+
+FILE artifacts/jawn-vita-efile-diy/tests/utils/drizzleOperators.ts [test, 89 lines]
+L11: export interface OperatorDescriptor {
+L15: export interface SortDescriptor {
+L21: function colName(col: any): string {
+L25: export function makeDrizzleOperatorMocks(actual: Record<string, any>) {
+LIMIT L2: * Drizzle operator mocks that return plain, interpretable predicate/sort
+LIMIT L7: * imported inside a hoisted `vi.mock('drizzle-orm', ...)` factory without a
+LIMIT L25: export function makeDrizzleOperatorMocks(actual: Record<string, any>) {
+
+FILE artifacts/jawn-vita-efile-diy/tests/utils/fakeDb.ts [test, 297 lines]
+L25: type Row = Record<string, any>;
+L26: type Predicate = (row: Row) => boolean;
+L27: interface SortSpec {
+L35: function tableColumns(
+L53: function isSerial(col: any): boolean {
+L58: function applyDefaults(table: any, values: Row, nextSeq: () => number): Row {
+L93: function mapUpdateKeys(table: any, values: Row): Row {
+L107: function toJs(table: any, row: Row): Row {
+L119: export class FakeDb {
+L297: export const fakeDb = new FakeDb();
+LIMIT L10: * To make predicates interpretable, tests mock `drizzle-orm`'s operators with
+LIMIT L11: * `makeDrizzleOperatorMocks()` so `eq/and/isNull/lte/asc/desc` return plain
+LIMIT L22: export { makeDrizzleOperatorMocks } from './drizzleOperators';
+
+FILE artifacts/jawn-vita-efile-diy/tests/utils/testHelpers.ts [test, 26 lines]
+L6: export function toCents(dollars: number): number {
+L11: export function fromCents(cents: number): number {
+L16: export function formatCurrency(cents: number): string {
+L24: export function hasSsnLike(text: string): boolean {
+
+FILE artifacts/jawn-vita-efile-diy/tsconfig.client.json [config, ? lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/tsconfig.json [config, ? lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/tsconfig.server.json [config, ? lines]
+
+
+FILE artifacts/jawn-vita-efile-diy/vite.config.test.ts [test, 42 lines]
+L7: test('VITA proxies API requests at both root and artifact base paths', async () => {
+
+FILE artifacts/jawn-vita-efile-diy/vite.config.ts [source, 62 lines]
+LIMIT L28: 'Data operations are paused in this development workspace while the persistence layer is being replaced. Reads and writes are unavailable; no data is being changed.',
+
+FILE artifacts/jawn-vita-efile-diy/vitest.config.ts [source, 24 lines]

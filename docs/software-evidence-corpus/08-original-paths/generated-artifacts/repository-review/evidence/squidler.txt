@@ -1,0 +1,44 @@
+FILE squidler/admin-integration-control-center-audit.md [documentation, 26 lines]
+L1: ---
+L2: squidlerFormat: 1
+L3: name: "Admin Integration Control Center Audit"
+
+FILE squidler/north-star-specifications-regression.md [documentation, 25 lines]
+L1: ---
+L2: squidlerFormat: 1
+L3: name: "North Star Specifications Regression"
+
+FILE squidler/portal-snap-qc-legacy-flag.md [documentation, 16 lines]
+L1: ---
+L2: squidlerFormat: 1
+L3: name: "Portal SNAP QC Legacy Flag Is Non-Authoritative"
+
+FILE squidler/predictive-analytics-dashboard-verification.md [documentation, 23 lines]
+L1: ---
+L2: squidlerFormat: 1
+L3: name: "Predictive Analytics Dashboard Verification"
+
+FILE squidler/qc-accuracy-metrics.md [documentation, 22 lines]
+L1: ---
+L2: squidlerFormat: 1
+L3: name: "QC Accuracy Report Metrics Regression"
+
+FILE squidler/qc-prediction-scope.md [documentation, 28 lines]
+L1: ---
+L2: squidlerFormat: 1
+L3: name: "QC Prediction Scope Submission Validation"
+
+FILE squidler/review-pa-qc-regression-tree-in-admin.md [documentation, 21 lines]
+L1: ---
+L2: squidlerFormat: 1
+L3: name: "Review PA QC Regression Tree in Admin"
+
+FILE squidler/verify-locale-switch-and-help-center-route.md [documentation, 19 lines]
+L1: ---
+L2: squidlerFormat: 1
+L3: name: "Verify locale switch and Help Center route"
+
+FILE squidler/verify-persistence-reset-notice-across-dev-paths.md [documentation, 21 lines]
+L1: ---
+L2: squidlerFormat: 1
+L3: name: "Verify persistence reset notice across dev paths"

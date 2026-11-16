@@ -1,0 +1,257 @@
+FILE users/auth/auth.service.ts [source, 426 lines]
+L34: function isDemoAccountInDevMode(username: string): boolean {
+L43: export interface AuthResult {
+L49: export interface RegisterInput {
+L57: export interface LoginInput {
+L62: class AuthService {
+L426: export const authService = new AuthService();
+
+FILE users/auth/passwordSecurity.service.ts [source, 338 lines]
+L43: export const BCRYPT_COST_FACTOR = 12;
+L91: interface PasswordValidationResult {
+L256: function needsRehash(hash: string): boolean {
+L274: class PasswordSecurityService {
+L338: export const passwordSecurityService = new PasswordSecurityService();
+
+FILE users/auth/schema/contextualHelp.schema.ts [source, 18 lines]
+L3: export const contextualHelp = pgTable(
+L17: export type ContextualHelp = typeof contextualHelp.$inferSelect;
+L18: export type InsertContextualHelp = typeof contextualHelp.$inferInsert;
+
+FILE users/auth/schema/jurisdictions.schema.ts [source, 72 lines]
+L3: export interface AssociatedAgency {
+L21: export type AdministrativeLayer =
+L29: export const jurisdictions = pgTable(
+L71: export type Jurisdiction = typeof jurisdictions.$inferSelect;
+L72: export type InsertJurisdiction = typeof jurisdictions.$inferInsert;
+
+FILE users/auth/schema/platform.schema.ts [source, 1686 lines]
+L24: export const userProfiles = pgTable(
+L45: export type UserProfile = typeof userProfiles.$inferSelect;
+L47: export type InsertUserProfile = typeof userProfiles.$inferInsert;
+L49: export const analyticsSnapshots = pgTable(
+L78: export type AnalyticsSnapshot = typeof analyticsSnapshots.$inferSelect;
+L80: export type InsertAnalyticsSnapshot = typeof analyticsSnapshots.$inferInsert;
+L82: export const versionCheckLogs = pgTable('version_check_logs', {
+L103: export type VersionCheckLog = typeof versionCheckLogs.$inferSelect;
+L105: export type InsertVersionCheckLog = typeof versionCheckLogs.$inferInsert;
+L107: export const monitoringMetrics = pgTable(
+L133: export type MonitoringMetric = typeof monitoringMetrics.$inferSelect;
+L135: export type InsertMonitoringMetric = typeof monitoringMetrics.$inferInsert;
+L137: export const monitoringCostSnapshots = pgTable(
+L156: export type MonitoringCostSnapshot = typeof monitoringCostSnapshots.$inferSelect;
+L158: export type InsertMonitoringCostSnapshot = typeof monitoringCostSnapshots.$inferInsert;
+L160: export const apiKeys = pgTable(
+L203: export const apiUsageLogs = pgTable(
+L232: export type ApiUsageLog = typeof apiUsageLogs.$inferSelect;
+L234: export type InsertApiUsageLog = typeof apiUsageLogs.$inferInsert;
+L236: export const webhooks = pgTable(
+L265: export type Webhook = typeof webhooks.$inferSelect;
+L267: export type InsertWebhook = typeof webhooks.$inferInsert;
+L269: export const insertWebhookSchema = createInsertSchema(webhooks);
+L271: export const jurisdictionConfigurations = pgTable(
+L298: export const countyMetrics = pgTable(
+L331: export type CountyMetric = typeof countyMetrics.$inferSelect;
+L333: export type InsertCountyMetric = typeof countyMetrics.$inferInsert;
+L335: export const stateConfigurations = pgTable(
+L390: export type StateConfiguration = typeof stateConfigurations.$inferSelect;
+L392: export type InsertStateConfiguration = typeof stateConfigurations.$inferInsert;
+L394: export const securityEvents = pgTable(
+L430: export type SecurityEvent = typeof securityEvents.$inferSelect;
+L432: export type InsertSecurityEvent = typeof securityEvents.$inferInsert;
+
+FILE users/auth/schema/programAgencyMappings.schema.ts [source, 54 lines]
+L24: export const programAgencyMappings = pgTable(
+L53: export type ProgramAgencyMapping = typeof programAgencyMappings.$inferSelect;
+L54: export type InsertProgramAgencyMapping = typeof programAgencyMappings.$inferInsert;
+
+FILE users/auth/schema/tenancy.schema.ts [source, 432 lines]
+L22: export const tenants = pgTable('tenants', {
+L63: export const jurisdictionOffices = pgTable(
+L132: export const partnerOrganizations = pgTable(
+L170: export const tenantConfigurations = pgTable(
+L197: export const counties = pgTable(
+L216: export const dssOffices = pgTable(
+L237: export const applicationProgress = pgTable(
+L275: export const userProgramScopes = pgTable(
+L304: export type UserProgramScope = typeof userProgramScopes.$inferSelect;
+L305: export type InsertUserProgramScope = typeof userProgramScopes.$inferInsert;
+L320: export const tenantPartnerOrgContracts = pgTable(
+L351: export type TenantPartnerOrgContract = typeof tenantPartnerOrgContracts.$inferSelect;
+L352: export type InsertTenantPartnerOrgContract = typeof tenantPartnerOrgContracts.$inferInsert;
+L354: export type Tenant = typeof tenants.$inferSelect;
+L355: export type InsertTenant = typeof tenants.$inferInsert;
+L357: export type PartnerOrganization = typeof partnerOrganizations.$inferSelect;
+L358: export type InsertPartnerOrganization = typeof partnerOrganizations.$inferInsert;
+L360: export type TenantConfiguration = typeof tenantConfigurations.$inferSelect;
+L361: export type InsertTenantConfiguration = typeof tenantConfigurations.$inferInsert;
+L374: export const tenantConfigs = pgTable(
+L391: export type TenantConfig = typeof tenantConfigs.$inferSelect;
+L392: export type InsertTenantConfig = typeof tenantConfigs.$inferInsert;
+L414: export const tenantAiConfigs = pgTable(
+L431: export type TenantAiConfig = typeof tenantAiConfigs.$inferSelect;
+L432: export type InsertTenantAiConfig = typeof tenantAiConfigs.$inferInsert;
+LIMIT L32: * TODO: The DB column is still `text` type (migration created the enum but pre-existing
+
+FILE users/auth/schema/training.schema.ts [source, 166 lines]
+L17: export const trainingModules = pgTable(
+L53: export const lessonPlans = pgTable(
+L86: export const lessonVerifications = pgTable(
+L122: export const trainingCompletions = pgTable(
+L156: export type TrainingModule = typeof trainingModules.$inferSelect;
+L157: export type InsertTrainingModule = typeof trainingModules.$inferInsert;
+L159: export type LessonPlan = typeof lessonPlans.$inferSelect;
+L160: export type InsertLessonPlan = typeof lessonPlans.$inferInsert;
+L162: export type LessonVerification = typeof lessonVerifications.$inferSelect;
+L163: export type InsertLessonVerification = typeof lessonVerifications.$inferInsert;
+L165: export type TrainingCompletion = typeof trainingCompletions.$inferSelect;
+L166: export type InsertTrainingCompletion = typeof trainingCompletions.$inferInsert;
+
+FILE users/auth/schema/webauthn.schema.ts [source, 69 lines]
+L40: export const webauthnCredentials = pgTable(
+L66: export const insertWebAuthnCredentialSchema = createInsertSchema(webauthnCredentials);
+L67: export const selectWebAuthnCredentialSchema = createSelectSchema(webauthnCredentials);
+L68: export type WebAuthnCredential = typeof webauthnCredentials.$inferSelect;
+L69: export type InsertWebAuthnCredential = typeof webauthnCredentials.$inferInsert;
+
+FILE users/auth/webauthn.service.ts [source, 496 lines]
+L27: type RegistrationResponseJSON,
+L28: type AuthenticationResponseJSON,
+L49: function resolveRpId(): string {
+L71: function resolveOrigin(rpId: string): string {
+L101: export class WebAuthnChallengeExpiredError extends Error {
+L108: export class WebAuthnVerificationError extends Error {
+L115: export class WebAuthnCredentialLimitError extends Error {
+L129: export class WebAuthnReplayError extends Error {
+L142: export class WebAuthnChallengeError extends Error {
+L154: class WebAuthnService {
+L496: export const webAuthnService = new WebAuthnService();
+LIMIT L39: // Configuration — fail-closed outside local development
+
+FILE users/management/demo.service.ts [source, 1088 lines]
+L29: type HouseholdFacts,
+L30: type EligibilityResult,
+L36: export interface DemoScenario {
+L48: export interface DemoSession {
+L60: export interface DemoScenarioResult {
+L68: export interface SampleHousehold {
+L81: description: 'Single adult with income below 130% FPL',
+L107: description: 'Family with very low income qualifying for expedited SNAP',
+L133: description: 'Household exceeding gross income limit',
+L159: description: 'Elderly household with medical deductions',
+L188: description: 'Adult under 138% FPL in expansion state',
+L213: description: 'Single parent with two children below TANF limits',
+L239: description: 'Low-income household qualifying for MEAP',
+L265: description: 'SNAP recipient who also qualifies for Medicaid',
+L291: description: 'Children in family up to 317% FPL qualifying for CHIP',
+L316: description: 'Single adult exceeding 138% FPL in expansion state',
+L341: description: 'Family approaching 60-month federal time limit',
+L368: description: 'Single adult without children cannot receive TANF',
+L394: description: 'Household qualifying for electric universal service',
+L420: description: 'Disabled adult with limited income and resources',
+L446: description: 'Disabled adult exceeding resource limit',
+L472: description: 'Working family qualifying for Earned Income Tax Credit',
+L498: description: 'Single parent qualifying for Child Tax Credit',
+L524: description: 'Tax filer identified as potentially SNAP eligible during VITA',
+L553: description: 'Single adult working part-time at minimum wage',
+L571: description: 'Two-parent household with three children',
+L589: description: 'Retired couple on fixed income',
+L611: description: 'Single mother with two young children',
+L629: description: 'Adult with disability on limited income',
+L647: description: 'Mixed-status household with citizen children',
+L665: description: 'Disabled veteran with service-connected disability',
+L683: class DemoService {
+L1068: interface DemoSessionSummary {
+L1077: interface DemoStats {
+L1088: export const demoService = new DemoService();
+
+FILE users/management/gamification/badgeEvaluation.service.ts [source, 558 lines]
+L22: type NavigatorBadgeAward,
+L29: export interface BadgeAwardWithNavigatorName extends NavigatorBadgeAward {
+L33: class BadgeEvaluationService {
+L148: title: 'Professional Milestone Earned',
+L229: title: 'Professional Milestone Awarded',
+L339: type ProgressRule = {
+L558: export const badgeEvaluationService = new BadgeEvaluationService();
+
+FILE users/management/gamification/kpi.repository.ts [source, 267 lines]
+L41: export interface TeamKpiRow {
+L68: export interface TeamKpiFilter {
+L77: export async function getLatestNavigatorKpi(
+L92: export async function createNavigatorKpi(data: InsertNavigatorKpi): Promise<NavigatorKpi> {
+L104: export async function updateNavigatorKpi(
+L127: function currentPeriodStart(periodType: string): Date {
+L171: export async function getAllNavigatorKpis(filter: TeamKpiFilter): Promise<TeamKpiRow[]>;
+L173: export async function getAllNavigatorKpis(
+L177: export async function getAllNavigatorKpis(
+
+FILE users/management/gamification/schema/gamification.schema.ts [source, 154 lines]
+L21: export const navigatorKpis = pgTable(
+L61: export type NavigatorKpi = typeof navigatorKpis.$inferSelect;
+L63: export type InsertNavigatorKpi = typeof navigatorKpis.$inferInsert;
+L72: export const navigatorBadgeDefinitions = pgTable('navigator_badge_definitions', {
+L84: export type NavigatorBadgeDefinition = typeof navigatorBadgeDefinitions.$inferSelect;
+L85: export type InsertNavigatorBadgeDefinition = typeof navigatorBadgeDefinitions.$inferInsert;
+L93: export const navigatorBadgeAwards = pgTable(
+L112: export type NavigatorBadgeAward = typeof navigatorBadgeAwards.$inferSelect;
+L113: export type InsertNavigatorBadgeAward = typeof navigatorBadgeAwards.$inferInsert;
+L123: export const outreachContacts = pgTable(
+L148: export type OutreachContact = typeof outreachContacts.$inferSelect;
+L149: export type InsertOutreachContact = typeof outreachContacts.$inferInsert;
+L151: export const outreachContactsRelations = relations(outreachContacts, () => ({}));
+L152: export const navigatorBadgeAwardsRelations = relations(navigatorBadgeAwards, () => ({}));
+L153: export const navigatorBadgeDefinitionsRelations = relations(navigatorBadgeDefinitions, () => ({}));
+L154: export const navigatorKpisRelations = relations(navigatorKpis, () => ({}));
+
+FILE users/management/navigationConfig.service.ts [source, 1245 lines]
+L13: interface NavItem {
+L25: interface NavCategory {
+L32: interface NavigationConfigResult {
+L1212: export function getNavigationForRole(userRole: UserRole): NavigationConfigResult {
+L1239: export function getFullNavigationConfig(): NavigationConfigResult {
+
+FILE users/management/organization.service.ts [source, 119 lines]
+L8: export interface OrganizationContext {
+L18: export const organizationService = {
+
+FILE users/management/ptinRegistry.service.ts [source, 148 lines]
+L24: export const PTIN_FORMAT_REGEX = /^P\d{8}$/;
+L28: export interface PtinValidationResult {
+L43: export async function validatePtin(ptin: string): Promise<PtinValidationResult> {
+LIMIT L62: '[ptinRegistry] IRS_PTIN_API_KEY not configured — running in stub/pass-through mode',
+LIMIT L68: message: 'PTIN format is valid. Registry check skipped (IRS_PTIN_API_KEY not configured).',
+
+FILE users/management/tenant.repository.ts [source, 160 lines]
+L5: type Tenant,
+L6: type InsertTenant,
+L7: type TenantBranding,
+L8: type InsertTenantBranding,
+L16: export type TenantWithStateCode = {
+L29: export async function getTenantWithStateCodeBySlug(
+L49: export async function getTenantWithStateCodeById(
+L62: export async function getTenant(id: string): Promise<Tenant | undefined> {
+L67: export async function getTenantBySlug(slug: string): Promise<Tenant | undefined> {
+L72: export async function getTenantByDomain(domain: string): Promise<Tenant | undefined> {
+L77: export async function getTenants(filters?: {
+L92: export async function createTenant(data: InsertTenant): Promise<Tenant> {
+L97: export async function updateTenant(id: string, updates: Partial<Tenant>): Promise<Tenant> {
+L106: export async function deleteTenant(id: string): Promise<void> {
+L119: function invalidateBrandingCache(tenantId: string): void {
+L123: export async function getTenantBranding(tenantId: string): Promise<TenantBranding | undefined> {
+L138: export async function createTenantBranding(data: InsertTenantBranding): Promise<TenantBranding> {
+L144: export async function updateTenantBranding(
+L157: export async function deleteTenantBranding(tenantId: string): Promise<void> {
+
+FILE users/management/tenant.service.ts [source, 310 lines]
+L14: export class TenantService {
+L310: export const tenantService = new TenantService();
+
+FILE users/management/tenantCounties.service.ts [source, 437 lines]
+L252: export interface CountyInfo {
+L259: class TenantCountiesService {
+L437: export const tenantCountiesService = new TenantCountiesService();
+
+FILE users/management/user.repository.ts [source, 29 lines]
+L5: export async function getUser(userId: string): Promise<UserProfile | undefined> {
+L14: export type UserUpdateData = {
+L24: export async function updateUser(userId: string, data: UserUpdateData): Promise<void> {

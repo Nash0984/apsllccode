@@ -1,0 +1,700 @@
+FILE scripts/ci/check-iee-schema-import-boundary.ts [source, 57 lines]
+L9: function sourceFiles(directory: string): string[] {
+L22: function resolvesToAggregate(importer: string, specifier: string): boolean {
+
+FILE scripts/ci/check-jargon-in-config-files.ts [source, 441 lines]
+L94: interface Violation {
+L101: function collectFiles(dir: string): string[] {
+L136: function collectRootConfigFiles(): string[] {
+L155: function collectNoticeTemplateFiles(): string[] {
+L206: function isCommentLine(line: string): boolean {
+L216: function hasWordBoundary(line: string, start: number, term: string): boolean {
+L225: function findViolationsInText(
+L256: function propertyName(node: ts.PropertyAssignment): string | undefined {
+L268: function scanNoticeTemplateSource(
+L284: function isNoticeCopyNode(node: ts.Node): boolean {
+L302: function visit(node: ts.Node): void {
+L331: export function scanFile(
+L391: function main(): void {
+LIMIT L108: throw new Error(`[jargon] required scan directory is unavailable: ${dir}`, {
+LIMIT L121: `[jargon] required scan path is unavailable: ${fullPath}`,
+LIMIT L141: throw new Error(`[jargon] repository root is unavailable: ${ROOT}`, {
+LIMIT L383: `[jargon] required source file is unavailable: ${filePath}`,
+
+FILE scripts/ci/check-product-seed-boundaries.test.ts [test, 241 lines]
+L8: function fixture(source: string, seed = ''): { root: string } {
+L41: test('rejects a seed module that self-executes', () => {
+L53: test('rejects runtime seed imports and operational test-case writers', () => {
+L66: test('rejects an operational route exposing a seed path', () => {
+L70: "router.post('/seed', handler);\n",
+L82: test('rejects an unresolved relative import inside a seed module', () => {
+L97: test('rejects an unresolved relative import inside an authority source', () => {
+L118: test('ignores import examples inside authority-source comments', () => {
+L136: test('scans runtime imports when a product declares no seed directory', () => {
+L158: test('rejects a seed directory that is not declared by the product', () => {
+L177: test('rejects an undeclared seed directory outside source with non-code files', () => {
+L196: test('rejects an empty undeclared seed directory', () => {
+L213: test('ignores seed route examples inside comments', () => {
+L215: "// Example only: router.post('/seed', handler);\n",
+L225: test('ignores self-execution examples inside seed comments', () => {
+L234: test('ignores operational seed-call examples inside route comments', () => {
+
+FILE scripts/ci/check-product-seed-boundaries.ts [source, 283 lines]
+L5: interface WorkspaceProduct {
+L12: function filesUnder(directory: string): string[] {
+L21: function directoriesUnder(directory: string): string[] {
+L30: function discoverProducts(root: string): WorkspaceProduct[] {
+L50: function importTargets(source: string): string[] {
+L56: function importsSeed(source: string): boolean {
+L62: function importTarget(source: string): string | undefined {
+L68: function relativeImportTargets(source: string): string[] {
+L72: function relativeImportExists(importingFile: string, target: string): boolean {
+L88: function parseSource(source: string, fileName: string): ts.SourceFile {
+L98: function stringLiterals(source: string, fileName: string): string[] {
+L109: function containsCall(source: string, fileName: string, name: string): boolean {
+L127: function containsSelfExecution(source: string, fileName: string): boolean {
+L160: function exposesSeedRoute(source: string, fileName: string): boolean {
+L166: export function validateSeedBoundaries(
+L258: if (/(?:seed|demo|bootstrap).*db|db.*(?:seed|demo|bootstrap)/i.test(`${name} ${command}`))
+
+FILE scripts/ci/check-qc-capability-parity.ts [source, 278 lines]
+L12: type QcFixtureOutput,
+L13: type QcFixtureResult,
+L41: function allSourceFiles(directory: string): string[] {
+L49: function validateImplementationEvidence(
+L91: function resolvesToImport(
+L110: function validateTestEvidence(
+L199: function runParityFixtures(
+L252: function validateForbiddenImports(
+
+FILE scripts/ci/check-rules-surface-registry.ts [source, 216 lines]
+L25: type Declaration = {
+L30: type Surface = {
+L42: type Registry = {
+L48: function fail(message: string): never {
+L52: function declarationMatches(
+L61: // router instead of requiring the old direct app.use() expression.
+L65: expected !== "app.use('/api/admin', vitaRulesRoutes)"
+L165: const match = lines[index].match(/<Route path="([^"]+)"/);
+
+FILE scripts/ci/check-screen-wording.ts [source, 865 lines]
+L52: export const Z3_SOLVER_SCREEN_FILES: ReadonlyMap<string, string> = new Map([
+L444: export type WordingRule = 'tenant' | 'state' | 'jawn.gov' | 'proof';
+L446: export interface WordingViolation {
+L453: export interface ShownText {
+L459: function isNamedState(text: string, index: number): boolean {
+L465: export function hasGeneralState(text: string): boolean {
+L476: function reportedText(text: string): string {
+L481: export function checkShownText(
+L501: function isStringNode(
+L512: function literalText(node: ts.Node): string {
+L524: function nameText(name: ts.Node | undefined): string {
+L536: function isToastCall(node: ts.CallExpression): boolean {
+L546: function passesBinary(parent: ts.BinaryExpression, child: ts.Node): boolean {
+L557: function passesThrough(parent: ts.Node, child: ts.Node): boolean {
+L570: function isShownObjectInToast(parent: ts.PropertyAssignment): boolean {
+L579: function endsShown(parent: ts.Node, child: ts.Node): boolean {
+L609: export function isShownLiteral(node: ts.Node, child: ts.Node = node): boolean {
+L617: function lineOf(sourceFile: ts.SourceFile, node: ts.Node): number {
+L623: function isEnglishTable(node: ts.Node | undefined): boolean {
+L635: function childNodes(node: ts.Node): ts.Node[] {
+L643: function isSkippedNode(node: ts.Node): boolean {
+L656: export function readSourceText(
+L669: function read(node: ts.Node): {
+L713: export function readLocaleText(
+L719: function read(node: ts.Node, parent: ts.Node | undefined): ShownText[] {
+L735: export function checkSource(
+L763: function isDirectory(path: string): boolean {
+L771: function collectSourceFiles(directory: string): string[] {
+L794: export function collectScreenSourceFiles(root: string = ROOT): string[] {
+L805: export function checkRepository(root: string = ROOT): {
+L833: function main(): void {
+LIMIT L8: *   placeholder and label;
+LIMIT L31: *    getAppBaseUrl() and use jawn.example (RFC 2606) in mockups.
+LIMIT L259: 'placeholder',
+LIMIT L275: '__mocks__',
+
+FILE scripts/ci/check-shared-source-boundaries.ts [source, 49 lines]
+
+
+FILE scripts/ci/check-startup-boundaries.ts [source, 17 lines]
+
+
+FILE scripts/ci/check-terminology-authority-contract.ts [source, 119 lines]
+L4: type CitationAuthoritySource,
+L5: type GlossaryAuthoritySource,
+L6: type PlainLanguageAuthoritySource,
+L7: type PolicyAuthoritySource,
+L25: description: 'SNAP work requirement category. Source: 7 CFR 273.24.',
+
+FILE scripts/ci/coverage.mjs [source, 182 lines]
+L37: function inside(p, base = root) {
+L95: function run(cmd, args, cwd, env = {}) {
+L110: function rootRelative(lcovPath, suiteDir) {
+L126: function runSuite(s) {
+
+FILE scripts/ci/fixtures/portal-program-parameter-access.sql [source, 72 lines]
+
+
+FILE scripts/ci/fixtures/portal-welcome-tour.sql [source, 47 lines]
+
+
+FILE scripts/ci/qcCapabilityAst.test.ts [test, 30 lines]
+L8: test('AST evidence ignores comment-only exported symbols', () => {
+L11: export function real() {}`,
+L17: test('AST evidence requires an invoked imported symbol', () => {
+
+FILE scripts/ci/qcCapabilityAst.ts [source, 71 lines]
+L3: export function exportedRuntimeSymbols(
+L33: export function importedAndInvokedSymbols(content: string): {
+L59: function visit(node: ts.Node): void {
+
+FILE scripts/ci/qcCapabilityParityFixtures.test.ts [test, 77 lines]
+L6: type QcFixtureResult,
+L20: test('parses one machine-readable fixture line among product logs', () => {
+L25: test('rejects missing and malformed fixture output', () => {
+L38: test('reports missing identities, fixture id drift, and outcome drift symmetrically', () => {
+L69: test('compares object results independently of property insertion order', () => {
+
+FILE scripts/ci/qcCapabilityParityFixtures.ts [source, 78 lines]
+L1: export type QcFixtureResult = {
+L6: export type QcFixtureOutput = {
+L12: function isRecord(value: unknown): value is Record<string, unknown> {
+L16: function canonicalize(value: unknown): unknown {
+L26: export function parseQcFixtureOutput(stdout: string): QcFixtureOutput {
+L54: export function compareQcFixtureOutcomes(
+
+FILE scripts/ci/repository-inventory.ts [source, 267 lines]
+L3: type FileState =
+L6: type InventoryRow = {
+L23: function gitFiles(args: string[]): string[] {
+L40: function filesystemEntries(): string[] {
+L71: function filesystemDirectories(): number {
+L89: function normalizePath(value: string): string {
+L93: function topLevel(path: string): string {
+L97: function classify(path: string): string {
+L159: function buildRows(): InventoryRow[] {
+L194: function counts(
+
+FILE scripts/ci/rule-source-crosswalk/cli.ts [source, 91 lines]
+L42: function option(name: string): string | undefined {
+L47: async function main(): Promise<void> {
+
+FILE scripts/ci/rule-source-crosswalk/codeShapes.ts [source, 359 lines]
+L21: export const STATE_CODES: readonly string[] = (
+L63: function tokens(name: string): string {
+L73: export function programFromName(name: string): string {
+L121: export function citationsIn(text: string): string {
+L141: export function jurisdictionFromPath(path: string): string {
+L154: type Draft = Pick<Row, 'kind' | 'jurisdiction' | 'program' | 'id' | 'citation'>;
+L156: function finish(path: string, drafts: readonly Draft[]): Row[] {
+L167: type Block = {readonly match: RegExpExecArray; readonly body: string};
+L170: function blocks(text: string, pattern: RegExp): Block[] {
+L191: export function engineMethodRows(path: string, text: string): Draft[] {
+L215: export function overrideRows(text: string): Draft[] {
+L239: export function stateTableRows(path: string, text: string): Draft[] {
+L275: export function serviceRows(path: string, text: string): Draft[] {
+L292: export function decisionTableRows(path: string, text: string): Draft[] {
+L318: export function codeRows(path: string, text: string): Row[] {
+L345: export function loadCodeRows(root: string): Row[] {
+
+FILE scripts/ci/rule-source-crosswalk/mapping.ts [source, 184 lines]
+L7: type Group,
+L8: type Provenance,
+L9: type Row,
+L14: export type Status = 'quoted_evidence' | 'cited_url' | 'cited' | 'pair_only' | 'none';
+L15: export type Basis = 'same_pair' | 'federal' | 'none';
+L17: export const STATUS_ORDER: readonly Status[] = [
+L25: export type Support = {readonly group: Group; readonly id: string; readonly level: Provenance};
+L27: export type MappingRow = {
+L45: export function citationRoots(text: string): string[] {
+L62: export function buildMapping(rows: readonly Row[]): MappingRow[] {
+L114: export function summariseMapping(mapping: readonly MappingRow[]) {
+L139: function table(headers: readonly string[], rows: readonly (readonly (string | number)[])[]): string {
+L145: export function renderMappingMarkdown(mapping: readonly MappingRow[]): string {
+L181: export function renderMappingJson(mapping: readonly MappingRow[]): string {
+
+FILE scripts/ci/rule-source-crosswalk/model.ts [source, 125 lines]
+L6: export type RowKind =
+L21: export type Provenance = 'none' | 'citation' | 'citation_url' | 'evidence';
+L23: export const PROVENANCE_ORDER: readonly Provenance[] = [
+L31: export type Group =
+L43: export type Row = {
+L63: export function cleanUrl(value: string): string {
+L68: export function normaliseJurisdiction(value: string): string {
+L73: export function provenanceOf(
+L82: export type PairSummary = {
+L91: export function summarisePairs(rows: readonly Row[]): PairSummary[] {
+
+FILE scripts/ci/rule-source-crosswalk/parameters.ts [source, 194 lines]
+L13: type Obj = Record<string, unknown>;
+L15: function str(value: unknown): string {
+L19: function isObj(value: unknown): value is Obj {
+L44: export function programWord(names: readonly string[]): string {
+L62: export function parameterJsonRow(file: string, raw: Obj, known: ReadonlySet<string>): Row {
+L79: export function loadPolicyParameterRows(root: string, known: ReadonlySet<string>): Row[] {
+L96: export function yamlParameterRows(file: string, text: string, known: ReadonlySet<string>): Row[] {
+L120: export function loadEngineParameterRows(root: string, known: ReadonlySet<string>): Row[] {
+L138: export function policyEngineScope(path: string): {jurisdiction: string; names: string[]} | null {
+L152: export function policyEngineRow(path: string, text: string, known: ReadonlySet<string>): Row | null {
+L175: export async function loadPolicyEngineRows(
+
+FILE scripts/ci/rule-source-crosswalk/readers.ts [source, 368 lines]
+L14: type Group,
+L15: type Row,
+L16: type RowKind,
+L22: export function inside(root: string, ...parts: string[]): string {
+L31: export function readJson(root: string, ...parts: string[]): unknown {
+L35: type Obj = Record<string, unknown>;
+L37: function str(value: unknown): string {
+L43: export function program(
+L59: export function registryRow(raw: Obj, known: ReadonlySet<string>): Row {
+L75: export function loadRegistryRows(root: string, known: ReadonlySet<string>): Row[] {
+L99: export function ontologyRow(
+L122: export function loadOntologyRows(root: string, known: ReadonlySet<string>): Row[] {
+L136: type Table = {header: readonly string[]; rows: readonly (readonly string[])[]};
+L138: export type SheetConfig = {
+L152: export const SHEETS: readonly SheetConfig[] = [
+L168: export function rowsFromSheet(
+L208: export async function loadWorkbookTables(
+L245: export async function loadWorkbookRows(
+L260: export function qcRow(raw: Obj, known: ReadonlySet<string>, file: string): Row {
+L278: export function loadQcRows(root: string, known: ReadonlySet<string>): Row[] {
+L297: export function revisionOf(dir: string): string {
+L302: export function loadQcPlatformRows(dir: string): Row[] {
+L327: export function monoRows(file: string, text: string, known: ReadonlySet<string>): Row[] {
+L354: export function loadMonoRows(dir: string, known: ReadonlySet<string>): Row[] {
+
+FILE scripts/ci/rule-source-crosswalk/render.ts [source, 159 lines]
+L6: type Group,
+L7: type Row,
+L13: export type External = {readonly name: string; readonly revision: string};
+L15: export type Crosswalk = {
+L35: function table(
+L44: export function summarise(crosswalk: Crosswalk) {
+L84: export function renderMarkdown(crosswalk: Crosswalk): string {
+L153: export function renderJson(crosswalk: Crosswalk): string {
+
+FILE scripts/ci/rule-source-crosswalk/rule-source-crosswalk.test.ts [test, 265 lines]
+L4: type Row,
+L23: function row(overrides: Partial<Row>): Row {
+L39: test('cleanUrl keeps real URLs and drops truncated ones', () => {
+L45: test('normaliseJurisdiction lowercases and maps federal to us', () => {
+L50: test('provenanceOf ranks evidence above citation and URL above citation', () => {
+L57: test('registryRow maps a prefixed program code to its program', () => {
+L67: test('a note in the program column gives no program', () => {
+L72: test('ontologyRow joins the state and federal citations', () => {
+L83: test('qcRow marks evidence only with a snippet and a digest', () => {
+L92: test('rowsFromSheet fans one jurisdiction row out to one row per program', () => {
+L104: test('rowsFromSheet keeps a URL only when it is a real one', () => {
+L119: test('monoRows reads ids with their scope and skips objects without a rule name', () => {
+L128: test('summarisePairs ignores rows with no program and keeps the best provenance', () => {
+L142: test('summarise counts pairs that only other sources cover', () => {
+L152: test('renderers are deterministic and the JSON parses', () => {
+L160: test('inside refuses paths outside the root', () => {
+L165: test('programWord finds the first program word in names', () => {
+L171: test('parameterJsonRow reads citation and URL and maps the key prefix to a program', () => {
+L182: test('yamlParameterRows makes one row per dated value with the citation and any URL', () => {
+L200: test('policyEngineScope skips contributed reforms and reads state scope', () => {
+L210: test('policyEngineRow keeps only files with a program and reads the first references', () => {
+L220: test('citationRoots finds CFR, USC and COMAR roots in a citation', () => {
+L229: test('buildMapping prefers quoted evidence on the same pair, then a federal row', () => {
+L245: test('buildMapping marks pair_only when no root is shared and none when nothing covers the pair', () => {
+L256: test('summariseMapping queues rules without quoted evidence by their first root', () => {
+
+FILE scripts/ci/run-iee-db-lifecycle.ts [source, 238 lines]
+L4: type DisposablePostgresCluster,
+L10: type TestEnvironment = NodeJS.ProcessEnv;
+L26: async function createHostedOperator(
+L49: async function provisionAuthority(
+L65: async function applyMigrations(
+L81: function fixtureTestEnvironment(
+L101: async function runTestDataAction(
+L134: async function proveTestDataLoadAndClear(
+L152: async function runLifecycleTests(
+L178: async function runIsolatedProof(): Promise<void> {
+L199: async function runConfiguredProof(): Promise<void> {
+
+FILE scripts/ci/run-portal-welcome-tour-browser.ts [source, 121 lines]
+L14: function requiredEnvironmentValue(name: string): string {
+L24: function optionalEnvironmentValue(name: string): string | undefined {
+
+FILE scripts/ci/startup-boundaries.test.ts [test, 296 lines]
+L13: type StartupBoundarySuite,
+L16: test('client applications reject executable database commands, but retain app commands', () => {
+L32: test('all current startup-boundary suites are discovered from their product packages', () => {
+L62: test('a new product startup-boundary test is picked up without editing a command list', () => {
+L98: test('product-boundary checks share deterministic manifest discovery', () => {
+L150: test('product-boundary inventory rejects empty, invalid-JSON, malformed, and duplicate manifests', () => {
+L214: test('the disposable PostgreSQL proof gets a local-only required prerequisite', () => {
+L256: test('a failed suite stops startup-boundary checks and never forwards DATABASE_URL', () => {
+LIMIT L56: '--experimental-test-module-mocks',
+
+FILE scripts/ci/startup-boundaries.ts [source, 249 lines]
+L7: export type StartupBoundarySuite = {
+L14: export type SuiteExecutor = (
+L20: export const REPOSITORY_ROOT = resolve(SCRIPT_DIRECTORY, '../..');
+L26: function fail(message: string): never {
+L30: function normalizePath(path: string): string {
+L34: function walkFiles(directory: string): string[] {
+L55: function packageForFile(
+L80: export function readProductBoundaryInventory(
+L88: function nodeSuite(
+L135: function pythonSuite(
+L146: export function discoverStartupBoundarySuites(
+L179: function executeSuite(
+L194: export function runStartupBoundarySuites(
+L226: export function runStartupBoundaryValidation(
+LIMIT L107: ...(source.includes('mock.module')
+LIMIT L108: ? ['--experimental-test-module-mocks']
+
+FILE scripts/ci/validate-product-capability-manifests.mjs [source, 300 lines]
+L9: export const EXPECTED_CAPABILITY_PRODUCTS = Object.freeze([
+L24: export const CAPABILITY_MANIFEST_CHECK_SCOPE_NOTE =
+L31: function isRecord(value) {
+L35: function uniqueNonEmptyStrings(value) {
+L42: function isWithin(parent, child) {
+L55: export function resolveProductLocalFile(artifactRoot, evidencePath) {
+L81: function validateIdentityList(items, label, errors, productId) {
+L104: function validateEvidenceMap(
+L165: export function validateCapabilityManifest({
+L226: export function validateCapabilityProductInventory(productIds) {
+L250: function main() {
+
+FILE scripts/ci/validate-product-capability-manifests.test.mjs [test, 186 lines]
+L21: function setupProduct(t) {
+L34: function makeManifest(productId = 'jawn_qc') {
+L59: path: 'source/implementation.ts',
+L63: path: 'tests/behavior.test.ts',
+L67: path: 'fixtures/adapter.ts',
+L75: test('accepts the exact registered IEE/QC product inventory', () => {
+L88: test('checks manifest identity, local record declarations, and keyed evidence shape', (t) => {
+L115: test('rejects missing evidence files, empty evidence lists, and commands that omit their test path', (t) => {
+L143: test('rejects file and directory symlinks that resolve outside the product root', (t) => {
+L171: test('makes the limit of the path check explicit: an existing file is not proof of behavior or authority', (t) => {
+
+FILE scripts/ci/validationScripts.test.ts [test, 251 lines]
+L20: type PackageManifestForModuleMockAudit = {
+L26: function trackedPaths(...patterns: string[]): string[] {
+L41: function validateModuleMockRunnerCommand(
+L65: function assertModuleMockTestsUseSupportedRunners(): void {
+L112: test('module-mock tests use the supported Node runner flag', () => {
+L116: path: 'artifacts/fixture/package.json',
+L134: function screenWordingRules(
+L141: test('screen wording rule 1 fails "tenant" in shown text only', () => {
+L168: test('screen wording rule 2 fails "State" as the general idea', () => {
+L197: test('screen wording rule 3 fails "jawn.gov" in shown text and code strings', () => {
+L209: test('screen wording rule 4 fails proof claims and Z3 off solver screens', () => {
+L232: test('screen wording check reports file and line, and passes on this branch', () => {
+LIMIT L17: const moduleMockCall = /\bmock\s*\.\s*module\s*\(/;
+LIMIT L18: const moduleMockRunnerFlag = '--experimental-test-module-mocks';
+LIMIT L20: type PackageManifestForModuleMockAudit = {
+LIMIT L41: function validateModuleMockRunnerCommand(
+
+FILE scripts/ci/z3-reach-matrix/build.ts [source, 211 lines]
+L6: type Citation,
+L7: type Label,
+L14: type Context,
+L15: type MatrixEntry,
+L21: type RegistryRecord,
+L29: export const TOP_BYPASS_PATHS = 10;
+L31: function summarise(entries: readonly MatrixEntry[]) {
+L98: export type Matrix = ReturnType<typeof buildMatrix>;
+L100: export function buildMatrix(sourceCommit: string) {
+L211: export type MatrixJson = ReturnType<typeof buildMatrix>['matrix'];
+
+FILE scripts/ci/z3-reach-matrix/citations.ts [source, 65 lines]
+L12: export function verifyCitation(
+L28: export function scanProblems(
+L44: export function reachClaimProblems(
+
+FILE scripts/ci/z3-reach-matrix/classify.ts [source, 331 lines]
+L7: type Citation,
+L8: type FixedPath,
+L9: type JurisdictionScope,
+L10: type KeyRule,
+L11: type Label,
+L12: type PathSpec,
+L13: type ProgramScope,
+L25: export const LABEL_ORDER: readonly Label[] = [
+L33: export type Declaration = {
+L38: export type Pair = {
+L46: export type PairPath = {
+L53: export type MatrixEntry = Pair & {
+L60: export type Context = {
+L75: export function normaliseProgram(
+L92: export function lookupKey(
+L109: export function worstLabel(labels: readonly Label[]): Label | null {
+L115: function programInScope(
+L125: function jurisdictionInScope(
+L135: export function pathApplies(
+L148: function entryAt(path: PathSpec): string {
+L153: function lastHopAt(path: PathSpec): string {
+L157: function classifyFixed(path: FixedPath, pair: Pair): PairPath {
+L167: export function classifyPath(
+L196: label: 'no_formal_rules',
+L206: label: 'reaches_z3',
+L213: label: 'z3_named_substitute',
+L223: label: 'solver_path_no_rules',
+L229: export function classifyPair(
+L249: function pairKey(program: string, jurisdiction: string): string {
+L253: export function buildPairs(
+L263: type Mutable = {
+
+FILE scripts/ci/z3-reach-matrix/cli.ts [source, 112 lines]
+L33: function stripCommit(text: string, commit: string): string {
+L37: function main(): void {
+LIMIT L30: const COMMIT_PLACEHOLDER = '<source-commit>';
+LIMIT L34: return text.split(commit).join(COMMIT_PLACEHOLDER);
+LIMIT L77: const recordedCommit = recorded.sourceCommit ?? COMMIT_PLACEHOLDER;
+
+FILE scripts/ci/z3-reach-matrix/evidence.json [config, ? lines]
+
+
+FILE scripts/ci/z3-reach-matrix/evidence.ts [source, 439 lines]
+L13: export type Label =
+L20: export type Citation = {
+L35: export type KeyRule = 'snap_snapshot' | 'canonical_alias' | 'in_code_constants';
+L37: export type ProgramScope =
+L42: export type JurisdictionScope =
+L47: type PathBase = {
+L57: export type SolverPath = PathBase & {
+L64: export type FixedPath = PathBase & {
+L74: export type PathSpec = SolverPath | FixedPath;
+L76: export type FindingStatus =
+L79: export type Finding = {
+L88: export type Scan = {
+L96: export type SourceFiles = {
+L104: export type Evidence = {
+L125: type Json = unknown;
+L126: type Obj = Record<string, Json>;
+L143: class EvidenceError extends Error {}
+L145: function fail(where: string, message: string): never {
+L149: function object(value: Json, where: string): Obj {
+L157: function fields(
+L172: function text(value: Json, where: string): string {
+L179: function oneOf<T extends string>(
+L191: function list<T>(
+L200: function record<T>(
+L213: function citation(value: Json, where: string): Citation {
+L230: function programScope(value: Json, where: string): ProgramScope {
+L247: function jurisdictionScope(value: Json, where: string): JurisdictionScope {
+L272: function pathSpec(value: Json, where: string): PathSpec {
+L338: function scan(value: Json, where: string): Scan {
+L359: function finding(value: Json, where: string): Finding {
+L381: export function parseEvidence(value: Json): Evidence {
+L424: export function loadEvidence(
+L432: export const PATHS = EVIDENCE.paths;
+L433: export const RAC_RULES_WRITERS = EVIDENCE.racRulesWriters;
+L434: export const SCANS = EVIDENCE.scans;
+
+FILE scripts/ci/z3-reach-matrix/inventory.ts [source, 189 lines]
+L14: export const ROOT = resolve(import.meta.dirname, '../../..');
+L30: export type RegistryRecord = {
+L41: export function sourceLines(file: string): readonly string[] {
+L51: export function splitAt(at: string): {file: string; line: number} {
+L56: export function readProgramCodes(): Set<string> {
+L74: export function readRegistry(): RegistryRecord[] {
+L99: export function readEngineDeclarations(known: ReadonlySet<string>) {
+L123: export function makeRecordCitation(): (
+L167: export function trackedFiles(within: string): string[] {
+L179: export function runScan(scan: Scan): string[] {
+
+FILE scripts/ci/z3-reach-matrix/render.ts [source, 201 lines]
+L46: function table(
+L59: export function renderMarkdown(m: MatrixJson): string {
+L192: export function renderJson(m: MatrixJson): string {
+
+FILE scripts/ci/z3-reach-matrix/z3-reach-matrix.test.ts [test, 470 lines]
+L6: type Context,
+L7: type Pair,
+L18: type FixedPath,
+L19: type SolverPath,
+L39: function record(overrides: Partial<RegistryRecord>): RegistryRecord {
+L57: function context(
+L74: function pair(
+L109: label: 'bypass',
+L118: test('normaliseProgram strips jurisdiction prefix and suffix and keeps known codes', () => {
+L127: test('lookupKey mirrors the solver key rules', () => {
+L136: test('worstLabel orders bypass, substitute, solver without rules, no rules, reaches', () => {
+L160: test('pathApplies respects program and jurisdiction scope', () => {
+L183: test('solver path is reaches_z3 only when the key holds a z3 rule and a rac_rules writer is cited', () => {
+L206: test('strict hop rule: registry rules that reach rac_rules only via publish give z3_named_substitute', () => {
+L218: test('solver path without a cited solver.check() gives no_formal_rules', () => {
+L231: test('solver path never claims reaches_z3 for rules without z3Logic or without a citation', () => {
+L251: test('in-code constant rule source gives solver_path_no_rules', () => {
+L266: test('fixed path uses its label and the per-program deciding line', () => {
+L272: test('classifyPair takes the worst label and marks pathless pairs not wired', () => {
+L295: test('buildPairs merges registry, engine and route-only declarations and sorts', () => {
+L320: test('verifyCitation reports drifted, missing and absent lines', () => {
+L338: test('reachClaimProblems rejects reaches_z3 without solver, rule and writer evidence', () => {
+L346: label: 'reaches_z3' as const,
+L381: test('scanProblems enforces expected match counts', () => {
+L397: test('every hand-written citation still holds its token', () => {
+L409: test('every solver path ends at the z3-solver call and import', () => {
+L424: function evidenceJson(): Record<string, unknown> {
+L430: function rejects(
+L442: test('evidence schema accepts the checked-in file and rejects bad entries', () => {
+
+FILE scripts/migrationHistory.test.ts [test, 79 lines]
+L5: type AppliedMigrationRecord,
+L6: type SourceMigration,
+L15: function row(id: string, checksum: string): AppliedMigrationRecord {
+L19: test('accepts only exact ordered migration prefixes', () => {
+L29: test('rejects empty, unknown, or extra migration history', () => {
+L52: test('rejects gaps, reordered history, and non-SHA historical markers', () => {
+L71: test('rejects source checksum changes even when a row is a SHA-256 digest', () => {
+
+FILE scripts/migrationHistory.ts [source, 52 lines]
+L1: export interface SourceMigration {
+L6: export interface AppliedMigrationRecord {
+L15: export function validateAppliedMigrationPrefix(
+
+FILE scripts/operations/remove-product-public-schema.sql [source, 126 lines]
+
+
+FILE scripts/operations/remove-product-public-schema.test.py [test, 200 lines]
+L74: def psql(sql, database=None, extra_args=()):
+L84: def checked(sql, database=None):
+L91: class PublicSchemaRemovalProof(unittest.TestCase):
+L93: def setUpClass(cls):
+L99: def setUp(self):
+L110: def drop_owned_fixture(self):
+L118: def apply(self, oid=None, product="jawn_iee"):
+L127: def snapshot(self):
+L130: def test_mixed_extensions_types_arrays_data_owners_and_privileges_are_preserved(self):
+L154: def test_rerun_is_idempotent(self):
+L162: def test_wrong_physical_identity_is_rejected_without_changes(self):
+L169: def test_unreviewed_product_is_rejected_without_changes(self):
+L176: def test_public_relation_is_not_deleted(self):
+L185: def test_function_body_reference_requires_explicit_correction(self):
+
+FILE scripts/package.json [config, 20 lines]
+{"name": "@workspace/scripts", "scripts": {"typecheck": "tsc -p tsconfig.json --noEmit", "check:rac-coverage": "tsx source/check-rac-coverage.ts", "check:startup-boundaries": "tsx ../scripts/ci/check-startup-boundaries.ts", "check:product-seed-boundaries": "tsx ../scripts/ci/check-product-seed-boundaries.ts", "test:validation": "tsx --test ../scripts/ci/check-product-seed-boundaries.test.ts ../scripts/ci/validationScripts.test.ts ../scripts/source/postgres-with-pgvector.test.ts ../scripts/source/product-boundary-manifest-inventory.test.ts ../scripts/ci/z3-reach-matrix/z3-reach-matrix.test.ts ../scripts/ci/rule-source-crosswalk/rule-source-crosswalk.test.ts"}}
+
+FILE scripts/post-merge-setup.sh [source, 7 lines]
+
+
+FILE scripts/source/check-cross-product-contract-duplicates.mjs [source, 69 lines]
+L35: function walk(directory) {
+
+FILE scripts/source/check-gitbook-publication.mjs [source, 179 lines]
+L12: export function contentDirectories(yamlText) {
+L26: export function resolveDirectory(siteDir, directory) {
+L37: export function classify(directory, classes) {
+L50: function checkDirectory({
+L85: export function checkPublication({ classification, sites, exists }) {
+L119: function repoPath(root, relativePath) {
+L128: function main() {
+
+FILE scripts/source/check-gitbook-publication.test.mjs [test, 112 lines]
+L30: test('reads directory values and skips null', () => {
+L37: test('resolves from the site directory, or the repository root with a leading slash', () => {
+L47: test('a directory inherits the class of its nearest listed ancestor', () => {
+L58: test('passes when each site publishes only directories its audience may read', () => {
+L66: test('fails when the public site publishes internal content', () => {
+L78: test('fails when any site publishes restricted content, directly or by containing it', () => {
+L97: test('fails on missing directories and unlisted sites', () => {
+
+FILE scripts/source/check-portability.ts [source, 98 lines]
+L4: type PackageManifest = {
+L65: function readSourceFiles(directory: string): string[] {
+
+FILE scripts/source/check-product-boundary-manifests.ts [source, 179 lines]
+L5: type JsonObject = Record<string, unknown>;
+L7: function fail(message: string): never {
+L11: function object(value: unknown, path: string): JsonObject {
+L18: function string(value: unknown, path: string): string {
+L25: function boolean(value: unknown, path: string, expected: boolean): void {
+L29: function stringArray(value: unknown, path: string): string[] {
+L44: export function assertClientApplicationCommands(
+
+FILE scripts/source/check-rac-coverage.ts [source, 20 lines]
+
+
+FILE scripts/source/disposable-postgres-cleanup.ts [source, 53 lines]
+L12: export type DisposableCleanupOperation = {
+L17: export function cleanupDisposablePostgres(
+L31: export function errorMessage(error: unknown): string {
+L35: export function stopDisposablePostgresCluster(
+
+FILE scripts/source/disposable-postgres-cluster.ts [source, 299 lines]
+L15: export interface DisposablePostgresCluster {
+L30: export interface DisposablePostgresClusterOptions {
+L36: function findAvailablePort(): Promise<number> {
+L54: function signalProcessGroup(processId: number, signal: NodeJS.Signals): void {
+L67: function runCommand(
+L135: function databaseUrl(role: string, port: number, databaseName: string): string {
+L139: function stopPostgres(
+L171: export async function withDisposablePostgresCluster<T>(
+
+FILE scripts/source/postgres-with-pgvector.test.ts [test, 231 lines]
+L17: function fakeToolchain(): {
+L34: test('validatePostgresWithVectorBinDir resolves successfully with default share dir', () => {
+L53: test('validatePostgresWithVectorBinDir resolves successfully with configured share dir', () => {
+L75: test('resolves a complete PostgreSQL-with-pgvector toolchain', () => {
+L94: test('rejects a toolchain missing any required matching file', () => {
+L110: test('discovers the matching pg_config installation', () => {
+L141: test('composes PostgreSQL with pgvector when the local installation lacks it', () => {
+L179: test('does not accept a missing local vector extension when composition fails', () => {
+L217: test('rejects a missing vector control file even when another installation has one', () => {
+
+FILE scripts/source/postgres-with-pgvector.ts [source, 125 lines]
+L5: export type PostgresWithVectorToolchain = Readonly<{
+L13: export type ResolvePostgresWithVectorToolchainOptions = Readonly<{
+L23: function commandOutput(
+L35: export function validatePostgresWithVectorBinDir(
+L70: export function resolvePostgresWithVectorToolchain(
+
+FILE scripts/source/product-boundary-manifest-inventory.test.ts [test, 151 lines]
+L13: function createFakeRepository(): string {
+L20: test('readProductBoundaryManifestInventory rejects a missing artifacts directory', () => {
+L33: test('readProductBoundaryManifestInventory rejects an empty artifacts directory', () => {
+L45: test('readProductBoundaryManifestInventory rejects an invalid JSON manifest', () => {
+L61: test('readProductBoundaryManifestInventory rejects a manifest that is not an object', () => {
+L77: test('readProductBoundaryManifestInventory rejects a manifest without a productId', () => {
+L93: test('readProductBoundaryManifestInventory rejects a manifest with an empty productId', () => {
+L109: test('readProductBoundaryManifestInventory rejects duplicate productIds', () => {
+L128: test('readProductBoundaryManifestInventory correctly reads valid manifests', () => {
+
+FILE scripts/source/product-boundary-manifest-inventory.ts [source, 65 lines]
+L8: export type ProductBoundaryManifest = Record<string, unknown>;
+L10: export type ProductBoundaryManifestInventoryEntry = {
+L16: function fail(message: string): never {
+L20: function object(value: unknown, path: string): ProductBoundaryManifest {
+L27: export function readProductBoundaryManifestInventory(
+
+FILE scripts/source/rehearse-jawn-iee-tenant-rls.test.ts [test, 140 lines]
+L4: describe('assertJawnIeeTenantRlsProbe', () => {
+L10: it('runs the happy path and succeeds', () => {
+L47: it('throws an error if setting allocation fails', () => {
+L55: it('throws an error if a row is hidden from the same tenant context', () => {
+L70: it('throws an error if a row is exposed to an incorrect context', () => {
+L87: it('throws an error if a denied write succeeds', () => {
+L105: it('throws an error if a denied write fails with wrong error', () => {
+L125: it('includes both probe and cleanup errors if both fail', () => {
+LIMIT L48: const psql = vi.fn().mockReturnValue('1\n2\n3'); // Only 3 items
+
+FILE scripts/source/rehearse-jawn-iee-tenant-rls.ts [source, 317 lines]
+L3: type PsqlRunner = (
+L10: type ProbeOptions = {
+L16: type TenantProbe = {
+L30: function sqlText(value: string): string {
+L34: function runtimeStartupOptions(
+L49: function assertRlsDenial(
+L84: export function assertJawnIeeTenantRlsProbe({
+
+FILE scripts/tests/persistencePausedServer.test.mjs [test, 70 lines]
+L15: test(`Disconnected API: ${entrypoint}`, { timeout: 15_000 }, async (t) => {
+
+FILE scripts/tsconfig.json [config, ? lines]
+
+
+FILE scripts/workbook/extract_workbook.py [source, 257 lines]
+L28: def json_value(value: Any) -> Any:
+L41: def value_type(cell: Any) -> str | None:
+L58: def sheet_headers(ws: Any, limit: int = 10) -> list[dict[str, Any]]:
+L81: def workbook_digest(path: Path) -> str:
+L89: def iterate_cells(
+L166: def main() -> int:
+LIMIT L236: "Comments and hyperlinks are recorded when exposed by openpyxl, but may be unavailable in read_only mode.",

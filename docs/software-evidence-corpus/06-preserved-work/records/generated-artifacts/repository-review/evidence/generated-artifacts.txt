@@ -1,0 +1,19 @@
+FILE generated-artifacts/language-access-file-paths.csv [asset-or-data, ? lines]
+
+
+FILE generated-artifacts/z3-reach-matrix.json [config, ? lines]
+
+
+FILE generated-artifacts/z3-reach-matrix.md [documentation, 994 lines]
+L1: # Z3 reach matrix
+L9: ## Method
+L11: ### Data sources
+L20: ### Pair identity
+L24: ### Label rules
+L34: ### Not examined
+L46: ### Known limits
+L56: ## Summary by overall label
+L66: ## Summary by program
+L120: ## Paths and pairs affected
+L141: ## Top 10 bypass paths by pairs affected
+L154: ## Path catalogue

@@ -1,0 +1,974 @@
+FILE cases/INDEX.md [documentation, 148 lines]
+L1: # `cases/` — Case Management Directory
+L7: ## Subdirectories
+L19: ## `applications/`
+L37: ### `applications/screening/`
+L46: ## `determinations/`
+L78: ### `determinations/dto/`
+L84: ### `determinations/models/`
+L90: ### `determinations/schema/`
+L113: ## `households/`
+L125: ## `renewals/`
+L137: ## `hearings/`
+
+FILE cases/applications/applicationProgress.service.ts [source, 96 lines]
+L14: export type ApplicationProgress = typeof applicationProgress.$inferSelect;
+L16: class ApplicationProgressService {
+L96: export const applicationProgressService = new ApplicationProgressService();
+
+FILE cases/applications/applicationSubmission.service.ts [source, 795 lines]
+L42: function extractStateCode(address: unknown): string | null {
+L51: export type SubmittedCase = typeof cases.$inferSelect;
+L52: export type SubmittedHousehold = typeof households.$inferSelect;
+L54: export interface MemberInput {
+L72: export interface ApplicationResult {
+L78: async function createHouseholdWithMembers(
+L217: async function linkRecentDocuments(uploadedBy: string, caseId: number): Promise<void> {
+L231: async function linkIntelligentDocuments(
+L246: class ApplicationSubmissionService {
+L795: export const applicationSubmissionService = new ApplicationSubmissionService();
+LIMIT L146: // NOT NULL column — fall back to sentinel placeholder when DOB not provided at intake.
+LIMIT L151: // Empty-string sentinel ('') when DOB unavailable — NOT NULL column (task #5232).
+LIMIT L184: // NOT NULL column — fall back to sentinel placeholder when DOB not provided at intake.
+LIMIT L189: // Empty-string sentinel ('') when DOB unavailable — NOT NULL column (task #5232).
+
+FILE cases/applications/autoPopulate.service.ts [source, 1199 lines]
+L28: export interface AutoFillPayload {
+L33: export interface ExParteResult {
+L39: export interface PopulatedField {
+L58: export interface PopulatedSection {
+L68: export interface AutoPopulateResult {
+L83: export interface FieldConfirmation {
+L557: class AutoPopulateService {
+L1199: export const autoPopulateService = new AutoPopulateService();
+
+FILE cases/applications/benefitsCrossEnrollment.service.ts [source, 905 lines]
+L57: interface StateEnergyConfig {
+L123: function getStateEnergyConfig(stateCode: string): StateEnergyConfig {
+L131: export interface HouseholdScreeningData {
+L159: export interface TaxFilingData {
+L180: export interface CrossEnrollmentScreeningResult {
+L193: export interface CrossEnrollmentAnalysis {
+L212: function getFPL(householdSize: number): number {
+L232: export interface EitcScreenInput {
+L245: export interface EitcScreenResult {
+L274: export function eitcScreen(input: EitcScreenInput): EitcScreenResult {
+L324: export async function resolveSnapBbcePercent(stateCode: string | undefined): Promise<number> {
+L340: class BenefitsCrossEnrollmentService {
+L905: export const benefitsCrossEnrollmentService = new BenefitsCrossEnrollmentService();
+LIMIT L335: // DB unavailable — fall back to federal floor (7 CFR 273.9)
+
+FILE cases/applications/crossEnrollment.repository.ts [source, 54 lines]
+L5: type CrossEnrollmentOpportunity,
+L6: type InsertCrossEnrollmentOpportunity,
+L7: type CrossEnrollmentAuditEvent,
+L8: type InsertCrossEnrollmentAuditEvent,
+L12: export async function createCrossEnrollmentOpportunity(
+L19: export async function getCrossEnrollmentOpportunities(filters: {
+L37: export async function updateCrossEnrollmentOpportunity(
+L49: export async function createCrossEnrollmentAuditEvent(
+
+FILE cases/applications/crossEnrollmentTrigger.service.ts [source, 1024 lines]
+L47: type InsertCrossEnrollmentTrigger,
+L52: type MAGIHouseholdMember,
+L56: type MAGIResult,
+L57: type MAGIIncomeComponents,
+L65: type Z3SolverSvc = typeof Z3SolverServiceInstance;
+L84: export interface ChipEligibilityResult {
+L92: export interface MarketplaceEligibilityResult {
+L98: export type TriggerStatus =
+L105: export interface CrossEnrollmentTriggerResult {
+L136: export function assessChipEligibility(
+L178: export function assessMarketplaceEligibility(magiResult: MAGIResult): MarketplaceEligibilityResult {
+L199: export type HouseholdMemberRow = {
+L217: function toAnnualCents(incomeAmount: number | null, frequency: string | null): number {
+L259: export function dbMembersToMagi(dbRows: HouseholdMemberRow[]): {
+L307: function deriveTriggerStatus(
+L319: class CrossEnrollmentTriggerService {
+L616: export const crossEnrollmentTriggerService = new CrossEnrollmentTriggerService();
+L623: export const triggerCrossEnrollmentEvaluation =
+L632: export const getTriggerRecordsForCase = crossEnrollmentTriggerService.getTriggerRecordsForCase.bind(
+L642: interface CrossEnrollmentRoutingFacts {
+L671: function buildCrossEnrollmentAssertions(
+L741: async function verifyCrossEnrollmentRouting(
+L796: interface ChipBoundaryFacts {
+L813: async function verifyChipBoundary(
+L874: interface MarketplaceBoundaryFacts {
+L890: async function verifyMarketplaceBoundary(
+L964: export async function triggerSEBTScreen(
+LIMIT L336: *  11. INSERT cross_enrollment_triggers row (fail-closed — throws on DB error)
+LIMIT L342: *   household aggregate is unavailable, and for household composition only.
+LIMIT L346: * No FSM transitions. Read-only on cases table. Fail-closed throughout.
+LIMIT L410: // ── Step 4: Fail-closed on missing composition data ───────────────────
+
+FILE cases/applications/navigator.service.ts [source, 192 lines]
+L4: export async function getOrgClients(orgId: number) {
+L21: export async function getOrgStats(orgId: number) {
+L42: export async function getNavigatorGoals(navigatorId: number) {
+L53: export async function createNavigatorGoal(data: {
+L69: export async function getNavigatorPeers(periodType: string) {
+L89: export async function getNavigatorKpis(navigatorId: number, periodType: string) {
+L112: export async function getNavigatorSessions(userId: string | undefined) {
+L125: export async function getNavigatorExports(userId: string | undefined) {
+L137: export async function createCaseOnBehalfOf(data: {
+L162: export async function getCaseForOrg(caseId: number) {
+L167: export async function createDocumentForCase(data: {
+L186: export async function getOrgById(orgId: number) {
+
+FILE cases/applications/navigatorContext.service.ts [source, 664 lines]
+L58: function getHealthExchange(stateCode: string): string {
+L62: function getDisabilityRightsOrg(stateCode: string): string {
+L66: function getFoodBank(stateCode: string): string {
+L70: function getEnergyEligibility(stateCode: string): string {
+L74: function getVitaResource(stateCode: string): string {
+L78: export interface NavigatorCapability {
+L89: export interface ClientNeed {
+L99: export interface ResourceReferral {
+L109: export interface NavigatorContext {
+L122: export interface NavigatorMetrics {
+L243: function buildClientNeeds(stateCode: string): ClientNeed[] {
+L248: description: 'Client is experiencing difficulty affording adequate food for their household.',
+L261: description: 'Client is facing utility disconnection or cannot afford heating/cooling costs.',
+L278: description: 'Client needs health insurance coverage for themselves or family members.',
+L291: description: 'Family with children needs temporary cash assistance to meet basic needs.',
+L304: description: 'Client needs help filing taxes and claiming refundable credits.',
+L331: description: 'Client has a disability that prevents substantial gainful activity.',
+L365: class NavigatorContextService {
+L664: export const navigatorContextService = new NavigatorContextService();
+
+FILE cases/applications/proApplicantGate.service.ts [source, 624 lines]
+L9: type LegacyAppealCitation,
+L24: export const PROGRAM_APPEAL_CITATIONS: Record<string, LegacyAppealCitation> = Object.fromEntries(
+L28: export const SELF_ATTESTATION_RULES: Record<
+L102: export interface CollateralContactRecord {
+L115: export interface SelfAttestationRecord {
+L127: export interface OverrideRequest {
+L147: export interface OverrideReview {
+L155: export interface DenialPreventionChecklist {
+L167: export interface TimelinessAlert {
+L179: export interface ExpeditedScreeningResult {
+L187: export class ProApplicantGateService {
+L624: export const proApplicantGateService = new ProApplicantGateService();
+
+FILE cases/applications/screener.service.ts [source, 143 lines]
+L6: export async function getScreenerSession(sessionId: string) {
+L15: export async function createScreenerSession(data: {
+L31: export interface NavigatorClaimFields {
+L37: export async function claimScreenerSession(
+L116: export async function persistVitaEligibility(userId: string, vitaEligible: boolean): Promise<void> {
+L131: export async function getUserVitaStatus(userId: string): Promise<boolean | null> {
+
+FILE cases/applications/screening/immigrationScreener.service.ts [source, 608 lines]
+L6: export interface ParsedSaveResponse {
+L13: export interface SecondaryVerificationResult {
+L18: interface ImmigrationStatus {
+L37: interface QualifiedAlienResult {
+L290: class ImmigrationScreenerService {
+L608: export const immigrationScreenerService = new ImmigrationScreenerService();
+LIMIT L467: *   NOT_AUTHORIZED                   → isEligible: false (fail-closed)
+LIMIT L469: *   Unknown codes                    → isEligible: false (fail-closed)
+LIMIT L510: logger.warn('[ImmigrationScreener] Unknown SAVE response code — fail-closed', { rawCode });
+LIMIT L529: // ONT-T002: This placeholder pattern is compliant with the NOT NULL
+
+FILE cases/applications/screening/wageVerification.service.ts [source, 175 lines]
+L24: export interface NdnhWageRecord {
+L31: export interface ReconciliationResult {
+L45: class WageVerificationService {
+L175: export const wageVerificationService = new WageVerificationService();
+LIMIT L93: // ONT-T002: This placeholder pattern is compliant with the NOT NULL
+LIMIT L113: humanReviewNotes: 'Placeholder created for NDNH wage variance HITL review',
+
+FILE cases/applications/wizardFlowConfig.service.ts [source, 211 lines]
+L4: export interface FlowStep {
+L19: export interface FlowGraph {
+L23: export interface SubflowConfig {
+L31: export interface ResolvedStep {
+L39: class WizardFlowConfigService {
+L211: export const wizardFlowConfigService = new WizardFlowConfigService();
+
+FILE cases/determinations/acaReferralSweep.service.ts [source, 637 lines]
+L48: export interface ConsentExpirySweepResult {
+L54: export interface TransferFailedRetryResult {
+L79: export async function runConsentExpirySweep(
+L222: export async function runTransferFailedRetrySweep(
+L445: export interface AtPendingSweepResult {
+L471: export async function runAtPendingTransmissionSweep(batchSize = 50): Promise<AtPendingSweepResult> {
+L617: async function _expireReferral(
+
+FILE cases/determinations/adminBurdenReduction.service.ts [source, 1465 lines]
+L9: interface BurdenComponentRow {
+L22: interface BurdenAssessmentRow {
+L43: interface EquityMetricRow {
+L61: interface DocRequirementRow {
+L76: interface StaffFeedbackRow {
+L94: interface UncertaintyFactorRow {
+L107: interface InitiativeRow {
+L123: interface ConfigRow {
+L128: interface SummaryStatsRow {
+L135: interface GroupCountRow {
+L140: interface DocSimplificationRow {
+L145: interface StaffCourtesyStatsRow {
+L153: interface BurdenComponent {
+L166: interface BurdenAssessment {
+L187: interface EquityMetric {
+L205: interface DocumentRequirement {
+L220: interface StaffFeedback {
+L238: interface UncertaintyFactor {
+L251: interface BurdenInitiative {
+L266: interface BurdenSummary {
+L279: class AdminBurdenReductionService {
+L952: type StepRow = {
+L1119: type ChurnRow = { program: string; churn_count: number; approved_count: number };
+L1465: export const adminBurdenReductionService = new AdminBurdenReductionService();
+
+FILE cases/determinations/aiOrchestrator.service.ts [source, 1257 lines]
+L9: type ICachingTextProvider,
+L10: type ITextProvider,
+L22: function toSupportedMimeType(
+L75: export interface GenerateTextOptions {
+L88: export interface AnalyzeImageOptions {
+L96: export interface ExecuteCodeOptions {
+L103: export interface CodeExecutionResult {
+L109: export interface MetricsReport {
+L131: export interface ChatMessage {
+L136: export interface ABoxFact {
+L173: function isValidPredicateValue(predicate: string, value: string): boolean {
+L188: export interface CreateCacheOptions {
+L196: interface QueuedRequest {
+L221: class AIOrchestrator {
+L1257: export const aiOrchestrator = AIOrchestrator.getInstance();
+LIMIT L422: errMsg.includes('503') || // Service unavailable
+
+FILE cases/determinations/appointment.service.ts [source, 41 lines]
+L6: export async function getAppointments(userId: string, role: string) {
+L23: export async function createAppointment(data: typeof appointments.$inferInsert) {
+L28: export async function cancelAppointment(id: string, userId: string, reason?: string) {
+
+FILE cases/determinations/assertHumanReviewer.ts [source, 49 lines]
+L24: export class InvalidReviewerError extends Error {
+L45: export function assertHumanReviewer(reviewedBy: string): void {
+LIMIT L7: * `'SYSTEM_RPA'`, the empty string `''`, or any non-UUID placeholder are
+
+FILE cases/determinations/callCenter.service.ts [source, 76 lines]
+L7: export async function getCallsCountToday(today: Date) {
+L15: export async function getRepCallsToday(repId: string, today: Date) {
+L34: export async function getRepCallLogs(repId: string, startDate: Date) {
+L42: export async function lookupCaseForCallCenter(q: string) {
+L65: export async function insertCallLog(data: typeof callLogs.$inferInsert) {
+L70: export async function getActiveCallScripts() {
+
+FILE cases/determinations/case.repository.ts [source, 22 lines]
+L5: type CaseActivityEvent,
+L6: type InsertCaseActivityEvent,
+L10: export async function createCaseActivityEvent(
+L17: export async function getCaseActivityEvents(navigatorId: string): Promise<CaseActivityEvent[]> {
+
+FILE cases/determinations/caseAssertion.service.ts [source, 1075 lines]
+L41: export type AssertionType = 'fact' | 'claim' | 'explanation_derived';
+L42: export type ExtractionMethod =
+L55: interface CaseFactInput {
+L66: interface HouseholdData {
+L131: function alignPredicateToConcept(predicateName: string): string {
+L155: class CaseAssertionService {
+L1075: export const caseAssertionService = new CaseAssertionService();
+LIMIT L251: // Uses DB-backed SUA/BBCE/FPL values with 10-min cache + federal fail-closed fallback.
+
+FILE cases/determinations/caseData.service.ts [source, 489 lines]
+L31: export type Case = typeof cases.$inferSelect;
+L32: export type Document = typeof documents.$inferSelect;
+L33: export type EligibilityDetermination = typeof eligibilityDeterminations.$inferSelect;
+L35: class CaseDataService {
+L489: export const caseDataService = new CaseDataService();
+
+FILE cases/determinations/caseDelegations.service.ts [source, 183 lines]
+L10: export async function getDelegationsForUser(userId: string) {
+L25: export async function getPendingDelegationsForUser(userId: string, tenantId: string | null) {
+L42: export async function getDelegationsByCaseId(caseId: number) {
+L50: export async function getCaseForDelegation(caseId: number) {
+L55: export async function createDelegationRecord(data: {
+L75: export async function updateCaseAssignee(caseId: number, assignedCaseworkerId: string) {
+L82: export async function getDelegationById(id: number) {
+L87: export type DelegationRecordUpdate = {
+L97: export async function updateDelegationRecord(id: number, updateData: DelegationRecordUpdate) {
+L108: export async function getDelegationAuditHistory() {
+L127: export async function getEligibleDelegateUsers() {
+L142: async function _insertDelegationAuditLog(params: {
+
+FILE cases/determinations/caseEventTracking.service.ts [source, 212 lines]
+L4: export type CaseEventType =
+L38: export interface CaseEventInput {
+L52: class CaseEventTrackingService {
+L212: export const caseEventTrackingService = new CaseEventTrackingService();
+
+FILE cases/determinations/caseNotes.service.ts [source, 54 lines]
+L14: export interface CaseNoteInsert {
+L25: class CaseNotesService {
+L54: export const caseNotesService = new CaseNotesService();
+
+FILE cases/determinations/caseOwnership.service.ts [source, 243 lines]
+L7: export interface CaseOwnershipResult {
+L15: export interface ClientCaseInfo {
+L23: export interface StaffCaseAccessResult {
+L29: class CaseOwnershipService {
+L243: export const caseOwnershipService = new CaseOwnershipService();
+
+FILE cases/determinations/changeReport.service.ts [source, 719 lines]
+L43: type HouseholdMember,
+L47: type ChangeReport,
+L48: type InsertChangeReport,
+L49: type ChangeType,
+L53: type CaseStatus,
+L57: type MAGIHouseholdMember,
+L61: type MAGIIncomeComponents,
+L88: async function transitionCase(
+L135: export interface HouseholdMemberSnapshot extends MAGIHouseholdMember {
+L172: export interface HouseholdSnapshot {
+L187: function toAnnualCents(incomeAmount: number | null, frequency: string | null): number {
+L206: function dbMemberToSnapshot(m: HouseholdMember): HouseholdMemberSnapshot {
+L246: function defaultMemberSnapshot(caseId: number): HouseholdMemberSnapshot {
+L289: function buildPostSnapshot(
+L351: export interface SubmitChangeReportParams {
+L359: export interface SubmitChangeReportResult {
+L367: export interface ProcessChangeReportResult {
+L376: export interface OverdueChangeReport {
+L387: class ChangeReportService {
+L718: export const changeReportService = new ChangeReportService();
+LIMIT L9: * FAIL-CLOSED MANDATE:
+LIMIT L281: *   - action='added': inserts a placeholder member, increments householdSize.
+LIMIT L322: // Append a placeholder for the new member (actual fields unknown until further intake)
+LIMIT L483: * FAIL-CLOSED: Any exception leaves the case in `change_reported`, sets
+
+FILE cases/determinations/claimEstablishment.service.ts [source, 695 lines]
+L38: type OverpaymentClaim,
+L39: type InsertOverpaymentClaim,
+L40: type ClaimCategory,
+L53: export const MINIMUM_MONTHLY_REPAYMENT_CENTS = 1000;
+L59: export const EARNED_INCOME_DEDUCTION_RATE_PCT = 20;
+L63: export interface ButForDeductionParams {
+L69: export interface ButForResult {
+L96: export function computeButForBenefitFromParams(
+L197: export async function computeButForBenefit(
+L317: export interface EstablishClaimParams {
+L345: export async function establishClaim(params: EstablishClaimParams): Promise<OverpaymentClaim> {
+L464: export async function generateDemandLetter(
+L496: description: 'Pay the full amount by the due date.',
+L501: description: 'Monthly installment plan (minimum $10/month per 7 CFR § 273.18(e)(3)).',
+L507: description: 'You have the right to request a fair hearing within 90 days of this notice.',
+L513: description: 'Contact your local SNAP office to discuss repayment options.',
+L559: export async function createRepaymentPlan(
+L633: export async function flagForIPVReferral(
+L679: export async function getClaimsByCase(caseId: number): Promise<OverpaymentClaim[]> {
+L687: export const claimEstablishmentService = {
+LIMIT L203: // ── Fetch standard deduction (household-size-aware, fail-closed) ─────────
+LIMIT L208: //   3. FAIL CLOSED: POLICY_DATA_MISSING — no hardcoded fallback.
+LIMIT L251: // FAIL CLOSED: no authoritative policy row for this period.
+LIMIT L266: // ── Fetch shelter cap (fail-closed) ──────────────────────────────────────
+
+FILE cases/determinations/communityPartnerCertification.service.ts [source, 912 lines]
+L9: interface PartnerOrgRow {
+L37: interface SubmissionRow {
+L69: interface CountRow {
+L73: interface _IdRow {
+L77: interface TrackingRow {
+L82: interface RecentSubmissionRow {
+L86: class CommunityPartnerCertificationService {
+L912: export const communityPartnerCertificationService = new CommunityPartnerCertificationService();
+
+FILE cases/determinations/conformalPrediction.service.ts [source, 561 lines]
+L37: export const CONFORMAL_ALPHA_MAX = 0.1;
+L40: export const CONFORMAL_ALPHA_MIN = 0.001;
+L43: export const CONFORMAL_ALPHA_DEFAULTS: Record<string, number> = {
+L50: export const CONFORMAL_MIN_CALIBRATION_SIZE = 10;
+L53: export const CONFORMAL_OPTION_PREFIX = 'RPA_CONFORMAL_ALPHA_';
+L56: export const CONFORMAL_ENABLED_OPTION_CODE = 'RPA_CONFORMAL_PREDICTION_ENABLED';
+L59: type VerificationLabel = 'VERIFIED' | 'NOT_VERIFIED';
+L61: export interface ConformalCalibrationData {
+L68: export interface ConformalPredictionSet {
+L82: export interface ConformalGateResult {
+L104: export function computeIcpPValue(
+L127: export function computeConformalPredictionSet(
+L169: export async function loadCalibrationData(
+L219: export async function loadAlphaConfig(
+L266: export async function isConformalPredictionEnabled(): Promise<boolean> {
+L301: export async function evaluateConformalGate(
+L483: export async function computeEmpiricalCoverage(
+
+FILE cases/determinations/dto/caseManagement.dto.ts [source, 308 lines]
+L22: export const CaseCreateInputSchema = z.object({
+L29: export type CaseCreateInput = z.infer<typeof CaseCreateInputSchema>;
+L31: export const CaseStatusUpdateInputSchema = z.object({
+L38: export type CaseStatusUpdateInput = z.infer<typeof CaseStatusUpdateInputSchema>;
+L40: export const CaseApplicationDataUpdateInputSchema = z.object({
+L43: export type CaseApplicationDataUpdateInput = z.infer<typeof CaseApplicationDataUpdateInputSchema>;
+L45: export const FvoWaiverUpdateInputSchema = z.object({
+L49: export type FvoWaiverUpdateInput = z.infer<typeof FvoWaiverUpdateInputSchema>;
+L55: export const DelegationUpdateInputSchema = z.object({
+L67: export type DelegationUpdateInput = z.infer<typeof DelegationUpdateInputSchema>;
+L73: export const HouseholdScenarioCreateInputSchema = z.object({
+L82: export type HouseholdScenarioCreateInput = z.infer<typeof HouseholdScenarioCreateInputSchema>;
+L84: export const HouseholdScenarioUpdateInputSchema = z.object({
+L96: export type HouseholdScenarioUpdateInput = z.infer<typeof HouseholdScenarioUpdateInputSchema>;
+L102: export const AbawdVerificationUpdateInputSchema = z.object({
+L115: export type AbawdVerificationUpdateInput = z.infer<typeof AbawdVerificationUpdateInputSchema>;
+L121: export const EligibilityDeterminationCreateInputSchema = z.object({
+L134: export type EligibilityDeterminationCreateInput = z.infer<
+L138: export const EligibilityHumanReviewUpdateInputSchema = z.object({
+L148: export type EligibilityHumanReviewUpdateInput = z.infer<
+L156: export const CaseNoteCreateInputSchema = z.object({
+L166: export type CaseNoteCreateInput = z.infer<typeof CaseNoteCreateInputSchema>;
+L172: export const ChangeReportCreateInputSchema = z.object({
+L183: export type ChangeReportCreateInput = z.infer<typeof ChangeReportCreateInputSchema>;
+L189: export const FairHearingRequestInputSchema = z.object({
+L202: export type FairHearingRequestInput = z.infer<typeof FairHearingRequestInputSchema>;
+L204: export const HearingStatusUpdateInputSchema = z.object({
+L215: export type HearingStatusUpdateInput = z.infer<typeof HearingStatusUpdateInputSchema>;
+L221: export const ApplicationProgressUpsertInputSchema = z.object({
+L233: export type ApplicationProgressUpsertInput = z.infer<typeof ApplicationProgressUpsertInputSchema>;
+L239: export const CrossEnrollmentOpportunityUpdateInputSchema = z.object({
+L253: export type CrossEnrollmentOpportunityUpdateInput = z.infer<
+L261: export const CaseAssigneeUpdateInputSchema = z.object({
+L270: export type CaseAssigneeUpdateInput = z.infer<typeof CaseAssigneeUpdateInputSchema>;
+L276: export const WorkRequirementUpdateInputSchema = z.object({
+
+FILE cases/determinations/ebtTheftClaim.service.ts [source, 742 lines]
+L29: type EbtTheftClaim,
+L46: function isFederalHoliday(d: Date): boolean {
+L75: export function addBusinessDays(start: Date, days: number): Date {
+L92: export function businessDaysRemaining(deadline: Date): number {
+L122: export interface FileClaimInput {
+L134: export interface ApproveClaimInput {
+L141: export interface DenyClaimInput {
+L148: export interface ClaimDashboardRow extends EbtTheftClaim {
+L155: export class EbtClaimNotFoundError extends Error {
+L162: export class EbtClaimAlreadyResolvedError extends Error {
+L184: export async function fileClaim(input: FileClaimInput): Promise<EbtTheftClaim> {
+L297: export async function approveClaim(input: ApproveClaimInput): Promise<EbtTheftClaim> {
+L403: export async function denyClaim(input: DenyClaimInput): Promise<EbtTheftClaim> {
+L482: export async function markReplaced(
+L597: export async function getOpenClaimsForDashboard(
+L632: export async function getCaseTheftClaims(caseId: number): Promise<EbtTheftClaim[]> {
+L649: export async function runEbtTheftDeadlineSweep(): Promise<{
+
+FILE cases/determinations/gatedWorkflow.service.ts [source, 1397 lines]
+L8: type AutoPopulateResult,
+L9: type PopulatedField,
+L16: export interface GateDefinition {
+L27: export interface GateStatus {
+L42: export type SupportedProgram =
+L56: export interface GatedWorkflowState {
+L74: export interface GateTransitionRecord {
+L97: description: 'Verify case was properly selected for QC review per FNS sampling requirements',
+L111: description: 'Verify all household members, relationships, and eligibility status',
+L125: description: 'Verify identity documentation for all household members',
+L139: description: 'Verify all earned and unearned income sources',
+L154: description: 'Verify all claimed deductions and expenses',
+L169: description: 'Verify eligibility determination and benefit calculation',
+L184: description: 'Document any errors found and their impact',
+L198: description: 'Final QC determination and certification',
+L215: description: "Review complete case summary and worker's actions",
+L229: description: "Review all verification documents and worker's verification actions",
+L243: description: 'Verify compliance with federal and state regulations',
+L257: description: 'Review risk indicators and system flags',
+L271: description: 'Make final certification decision',
+L284: description: 'Review case assignment and initial information',
+L294: description: 'Review all submitted documents and AI-extracted data',
+L308: description: 'Verify all case data against documents',
+L318: description: 'Run eligibility determination',
+L332: description: 'Add case notes and submit for approval',
+L349: description: 'Verify all household members and relationships',
+L359: description: 'Verify all income sources',
+L369: description: 'Review supporting documentation',
+L379: description: 'Supervisor reviews and approves determination',
+L387: class GatedWorkflowService {
+L1397: export const gatedWorkflowService = new GatedWorkflowService();
+LIMIT L873: // T004 Fix B — Fail-closed on Z3 error (#244): return satisfied=false, never satisfied=true
+
+FILE cases/determinations/hitlReview.service.ts [source, 536 lines]
+L19: export type HitlReviewItem = typeof hitlReviewQueue.$inferSelect;
+L24: class HitlReviewService {
+L536: export const hitlReviewService = new HitlReviewService();
+
+FILE cases/determinations/incomeVerification.service.ts [source, 300 lines]
+L41: export interface ConsentContext {
+L48: export type VerificationReason =
+L57: export interface IncomeVerificationResult {
+L78: export interface STPEligibilityResult {
+L105: export function evaluateSTPEligibility(
+L130: class IncomeVerificationService {
+L300: export const incomeVerificationService = new IncomeVerificationService();
+LIMIT L17: * FAIL-CLOSED PATHS (all route to HITL):
+LIMIT L18: *   - Circuit breaker open         → reason: 'adapter_unavailable'
+LIMIT L51: | 'adapter_unavailable'
+LIMIT L172: reason: isCircuitOpen ? 'adapter_unavailable' : 'adapter_error',
+
+FILE cases/determinations/jurisdictionRouting.service.ts [source, 126 lines]
+L7: type JurisdictionCode,
+L10: export interface RoutingResult {
+L21: class JurisdictionRoutingService {
+L126: export const jurisdictionRoutingService = new JurisdictionRoutingService();
+
+FILE cases/determinations/models/CaseLifecycleModel.ts [source, 564 lines]
+L25: export type CaseStatus =
+L48: export interface TransitionContext {
+L81: export interface AuditPayload {
+L90: export type DomainEvent =
+L261: interface TransitionResult {
+L267: export class InvalidCaseTransitionError extends Error {
+L394: function buildDomainEvent(
+L450: function buildAuditFact(
+L479: export function requestTransition(
+
+FILE cases/determinations/programCaseConfig.ts [source, 17 lines]
+
+
+FILE cases/determinations/rpaNoTouch.service.ts [source, 936 lines]
+L61: export const RPA_JURISDICTION_THRESHOLD_FLOORS = {
+L72: function clampThreshold(key: string, raw: number, stateCode: string): number {
+L108: interface ThresholdResolutionResult {
+L115: async function getNoTouchThresholds(stateCode: string): Promise<ThresholdResolutionResult> {
+L218: export interface NoTouchEligibilityResult {
+L278: export interface AutoProcessingStats {
+L286: class RpaNoTouchService {
+L936: export const rpaNoTouchService = new RpaNoTouchService();
+LIMIT L212: `DATABASE_UNAVAILABLE: RPA threshold DB lookup failed for stateCode=${stateCode} — manualReviewRequired. ` +
+LIMIT L665: : 'unavailable_z3_not_run',
+
+FILE cases/determinations/schema/acaMarketplaceReferral.schema.ts [source, 135 lines]
+L56: export const acaMarketplaceReferrals = pgTable(
+
+FILE cases/determinations/schema/callCenter.schema.ts [source, 218 lines]
+L36: export const callLogs = pgTable(
+L90: export type CallLog = typeof callLogs.$inferSelect;
+L91: export type InsertCallLog = typeof callLogs.$inferInsert;
+L97: export const insertCallLogSchema = createInsertSchema(callLogs, {
+L107: export const selectCallLogSchema = createSelectSchema(callLogs);
+L115: export const callScripts = pgTable(
+L153: export type CallScript = typeof callScripts.$inferSelect;
+L154: export type InsertCallScript = typeof callScripts.$inferInsert;
+L156: export const insertCallScriptSchema = createInsertSchema(callScripts, {
+L162: export const selectCallScriptSchema = createSelectSchema(callScripts);
+L173: export const callCenterMetricsDaily = pgTable(
+L217: export type CallCenterMetricsDaily = typeof callCenterMetricsDaily.$inferSelect;
+L218: export type InsertCallCenterMetricsDaily = typeof callCenterMetricsDaily.$inferInsert;
+
+FILE cases/determinations/schema/caseloadTwin.schema.ts [source, 232 lines]
+L39: export const twinRunStatusEnum = pgEnum('twin_run_status_enum', [
+L46: export const twinRunModeEnum = pgEnum('twin_run_mode_enum', ['replay', 'chaos', 'load']);
+L64: export const caseloadTwinSnapshots = pgTable(
+L103: export const caseloadTwinRuns = pgTable(
+L176: export const caseloadTwinResults = pgTable(
+L218: export type CaseloadTwinSnapshot = typeof caseloadTwinSnapshots.$inferSelect;
+L219: export type InsertCaseloadTwinSnapshot = typeof caseloadTwinSnapshots.$inferInsert;
+L220: export type CaseloadTwinRun = typeof caseloadTwinRuns.$inferSelect;
+L221: export type InsertCaseloadTwinRun = typeof caseloadTwinRuns.$inferInsert;
+L222: export type CaseloadTwinResult = typeof caseloadTwinResults.$inferSelect;
+L223: export type InsertCaseloadTwinResult = typeof caseloadTwinResults.$inferInsert;
+L224: export type TwinRunStatus = (typeof twinRunStatusEnum.enumValues)[number];
+L225: export type TwinRunMode = (typeof twinRunModeEnum.enumValues)[number];
+L227: export const insertCaseloadTwinRunSchema = createInsertSchema(caseloadTwinRuns);
+L228: export const selectCaseloadTwinRunSchema = createSelectSchema(caseloadTwinRuns);
+L229: export const insertCaseloadTwinResultSchema = createInsertSchema(caseloadTwinResults);
+L230: export const selectCaseloadTwinResultSchema = createSelectSchema(caseloadTwinResults);
+L231: export const insertCaseloadTwinSnapshotSchema = createInsertSchema(caseloadTwinSnapshots);
+L232: export const selectCaseloadTwinSnapshotSchema = createSelectSchema(caseloadTwinSnapshots);
+LIMIT L5: * Tables for infrastructure simulation runs: snapshot generation,
+LIMIT L9: * Distinct from the policy microsimulation tables (policySimulations):
+LIMIT L14: *   1. caseload_twin_snapshots  — named, isolated synthetic-household datasets
+LIMIT L18: *   2. caseload_twin_runs — one row per simulation run, linked optionally to a
+
+FILE cases/determinations/schema/changeReport.schema.ts [source, 93 lines]
+L25: export const changeTypeEnum = pgEnum('change_type_enum', [
+L33: export const changeReportStatusEnum = pgEnum('change_report_status_enum', [
+L39: export const changeReports = pgTable(
+L87: export type ChangeReport = typeof changeReports.$inferSelect;
+L88: export type InsertChangeReport = typeof changeReports.$inferInsert;
+L89: export type ChangeType = (typeof changeTypeEnum.enumValues)[number];
+L90: export type ChangeReportStatus = (typeof changeReportStatusEnum.enumValues)[number];
+L92: export const insertChangeReportSchema = createInsertSchema(changeReports);
+L93: export const selectChangeReportSchema = createSelectSchema(changeReports);
+
+FILE cases/determinations/schema/claimEstablishment.schema.ts [source, 151 lines]
+L36: export const claimCategoryEnum = pgEnum('claim_category_enum', [
+L52: export const claimStatusEnum = pgEnum('claim_status_enum', [
+L62: export const overpaymentClaims = pgTable(
+L145: export type OverpaymentClaim = typeof overpaymentClaims.$inferSelect;
+L146: export type InsertOverpaymentClaim = typeof overpaymentClaims.$inferInsert;
+L147: export type ClaimCategory = (typeof claimCategoryEnum.enumValues)[number];
+L148: export type ClaimStatus = (typeof claimStatusEnum.enumValues)[number];
+L150: export const insertOverpaymentClaimSchema = createInsertSchema(overpaymentClaims);
+L151: export const selectOverpaymentClaimSchema = createSelectSchema(overpaymentClaims);
+
+FILE cases/determinations/schema/crossEnrollmentTrigger.schema.ts [source, 151 lines]
+L45: export const crossEnrollmentTriggers = pgTable(
+L106: export type CrossEnrollmentTrigger = typeof crossEnrollmentTriggers.$inferSelect;
+L107: export type InsertCrossEnrollmentTrigger = typeof crossEnrollmentTriggers.$inferInsert;
+L116: export const crossEnrollmentOutcomes = pgTable(
+L150: export type CrossEnrollmentOutcome = typeof crossEnrollmentOutcomes.$inferSelect;
+L151: export type InsertCrossEnrollmentOutcome = typeof crossEnrollmentOutcomes.$inferInsert;
+
+FILE cases/determinations/schema/eligibility.schema.ts [source, 1308 lines]
+L33: export const clientCasesTable = pgTable(
+L77: export const cases = pgTable(
+L155: export const eligibilityDeterminations = pgTable(
+L205: export const caseDelegations = pgTable(
+L243: export const caseNotes = pgTable(
+L272: export const verificationRecords = pgTable(
+L302: export type ClientCase = typeof cases.$inferSelect;
+L304: export type InsertClientCase = typeof cases.$inferInsert;
+L306: export const householdsRelations = relations(households, ({ one, many }) => ({
+L316: export const casesRelations = relations(cases, ({ one, many }) => ({
+L330: export const eligibilityDeterminationsRelations = relations(
+L341: export type Case = typeof cases.$inferSelect;
+L343: export type InsertCase = typeof cases.$inferInsert;
+L345: export type EligibilityDetermination = typeof eligibilityDeterminations.$inferSelect;
+L347: export type InsertEligibilityDetermination = typeof eligibilityDeterminations.$inferInsert;
+L349: export type CaseDelegation = typeof caseDelegations.$inferSelect;
+L351: export type InsertCaseDelegation = typeof caseDelegations.$inferInsert;
+L353: export type VerificationRecord = typeof verificationRecords.$inferSelect;
+L355: export type InsertVerificationRecord = typeof verificationRecords.$inferInsert;
+L357: export const insertCaseSchema = createInsertSchema(cases);
+L359: export const selectCaseSchema = createSelectSchema(cases);
+L361: export const insertEligibilityDeterminationSchema = createInsertSchema(eligibilityDeterminations);
+L363: export const selectEligibilityDeterminationSchema = createSelectSchema(eligibilityDeterminations);
+L365: export const caseLifecycleEvents = pgTable('case_lifecycle_events', {
+L387: export type CaseLifecycleEvent = typeof caseLifecycleEvents.$inferSelect;
+L389: export type InsertCaseLifecycleEvent = typeof caseLifecycleEvents.$inferInsert;
+L391: export const churnTracking = pgTable('churn_tracking', {
+L413: export type ChurnTracking = typeof churnTracking.$inferSelect;
+L415: export type InsertChurnTracking = typeof churnTracking.$inferInsert;
+L417: export const abawdExemptionVerifications = pgTable('abawd_exemption_verifications', {
+L451: export type AbawdExemptionVerification = typeof abawdExemptionVerifications.$inferSelect;
+L453: export type InsertAbawdExemptionVerification = typeof abawdExemptionVerifications.$inferInsert;
+L455: export const abawdWorkRequirementTracking = pgTable('abawd_work_requirement_tracking', {
+L499: export type AbawdWorkRequirementTracking = typeof abawdWorkRequirementTracking.$inferSelect;
+L501: export type InsertAbawdWorkRequirementTracking = typeof abawdWorkRequirementTracking.$inferInsert;
+
+FILE cases/determinations/schema/fairHearing.schema.ts [source, 384 lines]
+L33: export const fairHearingRequestStatusEnum = pgEnum('fair_hearing_request_status', [
+L41: export const hearingOutcomeEnum = pgEnum('hearing_outcome', [
+L60: export const adverseActionNotices = pgTable(
+L87: export const fairHearingRequests = pgTable(
+L142: export const hearingDockets = pgTable(
+L182: export const hearingDecisions = pgTable(
+L220: export const hearingContinuances = pgTable(
+L248: export const hearingInterpreterRequests = pgTable(
+L276: export const hearingComplianceDeadlines = pgTable(
+L321: export const hearingAuthorizedRepresentatives = pgTable(
+L368: export type AdverseActionNoticeRecord = typeof adverseActionNotices.$inferSelect;
+L369: export type InsertAdverseActionNoticeRecord = typeof adverseActionNotices.$inferInsert;
+L370: export type FairHearingRequest = typeof fairHearingRequests.$inferSelect;
+L371: export type InsertFairHearingRequest = typeof fairHearingRequests.$inferInsert;
+L372: export type HearingDocket = typeof hearingDockets.$inferSelect;
+L373: export type InsertHearingDocket = typeof hearingDockets.$inferInsert;
+L374: export type HearingDecision = typeof hearingDecisions.$inferSelect;
+L375: export type InsertHearingDecision = typeof hearingDecisions.$inferInsert;
+L376: export type HearingContinuance = typeof hearingContinuances.$inferSelect;
+L377: export type InsertHearingContinuance = typeof hearingContinuances.$inferInsert;
+L378: export type HearingInterpreterRequest = typeof hearingInterpreterRequests.$inferSelect;
+L379: export type InsertHearingInterpreterRequest = typeof hearingInterpreterRequests.$inferInsert;
+L380: export type HearingComplianceDeadline = typeof hearingComplianceDeadlines.$inferSelect;
+L381: export type InsertHearingComplianceDeadline = typeof hearingComplianceDeadlines.$inferInsert;
+L382: export type HearingAuthorizedRepresentative = typeof hearingAuthorizedRepresentatives.$inferSelect;
+L383: export type InsertHearingAuthorizedRepresentative =
+
+FILE cases/determinations/schema/hearingRoleConfig.schema.ts [source, 163 lines]
+L54: export const hearingProgramConfig = pgTable(
+L114: export const hearingOfficerProgramGrants = pgTable(
+L154: export type HearingProgramConfig = typeof hearingProgramConfig.$inferSelect;
+L155: export type InsertHearingProgramConfig = typeof hearingProgramConfig.$inferInsert;
+L156: export type HearingOfficerProgramGrant = typeof hearingOfficerProgramGrants.$inferSelect;
+L157: export type InsertHearingOfficerProgramGrant = typeof hearingOfficerProgramGrants.$inferInsert;
+L163: export type HearingCapabilityAction = 'schedule' | 'mark_held' | 'decide';
+
+FILE cases/determinations/schema/household.schema.ts [source, 251 lines]
+L17: export const households = pgTable(
+L47: export const householdMembers = pgTable(
+L137: export const householdProfiles = pgTable(
+L237: export const householdMembersRelations = relations(householdMembers, ({ one }) => ({
+L244: export type Household = typeof households.$inferSelect;
+L245: export type InsertHousehold = typeof households.$inferInsert;
+L247: export type HouseholdMember = typeof householdMembers.$inferSelect;
+L248: export type InsertHouseholdMember = typeof householdMembers.$inferInsert;
+L250: export type HouseholdProfile = typeof householdProfiles.$inferSelect;
+L251: export type InsertHouseholdProfile = typeof householdProfiles.$inferInsert;
+LIMIT L68: // NOT NULL: empty-string sentinel ('') used when DOB is unavailable at intake.
+
+FILE cases/determinations/schema/medicaidWorkHours.schema.ts [source, 135 lines]
+L34: export const medicaidWorkHoursComplianceStatusEnum = pgEnum(
+L39: export const medicaidExemptionCategoryEnum = pgEnum('medicaid_exemption_category', [
+L55: export const medicaidWorkHoursTracking = pgTable(
+L126: export const insertMedicaidWorkHoursTrackingSchema = createInsertSchema(medicaidWorkHoursTracking, {
+L132: export const selectMedicaidWorkHoursTrackingSchema = createSelectSchema(medicaidWorkHoursTracking);
+L134: export type MedicaidWorkHoursTracking = typeof medicaidWorkHoursTracking.$inferSelect;
+L135: export type InsertMedicaidWorkHoursTracking = typeof medicaidWorkHoursTracking.$inferInsert;
+
+FILE cases/determinations/schema/proactiveProfiling.schema.ts [source, 72 lines]
+L31: export const profilingOpportunities = pgTable(
+L68: export type ProfilingOpportunity = typeof profilingOpportunities.$inferSelect;
+L69: export type InsertProfilingOpportunity = typeof profilingOpportunities.$inferInsert;
+L71: export const insertProfilingOpportunitySchema = createInsertSchema(profilingOpportunities);
+L72: export const selectProfilingOpportunitySchema = createSelectSchema(profilingOpportunities);
+
+FILE cases/determinations/schema/referralPartners.schema.ts [source, 81 lines]
+L39: export const referralPartners = pgTable(
+L80: export type ReferralPartner = typeof referralPartners.$inferSelect;
+L81: export type InsertReferralPartner = typeof referralPartners.$inferInsert;
+
+FILE cases/determinations/schema/smsOutreach.schema.ts [source, 54 lines]
+L13: export const smsOutreachMessageTypeEnum = pgEnum('sms_outreach_message_type', [
+L31: export const smsOutreachLog = pgTable(
+L53: export type SmsOutreachLog = typeof smsOutreachLog.$inferSelect;
+L54: export type InsertSmsOutreachLog = typeof smsOutreachLog.$inferInsert;
+
+FILE cases/determinations/schema/workflowPatterns.schema.ts [source, 294 lines]
+L21: export const flowTypeEnum = pgEnum('flow_type', [
+L31: export const dataSourceEnum = pgEnum('data_source', [
+L40: export const wizardFlowConfigs = pgTable(
+L85: export const eligibilityClassificationResultSchema = z.object({
+L102: export const jurisdictionRoutingConfig = pgTable(
+L138: export const stateEligibilityAdapters = pgTable(
+L181: export const programCatalog = pgTable(
+L209: export const insertWizardFlowConfigSchema = createInsertSchema(wizardFlowConfigs);
+L210: export const selectWizardFlowConfigSchema = createSelectSchema(wizardFlowConfigs);
+L211: export type WizardFlowConfig = typeof wizardFlowConfigs.$inferSelect;
+L212: export type InsertWizardFlowConfig = typeof wizardFlowConfigs.$inferInsert;
+L214: export const insertJurisdictionRoutingConfigSchema = createInsertSchema(jurisdictionRoutingConfig);
+L215: export const selectJurisdictionRoutingConfigSchema = createSelectSchema(jurisdictionRoutingConfig);
+L216: export type JurisdictionRoutingConfig = typeof jurisdictionRoutingConfig.$inferSelect;
+L217: export type InsertJurisdictionRoutingConfig = typeof jurisdictionRoutingConfig.$inferInsert;
+L219: export const insertStateEligibilityAdapterSchema = createInsertSchema(stateEligibilityAdapters);
+L220: export const selectStateEligibilityAdapterSchema = createSelectSchema(stateEligibilityAdapters);
+L221: export type StateEligibilityAdapter = typeof stateEligibilityAdapters.$inferSelect;
+L222: export type InsertStateEligibilityAdapter = typeof stateEligibilityAdapters.$inferInsert;
+L224: export const insertProgramCatalogSchema = createInsertSchema(programCatalog);
+L225: export const selectProgramCatalogSchema = createSelectSchema(programCatalog);
+L226: export type ProgramCatalogEntry = typeof programCatalog.$inferSelect;
+L227: export type InsertProgramCatalogEntry = typeof programCatalog.$inferInsert;
+L229: export const wizardFlowConfigJsonSchema = z.object({
+
+FILE cases/determinations/schema/workforceIntelligence.schema.ts [source, 62 lines]
+L19: export const caseworkerActivity = pgTable(
+L38: export const supervisorEquitySnapshots = pgTable(
+L59: export type CaseworkerActivity = typeof caseworkerActivity.$inferSelect;
+L60: export type InsertCaseworkerActivity = typeof caseworkerActivity.$inferInsert;
+L61: export type SupervisorEquitySnapshot = typeof supervisorEquitySnapshots.$inferSelect;
+L62: export type InsertSupervisorEquitySnapshot = typeof supervisorEquitySnapshots.$inferInsert;
+
+FILE cases/determinations/svesSOLQIClearance.service.ts [source, 775 lines]
+L31: export interface SVESQueryRequest {
+L40: export interface SOLQIQueryRequest {
+L49: export interface SVESResponse {
+L71: export interface SOLQIResponse {
+L90: export interface ClearanceResult {
+L98: interface CircuitBreakerState {
+L104: class SVESSOLQIClearanceService {
+L775: export const svesSOLQIClearanceService = new SVESSOLQIClearanceService();
+LIMIT L338: 'SSA SVES live query failed — results are synthetic and must not be used as determinate eligibility evidence';
+LIMIT L345: 'SSA SVES production integration not established — results are synthetic and must not be used as determinate eligibility evidence';
+LIMIT L348: 'SSA SVES credentials not configured — results are synthetic and must not be used as determinate eligibility evidence';
+LIMIT L352: 'SSA SVES circuit breaker open — results are synthetic and must not be used as determinate eligibility evidence';
+
+FILE cases/determinations/workRequirement.service.ts [source, 1240 lines]
+L30: interface DbQueryResult<T = Record<string, unknown>> {
+L34: interface WorkRequirementConfigRow {
+L53: interface WorkTrackingRow {
+L70: interface ExemptionRow {
+L82: interface WorkStatsRow {
+L91: interface ExemptionCountRow {
+L96: interface IdRow {
+L129: interface WorkRequirementConfig {
+L148: interface EtProgramSummary {
+L157: export interface WorkRequirementStatus {
+L183: interface _ExemptionVerification {
+L220: class WorkRequirementService {
+L971: description: 'Physically or mentally unfit for employment',
+L976: description: 'Responsible for dependent child under 18',
+L981: description: 'American Indian/Alaska Native residing on reservation',
+L986: description: 'Veteran or receiving veteran benefits',
+L991: description: 'Lacking fixed regular nighttime residence',
+L996: description: 'Former foster youth under age 26',
+L1001: description: 'Currently pregnant',
+L1006: description: 'Caretaker of incapacitated household member',
+L1011: description: 'Working 80 or more hours per month',
+L1016: description: 'Enrolled in education or training program',
+L1021: description: 'Receiving unemployment compensation',
+L1026: description: 'Participating in drug/alcohol treatment program',
+L1033: export const workRequirementService = new WorkRequirementService();
+L1039: export const ABAWD_MAX_AGE = 64;
+L1054: export const MEDICAID_WORK_REQ_AGE_MIN = 19;
+L1057: export const MEDICAID_WORK_REQ_AGE_MAX = 64;
+L1060: export const MEDICAID_WORK_REQ_MONTHLY_HOURS = 80;
+L1079: export interface MedicaidWorkHoursInput {
+L1091: export interface MedicaidWorkHoursStatus {
+L1126: export function calculateMedicaidWorkHoursStatus(
+L1206: function buildStatusMessage(
+L1231: function exemptionLabel(cat: MedicaidExemptionCategory): string {
+
+FILE cases/hearings/aidPaidPending.service.ts [source, 272 lines]
+L19: export class NoticeNotFoundError extends Error {
+L30: export class DuplicateAppealError extends Error {
+L38: export class AppealWindowExpiredError extends Error {
+L50: export interface AppealRequest {
+L59: export interface AidPaidPendingResult {
+L89: async function resolvePriorBenefitCents(caseId: number): Promise<number> {
+L121: async function applyFsmCaseTransition(
+L153: export async function evaluateAidPaidPending(req: AppealRequest): Promise<AidPaidPendingResult> {
+
+FILE cases/hearings/fairHearingBase.service.ts [source, 168 lines]
+L27: export const FEDERAL_APPEAL_WINDOW_DAYS = 90;
+L30: export const FEDERAL_AID_PAID_PENDING_DAYS = 10;
+L33: export const FEDERAL_NOTICE_PERIOD_DAYS = 15;
+L53: export function computeUtcDayDiff(earlier: Date, later: Date): number {
+
+FILE cases/hearings/fairHearingIntake.service.ts [source, 130 lines]
+L14: export interface AppealSubmissionInput {
+L21: export interface AppealSubmissionResult {
+L30: export class FairHearingConfigurationError extends Error {
+L38: export class InvalidAppealError extends Error {
+L67: export class FairHearingIntakeService extends FairHearingBaseService {
+L71: export const fairHearingIntakeService = new FairHearingIntakeService();
+L83: export async function submitAppeal(input: AppealSubmissionInput): Promise<AppealSubmissionResult> {
+LIMIT L33: super(`Fair hearing content is not configured for program ${programCode}.`);
+
+FILE cases/hearings/hearingComplianceDeadline.service.ts [source, 212 lines]
+L18: export class DeadlineNotFoundError extends Error {
+L25: export class DeadlineAlreadyCompletedError extends Error {
+L32: export interface CreateComplianceDeadlineInput {
+L40: export interface ComplianceDeadlineResult {
+L55: export async function createComplianceDeadline(
+L116: export async function markDeadlineComplete(
+L184: export async function getOpenComplianceDeadlines(tenantId?: string) {
+
+FILE cases/hearings/hearingContinuance.service.ts [source, 319 lines]
+L20: export class ContinuanceLimitReachedError extends Error {
+L31: export class SeparationOfDutiesError extends Error {
+L42: export class DocketNotFoundError extends Error {
+L50: export interface RequestContinuanceInput {
+L58: export interface GrantContinuanceInput {
+L64: export interface DenyContinuanceInput {
+L70: export interface ContinuanceResult {
+L83: async function resolveMaxContinuances(docketId: number): Promise<number> {
+L118: export async function requestContinuance(
+L168: export class ContinuanceAlreadyResolvedError extends Error {
+L178: export async function grantContinuance(input: GrantContinuanceInput): Promise<ContinuanceResult> {
+L253: export async function denyContinuance(input: DenyContinuanceInput): Promise<void> {
+L295: export async function getContinuanceHistory(docketId: number) {
+L306: export async function getRemainingContinuances(
+
+FILE cases/hearings/hearingInterpreter.service.ts [source, 136 lines]
+L22: export class InterpreterAlreadyRequestedError extends Error {
+L30: export interface RequestInterpreterInput {
+L37: export interface InterpreterRequestResult {
+L50: export async function requestInterpreter(
+
+FILE cases/hearings/phlFairHearing.service.ts [source, 367 lines]
+L67: export class PhlProgramError extends Error {
+L75: export class PhlAppealWindowExpiredError extends Error {
+L88: export interface PhlEligibilityDeterminationInput {
+L100: export interface PhlFairHearingAppealInput {
+L109: export interface PhlDueProcessTrace {
+L120: export interface PhlEligibilityDeterminationResult {
+L126: export interface PhlFairHearingAppealResult {
+L134: function assertPhlProgram(programCode: string): asserts programCode is ProgramType {
+L143: function buildDueProcessTrace(
+L172: export async function recordPhlEligibilityDetermination(
+L245: export async function submitPhlFairHearingAppeal(
+L346: export class PhlFairHearingService extends FairHearingBaseService {
+L367: export const phlFairHearingService = new PhlFairHearingService();
+
+FILE cases/households/household.service.ts [source, 69 lines]
+L13: export type HouseholdMemberInsert = typeof householdMembers.$inferInsert;
+L14: export type Household = typeof households.$inferSelect;
+L15: export type HouseholdMember = typeof householdMembers.$inferSelect;
+L17: class HouseholdService {
+L69: export const householdService = new HouseholdService();
+
+FILE cases/households/householdScenario.service.ts [source, 115 lines]
+L14: class HouseholdScenarioService {
+L115: export const digitalTwinScenarioService = new HouseholdScenarioService();
+
+FILE cases/households/mpiCaseLinking.service.ts [source, 572 lines]
+L13: function jaroWinkler(s1: string, s2: string): number {
+L49: interface MpiMatchResult {
+L59: interface PersonIdentifiers {
+L68: export interface MpiCandidate {
+L80: export interface DeduplicationResult {
+L87: class MpiCaseLinkingService {
+L572: export const mpiCaseLinkingService = new MpiCaseLinkingService();
+
+FILE cases/renewals/certificationDocket.service.ts [source, 747 lines]
+L60: type NoticeContent,
+L69: export interface ExpiringCase {
+L80: export interface BatchResult {
+L87: export interface WaveResult {
+L94: export interface LapseDetectionResult {
+L100: export interface LapsedCase {
+L111: export interface LapsedAlert {
+L125: export interface LapseRateMetrics {
+L141: export async function getExpiringCases(windowDays = 45): Promise<ExpiringCase[]> {
+L185: export async function getExpiringCasesByWindow(
+L266: export function buildNoePayload(
+L321: export async function runRecertificationBatch(
+L397: export async function runReminderWave(
+L484: export async function runLapseDetection(
+L582: export async function getLapsedCases(): Promise<LapsedCase[]> {
+L613: export async function getLapsedAlerts(): Promise<LapsedAlert[]> {
+L657: export async function resolveLapseAlert(
+L712: export async function getLapseRateMetrics(): Promise<LapseRateMetrics> {
+
+FILE cases/renewals/exParteRenewal.service.ts [source, 2039 lines]
+L38: type IevsIncomeInputs,
+L47: type ConnectionMode,
+L55: type IevsCrossMatchResult,
+L61: export interface ExParteRenewalConfig {
+L89: export interface ExParteDecision {
+L100: export interface ExParteRenewalResult {
+L126: export interface RenewalCase {
+L144: class ExParteRenewalService {
+L492: title: 'IEVS Income Discrepancy — Manual Review Required',
+L2021: title: 'NOMI Delivery Not Confirmed — Denial Blocked',
+L2039: export const exParteRenewalService = new ExParteRenewalService();
+LIMIT L444: // Fail-closed: any required source not live → pending_review (42 CFR § 435.916).
+LIMIT L618: // Load due process rights from database (fail closed if not found)
+LIMIT L684: // Try to load due process rights for error response (fall back to empty if DB unavailable)
+LIMIT L1430: // ── Step 3: Stub path — adapter not configured or credentials absent ──
+
+FILE cases/renewals/medicaidExParteIndividualSweep.service.ts [source, 459 lines]
+L49: export interface HouseholdMemberInput {
+L66: export interface HouseholdSweepInput {
+L84: export type IndividualSweepOutcome = 'auto_renewed' | 'pending_review' | 'terminated';
+L86: export interface IndividualMemberResult {
+L110: export interface HouseholdSweepResult {
+L132: class MedicaidExParteIndividualSweepService {
+L280: export const medicaidExParteIndividualSweepService = new MedicaidExParteIndividualSweepService();
+L284: export interface IndividualExParteSweepResult {
+L308: function resolveIncomeFrequency(raw: string | null | undefined): IncomeFrequency {
+L342: export async function runMedicaidIndividualExParteSweep(
+LIMIT L77: * Used by the public demo endpoint so synthetic data NEVER triggers live FDSH
+LIMIT L172: // Synthetic requests must not trigger real federal data hub calls.
+
+FILE cases/renewals/smsRenewalOutreach.service.ts [source, 761 lines]
+L89: type MessageType = '30_DAY' | '14_DAY' | '7_DAY';
+L108: function getSmsOptOutSecret(): string {
+L128: export interface SmsOutreachConfig {
+L149: export async function getSmsOutreachConfig(tenantId: string | null): Promise<SmsOutreachConfig> {
+L198: function getPortalRenewalUrl(): string {
+L215: export function buildMessage(
+L268: export function generateOptOutToken(householdId: number): string {
+L279: export function verifyOptOutToken(token: string): number | null {
+L300: export interface OutreachRunResult {
+L309: interface HighRiskCase {
+L331: async function queryHighRiskCasesPage(
+L384: async function queryAllHighRiskCasesInWindow(
+L404: async function resolvePhoneForUser(primaryUserId: string): Promise<string | null> {
+L418: async function alreadySentForCase(
+L443: async function sendAndLog(opts: {
+L569: async function processWindow(
+L638: export async function updateRenewalOutcomes(): Promise<number> {
+L664: export async function recordOptOut(householdId: number): Promise<boolean> {
+L679: export async function recordOptIn(householdId: number): Promise<boolean> {
+L697: export async function lookupHouseholdByPhone(phone: string): Promise<number | null> {
+L716: export async function runSmsRenewalOutreach(tenantIds: string[]): Promise<OutreachRunResult> {
+LIMIT L18: *     throws if neither is set (fail-closed, no hardcoded literal fallback).
+LIMIT L106: *   3. Throw — fail closed; no hardcoded literal fallback (TCPA / NIST AU-9)
+LIMIT L501: log.warn('[smsRenewalOutreach] Twilio not configured — skipping send', {

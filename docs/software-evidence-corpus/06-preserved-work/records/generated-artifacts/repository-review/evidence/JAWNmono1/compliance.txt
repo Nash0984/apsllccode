@@ -1,0 +1,538 @@
+FILE compliance/INDEX.md [documentation, 123 lines]
+L1: # `compliance/` — Compliance Directory
+L7: ## Subdirectories
+L20: ## `audit/`
+L31: ### `audit/repositories/`
+L39: ## `dsa/`
+L50: ## `notices/`
+L63: ## `pii/`
+L82: ## `reporting/`
+L92: ### `reporting/dto/`
+L98: ### `reporting/schema/`
+L117: ## `research/`
+
+FILE compliance/audit/audit.repository.ts [source, 42 lines]
+L12: export async function createAuditLog(data: {
+
+FILE compliance/audit/eeData.repository.ts [source, 106 lines]
+L7: type EeDataset,
+L8: type InsertEeDataset,
+L9: type EeDatasetFile,
+L10: type InsertEeDatasetFile,
+L11: type EeClient,
+L12: type InsertEeClient,
+L20: export async function createEeDataset(data: InsertEeDataset): Promise<EeDataset> {
+L25: export async function getEeDataset(id: string): Promise<EeDataset | null> {
+L30: export async function getEeDatasets(filters?: {
+L43: export async function updateEeDataset(
+L55: export async function deleteEeDataset(id: string): Promise<boolean> {
+L64: export async function createEeDatasetFile(data: InsertEeDatasetFile): Promise<EeDatasetFile> {
+L73: export async function createEeClient(data: InsertEeClient): Promise<EeClient> {
+L78: export async function getEeClient(id: string): Promise<EeClient | null> {
+L83: export async function getEeClients(filters: {
+L96: export async function updateEeClient(
+
+FILE compliance/audit/ftiAuditLog.service.ts [source, 91 lines]
+L25: export type FtiDataType =
+L36: export type FtiAccessType = 'read' | 'create' | 'update' | 'transmit' | 'query';
+L38: export interface FtiAccessEvent {
+L52: class FtiAuditLogService {
+L91: export const ftiAuditLogService = new FtiAuditLogService();
+
+FILE compliance/audit/jawnDataBridge.service.ts [source, 268 lines]
+L25: export type DataSource = 'db' | 'empty-db';
+L31: export interface PerDashboardResult {
+L43: export async function getPerDashboard(): Promise<PerDashboardResult> {
+L113: export interface RiskQueueItem {
+L127: export interface RiskScoreQueueResult {
+L134: export async function getRiskScoreQueue(): Promise<RiskScoreQueueResult> {
+L176: export interface NudgeItem {
+L190: export interface HighPriorityNudgesResult {
+L204: interface RawNudgeRow extends Record<string, unknown> {
+L217: export async function getHighPriorityNudges(): Promise<HighPriorityNudgesResult> {
+
+FILE compliance/audit/repositories/compliance.repository.ts [source, 34 lines]
+L6: export class ComplianceRulesRepository extends BaseRepository<typeof complianceRules> {
+L34: export const complianceRulesRepository = new ComplianceRulesRepository();
+
+FILE compliance/controlAnnotationCoverage.service.ts [source, 120 lines]
+L39: export interface ControlCoverageSummary {
+L50: function listTsFiles(): string[] {
+L65: function isAnnotated(absPath: string): boolean {
+L74: function loadBaseline(): Set<string> {
+L84: export function runControlAnnotationCoverageCheck(): ControlCoverageSummary {
+
+FILE compliance/dsa/dsaReviewer.service.ts [source, 222 lines]
+L31: export interface DsaReviewFinding {
+L40: export interface DsaReviewResult {
+L126: function extractJson(raw: string): string {
+L131: export async function reviewDsaDocument(
+L220: export const dsaReviewerService = {
+LIMIT L141: documentSummary: 'AI review unavailable — manual review required.',
+
+FILE compliance/dsa/dsaTemplates.service.ts [source, 766 lines]
+L21: export type DsaTemplateType =
+L28: export const CmaVariablesSchema = z.object({
+L42: export type CmaVariables = z.infer<typeof CmaVariablesSchema>;
+L44: export const DuaVariablesSchema = z.object({
+L60: export type DuaVariables = z.infer<typeof DuaVariablesSchema>;
+L62: export const PartnerDataSharingVariablesSchema = z.object({
+L79: export type PartnerDataSharingVariables = z.infer<typeof PartnerDataSharingVariablesSchema>;
+L81: export const ResearchDataUseVariablesSchema = z.object({
+L94: export type ResearchDataUseVariables = z.infer<typeof ResearchDataUseVariablesSchema>;
+L96: export const AbawdWorkCertificateVariablesSchema = z.object({
+L114: export type AbawdWorkCertificateVariables = z.infer<typeof AbawdWorkCertificateVariablesSchema>;
+L116: export interface DsaTemplatePayload {
+L132: function generateAgreementCode(type: DsaTemplateType): string {
+L145: export function generateCmaTemplate(vars: CmaVariables): DsaTemplatePayload {
+L272: export function generateDuaTemplate(vars: DuaVariables): DsaTemplatePayload {
+L408: export function generatePartnerDataSharingTemplate(
+L530: export function generateResearchDataUseTemplate(
+L647: export function generateAbawdWorkCertificateTemplate(
+L740: export const dsaTemplatesService = {
+
+FILE compliance/legalHold/legalHold.service.ts [source, 179 lines]
+L29: export interface LegalHoldCheckResult {
+L35: export interface CreateLegalHoldParams {
+L45: export interface ReleaseLegalHoldParams {
+L51: export class LegalHoldService {
+L179: export const legalHoldService = new LegalHoldService();
+
+FILE compliance/notices/adaCompliance.service.ts [source, 827 lines]
+L27: export interface WCAGAudit {
+L45: export interface WCAGIssue {
+L66: export interface ADADeadline {
+L80: export interface WCAGCriterion {
+L92: export interface AssistiveTechTest {
+L109: interface RawAuditRow {
+L127: interface RawIssueRow {
+L148: interface RawTechTestRow {
+L165: interface RawDeadlineRow {
+L179: interface RawCriterionRow {
+L191: interface RawFeatureRow {
+L200: interface RawRequirementRow {
+L209: interface RawAuditHistoryRow {
+L225: interface RawPrincipleRow {
+L230: interface RawSeverityRow {
+L235: export interface ComplianceSummary {
+L247: class ADAComplianceService {
+L827: export const adaComplianceService = new ADAComplianceService();
+
+FILE compliance/notices/complianceRules.service.ts [source, 57 lines]
+L6: export async function listComplianceRules(filters: {
+L27: export async function deleteComplianceRule(id: string) {
+L31: export async function listComplianceViolations(filters: { status?: string; severity?: string }) {
+L43: export async function acknowledgeComplianceViolation(id: string, userId: string) {
+L51: export async function resolveComplianceViolation(id: string, resolution: string, userId: string) {
+
+FILE compliance/notices/noticeVault.service.ts [source, 231 lines]
+L24: export class NoticeNotFoundError extends Error {
+L31: export class NoticeAlreadyAcknowledgedError extends Error {
+L38: class NoticeVaultService {
+L231: export const noticeVaultService = new NoticeVaultService();
+
+FILE compliance/notices/plainLanguageCompliance.service.ts [source, 908 lines]
+L11: export interface PlainLanguageAudit {
+L36: export interface PlainLanguageDictionaryEntry {
+L47: export interface FormStandard {
+L60: export interface UserTest {
+L79: export interface PlainLanguageSummary {
+L94: export interface HeaderAnalysis {
+L108: export interface FormAssessment {
+L128: class PlainLanguageComplianceService {
+L908: export const plainLanguageComplianceService = new PlainLanguageComplianceService();
+
+FILE compliance/pii/consent.service.ts [source, 61 lines]
+L16: export class ConsentService {
+L61: export const consentService = new ConsentService();
+
+FILE compliance/pii/dataRetention.service.ts [source, 907 lines]
+L27: interface DataDisposalLog {
+L39: export class DataRetentionService {
+L907: export const dataRetentionService = new DataRetentionService();
+LIMIT L524: // This is a placeholder for future implementation
+
+FILE compliance/pii/encryptedPiiNullCheck.service.ts [source, 309 lines]
+L67: export interface PiiNullCheckRow {
+L74: export interface PiiNullCheckSummary {
+L93: export async function runEncryptedPiiNullCheck(): Promise<PiiNullCheckSummary> {
+
+FILE compliance/pii/encryption.service.ts [source, 1705 lines]
+L16: type _AWSKMSClient = unknown;
+L17: type _GCPKMSClient = unknown;
+L18: type _AzureKeyClient = unknown;
+L19: type _AzureCredential = unknown;
+L48: interface EncryptionResult {
+L68: interface KmsProvider {
+L88: class AwsKmsProvider implements KmsProvider {
+L166: class GcpKmsProvider implements KmsProvider {
+L235: class AzureKmsProvider implements KmsProvider {
+L315: class SoftwareKmsProvider implements KmsProvider {
+L387: export function getProviderForBlob(wrappedBlob: string): KmsProvider {
+L453: class EncryptionService {
+L1681: export const encryptionService = new EncryptionService();
+L1699: export function resetKmsProviderCacheForTest(): void {
+L1703: type KmsServiceInternals = { _kmsProvider: KmsProvider | null };
+LIMIT L530: // In production, fail-closed: no cloud KMS config = hard error unless the
+LIMIT L1525: throw new Error(`DEK ${dekId} is unavailable (shredded or not found)`);
+LIMIT L1550: throw new Error(`DEK ${dekId} is unavailable (shredded or not found)`);
+LIMIT L1597: throw new Error(`DEK ${dekId} is unavailable (shredded or not found)`);
+
+FILE compliance/pii/gdpr.service.ts [source, 1834 lines]
+L130: type GdprConsent,
+L131: type GdprDataSubjectRequest,
+L132: type GdprDataProcessingActivity,
+L133: type InsertGdprDataProcessingActivity,
+L134: type GdprPrivacyImpactAssessment,
+L135: type InsertGdprPrivacyImpactAssessment,
+L136: type GdprBreachIncident,
+L137: type InsertGdprBreachIncident,
+L148: export class GdprService {
+L1834: export const gdprService = new GdprService();
+
+FILE compliance/pii/hipaa.service.ts [source, 527 lines]
+L13: type InsertHipaaPhiAccessLog,
+L14: type InsertHipaaBusinessAssociateAgreement,
+L15: type InsertHipaaRiskAssessment,
+L16: type InsertHipaaSecurityIncident,
+L17: type InsertHipaaAuditLog,
+L32: export class HipaaComplianceService {
+L527: export const hipaaService = new HipaaComplianceService();
+
+FILE compliance/pii/piiEncryption.service.ts [source, 85 lines]
+L18: export function encryptPII(plaintext: string): string {
+L25: export function decryptPII(ciphertext: string): string {
+L44: export async function encryptPIIAsync(
+L54: export async function decryptPIIAsync(
+L71: export function isEncrypted(value: string): boolean {
+
+FILE compliance/pii/piiFieldEncryption.service.ts [source, 417 lines]
+L59: function getBlindIndexKey(): Buffer {
+L87: export function hmacBlindIndex(value: string): string {
+L100: function getDobBlindIndexKey(): Buffer {
+L130: export function computeDobBlindIndex(dob: string | null | undefined): string {
+L144: function encryptField(plaintext: string): string {
+L154: function decryptField(ciphertext: string | null | undefined): string | null {
+L170: export function encryptDOB(dob: string | null | undefined): string | null {
+L180: export function decryptDOB(ciphertext: string | null | undefined): string | null {
+L189: export function encryptIncomeAmount(cents: number | null | undefined): string | null {
+L200: export function decryptIncomeAmount(ciphertext: string | null | undefined): number | null {
+L222: export function encryptSSNLastFour(ssn: string | null | undefined): string | null {
+L238: export function decryptSSNLastFour(ciphertext: string | null | undefined): string | null {
+L270: export function resolveHouseholdMemberPii(member: {
+L290: export function encryptSSN(ssn: string | null | undefined): string | null {
+L300: export function decryptSSN(ciphertext: string | null | undefined): string | null {
+L311: export function extractSsnFromJsonb(raw: unknown): string | null {
+L332: function _resolveVitaSessionSsnPii(session: {
+L357: export function resolveHouseholdProfilePii(profile: {
+L388: export function isEncryptedField(value: string | null | undefined): boolean {
+
+FILE compliance/pii/piiRedaction.service.ts [source, 211 lines]
+L27: export type PiiField =
+L40: export const ROLE_CLEARANCE: Record<string, number> = {
+L76: export function getClearance(role: string): number {
+L80: function maskSsn(value: string, clearance: number): string {
+L89: function maskPhoneNumber(value: string, clearance: number): string {
+L95: function maskEmail(value: string, clearance: number): string {
+L103: function maskAddress(value: string, clearance: number): string {
+L109: function maskDateOfBirth(value: string, clearance: number): string {
+L114: function maskBankAccount(value: string, clearance: number): string {
+L119: function maskName(value: string, clearance: number): string {
+L128: export function redactField(
+L169: export function redactRecord<T extends Record<string, unknown>>(
+L190: export function redactRecords<T extends Record<string, unknown>>(
+L201: export function canRevealField(field: PiiField, role: string): boolean {
+L205: export const piiRedactionService = {
+
+FILE compliance/pii/signature.service.ts [source, 828 lines]
+L61: export type SignatureType =
+L69: export type SignatureStatus = 'pending' | 'viewed' | 'signed' | 'declined' | 'expired' | 'voided';
+L71: export interface SignatureRequest {
+L90: export interface SignatureData {
+L100: export interface AuditLogEntry {
+L112: export interface CreateSignatureRequestInput {
+L124: export interface SignDocumentInput {
+L131: export interface VerifySignatureResult {
+L160: export interface ConsumerDisclosure {
+L176: export const ESIGN_CONSUMER_DISCLOSURE: ConsumerDisclosure = {
+L223: class SignatureService {
+L812: export interface SignatureCertificate {
+L828: export const signatureService = new SignatureService();
+
+FILE compliance/reporting/dataGovernance.service.ts [source, 771 lines]
+L12: export interface OrgStructure {
+L29: export interface StewardshipRole {
+L45: export interface DataSharingAgreement {
+L69: export interface EnterprisePolicy {
+L88: export interface GovernanceMetric {
+L105: export interface GovernanceConfig {
+L109: async function getOrgStructure(tenantId: string = 'FEDERAL'): Promise<OrgStructure[]> {
+L145: async function getStewardshipRoles(tenantId: string = 'FEDERAL'): Promise<StewardshipRole[]> {
+L180: async function getDataSharingAgreements(
+L250: async function getEnterprisePolicies(
+L311: async function getGovernanceMetrics(
+L368: async function getGovernanceConfig(tenantId: string = 'FEDERAL'): Promise<GovernanceConfig> {
+L397: async function getGovernanceSummary(tenantId: string = 'FEDERAL'): Promise<{
+L471: async function logGovernanceAction(
+L497: export interface CreateDsaInput {
+L518: export interface UpdateDsaInput {
+L538: async function createDataSharingAgreement(
+L592: async function updateDataSharingAgreement(id: number, input: UpdateDsaInput): Promise<void> {
+L624: async function softDeleteDataSharingAgreement(id: number): Promise<void> {
+L637: async function getDataSharingAgreementById(
+L695: async function getActiveDsaForOrg(
+L723: async function getActiveDsaForTenant(
+L756: export const dataGovernanceService = {
+
+FILE compliance/reporting/dto/compliance.dto.ts [source, 264 lines]
+L22: export const GdprErasureRequestInputSchema = z.object({
+L34: export type GdprErasureRequestInput = z.infer<typeof GdprErasureRequestInputSchema>;
+L36: export const GdprRectificationInputSchema = z.object({
+L44: export type GdprRectificationInput = z.infer<typeof GdprRectificationInputSchema>;
+L46: export const GdprPortabilityRequestInputSchema = z.object({
+L56: export type GdprPortabilityRequestInput = z.infer<typeof GdprPortabilityRequestInputSchema>;
+L62: export const HipaaRiskAssessmentUpdateInputSchema = z.object({
+L75: export type HipaaRiskAssessmentUpdateInput = z.infer<typeof HipaaRiskAssessmentUpdateInputSchema>;
+L77: export const HipaaSecurityIncidentUpdateInputSchema = z.object({
+L91: export type HipaaSecurityIncidentUpdateInput = z.infer<
+L99: export const CapStatusUpdateInputSchema = z.object({
+L108: export type CapStatusUpdateInput = z.infer<typeof CapStatusUpdateInputSchema>;
+L110: export const CapActionItemUpdateInputSchema = z.object({
+L122: export type CapActionItemUpdateInput = z.infer<typeof CapActionItemUpdateInputSchema>;
+L128: export const WcagIssueStatusUpdateInputSchema = z.object({
+L138: export type WcagIssueStatusUpdateInput = z.infer<typeof WcagIssueStatusUpdateInputSchema>;
+L144: export const ConsentRecordCreateInputSchema = z.object({
+L158: export type ConsentRecordCreateInput = z.infer<typeof ConsentRecordCreateInputSchema>;
+L160: export const ConsentWithdrawalInputSchema = z.object({
+L170: export type ConsentWithdrawalInput = z.infer<typeof ConsentWithdrawalInputSchema>;
+L176: export const DataGovernanceActionInputSchema = z.object({
+L188: export type DataGovernanceActionInput = z.infer<typeof DataGovernanceActionInputSchema>;
+L194: export const AuditLogCreateInputSchema = z.object({
+L201: export type AuditLogCreateInput = z.infer<typeof AuditLogCreateInputSchema>;
+L207: export const DataDisposalLogCreateInputSchema = z.object({
+L223: export type DataDisposalLogCreateInput = z.infer<typeof DataDisposalLogCreateInputSchema>;
+L229: export const FtiAccessLogCreateInputSchema = z.object({
+L245: export type FtiAccessLogCreateInput = z.infer<typeof FtiAccessLogCreateInputSchema>;
+L251: export const SignatureCreateInputSchema = z.object({
+L264: export type SignatureCreateInput = z.infer<typeof SignatureCreateInputSchema>;
+
+FILE compliance/reporting/exportJob.service.ts [source, 588 lines]
+L35: type ExportFormat = 'XML' | 'CSV' | 'JSON' | 'XLSX';
+L36: type ExportStatus = 'queued' | 'running' | 'done' | 'failed';
+L38: interface ExportTemplate {
+L47: export interface ExportJob {
+L61: interface InternalJob extends ExportJob {
+L73: export const EXPORT_TEMPLATES: ExportTemplate[] = [
+L77: description: 'Federal QC reporting export — required by 7 CFR 275.12',
+L85: description: 'Active SNAP cases by household composition and income bracket',
+L93: description: 'Medicaid enrollees by eligibility category and renewal date',
+L101: description: 'Pre-issuance QC errors with case IDs and error codes for CAP submission',
+L109: description: 'VITA tax filing outcomes: refunds, credits, e-file status by site',
+L117: description: 'Interpretation requests by language, mode, and outcome — Title VI compliance',
+L146: function pruneExpiredJobs(): void {
+L158: function generateJobId(): string {
+L169: async function buildCsvBuffer(rows: Record<string, unknown>[]): Promise<Buffer> {
+L188: async function generateSnapCaseloadCsv(
+L216: async function generateMedicaidEnrollmentCsv(
+L242: async function generateErrorAnalysisXlsx(
+L295: async function generateVitaOutcomesJson(
+L331: async function generateLangAccessCsv(dateRange: string): Promise<{ buffer: Buffer; rows: number }> {
+L373: async function generateFns380Xml(
+L397: function resolveCutoff(dateRange: string): Date {
+L428: async function processJob(
+L496: export function enqueueExport(
+L545: export function listJobs(requestedBy: string): ExportJob[] {
+L558: export function getJobFile(
+L574: function publicJob(job: InternalJob): ExportJob {
+
+FILE compliance/reporting/insertSecurityExceptionAlertLogRow.ts [source, 56 lines]
+L32: type InsertSecurityExceptionAlertLog,
+L47: export async function insertSecurityExceptionAlertLogRow(
+
+FILE compliance/reporting/schema/accessibilityTesting.schema.ts [source, 25 lines]
+L4: export const assistiveTechTesting = pgTable('assistive_tech_testing', {
+L24: export type AssistiveTechTesting = typeof assistiveTechTesting.$inferSelect;
+L25: export type InsertAssistiveTechTesting = typeof assistiveTechTesting.$inferInsert;
+
+FILE compliance/reporting/schema/adminBurden.schema.ts [source, 217 lines]
+L17: export const adminBurdenAssessments = pgTable('admin_burden_assessments', {
+L42: export const adminBurdenComponents = pgTable(
+L67: export const adminBurdenConfig = pgTable(
+L85: export const adminBurdenDocRequirements = pgTable(
+L113: export const adminBurdenEquityMetrics = pgTable(
+L145: export const adminBurdenInitiatives = pgTable(
+L172: export const adminBurdenStaffFeedback = pgTable('admin_burden_staff_feedback', {
+L195: export const adminBurdenUncertaintyFactors = pgTable(
+
+FILE compliance/reporting/schema/compliance.schema.ts [source, 1578 lines]
+L29: export const auditLogs = pgTable(
+L91: export const consentForms = pgTable('consent_forms', {
+L125: export const programLegalDisclosures = pgTable(
+L158: export const clientConsents = pgTable('client_consents', {
+L195: export const auditLogsArchive = pgTable(
+L249: export type AuditLog = typeof auditLogs.$inferSelect;
+L251: export type InsertAuditLog = typeof auditLogs.$inferInsert;
+L253: export type AuditLogArchive = typeof auditLogsArchive.$inferSelect;
+L254: export type InsertAuditLogArchive = typeof auditLogsArchive.$inferInsert;
+L288: export const signatureRequests = pgTable(
+L339: export const signatureAuditLogs = pgTable(
+L365: export type SignatureRequest = typeof signatureRequests.$inferSelect;
+L367: export type InsertSignatureRequest = typeof signatureRequests.$inferInsert;
+L369: export type SignatureAuditLog = typeof signatureAuditLogs.$inferSelect;
+L371: export type InsertSignatureAuditLog = typeof signatureAuditLogs.$inferInsert;
+L377: export const gdprConsents = pgTable('gdpr_consents', {
+L396: export const gdprDataSubjectRequests = pgTable(
+L428: export const gdprDataProcessingActivities = pgTable('gdpr_data_processing_activities', {
+L447: export const gdprPrivacyImpactAssessments = pgTable('gdpr_privacy_impact_assessments', {
+L466: export const gdprBreachIncidents = pgTable('gdpr_breach_incidents', {
+L494: export const hipaaPhiAccessLogs = pgTable('hipaa_phi_access_logs', {
+L522: export const hipaaBusinessAssociateAgreements = pgTable(
+L553: export const hipaaRiskAssessments = pgTable(
+L585: export const hipaaSecurityIncidents = pgTable(
+L618: export const hipaaAuditLogs = pgTable('hipaa_audit_logs', {
+L641: export const ftiAccessLogs = pgTable(
+L683: export const ftiAccessLogsArchive = pgTable(
+L714: export type FtiAccessLogsArchive = typeof ftiAccessLogsArchive.$inferSelect;
+L715: export type InsertFtiAccessLogsArchive = typeof ftiAccessLogsArchive.$inferInsert;
+L718: export type GdprConsent = typeof gdprConsents.$inferSelect;
+L720: export type InsertGdprConsent = typeof gdprConsents.$inferInsert;
+L722: export type GdprDataSubjectRequest = typeof gdprDataSubjectRequests.$inferSelect;
+L724: export type InsertGdprDataSubjectRequest = typeof gdprDataSubjectRequests.$inferInsert;
+L726: export type GdprDataProcessingActivity = typeof gdprDataProcessingActivities.$inferSelect;
+L728: export type InsertGdprDataProcessingActivity = typeof gdprDataProcessingActivities.$inferInsert;
+
+FILE compliance/reporting/schema/crossProgramQC.schema.ts [source, 201 lines]
+L38: export const permSampleCases = pgTable('perm_sample_cases', {
+L69: export const meqcReviews = pgTable('meqc_reviews', {
+L99: export const tanfTdpSubmissions = pgTable('tanf_tdp_submissions', {
+L134: export const liheapLpiwgMetrics = pgTable('liheap_lpiwg_metrics', {
+L169: export const qcFrameworkConfig = pgTable('qc_framework_config', {
+L186: export type PermSampleCase = typeof permSampleCases.$inferSelect;
+L187: export type InsertPermSampleCase = typeof permSampleCases.$inferInsert;
+L188: export type MeqcReview = typeof meqcReviews.$inferSelect;
+L189: export type InsertMeqcReview = typeof meqcReviews.$inferInsert;
+L190: export type TanfTdpSubmission = typeof tanfTdpSubmissions.$inferSelect;
+L191: export type InsertTanfTdpSubmission = typeof tanfTdpSubmissions.$inferInsert;
+L192: export type LiheapLpiwgMetric = typeof liheapLpiwgMetrics.$inferSelect;
+L193: export type InsertLiheapLpiwgMetric = typeof liheapLpiwgMetrics.$inferInsert;
+L194: export type QcFrameworkConfig = typeof qcFrameworkConfig.$inferSelect;
+L195: export type InsertQcFrameworkConfig = typeof qcFrameworkConfig.$inferInsert;
+L197: export const insertPermSampleCaseSchema = createInsertSchema(permSampleCases);
+L198: export const insertMeqcReviewSchema = createInsertSchema(meqcReviews);
+L199: export const insertTanfTdpSubmissionSchema = createInsertSchema(tanfTdpSubmissions);
+L200: export const insertLiheapLpiwgMetricSchema = createInsertSchema(liheapLpiwgMetrics);
+L201: export const insertQcFrameworkConfigSchema = createInsertSchema(qcFrameworkConfig);
+
+FILE compliance/reporting/schema/envHealthChecks.schema.ts [source, 38 lines]
+L26: export const envHealthChecks = pgTable('env_health_checks', {
+L37: export type EnvHealthCheck = typeof envHealthChecks.$inferSelect;
+L38: export type InsertEnvHealthCheck = typeof envHealthChecks.$inferInsert;
+
+FILE compliance/reporting/schema/federalGrants.schema.ts [source, 18 lines]
+L4: export const federalComplianceGrants = pgTable('federal_compliance_grants', {
+L17: export type FederalComplianceGrant = typeof federalComplianceGrants.$inferSelect;
+L18: export type InsertFederalComplianceGrant = typeof federalComplianceGrants.$inferInsert;
+
+FILE compliance/reporting/schema/noticeVault.schema.ts [source, 68 lines]
+L21: export const privacyNotices = pgTable(
+L43: export const noticeAcknowledgements = pgTable(
+L60: export const insertPrivacyNoticeSchema = createInsertSchema(privacyNotices);
+L61: export const selectPrivacyNoticeSchema = createSelectSchema(privacyNotices);
+L62: export type PrivacyNotice = typeof privacyNotices.$inferSelect;
+L63: export type InsertPrivacyNotice = typeof privacyNotices.$inferInsert;
+L65: export const insertNoticeAcknowledgementSchema = createInsertSchema(noticeAcknowledgements);
+L66: export const selectNoticeAcknowledgementSchema = createSelectSchema(noticeAcknowledgements);
+L67: export type NoticeAcknowledgement = typeof noticeAcknowledgements.$inferSelect;
+L68: export type InsertNoticeAcknowledgement = typeof noticeAcknowledgements.$inferInsert;
+
+FILE compliance/reporting/schema/qcPer.schema.ts [source, 1759 lines]
+L35: export const perReviewQueue = pgTable(
+L76: export const perAuditLogs = pgTable(
+L102: export const perReviewQueueRelations = relations(perReviewQueue, ({ one, many }) => ({
+L110: export const perAuditLogsRelations = relations(perAuditLogs, ({ one }) => ({
+L117: export type PERReviewItem = typeof perReviewQueue.$inferSelect;
+L119: export type InsertPERReviewItem = typeof perReviewQueue.$inferInsert;
+L121: export type PERAuditLog = typeof perAuditLogs.$inferSelect;
+L123: export type InsertPERAuditLog = typeof perAuditLogs.$inferInsert;
+L129: export const perCorrectionDeadlines = pgTable(
+L158: export type PERCorrectionDeadline = typeof perCorrectionDeadlines.$inferSelect;
+L160: export type InsertPERCorrectionDeadline = typeof perCorrectionDeadlines.$inferInsert;
+L166: export const perPriorityThresholds = pgTable(
+L193: export type PERPriorityThreshold = typeof perPriorityThresholds.$inferSelect;
+L195: export type InsertPERPriorityThreshold = typeof perPriorityThresholds.$inferInsert;
+L201: export const perErrorTypeMappings = pgTable(
+L229: export type PERErrorTypeMapping = typeof perErrorTypeMappings.$inferSelect;
+L231: export type InsertPERErrorTypeMapping = typeof perErrorTypeMappings.$inferInsert;
+L241: export const qcVerificationStandards = pgTable(
+L292: export type QCVerificationStandard = typeof qcVerificationStandards.$inferSelect;
+L294: export type InsertQCVerificationStandard = typeof qcVerificationStandards.$inferInsert;
+L299: export const errorReports = pgTable(
+L358: export const remediationActions = pgTable(
+L393: export type ErrorReport = typeof errorReports.$inferSelect;
+L395: export type InsertErrorReport = typeof errorReports.$inferInsert;
+L397: export type RemediationAction = typeof remediationActions.$inferSelect;
+L399: export type InsertRemediationAction = typeof remediationActions.$inferInsert;
+L401: export const perCaseworkerNudges = pgTable(
+L442: export const perCaseworkerNudgesRelations = relations(perCaseworkerNudges, ({ one }) => ({
+L453: export type PerCaseworkerNudge = typeof perCaseworkerNudges.$inferSelect;
+L455: export type InsertPerCaseworkerNudge = typeof perCaseworkerNudges.$inferInsert;
+L462: export const fnsErrorReports = pgTable(
+L512: export type FnsErrorReport = typeof fnsErrorReports.$inferSelect;
+L514: export type InsertFnsErrorReport = typeof fnsErrorReports.$inferInsert;
+L521: export const fns310ErrorElements = pgTable(
+L563: export type Fns310ErrorElement = typeof fns310ErrorElements.$inferSelect;
+
+FILE compliance/reporting/schema/securityExceptionAlertLog.schema.ts [source, 40 lines]
+L23: export const securityExceptionAlertLog = pgTable(
+L39: export type SecurityExceptionAlertLog = typeof securityExceptionAlertLog.$inferSelect;
+L40: export type InsertSecurityExceptionAlertLog = typeof securityExceptionAlertLog.$inferInsert;
+
+FILE compliance/reporting/schema/tanfFederalReporting.schema.ts [source, 258 lines]
+L30: export const acfExtractTypeEnum = pgEnum('acf_extract_type', ['acf199', 'acf196r']);
+L32: export const tanfSubmissionMethodEnum = pgEnum('tanf_submission_method', [
+L40: export const tanfSubmissionStatusEnum = pgEnum('tanf_submission_status', [
+L47: export const acfExtractStatusEnum = pgEnum('acf_extract_status', [
+L54: export const acf199SectionEnum = pgEnum('acf199_section', ['section1_active', 'section2_closed']);
+L61: export const tanfFederalExtractRuns = pgTable(
+L101: export const tanfAcf199Records = pgTable(
+L175: export const tanfAcf196rRecords = pgTable(
+L229: export const tanfSubmissionLog = pgTable(
+L254: export type TanfFederalExtractRun = typeof tanfFederalExtractRuns.$inferSelect;
+L255: export type InsertTanfAcf199Record = typeof tanfAcf199Records.$inferInsert;
+L256: export type InsertTanfAcf196rRecord = typeof tanfAcf196rRecords.$inferInsert;
+L257: export type TanfSubmissionLog = typeof tanfSubmissionLog.$inferSelect;
+L258: export type InsertTanfSubmissionLog = typeof tanfSubmissionLog.$inferInsert;
+
+FILE compliance/reporting/tanfFederalReporting.service.ts [source, 1011 lines]
+L29: type InsertTanfAcf199Record,
+L30: type InsertTanfAcf196rRecord,
+L31: type TanfFederalExtractRun,
+L32: type TanfSubmissionLog,
+L33: type InsertTanfSubmissionLog,
+L41: export type ReportingQuarter = 'Q1' | 'Q2' | 'Q3' | 'Q4';
+L43: export interface ExtractOptions {
+L52: interface QuarterDateRange {
+L57: function getQuarterDateRange(fiscalYear: number, quarter: ReportingQuarter): QuarterDateRange {
+L70: function formatReportingQuarter(fiscalYear: number, quarter: ReportingQuarter): string {
+L74: function stateCodeFromJurisdiction(jurisdictionCode: string): string {
+L86: function toCsv(
+L188: function computeWorkParticipationRate(
+L205: export class TanfFederalReportingService {
+L1011: export const tanfFederalReportingService = new TanfFederalReportingService();
+
+FILE compliance/research/researchData.service.ts [source, 454 lines]
+L11: export interface PaginationParams {
+L19: export interface PaginatedResult<T> {
+L26: export interface EligibilityRecord {
+L40: export interface OutcomeRecord {
+L52: export interface DemographicsRecord {
+L64: export interface PermRecord {
+L77: export interface PerMetrics {
+L103: function buildIncomeRange(cents: number | null): string | null {
+L114: function buildBenefitAmountRange(cents: number | null): string | null {
+L124: export async function getEligibilityRecords(
+L191: export async function getOutcomeRecords(
+L254: export async function getDemographicsRecords(
+L323: export async function getPermRecords(
+L381: export async function getPerMetrics(
+L448: export const researchDataService = {

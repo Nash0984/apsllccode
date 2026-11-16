@@ -1,0 +1,15 @@
+FILE project/Applicant.dc.html [source, 258 lines]
+L193: class Component extends DCLogic {
+LIMIT L62: <sc-if value="{{ isChoose }}" hint-placeholder-val="{{ true }}">
+LIMIT L87: <sc-if value="{{ choiceError }}" hint-placeholder-val="{{ false }}">
+LIMIT L97: <sc-if value="{{ isReviewAuto }}" hint-placeholder-val="{{ false }}">
+LIMIT L112: <sc-if value="{{ isWrong }}" hint-placeholder-val="{{ false }}">
+
+FILE project/Main.dc.html [source, 380 lines]
+L214: class Component extends DCLogic {
+LIMIT L70: <sc-for list="{{ queue }}" as="q" hint-placeholder-count="5">
+LIMIT L110: <sc-if value="{{ showDiff }}" hint-placeholder-val="{{ false }}">
+LIMIT L114: <sc-if value="{{ needsConfirm }}" hint-placeholder-val="{{ false }}">
+LIMIT L120: <sc-if value="{{ isConfirmed }}" hint-placeholder-val="{{ true }}">
+
+FILE project/canvas.json [config, ? lines]

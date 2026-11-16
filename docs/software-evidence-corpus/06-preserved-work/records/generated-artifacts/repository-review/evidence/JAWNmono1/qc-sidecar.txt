@@ -1,0 +1,690 @@
+FILE qc-sidecar/api-keys.example.json [config, ? lines]
+
+
+FILE qc-sidecar/deploy/env.example [asset-or-data, ? lines]
+
+
+FILE qc-sidecar/migrations/0000_qc_cms_connections.sql [source, 116 lines]
+
+
+FILE qc-sidecar/migrations/0001_qc_tenant_api_keys.sql [source, 39 lines]
+
+
+FILE qc-sidecar/migrations/0002_qc_scopes_and_results.sql [source, 37 lines]
+
+
+FILE qc-sidecar/package-lock.json [config, ? lines]
+
+
+FILE qc-sidecar/package.json [config, 42 lines]
+{"name": "jawn-qc-sidecar", "description": "JAWN QC Sidecar — Standalone SaaS API for state agency SNAP Quality Control verification", "scripts": {"dev": "tsx --watch server.ts", "start": "node --import tsx/esm server.ts", "build": "node scripts/build.mjs", "guard:coupling": "bash scripts/anti-coupling-guard.sh", "verify": "bash scripts/anti-coupling-guard.sh", "db:migrate": "node --import tsx/esm scripts/migrate.ts", "test": "vitest run", "test:watch": "vitest", "typecheck": "tsc --noEmit -p tsconfig.json"}, "dependencies": {"@asteasolutions/zod-to-openapi": "^7.3.4", "cors": "^2.8.5", "drizzle-orm": "^0.36.4", "express": "^4.21.2", "express-rate-limit": "^8.1.0", "helmet": "^8.1.0", "pg": "^8.13.1", "pino": "^9.6.0", "swagger-ui-express": "^5.0.1", "zod": "^3.23.8"}}
+
+FILE qc-sidecar/scripts/build.mjs [source, 77 lines]
+
+
+FILE qc-sidecar/scripts/migrate.ts [source, 76 lines]
+L25: async function runMigrations(): Promise<void> {
+L63: function maskUrl(url: string): string {
+
+FILE qc-sidecar/server.ts [source, 183 lines]
+L26: app.use(
+L42: app.use(
+L61: app.use('/api/', apiLimiter);
+L64: app.use(express.json({ limit: '10mb' }));
+L65: app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+L71: function shouldLogPath(method: string, path: string): boolean {
+L87: app.use((req, _res, next) => {
+L94: app.get('/health', (_req, res) => {
+L110: app.use('/api/qc', qcRouter);
+L113: app.use('/api/admin', adminRouter);
+L116: app.use('/api/docs', apiDocsRouter);
+L117: app.get('/api/openapi.json', (_req, res) => {
+L125: app.use('/', crossCheckRouter);
+L128: app.use((_req, res) => {
+L133: app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+L144: async function start(): Promise<void> {
+
+FILE qc-sidecar/server/api.ts [source, 160 lines]
+L45: function buildRiskProfile(programCode: string, caseCount: number) {
+L100: export function createApiRouter(): Router {
+L107: router.use('/qc', qcRouter);
+L110: router.use('/admin', adminRouter);
+L116: router.get('/per/dashboard', async (_req: Request, res: Response) => {
+L128: router.get('/per/risk-scores/queue', async (_req: Request, res: Response) => {
+L140: router.get('/per/nudges/high-priority', async (_req: Request, res: Response) => {
+L151: router.post('/risk/assess', (req: Request, res: Response) => {
+
+FILE qc-sidecar/src/adapters/CsvBatchAdapter.ts [source, 292 lines]
+L24: interface CsvRow {
+L28: export class CsvBatchAdapter implements QcCmsAdapter {
+L239: function normalizeProgramCode(raw: string): NormalizedCase['programCode'] {
+L258: function normalizeCaseStatus(raw: string): NormalizedCase['status'] {
+L267: function transformValue(
+
+FILE qc-sidecar/src/adapters/GenericRestAdapter.ts [source, 318 lines]
+L22: export class GenericRestAdapter implements QcCmsAdapter {
+L265: function normalizeProgramCode(raw: string): NormalizedCase['programCode'] {
+L284: function normalizeCaseStatus(raw: string): NormalizedCase['status'] {
+L293: function transformValue(
+
+FILE qc-sidecar/src/adapters/JawnNativeAdapter.ts [source, 324 lines]
+L23: export class JawnNativeAdapter implements QcCmsAdapter {
+L289: function normalizeProgramCode(raw: string): NormalizedCase['programCode'] {
+L308: function normalizeCaseStatus(raw: string): NormalizedCase['status'] {
+L317: function normalizeFrequency(raw: string): NormalizedIncomeRecord['frequency'] {
+
+FILE qc-sidecar/src/adapters/adapter.interface.ts [source, 42 lines]
+L12: export interface TestConnectionResult {
+L21: export interface QcCmsAdapter {
+
+FILE qc-sidecar/src/adapters/adapterRegistry.ts [source, 243 lines]
+L27: export type AdapterType = 'jawn_native' | 'generic_rest' | 'csv_batch';
+L44: function buildKey(tenantId: string, adapterType: AdapterType): string {
+L60: export async function loadAdapterConfigsFromDb(): Promise<void> {
+L134: export function registerAdapterConfig(
+L152: export function resolveAdapter(tenantId: string, adapterType: AdapterType): QcCmsAdapter {
+L177: export function detectAdapter(tenantId: string): QcCmsAdapter {
+L200: export function invalidateAdapter(tenantId: string, adapterType: AdapterType): void {
+L209: export function removeAdapterConfig(tenantId: string, adapterType: AdapterType): void {
+L218: export function listCachedAdapters(): Array<{ tenantId: string; adapterType: string }> {
+L230: export function listRegisteredConfigs(): Array<{ tenantId: string; adapterType: AdapterType }> {
+L240: export function resetRegistry(): void {
+LIMIT L58: * on the DB (keeps unit tests that mock this module simple).
+
+FILE qc-sidecar/src/adapters/adapterTypes.ts [source, 188 lines]
+L10: export type ProgramCode =
+L24: export type CaseStatus = 'active' | 'pending' | 'suspended' | 'closed' | 'expired';
+L26: export interface NormalizedPerson {
+L43: export interface NormalizedIncomeRecord {
+L52: export interface NormalizedBenefitIssuance {
+L61: export interface NormalizedWorkerRecord {
+L70: export interface NormalizedCase {
+L127: export interface CmsAuthConfig {
+L136: export interface FieldMapping {
+L148: export interface CmsConnectionConfig {
+L166: export type AdapterConstructor = new (
+L171: export interface QcCmsAdapter {
+
+FILE qc-sidecar/src/api/qcEvaluator.ts [source, 2040 lines]
+L172: export const ACTIVE_PROGRAMS: ReadonlySet<ProgramCode> = new Set<ProgramCode>([
+L189: function fplMonthly(
+L198: function liheap150Limit(size: number): number {
+L202: function wic185Limit(size: number): number {
+L208: function grossLimit(size: number): number {
+L213: function netLimit(size: number): number {
+L224: function fns310Categories(flags: QcFlag[], programCode: ProgramCode): string[] {
+L255: type SnapFeat =
+L266: type SplitCond = [SnapFeat, '<' | '>' | '>=', number, string];
+L268: type Leaf2 = [number, number];
+L270: interface SnapSpec3 {
+L275: interface SnapSpec7 {
+L281: type SnapSpec = SnapSpec3 | SnapSpec7;
+L1200: function snapFeatVal(
+L1230: function evalSplit(cond: SplitCond, val: number): boolean {
+L1244: function snapQcTreeFromSubmission(submission: CaseSubmission): ErrorPrediction['snapQcTree'] {
+L1270: function fv(feat: SnapFeat): number {
+L1312: function evaluateSnap(
+L1420: function evaluateTanf(
+L1444: function evaluateMedicaid(
+L1470: function evaluateLiheap(
+L1509: function evaluateWic(
+L1558: function evaluateSsi(
+L1611: function evaluateCcdf(
+L1658: function evaluateSection8(
+L1721: function evaluateEitc(
+L1736: description: 'Form 8867 (Paid Preparer Due Diligence Checklist) not present for EITC claim',
+L1771: function evaluateSebt(
+L1819: function evaluateVita(
+L1858: description: 'EITC claimed but Form 8867 due diligence checklist not present on return',
+L1886: function evaluatePhl(
+L1931: export function evaluateCase(submission: CaseSubmission, tenantId: string): QcResult {
+
+FILE qc-sidecar/src/api/types.ts [source, 138 lines]
+L5: export interface CaseSubmission {
+L46: export interface QcFlag {
+L54: export interface ViolationRecord {
+L61: export interface ProofTrace {
+L70: export interface ErrorPrediction {
+L86: export type ErrorRiskBand = 'low' | 'medium' | 'high';
+L88: export interface QcResult {
+L106: export interface SubmissionResponse {
+L114: export interface BatchSubmission {
+L123: export interface UsageRecord {
+L131: export interface UsageSummary {
+
+FILE qc-sidecar/src/infrastructure/db.ts [source, 129 lines]
+L41: function getStandalonePool(): pg.Pool {
+L61: function getStandaloneDb(): NodePgDatabase<typeof qcPlatformSchema> {
+L73: type ParentDbExports = {
+L94: export const db: NodePgDatabase = isStandalone
+L114: export function getTenantDb(): NodePgDatabase<any> {
+L127: export const tenantContextStore: AsyncLocalStorage<{ tenantId: string }> = isStandalone
+
+FILE qc-sidecar/src/infrastructure/qcPlatform.schema.ts [source, 219 lines]
+L28: export const qcCmsConnections = pgTable(
+L64: export type QcCmsConnection = typeof qcCmsConnections.$inferSelect;
+L65: export type InsertQcCmsConnection = typeof qcCmsConnections.$inferInsert;
+L67: export const qcCaseBatches = pgTable(
+L103: export type QcCaseBatch = typeof qcCaseBatches.$inferSelect;
+L104: export type InsertQcCaseBatch = typeof qcCaseBatches.$inferInsert;
+L106: export const qcBatchRecords = pgTable(
+L137: export type QcBatchRecord = typeof qcBatchRecords.$inferSelect;
+L138: export type InsertQcBatchRecord = typeof qcBatchRecords.$inferInsert;
+L147: export const qcTenantApiKeys = pgTable(
+L192: export const qcResults = pgTable(
+L218: export type QcResultRow = typeof qcResults.$inferSelect;
+L219: export type InsertQcResultRow = typeof qcResults.$inferInsert;
+
+FILE qc-sidecar/src/infrastructure/qcSidecarDb.ts [source, 63 lines]
+L27: function getPool(): pg.Pool {
+L59: export const qcDb = drizzle(getPool(), { schema });
+L61: export type QcDb = typeof qcDb;
+
+FILE qc-sidecar/src/kernel/db.ts [source, 37 lines]
+L7: export interface TenantRlsContext {
+L11: export const tenantContextStore = new AsyncLocalStorage<TenantRlsContext>();
+L15: function buildDb(): NodePgDatabase {
+L28: export const db: NodePgDatabase = new Proxy({} as NodePgDatabase, {
+L35: export function getTenantDb(): NodePgDatabase {
+
+FILE qc-sidecar/src/kernel/logger.ts [source, 144 lines]
+L25: type LogLevel = 'debug' | 'info' | 'warn' | 'error' | 'fatal' | 'silent';
+L26: type LogContext = Record<string, unknown>;
+L30: export function scrubErrorSerializer(
+L45: function buildRootLogger(): pino.Logger {
+L77: function toErrorOrContext(value: unknown): Error | LogContext | undefined {
+L86: class QcLogger {
+L138: export const logger = new QcLogger(rootLogger.child({ service: 'qc-sidecar' }), 'qc-sidecar');
+L140: export function createLogger(name: string): QcLogger {
+
+FILE qc-sidecar/src/kernel/piiRedactPaths.ts [source, 40 lines]
+L15: export const piiRedactPaths: string[] = [
+
+FILE qc-sidecar/src/metering/meter.ts [source, 75 lines]
+L11: function getMeterFile(): string {
+L18: export function recordUsage(record: UsageRecord): void {
+L26: export function readAllRecords(): UsageRecord[] {
+L43: export function summarizeUsage(tenantId: string, periodStart: Date, periodEnd: Date): UsageSummary {
+L67: export function getAllTenantSummaries(periodStart: Date, periodEnd: Date): UsageSummary[] {
+
+FILE qc-sidecar/src/middleware/apiKey.ts [source, 301 lines]
+L12: export interface ApiKeyEntry {
+L20: interface ApiKeyStore {
+L28: function loadStaticKeyStore(): ApiKeyStore {
+L55: function getStaticStore(): ApiKeyStore {
+L68: export function hashKey(rawKey: string): string {
+L72: export async function loadDbKeyCache(): Promise<void> {
+L101: export function invalidateDbKeyCache(): void {
+L109: export function generateApiKey(tenantId: string): {
+L125: export function reloadKeyStore(): void {
+L130: export function resolveTenant(rawKey: string): ApiKeyEntry | null {
+L153: function emitAuditEvent(
+L188: export function requireApiKey(req: Request, res: Response, next: NextFunction): void {
+L231: export function requireScope(requiredScope: string) {
+L289: export function requireAdminKey(req: Request, res: Response, next: NextFunction): void {
+
+FILE qc-sidecar/src/migrations/0002_qc_results_and_scopes.sql [source, 32 lines]
+
+
+FILE qc-sidecar/src/mlPlatform.sidecar.schema.ts [source, 69 lines]
+L15: export const predictionHistory = pgTable(
+L51: export type PredictionHistory = typeof predictionHistory.$inferSelect;
+L52: export type InsertPredictionHistory = typeof predictionHistory.$inferInsert;
+L54: export const mlModels = pgTable('ml_models', {
+L68: export type MlModel = typeof mlModels.$inferSelect;
+L69: export type InsertMlModel = typeof mlModels.$inferInsert;
+
+FILE qc-sidecar/src/qcPer.sidecar.schema.ts [source, 55 lines]
+L13: export const perReviewQueue = pgTable(
+L54: export type PERReviewItem = typeof perReviewQueue.$inferSelect;
+L55: export type InsertPERReviewItem = typeof perReviewQueue.$inferInsert;
+
+FILE qc-sidecar/src/routes/admin.routes.ts [source, 753 lines]
+L45: async function getQcDb() {
+L58: function rowToConfig(row: {
+L84: router.get('/cms-connections', requireAdminKey, async (req: Request, res: Response) => {
+L123: router.post('/cms-connections', requireAdminKey, async (req: Request, res: Response) => {
+L203: router.get('/cms-connections/:id', requireAdminKey, async (req: Request, res: Response) => {
+L247: router.patch('/cms-connections/:id', requireAdminKey, async (req: Request, res: Response) => {
+L357: router.delete('/cms-connections/:id', requireAdminKey, async (req: Request, res: Response) => {
+L397: router.post('/cms-connections/:id/test', requireAdminKey, async (req: Request, res: Response) => {
+L534: interface AdapterHealthEntry {
+L544: interface HealthCache {
+L553: router.get('/health', requireAdminKey, async (_req: Request, res: Response) => {
+L620: router.get('/api-keys', requireAdminKey, async (req: Request, res: Response) => {
+L653: router.post('/api-keys', requireAdminKey, async (req: Request, res: Response) => {
+L722: router.delete('/api-keys/:id', requireAdminKey, async (req: Request, res: Response) => {
+
+FILE qc-sidecar/src/routes/apiDocs.routes.ts [source, 399 lines]
+L33: description: 'Tenant API key (scoped). Obtain via POST /api/admin/api-keys.',
+L40: description: 'Platform admin key (QC_ADMIN_KEY env var). Required for /api/admin/* endpoints.',
+L119: path: '/api/qc/health',
+L124: description: 'Sidecar is healthy',
+L141: path: '/api/qc/submit',
+L157: description: 'Cases accepted; results available via resultsUrl',
+L168: path: '/api/qc/results/{submissionId}',
+L177: description: 'Results for the submission',
+L200: path: '/api/qc/accuracy-report',
+L223: path: '/api/qc/usage',
+L225: description: 'Returns metered usage totals for the authenticated tenant.',
+L236: path: '/api/qc/snap-error-rates',
+L238: description: 'Static FY2023 payment error rate data for all 53 SNAP QC jurisdictions.',
+L242: description: 'Error rate array',
+L268: path: '/api/admin/cms-connections',
+L283: path: '/api/admin/cms-connections',
+L314: path: '/api/admin/api-keys',
+L339: description: 'Key generated. rawKey is returned once; store it securely.',
+L358: function buildSpec() {
+L363: title: 'JAWN QC Sidecar API',
+L381: export function getSpec() {
+L388: export const apiDocsRouter = Router();
+
+FILE qc-sidecar/src/routes/crossCheck.routes.ts [source, 114 lines]
+L39: export const crossCheckRouter = Router();
+L68: function axiomSaysEligible(z3Logic: string): boolean {
+LIMIT L33: * divergences on the canonical synthetic 3-person test household.
+LIMIT L42: // Monthly benefit values for the canonical synthetic 3-person test household
+
+FILE qc-sidecar/src/routes/qc.routes.ts [source, 362 lines]
+L10: type AccuracyReportProgram,
+L14: type SnapErrorRateEntry,
+L19: type RegressionTreesResponse,
+L26: router.get('/health', (_req: Request, res: Response) => {
+L42: router.post('/submit', requireScope('qc:submit'), (req: Request, res: Response) => {
+L133: router.get(
+L193: router.get('/accuracy-report', requireScope('qc:report'), async (req: Request, res: Response) => {
+L219: router.get('/usage', requireAdminKey, (req: Request, res: Response) => {
+L259: router.get('/regression-trees', (req: Request, res: Response) => {
+L292: export interface SnapErrorRatesResponse {
+L320: router.get('/snap-error-rates', (req: Request, res: Response) => {
+LIMIT L154: // DB unavailable — proceed to 404 below
+
+FILE qc-sidecar/src/services/featureEngineering.stub.ts [source, 799 lines]
+L3: export interface ProgramFeatureMap {
+L55: type Element = ProgramFeatureMap['elements'][0];
+L134: function getStandardDeduction(householdSize: number): number {
+L139: function getSnapNetLimit(householdSize: number): number {
+L144: function getFpl130(householdSize: number): number {
+L149: function getFpl138(householdSize: number): number {
+L154: export function buildSnapElements(fm: ProgramFeatureMap): Element[] {
+L161: description: 'Very large household composition',
+L169: description: 'Large household composition',
+L179: description: 'Alien member benefit eligibility',
+L186: description: 'Immigration documentation verification',
+L196: description: 'Work registration requirement',
+L207: description: 'ABAWD months exhausted',
+L215: description: 'ABAWD months approaching limit',
+L226: description: 'Student member eligibility',
+L236: description: 'SSN verification required',
+L246: description: 'Residency verification required',
+L257: description: 'Resources exceed program limit',
+L265: description: 'Resources approaching program limit',
+L278: description: 'Vehicle counted as countable resource — verify FMV and exclusion threshold',
+L292: description: 'Recent resource transfer — verify FMV and 36-month look-back compliance',
+L320: description: 'Gross income exceeds 130% FPL',
+L330: description: 'Substantial earned income',
+L340: description: 'High income variance',
+L350: description: 'Significant unearned income',
+L360: description: 'Shelter docs present but zero cost claimed',
+L370: description: 'Shelter cost verification needed',
+L380: description: 'Elderly or disabled member deductions',
+L390: description: 'Dependent care deduction verification',
+L414: description: 'Computed net income exceeds 100% FPL limit after standard deductions',
+L440: description: 'Earned income deduction (20%) required — verify correct computation',
+L484: export function buildTanfElements(fm: ProgramFeatureMap): Element[] {
+L491: description: 'Large household composition',
+L501: description: 'Substantial earned income',
+L511: description: 'Significant unearned income',
+
+FILE qc-sidecar/src/services/ingestion.service.ts [source, 269 lines]
+L22: export interface IngestionRecord {
+L29: export interface IngestionResult {
+L39: class QcIngestionService {
+L269: export const qcIngestionService = new QcIngestionService();
+
+FILE qc-sidecar/src/services/normalization.service.ts [source, 378 lines]
+L18: export interface NormalizationResult {
+L24: export interface RawPayload {
+L28: class NormalizationService {
+L267: function applySingle(payload: RawPayload, key: string): unknown {
+L314: export function normalizeProgramCode(
+L333: function normalizeCaseStatus(raw: string): NormalizedCase['status'] {
+L342: function normalizeFrequency(raw: string): NormalizedIncomeRecord['frequency'] {
+L351: function transformValue(
+L378: export const normalizationService = new NormalizationService();
+LIMIT L311: *     as a structural placeholder so the NormalizedCase record can
+LIMIT L328: `Defaulting to SNAP as structural placeholder — review this record before QC evaluation.`,
+
+FILE qc-sidecar/src/services/perDashboard.service.ts [source, 300 lines]
+L5: export type DataSource = 'db' | 'empty-db';
+L7: export interface PerDashboardResult {
+L19: export async function getPerDashboard(): Promise<PerDashboardResult> {
+L85: export interface RiskQueueItem {
+L100: export interface RiskScoreQueueResult {
+L107: interface TrainingModuleRow extends Record<string, unknown> {
+L112: async function resolveTrainingModulesByCategory(
+L127: async function writeLinkedModuleToMetadata(queueId: number, moduleId: string): Promise<void> {
+L137: export async function getRiskScoreQueue(): Promise<RiskScoreQueueResult> {
+L208: export interface NudgeItem {
+L222: export interface HighPriorityNudgesResult {
+L236: interface RawNudgeRow extends Record<string, unknown> {
+L249: export async function getHighPriorityNudges(): Promise<HighPriorityNudgesResult> {
+
+FILE qc-sidecar/src/services/qcAccuracyReport.service.ts [source, 16 lines]
+
+
+FILE qc-sidecar/src/services/qcModelConfig.service.ts [source, 10 lines]
+
+
+FILE qc-sidecar/src/services/qcOutcomeLabeler.service.ts [source, 404 lines]
+L65: function getRetrainThreshold(
+L81: class QcOutcomeLabelerService {
+L307: type SampleRow = {
+L403: export const qcOutcomeLabelerService = new QcOutcomeLabelerService();
+
+FILE qc-sidecar/src/services/validation.service.ts [source, 181 lines]
+L12: export interface ValidationResult {
+L40: class ValidationService {
+L181: export const validationService = new ValidationService();
+
+FILE qc-sidecar/src/shared/.gitkeep [asset-or-data, ? lines]
+
+
+FILE qc-sidecar/tests/integration/adapterPipeline.integration.test.ts [test, 634 lines]
+L49: function mockFetchOnce(payload: Record<string, unknown>): void {
+L64: function mockFetchByUrl(handler: (url: string) => Record<string, unknown> | null): void {
+L82: function buildRestConfig(overrides: Partial<CmsConnectionConfig> = {}): CmsConnectionConfig {
+L98: describe('GenericRestAdapter → NormalizedCase → QcResult', () => {
+L109: it('produces GROSS_INCOME_EXCEEDED flag for a SNAP case over the 4-person limit ($3,383/mo)', async () => {
+L150: it('produces a verified result for a SNAP case within the 2-person gross limit ($2,215/mo)', async () => {
+L176: it('produces ABAWD_WORK_REQUIREMENT_UNMET for an ABAWD with no hours, no exemption, no CE', async () => {
+L211: it('handles the OBBBA-expanded cohort (age 50–54) and emits an info flag', async () => {
+L242: it('ingests a batch of cases and aggregates parsedRecords / failedRecords correctly', async () => {
+L304: it('propagates a CMS error from ingestSingleCase when the CMS returns a non-OK status', async () => {
+L314: it('produces a QcResult with an audit hash and populated methodologyNote', async () => {
+L340: it('applies field mapping to translate CMS-specific keys to NormalizedCase fields', async () => {
+L387: describe('CsvBatchAdapter → NormalizedCase → QcResult', () => {
+L396: it('ingests a multi-row CSV string and produces NormalizedCase + QcResult for each row', async () => {
+L432: it('routes a TANF CSV row through the TANF evaluator path', async () => {
+L449: it('returns zero records when given an empty CSV string', async () => {
+L458: it('returns zero records when given a header-only CSV (no data rows)', async () => {
+L468: it('applies a custom column mapping defined in the adapter config', async () => {
+L501: it('normalizes unknown programCode values to SNAP (fallback)', async () => {
+L513: it('handles quoted CSV fields that contain commas', async () => {
+L536: describe('Medicaid program path and QcResult self-consistency checks', () => {
+L554: it('evaluates a Medicaid case with an ABAWD member and emits MEDICAID_CE_REQUIREMENT_UNDOCUMENTED', async () => {
+L599: it('produces a fully self-consistent QcResult: submissionId ≠ caseId and all numeric fields are in range', async () => {
+LIMIT L19: *   8. Mock QcCmsAdapter  — custom adapter registered and invoked  (ingestSingleCase)
+LIMIT L30: vi.mock('../../src/kernel/db', () => ({
+LIMIT L31: db: { execute: vi.fn().mockResolvedValue({ rows: [] }) },
+LIMIT L46: const TENANT_MOCK = 'int-test-mock';
+
+FILE qc-sidecar/tests/integration/qcDashboard.integration.test.ts [test, 98 lines]
+L26: describe('QC sidecar dashboard — live DB source', () => {
+L33: it('/per/dashboard returns source: "db" with real case counts', async () => {
+L43: it('/per/risk-scores/queue returns source: "db" ordered by risk score', async () => {
+L70: it('/per/nudges/high-priority returns source: "db" with urgent nudges', async () => {
+L87: it('all three endpoints agree — none returns "empty-db"', async () => {
+
+FILE qc-sidecar/tests/qcOutcomeLabelDuplicateGuard.sidecar.test.ts [test, 205 lines]
+L78: describe('QcOutcomeLabelerService (sidecar) — writePerOutcome duplicate guard', () => {
+L83: it('does NOT emit WARN when row is unlabeled (normal write path)', async () => {
+L105: it('emits WARN with duplicate_label_skipped: true when row is already labeled', async () => {
+L130: it('does NOT call retrainModel when label is skipped', async () => {
+L148: describe('QcOutcomeLabelerService (sidecar) — batch duplicate guard', () => {
+L153: it('does NOT emit duplicate WARN when no already-labeled rows exist', async () => {
+L179: it('emits WARN with duplicate_label_skipped: true when batch detects already-labeled rows', async () => {
+LIMIT L15: // ── Hoisted mocks ─────────────────────────────────────────────────────────────
+LIMIT L17: const mockLoggerSingleton = vi.hoisted(() => ({
+LIMIT L24: vi.mock('../src/kernel/logger', () => ({
+LIMIT L25: createLogger: () => mockLoggerSingleton,
+
+FILE qc-sidecar/tests/unit/adapterRegistry.test.ts [test, 134 lines]
+L28: describe('Adapter Registry', () => {
+L33: it('registers a config and resolves a JawnNativeAdapter', () => {
+L46: it('registers a config and resolves a GenericRestAdapter', () => {
+L60: it('registers a config and resolves a CsvBatchAdapter', () => {
+L72: it('caches adapters after first resolve', () => {
+L84: it('throws when resolving without registered config', () => {
+L90: it('detectAdapter falls back to jawn_native when no config exists', () => {
+L96: it('detectAdapter uses registered adapter when config exists', () => {
+L108: it('invalidateAdapter removes cached adapter', () => {
+L122: it('listCachedAdapters returns cached entries', () => {
+LIMIT L10: vi.mock('../../src/kernel/db', () => ({
+LIMIT L11: db: { execute: vi.fn().mockResolvedValue({ rows: [] }) },
+
+FILE qc-sidecar/tests/unit/featureEngineering.eCode.test.ts [test, 381 lines]
+L26: function makeBase(overrides: Partial<ProgramFeatureMap> = {}): ProgramFeatureMap {
+L71: function codes(fm: ProgramFeatureMap): string[] {
+L77: describe('E08 — Vehicle Resources (7 CFR 273.8(d)(2))', () => {
+L78: it('emits E08 when hasVehicleResource is true', () => {
+L83: it('does not emit E08 when hasVehicleResource is false', () => {
+L88: it('E08 has correct citation and probability', () => {
+L98: it('E08 can coexist with E07 when resources also exceed limit', () => {
+L108: describe('E09 — Transfer of Resources (7 CFR 273.8(g))', () => {
+L109: it('emits E09 when hasRecentResourceTransfer is true', () => {
+L114: it('does not emit E09 when hasRecentResourceTransfer is false', () => {
+L119: it('E09 has correct citation, probability, and fieldName', () => {
+L129: it('E09 and E08 can both fire simultaneously when both flags are set', () => {
+L139: describe('E10 — Categorical Eligibility / BBCE (7 CFR 273.2(j)(2))', () => {
+L140: it('emits E10 when categoricalEligibilityBasis is broad_based', () => {
+L145: it('emits E10 when categoricalEligibilityBasis is bbce', () => {
+L150: it('emits E10 when categoricalEligibilityBasis is expanded_categorical', () => {
+L155: it('does not emit E10 for standard categorical basis', () => {
+L160: it('does not emit E10 when categoricalEligibilityBasis is null', () => {
+L165: it('E10 has correct citation, probability, and observedValue', () => {
+L178: describe('E15 — Net Income (7 CFR 273.9(b))', () => {
+L179: it('emits E15 at high probability when computed net income exceeds 100% FPL limit', () => {
+L198: it('emits E15 at medium probability when within 10% of net limit', () => {
+L216: it('does not emit E15 when computed net income is comfortably under the limit', () => {
+L228: it('scales net limit correctly for larger households', () => {
+L244: describe('E16 — Earned Income Deduction (7 CFR 273.9(d)(2))', () => {
+L245: it('emits E16 when earnedIncomeCents > 0', () => {
+L250: it('does not emit E16 when earnedIncomeCents is 0', () => {
+L259: it('E16 has correct citation and reflects 20% deduction as observedValue', () => {
+L270: it('observedValue rounds down (floor) for non-integer 20% amounts', () => {
+L281: describe('E17 — Standard Deduction (7 CFR 273.9(d)(1))', () => {
+L282: it('always emits E17 for SNAP households (1-person)', () => {
+L287: it('always emits E17 for SNAP households (4-person)', () => {
+L292: it('E17 probability is 0.42 for households of size >= 4', () => {
+L299: it('E17 probability is 0.28 for households of size < 4', () => {
+L306: it('E17 has correct citation and fieldName', () => {
+
+FILE qc-sidecar/tests/unit/fieldMapping.test.ts [test, 187 lines]
+L12: describe('Validation Service — mapping', () => {
+L13: it('passes when all required fields are mapped', () => {
+L29: it('fails when required fields are missing', () => {
+L44: it('passes when required fields are covered by defaults', () => {
+L61: it('warns about missing recommended fields', () => {
+L76: it('warns when transforms reference unmapped fields', () => {
+L91: describe('Validation Service — payload', () => {
+L101: it('passes when payload has all mapped fields', () => {
+L115: it('warns when payload is missing mapped fields', () => {
+L126: it('uses defaults when payload is missing mapped fields', () => {
+L150: describe('Validation Service — config', () => {
+L151: it('validates a generic_rest config with all required fields', () => {
+L161: it('fails when generic_rest config lacks baseUrl', () => {
+L169: it('fails when bearer auth lacks token', () => {
+L179: it('warns when generic_rest uses http', () => {
+
+FILE qc-sidecar/tests/unit/logger.test.ts [test, 120 lines]
+L8: describe('QC sidecar logger', () => {
+L9: describe('scrubErrorSerializer', () => {
+L10: it('normalises an Error into type/message/stack', async () => {
+L18: it('preserves extra enumerable properties', async () => {
+L26: it('omits name/message/stack from spread extras', async () => {
+L38: describe('createLogger', () => {
+L39: it('returns a logger with all expected methods', async () => {
+L50: it('does not throw when called with message only', async () => {
+L60: it('does not throw when called with context object', async () => {
+L67: it('does not throw when called with an Error', async () => {
+L75: it('does not throw when called with Error + extra context', async () => {
+L84: describe('logger singleton', () => {
+L85: it('exports a logger singleton with all methods', async () => {
+L92: describe('child()', () => {
+L93: it('returns a new logger instance', async () => {
+L101: it('child logger does not throw on log calls', async () => {
+L109: describe('piiRedactPaths', () => {
+L110: it('exports the redact list with required compliance fields', async () => {
+
+FILE qc-sidecar/tests/unit/normalization.test.ts [test, 199 lines]
+L12: describe('Normalization Service', () => {
+L23: it('normalises a minimal payload with mapping', () => {
+L41: it('applies defaults for missing fields', () => {
+L65: it('emits missing fields when required fields are absent', () => {
+L82: it('applies transforms correctly', () => {
+L113: it('extracts household members from array payload', () => {
+L143: it('extracts income records from array payload', () => {
+L169: it('extracts worker record from object payload', () => {
+
+FILE qc-sidecar/tests/unit/normalization.unknownProgram.test.ts [test, 159 lines]
+L14: describe('normalizeProgramCode — unknown code warning', () => {
+L15: it('emits a warning (not a silent fallback) when program code is unrecognized', () => {
+L35: it('does NOT emit a warning for valid program codes', () => {
+L68: describe('normalizeProgramCode — alias mapping', () => {
+L69: it('maps SECTION_8 → SECTION8 without a warning', () => {
+L85: it('maps PHL_CITY → PHL without a warning', () => {
+L101: it('maps PHILADELPHIA → PHL without a warning', () => {
+L118: describe('fns310Categories — SNAP-gate', () => {
+L119: it('returns empty fns310Categories for non-SNAP programs', () => {
+L147: it('returns non-empty fns310Categories for SNAP when income is exceeded', () => {
+LIMIT L5: * return SNAP only as a structural placeholder.
+LIMIT L30: expect(result.warnings.some((w) => w.includes('structural placeholder'))).toBe(true);
+LIMIT L31: // Falls back to SNAP as structural placeholder, not silently
+LIMIT L63: expect(result.warnings.some((w) => w.includes('structural placeholder'))).toBe(false);
+
+FILE qc-sidecar/tests/unit/qcEvaluator.ccdf.test.ts [test, 87 lines]
+L6: describe('qcEvaluator — CCDF branch', () => {
+L7: it('high-risk: unlicensed provider → error_detected, errorRiskBand high', () => {
+L29: it('high-risk: unlicensed provider with unverified parent activity → multiple flags', () => {
+L50: it('medium-risk: licensed provider, parent activity unverified → flagged', () => {
+L69: it('low-risk: licensed provider, activity verified → verified, errorRiskBand low', () => {
+
+FILE qc-sidecar/tests/unit/qcEvaluator.eitc.test.ts [test, 98 lines]
+L6: describe('qcEvaluator — EITC branch', () => {
+L7: it('high-risk: Form 8867 missing → error_detected, errorRiskBand high', () => {
+L28: it('medium-risk: Form 8867 status unknown, qualifying child docs not confirmed → flagged', () => {
+L51: it('low-risk: Form 8867 present and qualifying child documented → verified, errorRiskBand low', () => {
+L74: it('evaluation basis references IRC § 6695', () => {
+L86: it('produces unique submissionIds per call', () => {
+
+FILE qc-sidecar/tests/unit/qcEvaluator.liheap.test.ts [test, 75 lines]
+L12: describe('qcEvaluator — LIHEAP branch', () => {
+L13: it('high-risk: income exceeds 150% FPL → error_detected, errorRiskBand high', () => {
+L29: it('marginal-risk: income within 10% of 150% FPL limit → flagged, errorRiskBand medium', () => {
+L42: it('low-risk: income well below 150% FPL → verified, errorRiskBand low', () => {
+L56: it('produces a SHA-256 audit hash', () => {
+L66: it('evaluation basis references 42 U.S.C. § 8624', () => {
+
+FILE qc-sidecar/tests/unit/qcEvaluator.phl.test.ts [test, 73 lines]
+L6: describe('qcEvaluator — PHL (Philadelphia) branch', () => {
+L7: it('high-risk: zero income with no existing determination → error_detected, errorRiskBand high', () => {
+L25: it('medium-risk: income present → residency verification info flag at minimum', () => {
+L45: it('zero income but with existing determination → no critical income flag', () => {
+L62: it('evaluation basis references Philadelphia Code § 19-1301', () => {
+
+FILE qc-sidecar/tests/unit/qcEvaluator.sebt.test.ts [test, 80 lines]
+L6: describe('qcEvaluator — SEBT (Summer EBT) branch', () => {
+L7: it('high-risk: school enrollment not confirmed → error_detected, errorRiskBand high', () => {
+L28: it('medium-risk: school enrolled but verification incomplete → flagged', () => {
+L49: it('low-risk: enrolled and verified → verified, errorRiskBand low', () => {
+L69: it('evaluation basis references 7 CFR Part 292', () => {
+
+FILE qc-sidecar/tests/unit/qcEvaluator.section8.test.ts [test, 76 lines]
+L6: describe('qcEvaluator — Section 8 / HCV branch', () => {
+L7: it('high-risk: zero income → income verification missing → error_detected, errorRiskBand high', () => {
+L24: it('medium-risk: income present but utility allowance and HQS missing → flagged', () => {
+L43: it('low-risk: income present, utility allowance documented, HQS date present → verified, errorRiskBand low', () => {
+L64: it('evaluation basis references SEMAP / 24 CFR 985', () => {
+
+FILE qc-sidecar/tests/unit/qcEvaluator.ssi.test.ts [test, 74 lines]
+L6: describe('qcEvaluator — SSI branch', () => {
+L7: it('high-risk: countable resources exceed individual limit → error_detected, errorRiskBand high', () => {
+L27: it('couple resource limit is $3,000 — assets under couple limit → no critical resource flag', () => {
+L44: it('income exceeds FBR → warning flag SSI_INCOME_EXCEEDS_FBR', () => {
+L58: it('low-risk: assets under limit, income under FBR → verified, errorRiskBand low', () => {
+
+FILE qc-sidecar/tests/unit/qcEvaluator.vita.test.ts [test, 90 lines]
+L6: describe('qcEvaluator — VITA branch', () => {
+L7: it('high-risk: PTIN missing → error_detected, errorRiskBand high', () => {
+L29: it('high-risk: EITC claimed with no Form 8867 → error_detected, errorRiskBand high (V02)', () => {
+L50: it('uses V01-V05 element codes — NOT FNS E01-E22 SNAP codes', () => {
+L67: it('low-risk: PTIN present, no EITC, quality review info flag only → not error_detected', () => {
+
+FILE qc-sidecar/tests/unit/qcEvaluator.wic.test.ts [test, 60 lines]
+L12: describe('qcEvaluator — WIC branch', () => {
+L13: it('high-risk: income exceeds 185% FPL → error_detected, errorRiskBand high', () => {
+L28: it('medium-risk: income within limit but nutritional risk not confirmed → flagged', () => {
+L46: it('low-risk: income within limit and nutritional risk confirmed → verified, errorRiskBand low', () => {
+
+FILE qc-sidecar/tests/unit/qcOutcomeLabeler.test.ts [test, 661 lines]
+L145: function containsValue(obj: unknown, target: unknown): boolean {
+L152: function makeUpdateChain() {
+L160: function makeInsertChain() {
+L177: describe('qcOutcomeLabelerService.writePerOutcome — DB write', () => {
+L178: it('calls db.update for confirmed_error outcome', async () => {
+L189: it('calls db.update for no_error outcome', async () => {
+L198: it('update payload includes outcome, errorAmountCents, errorElements, reviewedBy', async () => {
+L220: it('errorAmountCents defaults to null when not provided', async () => {
+L232: it('errorElements defaults to empty array when not provided', async () => {
+L244: it('does not throw when db.update fails', async () => {
+L260: describe('qcOutcomeLabelerService.writePerOutcome — retraining trigger', () => {
+L261: it('queries retraining threshold count after writing outcome', async () => {
+L272: it('triggers retrainModel when count >= snapRetrainMinSamples (50)', async () => {
+L297: it('does NOT trigger retrainModel when count < threshold', async () => {
+L308: describe('qcOutcomeLabelerService.runNightlyOutcomeLabeling', () => {
+L309: it('returns a result array with one entry per program (SNAP, TANF, MEDICAID)', async () => {
+L319: it('labeled count is 0 when rowCount is undefined', async () => {
+L327: it('labeled count reflects rowCount from DB execute', async () => {
+L348: it('does not throw when execute fails for a program', async () => {
+L354: describe('qcOutcomeLabelerService.retrainModel — no samples', () => {
+L355: it('returns null when no labeled samples are available', async () => {
+L362: describe('qcOutcomeLabelerService.retrainModel — weight computation', () => {
+L363: function makeSamples(n: number, outcome: 'confirmed_error' | 'no_error', elementCodes: string[]) {
+L371: it('returns a RetrainingResult with programCode, samplesUsed, newWeights, triggeredAt', async () => {
+L384: it('includes element weight when element appears in >= 5 samples', async () => {
+L397: it('omits element weight when element appears in < 5 samples', async () => {
+L407: it('error rate weight = 1.0 when all samples are confirmed_error', async () => {
+L416: it('error rate weight = 0 when all samples are no_error', async () => {
+L425: it('weight is correctly computed as truePositive / total for mixed outcomes', async () => {
+L436: it('handles samples with elements_json as array (not string)', async () => {
+L456: it('calls db.insert with onConflictDoUpdate to upsert ml_models row', async () => {
+L466: it('calls qcModelConfigService.invalidate() after successful retraining', async () => {
+L475: it('returns null when db.execute throws during retraining', async () => {
+L482: describe('qcOutcomeLabelerService — out-of-window alert dispatching', () => {
+L483: it('calls maybeAlert when out-of-window count is non-zero during nightly labeling', async () => {
+LIMIT L19: * Mock shape notes:
+LIMIT L28: const mockReturning = vi.hoisted(() => vi.fn().mockResolvedValue([{ id: 1 }]));
+LIMIT L30: const mockUpdate = vi.hoisted(() =>
+LIMIT L31: vi.fn().mockReturnValue({
+
+FILE qc-sidecar/tests/unit/snapQcTree.test.ts [test, 235 lines]
+L83: describe('snapQcTree — populated for all 53 SNAP QC jurisdictions', () => {
+L85: it(`${state}: snapQcTree is defined with modelPeriod and positive meanErrorDollars`, () => {
+L95: describe('snapQcTree — state code is case-insensitive', () => {
+L96: it('md → same result as MD', () => {
+L105: describe('snapQcTree — absent for non-SNAP programs', () => {
+L106: it('absent for MEDICAID', () => {
+L111: it('absent for TANF', () => {
+L117: describe('snapQcTree — MD leaf values (7-node tree, earnedRatio split)', () => {
+L118: it('MD: snapQcTree is populated with correct shape', () => {
+L126: it('MD low-income large HH → $111 leaf', () => {
+L132: it('MD low-income small HH → $50 leaf', () => {
+L139: describe('snapQcTree — PA/NM/VA dollar-per-person mode', () => {
+L140: it('PA low earner → $17.80 leaf', () => {
+L146: it('PA higher earner → $9.40 leaf', () => {
+L157: it('VA low earner high benefit → $36.80 leaf', () => {
+L169: it('NM low earner → $28.10 leaf', () => {
+L176: describe('snapQcTree — newly expanded jurisdictions spot-check', () => {
+L177: it('TX low earner large HH → $41.80 leaf (earned < $50, hhSize > 3)', () => {
+L188: it('CA: snapQcTree is populated', () => {
+L194: it('GU: snapQcTree is populated (3-node tree)', () => {
+L202: it('VI: snapQcTree is populated (3-node tree)', () => {
+L210: it('AK high benefit → $84.20 (rawben high, earned low)', () => {
+L222: it('NY: snapQcTree is populated', () => {
+L228: it('WY: snapQcTree is populated (3-node tree)', () => {
+
+FILE qc-sidecar/tsconfig.json [config, ? lines]
+
+
+FILE qc-sidecar/tsconfig.standalone.json [config, ? lines]

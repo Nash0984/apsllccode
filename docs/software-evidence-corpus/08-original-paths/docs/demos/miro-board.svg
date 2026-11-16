@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="1664">
+  <text x="0" y="64" font-size="64" font-family="noto_sans" font-weight="bold" fill="#1a1a1a">APS demos: try the workflow, inspect the evidence</text>
+  <textArea x="0" y="96" width="3120" height="64" font-size="22" font-family="noto_sans" fill="#595959">Design record, November 12, 2026. Current demonstrations and required integrated architecture are different. No real household data or live agency actions.</textArea>
+  <g id="entry" transform="translate(0,224)" data-frame="Demo entry design">
+    <rect data-type="frame" x="0" y="0" width="960" height="704" fill="#ffffff"/>
+    <text x="32" y="64" font-size="33" font-family="noto_sans" font-weight="bold" fill="#1a1a1a">Start with actions, not a report</text>
+    <textArea x="32" y="96" width="896" height="64" font-size="22" font-family="noto_sans" fill="#595959">We bring the working systems forward and keep the detailed evidence available when needed.</textArea>
+    <rect x="32" y="192" width="432" height="192" fill="#f0f5fd" stroke="none" data-font-family="noto_sans" data-font-size="22" data-text-color="#1a1a1a" data-content="1. Choose a system&lt;br&gt;Income verification or separate SNAP QC&lt;br&gt;Roles and a direct Start link"/>
+    <rect x="496" y="192" width="432" height="192" fill="#f0f5fd" stroke="none" data-font-family="noto_sans" data-font-size="22" data-text-color="#1a1a1a" data-content="2. Try the human handoffs&lt;br&gt;Inputs, calculations, review and records&lt;br&gt;Synthetic limits before interaction"/>
+    <rect x="32" y="416" width="432" height="192" fill="#f0f5fd" stroke="none" data-font-family="noto_sans" data-font-size="22" data-text-color="#1a1a1a" data-content="3. Inspect the boundary&lt;br&gt;What is neural, symbolic or unverified&lt;br&gt;Expandable code and research detail"/>
+    <rect x="496" y="416" width="432" height="192" fill="#f0f5fd" stroke="none" data-font-family="noto_sans" data-font-size="22" data-text-color="#1a1a1a" data-content="4. Explore isolated AI experiments&lt;br&gt;Separate from the system demos&lt;br&gt;Gemini notice before submission"/>
+    <textArea x="32" y="640" width="896" height="40" font-size="18" font-family="noto_sans" fill="#595959">APS company voice. Keyboard-operable controls. Phone, tablet and desktop reflow.</textArea>
+  </g>
+  <g id="current" transform="translate(1120,224)" data-frame="Current source-grounded demonstrations">
+    <rect data-type="frame" x="0" y="0" width="960" height="704" fill="#ffffff"/>
+    <text x="32" y="64" font-size="33" font-family="noto_sans" font-weight="bold" fill="#1a1a1a">Two systems, kept separate</text>
+    <textArea x="32" y="96" width="896" height="64" font-size="22" font-family="noto_sans" fill="#595959">These are browser simulations of selected implemented workflows, not complete live applications.</textArea>
+    <rect x="32" y="192" width="432" height="288" fill="#f0f5fd" stroke="none" data-font-family="noto_sans" data-font-size="22" data-text-color="#1a1a1a" data-content="Income verification&lt;br&gt;Applicant submits fixed evidence&lt;br&gt;Worker confirms and inspects calculation&lt;br&gt;Human decision, escalation and reopen&lt;br&gt;Dated FY2026 fixtures; MD and PA only"/>
+    <rect x="496" y="192" width="432" height="288" fill="#f0f5fd" stroke="none" data-font-family="noto_sans" data-font-size="22" data-text-color="#1a1a1a" data-content="Independent SNAP QC&lt;br&gt;Investigation and fixed no-error finding&lt;br&gt;File assembly and supervisor return/clear&lt;br&gt;Director draft and simulated release&lt;br&gt;No real transmission or benefit ruling"/>
+    <textArea x="32" y="512" width="896" height="96" font-size="22" font-family="noto_sans" fill="#595959">Both use deterministic workflow gates and local synthetic records. Neither calls a model. A role selector is not authorization; a JSON download is not a secured audit ledger.</textArea>
+    <textArea x="32" y="640" width="896" height="40" font-size="18" font-family="noto_sans" fill="#595959">Existing AI experiments remain limited, disconnected and non-decisional.</textArea>
+  </g>
+  <g id="required" transform="translate(2240,224)" data-frame="Required architecture, not all implemented">
+    <rect data-type="frame" x="0" y="0" width="960" height="704" fill="#ffffff"/>
+    <text x="32" y="64" font-size="33" font-family="noto_sans" font-weight="bold" fill="#1a1a1a">Auditable eligibility assistance</text>
+    <textArea x="32" y="96" width="896" height="64" font-size="22" font-family="noto_sans" fill="#595959">These are firm requirements for integration, not claims that the public experiments already satisfy them.</textArea>
+    <rect x="32" y="192" width="432" height="192" fill="#fffbed" stroke="none" data-font-family="noto_sans" data-font-size="22" data-text-color="#1a1a1a" data-content="Human decision required&lt;br&gt;Every eligibility determination&lt;br&gt;Explicit acceptance, rejection or review"/>
+    <rect x="496" y="192" width="432" height="192" fill="#fffbed" stroke="none" data-font-family="noto_sans" data-font-size="22" data-text-color="#1a1a1a" data-content="One governing engine&lt;br&gt;LLM consults the same versioned rules&lt;br&gt;No prompt-based parallel policy copy"/>
+    <rect x="32" y="416" width="432" height="192" fill="#fffbed" stroke="none" data-font-family="noto_sans" data-font-size="22" data-text-color="#1a1a1a" data-content="Two linked records&lt;br&gt;Reproducible facts, policy and calculation&lt;br&gt;Audited model inputs, outputs and tools"/>
+    <rect x="496" y="416" width="432" height="192" fill="#fffbed" stroke="none" data-font-family="noto_sans" data-font-size="22" data-text-color="#1a1a1a" data-content="Authority and safe failure&lt;br&gt;Program, government level, dates, sources&lt;br&gt;Unknown means review, not automatic denial"/>
+    <textArea x="32" y="640" width="896" height="40" font-size="18" font-family="noto_sans" fill="#595959">A neuro-symbolic label, schema or solver result alone is not legal or audit certification.</textArea>
+  </g>
+  <g id="evidence" transform="translate(0,1088)" data-frame="Evidence, checks and limits">
+    <rect data-type="frame" x="0" y="0" width="3200" height="576" fill="#ffffff"/>
+    <text x="32" y="64" font-size="33" font-family="noto_sans" font-weight="bold" fill="#1a1a1a">Evidence, checks and limits</text>
+    <textArea x="32" y="128" width="896" height="128" font-size="22" font-family="noto_sans" fill="#595959"><b>Code, not labels</b><br/>Trace actual provider calls, passed facts, branches and solver.check(). Some functions named Z3 only compare thresholds. Static source review is not a live service test.</textArea>
+    <textArea x="1120" y="128" width="896" height="128" font-size="22" font-family="noto_sans" fill="#595959"><b>Verified workflows</b><br/>Browser journeys passed. Regression tests cover evidence matching and repeated QC review. Keyboard and phone/tablet/desktop checks are not full WCAG certification.</textArea>
+    <textArea x="2240" y="128" width="896" height="128" font-size="22" font-family="noto_sans" fill="#595959"><b>Research informs requirements</b><br/>Neuro-symbolic literature, NIST risk guidance and program-specific records, notices and hearing rules. Applicability still requires agency review.</textArea>
+    <textArea x="32" y="320" width="896" height="96" font-size="18" font-family="noto_sans" fill="#595959"><a href="https://github.com/Nash0984/income-verification-screens/tree/0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b">Pinned income source</a><br/><a href="https://github.com/Nash0984/qc_platform/tree/d605b31cdedf801409908c7721b84c933fe98e2f">Pinned independent QC source</a><br/><a href="https://github.com/Nash0984/jawnarch/tree/a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89">Pinned integrated JAWN source</a></textArea>
+    <textArea x="1120" y="320" width="896" height="96" font-size="18" font-family="noto_sans" fill="#595959"><a href="https://arxiv.org/abs/2012.05876">Neurosymbolic AI: The 3rd Wave</a><br/><a href="https://arxiv.org/abs/2507.11127">Defining neurosymbolic AI</a><br/><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST generative AI profile</a></textArea>
+    <textArea x="2240" y="320" width="896" height="96" font-size="18" font-family="noto_sans" fill="#595959"><a href="https://www.ecfr.gov/current/title-7/section-273.15">SNAP fair hearings</a><br/><a href="https://www.ecfr.gov/current/title-42/section-431.17">Medicaid records</a><br/><a href="https://www.ecfr.gov/current/title-42/section-435.952">Medicaid verification</a></textArea>
+    <textArea x="32" y="448" width="3104" height="64" font-size="18" font-family="noto_sans" fill="#595959">Project notes: docs/demos/design.md, evidence.md, neurosymbolic-code-map.md and audited-neurosymbolic-eligibility.md. No production readiness, complete policy coverage or independent legal validation is claimed.</textArea>
+  </g>
+</svg>

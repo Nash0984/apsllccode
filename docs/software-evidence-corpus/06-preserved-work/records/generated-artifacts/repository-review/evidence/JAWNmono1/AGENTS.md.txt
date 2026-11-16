@@ -1,0 +1,13 @@
+FILE AGENTS.md [documentation, 141 lines]
+L1: # AGENTS.md — JAWN Integrated Benefits Platform
+L5: ## Project Orientation
+L13: ## Protected Files — Never edit directly
+L23: ## Agent behavior rules
+L25: ### 1. Repository orientation sweep (mandatory)
+L29: ### 2. Task claiming (mandatory)
+L39: ### 3. Commit message format
+L43: ### 4. End-of-task canonical document review
+L56: ### 5. PolicyEngine.org naming policy
+L60: ### 6. Major changes require ADR + user approval
+L64: ### 7. Manifest integrity
+L68: ## Demo Architecture

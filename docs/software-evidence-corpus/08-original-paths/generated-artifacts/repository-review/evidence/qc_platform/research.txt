@@ -1,0 +1,1275 @@
+FILE research/benefits-eligibility-accuracy-competitors.md [documentation, 54 lines]
+L1: # Public-benefit eligibility and payment accuracy competitors
+L5: ## Key Facts
+L16: ## Notable Claims Requiring Cross-Reference
+L25: ## Source Quality Assessment
+L32: ## Gaps & Unanswered Questions
+L43: ## Sources
+
+FILE research/build_competitive_preview_data.mjs [source, 179 lines]
+L23: function inline(value) {
+L40: function renderBlocks(sourceLines) {
+
+FILE research/competitive-verification-ledger.md [documentation, 136 lines]
+L1: # Competitive assessment verification ledger
+L5: ## Product and revision boundary
+L16: ## Current remote-source verification
+L22: ## Primary sources refreshed
+L37: ## Product improvements made from findings
+L49: ## Actual verification results
+L51: ### Initial full synthetic TypeScript baseline, before repairs
+L68: ### Targeted repairs and final build/UI checks
+L91: ### Final full application suite
+L97: ## Security scans and code review
+L109: ## Runtime, dependencies and boundaries
+L120: ## How findings continue into development
+
+FILE research/competitive_report_preview.css [source, 155 lines]
+
+
+FILE research/competitive_report_preview.html [source, 29 lines]
+
+
+FILE research/competitive_report_preview.jsx [source, 100 lines]
+L14: function App() {
+LIMIT L70: <div className="hero-meta"><span>Prepared for QC Platform</span><span>Public sources + checked-out code</span><span>Synthetic-data product review</span></div>
+
+FILE research/competitive_report_preview_data.json [config, ? lines]
+
+
+FILE research/competitive_report_vite.config.mjs [source, 31 lines]
+
+
+FILE research/jawn-rule-cards/INDEX.md [documentation, 105 lines]
+L1: # JAWN SNAP rules: index
+L90: ## Cross-cutting findings
+L99: ## Dropped / not imported
+L104: ## Official-text check
+
+FILE research/jawn-rule-cards/abawd.md [documentation, 97 lines]
+L1: # JAWN SNAP rules: abawd (extracted, unverified against official text)
+L4: ### C-020 ABAWD work-hours test and parameters
+L27: ### V-013 ABAWD 3-in-36 time limit
+L40: ### V-014 ABAWD exemptions and area waiver
+L56: ### V-015 SWICA wage cross-match, 240 hours
+L76: ### V-016 "Senior ABAWD Shield" (comment only)
+L86: ### V-017 ABAWD 80-hour document rule
+
+FILE research/jawn-rule-cards/calc-benefit.md [documentation, 61 lines]
+L1: # JAWN SNAP rules: income tests, allotment, minimum benefit
+L3: ### C-007 / V-001: Gross income test
+L13: ### C-008 / V-002: Net income test
+L23: ### C-009 / V-003: Resource test
+L33: ### C-010 / V-005: Allotment (max minus 30% of net)
+L43: ### C-011 / V-005: Minimum benefit
+L53: ### C-012: Max allotment table
+
+FILE research/jawn-rule-cards/calc-deductions.md [documentation, 72 lines]
+L1: # JAWN SNAP rules: deductions (extracted, unverified against official text)
+L4: ### C-001: Earned income deduction (20%)
+L14: ### C-002 / V-004: Standard deduction
+L24: ### C-003: Medical deduction (elderly/disabled)
+L34: ### C-004: Dependent care deduction
+L44: ### C-005: Excess shelter deduction
+L54: ### C-006: Shelter cap and SUA year handling
+L64: ### C-013: Annual-to-monthly conversion
+
+FILE research/jawn-rule-cards/eligibility-nonfinancial.md [documentation, 156 lines]
+L1: # JAWN SNAP rules: eligibility-nonfinancial (extracted, unverified against official text)
+L4: ### V-006 Fail-closed config checks
+L22: ### V-007 Categorical eligibility lookup
+L39: ### V-008 Legacy `evaluate()` rule set
+L57: ### V-009 Citizenship and immigration status
+L75: ### V-010 Student exclusion
+L88: ### V-011 SSI "non-pass-through" exclusion
+L99: ### V-012 SSN, residency, work registration and disqualifications
+L112: ### V-018 Document completeness and staleness
+L129: ### V-019 Expedited service trigger
+L141: ### C-023 Expedited service
+
+FILE research/jawn-rule-cards/governance.md [documentation, 153 lines]
+L1: # JAWN SNAP rules: governance (extracted, unverified against official text)
+L4: ### V-024 Rule-extraction pipeline gating
+L20: ### V-025 Canonical RAC rule validation
+L41: ### L-018 Rules-as-Code draft and publish lifecycle
+L72: ### L-019 Migration journal gate for rule and schema versions
+L96: ### L-020 Effective-date logic across rules
+L122: ### L-021 `ruleChangeLogs.routes.ts` is a read-only log
+L139: ### L-023 `qc-capability.manifest.json` model identities
+
+FILE research/jawn-rule-cards/hr1.md [documentation, 86 lines]
+L1: # JAWN SNAP rules: hr1 (extracted, unverified against official text)
+L4: ### C-021 OBBBA state benefit cost-share
+L30: ### C-022 OBBBA administrative cost-share (75%)
+L54: ### V-031 Internet-fee exclusion from shelter
+L64: ### V-032 H.R. 1 §10103/§10104 axioms
+L77: ### V-033 IEVS discrepancy axiom
+
+FILE research/jawn-rule-cards/qc-calc.md [documentation, 228 lines]
+L1: # JAWN SNAP rules: qc-calc (extracted, unverified against official text)
+L4: ### C-014 QC calc sheet allotment
+L30: ### C-015 QC error determination and variance
+L53: ### C-016 QC calc sheet demo data
+L67: ### C-017 Hybrid gateway net income
+L81: ### C-018 Z3 benefit optimiser
+L105: ### C-019 Income variance and FNS tolerance parameters
+L120: ### V-026 QC calc sheet (income and allotment)
+L134: ### V-027 QC error typing and review completeness
+L153: ### V-028 QC review creation and tenant guards
+L165: ### L-006 Comp I / Comp II error type and error classification
+L203: ### L-007 Over/under-issuance result
+
+FILE research/jawn-rule-cards/qc-lifecycle.md [documentation, 201 lines]
+L1: # JAWN SNAP rules: qc-lifecycle (extracted, unverified against official text)
+L4: ### L-001 QC review lifecycle (status field `qcReviews.reviewStatus`)
+L36: ### L-002 Supervisor authorization of a sampled case
+L68: ### L-003 115-day FNS review window
+L92: ### L-004 Sampling target of 60
+L115: ### L-005 Federal fiscal year assignment
+L136: ### L-008 Sample-month policy as-of date
+L157: ### L-009 NSTR supervisor approval queue
+L180: ### L-010 Supervisor sign-off queue and overdue hours
+
+FILE research/jawn-rule-cards/risk-models.md [documentation, 218 lines]
+L1: # JAWN SNAP rules: risk-models (extracted, unverified against official text)
+L4: ### C-024 Programmatic error risk scorer
+L22: ### C-025 Case risk score (rules A-D)
+L37: ### C-026 SNAP error prediction (composite probability and fallback LAM)
+L59: ### C-027 CART tree leaf means
+L76: ### C-028 Desk aid FPL tables
+L92: ### L-015 Prediction outcome labeling lifecycle
+L127: ### L-016 Weight calibration and retrain gates
+L153: ### L-017 Risk threshold resolution order
+L177: ### V-029 QC outcome labeler
+L191: ### V-030 Cross-program QC status and error rate
+L204: ### L-022 Runbook checklist and policy-control enablement gate
+
+FILE research/jawn-rule-cards/rounding-resolution.md [documentation, 23 lines]
+L1: # Rounding conflicts: what 7 CFR 273.9 and 273.10 say
+L5: ## Result: rounding is a STATE OPTION, not one federal rule
+L14: ## Other facts confirmed or corrected
+L21: ## Open
+
+FILE research/jawn-rule-cards/state-options.md [documentation, 77 lines]
+L1: # JAWN SNAP rules: state-options (extracted, unverified against official text)
+L4: ### V-020 State BBCE gross limits
+L36: ### V-021 State resource limits (PA, MD)
+L51: ### V-022 `*_SNAP_RULES.json` encoding and CA ABAWD
+L66: ### V-023 Maryland SNAP extraction seed
+
+FILE research/jawn-rule-cards/timelines.md [documentation, 125 lines]
+L1: # JAWN SNAP rules: timelines (extracted, unverified against official text)
+L4: ### L-011 Corrective action plan (CAP) lifecycle
+L32: ### L-012 SNAP notice timelines and appeal-right flags
+L75: ### L-013 Fair hearing statutory window
+L99: ### L-014 Labeling window and out-of-window alert
+
+FILE research/notes-snap-qc-2026-11-11.md [documentation, 132 lines]
+L1: # Research Notes: QC Platform competitive analysis
+L6: ## Plan
+L13: ## Focus Areas
+L27: ## Coverage Checklist
+L40: ## Findings Log
+L44: ### Direct SNAP QC vendors and products
+L53: ### Federal workflow, forms and regulatory change
+L60: ### Adjacent state case-management alternatives
+L67: ### Security, interoperability and implementation expectations
+L73: ### QC Platform strengths, gaps and buyer-value priorities
+L91: ### Existing ML and predictive analytics
+L104: ## Conflicts & Open Questions
+
+FILE research/notes.md [documentation, 72 lines]
+L1: # Research Notes: QC Platform public-benefit and tax accuracy
+L6: ## Plan
+L13: ## Focus Areas
+L24: ## Coverage Checklist
+L35: ## Findings Log
+L39: ### Public-benefit accuracy and eligibility tools
+L43: ### Tax filing accuracy and VITA software
+L47: ### SNAP QC, BGL, and specialist alternatives
+L51: ### Government case-management vendors and procurement
+L55: ### Predictive analytics, privacy, and model governance
+L59: ### QC Platform and sibling-product capability/provenance map
+L65: ## Evidence limits and unresolved external facts
+
+FILE research/qc-platform-competitive-analysis.md [documentation, 518 lines]
+L1: # QC Platform Public-Benefit and Tax Accuracy Competitive Assessment
+L8: ## Executive summary
+L26: ## Founder-led civic-tech advantage
+L32: ## Competitive judgment from verified evidence
+L52: ### Verification findings, not standing disclaimers
+L58: ## Findings-to-product implementation plan
+L76: ## What was compared
+L90: ## Broader market: public benefits and tax accuracy
+L103: ### What the evidence supports—and what it does not
+L111: ## Project and code provenance
+L127: ### Complete sibling-product code reuse assessment
+L147: ### Current product evidence
+
+FILE research/render_competitive_report.mjs [source, 210 lines]
+L36: function inlineText(value) {
+L46: function newPage() {
+L51: function ensureRoom(height) {
+L55: function addWrapped(text, { size = 10, color = colors.ink, indent = 0, leading = 1.38, style = "normal", font = "helvetica" } = {}) {
+L69: function addHeading(text, level) {
+L92: function addTableRow(cells, headings) {
+L123: function addBullet(text, numbered = false) {
+L202: title: "QC Platform Public-Benefit and Tax Accuracy Competitive Assessment",
+
+FILE research/rules-mining/CHECKED_2026-10-10.md [documentation, 27 lines]
+L1: # Fact-check log, second upload (2026-10-10)
+L4: ## Imported (active)
+L9: ## JAWN claims found wrong or unsupported
+L16: ## Not verifiable yet (left as draft)
+L22: ## Statute search, whole source zip (recursive, 2026-10-10)
+
+FILE research/rules-mining/FNA_BBCE_CHART_CHECK_2026-10-12.md [documentation, 24 lines]
+L1: # BBCE chart, checked 2026-10-12
+L18: ## Verdict on JAWN claims
+
+FILE research/rules-mining/FNS310_ELEMENTS_CHECK_2026-10-10.md [documentation, 41 lines]
+L1: # FNS-310/380 element + nature-code check (2026-10-10)
+L7: ## 2026 Handbook structure change
+L10: ## JAWN vs 2021 Appendix C (nature codes)
+L18: ## New 2026 elements (FR notice, OMB submission 2026-05-18)
+L22: ## Section 850.2 (2026, OBBB revision) – tier 0
+L30: ## JAWN logic defects (do not port)
+L34: ## CORRECTION after reading the live FNS-380-1 (05-19, OMB 0584-0299, exp 2026-09-30), tier 0
+
+FILE research/rules-mining/JAWN_LIVE_REPO_FINDINGS.md [documentation, 50 lines]
+L1: # JAWN live repo: SNAP rule versions found (read-only walk, 2026-10-10)
+L5: ## Where SNAP logic lives (each is a separate version)
+L16: ## Conflicts to resolve against official text (do not pick by preference)
+L24: ## Useful to import
+L29: ## Compared with the uploaded files (2026-10-10)
+L37: ## Seeds / migrations / constants: where SNAP numbers actually live (scattered)
+
+FILE research/rules-mining/STATE_UTILITY_CHECKED_2026-10-12.md [documentation, 35 lines]
+L1: # State utility allowances: checked against state publications (2026-10-12)
+L5: ## Live (settings/rules/snap-state-utility.json, 25 rules, lint clean)
+L11: ## Staged values that were WRONG
+L15: ## Not verified (no reachable state publication)
+L22: ## Element 110 (Age)
+L26: ## Federal reviewer role audit (2026-10-12)
+L28: ## Giannella trees
+L31: ## State options loaded (settings/rules/snap-state-options.json, 143 rules, tier 1, lint clean)
+
+FILE research/rules-mining/ZIP2_FINDINGS.md [documentation, 14 lines]
+L1: # Second upload (bb5f3a5a-source.zip), 2026-10-10
+L4: ## Done
+L8: ## Conflicts found
+L13: ## Not yet mined (SNAP-relevant, by size)
+
+FILE research/rules-mining/agent-out/_tbl_qcdata.md [documentation, 55 lines]
+L1: | Jur | FY2020 | FY2021 | FY2022 | FY2023 | FY2024 |
+L2: |---|---|---|---|---|---|
+L3: | AK | 17.08/15.7/1.38 n=0 | 22.85/21.25/1.6 n=0 | 56.97/56.69/0.29 n=437 | 60.37/59.59/0.78 n=407 | 24.66/22.5/2.16 n=308 |
+
+FILE research/rules-mining/handbook310-2021-appendixC-nature-codes.json [config, ? lines]
+
+
+FILE research/rules-mining/manifest.json [config, ? lines]
+
+
+FILE research/rules-mining/manifest.py [source, 70 lines]
+L27: def add(origin, path, size, h, kind):
+
+FILE research/rules-mining/replit-jawn-iee-findings.md [documentation, 872 lines]
+L1: # Replit jawn-iee / jawn-quality-control — exhaustive read (2026-10-10)
+L5: ## Reusable values (unverified, tier 2/3 only)
+L15: ## Known-bad / do not use
+L23: ## Structural ideas worth keeping
+L29: # Addendum: plain language, document vision, administrative burden
+L31: ## Plain language (compliance/notices, engine/policy/research/readability)
+L44: ## Document vision (engine/neural/documentVision, documents/verification)
+L58: ## Administrative burden
+L67: # Addendum 2: remaining files read (state machine, PQA, FNS-310 elements service)
+L69: ## Worth taking
+L75: ## Defects / do not copy
+L82: ## qc-platform today
+
+FILE research/rules-mining/state-manual-sources.json [config, ? lines]
+
+
+FILE research/rules-staging/office/NY/NYC/snap/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/AK/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/AL/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/AR/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/AS/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/AZ/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/CA/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/CO/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/CT/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/DC/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/DE/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/FL/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/GA/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/GU/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/HI/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/IA/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/ID/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/IL/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/IN/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/KS/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/KY/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/LA/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/MA/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/MD/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/ME/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/MI/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/MN/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/MO/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/MP/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/MS/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/MT/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/NC/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/ND/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/NE/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/NH/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/NJ/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/NM/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/NV/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/NY/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/OH/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/OK/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/OR/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/PA/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/PR/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/RI/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/SC/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/SD/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/TN/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/TX/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/UT/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/VA/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/VI/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/VT/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/WA/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/WI/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/WV/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/rules-staging/state/WY/snap/options/utility-and-bbce.json [config, ? lines]
+
+
+FILE research/snap-qc-bgl-portfolio-2026-11-11.md [documentation, 65 lines]
+L1: # SNAP QC specialist portfolio and Better Government Lab competition
+L5: ## Key Facts
+L23: ## Notable Claims Requiring Cross-Reference
+L34: ## Source Quality Assessment
+L42: ## Gaps & Unanswered Questions
+L54: ## Sources
+
+FILE research/sources.json [config, ? lines]
+
+
+FILE research/sources/benefits-competitors-01-usda-snap-qc.md [documentation, 305 lines]
+L22: # SNAP Quality Control
+L24: # SNAP Quality Control
+L32: # SNAP Quality Control
+L34: ## Payment Errors
+L40: ### Underpayments
+L46: ### Overpayments
+L52: ## SNAP Quality Control Process
+L62: ### Addressing Payment Errors
+L66: ### Assessing Liabilities
+L75: ## Frequently Asked Questions
+L124: # SNAP Quality Control
+L168: ### Success
+
+FILE research/sources/benefits-competitors-02-cms-medicaid-vendor-pledges.md [documentation, 84 lines]
+L7: # Medicaid Technology Companies Pledge $600M in Savings to Support Community Engagement and Related State Medicaid System Improvements
+L53: ## Related Releases
+L76: ## Contact us
+
+FILE research/sources/benefits-competitors-03-sas-social-benefit-integrity.md [documentation, 222 lines]
+L9: # Identify payment integrity risks faster and reduce losses associated with fraud, waste and abuse of social benefits programs
+L15: ## SAS Payment Integrity for Social Benefits
+L39: ### Detect more fraud, reduce your losses & optimize payment integrity
+L63: ### **Gain a consolidated view of fraud risk & empower limited resources**
+L87: ### **Reduce false positives while boosting efficiency**
+L101: ## Get to know SAS Payment Integrity for Social Benefits
+L103: ## Key features
+L107: ### Data management
+L111: ### Hybrid analytics approach
+L115: ### Advanced analytics with embedded AI
+L119: ### Rule & analytic model management
+L123: ### Detection & prioritized alert generation
+
+FILE research/sources/benefits-competitors-04-search-snippets.md [documentation, 45 lines]
+L1: # Search-result evidence: public-benefit accuracy competitors
+L5: ## Kyyba KQC
+L11: ## AEGIS ISD Medicaid program integrity
+L17: ## Vimo Medicaid Express
+L23: ## Gainwell integrated eligibility
+L29: ## Maximus Texas integrated support
+L35: ## CMS vendor commitments page
+L41: ## Department of Labor benefit accuracy report
+
+FILE research/sources/bgl-snap-qc-integration-2026-11-11.md [documentation, 23 lines]
+L1: # Better Government Lab SNAP QC code integration
+L5: ## Pinned source and license
+L13: ## What changed in QC Platform
+L19: ## Limits and reuse decision
+
+FILE research/sources/direct-vendors-01-maximus-accuracy-assistant.md [documentation, 69 lines]
+L7: # Maximus launches error prevention solution for state Supplemental Nutrition Assistance Programs (SNAP)
+L50: ## Related topics
+L54: ## Read more
+L59: ### Maximus board authorizes expansion to purchase program of Maximus common stock
+L64: ### Maximus wins $263M Pennsylvania Enrollment Broker contract
+L69: ### Maximus renews PA Enrollment Assistance Program contract
+
+FILE research/sources/direct-vendors-02-conduent-verisight.md [documentation, 76 lines]
+L24: # Conduent Introduces VeriSight Identity Validation and Bank Account Owner Verification Solutions to Combat Fraud and Strengthen Government Aid Programs
+
+FILE research/sources/direct-vendors-03-deloitte-snap-payment-accuracy.md [documentation, 299 lines]
+L11: # SNAP Payment Accuracy
+L86: ### Solutions for success
+L88: #### Whether you’re looking to enhance SNAP payment accuracy or simply want to understand the latest regulatory changes, we’re here to help. Let’s talk about how our tools and experience can support y
+L108: ### Solution Spotlight
+L110: #### Explore our select SNAP payment accuracy solutions, designed to help state agencies improve program integrity and community outcomes. Ready to take the next step or just starting your journey? We
+L136: ### NextGen360 Verification Hub
+L138: #### Deloitte’s NextGen360 Verification Hub platform contains a comprehensive suite of features which enhance SNAP accuracy, improve customer and worker efficiency, and provide a data-driven approach 
+L221: ### Resources
+L267: ### Connect with us
+L273: ### Get in touch
+L277: #### [Shawn Bowers](https://www.deloitte.com/us/en/about/people/profiles.shawn-bowers+1231f198.html)
+L289: #### [Kenny J. Smith](https://www.deloitte.com/us/en/about/people/profiles.kensmith+4d7bb900.html)
+
+FILE research/sources/direct-vendors-snippets.md [documentation, 45 lines]
+L1: # Direct SNAP QC vendors and products — search-snippet evidence
+L5: ## Search 1 — Maximus Accuracy Assistant
+L15: ## Search 2 — Conduent VeriSight
+L25: ## Search 3 — Public Consulting Group (PCG)
+L35: ## Search 4 — Gainwell/HMS, Deloitte, federal/state comparison
+L44: ## Coverage limits
+
+FILE research/sources/federal-workflow-01-handbook-310.md [documentation, 67 lines]
+L22: # Page or Content Not Found
+L26: ## What can you do?
+L33: ### Other FNA websites
+
+FILE research/sources/federal-workflow-02-ecfr-part-275.md [documentation, 1773 lines]
+L11: # Website Feedback
+L57: # [eCFR](https://www.ecfr.gov/ "eCFR Home")
+L59: ## The Electronic Code of Federal Regulations
+L61: # Title 7
+L199: #### Authority:
+L561: #### Editorial Note:
+L565: # PART 275—PERFORMANCE REPORTING SYSTEM
+L567: #### Authority:
+L573: #### Editorial Note:
+L577: ## Subpart A—Administration
+L579: #### § 275.1 General scope and purpose.
+L585: #### § 275.2 State agency responsibilities.
+
+FILE research/sources/federal-workflow-03-fns-380-1-notice.md [documentation, 542 lines]
+L45: # Notice
+L47: # Agency Information Collection Activities: FNS-380-1 Supplemental Nutrition Assistance Program's Quality Control Review Schedule
+L398: # AGENCY:
+L402: # ACTION:
+L406: # SUMMARY:
+L410: # DATES:
+L414: # ADDRESSES:
+L425: # FOR FURTHER INFORMATION CONTACT:
+L432: # SUPPLEMENTARY INFORMATION:
+L462: ## Reporting
+L488: ## Recordkeeping
+
+FILE research/sources/federal-workflow-04-handbook-310.md [documentation, 5813 lines]
+L12: ## Supplemental Nutrition Assistance Program \[Image: Im3\]
+L14: ## Quality Control Review Handbook
+L21: ### Table of Contents
+L23: # INTRODUCTION.....1-1
+L53: # Chapter 2
+L55: ## BASIC REVIEW PROCESS.....2-1
+L99: ## CASE RECORD REVIEWÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖ3—1
+L121: # Chapter 4
+L123: ## FIELD INVESTIGATION.....4-1
+L291: # Chapter 8
+L293: ## NON-FINANCIAL ELIGIBILITY CRITERIA.....8-1
+L384: # Chapter 10
+
+FILE research/sources/federal-workflow-05-usda-qc-process.md [documentation, 305 lines]
+L22: # SNAP Quality Control
+L24: # SNAP Quality Control
+L32: # SNAP Quality Control
+L34: ## Payment Errors
+L40: ### Underpayments
+L46: ### Overpayments
+L52: ## SNAP Quality Control Process
+L62: ### Addressing Payment Errors
+L66: ### Assessing Liabilities
+L75: ## Frequently Asked Questions
+L124: # SNAP Quality Control
+L168: ### Success
+
+FILE research/sources/federal-workflow-snippets.md [documentation, 41 lines]
+L1: # Federal SNAP QC workflow — search-snippet evidence
+L5: ## USDA Handbook 310 and 2026 policy
+L12: ## Regulations and reporting
+L23: ## Form, system, and timeliness
+
+FILE research/sources/gapfill-01-github-release-v270.md [documentation, 552 lines]
+L11: # v2.7.0: Harmonize dollar amounts across years with dollar values in rules
+L19: # Choose a tag to compare
+L21: ## Sorry, something went wrong.
+L27: ## Sorry, something went wrong.
+L29: ### Uh oh!
+L33: ## No results found
+
+FILE research/sources/gapfill-02-etsa-sam-solicitation.md [documentation, 114 lines]
+L44: # The requirement supports the procurement software and associated support services for use by volunteer tax preparers under the Internal Revenue Service (IRS) Electronic Tax Software Application (ETS
+L50: #### Looking for contract opportunity help?
+L80: ## Attachments/Links
+
+FILE research/sources/gapfill-02-irs-vita-handbook.md [documentation, 4269 lines]
+L6: # Publication 5683
+L8: # VITA/TCE Handbook for Partners and Site Coordinators
+L18: ### VOLUNTEER HOTLINE
+L26: ### CONTACT INFORMATION FOR PARTNERS, COORDINATORS, VOLUNTEERS
+L38: ### CONTACT INFORMATION FOR TAXPAYERS
+L55: ## TABLE OF CONTENTS
+L114: ## MESSAGE FROM THE SPEC DIRECTOR
+L148: ## SPEC MISSION
+L154: ## BACKGROUND
+L203: ## PURPOSE OF THIS HANDBOOK
+L224: ## CHAPTER 1: VITA/TCE Program Guidelines
+L267: ### CHAPTER 1-1: Partner and Coordinator Responsibilities
+
+FILE research/sources/gapfill-02-state-delivery-lists-readme.md [documentation, 188 lines]
+L5: # Blended delivery lists by state (2022-24 public QC data)
+L30: ## How each list is built
+L72: ## File names: the statistic-goal pairing
+L92: ## National-only lists (`national_delivery_*`)
+L123: ## Columns
+L169: ## Caveats
+
+FILE research/sources/gapfill-snippets.md [documentation, 34 lines]
+L1: # Search-result snippets: BGL SNAP QC jurisdiction gap-fill
+L5: ## GitHub modeling findings
+L12: ## Better Government Lab current resource page
+L19: ## BGL workbook resource page
+L26: ## Tax preparation quality-control gap-fill
+
+FILE research/sources/github-solutions-2026-11-10.md [documentation, 44 lines]
+L1: # Public GitHub solution review — 2026-11-10
+L3: ## Method and boundary
+L9: ## Candidates
+L11: ### Better Government Lab `giannella/snap_qc`
+L20: ### PolicyEngine `snap-qc-sim`
+L28: ### Other useful patterns
+L40: ## Product and regulatory boundary
+
+FILE research/sources/gov-procurement-01-texas-eligibility-rfp.md [documentation, 1816 lines]
+L5: # TEXAS Health and Human Services
+L7: #### Cecile E. Young, Executive Commissioner
+L17: ## Responses Due: See Section 3.1, Schedule of Events
+L19: #### NIGP Class/Item Codes
+L33: ## Table of Contents
+L144: # ARTICLE I. EXECUTIVE SUMMARY, DEFINITIONS, AND AUTHORITY
+L146: #### 1.1 INTRODUCTION
+L165: #### 1.2 DEFINITIONS
+L435: #### 1.3 AUTHORITY
+L442: # ARTICLE II. SCOPE OF WORK
+L444: #### 2.1 DESCRIPTION OF SERVICES
+L446: #### Refer to <u>Exhibit E, Scope of Work (SOW).</u>
+
+FILE research/sources/gov-procurement-02-guam-integrated-eligibility.md [documentation, 490 lines]
+L16: ### Meet the DPHSS team leading today’s conference
+L36: ### The purpose of today is to clarify the RFP; not to amend it.
+L64: ### Five topics will take us from mission to submission
+L66: ### AGENDA
+L95: ### Department of Public Health & Social Services
+L130: ### Division of Public Welfare: Overview
+L179: ### DPHSS is procuring one modern replacement IE&E solution
+L181: ## ONE
+L207: ### One solution will serve all benefit programs
+L238: ## Efficient case management Transparent reporting
+L263: ### The solution must support four significant program caseloads
+L297: ### Responsiveness starts with eight mandatory qualifications
+
+FILE research/sources/gov-procurement-03-section508-procurement.md [documentation, 103 lines]
+L32: # Accessibility In Procurement I: Pre-Soliciation
+L34: ## Purpose
+L40: ## Compliance
+L44: ## Pre-Solicitation
+L46: ### Defining the Requirement
+L50: ### Market Research
+L54: ### Stakeholders
+L60: ### Accessibility Requirements
+L67: ### VPAT® [Templates (https://www.itic.org/policy/accessibility/vpat)](https://www.itic.org/policy/accessibility/vpat)
+L73: ## Alternatives\
+L77: ### Tools\
+L81: ### Sample Language for RFI:\
+
+FILE research/sources/govtech-buyer-requirements-01-snap-state-system-security.md [documentation, 1071 lines]
+L7: ### Food and Nutrition Service, USDA
+L72: #### APPENDIX A TO PART 277—PRINCIPLES FOR DETERMINING COSTS APPLICA- BLE TO ADMINISTRATION OF SNAP BY STATE AGENCIES
+L243: ### Food and Nutrition Service, USDA
+L707: ### Food and Nutrition Service, USDA
+L947: ### Food and Nutrition Service, USDA
+L1017: ## PART 278—PARTICIPATION OF RE- TAIL FOOD STORES, WHOLESALE FOOD CONCERNS AND INSURED FINANCIAL INSTITUTIONS
+L1051: #### § 278.1 Approval of retail food stores and wholesale food concerns.
+
+FILE research/sources/govtech-buyer-requirements-02-section508-purchasing.md [documentation, 97 lines]
+L32: # Section 508 Standards and Exceptions Chart & Examples
+L40: ## **Examples**
+L81: ## Related Resources
+
+FILE research/sources/govtech-buyer-requirements-03-snap-data-exchange.md [documentation, 1059 lines]
+L5: # Food and Nutrition Service (FNS) Supplemental Nutrition Assistance Program (SNAP)
+L7: # Longitudinal Data Project – Parameters for Participation (PFP) for Interested States
+L17: # <u>Table of Contents</u>
+L45: ## 1. Introduction
+L64: ### 1.1. SNAP Longitudinal Data Project at a Glance
+L86: ## 2. Purpose
+L116: ## 3. Overview
+L148: ### 3.1 Collaboration with the Census Bureau
+L190: ### 3.2 Conducting Research
+L257: ## 4. Parameters for Participation
+L280: ### 4.1 Grant Funding
+L308: #### 4.1.1 Types of Applications Considered
+
+FILE research/sources/govtech-buyer-requirements-snippets.md [documentation, 53 lines]
+L1: # Search-result snippet evidence (snippet-only)
+L5: ## Search 1: USDA SNAP QC technology procurement security Section 508 interoperability
+L16: ## Search 2: FedRAMP state government benefits software security requirements
+L27: ## Search 3: SNAP state eligibility system integration SFTP API procurement
+L41: ## Search 4: USDA FNS SNAP QC system modernization cloud security
+
+FILE research/sources/ml-governance-01-nist-ai-rmf.md [documentation, 1529 lines]
+L9: ## Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+L17: # Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+L53: ### Table of Contents
+L127: ### List of Figures
+L163: ### Executive Summary
+L259: ### Part 1: Foundational Information
+L261: #### 1. Framing Risk
+L475: #### 2. Audience
+L556: #### 3. AI Risks and Trustworthiness
+L803: #### 4. Effectiveness of the AI RMF
+L837: ### Part 2: Core and Profiles
+L839: #### 5. AI RMF Core
+
+FILE research/sources/ml-governance-02-hhs-public-benefits-ai.md [documentation, 1441 lines]
+L36: ## United States Department of Health & Human Services
+L41: ## Introduction
+L103: ## Objectives
+L116: ## Scope
+L164: ## AI used in benefits administration
+L184: ### Key areas of opportunity
+L221: ### Key areas of risk
+L236: ### Uses of AI Presumed to Impact Rights or Safety
+L319: ### Uses of AI that may impact rights or safety
+L325: #### Examples include, but are not limited to:
+L339: ### Uses of AI that are unlikely to impact rights or safety
+L392: ### Other risks, applicable across risk tiers
+
+FILE research/sources/ml-governance-03-irs-ai-privacy.md [documentation, 3 lines]
+L1: # Fetch result note
+
+FILE research/sources/ml-governance-04-uscode-7216.md [documentation, 95 lines]
+L29: ### §7216\. Disclosure or use of information by preparers of returns
+L61: #### Editorial Notes
+L63: #### Amendments
+L75: #### Statutory Notes and Related Subsidiaries
+L77: #### Effective Date of 1989 Amendment
+L83: #### Effective Date of 1988 Amendment
+L87: #### Effective Date of 1984 Amendment
+L91: #### Effective Date
+
+FILE research/sources/ml-governance-05-irs-privacy-confidentiality.md [documentation, 1326 lines]
+L5: ## iåÉêz\|ìE Confidentiality, and Civil Rights
+L30: ## TABLE OF CONTENTS
+L101: ## TABLE OF CONTENTS
+L142: # Privacy, Confidentiality, and Civil Rights - A Public Trust
+L144: ## Introduction
+L153: ## Background
+L162: ## Protection Against Legal Action
+L179: ## Penalty for Unauthorized Disclosures or Uses
+L183: ## Privacy and Confidentiality - Key Principles
+L185: ## Privacy and Con�dentiality – Key Principles
+L208: ## Taxpayer Information
+L212: ## Taxpayers Must Participate in Return Preparation
+
+FILE research/sources/ml-governance-06-nist-monitoring.md [documentation, 2154 lines]
+L8: # Challenges to the Monitoring of Deployed AI Systems
+L33: # NIST Trustworthy and Responsible AI NIST AI 800-4
+L35: # Challenges to the Monitoring of Deployed AI Systems
+L37: ## Center for AI Standards and Innovation
+L79: #### NIST Technical Series Policies
+L84: #### Publication History
+L88: #### How to Cite this NIST Technical Series Publication
+L94: #### Author ORCID iDs
+L116: ### Abstract
+L132: ### Keywords
+L138: ### Table of Contents
+L174: ### List of Tables
+
+FILE research/sources/ml-governance-snippet-evidence.md [documentation, 27 lines]
+L1: # Snippet evidence for ML-governance research (retrieved 2026-11-11)
+L5: ## USDA FNS — SNAP Quality Control
+L11: ## USDA FNS — SNAP Efficiency and Effectiveness Measures
+L17: ## Gules-Guctas, Public Administration Review (2026 issue; first published 2025-09-25)
+L22: ## Russell Sage Foundation summary of the same study
+L26: ## Caveat
+
+FILE research/sources/news-conduent-snap-accuracy.md [documentation, 420 lines]
+L287: #### Can't find what you're looking for? We’re here to help.
+L293: # Drive progress in every process
+L301: ## Turn complexity into clarity with AI-driven transformation
+L309: ## Accelerate your operations with AI and automation
+L317: ## Elevate customer experiences at every turn
+L325: ## Transform the way the world travels
+L333: ## Navigate the new era of government efficiency
+L341: ## Turn financial blind spots into big savings
+L349: ## Fight fraud for all who depend on you
+L357: ## Ignite healthcare claims efficiency
+L416: #### Interested in joining Conduent? Browse our current openings.
+
+FILE research/sources/news-fna-policy-memo-26-06.md [documentation, 5058 lines]
+L65: # SNAP FNA Handbook 310 – FY 2027 Revisions
+L121: # Supplemental Nutrition Assistance Program
+L123: # Quality Control Review Handbook
+L125: # Food and Nutrition Administration
+L137: ### Table of Contents
+L312: # Chapter 1 : Introduction
+L314: #### 100 General
+L321: #### 110 Purpose
+L378: #### 120 Objectives
+L392: #### 130 Definitions
+L1111: #### 140 Handbook Modification
+L1122: #### 150 Administration of the QC System
+
+FILE research/sources/news-gainwell-snap-accuracy.md [documentation, 194 lines]
+L9: # Gainwell Technologies Advances SNAP Accuracy with Predictive Analytics and Data Intelligence
+L47: ## Recent News
+L51: #### [The Hidden Cost of Fragmented Provider Data: A shared provider data foundation, finally within reach](https://www.fiercehealthcare.com/sponsored/hidden-cost-fragmented-provider-data)
+L57: #### [Gainwell Technologies to Showcase How States Are Modernizing Medicaid at MESC 2026](https://www.gainwelltechnologies.com/resources/news/gainwell-technologies-to-showcase-how-states-are-modernizi
+L63: #### [Medicaid’s Quiet Pivot from Recovery to Prevention](https://bamberghealth.com/article/provider-revalidation-front-door-control-medicaid-program-integrity?utm_source=sendpulse&utm_medium=email&ut
+L69: #### [Gainwell Provider Everywhere Simplifies Cross-State Medicaid Provider Enrollment](https://www.gainwelltechnologies.com/resources/news/gainwell-provider-everywhere-simplifies-cross-state-medicaid
+L75: #### [Chief Medical Officer Dr Gary Call On The Healthcare Leadership Operating System](https://medium.com/authority-magazine/chief-medical-officer-dr-gary-call-on-the-healthcare-leadership-operating-
+L81: #### [Big Companies Position Themselves for Payday From $50B Federal Rural Health Fund](https://kffhealthnews.org/rural-health/rural-health-transformation-program-cms-state-contractors-ehr-patients/)
+L87: #### [The Hidden Cost of Fragmented Provider Data: A shared provider data foundation, finally within reach](https://www.fiercehealthcare.com/sponsored/hidden-cost-fragmented-provider-data)
+L93: #### [Gainwell Technologies to Showcase How States Are Modernizing Medicaid at MESC 2026](https://www.gainwelltechnologies.com/resources/news/gainwell-technologies-to-showcase-how-states-are-modernizi
+L99: #### [Medicaid’s Quiet Pivot from Recovery to Prevention](https://bamberghealth.com/article/provider-revalidation-front-door-control-medicaid-program-integrity?utm_source=sendpulse&utm_medium=email&ut
+L105: #### [Gainwell Provider Everywhere Simplifies Cross-State Medicaid Provider Enrollment](https://www.gainwelltechnologies.com/resources/news/gainwell-provider-everywhere-simplifies-cross-state-medicaid
+
+FILE research/sources/news-pcg-snap-panel-2026.md [documentation, 9 lines]
+L5: # 404 Not Found
+
+FILE research/sources/news-pcg-snap-services.md [documentation, 108 lines]
+L11: # Public Assistance   Solutions
+L17: ## Our Services Include:
+L28: ## Explore More Solutions
+L46: ## Recent News and Insights
+L78: ## Learn More About Our Solutions
+
+FILE research/sources/snap-bgl-01-bgl.md [documentation, 70 lines]
+L9: ## SNAP Quality Control Resources for States
+L13: ### Highlights
+L21: ## Implementation Resources
+L23: #### SNAP Data Modeling Workshops (Safety Net Response Network)
+L40: #### State-Specific Excel Workbooks with Flagging Rules for Improving Secondary Review
+L44: #### Uncapped Benefit Analysis
+L50: #### SNAP Error Prediction with Regression Trees
+L54: ## Resources for Policymakers
+L56: #### SNAP QC Error Viewer
+L64: #### SNAP PER Cost Share Projection: Impact of Removing the QC Tolerance Threshold QC Error Viewer
+
+FILE research/sources/snap-bgl-02-github-mathematica.md [documentation, 492 lines]
+L23: ## Latest commit
+L35: ## History
+L43: ## Folders and files
+L93: ## Repository files navigation
+L95: # snap\_qc
+L109: ## Updates and compatibility
+L117: ## Two versions of this pipeline
+L131: # v2 documentation (recommended)
+L135: ## Requirements
+L143: # add "rpart" only if you want the optional bagged-CART engine
+L154: ## Where to start
+L186: ## How v2 works
+
+FILE research/sources/snap-bgl-03-github-mathematica.md [documentation, 353 lines]
+L11: # SNAP data analytics and technical assistance
+L32: ## Opportunities to strengthen SNAP performance
+L96: ## How we help states turn insights into improvements
+L100: ### Discover
+L110: ### Design
+L120: ### Implement
+L130: ## Our work in action
+L136: ### Supporting States on Payment Accuracy
+L142: ### SNAP Quality Control Data Analytics
+L148: ### SNAP Modernization
+L154: ### SNAP Employment and Training Program Improvement
+L160: ### Client Access and Operational Improvement
+
+FILE research/sources/snap-bgl-04-state-workbooks.md [documentation, 49 lines]
+L9: ## SNAP Error Flagging Rules: State-Specific Excel Workbooks
+L13: ### Highlights
+L23: ### About the workbooks
+L31: ### How to use the workbooks
+L39: ### How these tools were developed and validated
+L45: ### For more information or assistance
+
+FILE research/sources/snap-bgl-05-kyyba.md [documentation, 7 lines]
+L5: # 404
+L7: ## This page could not be found.
+
+FILE research/sources/snap-bgl-06-veritygov.md [documentation, 63 lines]
+L9: # Lower SNAP error rates before states start paying for them.
+L19: ## SNAP state cost sharing is tied to payment error rates
+L25: ## Capabilities
+L34: ## From first look to results
+L43: ## Built for state benefits programs
+L57: ## Request an error-rate and backlog briefing for your state's SNAP program.
+L61: ## More platforms from Alpha
+
+FILE research/sources/snap-bgl-07-readme-v270.md [documentation, 304 lines]
+L5: # snap_qc
+L17: ## Updates and compatibility
+L23: ## Two versions of this pipeline
+L35: # v2 documentation (recommended)
+L37: ## Requirements
+L43: # add "rpart" only if you want the optional bagged-CART engine
+L54: ## Where to start
+L84: ## How v2 works
+L100: ## Statistics and goal metrics
+L112: ## v2 scripts
+L130: ## Tree visualization (exploration)
+L155: ## Key settings (v2)
+
+FILE research/sources/snap-bgl-08-changelog.md [documentation, 388 lines]
+L5: # Changelog
+L15: ## [Unreleased]
+L17: ## [2.7.0] - 2026-10-06
+L23: ### Changed
+L46: ### Added
+L50: ### Moved
+L56: ## [2.6.0] - 2026-08-24
+L63: ### Changed
+L110: ### Added
+L143: ### Fixed
+L148: ### Removed
+L151: ## [2.5.0] - 2026-08-14
+
+FILE research/sources/snap-bgl-09-license.md [documentation, 205 lines]
+L1: Source: https://raw.githubusercontent.com/giannella/snap_qc/eedb3f5027d1e22905c69734a96635c46d031033/LICENSE
+L2: Title: 
+L3: Fetched: 2026-11-11T10:21:40.034Z
+
+FILE research/sources/snap-bgl-10-release-v270.md [documentation, 552 lines]
+L11: # v2.7.0: Harmonize dollar amounts across years with dollar values in rules
+L19: # Choose a tag to compare
+L21: ## Sorry, something went wrong.
+L27: ## Sorry, something went wrong.
+L29: ### Uh oh!
+L33: ## No results found
+
+FILE research/sources/snap-bgl-11-arxiv-ai-simulation.md [documentation, 1222 lines]
+L17: # Reducing SNAP Payment Errors at Lower Cost With AI:    A Simulation Study
+L46: ## Introduction
+L137: ## 1 Data
+L255: ## 2 Selection approaches and simulation design
+L284: ### 2.1 Risk-based review
+L286: #### Approach.
+L301: #### Simulation assumptions.
+L384: ### 2.2 AI-based review
+L386: #### Approach.
+L414: #### Simulation assumptions.
+L475: #### Comparing the approaches.
+L494: ### 2.3 Combined review
+
+FILE research/sources/snap-bgl-12-kyyba-platform.md [documentation, 61 lines]
+L7: # KQC — Quality Control Solution
+L13: ## Introducing KQC
+L19: ## Key Features of KQC
+L21: ### Integrated Case Review
+L25: ### Comprehensive Reporting
+L29: ### Corrective Action Management
+L33: ### Interoperability
+L37: ## Benefits for Government Agencies
+L39: ### Enhanced Program Integrity
+L43: ### Improved Efficiency
+L47: ### Data-Driven Decision Making
+L51: ### Increased Transparency and Accountability
+
+FILE research/sources/state-system-alternatives-01-alabama-qc-rfp.md [documentation, 18 lines]
+L1: Source: https://dhr.alabama.gov/snap-quality-control-review-assessment-and-training-rfp/
+L2: Title: SNAP Quality Control Review Assessment and Training RFP – Alabama Department of Human Resources
+L3: Fetched: 2026-11-11T02:50:12.628Z
+
+FILE research/sources/state-system-alternatives-02-maine-qa-procurement.md [documentation, 139 lines]
+L5: ## PROCUREMENT JUSTIFICATION FORM (PJF)
+L44: ### PART III: SUPPLEMENTAL INFORMATION
+L85: ### PART III: SUPPLEMENTAL INFORMATION
+L107: ### PART IV: AMERICAN RESCUE PLAN ACT (ARPA) / MAINE JOBS & RECOVERY PLAN (MJRP)
+L117: ### PART V: CONFLICTS OF INTEREST (COI); CONTRACT WITH THE STATE
+
+FILE research/sources/state-system-alternatives-03-usda-ptig-2026.md [documentation, 119 lines]
+L38: # FY 2026 SNAP Process and Technology Improvement Grants
+L40: ## FY 2026 PTIG Awardees
+L58: ## Purpose
+L68: ## Critical Dates
+L90: ## Who May Apply
+L100: ## Funding and Duration
+L110: ### Application for Federal Assistance Forms
+
+FILE research/sources/state-system-alternatives-snippets.md [documentation, 98 lines]
+L1: # Snippet-only evidence: adjacent state case-management alternatives
+L5: ### OFFICE OF STATE PROCUREMENT SERVICES
+L10: ### Rapid deployment of Quality Assurance infrastructure - HigherGov
+L15: ### FY 2026 SNAP Process and Technology Improvement Grants | Food and Nutrition Administration
+L20: ### Georgia Procurement Registry #PE-42700-RFI-2026-000000012 | Govly
+L25: ### SNAP Quality Control Review Assessment and Training RFP – Alabama Department of Human Resources
+L30: ### FY 2026 SNAP Process and Technology Improvement Grants | Food and Nutrition Administration
+L35: ### FY 2026 SNAP Process and Technology Improvement Grants (PTIGs)
+L40: ### Sole Economically Feasible Source- Integrated Eligibility System Vendor (26-478HFS-DIREC-B-49319) – Illinois Contract Opportunity | GovTribe
+L45: ### Minnesota Eligibility Technology System Executive Steering Committee Draft Minutes for 11/25/2025 meeting
+L50: ### County Innovations Powering SNAP Modernization | National Association of Counties
+L55: ### Case Management | Maximus
+
+FILE research/sources/tax-accuracy-01-vita-quality-review-handbook.md [documentation, 1860 lines]
+L5: # Publication 5838
+L7: # VITA/TCE Intake/Interview and Quality Review Handbook
+L13: ## CONTENTS
+L43: ## SPEC MISSION
+L49: ## PURPOSE
+L59: ## CHAPTER 1: Introduction
+L67: ### 1-1: Benefits of a Complete Intake/Interview and Quality Review
+L69: #### Benefits to the taxpayer
+L81: #### Benefits to the volunteer
+L92: #### Benefits to the site
+L102: #### Benefits to the VITA/TCE program
+L123: ### 1-2: Required Intake/Interview and Quality Review Training
+
+FILE research/sources/tax-accuracy-02-taxslayer-vita.md [documentation, 192 lines]
+L5: #### August 2025
+L7: # TaxSlayer Procedural Updates
+L9: ## for SPEC Partners and Employees
+L11: ### Background
+L15: ### TaxSlayer Facilitated Self Assistance (FSA) Product
+L25: ### TaxSlayer FSA Fusion
+L29: ### TaxSlayer FSA Stand Alone
+L37: ### TaxSlayer FSA Remote
+L51: ### Scanned Document Program
+L55: #### Scanned Document Program Requirements
+L63: #### Scanned Document Program Benefits
+L71: ### Customer Portal
+
+FILE research/sources/tax-accuracy-03-privacy-7216.md [documentation, 1326 lines]
+L5: ## iåÉêz\|ìE Confidentiality, and Civil Rights
+L30: ## TABLE OF CONTENTS
+L101: ## TABLE OF CONTENTS
+L142: # Privacy, Confidentiality, and Civil Rights - A Public Trust
+L144: ## Introduction
+L153: ## Background
+L162: ## Protection Against Legal Action
+L179: ## Penalty for Unauthorized Disclosures or Uses
+L183: ## Privacy and Confidentiality - Key Principles
+L185: ## Privacy and Con�dentiality – Key Principles
+L208: ## Taxpayer Information
+L212: ## Taxpayers Must Participate in Return Preparation
+
+FILE research/sources/tax-accuracy-snippet-evidence.md [documentation, 34 lines]
+L1: # Tax filing accuracy competitor research — search snippet evidence
+L4: ## IRS Free File and consumer filing
+L10: ## VITA/TCE quality oversight
+L15: ## Commercial preparer software product documentation
+L21: ## Tax information privacy
+L25: ## Gap-fill: VITA, TaxSlayer product documentation, ETSA, and outcome evidence
+
+FILE research/sources/vendor-evidence-01-maximus-accuracy-assistant-launch.md [documentation, 69 lines]
+L7: # Maximus launches error prevention solution for state Supplemental Nutrition Assistance Programs (SNAP)
+L50: ## Related topics
+L54: ## Read more
+L59: ### Maximus board authorizes expansion to purchase program of Maximus common stock
+L64: ### Maximus wins $263M Pennsylvania Enrollment Broker contract
+L69: ### Maximus renews PA Enrollment Assistance Program contract
+
+FILE research/sources/vendor-evidence-02-delaware-snap-qc-rfi.md [documentation, 224 lines]
+L5: ### Delaware Health
+L7: ### <u>And Social Services</u>
+L9: ### <u>OFFICE OF THE SECRETARY</u>
+L11: # PROCUREMENT
+L15: # HSS-25-050
+L19: # FOR OFFICE OF THE SECRETARY
+L21: # Date Due: July 31, 2025 at 1:00PM
+L33: # OFFICE OF THE SECRETARY
+L35: # REQUEST FOR INFORMATION HSS-25-050
+L37: # SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM (SNAP) - QUALITY CONTROL DATA AUTOMATION
+L39: ### June 6, 2025
+L42: ### DEADLINE TO RESPOND
+
+FILE research/sources/vendor-evidence-03-iowa-eligibility-integrity.md [documentation, 164 lines]
+L5: # Strengthening Eligibility Integrity in Iowa
+L9: ## BACKGROUND
+L17: ## BUSINESS PROCESS REDESIGN
+L47: ## SNAP AND FIP ELIGIBILITY PROCEDURES
+L61: ## FIP INCOME AND ELIGIBILITY VERIFICATION REQUIREMENTS
+L72: ## SNAP NATIONAL ACCURACY CLEARINGHOUSE (NAC)
+L83: ## SNAP CONTINUOUS CASE IMPROVEMENT UNIT
+L90: ## SNAP PAYMENT ACCURACY TEAMS
+L101: ## ELIGIBILITY DATA SOURCES
+L108: ## Current data matching sources include:
+L134: ## FRAUD INVESTIGATIONS
+L141: ## DATA MATCHING AND VERIFICATION TOOLS: EQUIFAX
+
+FILE research/sources/vendor-evidence-snippets.md [documentation, 42 lines]
+L1: # Direct SNAP QC vendor evidence — search snippets
+L5: ## Search 1 — Maximus Accuracy Assistant state deployment
+L15: ## Search 2 — Conduent VeriSight deployments
+L24: ## Search 3 — PCG SNAP QC state contract and case review software
+L34: ## Search 4 — state SNAP QC vendor awards and procurement, 2024–2026
+
+FILE research/sources/verification-bgl-release-metadata.json [config, ? lines]
+
+
+FILE research/sources/verification-fns-risk-assessment-study.md [documentation, 2551 lines]
+L1: # Understanding Risk Assessment in Supplemental
+L3: # Nutrition Assistance Program Payment Accuracy
+L5: ## December 2025
+L79: # Acknowledgments
+L89: # Contents
+L124: # Contents
+L152: # Contents
+L154: ## Tables
+L191: # Contents
+L220: # Contents
+L228: ## Figures
+L267: # Contents
+
+FILE research/sources/verification-focused-outcome-searches.json [config, ? lines]
+
+
+FILE research/sources/verification-gainwell-current.md [documentation, 204 lines]
+L11: # Gainwell Technologies Advances SNAP Accuracy with Predictive Analytics and Data Intelligence
+L49: ## Recent News
+L53: #### [The Hidden Cost of Fragmented Provider Data: A shared provider data foundation, finally within reach](https://www.fiercehealthcare.com/sponsored/hidden-cost-fragmented-provider-data)
+L59: #### [Gainwell Technologies to Showcase How States Are Modernizing Medicaid at MESC 2026](https://www.gainwelltechnologies.com/resources/news/gainwell-technologies-to-showcase-how-states-are-modernizi
+L65: #### [Medicaid’s Quiet Pivot from Recovery to Prevention](https://bamberghealth.com/article/provider-revalidation-front-door-control-medicaid-program-integrity?utm_source=sendpulse&utm_medium=email&ut
+L71: #### [Gainwell Provider Everywhere Simplifies Cross-State Medicaid Provider Enrollment](https://www.gainwelltechnologies.com/resources/news/gainwell-provider-everywhere-simplifies-cross-state-medicaid
+L77: #### [Chief Medical Officer Dr Gary Call On The Healthcare Leadership Operating System](https://medium.com/authority-magazine/chief-medical-officer-dr-gary-call-on-the-healthcare-leadership-operating-
+L83: #### [Big Companies Position Themselves for Payday From $50B Federal Rural Health Fund](https://kffhealthnews.org/rural-health/rural-health-transformation-program-cms-state-contractors-ehr-patients/)
+L89: #### [The Hidden Cost of Fragmented Provider Data: A shared provider data foundation, finally within reach](https://www.fiercehealthcare.com/sponsored/hidden-cost-fragmented-provider-data)
+L95: #### [Gainwell Technologies to Showcase How States Are Modernizing Medicaid at MESC 2026](https://www.gainwelltechnologies.com/resources/news/gainwell-technologies-to-showcase-how-states-are-modernizi
+L101: #### [Medicaid’s Quiet Pivot from Recovery to Prevention](https://bamberghealth.com/article/provider-revalidation-front-door-control-medicaid-program-integrity?utm_source=sendpulse&utm_medium=email&ut
+L107: #### [Gainwell Provider Everywhere Simplifies Cross-State Medicaid Provider Enrollment](https://www.gainwelltechnologies.com/resources/news/gainwell-provider-everywhere-simplifies-cross-state-medicaid
+
+FILE research/sources/verification-irs-qss.md [documentation, 169 lines]
+L3: # Quality Statistical Sample (QSS) Review Results
+L5: ## for SPEC Partners and Employees
+L7: ### Background
+L17: ### 2026 QSS Reviews Results Summary
+L32: ### Purpose of Conducting QSS Reviews
+L53: ### 2026 QSS Review Sample Plan
+L104: ### Understanding the Weighted Accuracy Rate
+L120: ### 2026 QSS Reviews Final Results
+L137: #### Weighted Estimate Notes:
+L158: #### ■ The review data suggests an unweighted (raw) accuracy rate of 98.32%.<sup>3</sup>
+
+FILE research/sources/verification-kyyba-current.md [documentation, 59 lines]
+L5: # KQC — Quality Control Solution
+L11: ## Introducing KQC
+L17: ## Key Features of KQC
+L19: ### Integrated Case Review
+L23: ### Comprehensive Reporting
+L27: ### Corrective Action Management
+L31: ### Interoperability
+L35: ## Benefits for Government Agencies
+L37: ### Enhanced Program Integrity
+L41: ### Improved Efficiency
+L45: ### Data-Driven Decision Making
+L49: ### Increased Transparency and Accountability
+
+FILE research/sources/verification-maximus-current.md [documentation, 141 lines]
+L7: # Accuracy Assistant™
+L11: ## Accuracy Assistant™ helps agencies improve eligibility, payment, and claim accuracy
+L15: ## What is Accuracy Assistant?
+L27: ## How Accuracy Assistant works
+L37: ## Three capabilities working together
+L39: ### Review case information
+L43: ### Provide information and guidance
+L47: ### Detect discrepancies and assess risk
+L51: ## The technology behind the solution
+L61: ## Program accuracy and decision support
+L65: ### SNAP
+L73: ### Medicaid
+
+FILE research/sources/verification-maximus-snap-current.md [documentation, 153 lines]
+L5: # SNAP
+L17: ## Your challenges can’t wait. Our solutions are ready.
+L25: ## Prevent payment errors in real time with Accuracy Assistant™.
+L29: ### How can errors be identified early?
+L33: ### How can eligibility workers prevent errors?
+L37: ### How does this solution improve outcomes?
+L41: ### Avoid errors by pairing AI with human expertise
+L45: ### Thought leadership: Proactive accuracy strengthens SNAP eligibility
+L49: ### Thought leadership: Person-centered AI can support human decisions
+L53: ### Thought leadership: AI can promote SNAP accuracy and efficiency
+L57: ## Making an impact
+L63: ## Address and prevent backlogs with flexible staffing support.
+
+FILE research/sources/verification-sas-current.md [documentation, 220 lines]
+L7: # Identify payment integrity risks faster and reduce losses associated with fraud, waste and abuse of social benefits programs
+L13: ## SAS Payment Integrity for Social Benefits
+L37: ### Detect more fraud, reduce your losses & optimize payment integrity
+L61: ### **Gain a consolidated view of fraud risk & empower limited resources**
+L85: ### **Reduce false positives while boosting efficiency**
+L99: ## Get to know SAS Payment Integrity for Social Benefits
+L101: ## Key features
+L105: ### Data management
+L109: ### Hybrid analytics approach
+L113: ### Advanced analytics with embedded AI
+L117: ### Rule & analytic model management
+L121: ### Detection & prioritized alert generation
+
+FILE research/sources/verification-sas-nevada.md [documentation, 66 lines]
+L6: # **Nevada selects SAS to help reduce SNAP error rates with AI**
+L8: ## _State sees early success with SAS Payment Integrity for Food Assistance_
+L27: ### **The window is closing for states to reduce SNAP error rates**
+L35: ### **Purpose-built AI helps staff focus on the work that matters most**
+L43: ### [About SAS](http://www.sas.com/about)
+L49: ### Editorial contacts:
+
+FILE research/sources/verification-taxslayer-return-review.md [documentation, 60 lines]
+L9: ## **Setting up the Review Return Process**
+L13: ## **Requiring Return Review**
+L28: ## **The Return Review Process**
+
+FILE research/staged-config/snap-cost-share-DRAFT.json [config, ? lines]
+
+
+FILE research/staged-config/snap-state-error-rates-fy2025-unchecked.json [config, ? lines]
+
+
+FILE research/state-rule-sources-2026-10-14.md [documentation, 77 lines]
+L1: # Sorting 21 draft State SNAP rules
+L5: ## All 21 rules in one table
+L35: ## Delaware's 2004 date is borrowed, and only one rule can be re-dated
+L43: ## Maine's FFY2027 figures are proposed and the FFY2026 hh4 figure is a typo
+L51: ## Federal-conflict drafts: most printed values are stale, but not all conflicts are real
+L61: ## Public QC sampling plans: Kansas only, and the Kansas file needs page fixes
+L67: ## 7 CFR 275.11 quotes match, with a lowercase variable defect
+L73: ## Conclusion
+
+FILE research/tax-preparation-qc-competitors.md [documentation, 47 lines]
+L1: # Tax-preparation quality-control competitors and procurement evidence
+L5: ## Key Facts
+L14: ## Notable Claims Requiring Cross-Reference
+L23: ## Source Quality Assessment
+L31: ## Gaps & Unanswered Questions
+L40: ## Sources

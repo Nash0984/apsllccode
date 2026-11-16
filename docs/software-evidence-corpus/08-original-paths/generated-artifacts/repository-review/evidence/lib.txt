@@ -1,0 +1,697 @@
+FILE lib/api-client-react/package.json [config, 15 lines]
+{"name": "@workspace/api-client-react", "dependencies": {"@tanstack/react-query": "catalog:"}}
+
+FILE lib/api-client-react/source/custom-fetch.ts [source, 384 lines]
+L1: export type CustomFetchOptions = RequestInit & {
+L5: export type ErrorType<T = unknown> = ApiError<T>;
+L7: export type BodyType<T> = T;
+L9: export type AuthTokenGetter = () => Promise<string | null> | string | null;
+L28: export function setBaseUrl(url: string | null): void {
+L43: export function setAuthTokenGetter(getter: AuthTokenGetter | null): void {
+L47: function isRequest(input: RequestInfo | URL): input is Request {
+L51: function resolveMethod(
+L62: function isUrl(input: RequestInfo | URL): input is URL {
+L66: function applyBaseUrl(input: RequestInfo | URL): RequestInfo | URL {
+L78: function resolveUrl(input: RequestInfo | URL): string {
+L84: function mergeHeaders(...sources: Array<HeadersInit | undefined>): Headers {
+L97: function getMediaType(headers: Headers): string | null {
+L102: function isJsonMediaType(mediaType: string | null): boolean {
+L108: function isTextMediaType(mediaType: string | null): boolean {
+L125: function hasNoBody(response: Response, method: string): boolean {
+L133: function stripBom(text: string): string {
+L137: function looksLikeJson(text: string): boolean {
+L142: function getStringField(value: unknown, key: string): string | undefined {
+L152: function truncate(text: string, maxLength = 300): string {
+L156: function buildErrorMessage(response: Response, data: unknown): string {
+L179: export class ApiError<T = unknown> extends Error {
+L207: export class ResponseParseError extends Error {
+L241: async function parseJsonBody(
+L259: async function parseErrorBody(
+L295: function inferResponseType(response: Response): 'json' | 'text' | 'blob' {
+L303: async function parseSuccessBody(
+L335: export async function customFetch<T = unknown>(
+LIMIT L121: // always `undefined` because the ReadableStream API is not implemented —
+LIMIT L269: // Fall back to text when blob() is unavailable (e.g. some React Native builds).
+
+FILE lib/api-client-react/source/generated/api.schemas.ts [source, 10 lines]
+L8: export interface HealthStatus {
+
+FILE lib/api-client-react/source/generated/api.ts [source, 176 lines]
+L26: type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
+L46: export const getHealthCheckUrl = () => {
+L54: export const healthCheck = async (
+L63: export const getHealthCheckQueryKey = () => {
+L67: export const getHealthCheckQueryOptions = <
+L91: export type HealthCheckQueryResult = NonNullable<
+L94: export type HealthCheckQueryError = ErrorType<unknown>;
+L96: export function useHealthCheck<
+L118: export function useHealthCheck<
+L138: export function useHealthCheck<
+L154: export function useHealthCheck<
+
+FILE lib/api-client-react/source/index.ts [source, 4 lines]
+
+
+FILE lib/api-client-react/tsconfig.json [config, ? lines]
+
+
+FILE lib/api-spec/check-freshness.mjs [source, 162 lines]
+L19: async function listFiles(directory) {
+L33: function normalizeMutatorImport(source) {
+L40: async function formatGeneratedText(source, checkedInPath) {
+L48: async function assertDirectoriesEqual(
+
+FILE lib/api-spec/normalize-generated.mjs [source, 34 lines]
+L13: async function normalizeDirectory(directory) {
+
+FILE lib/api-spec/openapi.yaml [config, ? lines]
+
+
+FILE lib/api-spec/orval.config.ts [source, 82 lines]
+
+
+FILE lib/api-spec/package.json [config, 14 lines]
+{"name": "@workspace/api-spec", "scripts": {"codegen": "orval --config ./orval.config.ts && node ./normalize-generated.mjs && pnpm -w run typecheck:libs", "check:freshness": "node ./check-freshness.mjs"}}
+
+FILE lib/api-zod/package.json [config, 12 lines]
+{"name": "@workspace/api-zod", "dependencies": {"zod": "catalog:"}}
+
+FILE lib/api-zod/source/generated/api.ts [source, 16 lines]
+L14: export const HealthCheckResponse = zod.object({
+
+FILE lib/api-zod/source/generated/types/healthStatus.ts [source, 11 lines]
+L9: export interface HealthStatus {
+
+FILE lib/api-zod/source/generated/types/index.ts [source, 9 lines]
+
+
+FILE lib/api-zod/source/index.ts [source, 2 lines]
+
+
+FILE lib/api-zod/tsconfig.json [config, ? lines]
+
+
+FILE lib/db/package.json [config, 20 lines]
+{"name": "@workspace/db", "dependencies": {"drizzle-orm": "catalog:", "drizzle-zod": "^0.7.1", "pg": "^8.23.1", "zod": "catalog:"}}
+
+FILE lib/db/source/index.ts [source, 16 lines]
+L13: export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+L14: export const db = drizzle(pool, { schema });
+
+FILE lib/db/source/schema/index.ts [source, 20 lines]
+
+
+FILE lib/db/tsconfig.json [config, ? lines]
+
+
+FILE lib/document-security/package.json [config, 17 lines]
+{"name": "@workspace/document-security", "scripts": {"test": "vitest run source", "typecheck": "tsc --noEmit"}}
+
+FILE lib/document-security/source/capability.ts [source, 43 lines]
+L5: function canonical(payload: CapabilityPayload): string {
+L11: function signature(payload: CapabilityPayload, secret: string): Buffer {
+L16: export function signCapability(payload: CapabilityPayload, secret: string): SignedCapability {
+L20: export function verifyCapability(
+
+FILE lib/document-security/source/contracts.ts [source, 41 lines]
+L3: export type SupportedContentType =
+L10: export interface UploadMetadata {
+L17: export interface CapabilityPayload {
+L26: export interface SignedCapability extends CapabilityPayload {
+L30: export function assertCapabilityPayload(payload: CapabilityPayload): void {
+
+FILE lib/document-security/source/digest.ts [source, 18 lines]
+L5: export function sha256(data: Uint8Array): string {
+L10: export async function sha256Stream(stream: AsyncIterable<Uint8Array> | Readable): Promise<string> {
+
+FILE lib/document-security/source/document-security.test.ts [test, 23 lines]
+L6: describe('document security primitives', () => {
+L7: it('normalizes path-like filenames', () => {
+L11: it('signs and verifies an expiring capability', () => {
+L18: it('rejects mismatched content', () => {
+
+FILE lib/document-security/source/errors.ts [source, 18 lines]
+L1: export type DocumentSecurityErrorCode =
+L10: export class DocumentSecurityError extends Error {
+
+FILE lib/document-security/source/filename.ts [source, 18 lines]
+L5: export function normalizeFilename(input: string): string {
+
+FILE lib/document-security/source/index.ts [source, 6 lines]
+
+
+FILE lib/document-security/source/validation.ts [source, 41 lines]
+L7: function startsWith(bytes: Uint8Array, marker: Uint8Array): boolean {
+L11: export function validateContent(
+
+FILE lib/document-security/tsconfig.json [config, ? lines]
+
+
+FILE lib/domain-contracts/package.json [config, 20 lines]
+{"name": "@workspace/domain-contracts", "dependencies": {"zod": "catalog:"}}
+
+FILE lib/domain-contracts/source/caseDataContract.test.ts [test, 93 lines]
+L13: describe('jawn_iee case-data contract', () => {
+L14: it('registers only the current version until a versioned transition is complete', () => {
+L27: it('keeps the versioned identity and scope in one runtime contract', () => {
+L41: it('applies the same request defaults and rejects unsupported operations', () => {
+L62: it('rejects response envelopes from another contract identity or tenant', () => {
+
+FILE lib/domain-contracts/source/caseDataContract.ts [source, 81 lines]
+L24: export const JAWN_IEE_CASE_CONTRACT_VERSION =
+L26: export const JAWN_IEE_CASE_CONTRACT_SUPPORTED_VERSIONS = [
+L29: export const JAWN_IEE_CASE_CONTRACT_PROVENANCE =
+L31: export const JAWN_IEE_CASE_CONTRACT_SCOPE = 'qc:case-read' as const;
+L33: export const caseDataContractOperationSchema = z.enum([
+L41: export const caseDataContractRequestSchema = z.object({
+L47: export const caseDataContractHeadersSchema = z.object({
+L53: export const caseDataContractResponseEnvelopeSchema = z
+L70: export type CaseDataContractOperation = z.infer<
+L73: export type CaseDataContractRequest = z.infer<
+L76: export type CaseDataContractHeaders = z.infer<
+L79: export type CaseDataContractResponseEnvelope = z.infer<
+
+FILE lib/domain-contracts/source/churnTrainingSamples.test.ts [test, 42 lines]
+L5: test('keeps older training snapshots before newer holdout snapshots without mutating input', () => {
+L23: test('rejects unknown labels and absent or invalid snapshots, but retains observed zero and false', () => {
+L37: test('does not require a disenrollment-only feature for reapplication training', () => {
+
+FILE lib/domain-contracts/source/churnTrainingSamples.ts [source, 25 lines]
+L1: interface StoredChurnSample {
+L10: export function chronologicalChurnSamples<T extends StoredChurnSample>(
+
+FILE lib/domain-contracts/source/crossProductContractAvailability.test.ts [test, 29 lines]
+L8: test('the product-owned contract registry keeps every discovered exchange inactive', () => {
+L22: test('unknown contracts fail closed', () => {
+LIMIT L22: test('unknown contracts fail closed', () => {
+
+FILE lib/domain-contracts/source/crossProductContractAvailability.ts [source, 78 lines]
+L13: export type CrossProductContractId =
+L18: type CrossProductContractStatus =
+L23: type CrossProductContractAuthorityEntry = {
+L32: export const crossProductContractAuthority: readonly CrossProductContractAuthorityEntry[] =
+L66: export function isCrossProductContractApproved(
+LIMIT L64: * contracts fail closed.
+
+FILE lib/domain-contracts/source/documentUpload.ts [source, 11 lines]
+L1: export type RequirementType =
+
+FILE lib/domain-contracts/source/evidence.ts [source, 172 lines]
+L3: export const operationalProductSchema = z.enum([
+L12: export type OperationalProduct = z.infer<typeof operationalProductSchema>;
+L14: export const evidenceSourceKindSchema = z.enum([
+L24: export const evidenceStatusSchema = z.enum([
+L34: export const evidenceClassificationSchema = z.enum([
+L49: export const evidenceProvenanceSchema = z
+L65: export const evidenceRetentionSchema = z
+L73: export const evidenceEnvelopeSchema = z
+L118: export type EvidenceEnvelope = z.infer<typeof evidenceEnvelopeSchema>;
+L120: export const evidenceAssertionDecisionSchema = z.enum([
+L128: export const evidenceVerificationMethodSchema = z.enum([
+L136: export const evidenceAssertionSchema = z
+L172: export type EvidenceAssertion = z.infer<typeof evidenceAssertionSchema>;
+
+FILE lib/domain-contracts/source/executionContext.ts [source, 24 lines]
+L1: export interface ExecutionContext {
+L16: export interface PartialExecutionContext {
+
+FILE lib/domain-contracts/source/flagshipJourney.test.ts [test, 53 lines]
+L11: test('flagship journey contract covers every required handoff exactly once', () => {
+L45: test('flagship journey identity is versioned and does not invent a ninth product', () => {
+
+FILE lib/domain-contracts/source/flagshipJourney.ts [source, 173 lines]
+L3: export const FLAGSHIP_JOURNEY_CONTRACT_VERSION = '1.0.0' as const;
+L4: export const FLAGSHIP_JOURNEY_ID =
+L7: export const flagshipJourneyStageSchema = z.enum([
+L18: export const flagshipAuthorityDomainSchema = z.enum([
+L26: export const flagshipJourneyCheckpointSchema = z.object({
+L37: export type FlagshipJourneyCheckpoint = z.infer<
+L41: export const FLAGSHIP_AUTHORITY_OWNERS = {
+L52: export const FLAGSHIP_JOURNEY_CHECKPOINTS = [
+L171: export const flagshipJourneyCheckpointListSchema = z
+LIMIT L108: 'The evaluator is unavailable or the case requires human review.',
+LIMIT L122: failureMode: 'Notice generation or delivery is unavailable.',
+LIMIT L136: 'Fail closed for trust-sensitive completion or surface the incident for reconciliation; do not silently discard provenance.',
+LIMIT L165: 'A status lookup is invalid, unauthorized, or temporarily unavailable.',
+
+FILE lib/domain-contracts/source/index.ts [source, 18 lines]
+
+
+FILE lib/domain-contracts/source/integrationReadiness.ts [source, 329 lines]
+L8: export const authorityValiditySchema = z.enum([
+L14: export const authorityRecordSchema = z
+L48: export type AuthorityRecord = z.infer<typeof authorityRecordSchema>;
+L50: export const integrationScopeSchema = z
+L58: export const integrationProductBindingSchema = z
+L77: export type IntegrationProductBinding = z.infer<
+L81: export const integrationReadinessSignalsSchema = z
+L135: export type IntegrationReadinessSignals = z.infer<
+L139: export const readinessDecisionSchema = z.enum([
+L148: export const readinessFallbackSchema = z.enum([
+L155: export const integrationReadinessDecisionSchema = z
+L181: export type IntegrationReadinessDecision = z.infer<
+L185: export function evaluateIntegrationReadiness(input: {
+L276: export const integrationCallOutcomeSchema = z
+L327: export type IntegrationCallOutcome = z.infer<
+LIMIT L71: 'unavailable',
+LIMIT L145: 'intentionally_unavailable',
+LIMIT L152: 'unavailable',
+LIMIT L170: const unavailable =
+
+FILE lib/domain-contracts/source/jurisdictionPrefixRules.ts [source, 35 lines]
+L1: export interface JurisdictionPrefixRule {
+L6: export const JURISDICTION_PREFIX_RULES: JurisdictionPrefixRule[] = [
+
+FILE lib/domain-contracts/source/languageOptions.ts [source, 43 lines]
+L5: export const BCP47_LANGUAGE_OPTIONS = [
+L23: export type BCP47LanguageCode = (typeof BCP47_LANGUAGE_OPTIONS)[number]['code'];
+L25: export const BCP47_CODE_TO_LABEL: Record<string, string> = Object.fromEntries(
+L29: export const UI_SUPPORTED_LANGUAGES = [
+L32: export type UISupportedLanguage = (typeof UI_SUPPORTED_LANGUAGES)[number];
+L34: export function normaliseToBcp47(value: string): string {
+
+FILE lib/domain-contracts/source/portfolioAuthorization.test.ts [test, 132 lines]
+L5: type PortfolioAuthorizationEvaluationInput,
+L44: function decision(
+L53: describe('portfolio authorization', () => {
+L54: it('allows a fully scoped local human principal', () => {
+L93: it('denies a local principal without the required permission', () => {
+L101: it('does not let platform_admin bypass a different product audience', () => {
+L113: it('denies an expired required support grant', () => {
+
+FILE lib/domain-contracts/source/portfolioAuthorization.ts [source, 327 lines]
+L15: export const portfolioAuthorizationContractVersion =
+L18: export const assuranceLevelSchema = z.enum(['aal1', 'aal2', 'aal3']);
+L19: export type AssuranceLevel = z.infer<typeof assuranceLevelSchema>;
+L21: export const subjectTypeSchema = z.enum(['human', 'service']);
+L22: export type SubjectType = z.infer<typeof subjectTypeSchema>;
+L24: export const localPrincipalSchema = z
+L33: export type LocalPrincipal = z.infer<typeof localPrincipalSchema>;
+L35: export const portfolioSessionSchema = z
+L42: export type PortfolioSession = z.infer<typeof portfolioSessionSchema>;
+L44: export const supportGrantSchema = z
+L55: export type SupportGrant = z.infer<typeof supportGrantSchema>;
+L57: export const portfolioPrincipalContextSchema = z
+L69: export type PortfolioPrincipalContext = z.infer<
+L73: export const portfolioAuthorizationRequestSchema = z
+L94: export type PortfolioAuthorizationRequest = z.infer<
+L98: export const portfolioAuthorizationEvaluationInputSchema = z
+L105: export type PortfolioAuthorizationEvaluationInput = z.infer<
+L109: export const portfolioAuthorizationFailureCodeSchema = z.enum([
+L129: export type PortfolioAuthorizationFailureCode = z.infer<
+L133: export const portfolioAuthorizationCheckSchema = z
+L141: export const portfolioAuthorizationDecisionSchema = z
+L170: export type PortfolioAuthorizationDecision = z.infer<
+L180: function hasExpired(timestamp: string, now: string): boolean {
+L191: export function evaluatePortfolioAuthorization(
+
+FILE lib/domain-contracts/source/predictionClassification.test.ts [test, 52 lines]
+L5: test('precision, recall, accuracy and F1 use a confusion matrix, not label prevalence', () => {
+L19: test('unobserved classifications and undefined rates stay unavailable', () => {
+L41: test('invalid counts fail explicitly', () => {
+LIMIT L19: test('unobserved classifications and undefined rates stay unavailable', () => {
+
+FILE lib/domain-contracts/source/predictionClassification.ts [source, 38 lines]
+L2: export interface PredictionConfusionMatrix {
+L9: export function summarizePredictionClassification(
+
+FILE lib/domain-contracts/source/productBoundary.test.ts [test, 175 lines]
+L5: type ProductBoundaryManifest,
+L6: type ProductBoundaryRuntimeObservation,
+L42: describe('product boundary runtime preflight', () => {
+L43: it('accepts a restricted session and returns auditable identity context', () => {
+L60: it('keeps a shared physical database distinct from the jawn_iee logical product', () => {
+L166: it('rejects a role that can create or own product tables', () => {
+
+FILE lib/domain-contracts/source/productBoundary.ts [source, 233 lines]
+L3: export const canonicalProductIdSchema = z.enum([
+L12: export type CanonicalProductId = z.infer<typeof canonicalProductIdSchema>;
+L16: export const productDatabaseBoundarySchema = z
+L28: export const productBoundaryManifestSchema = z
+L50: export type ProductDatabaseBoundary = z.infer<
+L53: export type ProductBoundaryManifest = z.infer<
+L62: export interface ProductBoundaryRuntimeObservation {
+L78: export interface ProductBoundaryAuditContext {
+L93: export interface ProductBoundaryValidationOptions {
+L108: export type ProductBoundaryFailureCode =
+L123: export class ProductBoundaryPreflightError extends Error {
+L144: function createAuditContext(
+L171: export function assertProductBoundaryRuntime(
+LIMIT L60: * driver so each runtime can use the same fail-closed decision.
+
+FILE lib/domain-contracts/source/programIdentifier.test.ts [test, 39 lines]
+L10: describe('program identifiers', () => {
+L11: it('uses lowercase jurisdiction-prefixed snake case', () => {
+L23: it('rejects bare, uppercase, mixed-case, and malformed values', () => {
+
+FILE lib/domain-contracts/source/programIdentifier.ts [source, 61 lines]
+L5: export const programJurisdictionSchema = z
+L11: export const programFamilySchema = z
+L24: export const programIdentifierSchema = z
+L30: export type ProgramIdentifier = z.infer<typeof programIdentifierSchema>;
+L32: export interface ProgramIdentifierParts {
+L37: export function makeProgramIdentifier(
+L48: export function parseProgramIdentifier(
+L59: export function isProgramIdentifier(value: string): value is ProgramIdentifier {
+
+FILE lib/domain-contracts/source/qcCapability.test.ts [test, 129 lines]
+L27: test('accepts integrated and standalone implementations with local records', () => {
+L40: test('rejects capability drift and shared database identity', () => {
+L57: test('rejects missing implementation evidence for declared identities', () => {
+L79: test('rejects cross-product imports while allowing boundary references in comments', () => {
+L103: test('requires safe product-local parity fixture declarations', () => {
+L110: path: 'source/fixture.ts',
+L123: path: '../outside.ts',
+
+FILE lib/domain-contracts/source/qcCapability.ts [source, 171 lines]
+L38: export const qcCapabilityManifestSchema = z.object({
+L94: export type QcCapabilityManifest = z.infer<typeof qcCapabilityManifestSchema>;
+L96: export function hasForbiddenCrossProductQcImport(
+L115: export function validateQcCapabilityParity(
+
+FILE lib/domain-contracts/source/racZ3Contract.test.ts [test, 76 lines]
+L40: test('RAC Z3 response accepts complete immutable evidence', () => {
+L52: test('RAC Z3 response rejects a rule from another jurisdiction', () => {
+L65: test('RAC Z3 response rejects missing replay evidence', () => {
+
+FILE lib/domain-contracts/source/racZ3Contract.ts [source, 93 lines]
+L10: export const JAWN_API_RAC_Z3_CONTRACT_VERSION =
+L12: export const JAWN_API_RAC_Z3_CONTRACT_PROVENANCE =
+L14: export const JAWN_API_RAC_Z3_CONTRACT_SCOPE = 'qc:rac-z3-read' as const;
+L16: export const racZ3ContractHeadersSchema = z.object({
+L22: export const racZ3ContractRequestSchema = z.object({
+L28: export const racZ3RuleSchema = z.object({
+L56: export const racZ3ContractResponseSchema = z
+L91: export type RacZ3ContractRequest = z.infer<typeof racZ3ContractRequestSchema>;
+L92: export type RacZ3Rule = z.infer<typeof racZ3RuleSchema>;
+L93: export type RacZ3ContractResponse = z.infer<typeof racZ3ContractResponseSchema>;
+
+FILE lib/domain-contracts/source/rulesAsCode.test.ts [test, 29 lines]
+L9: describe('Rules as Code reference and implementation contract', () => {
+L10: it('points to one primary conceptual reference without equating it to a solver or scope', () => {
+L20: it('keeps rule scope and executable representation separate', () => {
+
+FILE lib/domain-contracts/source/rulesAsCode.ts [source, 196 lines]
+L8: export const RULES_AS_CODE_REFERENCE = {
+L15: export const ruleDomainSchema = z
+L19: export const ruleStatusSchema = z.enum([
+L27: export const ruleRepresentationSchema = z.enum(['zen', 'z3']);
+L29: export const ruleScopeSchema = z.enum([
+L36: export const ruleProvenanceSchema = z.object({
+L47: export const governingSourceDraftSchema = z.object({
+L70: export const ruleReplayEvidenceSchema = z.object({
+L80: export const ruleRefSchema = z.object({
+L85: export const rulesAsCodeEnvelopeSchema = z.object({
+L111: export const rulesAsCodeDraftSchema = z
+L184: export const rulesAsCodeEvaluationRequestSchema = z.object({
+L192: export type RulesAsCodeEnvelope = z.infer<typeof rulesAsCodeEnvelopeSchema>;
+L193: export type RulesAsCodeDraft = z.infer<typeof rulesAsCodeDraftSchema>;
+L194: export type RulesAsCodeEvaluationRequest = z.infer<
+
+FILE lib/domain-contracts/source/startupGate.ts [source, 15 lines]
+L7: export async function runStartupBoundaryChecks(
+LIMIT L5: * gives each product a small, database-free seam for fail-closed tests.
+
+FILE lib/domain-contracts/tsconfig.json [config, ? lines]
+
+
+FILE lib/policy-parameters/package.json [config, 26 lines]
+{"name": "@workspace/policy-parameters", "scripts": {"check:repository-policy-literals": "node source/check-migrated-policy-literals.mjs", "inventory:policy-literals": "node source/check-migrated-policy-literals.mjs --inventory-json", "test": "tsx --test source/index.test.ts"}, "dependencies": {"zod": "catalog:"}}
+
+FILE lib/policy-parameters/source/check-migrated-policy-literals.mjs [source, 639 lines]
+L195: path: 'artifacts/jawn-iee/source/engine/hybrid/multiProgramAdapterConformance.service.ts',
+L201: path: 'artifacts/jawn-iee/source/engine/z3/wicRules.ts',
+L207: path: 'artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts',
+L213: path: 'artifacts/jawn-iee/source/engine/hybrid/multiProgramAdapterConformance.service.ts',
+L218: path: 'artifacts/jawn-iee/source/engine/hybrid/multiProgramAdapterConformance.service.ts',
+L223: path: 'artifacts/jawn-iee/source/engine/hybrid/multiProgramAdapterConformance.service.ts',
+L228: path: 'artifacts/jawn-iee/source/engine/hybrid/multiProgramAdapterConformance.service.ts',
+L233: path: 'artifacts/jawn-iee/source/cases/applications/benefitsCrossEnrollment.service.ts',
+L238: path: 'artifacts/jawn-iee/source/cases/applications/benefitsCrossEnrollment.service.ts',
+L243: path: 'artifacts/jawn-iee/source/cases/applications/benefitsCrossEnrollment.service.ts',
+L249: path: 'artifacts/jawn-iee/source/cases/applications/benefitsCrossEnrollment.service.ts',
+L254: path: 'artifacts/jawn-iee/source/cases/applications/benefitsCrossEnrollment.service.ts',
+L281: path: 'artifacts/jawn-iee/source/cases/applications/benefitsCrossEnrollment.service.ts',
+L287: path: 'artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/normalizedIncomeContext.ts',
+L293: path: 'artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/normalizedIncomeContext.ts',
+L298: path: 'artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts',
+L304: path: 'artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts',
+L309: path: 'artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts',
+L314: path: 'artifacts/jawn-iee/source/engine/policy/rules/snapQualityControlRules.service.ts',
+L319: path: 'artifacts/jawn-iee/source/engine/policy/rules/snapQualityControlRules.service.ts',
+L324: path: 'artifacts/jawn-iee/source/engine/policy/ontologies/ontology/baseRules.ts',
+L329: path: 'artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/jurisdiction-eitc-tables.ts',
+L334: path: 'artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/jurisdiction-eitc-tables.ts',
+L340: path: 'artifacts/jawn-vita-efile-diy/server/tax/authority/programs/maryland/income-tax/current/tax-rules-engine.ts',
+L346: path: 'artifacts/jawn-vita-efile-diy/server/tax/authority/programs/maryland/income-tax/current/tax-rules-engine.ts',
+L351: path: 'artifacts/jawn-vita-efile-diy/server/tax/authority/programs/state/jurisdiction-eitc-tables.ts',
+L357: path: 'artifacts/jawn-iee/source/api/config/stateEitcTables.ts',
+L363: path: 'artifacts/jawn-iee/source/shared/config/jurisdictionEitcTables.ts',
+L368: path: 'artifacts/jawn-iee/source/shared/wicPolicyConstants.ts',
+L374: path: 'artifacts/jawn-iee/source/programs/snap/schema/programRules.schema.ts',
+L379: path: 'artifacts/jawn-iee/migrations/0000_jawn_iee_baseline.sql',
+L384: path: 'artifacts/jawn-iee/source/api/db/seeds/seedWicStateIncomeLimits.ts',
+
+FILE lib/policy-parameters/source/data/federal-benefit-parameters.json [config, ? lines]
+
+
+FILE lib/policy-parameters/source/data/history/nyc-sna-legacy-values.json [config, ? lines]
+
+
+FILE lib/policy-parameters/source/data/income-tax-parameters.json [config, ? lines]
+
+
+FILE lib/policy-parameters/source/data/maryland-income-tax-parameters.json [config, ? lines]
+
+
+FILE lib/policy-parameters/source/data/maryland-state-tax-tables.json [config, ? lines]
+
+
+FILE lib/policy-parameters/source/data/new-york-snap-parameters.json [config, ? lines]
+
+
+FILE lib/policy-parameters/source/data/parameter-inventory.json [config, ? lines]
+
+
+FILE lib/policy-parameters/source/data/source-reconciliation.json [config, ? lines]
+
+
+FILE lib/policy-parameters/source/federalGuidelineScope.ts [source, 69 lines]
+L55: export function getFederalPovertyGuidelineScope(
+L66: export function getFederalSnapPolicyScope(jurisdictionCode: string): string {
+
+FILE lib/policy-parameters/source/federalIncomeTax.ts [source, 165 lines]
+L12: export type FederalIncomeTaxFilingRequirementThresholds = z.infer<
+L16: export interface FederalIncomeTaxFilingRequirements {
+L23: export interface IncomeTaxBracketParameter {
+L28: export function getFederalIncomeTaxBrackets(
+L70: export function getFederalIncomeTaxStandardDeduction(
+L94: export function getFederalIncomeTaxFilingRequirements(
+L131: export interface FederalAmtParameters {
+L136: export function getFederalAmtParameters(
+
+FILE lib/policy-parameters/source/federalPoverty.ts [source, 53 lines]
+L5: export function getFederalPovertyLevel(
+L23: export function getFederalPovertyGuideline(
+
+FILE lib/policy-parameters/source/federalTaxCredits.ts [source, 153 lines]
+L5: export interface FederalChildTaxCreditParameters extends Record<
+L17: export interface FederalEitcParameters {
+L26: export function getFederalChildTaxCreditParameters(
+L62: export function getFederalEitcParameters(
+L105: export function getFederalEducationCreditPhaseoutParameters(taxYear: number): {
+L135: export function getFederalEitcInvestmentIncomeLimit(taxYear: number): number {
+
+FILE lib/policy-parameters/source/index.test.ts [test, 483 lines]
+L32: type VersionedPolicyParameter,
+L50: test('policy data document validates as versioned source data', () => {
+L58: test('independent calculation instances cannot mutate another instance policy data', () => {
+L69: test('income-tax policy document validates as versioned source data', () => {
+L77: test('Maryland EITC export rates share the exact tax-year calculation authority', () => {
+L89: test('New York SNAP thresholds are separate, effective-dated jurisdiction parameters', () => {
+L140: test('federal tax tables resolve by filing status and fail closed for unsupported years', () => {
+L160: test('federal filing requirements resolve by exact tax year and preserve IRS source', () => {
+L186: test('federal AMT parameters resolve by filing status and fail closed when missing', () => {
+L205: test('federal CTC and EITC parameters match IRS tax-year tables', () => {
+L226: test('Maryland filing brackets are status-specific and tax-year bounded', () => {
+L237: test('income-tax lookups reject a missing filing policy value instead of substituting', () => {
+L250: test('income-tax lookups resolve subannual rates at their exact effective date', () => {
+L271: test('invalid calendar dates are rejected instead of being normalized', () => {
+L291: test('resolves only the exact approved jurisdiction and effective date', () => {
+L300: test('expired, pending, or missing rows require manual review', () => {
+L317: test('duplicate approved rows at the same scope require manual review', () => {
+L329: test('federal catalog resolves FY2027 allotments only during their effective year', () => {
+L351: test('federal poverty values use exact source geography and effective dates', () => {
+L384: test('federal SNAP lookups do not inherit policy values through state aliases', () => {
+L397: test('federal shelter deduction percentage is resolved from effective policy data', () => {
+L408: test('2025 HHS Alaska and Hawaii tables use their published values, not multipliers', () => {
+L415: test('SNAP lookups return exact dated deductions, allotments, limits, and resources', () => {
+L451: test('SNAP monthly income limits match USDA FY2027 tables by jurisdiction', () => {
+L474: test('SSI benefits and resource limits resolve at their effective dates', () => {
+LIMIT L140: test('federal tax tables resolve by filing status and fail closed for unsupported years', () => {
+LIMIT L186: test('federal AMT parameters resolve by filing status and fail closed when missing', () => {
+
+FILE lib/policy-parameters/source/index.ts [source, 78 lines]
+
+
+FILE lib/policy-parameters/source/parameterAuthority.ts [source, 164 lines]
+L20: export const federalPolicyDocument =
+L23: export const federalPolicyParameters = federalPolicyDocument.parameters;
+L25: export const newYorkSnapPolicyDocument =
+L28: export const newYorkSnapPolicyParameters = newYorkSnapPolicyDocument.parameters;
+L30: export const incomeTaxPolicyDocument =
+L33: export const marylandIncomeTaxPolicyDocument =
+L36: export const marylandStateTaxTableDocument =
+L40: export function getSupportedFederalIncomeTaxYears(): number[] {
+L77: export function getIncomeTaxPolicyValue<T extends PolicyParameterValue>(
+L94: export function getIncomeTaxPolicyValueAsOfDate<T extends PolicyParameterValue>(
+L123: export function resolveFederalPolicyParameter(
+L133: export function resolveNewYorkSnapPolicyParameter(
+L139: export function resolveFederalPolicyValue<T extends PolicyParameterValue>(
+L150: export function getFederalPolicyParameterCatalog(): readonly VersionedPolicyParameter[] {
+L154: export function getFederalPolicyValue<T extends PolicyParameterValue>(
+
+FILE lib/policy-parameters/source/parameterModel.ts [source, 191 lines]
+L6: type PolicyJurisdictionAliases,
+L9: export const isoDateSchema = z
+L20: export const policyValueSchema = z.union([
+L27: export const federalIncomeTaxFilingRequirementValueSchema = z
+L42: export const federalIncomeTaxFilingRequirementParameterSchema = z
+L55: export const versionedPolicyParameterSchema = z
+L96: export const versionedPolicyParameterDocumentSchema = z
+L108: export type VersionedPolicyParameter = z.infer<
+L112: export type PolicyParameterValue = VersionedPolicyParameter['value'];
+L114: export interface PolicyParameterLookup {
+L120: export class ManualReviewRequiredError extends Error {
+L137: export function resolvePolicyParameter(
+LIMIT L122: readonly reason: 'missing' | 'ambiguous' | 'invalid' | 'unavailable';
+LIMIT L126: reason: 'missing' | 'ambiguous' | 'invalid' | 'unavailable',
+
+FILE lib/policy-parameters/source/policyLiteralInventory.mjs [source, 553 lines]
+L43: function lastMatch(text, pattern) {
+L47: function getRuleContext(lines, lineIndex) {
+L64: function identifyProgramCode(value, ruleIdentifier, sourceFile) {
+L87: function inferParameterKey(programCode, incomeVariable, ruleIdentifier) {
+L150: function getSourceKind(sourceFile, sourceLine) {
+L206: export function collectZ3FplPolicyLiteralCandidates(content, sourceFile) {
+L272: export function collectZ3ResourcePolicyLiteralCandidates(content, sourceFile) {
+L367: export function collectNamedPolicyValueCandidates(content, sourceFile) {
+L445: export function collectEitcParameterRuleCandidates(content, sourceFile) {
+
+FILE lib/policy-parameters/source/policyLiteralInventory.test.mjs [test, 427 lines]
+L10: test('records named policy values and exact source dimensions', () => {
+L33: test('retains named policy values when no exact parameter key is present', () => {
+L52: test('maps a jurisdiction SNAP rule to its exact parameter key', () => {
+L87: test('reuses established FPL bindings and preserves source periods without inferring dates', () => {
+L127: test('preserves Medicaid category in the intended parameter key', () => {
+L146: test('keeps candidate expressions when the program key is unknown', () => {
+L157: test('keeps CCAP separate from the broader CCDF program key', () => {
+L175: test('maps CCDF FPL literals to the household-size parameter key', () => {
+L196: test('preserves workbook candidates with their source evidence classification', () => {
+L208: test('maps each jurisdiction SNAP resource rule to its federal parameter scope', () => {
+L232: test('uses the federal SSI resource parameter for individual or couple cases', () => {
+L255: test('keeps the SSI couple rule as a separate source instance', () => {
+L273: test('requires exact Medicaid category evidence before proposing an FPL key', () => {
+L293: test('classifies the finite SNAP waiver sentinel as a rule-logic rewrite candidate', () => {
+L317: test('classifies a constant-only finite sentinel as a rule-logic rewrite candidate', () => {
+L342: test('retains generated resource candidates as evidence without rejecting them', () => {
+L363: test('retains resource candidates for programs beyond SNAP and SSI', () => {
+L383: test('preserves a jurisdiction-specific program without inventing an alias key', () => {
+L402: test('maps generated EITC Z3 ceilings to tax-year policy keys and case facts', () => {
+
+FILE lib/policy-parameters/source/policyParameterIdentity.test.ts [test, 89 lines]
+L19: void test('published policy keys and jurisdiction codes resolve regardless of casing', () => {
+L36: void test('declared jurisdiction aliases match case-insensitively without broadening scope', () => {
+L58: void test('case-folded duplicate records remain ambiguous, not first-match wins', () => {
+L74: void test('conflicting alias definitions remain explicit after case normalization', () => {
+
+FILE lib/policy-parameters/source/policyParameterIdentity.ts [source, 36 lines]
+L2: export function normalizePolicyIdentifier(identifier: string): string {
+L6: export type PolicyJurisdictionAliases = Readonly<
+L10: export function findPolicyJurisdictionAliases(
+
+FILE lib/policy-parameters/source/policyScopeCoverage.mjs [source, 23 lines]
+L2: export function buildFplScopeCoverage(candidates) {
+
+FILE lib/policy-parameters/source/policySourcePeriod.mjs [source, 35 lines]
+L2: export function getRuleSourcePeriod(lines, lineIndex, sourceFile, previousContext) {
+
+FILE lib/policy-parameters/source/snapParameters.ts [source, 227 lines]
+L13: export function getNewYorkSnapGrossIncomeLimitPercent(
+L43: export function getFederalSnapMaximumAllotment(
+L83: export function getFederalSnapStandardDeduction(
+L118: export function getFederalSnapIncomeLimitPercent(
+L142: export function getFederalSnapMonthlyIncomeLimits(
+L178: export function getFederalSnapScalarAmount(
+L210: export function getFederalSnapResourceLimit(
+
+FILE lib/policy-parameters/source/ssiParameters.ts [source, 95 lines]
+L5: export function getFederalSsiBenefitRate(
+L27: export function getFederalSsiResourceLimit(
+L49: export function getFederalSsiIncomeExclusion(
+L72: export function getFederalSsiStudentEarnedIncomeExclusion(asOfDate: string): {
+
+FILE lib/policy-parameters/source/stateIncomeTax.ts [source, 109 lines]
+L8: export function getMarylandEitcParameters(taxYear: number): {
+L44: export function getCaliforniaEitcIncomeLimitExclusiveCents(
+L68: export function getStateIncomeTaxBrackets(
+
+FILE lib/policy-parameters/source/summerEbtParameters.ts [source, 54 lines]
+L5: export function getFederalSummerEbtBenefit(
+L25: export function getFederalSummerEbtIncomeLimitPercent(
+L39: export function getFederalSummerEbtBenefitMonths(asOfDate: string): number {
+
+FILE lib/policy-parameters/tsconfig.json [config, ? lines]
+
+
+FILE lib/snap-qc-model/governance/owner-source-approval.json [config, ? lines]
+
+
+FILE lib/snap-qc-model/package.json [config, 9 lines]
+{"name": "@workspace/snap-qc-model"}
+
+FILE lib/snap-qc-model/source/index.ts [source, 28 lines]
+L28: export const SNAP_QC_RAW_SOURCE_DATA = sourceData;
+
+FILE lib/snap-qc-model/source/model.ts [source, 290 lines]
+L14: interface RawSourceData {
+L24: export const SNAP_QC_SOURCE_REVISION = rawData.sourceRevision;
+L25: export const SNAP_QC_MODEL_PERIOD = rawData.modelPeriod;
+L26: export const SNAP_QC_SOURCE_CITATION = rawData.sourceCitation;
+L27: export const SNAP_QC_VALUE_PRECISION = 'nearest-whole-dollar' as const;
+L28: export const SNAP_QC_SOURCE_TREES: Readonly<Record<string, SnapQcModelTree>> =
+L30: export const SNAP_QC_SUPPORTED_JURISDICTIONS = Object.freeze(
+L34: export const SNAP_QC_UNIT_DEFINITIONS: Readonly<
+L74: export function normalizeSnapQcFeatureVector(
+L101: export function projectSnapQcSourceFeatures(
+L135: function displayThreshold(threshold: number | string[]): string {
+L141: function displayCondition(node: SnapQcSplitNode): string {
+L151: function normalizedCategory(value: SnapQcFeatureValue): string {
+L155: function compare(
+L174: function unavailable(
+L191: export function evaluateSnapQcTree(
+L244: function toDisplayNode(node: SnapQcTreeNode): SnapQcRegressionTreeNode {
+L267: export function toSnapQcRegressionTrees(): SnapQcRegressionTree[] {
+L285: export function snapQcSplitMatches(
+LIMIT L174: function unavailable(
+LIMIT L176: reason: Extract<SnapQcEvaluation, { predictionStatus: 'unavailable' }>['reason'],
+LIMIT L181: predictionStatus: 'unavailable',
+LIMIT L198: return unavailable(code, 'jurisdiction_not_in_source', []);
+
+FILE lib/snap-qc-model/source/snapQcSourceTrees.json [config, ? lines]
+
+
+FILE lib/snap-qc-model/source/types.ts [source, 113 lines]
+L1: export type SnapQcFeatureName =
+L25: export type SnapQcFeatureValue = number | string | boolean;
+L26: export type SnapQcFeatureVector = Partial<
+L29: export type SnapQcSplitOperator = 'lt' | 'gte' | 'eq';
+L30: export type SnapQcSplitThreshold = number | string[];
+L32: export interface SnapQcLeafNode {
+L39: export interface SnapQcSplitNode {
+L51: export type SnapQcTreeNode = SnapQcLeafNode | SnapQcSplitNode;
+L53: export interface SnapQcModelTree {
+L64: export type SnapQcEvaluation =
+L90: export interface SnapQcRegressionTreeNode {
+L102: export interface SnapQcRegressionTree {
+LIMIT L78: predictionStatus: 'unavailable';

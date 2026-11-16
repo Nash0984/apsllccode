@@ -1,0 +1,61 @@
+FILE pe-sidecar/DEPLOY.md [documentation, 122 lines]
+L1: # JAWN PE Sidecar — Deployment Guide
+L7: ## Why a separate host?
+L13: ## Option A — Google Cloud Run (recommended for staging/production)
+L15: ### Prerequisites
+L22: ### Deploy
+L25: # From the repo root:
+L37: ### Startup sequence
+L41: ### Connect JAWN to the deployed sidecar
+L47: # Seed program_parameters from the live sidecar:
+L62: ## Option B — Docker Compose with memory limit (local / CI)
+L81: ## Option C — Any VM / bare-metal with ≥4 GB RAM
+L93: ## Endpoints
+
+FILE pe-sidecar/Dockerfile [asset-or-data, ? lines]
+
+
+FILE pe-sidecar/WARNING.md [documentation, 85 lines]
+L1: # ⚠️ DO NOT RUN LOCALLY — Cloud Run Only
+L7: ## Why this cannot run locally
+L20: ## `JAWN_ENABLE_PE_SIDECAR` must stay `"0"` in Replit
+L31: ## How to deploy
+L39: # Deploy to Cloud Run (from repo root):
+L58: ## Legal gate
+L66: ## Offline alternatives (Replit dev)
+L75: # Start the lightweight test double (no policyengine-us required):
+L78: # Or with the real sidecar via Docker Compose:
+L80: # (separate terminal)
+
+FILE pe-sidecar/cloud-run.yaml [config, ? lines]
+
+
+FILE pe-sidecar/deploy.sh [source, 117 lines]
+
+
+FILE pe-sidecar/docker-compose.yml [config, ? lines]
+
+
+FILE pe-sidecar/main.py [source, 318 lines]
+L57: def _get_system() -> Any:
+L66: async def _warmup() -> None:
+L85: @app.get("/startup")
+L86: def startup_probe() -> dict:
+L101: @app.get("/health")
+L102: def health() -> dict:
+L154: def _safe_param(params: Any, path: str, period: str) -> Any:
+L165: @app.get("/params/{program}/{jurisdiction}/{year}")
+L166: def get_params(program: str, jurisdiction: str, year: int) -> dict:
+L222: class CrossCheckRequest(BaseModel):
+L229: class CrossCheckResponse(BaseModel):
+L242: @app.post("/cross-check", response_model=CrossCheckResponse)
+L243: def cross_check(req: CrossCheckRequest) -> CrossCheckResponse:
+L297: @app.get("/variables/{program}")
+L298: def list_variables(program: str) -> dict:
+LIMIT L250: from policyengine_us import Simulation  # type: ignore
+LIMIT L261: sim = Simulation(situation=household)
+
+FILE pe-sidecar/requirements.txt [documentation, 5 lines]
+L1: fastapi==0.111.0
+L2: uvicorn[standard]==0.29.0
+L3: policyengine-us>=1.720.0

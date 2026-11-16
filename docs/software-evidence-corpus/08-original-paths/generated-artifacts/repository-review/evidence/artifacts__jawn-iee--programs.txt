@@ -1,0 +1,1211 @@
+FILE artifacts/jawn-iee/source/programs/INDEX.md [documentation, 179 lines]
+L1: # `programs/` — Benefit Program Rules Directory
+L7: ## Subdirectories
+L22: ## `aca/`
+L33: ### `aca/sbm/` — State-Based Marketplace Adapters
+L59: ## `lifeline/`
+L67: ## `liheap/`
+L76: ### `liheap/schema/`
+L84: ## `medicaid/`
+L104: ### `medicaid/chip/`
+L110: ### `medicaid/mco/`
+L118: ## `snap/`
+L129: ### `snap/schema/`
+
+FILE artifacts/jawn-iee/source/programs/aca/README.md [documentation, 10 lines]
+L1: # ACA Marketplace — Affordable Care Act Health Insurance
+
+FILE artifacts/jawn-iee/source/programs/aca/acaMarketplacePlans.service.ts [source, 440 lines]
+L33: export type MetalLevel =
+L36: export interface AcaMarketplacePlan {
+L49: export interface AcaPlansSearchParams {
+L61: export interface AcaPlansSearchResult {
+L74: function jitter(): number {
+L78: function delay(ms: number): Promise<void> {
+L82: async function resolveCountyFips(
+L101: interface CmsMarketplacePlan {
+L112: interface PlanSearchResponse {
+L117: function mapMetalLevel(raw: string | undefined): MetalLevel {
+L126: async function fetchPlansFromApi(
+L345: function buildStubResult(
+L390: export async function searchAcaMarketplacePlans(
+LIMIT L15: *   • Stub-honest pattern when SLCSP_API_URL is not configured
+LIMIT L387: * Stub-honest: when SLCSP_API_URL is not configured, both the SLCSP lookup and
+LIMIT L424: `${LOG_TAG} SLCSP_API_URL not configured — returning stub plan list`,
+
+FILE artifacts/jawn-iee/source/programs/aca/acaReferralSweep.service.ts [source, 272 lines]
+L32: type NearbyPlan,
+L45: function resolveExchangeInfo(jurisdictionCode: string): {
+L62: export interface AptcEstimatePayload {
+L71: export interface AptcEstimateResult {
+L94: export async function computeAptcEstimateForReferral(
+L240: export async function computeAptcEstimateForCase(
+LIMIT L120: log.warn('APTC estimate skipped — SLCSP benchmark unavailable', {
+LIMIT L136: 'SLCSP benchmark premium unavailable — configure SLCSP_API_URL or SBM adapter credentials (42 CFR § 155.310(b))',
+
+FILE artifacts/jawn-iee/source/programs/aca/aptcCalculator.service.ts [source, 152 lines]
+L32: export interface AptcInput {
+L40: export interface AptcResult {
+L63: export function resolveApplicablePct(percentFpl: number): number {
+L82: export function calculateAptc(
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/accessHealthCt.adapter.ts [source, 241 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface AHCTPlan {
+L52: interface AHCTPlanSearchResponse {
+L57: class AccessHealthCtAdapter implements SBMAdapter {
+L241: export const accessHealthCtAdapter = new AccessHealthCtAdapter();
+LIMIT L78: this.apiUrl || 'https://api.accesshealthct.com (not configured)',
+LIMIT L110: `${LOG_TAG} CT_AHC_API_URL / CT_AHC_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/beWellnm.adapter.ts [source, 240 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface BeWellnmPlan {
+L52: interface BeWellnmPlanSearchResponse {
+L57: class BeWellnmAdapter implements SBMAdapter {
+L240: export const beWellnmAdapter = new BeWellnmAdapter();
+LIMIT L77: endpoint: this.apiUrl || 'https://api.bewellnm.com (not configured)',
+LIMIT L109: `${LOG_TAG} NM_BEWELLNM_API_URL / NM_BEWELLNM_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/connectForHealthColorado.adapter.ts [source, 247 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface C4HCOPlan {
+L52: interface C4HCOPlanSearchResponse {
+L57: class ConnectForHealthColoradoAdapter implements SBMAdapter {
+L246: export const connectForHealthColoradoAdapter =
+LIMIT L78: this.apiUrl || 'https://api.connectforhealthco.com (not configured)',
+LIMIT L110: `${LOG_TAG} CO_C4H_API_URL / CO_C4H_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/coverMe.adapter.ts [source, 240 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface CoverMEPlan {
+L52: interface CoverMEPlanSearchResponse {
+L57: class CoverMeAdapter implements SBMAdapter {
+L240: export const coverMeAdapter = new CoverMeAdapter();
+LIMIT L77: endpoint: this.apiUrl || 'https://api.coverme.gov (not configured)',
+LIMIT L109: `${LOG_TAG} ME_COVERME_API_URL / ME_COVERME_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/coveredCalifornia.adapter.ts [source, 242 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface CoveredCAPlan {
+L51: interface CoveredCAPlanSearchResponse {
+L56: class CoveredCaliforniaAdapter implements SBMAdapter {
+L242: export const coveredCaliforniaAdapter = new CoveredCaliforniaAdapter();
+LIMIT L76: endpoint: this.apiUrl || 'https://api.coveredca.com (not configured)',
+LIMIT L108: `${LOG_TAG} COVERED_CA_API_URL / COVERED_CA_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/dcHealthLink.adapter.ts [source, 240 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface DHLPlan {
+L52: interface DHLPlanSearchResponse {
+L57: class DcHealthLinkAdapter implements SBMAdapter {
+L240: export const dcHealthLinkAdapter = new DcHealthLinkAdapter();
+LIMIT L77: endpoint: this.apiUrl || 'https://api.dchealthlink.com (not configured)',
+LIMIT L109: `${LOG_TAG} DC_DHL_API_URL / DC_DHL_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/getCoveredNj.adapter.ts [source, 240 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface GCNJPlan {
+L52: interface GCNJPlanSearchResponse {
+L57: class GetCoveredNjAdapter implements SBMAdapter {
+L240: export const getCoveredNjAdapter = new GetCoveredNjAdapter();
+LIMIT L77: endpoint: this.apiUrl || 'https://api.getcoverednj.com (not configured)',
+LIMIT L109: `${LOG_TAG} NJ_GCN_API_URL / NJ_GCN_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/healthSourceRi.adapter.ts [source, 241 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface HSRIPlan {
+L52: interface HSRIPlanSearchResponse {
+L57: class HealthSourceRiAdapter implements SBMAdapter {
+L241: export const healthSourceRiAdapter = new HealthSourceRiAdapter();
+LIMIT L78: this.apiUrl || 'https://api.healthsourceri.com (not configured)',
+LIMIT L110: `${LOG_TAG} RI_HSRI_API_URL / RI_HSRI_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/kynect.adapter.ts [source, 240 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface KynectPlan {
+L52: interface KynectPlanSearchResponse {
+L57: class KynectAdapter implements SBMAdapter {
+L240: export const kynectAdapter = new KynectAdapter();
+LIMIT L77: endpoint: this.apiUrl || 'https://api.kynect.ky.gov (not configured)',
+LIMIT L109: `${LOG_TAG} KY_KYNECT_API_URL / KY_KYNECT_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/marylandHealthConnection.adapter.ts [source, 248 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface MHCPlan {
+L52: interface MHCPlanSearchResponse {
+L57: class MarylandHealthConnectionAdapter implements SBMAdapter {
+L247: export const marylandHealthConnectionAdapter =
+LIMIT L79: 'https://api.marylandhealthconnection.gov (not configured)',
+LIMIT L111: `${LOG_TAG} MD_MHC_API_URL / MD_MHC_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/massHealthConnector.adapter.ts [source, 244 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface MAHCPlan {
+L52: interface MAHCPlanSearchResponse {
+L57: class MassHealthConnectorAdapter implements SBMAdapter {
+L244: export const massHealthConnectorAdapter = new MassHealthConnectorAdapter();
+LIMIT L78: this.apiUrl || 'https://api.mahealthconnector.org (not configured)',
+LIMIT L110: `${LOG_TAG} MA_HC_API_URL / MA_HC_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/mnsure.adapter.ts [source, 240 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface MNsurePlan {
+L52: interface MNsurePlanSearchResponse {
+L57: class MNsureAdapter implements SBMAdapter {
+L240: export const mnsureAdapter = new MNsureAdapter();
+LIMIT L77: endpoint: this.apiUrl || 'https://api.mnsure.org (not configured)',
+LIMIT L109: `${LOG_TAG} MN_MNSURE_API_URL / MN_MNSURE_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/nyStateOfHealth.adapter.ts [source, 244 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface NYSOHPlan {
+L52: interface NYSOHPlanSearchResponse {
+L57: class NyStateOfHealthAdapter implements SBMAdapter {
+L244: export const nyStateOfHealthAdapter = new NyStateOfHealthAdapter();
+LIMIT L78: this.apiUrl || 'https://api.nystateofhealth.ny.gov (not configured)',
+LIMIT L110: `${LOG_TAG} NY_SOH_API_URL / NY_SOH_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/pennie.adapter.ts [source, 240 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface PenniePlan {
+L52: interface PenniePlanSearchResponse {
+L57: class PennieAdapter implements SBMAdapter {
+L240: export const pennieAdapter = new PennieAdapter();
+LIMIT L77: endpoint: this.apiUrl || 'https://api.pennie.com (not configured)',
+LIMIT L109: `${LOG_TAG} PA_PENNIE_API_URL / PA_PENNIE_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/sbmAdapter.interface.ts [source, 47 lines]
+L30: export interface SBMConnectionStatus {
+L38: export interface SBMAdapter {
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/sbmRegistry.ts [source, 161 lines]
+L62: export const SBM_STATES = new Set([
+L82: class SBMRegistry {
+L123: export const sbmRegistry = new SBMRegistry();
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/vermontHealthConnect.adapter.ts [source, 246 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface VHCPlan {
+L52: interface VHCPlanSearchResponse {
+L57: class VermontHealthConnectAdapter implements SBMAdapter {
+L246: export const vermontHealthConnectAdapter = new VermontHealthConnectAdapter();
+LIMIT L78: this.apiUrl || 'https://api.healthconnect.vermont.gov (not configured)',
+LIMIT L110: `${LOG_TAG} VT_VHC_API_URL / VT_VHC_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/washingtonHealthplanfinder.adapter.ts [source, 244 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface WAHPFPlan {
+L52: interface WAHPFPlanSearchResponse {
+L57: class WaHealthplanfinderAdapter implements SBMAdapter {
+L244: export const waHealthplanfinderAdapter = new WaHealthplanfinderAdapter();
+LIMIT L78: this.apiUrl || 'https://api.wahealthplanfinder.org (not configured)',
+LIMIT L110: `${LOG_TAG} WA_HPF_API_URL / WA_HPF_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/sbm/yourHealthIdaho.adapter.ts [source, 241 lines]
+L37: function jitter(): number {
+L40: function delay(ms: number): Promise<void> {
+L44: interface YHIPlan {
+L52: interface YHIPlanSearchResponse {
+L57: class YourHealthIdahoAdapter implements SBMAdapter {
+L241: export const yourHealthIdahoAdapter = new YourHealthIdahoAdapter();
+LIMIT L78: this.apiUrl || 'https://api.yourhealthidaho.org (not configured)',
+LIMIT L110: `${LOG_TAG} ID_YHI_API_URL / ID_YHI_API_KEY not configured — stub`,
+
+FILE artifacts/jawn-iee/source/programs/aca/slscpBenchmark.service.ts [source, 370 lines]
+L38: type CircuitBreakerState,
+L39: type ResilienceConfig,
+L69: export interface SlscpLookupParams {
+L77: export interface NearbyPlan {
+L83: export interface SlscpBenchmarkResult {
+L113: async function resolveCountyFips(
+L132: interface CmsMarketplacePlan {
+L139: interface PlanSearchResponse {
+L144: async function fetchSlscpFromApi(
+L290: export async function lookupSlscpBenchmark(
+LIMIT L89: * null when the benchmark premium is unavailable (stub mode with no live data).
+LIMIT L95: * null when the benchmark premium is unavailable (stub mode with no live data).
+LIMIT L340: `${LOG_TAG} SLCSP_API_URL not configured — returning stub SLCSP benchmark`,
+
+FILE artifacts/jawn-iee/source/programs/catalog/benefitProgram.repository.integration.test.ts [test, 121 lines]
+L18: description: 'Literal 50% benefit', referenceSourceUrl: 'https://example.org/a' },
+L29: test('tenant catalog returns exact tenant plus federal, not another tenant in the same jurisdiction', async () => {
+L37: test('anonymous jurisdiction filtering is distinct from tenant isolation', async () => {
+L43: test('jurisdiction profile reads include federal rows, sort by code and return actual camelCase properties', async () => {
+L53: test('search filters name, code and nullable description before limiting results and treats LIKE tokens literally', async () => {
+L64: test('invalid limits and empty or wildcard tenant IDs reject before database resolution', async () => {
+L74: test('code lookup retains optional active filtering and returns null when absent', async () => {
+L82: test('injected resolver follows each pinned request connection rather than capturing a pool', async () => {
+L112: test('fixture reads run as a restricted login with no write privileges', async () => {
+
+FILE artifacts/jawn-iee/source/programs/catalog/benefitProgram.repository.ts [source, 86 lines]
+L5: type CatalogDatabase = Pick<NodePgDatabase, 'select'>;
+L7: export interface ProgramCatalogQuery {
+L19: export class BenefitProgramRepository {
+
+FILE artifacts/jawn-iee/source/programs/catalog/benefitPrograms.schema.ts [source, 51 lines]
+L8: export const benefitPrograms = pgTable(
+L50: export type BenefitProgram = typeof benefitPrograms.$inferSelect;
+L51: export type InsertBenefitProgram = typeof benefitPrograms.$inferInsert;
+
+FILE artifacts/jawn-iee/source/programs/catalog/fixtures/disposableCatalog.ts [source, 94 lines]
+L21: export async function createDisposableCatalog() {
+L37: async function close() {
+
+FILE artifacts/jawn-iee/source/programs/ccdf/ccdfLookup.service.ts [source, 259 lines]
+L25: export async function getCcdfIncomeLimit(
+L33: export async function getCcdfCopayTiers(
+L106: export async function getCcdfProviderMarketRateCents(
+L121: export interface CcdfProviderFilter {
+L134: export interface CcdfProviderResult {
+L170: export async function findCcdfProviders(
+L245: function sortByZipProximity<
+
+FILE artifacts/jawn-iee/source/programs/ccdf/schema/ccdfProviders.schema.ts [source, 82 lines]
+L28: export const ccdfProviders = pgTable(
+L72: export type CcdfProvider = typeof ccdfProviders.$inferSelect;
+L73: export type InsertCcdfProvider = typeof ccdfProviders.$inferInsert;
+L75: export const LICENSE_TYPES = [
+L82: export type LicenseType = (typeof LICENSE_TYPES)[number];
+
+FILE artifacts/jawn-iee/source/programs/ccdf/schema/ccdfReferrals.schema.ts [source, 52 lines]
+L26: export const ccdfReferrals = pgTable(
+L51: export type CcdfReferral = typeof ccdfReferrals.$inferSelect;
+L52: export type InsertCcdfReferral = typeof ccdfReferrals.$inferInsert;
+
+FILE artifacts/jawn-iee/source/programs/crossEnrollment/benefitAuthority.service.ts [source, 116 lines]
+L24: async function resolve<T>(loader: () => Promise<T>): Promise<T | undefined> {
+L38: export async function resolveBenefitScreeningAuthority(
+LIMIT L28: // A missing or unavailable authority is represented by undefined and
+LIMIT L112: // IEE parameter service; the calculator will return SSI as unavailable when
+
+FILE artifacts/jawn-iee/source/programs/crossEnrollment/crossEnrollmentCalculator.service.test.ts [test, 91 lines]
+L27: test('calculates governed benefit opportunities with provenance', () => {
+L38: test('returns unknown instead of fabricated value when authority is unavailable', () => {
+L50: test('returns an available opportunity without inventing a monetary estimate', () => {
+L70: test('generates configurable $0-$80,000 cliff points without tax values', () => {
+L83: test('rejects invalid cliff ranges', () => {
+LIMIT L38: test('returns unknown instead of fabricated value when authority is unavailable', () => {
+
+FILE artifacts/jawn-iee/source/programs/crossEnrollment/crossEnrollmentCalculator.service.ts [source, 285 lines]
+L10: export type OpportunityAvailability = 'available' | 'unknown';
+L11: export type OpportunityConfidence = 'likely' | 'borderline' | 'unknown';
+L13: export interface BenefitScreeningInput {
+L22: export interface AuthorityProvenance {
+L30: export interface BenefitProgramAuthority {
+L37: export interface BenefitScreeningAuthority {
+L46: export interface BenefitOpportunity {
+L59: export interface BenefitScreeningResult {
+L67: function confidenceForRatio(ratio: number): OpportunityConfidence {
+L73: function unknownOpportunity(
+L92: function availableOpportunity(
+L144: export function calculateBenefitOpportunities(
+L231: export interface BenefitThresholdPoint {
+L238: export interface BenefitThresholdSeriesConfig {
+L244: export function generateBenefitThresholdSeries(
+L285: export const generateBenefitCliffSeries = generateBenefitThresholdSeries;
+LIMIT L7: * is unavailable: an unknown opportunity is not an ineligible opportunity.
+LIMIT L56: unavailableReason?: string;
+LIMIT L88: unavailableReason: reason,
+LIMIT L103: 'approved benefit authority is unavailable',
+
+FILE artifacts/jawn-iee/source/programs/lifeline/README.md [documentation, 9 lines]
+L1: # Lifeline — FCC Broadband/Phone Subsidy Program
+
+FILE artifacts/jawn-iee/source/programs/lifeline/lifelineApplication.service.ts [source, 261 lines]
+L38: function extractStateCode(address: unknown): string | null {
+L57: export async function writeNladQueueRecord(
+L89: export interface LifelineApplicationPayload {
+L107: export interface LifelineApplicationStatus {
+L117: class LifelineApplicationService {
+L261: export const lifelineApplicationService = new LifelineApplicationService();
+
+FILE artifacts/jawn-iee/source/programs/lifeline/lifelineEligibility.test.ts [test, 90 lines]
+L5: test('the approved income limit is applied at the exact cent boundary', () => {
+L42: test('active adjunct enrollment remains independent of the income limit', () => {
+L57: test('the calculation uses supplied effective parameters without defaults', () => {
+
+FILE artifacts/jawn-iee/source/programs/lifeline/lifelineEligibility.ts [source, 50 lines]
+L1: export interface LifelinePolicyValues {
+L6: export interface LifelineIncomeFacts {
+L12: export interface LifelineEligibilityAmounts {
+L20: export function calculateLifelineEligibilityAmounts(
+
+FILE artifacts/jawn-iee/source/programs/lifeline/lifelinePolicyParameters.ts [source, 30 lines]
+L7: type PolicyAsOf,
+L12: export async function getLifelinePolicyValues(
+
+FILE artifacts/jawn-iee/source/programs/lifeline/schema/lifelineNladQueue.schema.ts [source, 44 lines]
+L24: export const lifelineNladQueue = pgTable(
+L43: export type LifelineNladQueueRow = typeof lifelineNladQueue.$inferSelect;
+L44: export type LifelineNladQueueInsert = typeof lifelineNladQueue.$inferInsert;
+
+FILE artifacts/jawn-iee/source/programs/liheap/README.md [documentation, 9 lines]
+L1: # LIHEAP — Low Income Home Energy Assistance Program
+
+FILE artifacts/jawn-iee/source/programs/liheap/energyRulesEngine.service.ts [source, 567 lines]
+L22: async function loadEnergyCitationsFromDB(
+L67: export interface EnergyHouseholdInput {
+L80: export interface EnergyHybridVerificationContext {
+L91: export interface EnergyEligibilityResult {
+L120: class EnergyRulesEngine {
+L567: export const energyRulesEngine = new EnergyRulesEngine();
+
+FILE artifacts/jawn-iee/source/programs/liheap/etPrograms.service.ts [source, 297 lines]
+L7: type IdRow = { id: string };
+L9: interface EtRecommendationRow {
+L23: export async function listEtPrograms(filters: {
+L63: export async function markStaleProgramsById(ids: string[]): Promise<void> {
+L73: export async function listEtProgramRecommendations(statusFilter?: string) {
+L82: export async function getEtProgramById(id: string) {
+L93: export async function createEtProgram(
+L122: export async function updateEtProgram(
+L154: export async function verifyEtProgram(
+L170: export async function logNavigatorEnrollment(data: {
+L214: export async function submitEtProgramRecommendation(data: {
+L238: export async function approveEtRecommendation(
+L282: export async function rejectOrDeferEtRecommendation(
+
+FILE artifacts/jawn-iee/source/programs/liheap/history/liheap-legacy-policy-values.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/programs/liheap/liheapPolicyParameters.service.ts [source, 53 lines]
+L4: type PolicyAsOf,
+L8: function incomeLimitParameterKey(jurisdictionCode: string): string {
+L14: export async function getLiheapIncomeLimitFplPercent(
+LIMIT L40: (error as Error & {code?: string}).code === 'DATABASE_UNAVAILABLE'
+
+FILE artifacts/jawn-iee/source/programs/liheap/schema/etPrograms.schema.ts [source, 122 lines]
+L15: export const etOpportunityPrograms = pgTable('et_opportunity_programs', {
+L67: export const etProgramRecommendations = pgTable('et_program_recommendations', {
+L103: export const insertEtOpportunityProgramSchema = createInsertSchema(
+L106: export const selectEtOpportunityProgramSchema = createSelectSchema(
+L109: export const insertEtProgramRecommendationSchema = createInsertSchema(
+L112: export const selectEtProgramRecommendationSchema = createSelectSchema(
+L116: export type EtOpportunityProgram = typeof etOpportunityPrograms.$inferSelect;
+L117: export type InsertEtOpportunityProgram =
+L119: export type EtProgramRecommendation =
+L121: export type InsertEtProgramRecommendation =
+
+FILE artifacts/jawn-iee/source/programs/medicaid/NonSNAPEligibilityModel.ts [source, 182 lines]
+L1: export interface NonSNAPHouseholdFacts {
+L30: export interface NonSNAPRule {
+L38: export interface RuleEvaluationResult {
+L44: export interface PolicyCitationEntry {
+L51: export interface NonSNAPDetermination {
+L84: export function evaluateRules(
+L112: export interface NonSNAPDeterminationOptions {
+L119: export function buildNonSNAPDetermination(
+
+FILE artifacts/jawn-iee/source/programs/medicaid/README.md [documentation, 10 lines]
+L1: # Medicaid
+
+FILE artifacts/jawn-iee/source/programs/medicaid/calculateMagi.ts [source, 334 lines]
+L28: export const MAGI_CITATION =
+L56: export const FREQUENCY_MULTIPLIERS: Record<IncomeFrequency, number> = {
+L74: export interface MAGIIncomeComponents {
+L109: export interface MAGIAuditTrail {
+L147: export interface MAGIResult {
+L205: export function getAnnualFPLCents(
+L229: export function calculateMagi(
+
+FILE artifacts/jawn-iee/source/programs/medicaid/chip/chipPlanChoice.service.ts [source, 257 lines]
+L31: export interface ChipPlanCoveredServices {
+L46: export interface ChipPlan {
+L66: export interface ChipPlanChoiceResult {
+L94: function buildStubChipPlans(jurisdictionCode: string): ChipPlan[] {
+L137: async function fetchChipPlansFromApi(
+L173: export async function getChipPlanChoices(
+LIMIT L15: * Stub-honest: when CHIP_MCO_API_URL is not configured, returns representative
+LIMIT L183: `${LOG_TAG} CHIP_MCO_API_URL not configured — returning stub CHIP plan data`,
+
+FILE artifacts/jawn-iee/source/programs/medicaid/databaseDrivenLimits.service.ts [source, 318 lines]
+L16: export interface FPLResult {
+L24: export interface SNAPIncomeLimitResult {
+L32: export interface MedicaidIncomeLimitResult {
+L40: export interface SMIThresholdResult {
+L49: class DatabaseDrivenLimitsService {
+L318: export const databaseDrivenLimitsService = new DatabaseDrivenLimitsService();
+LIMIT L311: `DATABASE_UNAVAILABLE: SMI lookup failed for jurisdictionCode=${jurisdictionCode} householdSize=${householdSize} as of ${asOfDate}; manualReviewRequired`,
+
+FILE artifacts/jawn-iee/source/programs/medicaid/fosterCareChipTrigger.service.ts [source, 255 lines]
+L41: export const FOSTER_CONNECTIONS_CITATION =
+L45: export interface FosterCareChipResult {
+L68: export async function triggerFosterCareChip(
+L193: title: 'CHIP Auto-Trigger Failed — Manual Action Required',
+
+FILE artifacts/jawn-iee/source/programs/medicaid/immigrationEligibility.service.ts [source, 668 lines]
+L28: export interface ImmigrationStatus {
+L41: export interface CHIPRAOptions {
+L50: export interface ImmigrationEligibilityResult {
+L68: export interface ImmigrationNotice {
+L79: class ImmigrationEligibilityService {
+L667: export const immigrationEligibilityService =
+
+FILE artifacts/jawn-iee/source/programs/medicaid/magiHouseholdParser.service.ts [source, 294 lines]
+L27: export interface MAGIHouseholdMember {
+L73: export interface MAGIHouseholdComposition {
+L100: export interface MAGIHouseholdParseResult {
+L125: function unbornCountForMember(member: MAGIHouseholdMember): number {
+L140: export function parseMagiHousehold(
+
+FILE artifacts/jawn-iee/source/programs/medicaid/managedCareEncounterIngestion.service.ts [source, 369 lines]
+L21: type EncounterRecord,
+L29: type CircuitBreakerState,
+L77: export interface IngestionOptions {
+L84: export interface IngestionResult {
+L97: async function routeToTmsis(
+L169: async function emitAuditEntry(
+L193: export async function ingestMcoEncounterFile(
+LIMIT L7: * TMSIS_API_URL is not configured — 42 CFR § 438.818(d) compliance note.
+LIMIT L105: '[MCO] TMSIS_API_URL not configured — T-MSIS routing deferred (pending_tmsis). ' +
+
+FILE artifacts/jawn-iee/source/programs/medicaid/managedCareEncounterParser.service.ts [source, 401 lines]
+L30: export interface EncounterEnvelope {
+L40: export interface EncounterRecord {
+L63: export interface ParseResult {
+L73: interface X12Segment {
+L80: function dollarsToCents(raw: string | undefined): number {
+L89: function parseServiceDate(raw: string | undefined): string {
+L99: function transactionTypeFromGs08(gs08: string): '837P' | '837I' | 'unknown' {
+L108: function collectSegments(buffer: Buffer): Promise<X12Segment[]> {
+L126: export async function parseMcoEncounterFile(
+
+FILE artifacts/jawn-iee/source/programs/medicaid/managedCareEncounterValidation.service.ts [source, 238 lines]
+L29: export const HipaaRejectCode = {
+L39: export type HipaaRejectCodeValue =
+L42: export interface ValidationResult {
+L51: function validateHipaaSegments(record: EncounterRecord): ValidationResult {
+L106: interface EnrollmentRow {
+L114: async function validateEligibility(
+L209: export async function validateEncounterRecord(
+L233: export async function validateEncounterBatch(
+
+FILE artifacts/jawn-iee/source/programs/medicaid/mco/mcoPlanComparison.service.ts [source, 270 lines]
+L36: export interface McoPlanCostSharing {
+L44: export interface McoPlanNetworkSummary {
+L52: export interface McoPlan {
+L72: export interface McoPlanComparisonResult {
+L84: function buildStubPlans(jurisdictionCode: string): McoPlan[] {
+L161: async function fetchMcoPlansFromApi(
+L196: export async function getMcoPlanComparison(
+LIMIT L20: * Stub-honest pattern: when MCO_DIRECTORY_API_URL is not configured, returns
+LIMIT L205: `${LOG_TAG} MCO_DIRECTORY_API_URL not configured — returning stub plan data`,
+
+FILE artifacts/jawn-iee/source/programs/medicaid/medicaidEnterpriseSystemCertification.service.ts [source, 709 lines]
+L8: export const VALID_CHECKLIST_CATEGORIES = [
+L49: interface APDDocument {
+L70: interface RFPChecklistItem {
+L83: interface TMSISStatus {
+L100: interface SMCModule {
+L118: interface CertificationSummary {
+L152: class MESCertificationService {
+L709: export const mesCertificationService = new MESCertificationService();
+
+FILE artifacts/jawn-iee/source/programs/medicaid/medicaidExParteIndividualSweep.service.ts [source, 814 lines]
+L66: export type MemberRenewalOutcome =
+L69: export interface MemberSweepResult {
+L80: export interface CaseSweepResult {
+L90: export interface IndividualExParteSweepResult {
+L113: function daysFromNow(n: number): string {
+L119: function todayStr(): string {
+L123: function getMemberAge(dateOfBirth: string | null | undefined): number | null {
+L139: function getApplicableFplPct(
+L153: async function processMember(
+L247: path: 'fdsh_failure_manual_review',
+L480: export async function runMedicaidIndividualExParteSweep(
+L720: export interface MemberRenewalStatus {
+L734: export async function getMemberRenewalStatuses(
+LIMIT L34: * regardless of income — auto-renewing on unverified synthetic data is prohibited per
+LIMIT L354: // manual_review_required — auto-renewing on unverified synthetic data is prohibited
+
+FILE artifacts/jawn-iee/source/programs/medicaid/medicaidRulesEngine.service.ts [source, 1229 lines]
+L11: type MAGIHouseholdMember,
+L15: type WaiverEligibilityResult,
+L48: export interface MedicaidEligibilityInput {
+L128: export interface MedicaidHybridVerificationContext {
+L139: export interface MedicaidEligibilityResult {
+L194: interface IncomeLimitData {
+L203: class MedicaidRulesEngine {
+L1229: export const medicaidRulesEngine = new MedicaidRulesEngine();
+LIMIT L205: * Load income limit from database — fail-closed if DB unavailable.
+LIMIT L250: `DATABASE_UNAVAILABLE: Medicaid income limit DB query failed for category=${categoryCode} ` +
+LIMIT L259: * Build a fail-closed income limit error when database is unavailable.
+LIMIT L275: * Load asset limit from database — fail-closed if DB unavailable.
+
+FILE artifacts/jawn-iee/source/programs/medicaid/medicaidWorkHours.service.ts [source, 362 lines]
+L27: export interface RecordMedicaidWorkHoursParams {
+L39: export interface MedicaidWorkHoursFactsForZ3 {
+L49: function currentYearMonth(): string {
+L56: class MedicaidWorkHoursService {
+L362: export const medicaidWorkHoursService = new MedicaidWorkHoursService();
+
+FILE artifacts/jawn-iee/source/programs/rmp/rmpAutoGrantNotice.service.ts [source, 302 lines]
+L45: type NoticeContent,
+L55: export type RmpQualifyingBasis =
+L63: export function isHomelessHousingType(rawHousingType: unknown): boolean {
+L72: export function deriveRmpQualifyingBasis(flags: {
+L91: export interface RmpEligibilityCheckParams {
+L115: export async function evaluateAndNotifyRmpEligibility(
+
+FILE artifacts/jawn-iee/source/programs/rmp/rmpSmsOutreach.service.test.ts [test, 138 lines]
+L68: test('Restaurant Meals text links to the program page at APP_URL', async () => {
+L79: test('Spanish Restaurant Meals text keeps its wording around the link', () => {
+L87: test('the length of APP_URL does not change the reading grade of the text', async () => {
+L103: test('Restaurant Meals text is refused and logged as skipped_no_app_url when APP_URL is unset', async () => {
+L118: test('a missing APP_URL is logged as skipped_no_app_url even when Twilio is also unset', async () => {
+L129: test('with APP_URL set and Twilio unset the text is logged as skipped_no_twilio', async () => {
+LIMIT L2: import { afterEach, beforeEach, mock, test } from 'node:test';
+LIMIT L24: mock.module('../../api/db', {
+LIMIT L46: mock.module('../../communications/channels/twilioConfig.service', {
+
+FILE artifacts/jawn-iee/source/programs/rmp/rmpSmsOutreach.service.ts [source, 279 lines]
+L47: export const PORTAL_RMP_PATH = '/portal/restaurant-meals-program';
+L50: function getPortalRmpUrl(): string {
+L58: export function buildRmpSmsMessage(
+L87: interface HouseholdContactInfo {
+L99: async function resolveHouseholdContactInfo(
+L130: export type RmpSmsResult =
+L139: interface RmpSmsTarget {
+L146: async function logRmpSms(
+L158: async function checkHouseholdContact(
+L181: async function resolvePortalRmpUrl(
+L199: async function deliverRmpSms(
+L231: export async function sendRmpAutoGrantSms(
+LIMIT L259: log.warn('[rmpSmsOutreach] Twilio not configured — skipping send', {
+
+FILE artifacts/jawn-iee/source/programs/rmp/schema/rmpTracking.schema.ts [source, 121 lines]
+L35: export const rmpEligibilityEvents = pgTable(
+L56: export type RmpEligibilityEvent = typeof rmpEligibilityEvents.$inferSelect;
+L57: export type NewRmpEligibilityEvent = typeof rmpEligibilityEvents.$inferInsert;
+L67: export const rmpSmsLog = pgTable(
+L87: export type RmpSmsLog = typeof rmpSmsLog.$inferSelect;
+L88: export type NewRmpSmsLog = typeof rmpSmsLog.$inferInsert;
+L101: export const rmpLocatorEngagement = pgTable(
+L120: export type RmpLocatorEngagement = typeof rmpLocatorEngagement.$inferSelect;
+L121: export type NewRmpLocatorEngagement = typeof rmpLocatorEngagement.$inferInsert;
+
+FILE artifacts/jawn-iee/source/programs/rmp/usdaRetailerLocator.service.ts [source, 280 lines]
+L33: export interface RmpRestaurant {
+L53: export interface RmpRestaurantsResult {
+L58: interface ArcGisFeatureResponse {
+L66: function escapeSqlLiteral(value: string): string {
+L70: function normalizeStateCode(jurisdictionCode: string): string {
+L80: async function fetchPage(
+L103: function toRestaurant(
+L150: export async function getRmpRestaurants(
+L195: function toRadians(degrees: number): number {
+L200: export function distanceMiles(
+L225: export async function getRmpJurisdictionCodes(): Promise<string[]> {
+L250: export async function getRmpCountyRestrictions(): Promise<
+LIMIT L148: * unavailable data from a successful search with no restaurants.
+LIMIT L186: // unavailable" instead of implying zero RMP retailers exist here.
+LIMIT L274: // Fail closed on the county gate specifically: an empty map means
+
+FILE artifacts/jawn-iee/source/programs/sebt/sebtOperationalPolicyParameters.service.test.ts [test, 62 lines]
+L6: type SebtOperationalPolicyScope,
+L30: test('SEBT loads one tenant and date-scoped parameter row', async () => {
+L45: test('SEBT does not continue when the parameter read is unavailable', async () => {
+L56: test('SEBT does not substitute when no effective tenant row exists', async () => {
+LIMIT L45: test('SEBT does not continue when the parameter read is unavailable', async () => {
+LIMIT L48: throw new Error('database unavailable');
+LIMIT L52: error.reason === 'unavailable',
+
+FILE artifacts/jawn-iee/source/programs/sebt/sebtOperationalPolicyParameters.service.ts [source, 66 lines]
+L7: type SebtOperationalLimit,
+L10: export interface SebtOperationalPolicyScope {
+L16: export type SebtOperationalLimitReader = (
+L20: async function readEffectiveSebtLimits(
+L41: export async function getSebtOperationalPolicyParameters(
+LIMIT L62: throw new ManualReviewRequiredError(lookup, 'unavailable');
+
+FILE artifacts/jawn-iee/source/programs/sebt/sebtPolicyParameters.test.ts [test, 115 lines]
+L6: type SebtOperationalLimit,
+L29: test('USDA benefit months are independent of the agency operational window', () => {
+L37: test('geographic amounts are not replaced by the contiguous-states amount', () => {
+L50: test('Alaska requires the exact geographic benefit scope', () => {
+L62: test('missing and ambiguous configuration always requires manual review', () => {
+L71: test('another tenant, prior year, inactive or out-of-period rows cannot be substituted', () => {
+L90: test('boundary dates remain usable and conflicts or invalid limits require review', () => {
+
+FILE artifacts/jawn-iee/source/programs/sebt/sebtPolicyParameters.ts [source, 96 lines]
+L8: export interface SebtOperationalLimit {
+L23: export function resolveSebtPolicyParameters(input: {
+
+FILE artifacts/jawn-iee/source/programs/snap/README.md [documentation, 9 lines]
+L1: # SNAP — Supplemental Nutrition Assistance Program
+
+FILE artifacts/jawn-iee/source/programs/snap/SNAPCalculationModel.test.ts [test, 35 lines]
+L5: test('rounds the net-income contribution up to whole dollars', () => {
+L17: test('applies the configured minimum benefit only to eligible household sizes', () => {
+
+FILE artifacts/jawn-iee/source/programs/snap/SNAPCalculationModel.ts [source, 482 lines]
+L1: export interface SNAPHouseholdInput {
+L37: export interface SNAPDeductionConfig {
+L44: export interface CategoricalRule {
+L52: export interface SNAPConfig {
+L64: export interface DeductionBreakdown {
+L73: export interface PolicyCitationEntry {
+L80: export interface SNAPDetermination {
+L109: export function applyDeductions(
+L172: export interface CategoricalEligibilityResult {
+L179: export function evaluateCategoricalEligibility(
+L209: export function evaluateGrossIncomeTest(
+L227: export function evaluateNetIncomeTest(
+L237: export function evaluateAssetTest(
+L258: export function calculateMonthlyBenefit(
+L283: export function determineSNAPEligibility(
+
+FILE artifacts/jawn-iee/source/programs/snap/abawdVerification.service.ts [source, 568 lines]
+L31: export const ABAWD_MIN_HOURS_PER_QUARTER = ABAWD_REQUIRED_QUARTERLY_HOURS;
+L33: export class AbawdComplianceError extends Error {
+L62: export async function listAbawdVerifications() {
+L70: export async function createAbawdVerification(
+L77: export type AbawdVerificationUpdate = {
+L88: export async function updateAbawdVerification(
+L145: export interface SwicaWageCrossmatchResult {
+L176: export interface SwicaZ3WageAssertion {
+L204: export interface SwicaCrossmatchParams {
+L218: export function buildDefaultQuarterRange(
+L262: function buildSwicaZ3Assertions(
+L313: async function persistSwicaCrossmatchAudit(
+L401: export async function performSwicaWageCrossmatch(
+LIMIT L5: import { eeSyntheticAbawd } from '../../quality-control/prediction/schema/eligibilityEngineEvaluation.schema';
+LIMIT L65: .from(eeSyntheticAbawd)
+LIMIT L66: .orderBy(desc(eeSyntheticAbawd.id))
+LIMIT L71: data: typeof eeSyntheticAbawd.$inferInsert,
+
+FILE artifacts/jawn-iee/source/programs/snap/schema/benefits.schema.ts [source, 176 lines]
+L19: export const incomeLimits = pgTable(
+L47: export const federalPovertyLevels = pgTable(
+L74: export const snapAssetLimits = pgTable(
+L104: export const ssiProgramLimits = pgTable(
+L135: export const incomeRecords = pgTable(
+L162: export type IncomeLimit = typeof incomeLimits.$inferSelect;
+L163: export type InsertIncomeLimit = typeof incomeLimits.$inferInsert;
+L165: export type FederalPovertyLevel = typeof federalPovertyLevels.$inferSelect;
+L166: export type InsertFederalPovertyLevel =
+L169: export type SnapAssetLimit = typeof snapAssetLimits.$inferSelect;
+L170: export type InsertSnapAssetLimit = typeof snapAssetLimits.$inferInsert;
+L172: export type SSIProgramLimit = typeof ssiProgramLimits.$inferSelect;
+L173: export type InsertSSIProgramLimit = typeof ssiProgramLimits.$inferInsert;
+L175: export type IncomeRecord = typeof incomeRecords.$inferSelect;
+L176: export type InsertIncomeRecord = typeof incomeRecords.$inferInsert;
+
+FILE artifacts/jawn-iee/source/programs/snap/schema/programRules.schema.ts [source, 1416 lines]
+L25: export const tanfAssetLimits = pgTable('tanf_asset_limits', {
+L53: export const tanfWorkRequirements = pgTable('tanf_work_requirements', {
+L81: export const tanfTimeLimits = pgTable('tanf_time_limits', {
+L108: export const energyIncomeLimits = pgTable(
+L139: export const energyBenefitTiers = pgTable('energy_benefit_tiers', {
+L165: export const energySeasonalFactors = pgTable('energy_seasonal_factors', {
+L206: export const povertyLevels = pgTable(
+L235: export const snapDeductions = pgTable(
+L273: export const snapAllotments = pgTable(
+L305: export const categoricalEligibilityRules = pgTable(
+L345: export const eligibilityCalculations = pgTable('eligibility_calculations', {
+L373: export type SnapDeduction = typeof snapDeductions.$inferSelect;
+L375: export type InsertSnapDeduction = typeof snapDeductions.$inferInsert;
+L377: export type SnapAllotment = typeof snapAllotments.$inferSelect;
+L379: export type InsertSnapAllotment = typeof snapAllotments.$inferInsert;
+L381: export type CategoricalEligibilityRule =
+L384: export type InsertCategoricalEligibilityRule =
+L387: export type EligibilityCalculation =
+L390: export type InsertEligibilityCalculation =
+L393: export const riskAssessments = pgTable(
+L413: export type RiskAssessment = typeof riskAssessments.$inferSelect;
+L414: export type InsertRiskAssessment = typeof riskAssessments.$inferInsert;
+L417: export const medicaidCategories = pgTable('medicaid_categories', {
+L437: export const medicaidMAGIRules = pgTable('medicaid_magi_rules', {
+L462: export const medicaidNonMAGIRules = pgTable('medicaid_non_magi_rules', {
+L488: export type TanfAssetLimit = typeof tanfAssetLimits.$inferSelect;
+L490: export type InsertTanfAssetLimit = typeof tanfAssetLimits.$inferInsert;
+L492: export type TanfWorkRequirement = typeof tanfWorkRequirements.$inferSelect;
+L494: export type InsertTanfWorkRequirement =
+L497: export type TanfTimeLimit = typeof tanfTimeLimits.$inferSelect;
+L499: export type InsertTanfTimeLimit = typeof tanfTimeLimits.$inferInsert;
+L501: export type EnergyIncomeLimit = typeof energyIncomeLimits.$inferSelect;
+L503: export type InsertEnergyIncomeLimit = typeof energyIncomeLimits.$inferInsert;
+L505: export type EnergyBenefitTier = typeof energyBenefitTiers.$inferSelect;
+L507: export type InsertEnergyBenefitTier = typeof energyBenefitTiers.$inferInsert;
+
+FILE artifacts/jawn-iee/source/programs/snap/snapAdapterConformance.service.ts [source, 447 lines]
+L22: export interface SnapTestResult {
+L38: export interface TestSuiteResult {
+L56: class SnapAdapterConformanceService {
+L446: export const snapAdapterConformanceService =
+LIMIT L209: adapterSource: manualReview ? 'policy-data-unavailable' : 'error',
+
+FILE artifacts/jawn-iee/source/programs/snap/snapBenefitConfig.fail-closed.test.ts [test, 85 lines]
+L7: type FailureMode = 'outage' | 'missing' | 'ambiguous' | 'invalid' | 'zero';
+L37: test('database-backed SUA preserves an outage instead of inventing an allowance', async () => {
+L47: test('missing, ambiguous, and invalid SUA values use the standard policy error', async () => {
+L57: test('an explicitly recorded zero SUA is preserved, not treated as missing', async () => {
+L62: test('SUA lookup pins jurisdiction, approvals, and the requested effective period', async () => {
+L75: test('versioned federal allotments do not depend on unrelated database availability', async () => {
+L80: test('an uncovered allotment period does not substitute a current policy value', async () => {
+LIMIT L2: import {mock, test} from 'node:test';
+LIMIT L11: mock.module('../../api/infrastructure/database', {
+LIMIT L43: (error as Error & {code?: string}).code === 'DATABASE_UNAVAILABLE',
+
+FILE artifacts/jawn-iee/source/programs/snap/snapBenefitConfig.service.ts [source, 520 lines]
+L20: type PolicyAsOf,
+L44: function policyDate(asOf: PolicyAsOf): string {
+L54: export async function getSnapMaxAllotment(
+L71: export async function getSnapShelterCap(
+L87: export async function getSnapEarnedIncomeRate(
+L105: export async function getSnapAdditionalPersonAllotment(
+L131: export async function getSnapMedicalThreshold(
+L146: export async function getSnapMinimumBenefit(
+L161: export async function getSnapStandardDeductions(
+L183: export async function getSUAAmountCents(
+L249: export async function getSnapGrossIncomeLimit(
+L263: export async function getSnapNetIncomeLimit(
+L273: export async function getSnapNetIncomeAllotmentPercent(
+L293: export async function getSnapAssetLimitStandard(
+L305: export async function getSnapAssetLimitElderlyDisabled(
+L317: export async function getSnapMaxAllotmentsAll(
+L335: export async function getMedicaidIncomeLimitFPLPercent(
+L366: function getFPLBaseAmounts(
+L395: export async function fetchBenefitParams(
+L478: export async function getSnapBenefitConfig(
+LIMIT L52: * Database connectivity failures are fail-closed.
+LIMIT L68: * Database connectivity failures are fail-closed.
+LIMIT L84: * Database connectivity failures are fail-closed.
+LIMIT L102: * Used for household sizes > 8. Database connectivity failures are fail-closed.
+
+FILE artifacts/jawn-iee/source/programs/snap/snapNetIncomeContribution.test.ts [test, 47 lines]
+L8: test('SNAP contribution coefficients preserve the resolved rate exactly', () => {
+L19: test('SNAP contribution rounds up to whole dollars, not down to cents', () => {
+L36: test('SNAP contribution permits a resolved zero but never invents one', () => {
+
+FILE artifacts/jawn-iee/source/programs/snap/snapNetIncomeContribution.ts [source, 36 lines]
+L11: export function snapNetIncomeContributionRatio(
+
+FILE artifacts/jawn-iee/source/programs/ssi/README.md [documentation, 9 lines]
+L1: # SSI — Supplemental Security Income
+
+FILE artifacts/jawn-iee/source/programs/ssi/history/ssi-legacy-supplement-fallbacks.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/programs/ssi/ssiBenefitConfig.service.ts [source, 85 lines]
+L10: type PolicyAsOf,
+L14: export interface SsiBenefitConfiguration {
+L25: export async function getSsiBenefitConfig(
+
+FILE artifacts/jawn-iee/source/programs/ssi/ssiBenefitConfig.test.ts [test, 81 lines]
+L15: test('federal SSI configuration does not load unrelated programs or supplements', async () => {
+L32: test('jurisdiction SSI supplements preserve exact cents, date, casing, and zero', async () => {
+L52: test('missing SSI supplement propagates the standard error, not a zero fallback', async () => {
+L70: test('SSI supplement lookups do not overlap on a request-pinned connection', async () => {
+
+FILE artifacts/jawn-iee/source/programs/ssi/ssiRulesEngine.service.ts [source, 573 lines]
+L13: type PolicyAsOf,
+L55: export interface SSIHouseholdInput {
+L78: export interface SSIHybridVerificationContext {
+L89: export interface SSIEligibilityResult {
+L129: interface SSILimitsConfig {
+L141: class SSIRulesEngine {
+L573: export const ssiRulesEngine = new SSIRulesEngine();
+LIMIT L4: * have been converted to fail-closed DB-driven config. System throws DATABASE_CONFIG_ERROR /
+LIMIT L5: * DATABASE_UNAVAILABLE on DB failure — no silent stale-policy computation.
+LIMIT L244: `DATABASE_UNAVAILABLE: SSI limits DB query failed for state=${jurisdictionCode} — manualReviewRequired. ` +
+
+FILE artifacts/jawn-iee/source/programs/tanf/README.md [documentation, 9 lines]
+L1: # TANF — Temporary Assistance for Needy Families
+
+FILE artifacts/jawn-iee/source/programs/tanf/tanfBenefitConfig.service.ts [source, 218 lines]
+L13: type PolicyAsOf,
+L16: export interface TanfFiscalYearParameters {
+L22: export interface TanfFiscalYearConfig {
+L29: type DiscoverPaymentStandardKeys = (
+L34: type ReadPaymentStandardCents = typeof getProgramParameterCentsExact;
+L36: function databaseUnavailableError(): Error {
+L44: async function discoverPaymentStandardKeys(
+L78: export async function getTanfMaxBenefits(
+L128: export async function getTanfGrossIncomeLimitFplPercent(
+L143: export function getTanfMaxBenefit(
+L189: export function getTanfIncomeLimitFplPercent(
+LIMIT L36: function databaseUnavailableError(): Error {
+LIMIT L38: 'DATABASE_UNAVAILABLE: TANF payment parameters cannot be read.',
+LIMIT L40: Object.assign(error, {code: 'DATABASE_UNAVAILABLE'});
+LIMIT L72: throw databaseUnavailableError();
+
+FILE artifacts/jawn-iee/source/programs/tanf/tanfBenefitConfig.test.ts [test, 79 lines]
+L11: test('TANF payment standards use the exact jurisdiction and effective date', async () => {
+L39: test('an absent TANF payment-standard set uses the standard manual-review error', async () => {
+L46: test('invalid household-size parameter keys are not silently ignored', async () => {
+L58: test('ambiguous or invalid exact parameter errors propagate unchanged', async () => {
+
+FILE artifacts/jawn-iee/source/programs/tanf/tanfRulesEngine.service.ts [source, 716 lines]
+L24: async function loadTanfCitationsFromDB(
+L69: export interface TANFHouseholdInput {
+L90: export interface TANFHybridVerificationContext {
+L101: export interface TANFEligibilityResult {
+L147: class TANFRulesEngine {
+L716: export const tanfRulesEngine = new TANFRulesEngine();
+
+FILE artifacts/jawn-iee/source/programs/vita/README.md [documentation, 10 lines]
+L1: # VITA — Volunteer Income Tax Assistance
+
+FILE artifacts/jawn-iee/source/programs/vita/authority/vitaStatutorySources.ts [source, 571 lines]
+L21: export interface VITAStatutorySource {
+L34: export type VITAReferenceCandidate = VITAStatutorySource & {
+L38: export const VITA_REFERENCE_APPROVAL_STATUS =
+L42: export const FEDERAL_TAX_SOURCES: VITAStatutorySource[] = [
+L49: title: 'Tax Imposed - Federal Income Tax Rates',
+L62: title: 'Child Tax Credit',
+L75: title: 'Additional Child Tax Credit (ACTC)',
+L88: title: 'Earned Income Tax Credit (EITC)',
+L101: title: 'Taxable Income Defined - Standard Deduction',
+L114: title: 'American Opportunity and Lifetime Learning Credits',
+L127: title: 'Self-Employment Tax',
+L142: title: 'EITC - Regulations',
+L155: title: 'Child Tax Credit - Regulations',
+L168: title: 'Standard Deduction - Regulations',
+L183: title: 'Your Federal Income Tax (For Individuals)',
+L195: title: 'Tax Guide for Small Business (Schedule C)',
+L207: title: 'Earned Income Credit (EIC)',
+L219: title: 'Tax Benefits for Education',
+L249: title: 'VITA/TCE Volunteer Resource Guide',
+L260: title: 'VITA/TCE Training Guide',
+L269: export const MD_TAX_SOURCES: VITAStatutorySource[] = [
+L275: title: 'Maryland Income Tax Rates',
+L287: title: 'Maryland Earned Income Tax Credit',
+L300: title: 'Maryland Child Tax Credit',
+L313: title: 'Maryland Income Tax - Computation',
+L324: title: 'Maryland County Income Tax',
+L335: title: 'Resident Income Tax Return Instructions',
+L344: export const PENNSYLVANIA_TAX_SOURCES: VITAStatutorySource[] = [
+L350: title: 'Pennsylvania Personal Income Tax Rate',
+L362: title: 'Pennsylvania Tax Forgiveness Credit',
+L374: title: 'Pennsylvania Property Tax/Rent Rebate Program',
+L386: title: 'Pennsylvania Personal Income Tax Return Instructions',
+L396: export const VIRGINIA_TAX_SOURCES: VITAStatutorySource[] = [
+L402: title: 'Virginia Income Tax Rates',
+L414: title: 'Virginia Earned Income Tax Credit',
+
+FILE artifacts/jawn-iee/source/programs/vita/childAndDependentCareCredit.test.ts [test, 46 lines]
+L5: test('uses the approved 2025 expense cap and AGI-based credit rate', () => {
+L19: test('uses the distinct multiple-person expense cap', () => {
+L33: test('requires manual review for an unsupported tax year', () => {
+
+FILE artifacts/jawn-iee/source/programs/vita/childAndDependentCareCredit.ts [source, 124 lines]
+L6: interface ChildDependentCareCreditPolicyParameters extends Record<
+L23: export interface ChildDependentCareCreditInput {
+L30: export interface ChildDependentCareCreditCalculation {
+L37: export function calculateChildAndDependentCareCredit(
+
+FILE artifacts/jawn-iee/source/programs/vita/communications/eitcReferral.ts [source, 90 lines]
+L1: export interface EitcReferralParams {
+L11: export function eitcReferralTemplate(params: EitcReferralParams) {
+
+FILE artifacts/jawn-iee/source/programs/vita/eFileQueue.service.ts [source, 2621 lines]
+L48: interface DbQueryResult<T = Record<string, unknown>> {
+L52: interface VitaCertificationRow {
+L58: interface VitaSiteRow {
+L63: interface FederalReturnVitaFields {
+L76: interface Form1040FormData {
+L148: interface Form502FormData {
+L187: interface ValidationResult {
+L196: interface SubmissionResult {
+L205: interface StatusUpdateData {
+L212: export class EFileQueueService {
+L2621: export const eFileQueueService = new EFileQueueService();
+LIMIT L175: * - Integration points for IRS/Maryland APIs (placeholder)
+LIMIT L300: // 2. IRS VITA PWS Requirement: Enforce tenant_id presence for e-file (fail-closed)
+LIMIT L429: // FAIL-CLOSED: block e-file until the full ceremony is recorded in vita_ero_attestations.
+LIMIT L500: // FAIL-CLOSED: if both preparer AND reviewer are known and they are the same user,
+
+FILE artifacts/jawn-iee/source/programs/vita/federalChildTaxCredit.test.ts [test, 74 lines]
+L6: test('federal CTC uses the requested effective year and non-joint threshold', () => {
+L23: test('federal CTC uses the joint threshold and per-child parameters', () => {
+L40: test('a missing CTC tax year stops calculation for manual review', () => {
+L53: test('invalid CTC facts and filing statuses stop for manual review', () => {
+
+FILE artifacts/jawn-iee/source/programs/vita/federalChildTaxCredit.ts [source, 109 lines]
+L6: export interface FederalChildTaxCreditInput {
+L13: export interface FederalChildTaxCreditResult {
+L20: function requireValidFacts(input: FederalChildTaxCreditInput): void {
+L39: function getFilingStatusGroup(
+L54: export function calculateFederalChildTaxCredit(
+
+FILE artifacts/jawn-iee/source/programs/vita/federalIncomeTaxEstimate.test.ts [test, 88 lines]
+L10: test('federal screening uses the requested year instead of a 2024 table', () => {
+L16: test('joint filers resolve their own approved brackets', () => {
+L22: test('marginal rates change with the approved year and filing status', () => {
+L29: test('the final marginal rate comes from the selected table', () => {
+L34: test('missing-year parameters require manual review, even at zero income', () => {
+L47: test('non-finite income cannot become a zero-tax result', () => {
+L60: test('screening credits resolve historical and current CTC amounts', () => {
+L79: test('credit parameter instances cannot mutate another request or year', () => {
+
+FILE artifacts/jawn-iee/source/programs/vita/federalIncomeTaxEstimate.ts [source, 100 lines]
+L13: export function estimateAnnualFederalIncomeTaxDollars(
+L38: export function getFederalMarginalIncomeTaxPercent(
+L65: export function getFederalScreeningCreditParameters(
+L96: function requireFiniteIncome(annualIncomeDollars: number): void {
+
+FILE artifacts/jawn-iee/source/programs/vita/form1040Generator.service.ts [source, 790 lines]
+L20: export interface Form1040PersonalInfo {
+L56: export interface Form1040Options {
+L64: export class Form1040Generator {
+
+FILE artifacts/jawn-iee/source/programs/vita/form1040PdfBuilder.ts [source, 282 lines]
+L6: export interface BuildForm1040PdfOptions {
+L12: interface Form1040FormData {
+L76: function asNumber(v: unknown, fallback = 0): number {
+L80: function mapDependents(
+L94: function mapW2Income(
+L121: function mapIraDistributions(
+L134: function mapSelfEmploymentIncome(
+L147: export async function buildForm1040Pdf(
+
+FILE artifacts/jawn-iee/source/programs/vita/form1040XmlGenerator.service.ts [source, 875 lines]
+L37: export interface Form8879AuthorizationRecord {
+L44: export interface Form1040XmlOptions {
+L57: export interface Form1040XmlHeader extends Record<string, unknown> {
+L103: export interface Form1040XmlData extends Record<string, unknown> {
+L173: export class Form1040XmlGenerator {
+LIMIT L641: // Direct deposit information (placeholder - would be collected separately)
+
+FILE artifacts/jawn-iee/source/programs/vita/form502Generator.service.ts [source, 994 lines]
+L37: export interface Form502PersonalInfo {
+L69: export interface MarylandSpecificInput {
+L87: export interface Form502Options {
+L95: export interface MarylandTaxResult {
+L130: export class Form502Generator {
+LIMIT L407: `DATABASE_UNAVAILABLE: Maryland EITC parameters could not be read for taxYear=${taxYear} — manualReviewRequired. Cause: ${error instanceof Error ? error.message : String(error)}`,
+LIMIT L455: `DATABASE_UNAVAILABLE: ${creditCode} parameters could not be read for taxYear=${taxYear} — manualReviewRequired. Cause: ${error instanceof Error ? error.message : String(error)}`,
+
+FILE artifacts/jawn-iee/source/programs/vita/form502XmlGenerator.service.ts [source, 730 lines]
+L16: export const MD_IFILE_XSD_FILENAME = 'md-ifile-502.xsd';
+L17: export const MD_IFILE_XSD_PATH = `integrations/state/schema/xsd/${MD_IFILE_XSD_FILENAME}`;
+L55: export interface Form502XmlOptions {
+L64: export interface Form502XmlHeader extends Record<string, unknown> {
+L111: export interface Form502XmlData extends Record<string, unknown> {
+L161: export class Form502XmlGenerator {
+
+FILE artifacts/jawn-iee/source/programs/vita/form8879.returnSnapshot.test.ts [test, 218 lines]
+L24: function requestFor(
+L44: function createHash(content: string): string {
+L48: test('Form 8879 return snapshot is deterministic across object-key order', () => {
+L69: test('amended Form 8879 snapshot includes the original return amounts and filing date', () => {
+L134: test('Form 8879 snapshot ignores workflow status but changes with return content', () => {
+L156: test('a signed Form 8879 is bound to the same taxpayer and current return content', () => {
+L193: test('a previously signed return is current again only after exact content rollback', () => {
+
+FILE artifacts/jawn-iee/source/programs/vita/form8879.returnSnapshot.ts [source, 140 lines]
+L16: function canonicalize(value: unknown): unknown {
+L39: export function createForm8879ReturnSnapshot(
+L79: export function isForm8879RequestBoundToReturn(input: {
+
+FILE artifacts/jawn-iee/source/programs/vita/form8879.service.ts [source, 641 lines]
+L25: type FederalTaxReturn,
+L49: export const IRS_FORM_8879_TAXPAYER_CONSENT =
+L74: export interface Form8879Status {
+L86: export interface CreateTaxpayerSignatureResult {
+L94: export interface EroAttestInput {
+L103: export interface EroAttestResult {
+L109: class Form8879Service {
+L641: export const form8879Service = new Form8879Service();
+
+FILE artifacts/jawn-iee/source/programs/vita/formPA40Generator.service.ts [source, 1155 lines]
+L42: export interface FormPA40PersonalInfo {
+L70: export interface PennsylvaniaSpecificInput {
+L127: export interface FormPA40Options {
+L136: export interface PAIncomeBreakdown {
+L148: export interface PACredits {
+L157: export interface PhillyWageTaxResult {
+L166: export interface PATaxResult {
+L182: export class FormPA40Generator {
+
+FILE artifacts/jawn-iee/source/programs/vita/formPA40XmlGenerator.service.ts [source, 531 lines]
+L15: export const PA_EFILE_XSD_FILENAME = 'pa-efile-pa40.xsd';
+L16: export const PA_EFILE_XSD_PATH = `integrations/state/schema/xsd/${PA_EFILE_XSD_FILENAME}`;
+L54: export interface FormPA40XmlOptions {
+L63: export interface FormPA40XmlHeader extends Record<string, unknown> {
+L108: export interface FormPA40XmlData extends Record<string, unknown> {
+L155: export class FormPA40XmlGenerator {
+
+FILE artifacts/jawn-iee/source/programs/vita/history/vita-income-limit-legacy-value.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/programs/vita/mefConstants.ts [source, 18 lines]
+L12: export const MEF_SCHEMA_VERSION = '2024v1.0';
+L14: export const MEF_SCHEMA_YEAR = MEF_SCHEMA_VERSION.split('v')[0];
+L16: export const MEF_XSD_FILENAME = `efile-return-${MEF_SCHEMA_YEAR}.xsd`;
+L18: export const MEF_XSD_PATH = `integrations/state/schema/xsd/${MEF_XSD_FILENAME}`;
+
+FILE artifacts/jawn-iee/source/programs/vita/modernizedEFileResiliency.state.ts [source, 104 lines]
+L29: export function computeRetryAfterMs(consecutiveFailures: number): number {
+L40: export interface MefStatus {
+L60: export function getMefStatus(): Readonly<MefStatus> {
+L70: export function recordHeartbeatResult(success: boolean, queuedCount = 0): void {
+L102: export function resetMefStatus(): void {
+
+FILE artifacts/jawn-iee/source/programs/vita/modernizedEFileSessionPool.service.ts [source, 650 lines]
+L49: interface CircuitBreakerState {
+L55: interface MefLoginResult {
+L60: function redactEfin(efin: string): string {
+L64: class MefSessionPoolService {
+L650: export const mefSessionPoolService = new MefSessionPoolService();
+LIMIT L496: '[MEFSessionPool] GAP-TAX-005: IRS MeF credentials not configured — ' +
+
+FILE artifacts/jawn-iee/source/programs/vita/modernizedEFileTransmission.service.ts [source, 566 lines]
+L53: export const _mefResiliencePolicy = createResiliencePolicy(_mefConfig, {
+L57: function isRetryableMefError(err: unknown): boolean {
+L84: export const MEF_IRS_KNOWN_ERROR_CODES: Readonly<
+L110: export type MefAckStatus = 'A' | 'R' | 'P';
+L112: export interface MefTransmissionResult {
+L122: export interface MefAcknowledgementPollResult {
+L130: export class MefNotConfiguredError extends Error {
+L147: export class MefCredentialExpiredError extends Error {
+L161: function redactEfin(efin: string): string {
+L165: class MefTransmissionService {
+L566: export const mefTransmissionService = new MefTransmissionService();
+LIMIT L104: irsDescription: 'Service temporarily unavailable',
+LIMIT L134: `[MefTransmissionService] IRS MeF not configured. Missing: ${missingVars.join(', ')}`,
+LIMIT L183: // credentials are present but expired, and also enables clean mocking in integration tests
+LIMIT L184: // (a mock returning 'expired' will throw before EFIN/ETIN validation runs).
+
+FILE artifacts/jawn-iee/source/programs/vita/privacy/vitaSsnHash.ts [source, 48 lines]
+L26: export function hashSsn(
+L40: export function ssnHashesMatch(
+
+FILE artifacts/jawn-iee/source/programs/vita/tax.repository.ts [source, 641 lines]
+L9: export async function getFederalTaxReturn(
+L20: export async function getFederalTaxReturns(filters?: {
+L38: export async function updateFederalTaxReturn(
+L54: export async function getMarylandTaxReturn(
+L65: export async function getMarylandTaxReturnByFederalId(
+L76: export async function updateMarylandTaxReturn(
+L92: export async function getCountyTaxRates(
+L108: export async function getCountyTaxRateByName(
+L127: export async function createCountyTaxRate(
+L134: export async function updateCountyTaxRate(
+L146: export async function upsertCountyTaxRates(
+L167: export async function seedDefaultLocalTaxRates(
+
+FILE artifacts/jawn-iee/source/programs/vita/tax/taxCalculations2025.ts [source, 282 lines]
+L27: interface Bracket {
+L33: function bracketsFor(filingStatus: string): Bracket[] {
+L43: export const STANDARD_DEDUCTIONS_TY2025: Record<string, number> =
+L57: export const BRACKETS_SINGLE_TY2025 = bracketsFor('single');
+L58: export const BRACKETS_MFS_TY2025 = bracketsFor('married_filing_separately');
+L59: export const BRACKETS_MFJ_TY2025 = bracketsFor('married_filing_jointly');
+L60: export const BRACKETS_HOH_TY2025 = bracketsFor('head_of_household');
+L68: export function getFederalBracketsTY2025(filingStatus?: string): Bracket[] {
+L115: export function applyBrackets(
+L134: export function calculateFederalTax2025(
+L150: export function calculateEITC2025(
+L223: export function calculateChildTaxCredit2025(
+L274: export function getFederalAmtParametersTY2025(filingStatus: string) {
+L282: export const SUPPORTED_STATE_TAX_YEARS = [2023, 2024, 2025] as const;
+LIMIT L85: 'unavailable',
+
+FILE artifacts/jawn-iee/source/programs/vita/tax/taxCalculations2026.ts [source, 66 lines]
+L30: export function calculateEITC2026(
+
+FILE artifacts/jawn-iee/source/programs/vita/taxCalculation.service.ts [source, 20 lines]
+
+
+FILE artifacts/jawn-iee/source/programs/vita/taxCreditCalculator.service.ts [source, 876 lines]
+L38: type CreditResult = {
+L48: type EducationExpenseTier = {
+L53: function readEducationExpenseTiers(
+L95: function calculateTieredEducationCredit(
+L115: class TaxCreditCalculatorService {
+L876: export const taxCreditCalculatorService = new TaxCreditCalculatorService();
+LIMIT L190: logger.error('[TaxCreditCalculator] EITC parameter lookup unavailable', {
+LIMIT L194: throw new ManualReviewRequiredError(lookup, 'unavailable');
+LIMIT L318: `DATABASE_UNAVAILABLE: Supported tax years could not be read from approved filing parameters — manualReviewRequired. Cause: ${error instanceof Error ? error.message : String(error)}`,
+LIMIT L411: `DATABASE_UNAVAILABLE: EITC credit config lookup failed — manualReviewRequired. ` +
+
+FILE artifacts/jawn-iee/source/programs/vita/taxFormTypes.ts [source, 103 lines]
+L12: export interface TaxHouseholdInput {
+L74: export interface TaxCalculationResult {
+
+FILE artifacts/jawn-iee/source/programs/vita/taxReturn.service.ts [source, 1306 lines]
+L15: type EncryptedBlob = {
+L22: function deriveVitaSsnBlindIndex(
+L40: function encryptFederalReturnSsn(
+L55: function decryptSsnBlob(blob: unknown): string | null {
+L68: function ssnLast4FromBlob(blob: unknown): string | null {
+L73: class TaxReturnService {
+L1306: export const taxReturnService = new TaxReturnService();
+LIMIT L561: // When no DOB is supplied by the caller, fall back to a sentinel placeholder so the
+
+FILE artifacts/jawn-iee/source/programs/vita/taxXmlTypes.ts [source, 12 lines]
+L9: export interface ValidationError {
+
+FILE artifacts/jawn-iee/source/programs/vita/taxpayer.service.ts [source, 174 lines]
+L15: export type UpdateDocumentRequestData = {
+L21: class TaxpayerService {
+L174: export const taxpayerService = new TaxpayerService();
+
+FILE artifacts/jawn-iee/source/programs/vita/vitaCertGate.service.ts [source, 350 lines]
+L44: export type VitaCertTier =
+L63: export interface CertCheckResult {
+L71: interface CertRow {
+L83: export async function checkPreparerCert(
+L183: export async function getCertExpiryReport(
+L245: export async function getPreparerCertStatus(
+L310: *   router.post('/intake', requireVitaCert('basic'), asyncHandler(handler));
+L311: *   router.post('/qr-assign', requireVitaCert('advanced'), asyncHandler(handler));
+L313: export function requireVitaCert(minTier: VitaCertTier) {
+LIMIT L17: * Fail-closed on DB errors (returns blocked, not allowed).
+LIMIT L81: * Fail-closed: any DB error returns { allowed: false }.
+
+FILE artifacts/jawn-iee/source/programs/vita/vitaSites.service.ts [source, 31 lines]
+L5: export async function getVitaSitesByContext() {
+
+FILE artifacts/jawn-iee/source/programs/vita/vitaTaxRulesEngine.service.ts [source, 1809 lines]
+L21: type TaxCreditFactsInput,
+L75: export interface VITATaxInput {
+L101: export interface VITATaxResult {
+L159: class VITATaxRulesEngine {
+L1775: export interface TaxCreditsInput {
+L1794: export interface TaxCreditsResult {
+L1809: export const vitaTaxRulesEngine = new VITATaxRulesEngine();
+LIMIT L717: `DATABASE_UNAVAILABLE: State tax credit DB query failed for jurisdiction=${jurisdictionCode} credit=${creditCode} taxYear=${taxYear} — manualReviewRequired. ` +
+LIMIT L745: `DATABASE_UNAVAILABLE: Standard deduction DB lookup failed — manualReviewRequired. (26 CFR 1.63-1). Cause: ${error instanceof Error ? error.message : String(error)}`,
+LIMIT L782: `DATABASE_UNAVAILABLE: Federal tax brackets DB lookup failed — manualReviewRequired. (26 CFR 1.1-1). Cause: ${error instanceof Error ? error.message : String(error)}`,
+LIMIT L889: `DATABASE_UNAVAILABLE: EITC config DB lookup failed — manualReviewRequired. (26 CFR 1.32-2). ` +
+
+FILE artifacts/jawn-iee/source/programs/vita/x12Transaction.service.ts [source, 1034 lines]
+L14: export class IntegrationNotConfiguredError extends Error {
+L25: export interface X12Address {
+L33: export interface EnrollmentMember {
+L55: export interface EnrollmentRecord {
+L66: export interface X12TransactionSet {
+L75: export interface X12ParseResult {
+L82: export interface EligibilityInquiry {
+L95: export interface EligibilityBenefit {
+L112: export interface EligibilityResponse {
+L128: export interface EligibilityTransactionSet {
+L136: function padRight(val: string, len: number, char = ' '): string {
+L140: function padLeft(val: string | number, len: number, char = '0'): string {
+L144: function formatDate(date: Date): string {
+L151: function formatTime(date: Date): string {
+L157: function requireX12Config(): { senderId: string; receiverId: string } {
+L169: function randomControlNumber(digits: number = 9): string {
+L175: class X12TransactionService {
+L1034: export const x12TransactionService = new X12TransactionService();
+LIMIT L18: `${integration} integration not configured. Missing env vars: ${missingVars.join(', ')}`,

@@ -1,0 +1,2194 @@
+FILE server/api/openapi.ts [source, 420 lines]
+L22: interface FastifyContextConfig {
+L29: export const OPENAPI_VERSION = '3.2.1';
+L36: export const TAGS = [
+L54: description: 'Codes, lists and other fixed reference data.',
+L63: description: 'Files attached to a case and the checks run on them.',
+L67: description: 'The monthly QC sample list and payment error rates.',
+L81: description: 'The extra check list, pre-approval checks and flag lists.',
+L90: description: 'Letters, notices, notifications and language access.',
+L95: description: 'Reports, analytics, alerts and operations.',
+L108: .describe('Stable machine code, such as unauthenticated or invalid_input.'),
+L109: message: z.string().describe('Plain-language reason, safe to show a person.'),
+L113: .describe('Extra structured detail some errors carry.'),
+L126: export function documentHead(cfg: AgencyConfig, baseUrl: string) {
+L279: export function tagFor(url: string): string | undefined {
+L298: export function withContractDefaults(
+L329: type ReplyCode = keyof typeof REPLY_COMPONENT;
+L331: type OperationKind = 'protected' | 'public' | 'scim';
+L353: interface Operation {
+L372: function withGateReplies(
+L397: export function withContractReplies(
+
+FILE server/app.ts [source, 638 lines]
+L177: type DbError = Error & {code: string};
+L193: function logErr(err: Error): pino.SerializedError {
+L229: async function createCoreServices(d: Deps) {
+L436: function registerFeatureRoutes(
+L621: export async function buildApp(d: Deps): Promise<{
+
+FILE server/audit/chain.ts [source, 246 lines]
+L16: export interface AuditEntry {
+L31: function canonical(v: unknown): string {
+L47: export function hashRecord(
+L67: export class Audit {
+
+FILE server/audit/siem.ts [source, 86 lines]
+L24: export function startSecurityExport(
+
+FILE server/auth/break_glass.ts [source, 473 lines]
+L36: type Status = 'pending' | 'enabled' | 'expired' | 'closed' | 'cancelled';
+L38: interface Logged {
+L55: export class BreakGlassService {
+
+FILE server/auth/clerk.ts [source, 223 lines]
+L21: export interface ClerkIdentity {
+L27: export type ClerkVerifier = (
+L32: export function clerkVerifier(
+L85: export class ClerkAccounts {
+LIMIT L46: ? {jwtKey: fixture.jwtKey, secretKey: 'sk_test_synthetic_offline_fixture'}
+
+FILE server/auth/clerk_proxy.ts [source, 94 lines]
+L16: export const CLERK_PROXY_PATH = '/api/__clerk';
+L18: export async function installClerkProxy(app: FastifyInstance, baseUrl: string) {
+L78: app.use(
+
+FILE server/auth/crypto.ts [source, 187 lines]
+L33: export function loadDataKey(environment?: string): Buffer {
+L61: export function seal(key: Buffer, plain: string): string {
+L71: export function open(key: Buffer, sealed: string): string {
+L81: export const sha256 = (s: string) =>
+L83: export const token = (bytes = 32) => randomBytes(bytes).toString('base64url');
+L102: export function checkPasswordPolicy(
+L124: export const PBKDF2_DEFAULT_ITERATIONS = 210_000;
+L130: export async function hashPassword(
+L145: export async function verifyPassword(
+L184: export function needsRehash(stored: string, iterations: number): boolean {
+LIMIT L40: // Fail closed: a generated key file is only for a developer machine that opted in, never an unset environment.
+
+FILE server/auth/federation.ts [source, 777 lines]
+L16: type CacheProvider,
+L22: type JWTPayload,
+L36: type Asserted,
+L37: type ProviderRef,
+L40: export interface OidcProvider {
+L54: export interface SamlProvider {
+L70: export interface RoundTrip {
+L80: function samlName(a: Record<string, unknown>): string | undefined {
+L96: function sameBrowser(stored: unknown, presented: string | undefined): boolean {
+L109: export function safeReturnTo(v: unknown): string | undefined {
+L144: class SamlRequestIds implements CacheProvider {
+L181: function claimAt(src: Record<string, unknown>, name: string): unknown {
+L194: export class Federation {
+
+FILE server/auth/provisioning.ts [source, 485 lines]
+L20: export interface ProviderRef {
+L34: export interface Asserted {
+L43: export interface RoleResult {
+L48: export class Provisioning {
+L483: export function samlIssuerOf(p: {id: string; idpEntityId?: string}): string {
+
+FILE server/auth/scim.ts [source, 1134 lines]
+L21: export const S_USER = 'urn:ietf:params:scim:schemas:core:2.0:User';
+L22: export const S_GROUP = 'urn:ietf:params:scim:schemas:core:2.0:Group';
+L23: export const S_ENT =
+L25: export const S_LIST = 'urn:ietf:params:scim:api:messages:2.0:ListResponse';
+L26: export const S_PATCH = 'urn:ietf:params:scim:api:messages:2.0:PatchOp';
+L27: export const S_ERROR = 'urn:ietf:params:scim:api:messages:2.0:Error';
+L30: export class ScimError extends Error {
+L43: export function paging(qs: Record<string, unknown>) {
+L55: export function parseEqFilter(
+L92: interface UserFields {
+L105: export function userFieldsFromBody(raw: unknown): UserFields {
+L144: export function applyUserPatchOp(
+L212: export class ScimService {
+L1088: description: "The person's work email address",
+L1120: description: "The person's staff id in the eligibility system",
+LIMIT L9: * Data handled: email (userName), given and family names, display name, the provider's external id, staff id, office and manager id, group names and memberships. The placeholder password Okta sends is
+
+FILE server/auth/service.ts [source, 2340 lines]
+L31: export const PASSWORD_FIRST_MESSAGE =
+L42: export const NO_USER =
+L45: export const LAST_WATCHERS =
+L71: export class AuthError extends Error {
+L81: export interface SessionInfo {
+L95: export interface Ctx {
+L100: export class AuthService {
+
+FILE server/auth/software_owner.ts [source, 105 lines]
+L17: export async function claimSoftwareOwner(
+
+FILE server/auth/totp.ts [source, 58 lines]
+L15: export function newTotp(issuer: string, label: string) {
+L27: export function totpFrom(
+L42: export function checkTotp(
+L53: export function currentCode(secretBase32: string, nowMs = Date.now()): string {
+L56: export async function qrDataUrl(uri: string) {
+
+FILE server/auth/webauthn.ts [source, 218 lines]
+L13: type AuthenticationResponseJSON,
+L14: type RegistrationResponseJSON,
+L27: export class WebAuthn {
+
+FILE server/background.ts [source, 150 lines]
+L25: export function startBackground(
+
+FILE server/config.ts [source, 1004 lines]
+L87: export function rolesFor(
+L98: export function roleName(
+L112: export function roleSql(
+L140: export const AgencyConfigSchema = z.object({
+L638: export type AgencyConfig = z.infer<typeof AgencyConfigSchema>;
+L646: export function validateInvariants(c: AgencyConfig): string[] {
+L881: function grantProblems(c: AgencyConfig): string[] {
+L928: type Json = Record<string, unknown>;
+L932: export function mergeConfig(base: Json, over: Json): Json {
+L940: function readPolicy(path: string, seen: string[] = []): Json {
+L961: export function loadStateConfig(
+LIMIT L383: /** The policy chat (X-10, X-19). `provider` names the model layer; "placeholder" means no model has been chosen and answers come from the rules engine and sources alone. */
+LIMIT L387: provider: z.string().min(1).default('placeholder'),
+LIMIT L549: /** Which kind of deployment this is. A test or training deployment holds synthetic or masked data only. */
+
+FILE server/db/001_software_owner_review.sql [source, 32 lines]
+
+
+FILE server/db/002_clerk_identity.sql [source, 27 lines]
+
+
+FILE server/db/agency.ts [source, 62 lines]
+L15: export class AgencyLoginError extends Error {
+L26: export async function bindAgency(
+
+FILE server/db/client.ts [source, 387 lines]
+L18: export interface Queryable {
+L25: export interface Db extends Queryable {
+L41: export const migrationChecksum = (sql: string) =>
+L44: export const schemaChecksum = (): string =>
+L112: export class MigrationChangedError extends Error {
+L123: interface MigrationRunner {
+L135: async function migrate(c: MigrationRunner): Promise<void> {
+L146: async function runFiles(c: MigrationRunner): Promise<void> {
+L177: export class MigrationPendingError extends Error {
+L191: export async function checkMigrationsCurrent(c: {
+L225: export async function openLocalDb(dataDir?: string): Promise<PGlite> {
+L246: class PgDb implements Db {
+L288: export interface PgOptions {
+L316: export async function runMigrations(migrationUrl: string): Promise<void> {
+L339: export async function openPgDb(o: PgOptions): Promise<Db> {
+L359: export async function openDbFromEnv(
+L373: export async function q<T = Record<string, unknown>>(
+L381: export async function one<T = Record<string, unknown>>(
+
+FILE server/db/schema.sql [source, 2765 lines]
+L337: type           TEXT NOT NULL CHECK (btrim(type) <> ''),  -- a label for people (federal, state, territory, tribal, county, city); no logic reads it
+LIMIT L720: address_check text NOT NULL DEFAULT 'not_checked' CHECK (address_check IN ('not_checked','ok','moved','undeliverable','unavailable')),
+LIMIT L768: booking text NOT NULL DEFAULT 'not_booked' CHECK (booking IN ('not_booked','booked','declined','unavailable')),
+LIMIT L927: IF v IS NULL THEN RAISE EXCEPTION 'workflow stage "%" is not configured', k USING ERRCODE = 'check_violation'; END IF;
+LIMIT L1605: result TEXT NOT NULL CHECK (result IN ('flagged','not_flagged','unavailable')),
+
+FILE server/domain/access_settings.ts [source, 575 lines]
+L24: type RoleChange,
+L45: export class AccessSettingsService {
+
+FILE server/domain/account_watch.ts [source, 1300 lines]
+L24: type Kind = 'account_change' | 'unusual_use' | 'inactivity' | 'access_review';
+L33: export function localParts(
+L62: export function networkOf(ip: string | null | undefined): string | null {
+L84: export function deviceOf(ua: string | null | undefined): string | null {
+L136: export class AccountWatch {
+
+FILE server/domain/address_check.ts [source, 78 lines]
+L13: export type AddressResult =
+L17: export interface AddressCheckProvider {
+L22: export type AddressCheckOutcome =
+L31: export const testAddressProvider: AddressCheckProvider = {
+L46: export function registerAddressProvider(p: AddressCheckProvider): void {
+L53: export async function checkAddress(
+LIMIT L21: /** What the letter record keeps. `unavailable` means the service did not answer; the letter goes ahead. */
+LIMIT L24: | {result: 'unavailable'; provider: string}
+LIMIT L34: if (address.includes('[OUTAGE]')) throw new Error('service unavailable');
+LIMIT L51: * Runs the State's configured check. With no provider configured the letter is simply not checked. A provider that fails, times out, is unknown, or is the test provider in production gives `unavailabl
+
+FILE server/domain/alerts.ts [source, 1677 lines]
+L25: export const ALERT_EMAIL_MODES = ['individual', 'summary'] as const;
+L26: export type AlertEmailMode = (typeof ALERT_EMAIL_MODES)[number];
+L71: interface RuleToRaise {
+L77: interface Subject {
+L93: export interface OfficeRate {
+L101: export const RuleSchema = z
+L227: export class AlertService {
+
+FILE server/domain/assurance.ts [source, 134 lines]
+L21: export const SECTIONS = ['configuration', 'rules', 'tests', 'changes'] as const;
+L23: export class AssuranceService {
+
+FILE server/domain/bgl_rule_normalization.ts [source, 152 lines]
+L26: type Direction = 'lower' | 'upper';
+L28: function direction(op: Op): Direction {
+L32: function strict(op: Op): boolean {
+L36: function roundSignificant(value: number, digits: number): number {
+L43: function normalizeBinary(
+L64: function tighter(a: Condition, b: Condition): Condition {
+L74: function contradicts(bounds: readonly Condition[]): boolean {
+L103: export function canonicalizeBglRuleConditions(
+
+FILE server/domain/calc.ts [source, 446 lines]
+L17: type Scope,
+L18: type TraceEntry,
+L19: type Tier,
+L25: type EligibilityBlock,
+L26: type EligibilityResult,
+L29: export interface Inputs {
+L58: export interface RuleContext {
+L68: export interface CalcResult {
+L80: export interface Variance {
+L111: export const CALC_TARGETS = [
+L142: export function calcFacts(i: Inputs, ctx: RuleContext) {
+L175: export class EngineMismatch extends Error {
+L187: export interface Decided<T> {
+L200: export async function decide<T>(
+L236: export const rulesInForceOnForSampleMonth = (sampleMonth: string): string =>
+L240: export function daysInSampleMonth(rulesInForceOn: string): number {
+L250: export function prorateInitialMonth(
+L265: export function calc(i: Inputs, ctx: RuleContext): CalcResult {
+L347: export function variance(
+
+FILE server/domain/call_hash.ts [source, 23 lines]
+L14: export function callerHash(
+
+FILE server/domain/callcenter.ts [source, 397 lines]
+L17: type Principal,
+L23: export interface PopEvent {
+L32: type Sink = (e: PopEvent) => void;
+L35: export const maskName = (n: string | null | undefined): string | null => {
+L44: export class CallCenterService extends CaseAccessService {
+
+FILE server/domain/case_chat_facts.ts [source, 360 lines]
+L169: export class CaseChatFactService {
+
+FILE server/domain/case_file.ts [source, 123 lines]
+L23: export class CaseFileService {
+
+FILE server/domain/case_file_pdf.ts [source, 205 lines]
+L14: export interface CaseFileModel {
+L64: export function renderCaseFile(m: CaseFileModel): Promise<Buffer> {
+
+FILE server/domain/case_flags.ts [source, 55 lines]
+L12: export interface FlagInput {
+L17: export interface WorkerFlag {
+L33: export function workerFlags(
+
+FILE server/domain/cases.ts [source, 3515 lines]
+L27: type Decided,
+L28: type Inputs,
+L29: type Variance,
+L54: type NegativeReview,
+L60: type ExportCase,
+L68: export interface CaseData {
+L131: type QcFigureKey = keyof typeof QC_FIGURE_LABEL;
+L268: function checkPatchKeys(keys: string[]) {
+L275: function checkTasksUnchanged(
+L294: function copiedAfter(
+L315: function dispositionItem(s: CaseShape): {ok: boolean; text: string} {
+L329: function negativeItems(
+L349: function fileAssemblyItems(d: CaseData): {ok: boolean; text: string}[] {
+L372: export const authorizedNet = (
+L396: interface TransmittalRow {
+L402: interface CaseTableRow {
+L431: type CaseRow = CaseTableRow & {
+L438: type CaseShape = Omit<CaseTableRow, 'data' | 'due_date' | 'assigned_date'> & {
+L444: interface FrozenResult {
+L528: export class CaseService {
+L981: label: 'Review certification and benefit history',
+L990: label: 'Employer contact: verify gross wages and hours',
+L1000: label: 'Verify rent and utilities',
+LIMIT L1958: /** Draft only. Nothing is sent: no mail, email or text adapter exists. Wording is a placeholder; client-notice language must come from the state's approved letters. */
+LIMIT L1988: return {body, placeholder: true, sent: false};
+LIMIT L3402: return false; // fail closed on any scope not handled above
+
+FILE server/domain/citations.ts [source, 21 lines]
+L12: export const CITES = {
+
+FILE server/domain/codes.json [config, ? lines]
+
+
+FILE server/domain/codes.ts [source, 97 lines]
+L15: export const ELEMS = raw.ELEMS as [string, [number, string][]][];
+L16: export const ELNAT = raw.ELNAT as Record<string, number[]>;
+L17: export const NAT = raw.NAT as Record<string, string>;
+L18: export const CAUSE = raw.CAUSE as Record<string, string>;
+L20: export const EXCLUDED_CAUSE = ((): number => {
+L30: export const CLIENT_C = raw.CLIENT_C;
+L31: export const AGENCY_C = raw.AGENCY_C;
+L32: export const DISC = raw.DISC as Record<string, string>;
+L33: export const OCC = raw.OCC as Record<string, string>;
+L34: export const FIND = raw.FIND as Record<string, string>;
+L36: export const DISP = (
+L45: export const DISP_CODES = Object.keys(DISP);
+L47: export const DISP_COMPLETE = '1';
+L49: export const DISP_NOT_SUBJECT = '2';
+L51: export const DISP_INCOMPLETE = '3';
+L60: export const DISP_WORDS = inWords(DISP);
+L62: export const FNS245 = JSON.parse(
+L83: export const NEGATIVE_DISP = FNS245.disposition;
+L85: export const NEGATIVE_DISP_WORDS = inWords(NEGATIVE_DISP);
+L87: export function dispositionCodes(caseType: 'Active' | 'Negative') {
+L96: export const ELNAME: Record<string, string> = {};
+
+FILE server/domain/corrective_actions.ts [source, 825 lines]
+L30: type Percent,
+L31: type QcRules,
+L34: export const PLAN_STATUSES = [
+L42: export type PlanStatus = (typeof PLAN_STATUSES)[number];
+L45: interface PlanRow {
+L65: export const PLAN_MOVES: Record<PlanStatus, PlanStatus[]> = {
+L80: export const DUE_SOON_DAYS = 7;
+L82: export const NO_OWNER = 'No owner named';
+L85: export interface SampleCount {
+L90: export interface ShareUnavailable {
+L94: export interface TriggerInput {
+L104: export const TRIGGER_FACTS = {
+L112: interface FromRecord {
+L122: export type TriggerResult =
+L140: type Checked = {ok: true; value: Percent} | {ok: false; reason: string};
+L196: export function correctiveActionTriggers(
+L239: export interface TriggerProof {
+L249: export async function proveCorrectiveActionTriggers(
+L299: export const triggerPlanTitle = (citation: string, fy: number) =>
+L311: async function provedOrDomainError(
+L353: export class CorrectiveActionService {
+LIMIT L90: export interface ShareUnavailable {
+LIMIT L91: unavailable: string;
+LIMIT L97: active?: SampleCount | ShareUnavailable | null;
+LIMIT L98: negative?: SampleCount | ShareUnavailable | null;
+
+FILE server/domain/cost_scenarios.ts [source, 125 lines]
+L15: export const ScenarioSchema = z
+L20: benefitCosts: z.number().int().min(0).describe('whole cents'),
+L21: adminCosts: z.number().int().min(0).describe('whole cents'),
+L24: export const ScenarioListSchema = z.array(ScenarioSchema).min(1).max(8);
+L25: export type Scenario = z.infer<typeof ScenarioSchema>;
+L27: export interface ScenarioResult {
+L43: export interface YearRules {
+L49: export function runScenarios(
+L91: export function scenariosCsv(rows: ScenarioResult[]): string {
+
+FILE server/domain/costshare.ts [source, 57 lines]
+L16: export interface CostShare {
+L24: export interface CostShareTier {
+L31: export function costShare(
+
+FILE server/domain/data_dictionary.ts [source, 229 lines]
+L20: export const IDENTIFIERS = [
+L25: export type IdentifierName = (typeof IDENTIFIERS)[number];
+L37: export const EntrySchema = z
+L56: export interface Entry {
+L67: export function checkIdentifier(
+L80: export class DataDictionaryService {
+
+FILE server/domain/deadlines.ts [source, 182 lines]
+L28: export const parseYmd = (s: string): Date => {
+L36: export const toYmd = (d: Date): string => d.toISOString().slice(0, 10);
+L40: export const todayYmd = (timeZone: string, now = new Date()): string => {
+L53: export const addDays = (s: string, n: number): string =>
+L55: export const diffDays = (a: string, b: string): number =>
+L59: export function disposalDeadline(sampleMonth: string, days: number): string {
+L67: export const daysLate = (disposedOn: string, deadline: string): number =>
+L86: export interface HolidayRules {
+L92: export function federalHolidays(
+L114: export function nextWorkDay(s: string, holidays: Set<string>): string {
+L124: export interface ArbitrationClock {
+L134: export function arbitrationDeadline(a: {
+L172: export const isTimely = (
+L181: export const daysRemaining = (deadline: string, today: string): number =>
+
+FILE server/domain/deployment.ts [source, 139 lines]
+L13: export interface OpenDecision {
+L24: export function rolesHolding(cfg: AgencyConfig, permission: string): string {
+L37: export function openDecisions(cfg: AgencyConfig): OpenDecision[] {
+LIMIT L36: *  A value that is a demonstration placeholder counts as undecided. Each item names who decides and how it gets set; `page` is the screen where it is set, when there is one. */
+
+FILE server/domain/desk_aids.ts [source, 518 lines]
+L27: export interface ManualSection extends ManualPage {
+L31: export interface DeskAidEntry {
+L42: export interface DeskAid {
+L55: function pick(
+L69: export function ruleEdition(r: RuleRecord): string {
+L85: function valueText(r: RuleRecord): string {
+L110: export function generateDeskAid(i: {
+L216: export class DeskAidService {
+
+FILE server/domain/disputes.ts [source, 611 lines]
+L32: export const PACKET_ITEMS = [
+L65: interface DisputeRow {
+L96: export class DisputeService {
+
+FILE server/domain/documents/checklist.ts [source, 141 lines]
+L11: export type ReqStatus =
+L19: export interface ReqRow {
+L26: export interface DocRow {
+L33: export interface VerRow {
+L40: export interface CheckItem {
+L67: export function checklist(
+
+FILE server/domain/documents/reference.ts [source, 282 lines]
+L12: export const CATEGORY: Record<string, string> = {
+L76: export const DOC_TYPE_LABEL: Record<string, string> = {
+L138: export const DOC_TYPES = Object.keys(CATEGORY);
+L140: export interface RequirementSeed {
+L150: export const REQUIREMENT_SEEDS: RequirementSeed[] = [
+L154: title: 'Physical or mental disability',
+L163: title: 'Pregnant',
+L171: title: 'Caring for an incapacitated household member',
+L180: title: 'Caring for a child (age limit unchecked)',
+L189: title: 'Student enrolled at least half time',
+L197: title: 'Working at least 20 hours a week',
+L205: title: 'In an approved training program',
+L213: title: 'Volunteering at least 20 hours a week',
+L220: export interface SourceSeed {
+L228: export const SOURCE_SEEDS: SourceSeed[] = [
+LIMIT L261: 'Tax transcript income is unavailable; fall back to the other sources, then to the reported amount.',
+
+FILE server/domain/documents/requirements.ts [source, 368 lines]
+L47: export class DocumentRequirementService {
+
+FILE server/domain/documents/retention.ts [source, 258 lines]
+L21: export class DocumentRetentionService {
+
+FILE server/domain/documents/screen_file.ts [source, 252 lines]
+L15: export interface Flag {
+L19: export interface ScreenContext {
+L30: export const FLAG_CODES = [
+L43: export const IMAGE_FORMATS: Record<string, string> = {
+L58: export function tooManyPixels(pixels: number, max: number): string {
+L63: export async function pictureHeader(
+L76: type Picture =
+L86: async function readPicture(
+L143: function sharpness(
+L181: export async function screenFile(
+
+FILE server/domain/documents/screening.ts [source, 488 lines]
+L22: type ScreenDoc = Awaited<ReturnType<DocumentService['docFor']>>;
+L27: type Flag,
+L56: export class DocumentScreeningService {
+
+FILE server/domain/documents/service.ts [source, 859 lines]
+L36: export const DATE = z
+L89: interface CaseRow {
+L99: export class DocumentService {
+LIMIT L8: * Data handled: uploaded case documents (may contain names, SSN, income and addresses) are stored as raw bytes in the database, not encrypted here; protected by a file-type check (pictures by sharp's 
+LIMIT L136: 'scan_unavailable',
+LIMIT L137: 'The virus scanner is not configured, so the file was not saved. Ask the platform administrator to configure the agency-approved scanner.',
+LIMIT L163: 'scan_unavailable',
+
+FILE server/domain/documents/virus_scan.ts [source, 131 lines]
+L17: export interface VirusScanSetting {
+L22: export type ScanResult =
+L40: function instream(bytes: Buffer): Buffer {
+L56: export function readReply(reply: string): ScanResult {
+L74: export async function scanForViruses(
+LIMIT L5: * @file Sends one uploaded file to the jurisdiction's ClamAV server (clamd INSTREAM) before it is saved and answers clean, virus found or unavailable. The server address comes from documents.virusScan
+LIMIT L25: | {outcome: 'unavailable'; reason: string};
+LIMIT L62: : {outcome: 'unavailable', reason: `unclear reply: ${line.slice(0, 80)}`};
+LIMIT L69: * An error, a closed connection, an unclear reply or no reply within `timeoutMs` is "unavailable", so the caller refuses
+
+FILE server/domain/eligibility.ts [source, 161 lines]
+L37: export const eligibilitySchema = z.object({
+L50: export type EligibilityBlock = z.infer<typeof eligibilitySchema>;
+L52: export interface MemberResult {
+L57: export interface EligibilityResult {
+L69: export const HOUSEHOLD_ROOT = 'snap.elig.hh.non_financial_ok';
+L70: export const MEMBER_ROOT = 'snap.elig.member.all_ok';
+L73: function parts(ctx: RuleContext, root: string): string[] {
+L81: function run(ctx: RuleContext, facts: Facts, targets: string[], what: string) {
+L99: export function evaluateEligibility(
+
+FILE server/domain/employer_verification.ts [source, 580 lines]
+L25: export type ConsentKind = 'use' | 'disclose';
+L30: export function irsConsentWording(): Record<ConsentKind, string> {
+L60: interface ConsentRow {
+L131: export class EmployerVerificationService {
+
+FILE server/domain/error_rate_forecast.ts [source, 170 lines]
+L14: export interface MonthCount {
+L19: export type MethodId = 'last_month' | 'pooled_3' | 'pooled_6';
+L20: export const METHODS: Record<MethodId, string> = {
+L31: export const THIN_CASES = 20;
+L33: export const WEAK_PERIODS = 4;
+L36: export function predict(
+L45: export interface BacktestRow {
+L51: export interface MethodScore {
+L61: export function backtestMethod(
+L90: export interface Forecast {
+L111: export function forecastErrorRate(history: readonly MonthCount[]): Forecast {
+
+FILE server/domain/errors.ts [source, 20 lines]
+L11: export class DomainError extends Error {
+
+FILE server/domain/federal_agreement.ts [source, 234 lines]
+L16: export interface AgreementRow {
+L43: type Acc = ReturnType<typeof blank>;
+L59: export async function federalAgreement(
+L196: export function federalAgreementCsv(
+
+FILE server/domain/findings.ts [source, 363 lines]
+L27: export interface Finding {
+L41: export interface Exclusion {
+L47: export interface ExclusionQuestion {
+L77: label: 'Date of the action on the case that caused the variance',
+L86: export const EXCLUSIONS: Record<string, ExclusionQuestion[]> = {
+L183: label: 'The rule or law change, if the agency started it early',
+L231: export const EXCLUSION_LABELS: Record<keyof typeof EXCLUSIONS, string> = {
+L257: export const ExclusionSchema = z
+L283: export const NEW_PROVISION_RULE = 'qc.variance_excl.new_provision_120_days';
+L285: export const DATED_EXCLUSIONS = [
+L295: export function newProvisionFacts(w: {
+L312: export function findingProblems(
+L357: export function agencyOrClient(cause: number): 'agency' | 'client' | 'other' {
+
+FILE server/domain/hearings.ts [source, 808 lines]
+L44: export class HearingService {
+
+FILE server/domain/help_content.ts [source, 532 lines]
+L22: export const OWN_SUPERVISOR = 'own_supervisor';
+L47: export const HelpBody = z.object({
+L51: export type HelpBody = z.infer<typeof HelpBody>;
+L54: export function defaultHelp(cfg: AgencyConfig): HelpBody {
+L175: export interface ResolvedHelp {
+L189: export class HelpContentService {
+
+FILE server/domain/identity.ts [source, 436 lines]
+L22: export const formatPersonNo = (n: number) => `P${String(n).padStart(7, '0')}`;
+L23: export const parsePersonNo = (s: string): number | null => {
+L70: interface CaseReader {
+L74: type Matcher = 'dob' | 'ssn4' | 'family';
+L77: export class IdentityService {
+
+FILE server/domain/income.ts [source, 544 lines]
+L25: export const METHODS = [
+L32: export const METHOD_LABEL: Record<(typeof METHODS)[number], string> = {
+L93: export class IncomeService {
+
+FILE server/domain/interpreter_vendor.ts [source, 95 lines]
+L14: export interface BookingRequest {
+L20: export type BookingResult =
+L24: export interface BookingContext {
+L27: export interface InterpreterProvider {
+L32: export type BookingOutcome =
+L41: export const testInterpreterProvider: InterpreterProvider = {
+L59: export function registerInterpreterProvider(p: InterpreterProvider): void {
+L66: export async function bookInterpreter(
+LIMIT L31: /** What the request record keeps. `unavailable` means the service did not answer; the request stays open. */
+LIMIT L34: | {result: 'unavailable'; provider: string}
+LIMIT L44: if (req.language === 'yy') throw new Error('service unavailable');
+LIMIT L64: * Runs the State's configured booking. With no provider configured nothing is booked and the request waits for a person. A provider that fails, times out, is unknown, or is the test provider in produc
+
+FILE server/domain/labelled_cases.ts [source, 242 lines]
+L20: type CertFacts,
+L21: type FeatureSet,
+L28: export interface ClosedReview {
+L40: export type SkipReason =
+L47: export type ErrorLabelRule = 'fns' | 'any_variance';
+L49: export interface LabelledSet {
+L61: export function proxyGroups(f: FeatureSet): Record<string, string> {
+L79: export function certFactsOf(data: {
+L94: export function qcError(
+L108: export const CLOSED_REVIEW_SQL = `c.stage >= stage_mark('cleared')
+L118: export function labelReview(
+L170: interface ClosedReviewRow {
+L192: export async function loadLabelledCases(
+LIMIT L59: * A case whose input is unavailable gets no value for that group, so it is shown and never compared.
+
+FILE server/domain/language_access.ts [source, 930 lines]
+L20: type Principal,
+L155: interface BookingRow {
+L165: function contactOutcome(
+L178: export class LanguageAccessService extends CaseAccessService {
+LIMIT L167: result: 'booked' | 'declined' | 'unavailable',
+LIMIT L768: : o.result === 'unavailable'
+LIMIT L823: booking: 'not_booked' | 'booked' | 'declined' | 'unavailable';
+LIMIT L868: booking: 'not_booked' | 'booked' | 'declined' | 'unavailable';
+
+FILE server/domain/language_library.ts [source, 45 lines]
+L12: export const LANGUAGE_LIBRARY: readonly {
+
+FILE server/domain/letters.ts [source, 1438 lines]
+L33: type LetterPage,
+L39: export const KINDS = [
+L45: type Kind = (typeof KINDS)[number];
+L47: export const MERGE_FIELDS = [
+L60: export const TemplateSchema = z
+L98: export function unknownFields(body: string): string[] {
+L103: export function merge(body: string, v: Record<string, string>): string {
+L108: export function letterDate(ymd: string, language: string): string {
+L127: export class LetterService {
+LIMIT L186: 'This state has not configured letters (response days, return address, contact number).',
+LIMIT L831: 'not_checked' | 'ok' | 'moved' | 'undeliverable' | 'unavailable';
+LIMIT L1055: 'not_checked' | 'ok' | 'moved' | 'undeliverable' | 'unavailable';
+LIMIT L1144: 'not_checked' | 'ok' | 'moved' | 'undeliverable' | 'unavailable';
+
+FILE server/domain/letters_pdf.ts [source, 250 lines]
+L30: export interface LetterPage {
+L45: export const esc = (s: string): string =>
+L53: export function letterBlockHtml(l: LetterPage): string {
+L58: export const LETTER_FONTS =
+L62: function pdfDocumentHtml(l: LetterPage): string {
+L91: export function browserEnv(
+L103: export function pdfBrowserOptions(from: NodeJS.ProcessEnv = process.env) {
+L122: async function letterContext(b: Browser): Promise<BrowserContext> {
+L134: async function browser(): Promise<Browser> {
+L157: export async function closePdfBrowser(): Promise<void> {
+L167: async function withPdfUaMetadata(
+L188: export async function printHtmlPdfs(docs: string[]): Promise<Uint8Array[]> {
+L230: export async function makeLetterPdfs(letters: LetterPage[]): Promise<Buffer[]> {
+L238: export async function mergePdfs(parts: Uint8Array[]): Promise<Uint8Array> {
+L249: export const pdfHash = (pdf: Uint8Array): string =>
+LIMIT L17: const HTTP_SERVICE_UNAVAILABLE = 503;
+LIMIT L107: 'pdf_unavailable',
+LIMIT L109: HTTP_SERVICE_UNAVAILABLE,
+LIMIT L148: 'pdf_unavailable',
+
+FILE server/domain/lines.ts [source, 47 lines]
+L13: export const usd = (cents: number): string =>
+L20: export const lineLabels = (P: {
+
+FILE server/domain/manual.ts [source, 862 lines]
+L30: type ManualPage,
+L31: type SplitProfile,
+L38: export const LoadSchema = z
+L53: export const FlagSchema = z
+L61: export class ManualService {
+
+FILE server/domain/model_monitoring.ts [source, 217 lines]
+L23: export const THIN_REVIEWED = 20;
+L25: export const WARN_TOLERANCE = 0.1;
+L27: export type Level = 'thin' | 'ok' | 'warning' | 'alert';
+L28: export interface MonthHealth {
+L40: export function classifyMonth(
+L76: export interface MonitoringReport {
+L85: export class ModelMonitoringService {
+
+FILE server/domain/model_sources.ts [source, 200 lines]
+L39: export const ModelSourceSchema = z.discriminatedUnion('basis', [
+L68: export class ModelSourceService {
+
+FILE server/domain/negative_review.ts [source, 215 lines]
+L16: export interface NegativeReview {
+L32: export interface NegativeVariance {
+L38: export const MAX_NEGATIVE_VARIANCES = 3;
+L41: export const NOT_COMPLETE_REASONS = {
+L47: export type NotCompleteReason = keyof typeof NOT_COMPLETE_REASONS;
+L50: export const SAVE_EXCLUSION_QUESTIONS: Record<string, string> = {
+L62: export const NOT_APPLICABLE = '00';
+L64: export const OTHER_REASON_CODES: Record<string, string> = {
+L78: export const NegativeReviewSchema = z
+L140: export function variancesRequired(nr: NegativeReview): boolean {
+L145: export function variancePairProblems(
+L160: export function negativeReviewProblems(
+L206: export function negativeFinding(
+
+FILE server/domain/notice_clocks.ts [source, 223 lines]
+L36: export const AnchorInput = z
+L47: export interface Clocks {
+L57: export class NoticeClockService {
+
+FILE server/domain/notify/content.ts [source, 70 lines]
+L14: export const SMS_LIMIT = 160;
+L17: export interface MessageWords {
+L23: export interface MessageInput {
+L31: export interface BuiltMessage {
+L38: export function buildMessage(
+
+FILE server/domain/notify/open_providers.ts [source, 107 lines]
+L17: export interface OpenProviderSettings {
+L26: export class OpenSourceProvider implements Provider {
+L94: export function openProviderFromEnv(
+
+FILE server/domain/notify/providers.ts [source, 94 lines]
+L15: export interface OutboundMessage {
+L23: export interface SendResult {
+L26: export interface InboundMessage {
+L30: export interface Provider {
+L42: export class ConsoleProvider implements Provider {
+L74: export function registerProvider(p: Provider): void {
+L79: export function resolveProvider(name: string | undefined): Provider {
+LIMIT L58: 'Inbound messages are not configured.',
+
+FILE server/domain/notify/quiet.ts [source, 54 lines]
+L12: export function localMinutes(at: Date, timeZone: string): number {
+L25: export function toMin(hhmm: string): number {
+L31: export function inQuietHours(
+L44: export function nextAllowed(
+
+FILE server/domain/notify/service.ts [source, 611 lines]
+L27: export const ConsentSchema = z
+L45: export const ScheduleSchema = z
+L56: export class NotificationService {
+
+FILE server/domain/official_rates.ts [source, 112 lines]
+L48: export interface Published {
+L63: export class OfficialRates {
+
+FILE server/domain/ops.ts [source, 718 lines]
+L22: export const TARGETS = [
+L36: type Target = (typeof TARGETS)[number];
+L42: export const PROVISIONAL_TARGETS: Record<Target, number> = {
+L63: export async function assertDeployment(
+L94: export async function scanForProductionIdentifiers(db: Db, cfg: AgencyConfig) {
+L129: export class OpsService {
+L590: type Evidence = NonNullable<Awaited<ReturnType<typeof latest>>>;
+LIMIT L9: * Data handled: the scan reads case data and user emails only to count SSN-like patterns and non-synthetic emails and returns case ids and counts, not the values; ops records hold report references an
+LIMIT L93: /** DE-10.3: look for anything in a non-production database that is not marked synthetic or masked. */
+LIMIT L106: const synthetic = /^(SYN-|T[0-9a-f]{9}$)/;
+LIMIT L109: .filter(c => !synthetic.test(c.case_number))
+
+FILE server/domain/page_registry.ts [source, 325 lines]
+L13: export const MENU_GROUPS = [
+L21: export type MenuGroup = (typeof MENU_GROUPS)[number];
+L24: export type PageRule = {open: true} | {any: readonly string[]};
+L26: export interface Page {
+L39: export const CASE_READ = [
+L49: export const PAGES: readonly Page[] = [
+L55: label: 'My tasks',
+L61: label: 'Extra checks before approval',
+L67: label: 'Supervisory review',
+L73: label: 'Case board',
+L79: label: 'Alerts',
+L85: label: 'Notifications',
+L92: label: 'Letters',
+L98: label: 'Policy manual',
+L104: label: 'Fair hearings',
+L110: label: 'Language access',
+L122: label: 'Calls',
+L129: label: 'Federal upload file',
+L135: label: 'Disputes and arbitration',
+L142: label: 'QA reviews',
+L148: label: 'QA follow-up',
+L154: label: 'Document checks',
+L160: label: 'Post-QA audits',
+L166: label: 'Flagged cases',
+L173: label: 'Timeliness',
+L179: label: 'Payment error rate',
+L185: label: 'Error results',
+L196: label: 'Corrective actions',
+L202: label: 'Findings for my work',
+L209: label: 'Reviewer reports',
+L215: label: 'Unit workload',
+L224: label: 'How it works',
+L231: label: 'Jurisdiction configuration',
+L237: label: 'Accounts',
+L243: label: 'Staff',
+
+FILE server/domain/policy_chat/anthropic.ts [source, 186 lines]
+L24: export function hostedProviderUrl(
+L32: export interface HostedOptions {
+L75: export const DEFAULT_MODEL = 'claude-sonnet-5-5';
+L76: export class AnthropicProvider extends Hosted {
+L105: export class OpenAiProvider extends Hosted {
+L141: export class GeminiProvider extends Hosted {
+L168: export function hostedProviders(
+L181: label: 'openai-compatible',
+LIMIT L23: /** X-21.1: the address a named provider calls, or undefined for a provider that runs in-process (such as "placeholder"). Read by the start-up check that the host is on outboundHosts. */
+
+FILE server/domain/policy_chat/coverage.ts [source, 55 lines]
+L19: export function questionParts(question: string): string[] {
+L38: export async function uncoveredParts(
+
+FILE server/domain/policy_chat/embedder.ts [source, 122 lines]
+L17: export interface Embedder {
+L25: export class EmbeddingError extends Error {
+L33: export const POLICY_SEARCH_KEY_NAME = 'POLICY_SEARCH_API_KEY';
+L45: export function httpEmbedder(o: {
+
+FILE server/domain/policy_chat/model_prompt.ts [source, 54 lines]
+L14: export const SYSTEM = `You word answers for state SNAP quality control staff. Use ONLY the passages and computed values supplied. Rules:
+L24: export function materialFor(input: ComposeInput): string {
+L43: export function readModelJson(raw: string): ComposeOutput {
+
+FILE server/domain/policy_chat/provider.ts [source, 97 lines]
+L12: export interface Passage {
+L17: export interface ComputedFact {
+L23: export interface ComposeInput {
+L32: export interface ComposeOutput {
+L37: export interface ModelProvider {
+L44: export class PlaceholderProvider implements ModelProvider {
+L55: export const PROVIDERS: Record<string, () => ModelProvider> = {
+L58: export function providerFor(
+L74: export function checkModelOutput(
+LIMIT L5: * @file Defines the model-provider interface behind the policy chat, a placeholder provider that is never configured, and the check a model's answer must pass: cite only what it was given, cite someth
+LIMIT L9: * Data handled: passages and computed case values (dollar amounts and codes, no names) are handed to whichever provider the State configures; the placeholder sends nothing.
+LIMIT L44: export class PlaceholderProvider implements ModelProvider {
+LIMIT L45: readonly id = 'placeholder';
+
+FILE server/domain/policy_chat/retention.ts [source, 218 lines]
+L27: export class ChatRecordKeepingService {
+
+FILE server/domain/policy_chat/retrieval.ts [source, 324 lines]
+L17: type SourceDocument,
+L45: export const tokens = (s: string): string[] => {
+L50: export interface Chunk {
+L60: export class Bm25 {
+L102: export const visibleTo = (c: Chunk, state?: string): boolean =>
+L111: export function ruleIndex(
+L127: export function ruleChunks(
+L159: export const CHUNK_LIMIT = 900;
+L160: export const OVERLAP_LIMIT = 300;
+L193: export function sourceChunks(
+L245: export function sources(): Bm25 {
+L254: export interface VectorIndex {
+L259: export const PlaceholderVectorIndex: VectorIndex = {
+L266: export function setVectorIndex(v: VectorIndex): void {
+L271: export function retrieve(
+L314: export function citationFor(
+LIMIT L250: * Vector-index port. No embedder is configured (placeholder): nothing is blended and
+LIMIT L259: export const PlaceholderVectorIndex: VectorIndex = {
+LIMIT L260: id: 'placeholder',
+LIMIT L264: let vectorIndex: VectorIndex = PlaceholderVectorIndex;
+
+FILE server/domain/policy_chat/sections.ts [source, 117 lines]
+L15: export interface Section {
+L33: export const SECTION_MIN_CHARS = 2000;
+L34: export const SECTION_MAX_CHARS = 6000;
+L50: export function joinWithoutOverlap(group: readonly Chunk[]): string {
+L82: export function sectionsOf(passages: readonly Chunk[]): Section[] {
+
+FILE server/domain/policy_chat/service.ts [source, 655 lines]
+L26: type ComputedFact,
+L27: type ModelProvider,
+L28: type Passage,
+L38: type Chunk,
+L57: export const SWITCH_KEY = 'policy_chat';
+L59: export interface ChatAnswer {
+L84: export type ChatEvent =
+L91: type CaseReader = Pick<CaseService, 'get'>;
+L94: interface Asked {
+L102: interface Found {
+L107: interface Worded {
+L112: type Variance = NonNullable<Awaited<ReturnType<CaseReader['get']>>['variance']>;
+L121: function caseFigures(
+L130: label: 'Allotment the agency authorized for the sample month',
+L138: label: 'Allotment from the QC figures',
+L144: label: 'Error tolerance threshold',
+L149: label: 'Counts toward the error rate',
+L154: label: 'FNS-380-1 Item 8 code',
+L164: export class PolicyChatService {
+LIMIT L191: this.provider = providerFor(cfg.policyChat?.provider ?? 'placeholder', {
+
+FILE server/domain/policy_documents.ts [source, 288 lines]
+L43: export const DOC_TYPES = [
+L52: export const RegisterSchema = z
+L71: export class PolicyDocumentService {
+
+FILE server/domain/pre_approval.ts [source, 683 lines]
+L36: type DeliveredElementList,
+L42: export const OUTCOMES = [
+L47: export type Outcome = (typeof OUTCOMES)[number];
+L48: export const OUTCOME_LABEL: Record<Outcome, string> = {
+L61: type Scope =
+L67: export interface FlagView {
+L79: export interface CaseItem {
+L86: export interface PreApprovalView {
+L100: interface FlagRow {
+L159: export class PreApprovalService {
+LIMIT L304: if (s.status !== 'unavailable') evaluated++;
+
+FILE server/domain/qa_audits.ts [source, 539 lines]
+L23: export const AUDITOR_TYPES = ['state', 'vendor', 'federal', 'peer'] as const;
+L24: export type AuditorType = (typeof AUDITOR_TYPES)[number];
+L46: export class QaAuditService {
+
+FILE server/domain/qa_errors.ts [source, 430 lines]
+L24: export const STARTING_CAUSES = [
+L40: export class QaErrorService {
+
+FILE server/domain/qa_flags.ts [source, 339 lines]
+L23: export const FIELDS = [
+L45: export function matches(
+L69: export class QaFlagService {
+LIMIT L44: /** Does a rule hold for a value? A fact that is unavailable never matches: a gap is not a flag. */
+
+FILE server/domain/qa_reports.ts [source, 130 lines]
+L21: export interface Rate {
+L42: export function rates(
+L64: export class QaReportService {
+
+FILE server/domain/qa_reviews.ts [source, 156 lines]
+L48: export class QaReviewService {
+
+FILE server/domain/qa_sampling.ts [source, 422 lines]
+L43: function rng(seed: string): () => number {
+L53: export function pick<T>(items: T[], n: number, seed: string): T[] {
+L63: export class QaSamplingService {
+
+FILE server/domain/qc_rules.ts [source, 779 lines]
+L18: type Expr,
+L19: type Facts,
+L20: type RuleRecord,
+L21: type TraceEntry,
+L26: type RuleContext,
+L37: type Exclusion,
+L48: export type Percent = number & {readonly __percent: unique symbol};
+L50: export const PERCENT_MIN = 0;
+L51: export const PERCENT_MAX = 100;
+L53: export const asPercent = (v: unknown): Percent | null =>
+L62: export interface RuleThreshold {
+L72: export type CorrectiveActionItem =
+L76: export interface CorrectiveActionTest {
+L96: export interface EarlyStart {
+L102: export interface ExclusionResult {
+L131: export const CORRECTIVE_ACTION_TEST_RULE = 'qc.cap.state_level_action_required';
+L154: export class QcRules {
+
+FILE server/domain/reading_level.ts [source, 37 lines]
+L14: export function syllables(word: string): number {
+L28: export function gradeLevel(text: string): number | null {
+
+FILE server/domain/regional.ts [source, 244 lines]
+L25: export class RegionalService {
+
+FILE server/domain/release_package.ts [source, 111 lines]
+L20: export interface ReleaseEdition {
+L32: export interface ReleasePackage {
+L43: export interface ReleaseInput {
+L57: export function buildReleasePackage(input: ReleaseInput): ReleasePackage {
+
+FILE server/domain/reviewer_reports.ts [source, 373 lines]
+L27: export const NOT_FOR_RANKING =
+L30: interface Ev {
+L37: interface CaseRow {
+L47: export class ReviewerReportService {
+
+FILE server/domain/reviewer_tasks.ts [source, 154 lines]
+L23: export interface ReviewerTask {
+L41: export class ReviewerTaskService {
+
+FILE server/domain/rule_changes.ts [source, 670 lines]
+L32: type RuleRecord,
+L68: export const ProposedRuleSchema = z
+L150: export const proposalDigest = (rec: unknown): string =>
+L153: export interface FieldChange {
+L179: export function diffRules(from: RuleRecord, to: RuleRecord): FieldChange[] {
+L191: export class RuleChangeService {
+
+FILE server/domain/sample_service.ts [source, 572 lines]
+L33: export const FORMULAS = ['standard', 'reduced', 'alternative'] as const;
+L34: type Formula = (typeof FORMULAS)[number];
+L39: interface FactSource {
+L54: export class SampleService {
+
+FILE server/domain/sample_wall.ts [source, 48 lines]
+L22: export async function sampledCaseKeys(
+L40: export function firstMonth(
+
+FILE server/domain/sampling.ts [source, 174 lines]
+L14: export interface Band {
+L24: export function checkBands(bands: Band[]): void {
+L51: export function requiredSample(bands: Band[], caseload: number): number {
+L68: export interface RateCase {
+L74: export interface RateMonth {
+L80: export interface WeightedRate {
+L92: export function weightedRate(
+L162: export function fiscalYearOf(sampleMonth: string): number {
+L168: export function monthsOfFiscalYear(fy: number): string[] {
+
+FILE server/domain/second_look_backtest.ts [source, 178 lines]
+L16: export interface LabelledCase {
+L31: export interface Interval {
+L39: export function wilson(k: number, n: number, z = 1.96): Interval {
+L56: export interface BacktestResult {
+L81: export function backtest(
+L141: export function holdOutLatestYear(
+L154: export interface ListComparison {
+L162: export function compareLists(
+LIMIT L60: nUnavailable: number;
+LIMIT L61: /** Errors among the unavailable cases: the screen cannot help with these, so they are shown, not hidden. */
+LIMIT L62: nUnavailableErrors: number;
+LIMIT L86: let unavailable = 0;
+
+FILE server/domain/second_look_elements.ts [source, 203 lines]
+L19: type ModelCard,
+L20: type Provenance,
+L21: type TrainResult,
+L24: export interface ElementInfo {
+L36: export const ELEMENT_CODES: readonly ElementInfo[] = Object.entries(
+L42: export const isElementCode = (c: unknown): c is string =>
+L45: export const ELEMENT_LIMITS = {
+L54: export type ElementStatus = 'rule' | 'no_rule_yet';
+L55: export interface ElementResult {
+L67: export interface ElementModel {
+L84: export function learnElementRules(o: {
+L162: export const elementListFile = (code: string) => `learned_el${code}.csv`;
+L164: export interface DeliveredElementList {
+L176: export function loadElementLists(dir: string): DeliveredElementList[] {
+
+FILE server/domain/second_look_evidence.ts [source, 680 lines]
+L22: type LabelledCase,
+L28: type Gate,
+L29: type PromotionEvidence,
+L30: type PromotionPolicy,
+L35: type FeatureName,
+L36: type FeatureSet,
+L51: type RuleRoles,
+L54: export const MAX_EVIDENCE_CASES = 200_000;
+L56: export const MAX_EVIDENCE_AGE_DAYS = 180;
+L58: export const POLICY_BASIS = {
+L64: export function defaultPolicy(requireHealth: boolean): PromotionPolicy {
+L75: export interface EvidenceRecord {
+L81: /** SHA-256 of the scoring code that scored it (`runningCodeSha256` when the evidence was prepared). */
+L96: interface EvidenceRow {
+L138: export function parseLabelledCases(input: unknown): LabelledCase[] {
+L230: function featureAuc(
+L255: export function leakageFindings(
+L275: export function leakageWarnings(
+L296: export function warningSummary(
+L317: export interface FlaggedMonth {
+L328: export async function flaggedQcErrors(
+L376: export async function productionHealth(
+L388: export class SecondLookEvidenceService {
+LIMIT L69: maxUnavailableShare: 0.1,
+
+FILE server/domain/second_look_fairness.ts [source, 488 lines]
+L20: export const MIN_GROUP_DEFAULT = 30;
+L22: export const MIN_GROUP_ERRORS = 10;
+L25: function lgamma(x: number): number {
+L43: export function fisherP(
+L66: export function holmAdjust(ps: (number | null)[]): (number | null)[] {
+L81: export interface GroupRow {
+L97: export interface MeasureComparison {
+L107: export interface GroupComparison {
+L120: export interface FairnessReport {
+L138: export const MIN_DIFFERENCE_DEFAULT = 0.05;
+L141: export function fairnessReport(
+L157: interface Acc {
+L239: interface Raw {
+L371: export function minFlaggedForLift(
+L389: export interface PromotionPolicy {
+L403: export interface PromotionEvidence {
+L412: export interface Gate {
+L425: export function evaluatePromotion(
+LIMIT L5: * @file Fairness report and promotion gates for the extra check list, as pure evaluators. The report, per group the State names (aggregate only, minimum group size, insufficient_data state): the false
+LIMIT L85: nUnavailable: number;
+LIMIT L116: unavailable: MeasureComparison;
+LIMIT L185: if (s.status === 'unavailable') a.unavail += 1;
+
+FILE server/domain/second_look_features.ts [source, 239 lines]
+L21: export type Feature = {ok: true; value: number} | {ok: false; needs: string[]};
+L23: export const FEATURE_NAMES = [
+L44: export type FeatureName = (typeof FEATURE_NAMES)[number];
+L46: export const FEATURE_LABELS: Record<FeatureName, string> = {
+L67: export type FeatureSet = Record<FeatureName, Feature>;
+L70: export interface CertFacts {
+L91: export interface SecondLookInput {
+L110: function utilitiesSua(
+L123: function uncappedBenefitRatio(
+L153: export function secondLookFeatures(inp: SecondLookInput): FeatureSet {
+LIMIT L5: * @file Turns one certified case (the agency's own figures and its computed FNS-380 lines) into the 19 numeric features the second-look rule lists read, in dollars, and returns each as a number or as 
+LIMIT L17: * A feature is either a number or `unavailable` with the inputs it needed. Nothing is ever defaulted to zero or "low":
+LIMIT L69: /** Facts the certified case record carries that calc() does not. Each is optional; an absent one makes only its own features unavailable. */
+LIMIT L75: /** Exactly one entry per household member (a shorter list is unavailable, never padded): true when the member is an able-bodied adult without dependents (ABAWD status 2 to 5 in the FNS data). */
+
+FILE server/domain/second_look_plain.ts [source, 146 lines]
+L15: type Kind = 'yesno' | 'dollars' | 'share' | 'count' | 'plain';
+L16: interface Word {
+L27: export const FEATURE_WORDS: Record<FeatureName, Word> = {
+L123: export function plainCondition(c: Condition): string {
+L141: export function plainRule(r: Pick<SecondLookRule, 'conditions'>): string {
+
+FILE server/domain/second_look_publish.ts [source, 136 lines]
+L5: * @file Writes a learned second-look rule list into a delivery folder as a CSV, a model card and a manifest entry with SHA-256 digests of the list, the card and the scoring code that runs it (`codeSha256`), so the same loader, bac
+L25: export function learnedCsv(r: TrainResult): string {
+L53: export interface PublishedLearned {
+L64: export function publishLearned(
+L120: export function publishElementLists(
+
+FILE server/domain/second_look_rules.ts [source, 624 lines]
+L26: type FeatureName,
+L27: type FeatureSet,
+L30: export type Op = '<' | '<=' | '>' | '>=';
+L31: export interface Condition {
+L36: export type Stratum = '1' | '2-3' | '4+';
+L37: export const STRATA: readonly Stratum[] = ['1', '2-3', '4+'];
+L38: export interface SecondLookRule {
+L53: export interface RuleList {
+L59: export const LIMITS = {
+L72: export class RuleListError extends Error {
+L83: export function parseRule(text: string): Condition[] {
+L103: export function parseCsv(text: string): string[][] {
+L201: function parseRuleListText(
+L280: export function loadRuleList(
+L341: export const SCORING_CODE_FILES = [
+L350: export function packageRoot(from: string | URL = import.meta.url): string {
+L367: export function scoringCodeSha256(root: string = packageRoot()): string {
+L391: export function runningCodeSha256(): string {
+L401: function checkCode(file: string, entry: unknown, learned: boolean): void {
+L425: function checkCard(dir: string, file: string, entry: unknown): string {
+L460: export function loadDeliveredList(dir: string, file: string): RuleList {
+L500: export function deliveredListNames(dir: string): string[] {
+L508: export const SECOND_LOOK_DIR = 'settings/screening/giannella-snap-qc';
+L510: export const strataOf = (hh: number): Stratum => {
+L518: export type Tri = true | false | 'unknown';
+L519: export type CaseSecondLook =
+L546: export const ruleResult = (r: SecondLookRule, f: FeatureSet): Tri => {
+L557: export interface RuleIndex {
+L560: export function indexRules(
+L578: export function secondLookIndexed(
+L618: export function secondLookCase(
+LIMIT L5: * @file Loads the delivered second-look rule lists (Giannella snap_qc, public-data prior) into typed conditions with no eval, refuses a file, or a learned list's model card, whose SHA-256 differs from
+LIMIT L523: status: 'unavailable';
+LIMIT L525: | 'household_size_unavailable'
+LIMIT L526: | 'rule_inputs_unavailable'
+
+FILE server/domain/second_look_service.ts [source, 1303 lines]
+L25: type CertFacts,
+L26: type FeatureSet,
+L35: type CaseSecondLook,
+L36: type RuleIndex,
+L37: type RuleList,
+L43: export interface SecondLookModel {
+L51: export const MODEL_ID = 'snap_qc_rule_list';
+L58: export function loadSecondLookModel(
+L68: function modelIdentity(
+L91: export type RefusedReason = 'bad_list' | 'list_changed';
+L92: export type UnavailableReason =
+L100: export const UNAVAILABLE_REASONS = [
+L119: export type SecondLookResult = 'flagged' | 'not_flagged' | 'unavailable';
+L120: export interface PredictionRow {
+L140: export const DISPOSITIONS = [
+L145: export type Disposition = (typeof DISPOSITIONS)[number];
+L151: export interface RunSummary {
+L169: export interface WorkItem {
+L180: export interface ArmReport {
+L187: export interface RunReport {
+L201: export function seededShuffle<T>(items: readonly T[], seed: string): T[] {
+L238: export class SecondLookService {
+LIMIT L8: * A month run under the approved settings is refused when the list file's digest is not the one its approval evidence scored (`second_look_evidence.rules_sha256`, reason `list_changed`), when the runn
+LIMIT L92: export type UnavailableReason =
+LIMIT L93: | Extract<CaseSecondLook, {status: 'unavailable'}>['reason']
+LIMIT L99: /** Every reason a look can record as unavailable, for code that must cover each one (the case page words them for staff). */
+
+FILE server/domain/second_look_settings.ts [source, 790 lines]
+L9: * Turning the screen on, or changing a list that is already on, needs stored evidence (back-test, hold-out, fairness) that passes every promotion gate, checked when proposed and again at approval, with the approver a different per
+L29: type RuleList,
+L33: type EvidenceRecord,
+L39: type DeliveredElementList,
+L42: export type RuleRoles = 'core' | 'core,buffer';
+L43: export interface SecondLookSettings {
+L54: export interface SettingsChange {
+L74: interface SettingsRow {
+L129: export function elementCodeOf(dir: string, listFile: string): string | null {
+L143: export class SecondLookSettingsService {
+
+FILE server/domain/second_look_train.ts [source, 401 lines]
+L18: type Condition,
+L19: type RuleList,
+L20: type SecondLookRule,
+L21: type Stratum,
+L24: export const TRAIN_LIMITS = {
+L34: export type Provenance = 'real' | 'seeded';
+L37: export const RULE_Z = 2.326;
+L39: export interface TrainOptions {
+L50: export interface LearnedRuleEvidence {
+L63: export interface ModelCard {
+L79: export interface TrainResult {
+L111: function cutPoints(cs: readonly LabelledCase[], f: FeatureName): number[] {
+L131: function growRule(
+L185: function lnGamma(x: number): number {
+L202: export function binomialUpperP(k: number, n: number, p0: number): number {
+L223: export function benjaminiHochberg(
+L242: interface Candidate {
+L254: function reasonFor(
+L271: function judge(
+L288: export function learnRules(o: TrainOptions): TrainResult {
+
+FILE server/domain/security_review.ts [source, 312 lines]
+L22: export interface Control {
+L31: export const CONTROL_FILE = join(
+L39: export const loadControls = (): {
+L99: export class SecurityReviewService {
+L261: export function renderReviewMarkdown(
+
+FILE server/domain/staff.ts [source, 195 lines]
+L19: export class StaffService {
+L129: interface Row {
+
+FILE server/domain/stages.ts [source, 79 lines]
+L15: export const STAGE_KINDS = [
+L24: export type StageKind = (typeof STAGE_KINDS)[number];
+L25: export type StageMarks = Record<StageKind, number>;
+L28: export function stageMarks(cfg: Pick<AgencyConfig, 'workflow'>): StageMarks {
+L43: export function stageProblems(cfg: Pick<AgencyConfig, 'workflow'>): string[] {
+L65: export const kindAt = (marks: StageMarks, idx: number): StageKind | null =>
+L69: export async function syncWorkflowMarks(
+
+FILE server/domain/state_review_report.ts [source, 150 lines]
+L13: interface Bucket {
+L21: interface Analytics {
+L32: export interface ReviewResultsRow {
+L61: export function reviewResults(
+L121: export function reviewResultsCsv(r: ReturnType<typeof reviewResults>): string {
+
+FILE server/domain/training.ts [source, 1099 lines]
+L38: export const LessonSchema = z
+L70: export const ModuleSchema = z
+L101: export class TrainingService {
+
+FILE server/domain/utility.ts [source, 166 lines]
+L19: type Scope,
+L20: type Tier,
+L21: type TraceEntry,
+L25: export interface UtilityFacts {
+L41: export type UtilityBasis =
+L43: export interface UtilityStandard {
+L52: export interface UtilityContext {
+L72: function candidates(
+L100: export function utilityStandard(
+
+FILE server/domain/validation.ts [source, 19 lines]
+L13: export const validateText = (s: unknown, min: number, msg: string) => {
+
+FILE server/domain/wage_data.ts [source, 294 lines]
+L43: export class WageDataService {
+
+FILE server/export/snapqcs.ts [source, 181 lines]
+L23: export interface ExportCase {
+L66: export function esc(v: string) {
+L73: function dispositionProblems(c: ExportCase): string[] {
+L88: function textProblems(c: ExportCase): string[] {
+L99: function caseProblems(c: ExportCase, seen: Set<string>): string[] {
+L120: export function validateExport(
+L139: function caseLines(c: ExportCase): string[] {
+L164: export function buildUpload(
+
+FILE server/iee/canonical.ts [source, 123 lines]
+L15: export type Fact<T> = {ok: true; value: T} | {ok: false; reason: string};
+L16: export const has = <T>(v: T): Fact<T> => ({ok: true, value: v});
+L17: export const lack = <T = never>(reason: string): Fact<T> => ({
+L30: export const CANONICAL_VERSION = 1 as const;
+L32: export const memberSchema = z.object({
+L39: export const caseSchema = z.object({
+L82: export type CanonicalCase = z.infer<typeof caseSchema>;
+L84: export const MAPPABLE_CASE_FIELDS: ReadonlySet<string> = new Set(
+L89: export type Member = z.infer<typeof memberSchema>;
+L92: export function emptyCase(caseKey: string, program = 'SNAP'): CanonicalCase {
+LIMIT L5: * @file The canonical case model (version 1) every eligibility-system (IEE) extract is mapped into: each fact is a value or unavailable with a reason, money is whole cents, and each field records whet
+LIMIT L28: const unavailable = lack<never>('not_supplied');
+LIMIT L86: .filter(([, s]) => s.safeParse(unavailable).success)
+LIMIT L91: /** A case with every fact unavailable; mappers fill what the source supplied. */
+
+FILE server/iee/case_for_recompute.ts [source, 127 lines]
+L16: export type Converted<T> = {ok: true; value: T} | {ok: false; needs: string[]};
+L21: function elderlyDisabled(c: CanonicalCase): Fact<boolean> {
+L33: export function toInputs(c: CanonicalCase): Converted<Inputs> {
+L71: export function toCertFacts(c: CanonicalCase): CertFacts {
+L92: export function toAgencyFigures(c: CanonicalCase): {
+L102: export type Comparison =
+L111: export function compareAllotment(
+LIMIT L20: /** Elderly or disabled: any member 60+ or disabled. Unavailable unless every member's age and disability status is known. */
+LIMIT L26: return {ok: false, reason: 'member_age_or_disability_unavailable'};
+LIMIT L70: /** Facts the screen reads beyond calc(). Anything the source did not supply stays null/undefined, so only its own features become unavailable. */
+LIMIT L103: | {status: 'unavailable'; needs: string[]}
+
+FILE server/iee/connector.ts [source, 302 lines]
+L22: export type ConnectorErrorCode =
+L32: export class ConnectorError extends Error {
+L43: export interface IeeConnector {
+L50: export function redact(s: string): string {
+L63: function requireConfig<T extends Record<string, unknown>>(
+L73: export function uploadConnector(label: string, text: string): IeeConnector {
+L86: export function pathConnector(cfg: {root: string; file: string}): IeeConnector {
+L131: export type FetchLike = (
+L140: export function httpConnector(cfg: {
+L217: export interface SftpReadClient {
+L223: export function sftpConnector(cfg: {
+L271: export class CircuitBreaker {
+LIMIT L69: fail('bad_config', `connector setting ${String(k)} is not configured`);
+
+FILE server/iee/field_mapping_approvals.ts [source, 390 lines]
+L22: export interface MappingChange {
+L37: interface MappingRow {
+L71: export const mappingSha = (m: Mapping): string =>
+L75: function sortKeys(v: unknown): unknown {
+L87: export class MappingRegistry {
+LIMIT L129: /** The mapping in force for a State, or null: a State with none approved is unavailable, never another State's layout. */
+
+FILE server/iee/load_extract.ts [source, 57 lines]
+L18: type ReadResult,
+L22: function readWith(text: string, l: FileLayout): ReadResult {
+L35: export const caseKeyFrom = (dataKey: Buffer): string =>
+L39: export function prepareLoad(
+
+FILE server/iee/mapping.ts [source, 185 lines]
+L20: type CanonicalCase,
+L21: type Fact,
+L22: type Member,
+L64: export type FileLayout = z.infer<typeof layout>;
+L65: export const mappingSchema = z.object({
+L87: export type Mapping = z.infer<typeof mappingSchema>;
+L89: type Rule = z.infer<typeof colRule>;
+L91: export function dollarsToCents(s: string): number | null {
+L97: function convert(raw: string | undefined, r: Rule): Fact<number | boolean> {
+L115: export const caseKeyOf = (key: string, source: string) =>
+L122: export interface MapResult {
+L127: export function mapExtract(
+LIMIT L5: * @file Maps extract rows into canonical cases using a declarative per-State mapping: money needs a declared unit, an unmapped code is unavailable with a reason, duplicates and orphans are rejected, t
+LIMIT L126: /** Rows in, canonical cases out. An unmapped value is unavailable with a reason, never a guess; a member row for an unknown case is rejected. */
+LIMIT L132: if (!hmacKey) throw new Error('case key is not configured');
+
+FILE server/iee/parameters.ts [source, 56 lines]
+L20: export function withStateParameters(
+LIMIT L5: * @file Fills a canonical case's State utility standard from the platform's own State rules for the case's State and sample month, never from an amount the eligibility system supplied; with no rule in
+LIMIT L18: * the anchor stays unavailable with the reason; no other State or year is used. An anchor the record already carries is left alone.
+LIMIT L26: return {...c, suaAnchorCents: lack('household_size_unavailable')};
+LIMIT L31: return {...c, suaAnchorCents: lack('elderly_disabled_unavailable')};
+
+FILE server/iee/readers.ts [source, 182 lines]
+L12: export type Row = Record<string, string>;
+L13: export interface ReadResult {
+L17: export class ExtractRefused extends Error {
+L24: export const LIMITS = {bytes: 256 * 1024 * 1024, fieldChars: 4000} as const;
+L26: function splitLine(line: string, d: string, ln: number): string[] {
+L77: export function readDelimited(
+L124: export function readFixedWidth(
+L154: export function readJsonLines(
+
+FILE server/iee/recompute.ts [source, 371 lines]
+L27: export interface RunRow {
+L40: export class IeeRecompute {
+LIMIT L231: const todo = await q<{case_key: string; canonical: string}>(
+LIMIT L236: if (!todo.length) break;
+LIMIT L238: for (const t of todo) {
+LIMIT L254: if (r.status === 'unavailable') detail = r.needs.join(',');
+
+FILE server/iee/saved_extracts.ts [source, 264 lines]
+L24: export interface LoadInput {
+L31: export interface ExtractRow {
+L42: interface ExtractTableRow {
+L55: export class IeeExtractStore {
+
+FILE server/iee/schedule.ts [source, 440 lines]
+L27: type FetchLike,
+L28: type IeeConnector,
+L50: export interface ScheduleEnv {
+L56: export function scheduleEnvFromProcess(
+L75: interface ScheduleRow {
+L95: export class IeeScheduleService {
+
+FILE server/manual/citations.ts [source, 42 lines]
+L21: export function citedSections(see: string): string[] {
+L34: export function seeText(source: string): string {
+
+FILE server/manual/pages.ts [source, 363 lines]
+L17: export type SplitProfile =
+L34: export interface ManualPage {
+L42: export interface Passage {
+L86: export function profileProblems(p: unknown): string[] {
+L132: export function splitDocument(
+L263: export function passagesOf(p: ManualPage, size = 900): Passage[] {
+L293: export function citedPages(
+L304: function namesSection(citation: string, section: string): boolean {
+L325: export function linkRules(
+L344: export interface EditionDiff {
+L350: export function diffEditions(
+
+FILE server/outbound.ts [source, 118 lines]
+L16: export const OutboundHost = z
+L26: function hostOf(url: string | URL): URL | null {
+L46: export function hostAllowed(
+L60: export interface OutboundRefusal {
+L63: type RefusalListener = (r: OutboundRefusal) => void;
+L70: export function onOutboundRefused(
+L81: export function checkOutbound(
+L98: type FetchFn = typeof fetch;
+L101: function targetOf(input: unknown): string {
+L108: export function guardFetch<
+
+FILE server/policy/fixed_permission_limits.ts [source, 227 lines]
+L15: export interface RoleChange {
+L32: export const TRANSMITTED_READ = 'case:read:transmitted';
+L34: export const OPTIONAL_PERMISSIONS = [TRANSMITTED_READ];
+L44: export const FEDERAL_REVIEWER_MINIMUM = [
+L68: export interface FloorResult {
+L74: export function applyChanges(
+L113: export function checkLegalFloor(
+L139: export function standingProblems(
+
+FILE server/policy/permissions.ts [source, 484 lines]
+L25: export interface Principal {
+L38: export interface CaseRef {
+L49: export interface Decision {
+L56: export class Policy {
+L375: export const CASE_REF_SQL =
+L382: export async function caseIdFor(
+L409: export interface CaseCheck {
+L434: export async function mustReadCase(
+L470: export async function readableCaseIds(
+
+FILE server/policy/read_lower_grade_cases.ts [source, 44 lines]
+L15: export const GRADE_READ = 'case:read:grade';
+L18: export interface GradeReader {
+L24: export interface GradeCase {
+L34: export function readsByGrade(
+
+FILE server/policy/software_owner.ts [source, 11 lines]
+L11: export const SOFTWARE_OWNER_ROLE = 'software_owner';
+
+FILE server/routes/access.ts [source, 46 lines]
+L16: export function registerAccessRoutes(
+L24: app.get('/api/access', async req => d.svc.view(await d.principalOf(req)));
+L25: app.post('/api/access/changes', async req =>
+L28: app.post('/api/access/changes/:id/approve', async req => {
+L32: app.post('/api/access/changes/:id/concur', async req =>
+L35: app.post('/api/access/changes/:id/reject', async req => {
+L39: app.post('/api/access/changes/:id/withdraw', async req => {
+L43: app.post('/api/access/changes/:id/rollback', async req =>
+
+FILE server/routes/account_watch.ts [source, 58 lines]
+L17: export function registerAccountWatchRoutes(
+L26: app.get('/api/security/notices', async req =>
+L32: app.post('/api/security/notices/:id/acknowledge', async req => {
+L36: app.get('/api/access-reviews', async req =>
+L39: app.get('/api/access-reviews/:id', async req =>
+L42: app.post('/api/access-reviews/:id/accounts/:userId', async req => {
+
+FILE server/routes/admin.ts [source, 522 lines]
+L26: async function mustHold(
+L45: async function mustBeAgencyUser(h: Hub, id: string): Promise<void> {
+L57: async function refuseBreakGlass(
+L80: async function keepWatchers(
+L97: async function listUsers(h: Hub, req: FastifyRequest) {
+L129: id: z.string().describe('The role request.'),
+L130: roles: z.array(z.string()).describe('The privileged roles that wait.'),
+L151: async function createUser(h: Hub, req: FastifyRequest) {
+L166: async function setRoles(h: Hub, req: FastifyRequest) {
+L178: userId: z.string().describe('The account the roles are for.'),
+L185: requestedBy: z.string().describe('The administrator who asked.'),
+L187: requestedAt: z.string().describe('When the request was made (ISO 8601).'),
+L197: id: z.string().describe('The role request to decide.'),
+L229: .describe('Why. Required, 3 to 500 characters.'),
+L242: async function listRoleGrants(h: Hub, req: FastifyRequest) {
+L255: async function decideRoleGrant(h: Hub, req: FastifyRequest) {
+L277: function statusReason(doing: 'turning off' | 'turning on') {
+L284: async function disableUser(h: Hub, req: FastifyRequest) {
+L306: async function enableUser(h: Hub, req: FastifyRequest) {
+L323: async function createApiKey(h: Hub, req: FastifyRequest) {
+L342: id: z.string().max(80).describe('The account whose sign-in is reset.'),
+L365: .describe('Why the sign-in is reset. Required, 3 to 500 characters.'),
+L374: .describe('Passkeys and security keys removed.'),
+L377: .describe('Whether an authenticator app was removed.'),
+L378: sessions: z.number().int().describe('Sessions ended.'),
+L383: async function resetSignIn(h: Hub, req: FastifyRequest) {
+L401: async function viewConfig(h: Hub, req: FastifyRequest) {
+L420: async function viewAudit(h: Hub, req: FastifyRequest) {
+L478: async function verifyAudit(h: Hub, req: FastifyRequest) {
+L495: export function registerAdminRoutes(h: Hub): void {
+L498: app.get('/api/admin/users', req => listUsers(h, req));
+L499: app.post('/api/admin/users', {schema: createUserSchema}, req =>
+L502: app.post('/api/admin/users/:id/roles', {schema: setRolesSchema}, req =>
+L505: app.post('/api/admin/users/:id/disable', req => disableUser(h, req));
+L506: app.post('/api/admin/users/:id/enable', req => enableUser(h, req));
+
+FILE server/routes/alerts.ts [source, 88 lines]
+L20: export function registerAlertRoutes(
+L27: app.get('/api/alert-rules', async req =>
+L30: app.post('/api/alert-rules', async req =>
+L33: app.post('/api/alert-rules/defaults', async req =>
+L36: app.patch('/api/alert-rules/:id', async req => {
+L55: app.get('/api/alerts', async req => d.svc.inbox(await d.principalOf(req)));
+L56: app.post('/api/alerts/:id/acknowledge', async req => {
+L60: app.post('/api/alerts/:id/snooze', async req => {
+L68: app.post('/api/alerts/:id/escalate', async req => {
+L76: app.put('/api/alert-preferences', async req => {
+
+FILE server/routes/analytics.ts [source, 227 lines]
+L34: export function registerAnalyticsRoutes(h: Hub): void {
+L37: app.get('/api/analytics', async req => svc.analytics(await principalOf(req)));
+L39: app.get('/api/reports/error-rate-forecast', async req => {
+L71: app.get('/api/reports/review-results', async req => {
+L104: app.get('/api/reports/federal-agreement', async req => {
+L145: app.get('/api/cost-share', async req => {
+L168: app.post('/api/cost-share/scenarios', async req => {
+L192: app.get('/api/coaching', async req => {
+
+FILE server/routes/api_docs.ts [source, 65 lines]
+L20: export async function registerApiDocsRoutes(
+L43: app.get(
+
+FILE server/routes/assurance.ts [source, 29 lines]
+L16: export function registerAssuranceRoutes(
+L23: app.get('/api/assurance/:section', async req =>
+
+FILE server/routes/auth_routes.ts [source, 428 lines]
+L25: export function registerAuthRoutes(h: Hub): void {
+L57: app.get('/api/health', {config: {public: true}}, async () => ({
+L61: app.get('/api/config/deployment', async req => {
+L72: app.get('/api/config/public', {config: {public: true}}, async () => ({
+L87: app.get('/api/auth/providers', {config: {public: true}}, async () =>
+L92: app.post(
+L123: app.post(
+L169: app.get('/api/auth/me', {config: {public: true}}, async req => {
+L222: app.post('/api/auth/notices/:id/read', async req => {
+L229: app.post('/api/auth/logout', async req => {
+L233: app.post('/api/auth/mfa/totp/enroll/start', async req => {
+L237: app.post('/api/auth/mfa/totp/enroll/confirm', async req => {
+L241: app.post(
+L258: app.post(
+L268: app.post('/api/auth/webauthn/register/options', async req =>
+L271: app.post('/api/auth/webauthn/register/verify', async req => {
+L276: app.post('/api/auth/webauthn/auth/options', async req =>
+L279: app.post('/api/auth/webauthn/auth/verify', async req => {
+L304: path: '/',
+L353: app.get(
+L364: app.get(
+L385: app.post(
+L398: app.get(
+L409: app.post(
+
+FILE server/routes/break_glass.ts [source, 50 lines]
+L14: export function registerBreakGlassRoutes(h: Hub): void {
+L16: app.get('/api/break-glass', async req => bg.list(await principalOf(req)));
+L17: app.get('/api/break-glass/state', async req =>
+L20: app.post('/api/break-glass/provision', async req =>
+L26: app.post('/api/break-glass/requests', async req =>
+L32: app.post(
+L46: app.post('/api/break-glass/requests/:id/close', async req => {
+
+FILE server/routes/callcenter.ts [source, 68 lines]
+L20: export function registerCallCenterRoutes(
+L28: app.get('/api/calls/menu', async () => d.svc.menu());
+L29: app.post('/api/calls/inbound', async req =>
+L32: app.get('/api/calls/stream', async (req, reply) => {
+L36: app.post('/api/calls/:id/answer', async req => {
+L46: app.post('/api/calls/:id/complete', async req => {
+L50: app.get('/api/callbacks', async req =>
+L53: app.post('/api/callbacks', async req =>
+L56: app.post('/api/callbacks/:id/claim', async req => {
+L60: app.post('/api/callbacks/:id/finish', async req => {
+
+FILE server/routes/case_chat_facts.ts [source, 49 lines]
+L19: export function registerCaseChatFactRoutes(
+L26: app.get('/api/chat-facts/catalogue', async req => {
+L30: app.get('/api/cases/:id/chat-facts', async req =>
+L33: app.post('/api/chat-facts', async req =>
+L36: app.post('/api/chat-facts/:id/decide', async req => {
+
+FILE server/routes/case_file.ts [source, 35 lines]
+L17: export function registerCaseFileRoutes(
+L24: app.get('/api/cases/:id/file.pdf', async (req, reply) => {
+
+FILE server/routes/cases.ts [source, 485 lines]
+L24: export function registerCaseRoutes(h: Hub): void {
+L80: app.post(
+L89: app.post(
+L118: app.get('/api/findings/mine', async req =>
+L121: app.get('/api/cases', async req => svc.list(await principalOf(req)));
+L122: app.get('/api/cases/:id', async req =>
+L128: app.get('/api/cases/:id/utility-check', async req => {
+L168: app.post('/api/cases/:id/assign', async req => {
+L180: app.patch(
+L196: .describe('The case version the change was made on. Required.'),
+L291: app.get('/api/board', async req => svc.board(await principalOf(req)));
+L292: app.get('/api/board/stream', async (req, reply) => {
+L296: app.get('/api/cases/:id/events', async req =>
+L299: app.post('/api/cases/:id/move-stage', async req => {
+L316: app.post('/api/cases/:id/advance', async req => {
+L341: app.post(
+L368: .describe('The case cannot be decided as it is.'),
+L382: app.post(
+L407: .describe('The stage the case is in now: supervisory review.'),
+L431: app.post('/api/cases/:id/contacts', async req => {
+L450: app.get('/api/cases/:id/proof', async req =>
+L457: app.get('/api/cases/:id/record', async req =>
+L460: app.get('/api/cases/:id/letters/:task', async req =>
+L469: app.get('/api/hitl', async req => svc.hitlQueue(await principalOf(req)));
+L470: app.post('/api/hitl/:id/decide', async req => {
+LIMIT L137: return {status: 'no_state', reason: 'The State is not configured'};
+
+FILE server/routes/clerk.ts [source, 124 lines]
+L15: type ClerkVerifier,
+L21: export function installClerk(h: Hub, verify?: ClerkVerifier) {
+L93: app.post(
+L110: app.post('/api/auth/clerk/link', async req => {
+L116: app.get('/api/auth/clerk/link', async req => {
+LIMIT L40: const unavailable = new WeakSet<object>();
+LIMIT L51: unavailable.add(req);
+LIMIT L55: if (unavailable.has(req))
+LIMIT L57: 'clerk_unavailable',
+
+FILE server/routes/corrective_actions.ts [source, 59 lines]
+L16: type CorrectiveActionService,
+L22: export function registerCorrectiveActionRoutes(
+L29: app.get('/api/corrective-actions', async req =>
+L32: app.post('/api/corrective-actions', async req =>
+L35: app.post('/api/corrective-actions/:id/move', async req => {
+L53: app.post('/api/corrective-actions/trigger-check', async req =>
+L56: app.get('/api/corrective-actions/:id/history', async req =>
+
+FILE server/routes/data_dictionary.ts [source, 30 lines]
+L16: export function registerDataDictionaryRoutes(
+L23: app.get('/api/data-dictionary', async req =>
+L26: app.put('/api/data-dictionary', async req => {
+
+FILE server/routes/disputes.ts [source, 99 lines]
+L15: export function registerDisputeRoutes(h: Hub): void {
+L23: app.get('/api/disputes', async req => disputes.list(await principalOf(req)));
+L24: app.get('/api/disputes/:id', async req =>
+L27: app.post('/api/cases/:id/disputes', async req => ({
+L34: app.post('/api/disputes/:id/revised-letter', async req => {
+L42: app.put('/api/disputes/:id/packet', async req => {
+L50: app.post('/api/disputes/:id/arbitration-request', async req => {
+L65: app.post('/api/disputes/:id/decision', async req => {
+L79: app.post('/api/disputes/:id/close', async req => {
+L89: app.get('/api/cases/:id/regional-outcomes', async req =>
+L92: app.post('/api/cases/:id/regional-outcomes', async req =>
+
+FILE server/routes/documents.ts [source, 149 lines]
+L23: export function registerDocumentRoutes(
+L33: app.post(
+L38: app.get('/api/document-types', async () =>
+L41: app.get('/api/cases/:id/documents', async req =>
+L44: app.get('/api/documents/:id/content', async req =>
+L53: app.get('/api/cases/:id/document-checklist', async req => {
+L65: app.post('/api/cases/:id/document-verifications', async req =>
+L69: app.get('/api/document-requirements', async req =>
+L72: app.post('/api/document-requirements', async req =>
+L75: app.post('/api/document-requirements/:id/approve', async req => {
+L83: app.post('/api/document-requirements/:id/retire', async req => {
+L92: app.get('/api/verification-sources', async req =>
+L95: app.post('/api/verification-sources/:id/basis', async req => {
+L99: app.post('/api/verification-sources/:id/readiness', async req => {
+L104: app.post('/api/documents/:id/retention', async req => {
+L108: app.post('/api/documents/:id/hold', async req => {
+L116: app.post('/api/documents/:id/hold/release', async req => {
+L124: app.post('/api/document-retention/sweep', async req =>
+L127: app.post('/api/documents/:id/dispose', async req =>
+L134: app.post('/api/document-disposals/:id/decide', async req => {
+L146: app.get('/api/document-disposals', async req =>
+
+FILE server/routes/employer_verification.ts [source, 63 lines]
+L19: export function registerEmployerVerificationRoutes(
+L27: app.get('/api/cases/:id/employer-verification', async req =>
+L30: app.post('/api/cases/:id/employer-verification/consents', async req =>
+L33: app.post(
+L45: app.post('/api/cases/:id/employer-verification/draft', async req =>
+L48: app.post('/api/cases/:id/employer-verification/requests', async req =>
+L51: app.post(
+
+FILE server/routes/gate.ts [source, 375 lines]
+L24: type AuthService,
+L43: export async function installGate(
+L195: path: '/',
+L370: function sameToken(sent: unknown, expected: string): boolean {
+
+FILE server/routes/hearings.ts [source, 92 lines]
+L27: export function registerHearingRoutes(
+L36: app.get('/api/notice-settings', async req => d.clocks.view(await P(req)));
+L37: app.put('/api/notice-settings', async req => {
+L41: app.get('/api/notices', async req => d.svc.notices(await P(req)));
+L42: app.post('/api/notices', async req =>
+L45: app.get('/api/hearings', async req => d.svc.list(await P(req)));
+L46: app.post('/api/hearings', async req => d.svc.request(await P(req), req.body));
+L47: app.get('/api/hearings/guard/:id', async req =>
+L50: app.post('/api/hearings/:id/opt-out', async req => {
+L54: app.post('/api/hearings/:id/schedule', async req => {
+L58: app.post('/api/hearings/:id/continuances', async req =>
+L66: app.post('/api/hearing-continuances/:id/decide', async req => {
+L70: app.post('/api/hearings/:id/interpreter', async req =>
+L73: app.post('/api/hearings/:id/held', async req => {
+L77: app.post('/api/hearings/:id/decision', async req => {
+L81: app.post('/api/hearings/:id/decision/approve', async req =>
+L84: app.post('/api/hearings/:id/compliance', async req => {
+L88: app.post('/api/hearings/:id/withdraw', async req => {
+
+FILE server/routes/help.ts [source, 44 lines]
+L15: export function registerHelpRoutes(
+L23: app.get('/api/help/me', async req => d.svc.forUser(await d.principalOf(req)));
+L24: app.get('/api/help/changes', async req =>
+L27: app.post('/api/help/changes', async req =>
+L33: app.post('/api/help/changes/:id/decide', async req =>
+L40: app.post('/api/help/changes/:id/withdraw', async req => {
+
+FILE server/routes/hub.ts [source, 75 lines]
+L31: interface FastifyRequest {
+L36: export interface Deps {
+L53: export interface Hub {
+
+FILE server/routes/identity.ts [source, 43 lines]
+L16: export function registerIdentityRoutes(
+L24: app.post('/api/cases/:id/members', async req =>
+L27: app.get('/api/cases/:id/members', async req =>
+L30: app.get('/api/members/:id/proposals', async req =>
+L33: app.post('/api/members/:id/confirm', async req => {
+L37: app.post('/api/members/:id/unlink', async req =>
+L40: app.get('/api/persons/:no', async req =>
+
+FILE server/routes/iee.ts [source, 171 lines]
+L30: export function registerIeeRoutes(
+L46: app.get('/api/iee', async req => {
+L75: app.post('/api/iee/mappings', async req => {
+L85: app.post('/api/iee/mappings/:id/approve', async req =>
+L91: app.post('/api/iee/mappings/:id/reject', async req =>
+L97: app.post('/api/iee/mappings/:id/withdraw', async req => {
+L101: app.post('/api/iee/extracts', {bodyLimit: 64 * 1024 * 1024}, async req => {
+L131: app.get('/api/iee/schedules', async req =>
+L134: app.post('/api/iee/schedules', async req =>
+L137: app.post('/api/iee/schedules/:id/enable', async req => {
+L145: app.post('/api/iee/schedules/:id/run', async req =>
+L148: app.get('/api/iee/extracts/:id/rejects', async req =>
+L151: app.post('/api/iee/extracts/:id/recompute', async req => {
+L162: app.post('/api/iee/runs/:id/resume', async req =>
+L165: app.get('/api/iee/extracts/:id/runs', async req =>
+L168: app.get('/api/iee/runs/:id/results', async req =>
+
+FILE server/routes/income.ts [source, 55 lines]
+L21: export function registerIncomeRoutes(
+L29: app.get('/api/cases/:id/income', async req =>
+L37: app.post('/api/cases/:id/income', async req =>
+L40: app.post('/api/cases/:id/income/import', async req =>
+L43: app.post('/api/cases/:id/income/:lineId/verification', async req =>
+L46: app.get('/api/income-settings', async req => d.svc.settings(await P(req)));
+L47: app.put('/api/income-settings/restricted', async req => {
+L51: app.put('/api/income-settings', async req => {
+
+FILE server/routes/language_access.ts [source, 100 lines]
+L20: export function registerLanguageAccessRoutes(
+L28: app.get('/api/language-access/languages', async req =>
+L31: app.get('/api/language-access/library', async () => d.svc.library());
+L32: app.put('/api/language-access/languages/:id', async req => {
+L36: app.get('/api/language-access/languages/:id/sections', async req =>
+L39: app.put('/api/language-access/languages/:id/sections/:key', async req => {
+L48: app.put('/api/language-access/reading-limit', async req => {
+L55: app.get('/api/language-access/terms', async req => d.svc.terms(await P(req)));
+L56: app.put('/api/language-access/terms/:id', async req => {
+L60: app.get(
+L64: app.put('/api/language-access/cases/:id/preference', async req => {
+L68: app.get('/api/language-access/interpreter-requests', async req =>
+L71: app.post('/api/language-access/interpreter-requests', async req =>
+L74: app.post('/api/language-access/interpreter-requests/:id/book', async req =>
+L77: app.put('/api/language-access/interpreter-requests/:id/status', async req => {
+L85: app.get('/api/language-access/interpreter-options', async req =>
+L88: app.put('/api/language-access/interpreter-options/:kind/:id', async req => {
+L97: app.get('/api/language-access/report', async req =>
+
+FILE server/routes/letters.ts [source, 131 lines]
+L21: export function registerLetterRoutes(
+L28: app.get('/api/letter-templates', async req =>
+L31: app.post('/api/letter-templates', async req =>
+L34: app.put('/api/letter-templates/:id', async req => {
+L38: app.post('/api/letter-templates/:id/approve', async req => {
+L42: app.post('/api/letter-templates/:id/review', async req => {
+L46: app.post('/api/letters/preview', async req => {
+L65: app.post('/api/letters/generate', async req =>
+L85: app.post('/api/letter-batches', async req =>
+L92: app.get('/api/letter-batches/:id/files', async req =>
+L95: app.get('/api/letters/:id/letter.pdf', async (req, reply) =>
+L102: app.get('/api/letter-batches/:id/letters.pdf', async (req, reply) =>
+L109: app.post('/api/letters/:id/address-review', async req =>
+L112: app.get('/api/letters/mailed', async req =>
+L115: app.post('/api/letters/:id/certified-mail', async req => {
+L123: app.post('/api/letters/:id/returned', async req => {
+
+FILE server/routes/manual.ts [source, 92 lines]
+L20: export function registerManualRoutes(
+L28: app.get('/api/manual/profiles', async req => d.svc.profiles(await P(req)));
+L29: app.put('/api/manual/profiles', async req =>
+L41: app.get('/api/manual/books', async req => d.svc.books(await P(req)));
+L42: app.post('/api/manual/books', async req =>
+L45: app.get('/api/manual/books/:id', async req =>
+L48: app.get('/api/manual/search', async req => {
+L52: app.post('/api/manual/compare', async req => {
+L62: app.post('/api/manual/links', async req =>
+L65: app.post('/api/manual/links/import', async req =>
+L68: app.delete('/api/manual/links/:id', async req => {
+L72: app.get('/api/manual/flags', async req =>
+L82: app.post('/api/manual/flags', async req =>
+L85: app.post('/api/manual/flags/:id/decide', async req =>
+
+FILE server/routes/model_sources.ts [source, 38 lines]
+L17: export function registerModelSourceRoutes(
+L24: app.get('/api/model-sources', async req =>
+L27: app.post('/api/model-sources', async req =>
+L30: app.post('/api/model-sources/:id/end', async req => {
+
+FILE server/routes/notifications.ts [source, 63 lines]
+L18: export function registerNotificationRoutes(
+L25: app.post('/api/notifications/consent', async req => {
+L29: app.post('/api/notifications/consent/revoke', async req => {
+L46: app.post('/api/notifications/inbound', {config: {public: true}}, async req =>
+L53: app.post('/api/notifications', async req =>
+L56: app.get('/api/notifications', async req =>
+
+FILE server/routes/ops.ts [source, 81 lines]
+L16: type SecurityReviewService,
+L22: export function registerOpsRoutes(
+L33: app.get('/api/ops/security-review', async (req, reply) => {
+L45: app.get('/api/ops/status', async req =>
+L48: app.get('/api/ops/targets', async req =>
+L51: app.post('/api/ops/targets', async req =>
+L54: app.post('/api/ops/evidence', async req =>
+L57: app.get('/api/ops/incidents', async req =>
+L60: app.post('/api/ops/incidents', async req =>
+L63: app.post('/api/ops/incidents/:id/updates', async req =>
+L70: app.get('/api/ops/releases', async req =>
+L73: app.post('/api/ops/releases', async req =>
+L76: app.get('/api/ops/identifier-scan', async req => {
+
+FILE server/routes/policy_chat.ts [source, 145 lines]
+L19: export function registerPolicyChatRoutes(
+L27: app.post('/api/policy-chat/ask', async req =>
+L31: app.post('/api/policy-chat/ask-stream', async (req, reply) => {
+L61: app.get('/api/policy-chat/threads', async req =>
+L64: app.get('/api/policy-chat/threads/:id', async req =>
+L70: app.post('/api/policy-chat/exchanges/:id/decision', async req => {
+L82: app.get('/api/policy-chat/exchanges', async req =>
+L91: app.post(
+L107: app.post(
+L123: app.post(
+L134: app.get('/api/policy-chat/status', async req => {
+L138: app.post('/api/policy-chat/switch', async req => {
+
+FILE server/routes/policy_documents.ts [source, 52 lines]
+L17: export function registerPolicyDocumentRoutes(
+L24: app.get('/api/policy-documents', async req =>
+L36: app.post('/api/policy-documents', async req =>
+L39: app.post('/api/policy-documents/:id/review', async req =>
+
+FILE server/routes/pre_approval.ts [source, 35 lines]
+L16: export function registerPreApprovalRoutes(
+L25: app.get('/api/pre-approval', async req =>
+L29: app.post('/api/pre-approval/lookup', async req =>
+L32: app.post('/api/pre-approval/respond', async req =>
+
+FILE server/routes/qa.ts [source, 48 lines]
+L19: export function registerQaRoutes(
+L28: app.get('/api/qa/settings', async req => d.svc.settings(await P(req)));
+L29: app.put('/api/qa/settings', async req => {
+L36: app.post('/api/qa/pool', async req => d.svc.loadPool(await P(req), req.body));
+L37: app.post('/api/qa/draws', async req => d.svc.draw(await P(req), req.body));
+L38: app.get('/api/qa/draws', async req => d.svc.draws(await P(req)));
+L39: app.post('/api/qa/reviews/:id/start', async req =>
+L42: app.get('/api/qa/reviews', async req =>
+
+FILE server/routes/qa_audits.ts [source, 66 lines]
+L20: export function registerQaAuditRoutes(
+L28: app.get('/api/qa/audit-settings', async req =>
+L31: app.put('/api/qa/audit-settings', async req => {
+L38: app.get('/api/qa/auditors', async req => d.audits.auditors(await P(req)));
+L39: app.post('/api/qa/audits/draw', async req =>
+L45: app.get('/api/qa/audits', async req =>
+L51: app.put('/api/qa/audits/:id/auditor', async req => {
+L55: app.post('/api/qa/audits/:id/result', async req => {
+L59: app.post('/api/qa/feedback', async req => {
+L63: app.get('/api/qa/feedback/report', async req =>
+
+FILE server/routes/qa_follow_up.ts [source, 105 lines]
+L22: export function registerQaFollowUpRoutes(
+L35: app.get('/api/qa/causes', async req =>
+L41: app.post('/api/qa/causes', async req => {
+L48: app.put('/api/qa/causes/:id', async req => {
+L56: app.get('/api/qa/reviews/:id/findings', async req =>
+L59: app.post('/api/qa/reviews/:id/errors', async req =>
+L62: app.get('/api/qa/errors', async req =>
+L70: app.get('/api/qa/errors/mine', async req => d.errors.mine(await P(req)));
+L71: app.post('/api/qa/errors/:id/correction', async req => {
+L79: app.get('/api/qa/accountability', async req =>
+L82: app.get('/api/qa/report', async req =>
+L85: app.get('/api/qa/flag-rules', async req => d.flags.rules(await P(req)));
+L86: app.post('/api/qa/flag-rules', async req => {
+L90: app.put('/api/qa/flag-rules/:id', async req => {
+L98: app.get('/api/qa/flag-lists', async req => d.flags.lists(await P(req)));
+L99: app.post('/api/qa/flag-lists', async req =>
+L102: app.get('/api/qa/flag-lists/:id', async req =>
+
+FILE server/routes/reference.ts [source, 167 lines]
+L34: export function registerReferenceRoutes(h: Hub): void {
+L38: fact: z.string().describe('The fact of the rule record this answers.'),
+L39: label: z.string().describe('The question, in plain words.'),
+L42: .describe('Yes or no, a date as year-month-day, or text.'),
+L50: app.get(
+L66: .describe('The rule record that holds the test.'),
+L69: .describe('The plain name of the exclusion.'),
+L70: title: z.string().describe("The rule record's title."),
+L73: .describe('Where the regulation says it.'),
+L129: app.get('/api/how-it-works', async req => {
+L163: app.get('/api/gates', async () => ({
+
+FILE server/routes/reports.ts [source, 51 lines]
+L20: export function registerReportRoutes(
+L27: app.get('/api/reports/reviewers', async req => {
+L31: app.get('/api/reports/monthly', async (req, reply) => {
+L47: app.get('/api/reports/error-types', async req => {
+
+FILE server/routes/reviewer_tasks.ts [source, 27 lines]
+L19: export function registerReviewerTaskRoutes(
+L26: app.get('/api/my-tasks', async req => d.svc.mine(await d.principalOf(req)));
+
+FILE server/routes/rule_changes.ts [source, 61 lines]
+L19: export function registerRuleChangeRoutes(
+L27: app.get('/api/rule-changes', async req =>
+L39: app.post('/api/rule-changes', async req =>
+L45: app.get('/api/rule-changes/:id', async req =>
+L48: app.post('/api/rule-changes/:id/withdraw', async req => {
+L52: app.post('/api/rule-changes/:id/decide', async req =>
+
+FILE server/routes/rules.ts [source, 267 lines]
+L23: type RuleRecord,
+L28: export interface RuleRouteDeps {
+L34: type HashState = 'ok' | 'missing' | 'mismatch' | 'none';
+L36: export function hashState(r: RuleRecord): HashState {
+L48: export function summarize(records: RuleRecord[], rulesInForceOn: string) {
+L124: export function registerRuleRoutes(
+L128: app.get('/api/rules', async req => {
+L134: app.get('/api/rules/jurisdiction-comparison', async (req, reply) => {
+L161: app.get('/api/rules/:id/resolved', async (req, reply) => {
+L194: app.get('/api/rules/:id', async (req, reply) => {
+L222: app.post('/api/rules/evaluate', async (req, reply) => {
+L245: app.post('/api/rules/utility-standard', async (req, reply) => {
+
+FILE server/routes/sample.ts [source, 257 lines]
+L180: .describe('Defaults to Active.'),
+L184: export function registerSampleRoutes(
+L191: app.put(
+L205: app.post(
+L217: app.put(
+L228: app.get(
+L243: app.get(
+
+FILE server/routes/scim.ts [source, 201 lines]
+L21: export function registerScimRoutes(
+L98: type H = (
+
+FILE server/routes/screening.ts [source, 45 lines]
+L19: export function registerScreeningRoutes(
+L27: app.post('/api/documents/:id/screen', async req =>
+L30: app.get('/api/cases/:id/document-flags', async req =>
+L33: app.post('/api/document-flags/:id/decision', async req => {
+L37: app.post(
+L42: app.get('/api/document-screening/measurements', async req =>
+
+FILE server/routes/second_look.ts [source, 132 lines]
+L25: export function registerSecondLookRoutes(
+L41: app.get('/api/second-look/runs', async req =>
+L44: app.post('/api/second-look/runs', async req =>
+L47: app.get('/api/second-look/runs/:id/report', async req =>
+L50: app.get('/api/second-look/runs/:id/work', async req =>
+L53: app.post('/api/second-look/runs/:id/work/:pid/decision', async req =>
+L62: app.post('/api/second-look/runs/:id/work/:pid/assign', async req =>
+L71: app.get('/api/second-look/reviewers', async req =>
+L75: app.get('/api/second-look/cases/:id', async req => {
+L82: app.get('/api/second-look/lists', async req => {
+L86: app.get('/api/second-look/settings', async req =>
+L89: app.post('/api/second-look/settings/changes', async req =>
+L95: app.post('/api/second-look/settings/changes/:id/decision', async req =>
+L101: app.post('/api/second-look/settings/emergency-off', async req =>
+L108: app.post('/api/second-look/settings/changes/:id/withdraw', async req => {
+L113: app.get('/api/second-look/monitoring', async req =>
+L116: app.post('/api/second-look/monitoring/check', async req =>
+L120: app.get('/api/second-look/evidence', async req =>
+L123: app.post(
+
+FILE server/routes/staff.ts [source, 43 lines]
+L18: export function registerStaffRoutes(
+L25: app.get('/api/grades', async () => d.svc.grades());
+L26: app.put('/api/users/:id/grade', async req => {
+L34: app.get('/api/workload', async req =>
+L40: app.get('/api/reports/access', async req =>
+
+FILE server/routes/training.ts [source, 184 lines]
+L21: export function registerTrainingRoutes(
+L41: app.get(
+L51: app.post(
+L61: app.get(
+L73: app.get(
+L90: app.post(
+L102: app.get('/api/training/modules', async req => {
+L111: app.post('/api/training/modules', async req =>
+L114: app.get('/api/training/modules/:id', async req =>
+L117: app.post('/api/training/modules/:id/lessons', async req => {
+L121: app.post('/api/training/lessons/:id/verify', async req => {
+L129: app.post('/api/training/modules/:id/publish', async req => {
+L133: app.post('/api/training/modules/:id/retire', async req => {
+L137: app.post('/api/training/modules/:id/attempt', async req =>
+L146: app.post('/api/training/modules/:id/read', async req => {
+L150: app.post('/api/training/modules/:id/reset', async req => {
+L158: app.post('/api/training/modules/:id/push', async req =>
+L161: app.get('/api/training/modules/:id/push-log', async req =>
+L164: app.get('/api/training/mine', async req => d.svc.mine(await P(req)));
+L165: app.get('/api/training/progress', async req => d.svc.progress(await P(req)));
+L166: app.get('/api/training/error-trends', async req => {
+L172: app.get('/api/training/certificates/mine', async req =>
+L175: app.post('/api/training/certificates/refresher-sweep', async req =>
+L178: app.post('/api/training/badges', async req =>
+L181: app.get('/api/training/badges/mine', async req =>
+
+FILE server/routes/transmittals.ts [source, 44 lines]
+L14: export function registerTransmittalRoutes(h: Hub): void {
+L17: app.get('/api/transmittals', async req =>
+L20: app.post('/api/transmittals', async req => {
+L24: app.get('/api/transmittals/:id', async req => {
+L37: app.post('/api/transmittals/:id/approve', async req => {
+
+FILE server/routes/wage_data.ts [source, 38 lines]
+L19: export function registerWageDataRoutes(
+L27: app.post('/api/wage-data/load', {bodyLimit: 5_000_000}, async req =>
+L30: app.get('/api/wage-data/batches', async req => d.svc.batches(await P(req)));
+L31: app.get('/api/cases/:id/wage-data', async req =>
+L34: app.post('/api/cases/:id/wage-data', async req => {
+
+FILE server/routes/web.ts [source, 46 lines]
+L16: export const webRootFromEnv = () =>
+L19: export async function registerWebRoutes(
+
+FILE server/rules/evaluate.ts [source, 219 lines]
+L16: type Evaluation,
+L17: type Facts,
+L18: type Scope,
+L19: type Tier,
+L20: type TraceEntry,
+L24: function assertUnit(unit: string, v: unknown, id: string): void {
+L67: export interface EvalOptions {
+L76: export interface Recorded {
+L83: export function evaluate(
+L177: export function flipPoint(
+
+FILE server/rules/expr.ts [source, 233 lines]
+L14: export function divRound(n: bigint, d: bigint, mode: Rounding): bigint {
+L28: export function pct(x: number, rate: number, mode: Rounding, step = 1): number {
+L51: export interface Env {
+L70: export const ARITY: Record<string, [number, number]> = {
+L102: export function evalExpr(e: Expr, env: Env): unknown {
+L212: export function reads(
+
+FILE server/rules/governing.ts [source, 108 lines]
+L12: export const GOVERNING_ROLES = [
+L20: export type GoverningRole = (typeof GOVERNING_ROLES)[number];
+L22: export interface GoverningSource {
+L45: function httpsOk(v: unknown): boolean {
+L58: export function governingProblems(list: unknown): string[] {
+
+FILE server/rules/index.ts [source, 24 lines]
+
+
+FILE server/rules/integrity.ts [source, 32 lines]
+L14: export const hashSnippet = (snippet: string): string =>
+L18: export function snippetProblems(r: RuleRecord): string[] {
+L28: export function assertSnippetsIntact(rules: RuleRecord[]): void {
+
+FILE server/rules/jurisdictions.ts [source, 155 lines]
+L15: export interface Jurisdiction {
+L24: export class JurisdictionError extends Error {
+L31: export interface ChainLink {
+L37: export class JurisdictionTree {
+L125: export function readJurisdictionFile(
+L135: export function loadJurisdictions(
+L143: export function deliveredJurisdictions(): JurisdictionTree {
+L149: export function useJurisdictions(tree: JurisdictionTree): void {
+L153: export function currentJurisdictions(): JurisdictionTree {
+
+FILE server/rules/lint.ts [source, 209 lines]
+L24: interface Place {
+L31: function placeOf(r: RuleRecord, rules: RuleSet): Place {
+L48: function sourceAndDateProblems(r: RuleRecord): string[] {
+L65: function jurisdictionProblems(r: RuleRecord, at: Place): string[] {
+L83: function floorProblems(r: RuleRecord, at: Place): string[] {
+L99: function overrideProblems(r: RuleRecord, at: Place): string[] {
+L113: function bodyProblems(r: RuleRecord, rules: RuleSet): string[] {
+L126: function inputProblems(
+L146: function unreadInputs(
+L158: export function lintRule(r: RuleRecord, rules: RuleSet): string[] {
+L170: export function overlaps(rules: RuleSet): {id: string; a: string; b: string}[] {
+L190: export function lintAll(
+
+FILE server/rules/load.ts [source, 26 lines]
+L18: export function loadRuleFiles(dir?: URL): RuleRecord[] {
+L24: export function seedRuleSet(): RuleSet {
+
+FILE server/rules/rule_expression_check.ts [source, 100 lines]
+L17: export function exprProblems(
+
+FILE server/rules/ruleset.ts [source, 208 lines]
+L15: type JurisdictionTree,
+L25: export class RuleSet {
+L193: export interface FloorComparison {
+
+FILE server/rules/smt.ts [source, 517 lines]
+L17: export class SmtUnsupported extends Error {
+L26: export type Sort = 'Int' | 'Bool' | 'Real';
+L27: interface Term {
+L33: interface Def {
+L38: export interface Proof {
+L45: function dec(n: number): string {
+L48: function lit(n: number): Term {
+L55: function ident(prefix: string, s: string, taken: Set<string>): string {
+L62: export interface CompileOptions {
+L67: export interface Compiled {
+L85: export function proveResult(
+L124: type OpExpr = Extract<Expr, {op: unknown}>;
+L126: type Op<K extends OpExpr['op']> = OpExpr extends infer U
+L140: class ScriptWriter {
+L476: function chain(t: Record<string, number>, key: string): string {
+L485: function rounded(mode: Op<'pct'>['mode'], n: string, d: number): string {
+L492: export function compile(
+
+FILE server/rules/solve.ts [source, 324 lines]
+L19: export class FactsNeeded extends Error {
+L28: export class SolverFailed extends Error {
+L35: export interface SolveOptions {
+L41: export interface Because {
+L45: export interface Solved {
+L55: type Z3 = Awaited<ReturnType<typeof init>>;
+L56: interface Engine {
+L63: async function start(): Promise<Engine> {
+L72: async function turn<T>(job: () => Promise<T>): Promise<T> {
+L87: interface Wasm {
+L99: async function evalScript(
+L124: function run(script: string): Promise<string[]> {
+L136: export function stopSolver(): Promise<void> {
+L162: type Sx = string | Sx[];
+L164: function read(t: string[], at: number): [Sx, number] {
+L167: function readList(t: string[], at: number, acc: Sx[]): [Sx, number] {
+L180: function value(x: Sx): number | boolean {
+L210: export async function solve(
+L291: async function explain(
+
+FILE server/rules/sources.ts [source, 174 lines]
+L17: export interface SourceDocument {
+L36: export const SOURCES_DIR = join(
+L44: export function loadSourceManifest(dir = SOURCES_DIR): SourceDocument[] {
+L60: function decode(s: string): string {
+L70: export function normalizeText(t: string): string {
+L82: export function documentText(doc: SourceDocument, dir = SOURCES_DIR): string {
+L91: export function manifestProblems(
+L127: export function ruleSourceProblems(
+
+FILE server/rules/store.ts [source, 196 lines]
+L19: type Jurisdiction,
+L24: type Queryable = Pick<Db, 'query'>;
+L26: export const ruleKey = (r: RuleRecord): string =>
+L30: export function readRuleFiles(
+L67: export async function seedRules(
+L74: export async function seedRulesReport(
+L157: export async function loadRuleRecords(db: Queryable): Promise<RuleRecord[]> {
+L166: export async function loadRuleSet(db: Queryable): Promise<RuleSet> {
+L173: export async function seedJurisdictions(
+L188: export async function loadJurisdictionTree(
+
+FILE server/rules/types.ts [source, 166 lines]
+L16: export type Tier = 0 | 1 | 2 | 3;
+L17: export type Unit =
+L28: export type RuleKind =
+L37: export type Rounding = 'half-up' | 'ceil' | 'floor';
+L40: export const AUTHORITIES = [
+L49: export type Authority = (typeof AUTHORITIES)[number];
+L50: export const OVERRIDE_AUTHORITIES: readonly Authority[] = [
+L58: export interface RuleSource {
+L73: export type Expr =
+L91: export interface RuleRecord {
+L121: export type FactValue = number | boolean | string | null;
+L122: export type Facts = Record<string, FactValue>;
+L124: export interface Scope {
+L129: export interface TraceEntry {
+L144: export interface Evaluation {
+L149: export class RuleError extends Error {
+
+FILE server/server.ts [source, 113 lines]
+LIMIT L8: * Data handled: none directly; it hands the encryption key and database to the application and demo data is synthetic.

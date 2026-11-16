@@ -1,0 +1,16 @@
+FILE screenshots/jawn-iee-health.jpg [asset-or-data, ? lines]
+
+
+FILE screenshots/jawn-iee-readiness.jpg [asset-or-data, ? lines]
+
+
+FILE screenshots/jawn-iee-saved-session-failure.jpg [asset-or-data, ? lines]
+
+
+FILE screenshots/jawn-portal-benefits-guide.jpg [asset-or-data, ? lines]
+
+
+FILE screenshots/jawn-portal-home.jpg [asset-or-data, ? lines]
+
+
+FILE screenshots/jawn-portal-screener.jpg [asset-or-data, ? lines]

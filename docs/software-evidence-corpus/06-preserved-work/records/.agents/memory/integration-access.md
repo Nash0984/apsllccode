@@ -1,0 +1,46 @@
+---
+name: Source access routes
+description: Native discovery, Admin API and source-control access; distinguishes authorization, attachment, callable runtime access and output restrictions.
+---
+
+For Replit project discovery, check the native past-work skill before treating the Enterprise Admin API as the only route. A locally installed skill may document a callback that is not exposed in the current execution context.
+
+**Why:** The native project-discovery skill was present despite not appearing in skill-search results, but its documented callback failed as undefined in this project session. The Admin API's separate authentication failure did not explain that missing callback.
+
+**How to apply:** Locate the relevant skill by targeted filename search when necessary, follow its documented interface, and distinguish an unavailable runtime callback from an authentication or connection problem. Do not request another key or reconnect an account to fix an absent callback, and do not claim account-wide access from a workspace artifact list.
+
+## Required readiness checks
+
+Before diagnosing an integration as unavailable, requesting credentials, or asking the owner to reconnect, use the integration-management guidance to check its current authorization and attachment status. Proactively attach existing authorized connections to this project when instructed, then verify and report the resulting state. Read the relevant provider instructions before making service calls; use skill discovery to select the appropriate primary and secondary skills rather than assuming tools are unavailable.
+
+**Why:** The owner repeatedly authorized connections, but some still needed attachment to the current session. The owner explicitly required this distinction to be checked across existing connections instead of repeating authorization requests.
+
+**How to apply:** Treat authorization, session attachment, provider permissions, successful runtime access and output security screening as separate observations. A successful attachment response alone does not prove that service operations work. Do not replace an already-assigned connection to resolve a duplicate without direction. Skills are instructions selected and read for the task, not external services with an activation toggle. Never bypass a blocked tool response or treat an unexplained output-screening failure as evidence of an invalid token.
+
+## Cloudflare integration
+
+The Cloudflare connector is attached and has successfully performed account, zone, Turnstile-widget, and Pages-project API operations. A missing Replit project secret or unavailable shell credential does not mean the Cloudflare integration is broken.
+
+**Why:** The owner explicitly corrected an earlier assumption that Cloudflare was unavailable. Direct calls through the connected Cloudflare integration succeeded and confirmed the account's active APS zone and Pages project.
+
+**How to apply:** Read `.local/integration_skills/cloudflare_e1e86d27_mcp/SKILL.md` and use its registered Cloudflare callbacks for account/API operations. Check the integration before requesting credentials or treating Wrangler authentication as the only route. Never display API or Turnstile secret values.
+
+## GitHub source access
+
+GitHub authorization and attachment can succeed while the API integration remains non-callable. Past sessions have had authenticated CLI and Git-proxy access, but those routes are not guaranteed in a new execution context. An unavailable API route does not establish that the account is disconnected or its repositories are inaccessible.
+
+**Why:** The API route remained unavailable, but the authenticated GitHub CLI successfully listed the user's private repositories and the existing Git proxy read their source. Public repository results cannot establish whether private repositories exist.
+
+**How to apply:** Confirm the current API integration status without repeatedly attaching or requesting reconnection. If an alternative route is authorized, verify current CLI authentication without inspecting credentials before relying on it. If neither route is callable, record the precise limitation rather than assuming historic access persists. For source access, inspect the workspace's Git remote and use its authenticated Git proxy with read-only Git commands. Named-repository access is not account-wide enumeration; record actual listing scope and pagination.
+
+For substantial repository review, prefer a shallow snapshot fetched as a batch over lazily checking out a blobless clone through this proxy. Keep large review snapshots in an ignored directory within the workspace rather than relying on temporary directories for persistence.
+
+**Why:** Lazy checkout incurred a separate remote round trip for individual blobs and stalled, whereas full shallow snapshots transferred efficiently. Temporary-directory review copies were unavailable in a later session.
+
+**How to apply:** Preserve downloaded evidence outside Git history and deployment outputs, record the reviewed commit, and reuse unchanged snapshots rather than repeatedly downloading them.
+
+Do not generalize the GitHub runtime limitation to all connected services. Authorized deployment, database-project and project-tracking integrations can expose other application inventories and documentation.
+
+**Why:** Alternate connected services successfully exposed project records and a named product description even while GitHub repository access remained unavailable.
+
+**How to apply:** Use narrowly scoped, read-only inventory and documentation calls to identify candidate applications. A database name or deployment record is a lead, not proof of application behavior, authorship, completion or a public live URL; verify those separately before publishing portfolio claims.

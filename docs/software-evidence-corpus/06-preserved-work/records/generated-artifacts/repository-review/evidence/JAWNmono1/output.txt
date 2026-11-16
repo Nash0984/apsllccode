@@ -1,0 +1,105 @@
+FILE output/aps-service-prds.md [documentation, 176 lines]
+L1: # Applied Policy Systems LLC — Service Intermission PRDs
+L10: ## Pillar 1: Statutory Translation & IT Enablement
+L47: ## Pillar 2: Systems-Layer Accessibility & AI Boundaries
+L82: ## Pillar 3: Predictive Risk Engine Architecture
+L119: ## Pillar 4: Frontline Alignment & Operational Reality
+L156: ## RICE Prioritization Matrix — Pillar Lead by Buyer Type
+
+FILE output/career-video-annual-report-dark.mp4 [asset-or-data, ? lines]
+
+
+FILE output/career-video-annual-report-dark.srt [asset-or-data, ? lines]
+
+
+FILE output/career-video-editorial.mp4 [asset-or-data, ? lines]
+
+
+FILE output/career-video-editorial.srt [asset-or-data, ? lines]
+
+
+FILE output/career-video-uswds.mp4 [asset-or-data, ? lines]
+
+
+FILE output/career-video-uswds.srt [asset-or-data, ? lines]
+
+
+FILE output/federal-void-fill-state-onepager.md [documentation, 93 lines]
+L1: # JAWN Eligibility Infrastructure
+L3: ## A Subscription Determination API for State HHS and DSS Agencies
+L12: ## The Problem: Federal Technical Assistance Is Gone. Modernization Mandates Are Not.
+L24: ## JAWN: Eligibility Infrastructure as a Subscription API
+L41: ## The H.R. 1 Use Case: A Decision Due in Months, Not Years
+L51: ## Pricing: $200K–$500K/Year vs. $10M–$50M Custom Build
+L64: ## Already Built. Not a Prototype.
+L78: ## What JAWN Is Not
+L84: ## Next Step
+
+FILE output/graham-oneill-resume.docx [asset-or-data, ? lines]
+
+
+FILE output/graham-oneill-resume.pdf [asset-or-data, ? lines]
+
+
+FILE output/jawn-strata-integration-brief.md [documentation, 331 lines]
+L23: # JAWN Determination API — How It Plugs Into Strata
+L25: ## One-Page Technical Brief for State Procurement
+L31: ## 1. The Problem Statement
+L41: ## 2. What JAWN Determines That Strata Does Not
+L54: ## 3. The Integration Pattern — REST API Contract
+L56: ### 3a. Authentication
+L66: ### 3b. Determination Endpoint — Single Program
+L112: ### 3c. Cross-Program Sweep — All Programs in One Call
+L150: ### 3d. Medicaid Work-Requirement Specific Endpoint
+L203: ## 4. The Strata → JAWN → Beam Flow
+L246: ## 5. Compliance & Audit Properties
+L259: ## 6. State Procurement Language — What to Put in the RFP
+
+FILE output/linkedin-content.md [documentation, 130 lines]
+L1: # Graham O'Neill — LinkedIn Launch Content
+L5: ## LinkedIn Post (Announcing APS + Career Arc)
+L44: ## X/Twitter Thread
+L116: ## Newsletter Section
+L118: ### Why I Started Applied Policy Systems
+
+FILE output/linkedin-launch-kit.md [documentation, 143 lines]
+L1: # LinkedIn Launch Kit — Graham O'Neill / Applied Policy Systems LLC
+L8: ## 1. Full LinkedIn Announcement Post
+L38: ## 2. Short Caption Version (Video Upload)
+L48: ## 3. Follow-Up Posts (Weeks 1–3)
+L50: ### Post 1 — Week 1: Statutory Translation
+L70: ### Post 2 — Week 2: AI Boundaries
+L90: ### Post 3 — Week 3: Predictive Risk
+L110: ## 4. Hashtag Set
+L112: ### Primary (include in every post)
+L118: ### Secondary (rotate 1–2 per post)
+L126: ## 5. Recommended Post Schedule
+L139: ## Usage Notes
+
+FILE output/nava-partnership-pitch.md [documentation, 204 lines]
+L1: # JAWN + Nava PBC: The Determination Layer Behind H.R. 1
+L3: ## Partnership Pitch — Confidential Draft
+L14: ## 1. The Gap in Nava's Current H.R. 1 Offering
+L32: ## 2. What JAWN Provides That Nava's Templates Don't
+L36: ### 2a. Formal Eligibility Determination, Not Screener Logic
+L44: ### 2b. Multi-Program Coverage in a Single Engine
+L50: ### 2c. State Configurability Without Custom Development
+L56: ### 2d. TypeScript Native, No AGPL Risk
+L62: ## 3. Joint Value Proposition to State Agencies
+L84: ## 4. Proposed Partnership Structure
+L86: ### Model A: API Licensing (Preferred — Lowest Friction)
+L100: ### Model B: Co-Development (Deeper, Longer Timeline)
+
+FILE output/task-spec-tax-benefits-research.md [documentation, 188 lines]
+L1: # Task Specification: Tax Filing × Benefits Cross-Enrollment Research & Ideation
+L9: ## Why this task exists
+L22: ## Phase 1 — Mine the JAWN repository (deterministic, no hallucination)
+L26: ### 1A. Codebase anchors to search
+L29: # Programs with tax/EITC logic already in JAWN
+L33: # Cross-enrollment logic
+L37: # Any income data used across programs
+L42: ### 1B. Canonical docs to read before writing anything
+L52: ### 1C. EITC Atlas component already in codebase
+L68: ## Phase 2 — External research questions (after Phase 1 is complete)
+L72: ### 2A. State/municipal revenue + benefits shared administration — the core novel thread
+L93: ### 2B. Legislation and legal authority questions

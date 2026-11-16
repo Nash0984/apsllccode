@@ -1,0 +1,192 @@
+{
+  "commit": "584310cb36bb774e987e2658d8c7f95f871de42f",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "bytes": 256,
+      "sha256": "2272b56c1f9889ed99d50820bbb76e74ce64aae8d5975c95a61b71d631e2a616",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 262,
+      "sha256": "b70c15e2cae0a5d7f8225c70d89034eefea09672891d75417b86462f4c7853a3",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": ".replit",
+      "bytes": 1488,
+      "sha256": "15f1a986ae023a83711e136d358670ee7480a304015d74af20f0400c58de9265",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": ".tmp_topology.json",
+      "bytes": 182666,
+      "sha256": "3c2991329e493e5f153b16a3124de5fb91538fa0f675a7373cc008bd3a1fc9f1",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1110,
+      "sha256": "3a913667147606ac049439d187f62b6b842e8160b1348bb34cdbd62df8618ac1",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": "README.md",
+      "bytes": 20985,
+      "sha256": "8b671bdea6cdc4c383653931b361018e90ddb9e1d666931672003cdeb9bcd76d",
+      "kind": "documentation",
+      "lines": 152,
+      "content_scanned": true
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 2224,
+      "sha256": "56879af09672e4af696ea6b1132fe6b9cb829d1cd7183ae36ed83b0a1a74c603",
+      "kind": "documentation",
+      "lines": 65,
+      "content_scanned": true
+    },
+    {
+      "path": "capability-manifest.json",
+      "bytes": 20512,
+      "sha256": "23e8e9a176cbc2c5b4323efd8473aa92fd045a7306be37b1d7ee22b6dc340e65",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "code.json",
+      "bytes": 1064,
+      "sha256": "b944c1a9558c0ea81667b7788b54b2f3ae8c37ce39a513a960125df10da96fd6",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "drizzle.config.ts",
+      "bytes": 901,
+      "sha256": "90e00e97c6aa3d60fec967c5d0bf4abcf20fcf76e2617a09de8abb8ce0250084",
+      "kind": "source",
+      "lines": 26,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "jawn-qc-sidecar.tar.gz",
+      "bytes": 229210,
+      "sha256": "1ae4500cfdb0c5bc5f58fd0aa0b28fc5296a3eab58cd5c6f0d6c646be996a654",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 785812,
+      "sha256": "6b0dc6b2a1dc0a1f393bd452b5eabb4590f242b73b70372c1612f9af2d66ad02",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "package.json",
+      "bytes": 7228,
+      "sha256": "9c5b17f5d0f26b89e9bca15d177f9a597977587cf8b23f839e9ad181a7446bc2",
+      "kind": "config",
+      "lines": 198,
+      "content_scanned": true
+    },
+    {
+      "path": "postcss.config.js",
+      "bytes": 81,
+      "sha256": "e32657baf631d7c5f4dc67b4b2ee0ec8e7d5b3c41860e09cddce7c0377cd80bc",
+      "kind": "source",
+      "lines": 6,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "replit.md",
+      "bytes": 11459,
+      "sha256": "ee53b710d218b1e2d5bfa75d8c72461563ad8853c87943c2ffa26bcd4a3c045b",
+      "kind": "documentation",
+      "lines": 107,
+      "content_scanned": true
+    },
+    {
+      "path": "skills-lock.json",
+      "bytes": 2006,
+      "sha256": "d6590790bc3ebf7bc3a0e598087f7bb4ec8dd74a339c32e3ddd72e4cbcff9b03",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "tailwind.config.ts",
+      "bytes": 11446,
+      "sha256": "6c86feaf11c80e6002fb93aca7f29dabcb684c475fde1006048e81c296b6e747",
+      "kind": "source",
+      "lines": 353,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 1681,
+      "sha256": "e7a5faa6f597ce5640c12cfa2a41c88f258f38bb2de341c6a0c28fe0a34c4d77",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "tsconfig.test.json",
+      "bytes": 233,
+      "sha256": "dcdb27f7687e96845703e07dcf16eacd714742c961f38c8b57ad62afba80ab69",
+      "kind": "test",
+      "content_scanned": false
+    },
+    {
+      "path": "verify_remediation.mjs",
+      "bytes": 5401,
+      "sha256": "cc4fe827f5d5cf9f4ccbd869d06ff3e6ba41f01f6889a1ecc57a72210412f5e6",
+      "kind": "source",
+      "lines": 144,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 4177,
+      "sha256": "653e2a8ab65e4a7c1a770b0d67a4fad0622d944db77900af71c970ae24c18cbd",
+      "kind": "source",
+      "lines": 90,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "vitest.config.ts",
+      "bytes": 1926,
+      "sha256": "1b47d812b06e3427391532d0c23d76480ca7d3796c72dec8b08d7b9f09d5ecca",
+      "kind": "source",
+      "lines": 55,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "vitest.integration.config.ts",
+      "bytes": 522,
+      "sha256": "f0bf53bca539aeb020e4d8f02ea028dfe582a9d737e5eae98463c588f7d531e8",
+      "kind": "source",
+      "lines": 18,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    }
+  ],
+  "directories": []
+}

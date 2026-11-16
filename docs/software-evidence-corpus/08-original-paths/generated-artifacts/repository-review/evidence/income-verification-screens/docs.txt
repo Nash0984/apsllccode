@@ -1,0 +1,113 @@
+FILE docs/agency-isolation.md [documentation, 43 lines]
+L1: # Agency storage and identity boundary
+L3: ## Chosen model
+L11: ## Synthetic support workspace
+L19: ## Existing data and migration boundary
+L25: ## Verification boundary
+L29: ## Agency backup and restore
+L36: # Stop the app first; use a new, access-restricted destination directory.
+L39: # Restore only after stopping the app; the backup agency must match --agency.
+
+FILE docs/agency-tenancy.md [documentation, 35 lines]
+L1: # Agency tenancy and data boundaries
+L3: ## Request routing
+L9: ## Storage and identities
+L25: ## Branding
+L29: ## Verification boundary and limitations
+
+FILE docs/ai-provider-routing.md [documentation, 29 lines]
+L1: # Agency-scoped AI provider routing
+L3: ## Current boundary
+L7: ## Adding a provider
+L13: ## Agency configuration
+L23: ## Owner recovery
+L27: ## Requirements before invoking a model
+
+FILE docs/code-delivery.md [documentation, 145 lines]
+L1: # White-label applicant code delivery
+L3: ## Build before the agency is selected
+L11: ## Staff workflow
+L37: ## Per-agency configuration
+L67: ## Reliability and privacy
+L89: ## API
+L108: ## Provider integration boundary
+L127: ## Verification
+
+FILE docs/iee-adapter-foundation.md [documentation, 32 lines]
+L1: # State IEE adapter foundation
+L5: ## What it establishes
+L15: ## Related integration opportunities
+L22: ## What it does not establish
+
+FILE docs/pilot-communications-policy.html [source, 186 lines]
+LIMIT L6: <title>Draft pilot communications policy and synthetic test plan</title>
+LIMIT L33: <p>White-label applicant communications, secure code delivery, and synthetic testing.</p>
+LIMIT L34: <p class="warning"><strong>Not approved for real use.</strong> Build the white-label system before selecting a pilot agency. Synthetic-only contact fields and offline delivery simulations are authoriz
+LIMIT L53: <p>The manual synthetic code-issuing workflow retains its 24-hour lifetime. The separate offline delivery workflow issues codes with a configurable lifetime of 1–10 minutes (10 by default). Neither wo
+
+FILE docs/platform-owner.md [documentation, 87 lines]
+L1: # Audited platform owner
+L5: ## Claim the first owner
+L20: ## Use the console
+L32: ## Isolation and accountability
+L40: ## Data and operations
+L46: ### Private recovery procedure
+L51: # Generate encrypted private keys; store the directory outside the app workspace and Git.
+L54: # Create a one-time target profile after claiming the platform-owner account.
+L61: # Create an encrypted, signed, SQLite-consistent snapshot.
+L67: # Stop every process using the target DATA_DIRECTORY before replacing the store.
+L83: ## Checks
+
+FILE docs/research/engine-test-kit-trial-offer-draft.md [documentation, 39 lines]
+L1: # Engine Test Kit: Free Trial Offer (draft)
+L7: ## What we do
+L11: ## Proof that the method works
+L15: ## What the trial covers
+L21: ## What we need from you
+L27: ## What you get
+L31: ## Terms
+L35: ## Status
+
+FILE docs/research/income-verification-brainstorm-and-options.md [documentation, 597 lines]
+L1: # Income Verification Tool: Brainstorm and Options
+L13: ## The core parts that carry over
+L27: ## Prior Claude work found
+L50: ## Civic tech landscape
+L77: ## Brainstorm: features for the tool as it is
+L109: ## Other products to build the core into
+L131: ## Who gets the value, and who pays
+L149: ## More ideas with a paying buyer
+L168: ## Bigger: the core outside benefits
+L194: ## Evaluation: ABAWD exemption community partner portal and API
+L208: ### What it is
+L220: ### Who can submit
+
+FILE docs/research/master-findings-benefits-tech-strategy.md [documentation, 207 lines]
+L1: # Master Findings: Benefits Tech Strategy
+L5: ## Bottom line
+L11: ## Software options, ranked
+L27: ## Master findings
+L106: ## Two tensions, settled
+L113: ## Consolidation plan
+L149: ## Strategy
+L155: ## Smallest working versions of the software ideas
+L169: ## Next actions
+L184: ## Open questions
+L192: ## Still unverified
+L200: ## Sources
+
+FILE docs/research/open-source-contribution-backlog.md [documentation, 64 lines]
+L1: # Open-Source Contribution Backlog
+L7: ## Where to contribute
+L21: ## Top 10 best-fit issues
+L38: ## Nava OSCER issues
+L52: ## More PolicyEngine issues by program
+
+FILE docs/research/partner-change-reporting.md [documentation, 71 lines]
+L5: # Partner change reporting
+L11: ## Request from the organization
+L37: ## The request
+L43: ## Agency checks
+L47: ## Review queue
+L54: ## Case ledger
+L63: ## OpenAPI 3.1 draft

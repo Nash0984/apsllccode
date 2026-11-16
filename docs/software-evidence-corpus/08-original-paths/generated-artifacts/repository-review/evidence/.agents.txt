@@ -1,0 +1,946 @@
+FILE .agents/agent_assets_metadata.toml [config, ? lines]
+
+
+FILE .agents/memory/MEMORY.md [documentation, 159 lines]
+L1: - [Mandatory correction-first rule](owner-correction-first-instruction.md) — Set outcomes and standards independently; inspect paths, correct unjustified behavior, and verify results.
+L2: - [Greenfield product standard](greenfield-product-standard.md) — Verify intended outcomes and actual use before removal; replace unjustified patterns rather than preserve inherited choices.
+L3: - [Database configuration decision](database-configuration-owner-decision.md) — separate QC fields are approved; inspect all affected existing implementations, not only drivers or commands.
+
+FILE .agents/memory/agent-ref-recreation.md [documentation, 30 lines]
+L1: ---
+L2: name: Platform-owned Git mutation
+L3: description: Evidence boundary and owner decision prohibiting automatic platform-owned Git mutation.
+
+FILE .agents/memory/api-key-registration-boundary.md [documentation, 12 lines]
+L1: ---
+L2: name: API-key registration boundary
+L3: description: Machine API-key registration must use a dedicated registrar connection and never inherit migration or superuser credentials.
+
+FILE .agents/memory/api-typecheck-contention.md [documentation, 31 lines]
+L1: ---
+L2: name: API typecheck contention
+L3: description: Full jawn_api TypeScript checks can be starved by persistent workspace language servers.
+
+FILE .agents/memory/applicant-eligibility-check-naming.md [documentation, 10 lines]
+L1: ---
+L2: name: Applicant eligibility check naming
+L3: description: Naming boundary between the applicant eligibility feature and technical startup preflight checks.
+
+FILE .agents/memory/archive-index.md [documentation, 27 lines]
+L1: ---
+L2: name: Archived memory index
+L3: description: Pointers to older implementation and test notes omitted from the compact main index.
+
+FILE .agents/memory/artifact-registration-slug-boundary.md [documentation, 32 lines]
+L1: ---
+L2: name: Artifact registration boundary
+L3: description: Platform artifact identities and guarded configuration need supported creation, replacement, and removal operations.
+
+FILE .agents/memory/audit-evidence-boundaries.md [documentation, 59 lines]
+L1: ---
+L2: name: Audit evidence boundaries
+L3: description: Rules for revision-consistent, row-level product-task audits and reproducible evidence ledgers.
+
+FILE .agents/memory/axe-jsdom-contrast.md [documentation, 10 lines]
+L1: ---
+L2: name: axe contrast in jsdom
+L3: description: Browser-backed axe color contrast cannot be trusted as a normal jsdom assertion.
+
+FILE .agents/memory/benefit-rule-discovery-scope.md [documentation, 10 lines]
+L1: ---
+L2: name: Benefit rule discovery scope
+L3: description: Preserve distinct program, jurisdiction, and Medicaid coverage-group rules during recursive policy discovery.
+
+FILE .agents/memory/benefits-api-first-release-product.md [documentation, 24 lines]
+L1: ---
+L2: name: Benefits API first-release product
+L3: description: First-release scope and standalone product boundary for jawn_iee.
+
+FILE .agents/memory/boundary-readiness-preservation.md [documentation, 16 lines]
+L1: ---
+L2: name: Product boundary readiness preservation
+L3: description: Runtime isolation checks must coexist with migration and audit readiness evidence.
+
+FILE .agents/memory/bounded-release-report-execution.md [documentation, 10 lines]
+L1: ---
+L2: name: Bounded release report execution
+L3: description: Release evidence checks must finish with bounded output even when package-manager descendants outlive their parent.
+
+FILE .agents/memory/browser-proxy-header-scope.md [documentation, 10 lines]
+L1: ---
+L2: name: Browser proxy header scope
+L3: description: Isolated browser proofs must keep simulated ingress headers off external resource requests.
+
+FILE .agents/memory/browser-status-check-test-race.md [documentation, 10 lines]
+L1: ---
+L2: name: Browser availability-check request sequencing
+L3: description: Browser tests for React availability gates must account for multiple initial effect-driven requests in development.
+
+FILE .agents/memory/candidate-portfolio-baseline.md [documentation, 10 lines]
+L1: ---
+L2: name: Candidate portfolio baseline
+L3: description: The current portfolio JSON is draft comparison material, not an approved requirements or release authority.
+
+FILE .agents/memory/canonical-rac-runtime-authority.md [documentation, 10 lines]
+L1: ---
+L2: name: Canonical RAC runtime authority
+L3: description: Runtime policy selection and publication use approved, versioned RAC projections, not historical formal-rule rows.
+
+FILE .agents/memory/canonical-z3-rule-boundary.md [documentation, 17 lines]
+L1: ---
+L2: name: Canonical Z3 rule boundary
+L3: description: RAC-projected rules and legacy formal-rule rows need one normalized evaluation shape.
+
+FILE .agents/memory/capability-catalog-boundaries.md [documentation, 36 lines]
+L1: ---
+L2: name: Capability catalog boundaries
+L3: description: The durable authority boundary between JAWN capability inventory, authorization catalogs, and runtime page-access registries.
+
+FILE .agents/memory/capability-specific-aive-evaluation.md [documentation, 22 lines]
+L1: ---
+L2: name: Capability-specific AIVE evaluation
+L3: description: Durable boundaries for retaining AIVE while replacing unsupported universal evaluation abstractions.
+
+FILE .agents/memory/census-and-research-capture-boundaries.md [documentation, 48 lines]
+L1: ---
+L2: name: Census and research capture boundaries
+L3: description: Repository census workstreams and subagent research must be separated from goal closure and automatic persistence.
+
+FILE .agents/memory/cluster-global-role-reset.md [documentation, 10 lines]
+L1: ---
+L2: name: Cluster-global role reset
+L3: description: Safe reset boundaries when several PostgreSQL databases share one server.
+
+FILE .agents/memory/common-artifact-shape.md [documentation, 32 lines]
+L1: ---
+L2: name: Common artifact shape
+L3: description: Owner decision requiring consistent JAWN artifact naming and repository structure.
+
+FILE .agents/memory/completion-review-observability.md [documentation, 10 lines]
+L1: ---
+L2: name: Completion review observability
+L3: description: How to interpret and investigate Replit completion validation when the externally managed code review times out.
+
+FILE .agents/memory/compliance-export-audience.md [documentation, 18 lines]
+L1: ---
+L2: name: Compliance export audience
+L3: description: Product-boundary lesson for compliance and documentation exports.
+
+FILE .agents/memory/concurrent-helper-edits.md [documentation, 10 lines]
+L1: ---
+L2: name: Concurrent helper edits
+L3: description: Shared-workspace reconciliation can remove a parallel helper's reported file changes without changing its completion report.
+
+FILE .agents/memory/concurrent-merge-validation.md [documentation, 10 lines]
+L1: ---
+L2: name: Concurrent merge validation
+L3: description: Why focused tests need to be rerun after another task merges into the same area.
+
+FILE .agents/memory/coverage-and-formal-evidence-gates.md [documentation, 25 lines]
+L1: ---
+L2: name: Coverage and formal evidence gates
+L3: description: Durable rules for distinguishing declared coverage, formal encoding, operational proof, and explicit unsupported states.
+
+FILE .agents/memory/custom-queue-removal.md [documentation, 10 lines]
+L1: ---
+L2: name: Custom queue removal
+L3: description: The greenfield product does not preserve the removed PostgreSQL job queue or its polling/history contract.
+
+FILE .agents/memory/database-authority-baseline.md [documentation, 57 lines]
+L1: ---
+L2: name: Database authority baseline
+L3: description: Interpret existing database state without treating it as approved product requirements.
+
+FILE .agents/memory/database-backed-policy-values.md [documentation, 12 lines]
+L1: ---
+L2: name: Governed operational policy values
+L3: description: Owner-approved database and versioned-file options for operational policy parameters.
+
+FILE .agents/memory/database-configuration-owner-decision.md [documentation, 48 lines]
+L1: ---
+L2: name: Database configuration owner decision
+L3: description: Owner-approved QC connection approach and the reason existing infrastructure still needs inspection.
+
+FILE .agents/memory/dedicated-product-database-boundaries.md [documentation, 122 lines]
+L1: ---
+L2: name: Dedicated product database boundaries
+L3: description: Runtime database separation requires product-owned identity, schema, roles, migration evidence, and audit ownership.
+
+FILE .agents/memory/dependency-dedupe-cache-boundary.md [documentation, 10 lines]
+L1: ---
+L2: name: Dependency dedupe cache boundary
+L3: description: How to interpret pnpm dedupe when the local package store is incomplete.
+
+FILE .agents/memory/dependency-override-policy.md [documentation, 10 lines]
+L1: ---
+L2: name: Dependency override policy
+L3: description: Greenfield dependency resolution rules for portability, maintenance, and security remediation.
+
+FILE .agents/memory/development-degraded-startup.md [documentation, 10 lines]
+L1: ---
+L2: name: Fail-fast database startup
+L3: description: Database-backed applications must fail startup visibly when required runtime database access is unavailable.
+
+FILE .agents/memory/direct-command-boundaries.md [documentation, 34 lines]
+L1: ---
+L2: name: Direct command boundaries
+L3: description: Build and development workflows should invoke standard tools directly instead of custom wrappers that mutate working directories or derive hidden environment state.
+
+FILE .agents/memory/disposable-api-migration-prerequisites.md [documentation, 23 lines]
+L1: ---
+L2: name: Disposable API migration prerequisites
+L3: description: Clean PostgreSQL rehearsals must compose pgvector and bootstrap historical lifecycle roles before running the API journal.
+
+FILE .agents/memory/disposable-drizzle-fixtures.md [documentation, 10 lines]
+L1: ---
+L2: name: Disposable Drizzle fixtures
+L3: description: Rules for disposable PostgreSQL fixtures that exercise Drizzle inserts against real schema objects.
+
+FILE .agents/memory/disposable-rehearsal-cleanup.md [documentation, 10 lines]
+L1: ---
+L2: name: Disposable rehearsal cleanup
+L3: description: Cleanup rules for disposable PostgreSQL checks that use child workers and temporary clusters.
+
+FILE .agents/memory/drive-archive-range-inspection.md [documentation, 43 lines]
+L1: ---
+L2: name: Drive archive range inspection
+L3: description: Safe large-archive inspection through the connected Drive proxy during historical database-content recovery.
+
+FILE .agents/memory/drizzle-journal-divergence.md [documentation, 60 lines]
+L1: ---
+L2: name: Drizzle journal divergence
+L3: description: How to handle the observed mismatch between an applied migration hash and the current configured migration source.
+
+FILE .agents/memory/embedding-database-credential-binding.md [documentation, 10 lines]
+L1: ---
+L2: name: Embedding database credential binding
+L3: description: How to validate the dedicated PostgreSQL embedding role credential without exposing secrets.
+
+FILE .agents/memory/embedding-provider-contract.md [documentation, 18 lines]
+L1: ---
+L2: name: Embedding provider contract
+L3: description: Embedding providers must be explicitly selected and validated against the database vector contract.
+
+FILE .agents/memory/empty-policy-table-shapes.md [documentation, 10 lines]
+L1: ---
+L2: name: Empty policy-table shapes
+L3: description: How to interpret empty rule, parameter, and policy tables during JAWN inventory work.
+
+FILE .agents/memory/exclusive-navigation-routing-proof.md [documentation, 10 lines]
+L1: ---
+L2: name: Exclusive navigation routing proof
+L3: description: Distinguish the selected registration from its URL when proving role-specific browser navigation.
+
+FILE .agents/memory/execution-surface-purpose.md [documentation, 28 lines]
+L1: ---
+L2: name: Reference-based check removal
+L3: description: Owner rejection of source-reference and directory requirements as repository validation.
+
+FILE .agents/memory/external-evidence-classification.md [documentation, 35 lines]
+L1: ---
+L2: name: External evidence classification
+L3: description: How to handle connected-source documents discovered during JAWN evidence recovery.
+
+FILE .agents/memory/external-rls-evidence-boundary.md [documentation, 12 lines]
+L1: ---
+L2: name: External RLS evidence boundary
+L3: description: How to distinguish independent security guidance from repository claims when evaluating tenant isolation.
+
+FILE .agents/memory/generated-api-source-snapshot.md [documentation, 10 lines]
+L1: ---
+L2: name: Generated API source snapshot
+L3: description: How to use the recoverable source embedded in the jawn-benefits-api generated build.
+
+FILE .agents/memory/git-layout-boundary.md [documentation, 46 lines]
+L33: ## Owner-directed task-remote cleanup
+
+FILE .agents/memory/git-provenance-recovery.md [documentation, 68 lines]
+L22: ## Distributed historical evidence
+L37: ## PostgreSQL history scope
+L52: ## Cross-branch integration
+
+FILE .agents/memory/google-typescript-naming.md [documentation, 28 lines]
+L1: ---
+L2: name: Google TypeScript naming
+L3: description: The owner's project preference for Google TypeScript Style naming and casing.
+
+FILE .agents/memory/gorules-react19-boundary.md [documentation, 20 lines]
+L1: ---
+L2: name: GoRules React 19 boundary
+L3: description: React 19 integration constraints for the GoRules editor and Zen runtime.
+
+FILE .agents/memory/governed-conformal-partitions.md [documentation, 10 lines]
+L1: ---
+L2: name: Governed conformal partitions
+L3: description: Why conformal calibration and held-out partitions require scoped approval rather than a code default.
+
+FILE .agents/memory/greenfield-database-baselines.md [documentation, 123 lines]
+L1: ---
+L2: name: Greenfield database baselines
+L3: description: Owner-approved prelaunch initial installers and data sets, without presumed historical upgrade requirements.
+
+FILE .agents/memory/greenfield-product-standard.md [documentation, 115 lines]
+L1: ---
+L2: name: Greenfield product standard
+L3: description: The JAWN workspace should pursue a deliberate, modern product standard rather than preserve inherited implementation or visual choices by default.
+
+FILE .agents/memory/greenfield-rls-baseline.md [documentation, 10 lines]
+L1: ---
+L2: name: Greenfield RLS baseline
+L3: description: The relationship between clean-install baselines, forced RLS, tenant policies, and service startup.
+
+FILE .agents/memory/helium-source-only.md [documentation, 18 lines]
+L1: ---
+L2: name: Helium source-only boundary
+L3: description: Replit-managed Helium is included when inventorying existing data but is not a destination for the rebuild.
+
+FILE .agents/memory/human-access-approval-owner.md [documentation, 78 lines]
+L1: ---
+L2: name: Human access approval owner
+L3: description: Owner-stated approval responsibility and its unverified in-product identity boundary.
+
+FILE .agents/memory/idempotent-regulated-submissions.md [documentation, 14 lines]
+L1: ---
+L2: name: Idempotent regulated submissions
+L3: description: Correct retry semantics for submissions that persist regulated records or personal data.
+
+FILE .agents/memory/identity-bootstrap-boundary.md [documentation, 10 lines]
+L1: ---
+L2: name: Identity bootstrap boundary
+L3: description: JAWN products must not use checked-in development administrator bootstrap paths.
+
+FILE .agents/memory/iee-coverage-balance.md [documentation, 10 lines]
+L1: ---
+L2: name: IEE coverage balance
+L3: description: Durable assessment of jawn_iee program and jurisdiction breadth versus proven operational depth.
+
+FILE .agents/memory/iee-identity-handoff.md [documentation, 10 lines]
+L1: ---
+L2: name: IEE identity handoff
+L3: description: Schema and role rename migrations must distinguish user relations from schema-local indexes during empty-schema handoff.
+
+FILE .agents/memory/in-process-cli-test-state.md [documentation, 14 lines]
+L1: ---
+L2: name: In-process CLI test state
+L3: description: CLI entrypoints tested by import can intentionally mutate process state that must be restored before the test runner exits.
+
+FILE .agents/memory/integrated-standalone-products.md [documentation, 26 lines]
+L1: ---
+L2: name: Integrated and standalone products
+L3: description: Portfolio architecture for the comprehensive jawn_iee product and independently complete jawn_xyz product artifacts.
+
+FILE .agents/memory/integration-fixture-key-allocation.md [documentation, 10 lines]
+L1: ---
+L2: name: Integration fixture key allocation
+L3: description: Database integration fixtures must allocate collision-safe keys within the narrowest downstream column constraint.
+
+FILE .agents/memory/integration-readiness-boundary.md [documentation, 20 lines]
+L1: ---
+L2: name: Integration readiness boundary
+L3: description: Pilot authorization is product/capability scoped and fail-closed; legacy inventory cannot grant global readiness.
+
+FILE .agents/memory/isolated-iee-lifecycle-proof.md [documentation, 10 lines]
+L1: ---
+L2: name: Isolated jawn_iee lifecycle proof
+L3: description: Disposable embedding-writer validation must run PostgreSQL from the same pgvector distribution used to initialize the cluster.
+
+FILE .agents/memory/isolated-product-integration-tests.md [documentation, 23 lines]
+L1: ---
+L2: name: Isolated product integration tests
+L3: description: Why clean-database product integration proofs cannot rely on the shared workspace database or privileged application credentials.
+
+FILE .agents/memory/isolated-task-git-retirement.md [documentation, 26 lines]
+L1: ---
+L2: name: Isolated-task Git retirement
+L3: description: State and recovery contract for retiring isolated-task branches and remotes.
+
+FILE .agents/memory/jawn-api-rehearsal-runtime-contract.md [documentation, 10 lines]
+L1: ---
+L2: name: jawn_api rehearsal runtime contract
+L3: description: The boundary rehearsal must distinguish protected application-table CRUD from migration metadata protection.
+
+FILE .agents/memory/jawn-delivery-compass.md [documentation, 266 lines]
+L1: ---
+L2: name: JAWN delivery compass
+L3: description: Owner-directed standard for fallible agent-authored work, shipping readiness, real-role fitness, competitive quality, explainability, and portability.
+
+FILE .agents/memory/jawn-product-ideas-and-boundaries.md [documentation, 237 lines]
+L227: ## North Star storage choice
+
+FILE .agents/memory/jurisdiction-tenant-boundary.md [documentation, 93 lines]
+L1: ---
+L2: name: Jurisdiction and tenant boundary
+L3: description: Keep jurisdiction authority scope distinct from tenant data and access isolation.
+
+FILE .agents/memory/legacy-ownership-boundary.md [documentation, 32 lines]
+L1: ---
+L2: name: Legacy ownership boundary
+L3: description: A schema move does not prove object ownership moved with it.
+
+FILE .agents/memory/legacy-policy-retirement.md [documentation, 23 lines]
+L1: ---
+L2: name: Legacy policy retirement
+L3: description: Safe retirement of historical role access in a product database without breaking RLS.
+
+FILE .agents/memory/legal-citation-redaction-boundary.md [documentation, 10 lines]
+L1: ---
+L2: name: Legal-citation redaction boundary
+L3: description: Avoid mistaking numeric legal citations for personal identifiers during policy extraction.
+
+FILE .agents/memory/library-inventory-spreadsheets.md [documentation, 12 lines]
+L1: ---
+L2: name: Replit Library inventory spreadsheets
+L3: description: Owner-provided location of the four PostgreSQL inventory workbooks.
+
+FILE .agents/memory/live-boundary-rehearsal.md [documentation, 18 lines]
+L1: ---
+L2: name: Database rehearsal tooling boundary
+L3: description: Owner direction on custom cross-product database rehearsals versus standard product tests and snapshots.
+
+FILE .agents/memory/managed-database-client-endpoints.md [documentation, 16 lines]
+L1: ---
+L2: name: Managed database client endpoints
+L3: description: Distinguish provider client connectivity from database-server filesystem settings.
+
+FILE .agents/memory/managed-postgres-runtime-role.md [documentation, 35 lines]
+L1: ---
+L2: name: Managed PostgreSQL runtime role
+L3: description: Replit managed DATABASE_URL privilege behavior and the safe application-session pattern.
+
+FILE .agents/memory/managed-workflow-process-lifetime.md [documentation, 10 lines]
+L1: ---
+L2: name: Managed workflow process lifetime
+L3: description: Distinguishes workflow-manager state from child-process and port state during artifact restarts.
+
+FILE .agents/memory/managed-workflow-secret-reload.md [documentation, 10 lines]
+L1: ---
+L2: name: Managed workflow secret reload
+L3: description: Secret additions are not visible to an already-running managed workflow process.
+
+FILE .agents/memory/memory-index-conflict-resolution.md [documentation, 10 lines]
+L1: ---
+L2: name: Memory index conflict resolution
+L3: description: Reconcile durable memory pointers safely when Git history replay produces repeated index conflicts.
+
+FILE .agents/memory/memory-reading-scope.md [documentation, 16 lines]
+L1: ---
+L2: name: Reading evidence distinctions
+L3: description: Distinguish direct reading from automated processing when the owner explicitly requests complete reading.
+
+FILE .agents/memory/migration-history-ownership.md [documentation, 10 lines]
+L1: ---
+L2: name: Migration history ownership
+L3: description: Prevent self-deadlocks when enforcing product-local ownership of a migration engine's history relation.
+
+FILE .agents/memory/migration-identity-guard.md [documentation, 16 lines]
+L1: ---
+L2: name: Migration identity guard
+L3: description: Bind migration checks and execution to the authenticated database session; distinguish actual database authority from application labels.
+
+FILE .agents/memory/migration-tool-discovery.md [documentation, 16 lines]
+L1: ---
+L2: name: Migration tool discovery
+L3: description: Distinguish repository integration, executable availability, and proven migration behavior.
+
+FILE .agents/memory/multi-database-identity-probes.md [documentation, 57 lines]
+L1: ---
+L2: name: Multi-database identity probes
+L3: description: Read-only catalog comparisons must prove which physical database each connection reached.
+
+FILE .agents/memory/neon-restricted-role-provisioning.md [documentation, 22 lines]
+L1: ---
+L2: name: Neon restricted login provisioning
+L3: description: Why Neon API-created roles are not suitable application readers and how first credential issuance differs for SQL-created roles.
+
+FILE .agents/memory/node-execfile-output-limits.md [documentation, 10 lines]
+L1: ---
+L2: name: Node execFile output limits
+L3: description: How to classify oversized child-process output when a failing child exits before Node reports its max-buffer error code.
+
+FILE .agents/memory/node-module-mock-export-surfaces.md [documentation, 30 lines]
+L1: ---
+L2: name: Node module mock export surfaces
+L3: description: Experimental Node test module mocks replace a module for every transitive importer, so the mock must preserve all runtime-named exports those importers request.
+
+FILE .agents/memory/node-postgres-tls-precedence.md [documentation, 15 lines]
+L1: ---
+L2: name: node-postgres TLS precedence
+L3: description: Driver URI precedence and the distinction between verified TLS and libpq require semantics.
+
+FILE .agents/memory/node-test-mock-isolation.md [documentation, 10 lines]
+L1: ---
+L2: name: Node test mock isolation
+L3: description: Isolate mutable state in concurrent node:test module-mocking suites.
+
+FILE .agents/memory/open-source-pattern-context.md [documentation, 16 lines]
+L1: ---
+L2: name: Existing open-source pattern context
+L3: description: Owner-requested context for reconciling prior repository research and attempted pattern adoption.
+
+FILE .agents/memory/openapi-generation-boundary.md [documentation, 10 lines]
+L1: ---
+L2: name: OpenAPI generation boundary
+L3: description: Keeps API contract generation separate from live application infrastructure and startup.
+
+FILE .agents/memory/operational-authority-registry.md [documentation, 40 lines]
+L1: ---
+L2: name: Operational authority registry
+L3: description: Boundary between governance inventory metadata and typed operational database owners.
+
+FILE .agents/memory/orphaned-postgres-file-provenance.md [documentation, 63 lines]
+L1: ---
+L2: name: Orphaned PostgreSQL file provenance
+L3: description: Evidence boundary for comparing unmapped PostgreSQL files with removed Git source.
+
+FILE .agents/memory/owner-and-agent-history.md [documentation, 16 lines]
+L1: ---
+L2: name: Owner and agent history
+L3: description: Owner-confirmed context about who knows and has worked on this application.
+
+FILE .agents/memory/owner-correction-first-instruction.md [documentation, 42 lines]
+L1: ---
+L2: name: Owner correction-first instruction
+L3: description: The owner's direct instruction for correcting affected JAWN products, independent of older engineering notes.
+
+FILE .agents/memory/owner-parameter-approval.md [documentation, 22 lines]
+L1: ---
+L2: name: Owner approval of the policy corpus
+L3: description: Standing permission for Tier 0 promotion, reuse of existing law, and independent verification of values and applicability.
+
+FILE .agents/memory/owner-signing-authority.md [documentation, 25 lines]
+L1: ---
+L2: name: Owner signing authority
+L3: description: Trust-boundary requirements for owner approval and release-signing authorization.
+
+FILE .agents/memory/parallel-database-boundary-rehearsals.md [documentation, 10 lines]
+L1: ---
+L2: name: Parallel database-boundary rehearsals
+L3: description: The product-boundary rehearsal must parallelize isolated products without repeating expensive PostgreSQL toolchain setup.
+
+FILE .agents/memory/parameter-binding-capture-boundary.md [documentation, 10 lines]
+L1: ---
+L2: name: Parameter binding capture boundary
+L3: description: How eligibility determinations keep program-parameter provenance complete across resolver and direct database reads.
+
+FILE .agents/memory/partner-authentication-boundary.md [documentation, 10 lines]
+L1: ---
+L2: name: Partner authentication boundary
+L3: description: Durable separation between human partner portal sessions and machine-to-machine partner API credentials.
+
+FILE .agents/memory/persistence-reset-boundary.md [documentation, 12 lines]
+L1: ---
+L2: name: Persistence reset boundary
+L3: description: Owner-directed boundary for the JAWN greenfield persistence rebuild.
+
+FILE .agents/memory/pinned-postgres-request-transactions.md [documentation, 10 lines]
+L1: ---
+L2: name: Pinned PostgreSQL request transactions
+L3: description: Transaction and query sequencing rules for request-scoped PostgreSQL clients.
+
+FILE .agents/memory/pnpm-built-package-status.md [documentation, 10 lines]
+L1: ---
+L2: name: pnpm built-package status
+L3: description: How to interpret pnpm store integrity failures for packages with approved lifecycle builds.
+
+FILE .agents/memory/policy-chat-rule-path.md [documentation, 10 lines]
+L1: ---
+L2: name: Policy chat rule path
+L3: description: Owner instruction for how tax chat and other policy chats obtain policy answers.
+
+FILE .agents/memory/policy-manual-search-ownership.md [documentation, 10 lines]
+L1: ---
+L2: name: Policy manual search ownership
+L3: description: Owner-confirmed product boundary for policy search and retrieval despite scattered current implementations.
+
+FILE .agents/memory/policy-reference-publication-integrity.md [documentation, 16 lines]
+L1: ---
+L2: name: Policy-reference publication integrity
+L3: description: Integrity boundary for versioned policy-reference packages and staged-release metadata.
+
+FILE .agents/memory/policy-reference-readiness.md [documentation, 16 lines]
+L1: ---
+L2: name: Policy-reference readiness
+L3: description: Cold-start timing and credential-boundary lessons for the policy reference service.
+
+FILE .agents/memory/policy-source-namespace-verification.md [documentation, 10 lines]
+L1: ---
+L2: name: Policy source namespace verification
+L3: description: Test parameter bindings with actual source program identities through the solver boundary.
+
+FILE .agents/memory/portable-design-studio.md [documentation, 10 lines]
+L1: ---
+L2: name: Canvas retirement scope
+L3: description: Current owner decision to unregister the canvas artifact while preserving its source and data.
+
+FILE .agents/memory/portable-software-catalog.md [documentation, 61 lines]
+L1: ---
+L2: name: Live artifact monitoring boundary
+L3: description: Owner requirements for monitoring current JAWN artifact runtimes without a catalog or stale state
+
+FILE .agents/memory/post-baseline-migration-ordering.md [documentation, 10 lines]
+L1: ---
+L2: name: Post-baseline migration ordering
+L3: description: Journal-order rule for forward migrations that must apply to databases installed from the greenfield baseline.
+
+FILE .agents/memory/postgres-name-array-parsing.md [documentation, 22 lines]
+L1: ---
+L2: name: PostgreSQL catalog name-array parsing
+L3: description: Avoid silently invalid cross-database record comparisons when reading catalog name arrays with Node pg.
+
+FILE .agents/memory/postgres-table-owner-schema-access.md [documentation, 17 lines]
+L1: ---
+L2: name: PostgreSQL table-owner schema access
+L3: description: Why ownership transfers must reconcile the new owner’s access to the containing schema.
+
+FILE .agents/memory/postgres-url-query-preservation.md [documentation, 10 lines]
+L1: ---
+L2: name: PostgreSQL URL query preservation
+L3: description: Durable rule for changing PostgreSQL connection URL query parameters without corrupting the database name.
+
+FILE .agents/memory/postgresql-literal-database-names.md [documentation, 24 lines]
+L1: ---
+L2: name: Literal PostgreSQL database names
+L3: description: Avoid parsing a URI-shaped database name as a libpq connection string.
+
+FILE .agents/memory/prediction-approval-bootstrap.md [documentation, 10 lines]
+L1: ---
+L2: name: Prediction approval bootstrap
+L3: description: Prevents deployment or seed migrations from creating unsupported model approval evidence.
+
+FILE .agents/memory/product-local-authorization.md [documentation, 68 lines]
+L1: ---
+L2: name: Product-local authorization
+L3: description: Portfolio authorization must share a security standard while every product owns its own identities and grants.
+
+FILE .agents/memory/product-specific-governed-lifecycles.md [documentation, 16 lines]
+L1: ---
+L2: name: Product-specific governed lifecycles
+L3: description: How shared lifecycle consistency relates to product-specific authority, risk, and real-world operating needs.
+
+FILE .agents/memory/product-workflow-credential-bindings.md [documentation, 73 lines]
+L1: ---
+L2: name: Product workflow credential bindings
+L3: description: How to establish the effective product database credential and endpoint without guessing from secret names.
+
+FILE .agents/memory/project-search-efficiency.md [documentation, 42 lines]
+L1: ---
+L2: name: Project search efficiency
+L3: description: Explicitly approved efficiency instruction for all searches in this project.
+
+FILE .agents/memory/provisional-workspace-boundaries.md [documentation, 10 lines]
+L1: ---
+L2: name: Provisional workspace boundaries
+L3: description: Existing workspace artifacts and packages must not be treated as intentional product architecture without separate owner and operational evidence.
+
+FILE .agents/memory/psql-unaligned-output.md [documentation, 10 lines]
+L1: ---
+L2: name: Psql unaligned output
+L3: description: The repository's psql helper emits pipe-separated fields unless a field separator is explicitly configured.
+
+FILE .agents/memory/psycopg2-percent-formatting.md [documentation, 10 lines]
+L1: ---
+L2: name: Psycopg2 parameterized SQL percent escaping
+L3: description: Literal percent tokens in psycopg2 SQL must be escaped when the same statement uses bound parameters.
+
+FILE .agents/memory/published-rule-replay-contract.md [documentation, 10 lines]
+L1: ---
+L2: name: Published rule replay contract
+L3: description: Immutable provenance and approved solver-fixture evidence required before a rule can enter a public publication.
+
+FILE .agents/memory/qc-cross-product-case-access.md [documentation, 20 lines]
+L1: ---
+L2: name: QC cross-product case access
+L3: description: Owner decisions on human and automated case reads from jawn_iee by jawn_qc.
+
+FILE .agents/memory/qc-first-release-product.md [documentation, 52 lines]
+L37: ## Future model-training capability
+
+FILE .agents/memory/qc-migration-credential-boundary.md [documentation, 12 lines]
+L1: ---
+L2: name: QC migration credential boundary
+L3: description: Owner-approved scope for the jawn_qc migration login and its project-shared secret.
+
+FILE .agents/memory/qc-platform-rule-corpus-boundary.md [documentation, 13 lines]
+L1: ---
+L2: name: Separate platform rule corpus
+L3: description: Owner-defined relationship between qc-platform rules and the JAWN rule corpus.
+
+FILE .agents/memory/qc-prediction-availability-contract.md [documentation, 10 lines]
+L1: ---
+L2: name: QC prediction availability contract
+L3: description: Distinguishes an unavailable quality-control prediction from a valid low-risk result.
+
+FILE .agents/memory/react-joyride-v3-migration.md [documentation, 10 lines]
+L1: ---
+L2: name: React Joyride v3 migration boundary
+L3: description: React Joyride v3 renamed callback and button configuration APIs; old props can silently disable tour controls.
+
+FILE .agents/memory/regulated-reference-dates.md [documentation, 10 lines]
+L1: ---
+L2: name: Regulated reference dates
+L3: description: Date handling for captured jurisdiction and policy references.
+
+FILE .agents/memory/release-artifact-provenance.md [documentation, 10 lines]
+L1: ---
+L2: name: Release artifact provenance
+L3: description: Release decisions must be reproducible from one fixed artifact and its complete provenance.
+
+FILE .agents/memory/repository-wide-god-file-decomposition.md [documentation, 10 lines]
+L1: ---
+L2: name: Repository-wide God-file decomposition
+L3: description: The owner expects oversized files to be found and decomposed across the full project.
+
+FILE .agents/memory/repository-wide-portability.md [documentation, 70 lines]
+L1: ---
+L2: name: Repository-wide portability
+L3: description: The platform-neutral product boundary required across every JAWN artifact
+
+FILE .agents/memory/request-transaction-rollback-status.md [documentation, 10 lines]
+L1: ---
+L2: name: Request transaction rollback status
+L3: description: Non-obvious rollback behavior for request-pinned VITA database transactions.
+
+FILE .agents/memory/research-to-database-completeness.md [documentation, 99 lines]
+L65: ## Cross-artifact source reuse during the repository split
+L75: ## Preserve the broader investigation scope
+L92: ## Reuse owner approvals across the suite
+
+FILE .agents/memory/restricted-runtime-grants.md [documentation, 19 lines]
+L1: ---
+L2: name: Restricted runtime grants
+L3: description: Why schema migrations must explicitly preserve access for the restricted application role.
+
+FILE .agents/memory/rls-helper-execution-privileges.md [documentation, 10 lines]
+L1: ---
+L2: name: RLS helper execution privileges
+L3: description: Restricted product roles need both schema visibility and EXECUTE grants for functions referenced by row-security policies.
+
+FILE .agents/memory/root-product-command-retirement.md [documentation, 27 lines]
+L1: ---
+L2: name: Root product command retirement
+L3: description: Owner scope for root command removal and stale captured evidence.
+
+FILE .agents/memory/rules-as-code-domain-boundaries.md [documentation, 94 lines]
+L1: ---
+L2: name: Rules as Code domain boundaries
+L3: description: Rules as Code is a shared platform capability with domain-owned and explicitly reusable shared rule sets.
+
+FILE .agents/memory/runtime-derived-artifact-boundaries.md [documentation, 41 lines]
+L1: ---
+L2: name: Runtime-derived artifact boundaries
+L3: description: Generated exports and analysis artifacts must not mutate the running application's source checkout.
+
+FILE .agents/memory/script-review-approval.md [documentation, 30 lines]
+L1: ---
+L2: name: Script review approval
+L3: description: Challenge every script for value and correctness, then obtain explicit owner approval before retaining it.
+
+FILE .agents/memory/security-scanner-runtime-isolation.md [documentation, 10 lines]
+L1: ---
+L2: name: Security scanner runtime isolation
+L3: description: Requirements for reproducible security scans in the multi-product workspace.
+
+FILE .agents/memory/self-hosted-deployment-profile.md [documentation, 12 lines]
+L1: ---
+L2: name: Self-hosted deployment profile
+L3: description: JAWN needs a customer-hosted deployment path alongside managed database hosting.
+
+FILE .agents/memory/sensitive-identity-audit-fail-closed.md [documentation, 21 lines]
+L1: ---
+L2: name: Sensitive identity audit fail-closed
+L3: description: Public identity lookup and resume paths must persist their audit event before returning either data or an identity result.
+
+FILE .agents/memory/shared-development-production-database.md [documentation, 75 lines]
+L1: ---
+L2: name: Database environment identity
+L3: description: Verify actual JAWN database topology; do not infer a Replit production environment from platform defaults.
+
+FILE .agents/memory/signed-governance-document-verification.md [documentation, 10 lines]
+L1: ---
+L2: name: Signed governance document verification
+L3: description: Trust-boundary rules for independently verifying signed governance claims stored in the repository.
+
+FILE .agents/memory/snap-qc-threshold-semantics.md [documentation, 10 lines]
+L1: ---
+L2: name: SNAP QC threshold semantics
+L3: description: Prevents federal SNAP quality-control measures from being misused as case-level model thresholds.
+
+FILE .agents/memory/snapshot-evidence-parity.md [documentation, 66 lines]
+L1: ---
+L2: name: Snapshot evidence parity
+L3: description: How to weigh documents, workbooks, reports, and prior analyses against current code and runtime behavior.
+
+FILE .agents/memory/solver-result-eligibility-decision.md [documentation, 22 lines]
+L1: ---
+L2: name: Computer eligibility predetermination and solver results
+L3: description: Suite-wide name and human-review workflow for completed computer eligibility results, with jawn_iee solver boundaries.
+
+FILE .agents/memory/source-directory-rename-safety.md [documentation, 22 lines]
+L1: ---
+L2: name: Source-directory rename safety
+L3: description: Safe repository-wide source-root renames without changing web, DOM, or data-field identifiers.
+
+FILE .agents/memory/squidler-feature-testing.md [documentation, 12 lines]
+L1: ---
+L2: name: Squidler feature testing
+L3: description: Repository rule for real-browser regression tests of user-facing behavior changes.
+
+FILE .agents/memory/staged-launch-certification.md [documentation, 20 lines]
+L1: ---
+L2: name: Staged launch certification
+L3: description: Fail-closed rules for certifying every product in an exact owner-approved release manifest.
+
+FILE .agents/memory/staged-launch-operational-ownership.md [documentation, 20 lines]
+L1: ---
+L2: name: Staged-launch operational ownership
+L3: description: Boundary between approving the pilot operating team and approving product release readiness.
+
+FILE .agents/memory/stale-versus-legacy-classification.md [documentation, 10 lines]
+L1: ---
+L2: name: Stale versus legacy classification
+L3: description: Evidence boundary for describing repository content as historical, obsolete, or replaced.
+
+FILE .agents/memory/standalone-product-contracts.md [documentation, 28 lines]
+L1: ---
+L2: name: Standalone product contracts
+L3: description: JAWN products run as independent applications and exchange data only through explicit authenticated contracts.
+
+FILE .agents/memory/standards-based-manifest-parsing.md [documentation, 22 lines]
+L1: ---
+L2: name: Standards-based manifest parsing
+L3: description: The engineering rule for parsing deployment artifact manifests and validating their command contents.
+
+FILE .agents/memory/startup-boundary-contract-tests.md [documentation, 10 lines]
+L1: ---
+L2: name: Startup boundary contract tests
+L3: description: Startup checks should expose database-free evidence validators and listener-ordering seams for isolated negative tests.
+
+FILE .agents/memory/static-publication-availability-marker.md [documentation, 10 lines]
+L1: ---
+L2: name: Static publication availability marker
+L3: description: Why the policy-reference catalog uses a non-approved manifest sentinel before an approved release exists.
+
+FILE .agents/memory/task-scope-authority.md [documentation, 16 lines]
+L1: ---
+L2: name: Task scope authority
+L3: description: Keep assigned work bounded by the user's explicit task scope rather than expanding it through generated plans.
+
+FILE .agents/memory/tax-first-release-product-family.md [documentation, 10 lines]
+L1: ---
+L2: name: Tax first-release product family
+L3: description: First-release scope and authority boundaries for JAWN tax products.
+
+FILE .agents/memory/tax-github-pattern-research.md [documentation, 29 lines]
+L18: ## Authorization and filing comparisons
+
+FILE .agents/memory/tenant-bound-api-key-bootstrap.md [documentation, 27 lines]
+L1: ---
+L2: name: Tenant-bound API-key bootstrap
+L3: description: Machine credentials must establish tenant context without weakening product RLS.
+
+FILE .agents/memory/tenant-parameter-sharing.md [documentation, 10 lines]
+L1: ---
+L2: name: Tenant parameter scope under review
+L3: description: Distinguish earlier sharing intent from verified parameter records and effective access.
+
+FILE .agents/memory/turnstile-configuration-boundary.md [documentation, 22 lines]
+L1: ---
+L2: name: Turnstile configuration boundary
+L3: description: Real CAPTCHA ceremonies require owner-bound public site-key configuration; test keys must never enter user-facing flows.
+
+FILE .agents/memory/validated-root-port-mappings.md [documentation, 10 lines]
+L1: ---
+L2: name: Validated root port mappings
+L3: description: Root .replit port additions must survive the platform validator and match every artifact service port.
+
+FILE .agents/memory/validation-build-preview-isolation.md [documentation, 10 lines]
+L1: ---
+L2: name: Validation build preview isolation
+L3: description: Full workspace artifact builds need preview services stopped temporarily to avoid container memory termination.
+
+FILE .agents/memory/validation-inventory-boundary.md [documentation, 10 lines]
+L1: ---
+L2: name: Validation inventory boundary
+L3: description: Repository validation inventories should exclude generated workspace state at traversal and Git query boundaries.
+
+FILE .agents/memory/verified-installation-baseline.md [documentation, 10 lines]
+L1: ---
+L2: name: Verified installation baseline
+L3: description: The owner requires installed tooling and existing code to be verified, never presumed correct.
+
+FILE .agents/memory/vita-certification-authority.md [documentation, 10 lines]
+L1: ---
+L2: name: VITA certification authority
+L3: description: Single-authority rule for VITA certification and operational qualification decisions.
+
+FILE .agents/memory/vita-etsa-procurement-evidence.md [documentation, 10 lines]
+L1: ---
+L2: name: VITA ETSA procurement evidence
+L3: description: How to distinguish awarded VITA software requirements from later solicitations and unrelated IRS notices.
+
+FILE .agents/memory/vite-catalog-peer-resolution.md [documentation, 10 lines]
+L1: ---
+L2: name: Vite catalog peer resolution
+L3: description: Workspace Vite plugins and test runners must resolve through the shared catalog to avoid duplicate major-version type graphs.
+
+FILE .agents/memory/webauthn-integration-fixtures.md [documentation, 10 lines]
+L1: ---
+L2: name: WebAuthn integration fixtures
+L3: description: Preserve real signed assertion semantics in isolated integration tests rather than granting MFA by editing sessions.
+
+FILE .agents/memory/workbook-cross-reference-boundary.md [documentation, 15 lines]
+L1: ---
+L2: name: Workbook cross-reference boundary
+L3: description: Required use and authority limits of the JAWN rules-and-methods workbook during portfolio and eligibility-rule reconciliation.
+
+FILE .agents/memory/workflow-provisioning-before-credential-rotation.md [documentation, 10 lines]
+L1: ---
+L2: name: Workflow provisioning before credential rotation
+L3: description: Distinguish missing product database infrastructure from an incorrect stored runtime credential.
+
+FILE .agents/memory/workspace-lockfile-reconciliation.md [documentation, 14 lines]
+L1: ---
+L2: name: Workspace lockfile reconciliation
+L3: description: How to validate dependency removals in the pnpm workspace when the existing lockfile is already stale
+
+FILE .agents/skills/README.md [documentation, 13 lines]
+L1: # Project-local Agent Skills
+
+FILE .agents/skills/code-modernization/LICENSE [asset-or-data, ? lines]
+
+
+FILE .agents/skills/code-modernization/SKILL.md [documentation, 53 lines]
+L9: # Code modernization for JAWN
+L13: ## Explore before changing
+L20: ## Capture behavior and ownership
+L33: ## Modernize without losing the product
+L43: ## Replit verification
+
+FILE .agents/skills/frontend-design/LICENSE.txt [documentation, 177 lines]
+L2:                                  Apache License
+L3:                            Version 2.0, January 2004
+L4:                         http://www.apache.org/licenses/
+
+FILE .agents/skills/frontend-design/SKILL.md [documentation, 89 lines]
+L13: ## Replit and JAWN constraints
+L25: # Frontend Design
+L29: ## Ground your designs in the subject matter
+L33: ## Design principles
+L54: ## Process: plan, review against the brief, build, critique
+L75: ## Restraint and self-critique
+L79: ## More on writing in design
+
+FILE .agents/skills/jawn-rules-engine/SKILL.md [documentation, 54 lines]
+L9: # JAWN rules-engine engineering
+L13: ## Product invariants
+L26: ## Required investigation
+L41: ## External engineering references
+L45: ## Replit skills and integrations
+
+FILE .agents/skills/jawn-rules-engine/references/third-party-sources.md [documentation, 46 lines]
+L1: # Rules-engine skills, integrations, and MCP research
+L5: ## Installed as Replit project skills
+L12: ## Policy-engineering and rules-as-code references
+L20: ## MCP and solver candidates
+L30: ## Other official Anthropic skills and plugins considered
+L44: ## Search outcome

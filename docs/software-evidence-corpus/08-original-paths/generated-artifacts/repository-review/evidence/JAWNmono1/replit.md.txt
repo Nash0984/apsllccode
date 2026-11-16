@@ -1,0 +1,12 @@
+FILE replit.md [documentation, 88 lines]
+L1: # JAWN Integrated Benefits Platform
+L3: ## Project Overview
+L26: ## New engineers
+L34: ## User Preferences
+L36: ### Pre-implementation diagnostic requirement — mandatory for every task
+L40: ### Code style: industry-standard patterns only
+L44: ### PolicyEngine.org — naming and API policy
+L57: ### Major changes require user approval before implementation
+L69: ### Validation tooling standard — checks run as npm scripts, not sidebar workflows
+L78: ### Follow-up task policy — strictly enforced
+L86: ### Task completion means fully done — no trailing obligations

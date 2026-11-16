@@ -1,0 +1,40 @@
+{
+  "observed_at_utc": "2026-11-13T16:35:10.927021+00:00",
+  "review_basis": "current default branch; no historical commit selected as a constraint",
+  "repository": "Nash0984/qc_platform",
+  "branch": "main",
+  "tracking_ref": "origin/main",
+  "observed_head_for_traceability_only": "d605b31cdedf801409908c7721b84c933fe98e2f",
+  "observed_tree_for_identity_only": "6445350dfdb2deca027fb18f6484ce291ef11d31",
+  "current_checkout": "generated-artifacts/repository-review/current/qc_platform",
+  "branch_url": "https://github.com/Nash0984/qc_platform/tree/main",
+  "tracked_files": 1142,
+  "per_file_sha256_matches": 1142,
+  "per_file_ledger": "current-qc_platform-files.jsonl",
+  "per_file_current_overrides": [],
+  "origin_mapping": "Every current file occurrence is recorded. Historical findings are reused only for exact matching content; new/changed files remain pending.",
+  "new_paths": [],
+  "modified_paths": [],
+  "historical_paths_absent_from_current_branch": [],
+  "stale_current_assessments_not_reused": [],
+  "per_file_status_counts": {
+    "content_assessment_pending": 1138,
+    "prior_inspection_scope_preserved": 4
+  },
+  "reused_historical_source_evidence_ids": [
+    "S14",
+    "S15",
+    "S16",
+    "S17"
+  ],
+  "current_source_evidence_ids": [
+    "S14",
+    "S15",
+    "S16",
+    "S17"
+  ],
+  "code_executed": false,
+  "identity_mode": "recorded SHA-256 reused under unchanged local Git tree; no network freshness or source-body recheck",
+  "all_repository_currentness_claim": false,
+  "refresh_rule": "Refresh from main before the next source-review unit; reconcile changes rather than continuing at an old revision."
+}

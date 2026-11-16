@@ -1,0 +1,38 @@
+{
+  "observed_at_utc": "2026-11-13T16:35:12.008646+00:00",
+  "review_basis": "current default branch; no historical commit selected as a constraint",
+  "repository": "Nash0984/income-verification-screens",
+  "branch": "main",
+  "tracking_ref": "origin/main",
+  "observed_head_for_traceability_only": "0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b",
+  "observed_tree_for_identity_only": "b7cb6b1a94865893e520ed89423bc421e5bcee2a",
+  "current_checkout": "generated-artifacts/repository-review/current/income-verification-screens",
+  "branch_url": "https://github.com/Nash0984/income-verification-screens/tree/main",
+  "tracked_files": 180,
+  "per_file_sha256_matches": 180,
+  "per_file_ledger": "current-income-verification-screens-files.jsonl",
+  "per_file_current_overrides": [],
+  "origin_mapping": "Every current file occurrence is recorded. Historical findings are reused only for exact matching content; new/changed files remain pending.",
+  "new_paths": [],
+  "modified_paths": [],
+  "historical_paths_absent_from_current_branch": [],
+  "stale_current_assessments_not_reused": [],
+  "per_file_status_counts": {
+    "content_assessment_pending": 177,
+    "prior_inspection_scope_preserved": 3
+  },
+  "reused_historical_source_evidence_ids": [
+    "S11",
+    "S12",
+    "S13"
+  ],
+  "current_source_evidence_ids": [
+    "S11",
+    "S12",
+    "S13"
+  ],
+  "code_executed": false,
+  "identity_mode": "recorded SHA-256 reused under unchanged local Git tree; no network freshness or source-body recheck",
+  "all_repository_currentness_claim": false,
+  "refresh_rule": "Refresh from main before the next source-review unit; reconcile changes rather than continuing at an old revision."
+}

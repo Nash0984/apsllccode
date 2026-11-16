@@ -1,0 +1,5 @@
+FILE replit.md [documentation, 114 lines]
+L1: # Replit setup
+L8: ## Run the app
+L43: ## First owner account
+L87: ## Verification

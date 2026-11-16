@@ -1,0 +1,10 @@
+FILE requirements-dev.txt [documentation, 421 lines]
+L1: # SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
+L2: # SPDX-License-Identifier: LicenseRef-Proprietary
+L3: # Python lint and coverage tools for the pre-commit hook and npm run verify, with every
+L4: # dependency pinned by hash. Install with `npm run tools:python` (a .venv, pip --require-hashes).
+L5: # Top-level pins, the newest stable PyPI releases read 2026-11-09: diff-cover 11.0.1,
+L6: # reuse 6.3.0, ruff 0.17.3, shellcheck-py 0.11.0.1, shfmt-py 4.2.0, pandas 3.1.1,
+L7: # numpy 2.5.4 and pytest 9.2.0 (the last three test ml_pipeline/guard.py). To raise a pin,
+L8: # edit the list below and run: uv pip compile - --universal --generate-hashes --python-version 3.13
+L9: #   --no-header --no-annotate -o requirements-dev.txt, feeding the eight name==version lines on stdin.

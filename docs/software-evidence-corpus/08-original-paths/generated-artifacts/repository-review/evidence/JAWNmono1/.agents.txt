@@ -1,0 +1,630 @@
+FILE .agents/.repo-sweep-marker [asset-or-data, ? lines]
+
+
+FILE .agents/agent_assets_metadata.toml [config, ? lines]
+
+
+FILE .agents/coordination/orchestrator-state.md [documentation, 149 lines]
+L8: # JAWN Orchestrator State
+L22: ## Orchestrator role
+L37: ## Merge decision protocol
+L48: ## STANDING AGENT HARD STOPS
+L61: ## Known schema facts for agents working near the QC adapter
+L77: ## Auth pattern for sidecar routes accessed from the portal browser
+L83: ## Cherry-pick conflict prevention
+L95: ## Startup protocol for parallel task agents
+L101: # Main agent only — task agents receive their task via the platform
+L141: ## Key files reference
+
+FILE .agents/memory/MEMORY.md [documentation, 87 lines]
+L1: - [rule_fragments schema drift](rule-fragments-schema-drift.md) — live DB missing original_text/statutory_citation/program_code columns; batch seeder adapted to use only columns that exist; migration 
+L2: - [Vertical Slice Architecture](vertical-slice-architecture.md) — ADR-062: one complete slice per role; no shared shell/content helpers across roles or jurisdictions; portal/pages/training/ brought in
+L3: - [Docs metadata standards research](docs-metadata-standards-research.md) — DCAT v3 + DCMI Terms schema for docs/ frontmatter; controlled vocabularies, directory→category rubric, policyengine_compatib
+
+FILE .agents/memory/admin-wiring-pending.md [documentation, 22 lines]
+L6: # Admin wiring pending items
+L8: ## Context
+L12: ## Open items
+
+FILE .agents/memory/adr-058-jurisdiction-fk.md [documentation, 36 lines]
+L6: # ADR-058 Tenant Jurisdiction FK Migration Pattern
+L8: ## The rule
+L15: ## Schema repair block pattern
+L23: ## completed-work-manifest.json pre-existing JSON parse error
+L28: ## Files changed in Task #9223
+
+FILE .agents/memory/agent-coord-claim.md [documentation, 37 lines]
+L6: ## Canonical claim flow (all steps mandatory)
+L19: ## Scripts that back the flow
+L33: ## Historical note
+
+FILE .agents/memory/api-reference-volumes.md [documentation, 26 lines]
+L6: # API Reference Volume Split
+L8: ## The rule
+L12: ## Current volumes (as of 2026-06-05)
+L21: ## Split threshold
+
+FILE .agents/memory/architecture-pattern.md [documentation, 29 lines]
+L6: # Architecture Evolution: Hexagonal → Modular Monolith
+L8: ## The Rule
+L14: ## Why
+L23: ## How to Apply
+
+FILE .agents/memory/audit-log-request-filter.md [documentation, 21 lines]
+L6: # Audit log logRequest NIST AU-2 fix
+L8: ## The rule
+
+FILE .agents/memory/bespoke-scripts-removed.md [documentation, 27 lines]
+L6: # Bespoke scripts removed
+L8: ## The rule
+
+FILE .agents/memory/bg-job-tenant-isolation.md [documentation, 21 lines]
+L6: # Background job tenant isolation pattern
+
+FILE .agents/memory/browser-testing-portal-quirks.md [documentation, 42 lines]
+L6: # JAWN Portal — Browser Testing Quirks (observed June 2026)
+L8: ## 1. Multiple preview sections in the Replit UI
+L16: ## 2. Role-switcher causes full page reload
+L25: ## 3. Slow initial page loads / spinner confusion
+L34: ## 4. Platform_admin login flow nuance
+L40: ## 5. SVG layout constants confirmed good
+
+FILE .agents/memory/ci-regression-handoff.md [documentation, 67 lines]
+L6: # CI Regression Handoff
+L8: ## What was fixed (exits 0 now)
+L21: ## Regressions still open (check:regression-guard FAIL)
+L23: ### 1. `as-unknown-as-production` +5 (baseline 26, now 31)
+L36: ### 2. `console-log-production` +10 (baseline 42, now 52)
+L43: ### 3. `api-contracts` +3 unannotated route files (baseline 5, now 8)
+L52: ### 4. `adr-annotation-warnings` +1 (baseline 0, now 1)
+L55: ## Pre-existing blockers (not introduced by this task)
+L57: ### check:branch-bloat (blocks check:structure → check:ci)
+L63: ### test:fast (status unknown)
+
+FILE .agents/memory/ci-seed-guard-lessons.md [documentation, 46 lines]
+L6: ## check-seed-db-imports was scanning the wrong directory
+L17: ## api/infrastructure/database.ts EXISTS post-reorg
+L29: ## isValidation workflows removed — zero is the correct state (June 2026)
+L41: ## Ratchet scripts fail with "exit null" under EAGAIN — not script bugs
+
+FILE .agents/memory/citation-resolver-pattern.md [documentation, 19 lines]
+L6: # Jurisdiction citation resolver pattern
+L8: ## The rule
+
+FILE .agents/memory/codebase-memory-arch-fix.md [documentation, 43 lines]
+L6: ## The warm-up requirement
+L12: ## Critical: "project" not "project_name"
+L20: ## The fix: `mcp:query` npm script
+L32: ## How to apply
+L41: ## get_architecture in CLI mode
+
+FILE .agents/memory/db-mock-alias-standard.md [documentation, 33 lines]
+L6: # DB Mock Alias Standard
+L8: ## The rule
+L21: ## Aliases configured in
+L26: ## Shared factory
+
+FILE .agents/memory/demo-seeding-scope.md [documentation, 56 lines]
+L6: # Demo Seeding Scope
+L12: ## Jurisdiction count
+L19: ## Role sets — source-grounded
+L29: ## Why municipal_* roles are PHL-only
+L39: ## `partner` role gap
+L45: ## Approximate counts after implementation
+L50: ## Task plan location
+
+FILE .agents/memory/dev-pool-size.md [documentation, 25 lines]
+L6: # Dev DB connection pool size — 25, not 10
+L8: ## The rule
+L11: ## Why
+L20: ## How to apply
+L24: ## Why previous "fixes" didn't stick
+
+FILE .agents/memory/docassemble-litc-adr.md [documentation, 31 lines]
+L6: # Docassemble + LITC + Fair Hearing Integration
+L12: ## Key decisions recorded in ADR-060
+L24: ## Related unscheduled concept plans
+
+FILE .agents/memory/docker-sprint0.md [documentation, 24 lines]
+L6: ## Rules
+
+FILE .agents/memory/docs-metadata-standards-research.md [documentation, 77 lines]
+L6: # JAWN Docs Metadata Standards
+L8: ## Standard
+L12: ## Required Fields (10)
+L27: ## Controlled Vocabularies
+L40: ## Category → Directory Mapping (rubric)
+L58: ## Naming Violation: policyengine_compatible
+L66: ## CI Gate: check:doc-frontmatter
+L73: ## Batch Fixer
+
+FILE .agents/memory/drizzle-array-columns.md [documentation, 24 lines]
+L6: ## Rule
+
+FILE .agents/memory/drizzle-sql-raw-ban.md [documentation, 16 lines]
+L6: ## Rule
+
+FILE .agents/memory/ebt-adapter-health-wiring.md [documentation, 19 lines]
+L6: # EBT adapter health wiring pattern
+L8: ## The rule
+
+FILE .agents/memory/eitc-atlas-schema-wiring-audit.md [documentation, 71 lines]
+L6: # EITC Atlas — Schema & Wiring Findings
+L13: ## The core split that caused Task #8885
+L28: ## Schema design gaps to address
+L30: ### 1. Missing unique constraint — `state_eitc_rates`
+L36: ### 2. Atlas UI / DB schema field mismatch
+L42: ### 3. `creditAmount` is always null
+L48: ## Broader schema coherence observations
+L50: ### `shared/schema.ts` barrel
+L53: ### `taxVita.schema.ts` is a god file
+L56: ### Two CBO/partner tables
+L59: ### Path aliases (`@shared/*`, `@kernel/*`, `@domain/*`)
+L64: ## Files to read first for any follow-on Atlas/tax-credit work
+
+FILE .agents/memory/enable-dev-bypasses.md [documentation, 48 lines]
+L6: # ENABLE_DEV_BYPASSES auth gate pattern
+L8: ## The rule
+L11: ## Files with gates
+L16: ## The one NODE_ENV=test carve-out
+L19: ## Env var definition
+L22: ## Replit dev environment
+L29: ## Canonical dev-testing utilities — DO NOT DELETE
+
+FILE .agents/memory/engine-correctness-spike-research.md [documentation, 34 lines]
+L6: # Engine Correctness Spike Pre-Written Research
+L8: ## Rule
+L15: ## Files
+L26: ## What the User Has Not Decided
+
+FILE .agents/memory/flag-before-remove.md [documentation, 15 lines]
+L6: # Flag Before Remove
+
+FILE .agents/memory/fns-element-lookup-pattern.md [documentation, 27 lines]
+L6: ## Rule
+
+FILE .agents/memory/followup-task-treadmill.md [documentation, 49 lines]
+L6: # Follow-up Task Treadmill Fix
+L8: ## The rule
+L14: ## Why
+L24: ## P0/P1 definitions (industry-standard, not subjective)
+L41: ## How to apply
+
+FILE .agents/memory/followup-tasks-oneshot.md [documentation, 17 lines]
+L6: # proposeFollowUpTasks is one-shot per task
+
+FILE .agents/memory/get-architecture-quirk.md [documentation, 46 lines]
+L6: # get_architecture and query-tool project parameter
+L8: ## The rule
+L13: ## Observed behavior
+L19: ## The correct parameter key
+L28: ## check:repo-sweep pattern
+L35: ## SQLite-backed summary (fastest, no warm-up)
+L40: ## How to apply
+
+FILE .agents/memory/giannella-tree-data-gap.md [documentation, 91 lines]
+L6: # Giannella Tree Data Gap — MUST FIX IN BOTH STORES
+L8: ## The Situation
+L24: ## Why They Are the Same
+L31: ## Source of Truth
+L43: ## Scale of the Simplification (spot-checked June 2026)
+L53: ## Features in Real Trees Not in Simplified Data
+L64: ## What the Next Agent Must Do
+L68: ### Store 1 — Display format (`shared/qcRegressionTrees.ts`)
+L74: ### Store 2 — Evaluator format (`qc-sidecar/src/api/qcEvaluator.ts`)
+L81: ### Layout implications for the portal renderer
+L87: ## User's Requirement
+
+FILE .agents/memory/gitignore-hygiene.md [documentation, 80 lines]
+L6: ## The double-entry pattern (silently kills exceptions)
+L34: ## Adding a new tracked exception
+L41: ## Pre-commit hook — gitignored files must not be git-added
+L53: ## Operational snapshots
+L64: ## Duplicate-block syndrome (confirmed 2026-06-07)
+
+FILE .agents/memory/heliumdb-bloat.md [documentation, 52 lines]
+L6: # heliumdb state (post-cleanup, 2026-06-07)
+L8: ## Cleanup completed — Task #9112
+L18: ## Case management integrity — confirmed unharmed
+L30: ## Household + person record tracking confirmed intact
+L41: ## Ongoing maintenance
+L47: ## No real data
+
+FILE .agents/memory/husky-removed.md [documentation, 30 lines]
+L6: # Husky removed — no pre-commit hooks in Replit
+L8: ## The rule
+L19: ## What was removed
+L26: ## What was NOT removed
+
+FILE .agents/memory/intake-schema-state.md [documentation, 73 lines]
+L6: ## Confirmed facts
+L8: ### Tables that exist in the live DB (confirmed via psql \d)
+L20: ## Naming convention (established)
+L30: ## Tenant isolation state
+L42: ## Ghost table audit — COMPLETED (Task #8955, 2026-06-06)
+L46: ### True ghost tables resolved (4 total)
+L55: ### True phantom tables resolved (3 total)
+L63: ### Post-audit DB state
+L69: ## Open items
+
+FILE .agents/memory/jawn-demo-shells.md [documentation, 31 lines]
+L6: ## Shell layout (post-DemoShell retirement)
+L19: ## Why `/` auto-authenticates in the screenshot tool
+L27: ## "Development Eligibility_worker" display name
+
+FILE .agents/memory/jawn-pattern-library-gap.md [documentation, 43 lines]
+L6: # JAWN Pattern Library Gap
+L8: ## The rule
+L15: ## Patterns to document (minimum viable set)
+L17: ### URL / input validation on admin-supplied fields
+L22: ### Optional UI signal chips
+L26: ### Component tests
+L31: ### Race-safe derived state (fetch + transform)
+L36: ### Citation / display field fallback chain
+L40: ### Admin-configurable display fields (full stack)
+
+FILE .agents/memory/jawn-shared-module-pattern.md [documentation, 25 lines]
+L6: # JAWN shared-module monorepo pattern
+L8: ## The standard pattern (NX / Turborepo)
+L11: ## Observation (June 2026)
+L16: ## What to explore
+
+FILE .agents/memory/jawn-test-guard-investigation.md [documentation, 30 lines]
+L6: # jawn-test-guard Skill — Investigation Note
+L8: ## The issue
+L14: ## What the skill covers and where to find it instead
+L24: ## Recommendation for a future agent
+
+FILE .agents/memory/jawn-tooling-inventory.md [documentation, 60 lines]
+L6: ## Project MCPs (`.mcp.json` — wired to the repo)
+L18: ## Replit platform MCPs (`.local/mcp_skills/`)
+L27: ## Replit integrations (already installed)
+L34: ## Data-generation npm scripts
+L44: # Domain context bundles (repomix):
+L45: # npm run context:engine | context:snap | context:cases | context:programs | context:compliance
+L48: ## Audit / benchmark scripts
+
+FILE .agents/memory/jsdom-file-arraybuffer.md [documentation, 22 lines]
+L6: # jsdom File.arrayBuffer missing
+
+FILE .agents/memory/jurisdictions-admin-layer.md [documentation, 28 lines]
+L6: ## Rule
+L9: ## Controlled vocabulary and basis
+L17: ## Hard constraints
+L24: ## Four tracked gaps (as of ADR-026)
+
+FILE .agents/memory/life-events-integration.md [documentation, 22 lines]
+L6: # Life Events Integration Pattern
+L8: ## Rule
+L13: ## How to apply
+L17: ## Activation env vars
+L21: ## Integration health mode vocabulary
+
+FILE .agents/memory/logging-suppression-hard-stop.md [documentation, 58 lines]
+L6: # Logging suppression hard stop
+L8: ## The rule
+L14: ## Current state — TOTAL SUPPRESSION (2026-06-07)
+L36: ## To re-enable
+L42: ## Files frozen
+L50: ## How to apply
+L54: ## References
+
+FILE .agents/memory/medicaid-individual-sweep.md [documentation, 37 lines]
+L6: # Medicaid Individual Ex Parte Sweep
+L8: ## Correct export name
+L23: ## certificationExpirySweep.handler import-before-file crash
+L31: ## income=0 fallback for encrypted income field
+
+FILE .agents/memory/merge-order-briefing-process.md [documentation, 64 lines]
+L6: # Merge Order Briefing Process
+L10: ## Step 1 — Get current task states
+L17: ## Step 2 — Read the manifest for what actually merged
+L26: ## Step 3 — Identify conflicts per waiting task
+L39: ## Step 4 — Read leave-behind memory files
+L46: ## Step 5 — Order by conflict risk
+L51: ## Step 6 — Write the note for each task
+L61: ## When to run this
+
+FILE .agents/memory/mined-research-index.md [documentation, 34 lines]
+L6: # Mined Research Index
+L12: ## Output Files (docs/research/mined/)
+L30: ## Primary Corpus Sources
+
+FILE .agents/memory/mockup-proxy-pattern.md [documentation, 16 lines]
+L6: # Mockup sandbox proxy
+
+FILE .agents/memory/mockup-sandbox-predev.md [documentation, 16 lines]
+L6: ## Rule
+
+FILE .agents/memory/nav-pattern-audit.md [documentation, 37 lines]
+L6: # JAWN Admin Nav Pattern Audit
+L10: ## What is intentional — do not "fix" these
+L12: ### `platformOnly` + `platformOnlyReason` on PageEntry
+L17: ### `findPage()` runtime throw in `sectionUtilsAdmin.ts`
+L22: ## What was remediated
+L24: ### `requirePlatformMaster` → `requirePlatformAdmin`
+L29: ## Open improvement — ADR-051
+L31: ### Dual nav source-of-truth
+
+FILE .agents/memory/no-quicklink-demo-login.md [documentation, 21 lines]
+L6: # No Quick-Link Demo Login
+
+FILE .agents/memory/orchestrator-state.md [documentation, 32 lines]
+L6: # Orchestrator State File
+L12: ## Why it exists
+L18: ## Rule
+L22: ## What's in it
+L30: ## How to apply
+
+FILE .agents/memory/page-index-registration.md [documentation, 23 lines]
+L6: ## Rule
+L14: ## Row format
+
+FILE .agents/memory/persons-table-resolution.md [documentation, 23 lines]
+L6: # persons → household_members Resolution
+
+FILE .agents/memory/playwright-nixos-chromium.md [documentation, 63 lines]
+L6: ## The problem
+L10: ## Installing system Chromium (preferred)
+L14: ## The fix (playwright.config.ts)
+L42: ## Required launch args for containers
+L57: ## Background process constraint
+L61: ## How to apply
+
+FILE .agents/memory/port-5000-conflict.md [documentation, 18 lines]
+L6: ## Rule
+L9: ## How to apply
+L15: # Then restart_workflow "Start application"
+
+FILE .agents/memory/portal-page-naming-audit.md [documentation, 70 lines]
+L6: # Portal page naming audit — known confusion zones
+L14: ## What was read and confirmed
+L28: ## Known unknowns — resolved by ADR-053 (June 2026)
+L30: ### 1. PolicyReader / PolicyCodec identity — RESOLVED
+L33: ### 2. Landing variants — alive or dead? — RESOLVED
+L36: ### 3. BenefitsGuide vs. the cards — UNCHANGED
+L39: ### 4. Multi-benefit landing — RESOLVED
+L44: ## New findings from ADR-053 (June 2026)
+L46: ### 5. `radar` cluster — screener misnamed as "radar"
+L56: ### 6. `publicRoutes` — four concurrent meanings
+L59: ### 7. `platformRouter` — mixed-auth catch-all
+L64: ## What "the main landing screen card redesign" actually targets
+
+FILE .agents/memory/portal-schema-boundary.md [documentation, 37 lines]
+L6: # Portal/Schema Boundary Fix Pattern
+L8: ## The actual crash cause
+L11: ## Deeper esbuild dep-scan behavior (critical)
+L17: ## How to safely remove vite-tsconfig-paths
+L23: ## What NOT to do
+L27: ## ESLint ratchet
+L30: ## Key distinction
+
+FILE .agents/memory/portal-theatre-audit.md [documentation, 69 lines]
+L6: # Portal theatre audit
+L8: ## The core pattern
+L17: ## competitiveAnalysisData.ts — canonical example of the orphaning problem
+L31: ## Confirmed hardcoded-array pages (grepped 2026-06-05)
+L40: ## What a dedicated audit task should do
+L51: ## Pending architect directives (deferred from Task #9003 — 2026-06-06)
+L55: ### 1. PER chart field-mapping (ExecutiveOverviewReport.tsx ~line 2208–2330)
+L61: ### 2. Enforcement script hardening (scripts/check-admin-hardcoded-arrays.ts)
+L65: ### 3. Full acceptance sweep against this audit list
+
+FILE .agents/memory/post-merge-manifest-freshness.md [documentation, 29 lines]
+L6: # Post-merge manifest freshness requirement
+
+FILE .agents/memory/qc-ml-preflight-signals.md [documentation, 51 lines]
+L6: # QC/ML Pre-Flight Verification Signals
+L10: ## Per-task signals
+L21: ## Key regulatory facts for implementation agents
+
+FILE .agents/memory/qc-sidecar-canonical-migration.md [documentation, 28 lines]
+L6: # QC Sidecar Canonical Migration Pattern
+L8: ## The rule
+L13: ## Thin re-export pattern
+L21: ## featureEngineering.service.ts → .stub.ts
+L24: ## qcOutcomeLabeler test file (resolved)
+L27: ## Schema migration required
+
+FILE .agents/memory/qc-sidecar-evaluator-pattern.md [documentation, 17 lines]
+L6: # QC sidecar evaluator pattern
+L8: ## The rule
+
+FILE .agents/memory/qc-sidecar-two-dirs.md [documentation, 20 lines]
+L6: # QC sidecar — one active directory only
+L8: ## The rule
+
+FILE .agents/memory/radar-income-contract.md [documentation, 27 lines]
+L6: ## Rule
+
+FILE .agents/memory/radix-tabs-jsdom.md [documentation, 23 lines]
+L6: # Radix Tabs jsdom testing
+L8: ## Rules
+
+FILE .agents/memory/reorg-state.md [documentation, 52 lines]
+L6: # Repository reorganization state
+L8: ## What changed
+L26: ## Tracking document
+L29: ## Completion state (as of 2026-05-30)
+L36: ## Remaining named work
+L40: ## How to re-measure remaining files
+
+FILE .agents/memory/replit-runbutton-lock.md [documentation, 24 lines]
+L6: # Replit runButton platform lock
+L8: ## The rule
+L19: ## Origin of the problem in JAWN
+L23: ## Effect
+
+FILE .agents/memory/research-api-dsa-gate.md [documentation, 15 lines]
+L6: ## Rule
+
+FILE .agents/memory/rule-fragments-schema-drift.md [documentation, 13 lines]
+L6: # rule_fragments live DB schema drift
+L8: ## The rule
+
+FILE .agents/memory/screenshot-storage.md [documentation, 18 lines]
+L6: # Screenshot Storage Convention
+
+FILE .agents/memory/security-headers-replit.md [documentation, 41 lines]
+L6: ## Rule
+L9: ### The complete frame-ancestors list (all 4 causes required)
+
+FILE .agents/memory/shell-architecture.md [documentation, 26 lines]
+L6: # JAWN Shell Architecture (current)
+L10: ## Three shells
+L18: ## Role catalog single source of truth
+
+FILE .agents/memory/skill-read-retry.md [documentation, 15 lines]
+L5: # Skill read-tool retry rule
+
+FILE .agents/memory/state-adapter-env-vars.md [documentation, 19 lines]
+L6: # State Adapter REQUIRED_ENV_VARS Map
+L8: ## Rule
+L13: ## How to apply
+L18: ## SWICA adapters have their own REQUIRED_ENV_VARS map
+
+FILE .agents/memory/state-adapters-fields.md [documentation, 25 lines]
+L6: ## Correct shape
+L19: ## Common mistakes
+
+FILE .agents/memory/tenancy-partner-org-schema.md [documentation, 50 lines]
+L6: # Tenancy and Partner Org Schema State
+L10: ## What exists (mechanically confirmed from users/auth/schema/tenancy.schema.ts and platform.schema.ts)
+L12: ### `tenants` table
+L17: ### `jurisdiction_offices` table (tenancy.schema.ts line 30)
+L22: ### `dss_offices` table (tenancy.schema.ts line 147)
+L25: ### `partnerOrganizations` table (tenancy.schema.ts line 68)
+L30: ### `communityPartnerOrgs` table (platform.schema.ts ~line 912)
+L35: ### `organizationTypeEnum` (shared/schema/enums.ts line ~1121)
+L40: ## Design gap for multi-state CBOs
+L48: ## How to apply
+
+FILE .agents/memory/training-system-gaps.md [documentation, 24 lines]
+L6: # Training system integrity gaps
+L10: ## Gap 1 — RESOLVED
+L13: ## Gap 2 — riskScore_norm always 0 in churn prediction AND retraining
+L17: ## Gap 3 — z3-load workflow fails: k6 not installed
+L20: ## Gap 4 — z3FallbackUsed badge missing from Training Dashboard UI
+
+FILE .agents/memory/training-video-recording-pipeline.md [documentation, 46 lines]
+L6: # Training Video Recording Pipeline — Durable Rules
+L10: ## Rule 1 — `context.recordVideo` is the only valid recording API
+L26: ## Rule 2 — Get video path before `context.close()`
+L30: ## Rule 3 — Never hardcode the Nix store hash for Chromium
+L36: ## Rule 4 — Section 508 captions are required
+L40: ## Rule 5 — What NOT to implement until user signals readiness
+
+FILE .agents/memory/unified-logger-next-task.md [documentation, 45 lines]
+L6: # Unified Logger — State (June 2026 — COMPLETE)
+L10: ## What exists today
+L12: ### Main app — `api/shared/logger.service.ts` (@kernel/logger.service)
+L20: ### Sidecar — `qc-sidecar/src/kernel/logger.ts`
+L29: ### Portal — `portal/lib/logger.ts` (COMPLETE — Task #9144)
+L36: ## Sidecar vitest alias (important)
+L42: ## Remaining console.* references in portal/ (all legitimate)
+
+FILE .agents/memory/unit-test-db-mock-path.md [documentation, 46 lines]
+L6: # Unit test db mock path and research route DSA gate
+L8: ## db mock path
+L18: ## researchDsaGate ignores JAWN_DEMO_MODE
+L37: ## req.requestId in test servers
+
+FILE .agents/memory/vertical-slice-architecture.md [documentation, 20 lines]
+L6: # Vertical Slice Architecture (ADR-062)
+
+FILE .agents/memory/vi-mock-dynamic-import-cjs.md [documentation, 30 lines]
+L6: # vi.mock CJS dynamic import gap
+
+FILE .agents/memory/vite-tsconfig-paths-missing.md [documentation, 12 lines]
+L6: # vite-tsconfig-paths missing causes test runner startup failure
+
+FILE .agents/memory/vitest-global-mock-scope-leak.md [documentation, 30 lines]
+L6: ## Rule
+
+FILE .agents/memory/vitest-schema-mock-chain.md [documentation, 26 lines]
+L6: ## Rule
+
+FILE .agents/memory/vitest-services-exclusions.md [documentation, 16 lines]
+L6: # vitest.services.config.ts — excluded files
+
+FILE .agents/memory/wiring-map-suppression.md [documentation, 29 lines]
+L6: # Wiring-map suppression pattern
+L8: ## The rule
+L15: ## Regex pitfall — query strings
+L22: ## Key files
+L28: ## Unit test mirroring
+
+FILE .agents/memory/z3-worker-pool-injection.md [documentation, 24 lines]
+L6: # Z3 Worker Pool Injection Pattern
+L8: ## The rule
+L15: ## Health check dynamic import
+L20: ## Readiness route path
+L23: ## Boot sequence hook position
+
+FILE .agents/repo-sweep-marker.txt [documentation, 1 lines]
+L1: 2026-06-01T02:45:34Z
+
+FILE .agents/skills/agent-coordination/SKILL.md [documentation, 184 lines]
+L6: # Agent Coordination — Duplicate-Work Prevention
+L12: ## Step 1 — Check what's already been done
+L23: ## Step 2 — On task completion, call mark_task_complete
+L29: ## Step 3 — Update reference documentation
+L33: ### Change-type → required-document mapping
+L48: ## Step 4 — Pre-completion gate before calling mark_task_complete
+L62: ## CRITICAL: Never directly edit `.replit`
+L76: ## Canonical Rebase Procedure
+L94: ### Why --theirs for the 5 auto-generated files
+L98: ### NEVER commit the 5 auto-generated files from a task branch
+L110: ## Known Recurring Rebase Conflicts — Resolution Cheatsheet
+L112: ### `docs/reference/CHANGELOG.md` and `docs/reference/TESTING_CONTRACT.md`
+
+FILE .agents/skills/audit-website/SKILL.md [documentation, 461 lines]
+L6: # JAWN Web Audit Protocol
+L8: ## Purpose
+L21: ## Prerequisites
+L28: ## Exit Codes — Automated Audit Commands
+L38: ## 1. Portal Scope
+L40: ### 1.1 Page inventory
+L52: ### 1.2 Page distribution by role cluster
+L81: ### 1.3 Shell components
+L97: ## 2. Role Model
+L99: ### 2.1 Authoritative role type
+L112: ### 2.2 Role hierarchy
+L116: ### 2.3 Role gate enforcement
+
+FILE .agents/skills/mcp-codebase-search/SKILL.md [documentation, 348 lines]
+L6: # MCP Server for JAWN Agents
+L12: ## Prerequisites
+L22: ## `codebase-memory` (tree-sitter knowledge graph)
+L29: ## ⚠️  Critical: The warm-up requirement
+L41: ## `mcp:query` — the correct entry point for query tools
+L49: ### Exit codes
+L57: ### Copy-paste examples
+L60: # REQUIRED: every query tool needs "project":"home-runner-workspace" — never omit it
+L62: # Find functions matching "eligibility"
+L65: # Find the Z3 solver class
+L68: # Trace callers and callees of runDetermination
+L71: # Trace only callers
+
+FILE .agents/skills/screenshot-storage/SKILL.md [documentation, 158 lines]
+L6: # Screenshot & Media Asset Storage
+L8: ## Purpose
+L12: ## Prerequisites
+L18: ## Storage Root
+L28: ## File Naming Convention
+L48: ## Manifest
+L58: ### Entry Schema
+L75: ## How to Save
+L77: ### Via the `screenshot` tool
+L89: ### Via Playwright `runTest()` output
+L98: ### Then register in the manifest
+L102: ## Referencing Assets in Documents
+
+FILE .agents/sweep-marker [asset-or-data, ? lines]
+
+
+FILE .agents/sweep-marker.json [config, ? lines]
+
+
+FILE .agents/sweep-marker.txt [documentation, 1 lines]
+L1: 2026-06-02T23:37:14.000Z

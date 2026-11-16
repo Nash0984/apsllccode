@@ -1,0 +1,795 @@
+FILE migrations/0005_task97_rls_tenant_isolation/migration.sql [source, 140 lines]
+
+
+FILE migrations/0006_tenant_branding_pdf_colors/migration.sql [source, 9 lines]
+
+
+FILE migrations/20260517000000_task2229_hitl_approval_trigger/migration.sql [source, 64 lines]
+LIMIT L7: -- UUID in completed_by (confirming a human reviewer, not a placeholder).
+
+FILE migrations/20260517000000_task2229_hitl_approval_trigger/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260517110000_task2208_tenant_firewall/migration.sql [source, 71 lines]
+
+
+FILE migrations/20260517110000_task2208_tenant_firewall/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260517120000_task2327_churn_retraining_history/migration.sql [source, 25 lines]
+
+
+FILE migrations/20260517120000_task2327_churn_retraining_history/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260517120000_task2334_ml_analytics_tenant_firewall/migration.sql [source, 186 lines]
+
+
+FILE migrations/20260517120000_task2334_ml_analytics_tenant_firewall/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260517132716_squashed_baseline/migration.sql [source, 12007 lines]
+LIMIT L43: CREATE TYPE "determination_verification_path" AS ENUM('z3_verified', 'fallback_unverified', 'db_unavailable_unverified', 'qc_risk_blocked');--> statement-breakpoint
+LIMIT L7870: CREATE TABLE IF NOT EXISTS "ee_synthetic_abawd" (
+LIMIT L7898: CREATE TABLE IF NOT EXISTS "ee_synthetic_addresses" (
+LIMIT L7918: CREATE TABLE IF NOT EXISTS "ee_synthetic_case_closures" (
+
+FILE migrations/20260517132716_squashed_baseline/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260520000000_task3050_maryland_bills_state_code_default_us/migration.sql [source, 12 lines]
+
+
+FILE migrations/20260520000000_task3050_maryland_bills_state_code_default_us/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260520100000_task3221_document_schema_cleanup/migration.sql [source, 23 lines]
+
+
+FILE migrations/20260520100000_task3221_document_schema_cleanup/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260520110000_task3221_document_requirement_templates/migration.sql [source, 43 lines]
+
+
+FILE migrations/20260520110000_task3221_document_requirement_templates/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260520132716_squashed_3223_schema_cleanup/migration.sql [source, 740 lines]
+
+
+FILE migrations/20260520132716_squashed_3223_schema_cleanup/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260520200000_task3273_password_reset/migration.sql [source, 8 lines]
+
+
+FILE migrations/20260520200000_task3273_password_reset/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521000000_task3329_rename_document_category/migration.sql [source, 3 lines]
+
+
+FILE migrations/20260521000000_task3329_rename_document_category/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521100000_task3443_encrypt_vita_ssn_dob/migration.sql [source, 12 lines]
+
+
+FILE migrations/20260521100000_task3443_encrypt_vita_ssn_dob/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521200000_task3466_chip_income_limits/migration.sql [source, 23 lines]
+
+
+FILE migrations/20260521200000_task3466_chip_income_limits/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521210000_task3513_eligibility_domain_enum_values/migration.sql [source, 24 lines]
+
+
+FILE migrations/20260521210000_task3513_eligibility_domain_enum_values/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521220000_task3513_navigator_kpis_handoff_columns/migration.sql [source, 12 lines]
+
+
+FILE migrations/20260521220000_task3513_navigator_kpis_handoff_columns/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521230000_task3513_community_partner_orgs_tenant_id/migration.sql [source, 4 lines]
+
+
+FILE migrations/20260521230000_task3513_community_partner_orgs_tenant_id/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521240000_task3542_federal_tenant_state_config/migration.sql [source, 69 lines]
+
+
+FILE migrations/20260521240000_task3542_federal_tenant_state_config/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521250000_task3586_drop_policy_engine_tables/migration.sql [source, 7 lines]
+
+
+FILE migrations/20260521250000_task3586_drop_policy_engine_tables/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521250000_task3588_phl_program_jurisdiction_fix/migration.sql [source, 19 lines]
+
+
+FILE migrations/20260521250000_task3588_phl_program_jurisdiction_fix/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521260000_task3519_notice_content_config_fy2026/migration.sql [source, 18 lines]
+
+
+FILE migrations/20260521260000_task3519_notice_content_config_fy2026/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521260000_task3610_drop_policy_engine_quota/migration.sql [source, 7 lines]
+
+
+FILE migrations/20260521260000_task3610_drop_policy_engine_quota/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521270000_task3632_drop_orphaned_tables/migration.sql [source, 98 lines]
+LIMIT L37: -- Synthetic data tables (generated/seeded for internal test data, no Drizzle schema)
+LIMIT L38: DROP TABLE IF EXISTS ee_synthetic_addresses CASCADE;
+LIMIT L40: DROP TABLE IF EXISTS ee_synthetic_case_closures CASCADE;
+LIMIT L42: DROP TABLE IF EXISTS ee_synthetic_case_members CASCADE;
+
+FILE migrations/20260521270000_task3632_drop_orphaned_tables/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521280000_task3687_benefit_programs_jurisdiction_not_null/migration.sql [source, 31 lines]
+
+
+FILE migrations/20260521280000_task3687_benefit_programs_jurisdiction_not_null/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260521290000_task3706_federal_program_jurisdiction_fix/migration.sql [source, 40 lines]
+
+
+FILE migrations/20260521290000_task3706_federal_program_jurisdiction_fix/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522010000_task3813_benefit_programs_benefit_category/migration.sql [source, 56 lines]
+
+
+FILE migrations/20260522010000_task3813_benefit_programs_benefit_category/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522100000_task3794_add_chip_program_enum_values/migration.sql [source, 15 lines]
+
+
+FILE migrations/20260522100000_task3794_add_chip_program_enum_values/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522200000_task3832_phl_jurisdiction_check_constraint/migration.sql [source, 26 lines]
+
+
+FILE migrations/20260522200000_task3832_phl_jurisdiction_check_constraint/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522210000_task4298_snap_drift_outcome_checks/migration.sql [source, 36 lines]
+
+
+FILE migrations/20260522210000_task4298_snap_drift_outcome_checks/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522300000_task3842_generalize_jurisdiction_check_constraint/migration.sql [source, 55 lines]
+
+
+FILE migrations/20260522300000_task3842_generalize_jurisdiction_check_constraint/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522400000_task3873_add_va_chip_program_enum_value/migration.sql [source, 9 lines]
+
+
+FILE migrations/20260522400000_task3873_add_va_chip_program_enum_value/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522400000_task3886_dob_blind_indexes/migration.sql [source, 31 lines]
+
+
+FILE migrations/20260522400000_task3886_dob_blind_indexes/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522400000_task3893_monitoring_cost_snapshots/migration.sql [source, 13 lines]
+
+
+FILE migrations/20260522400000_task3893_monitoring_cost_snapshots/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522500000_task3887_drop_plaintext_pii/migration.sql [source, 17 lines]
+
+
+FILE migrations/20260522500000_task3887_drop_plaintext_pii/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522600000_task3958_not_null_encrypted_pii/migration.sql [source, 48 lines]
+LIMIT L17: -- to a clearly-identifiable placeholder before the constraint is added so that
+LIMIT L23: SET date_of_birth_encrypted = '{"ciphertext":"PLACEHOLDER_BACKFILL","iv":"PLACEHOLDER","authTag":"PLACEHOLDER","keyVersion":"placeholder"}'
+LIMIT L29: SET income_amount_encrypted = '{"ciphertext":"PLACEHOLDER_BACKFILL","iv":"PLACEHOLDER","authTag":"PLACEHOLDER","keyVersion":"placeholder"}'
+LIMIT L37: SET primary_date_of_birth_encrypted = '{"ciphertext":"PLACEHOLDER_BACKFILL","iv":"PLACEHOLDER","authTag":"PLACEHOLDER","keyVersion":"placeholder"}'
+
+FILE migrations/20260522600000_task3958_not_null_encrypted_pii/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522700000_task4013_composite_indexes/migration.sql [source, 41 lines]
+
+
+FILE migrations/20260522700000_task4013_composite_indexes/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522700000_task4017_audit_fti_archive_tables/migration.sql [source, 92 lines]
+
+
+FILE migrations/20260522700000_task4017_audit_fti_archive_tables/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522800000_task4031_vita_qr9_sod_fields/migration.sql [source, 28 lines]
+
+
+FILE migrations/20260522800000_task4031_vita_qr9_sod_fields/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522900000_task4085_policy_schema_consolidation/migration.sql [source, 202 lines]
+
+
+FILE migrations/20260522900000_task4085_policy_schema_consolidation/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522900000_task4117_job_runs_skip_reason/migration.sql [source, 12 lines]
+
+
+FILE migrations/20260522900000_task4117_job_runs_skip_reason/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522950000_task4129_vita_benefits_consent/migration.sql [source, 19 lines]
+
+
+FILE migrations/20260522950000_task4129_vita_benefits_consent/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522950000_task4172_medicaid_work_hours_tracking/migration.sql [source, 97 lines]
+
+
+FILE migrations/20260522950000_task4172_medicaid_work_hours_tracking/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522960000_task4268_churn_approval_gate/migration.sql [source, 17 lines]
+
+
+FILE migrations/20260522960000_task4268_churn_approval_gate/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522970000_task4395_prediction_history_updated_at/migration.sql [source, 7 lines]
+
+
+FILE migrations/20260522970000_task4395_prediction_history_updated_at/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260522980000_task4426_backfill_prediction_accuracy/migration.sql [source, 46 lines]
+
+
+FILE migrations/20260522980000_task4426_backfill_prediction_accuracy/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260523102832_task4537_pdf_colors/migration.sql [source, 6 lines]
+
+
+FILE migrations/20260523102832_task4537_pdf_colors/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260525000000_task4814_state_config_isactive_explicit/migration.sql [source, 18 lines]
+
+
+FILE migrations/20260525000000_task4814_state_config_isactive_explicit/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260525100000_task278_vita_household_pii_encryption/migration.sql [source, 65 lines]
+
+
+FILE migrations/20260525100000_task278_vita_household_pii_encryption/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260525100000_task288_policy_sources_manual_sections_drift/migration.sql [source, 297 lines]
+
+
+FILE migrations/20260525100000_task288_policy_sources_manual_sections_drift/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260525200000_task5086_user_program_scopes/migration.sql [source, 115 lines]
+
+
+FILE migrations/20260525200000_task5086_user_program_scopes/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260525210000_task5144_manual_section_revisions/migration.sql [source, 36 lines]
+
+
+FILE migrations/20260525210000_task5144_manual_section_revisions/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260525220000_task5232_blind_indexes_not_null/migration.sql [source, 76 lines]
+
+
+FILE migrations/20260525220000_task5232_blind_indexes_not_null/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260525230000_task5263_fdsh_consent_token/migration.sql [source, 34 lines]
+
+
+FILE migrations/20260525230000_task5263_fdsh_consent_token/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260526000000_task5378_model_performance_metrics/migration.sql [source, 36 lines]
+
+
+FILE migrations/20260526000000_task5378_model_performance_metrics/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260526100000_task5440_proactive_outreach_jurisdiction_flags/migration.sql [source, 44 lines]
+
+
+FILE migrations/20260526100000_task5440_proactive_outreach_jurisdiction_flags/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260526110000_task5440_schema_drift_index_fixes/migration.sql [source, 41 lines]
+
+
+FILE migrations/20260526110000_task5440_schema_drift_index_fixes/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260526120000_task5440_missing_tables_p0/migration.sql [source, 64 lines]
+
+
+FILE migrations/20260526120000_task5440_missing_tables_p0/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260526130000_task5440_plain_language_policy_catalog/migration.sql [source, 36 lines]
+
+
+FILE migrations/20260526130000_task5440_plain_language_policy_catalog/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260526140000_task5416_jurisdiction_onboard_approvals/migration.sql [source, 42 lines]
+
+
+FILE migrations/20260526140000_task5416_jurisdiction_onboard_approvals/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260526160453_task5472_unique_index_constraints/migration.sql [source, 1045 lines]
+LIMIT L353: DROP TABLE IF EXISTS "ee_synthetic_addresses";--> statement-breakpoint
+LIMIT L354: DROP TABLE IF EXISTS "ee_synthetic_case_closures";--> statement-breakpoint
+LIMIT L355: DROP TABLE IF EXISTS "ee_synthetic_case_members";--> statement-breakpoint
+LIMIT L356: DROP TABLE IF EXISTS "ee_synthetic_contacts";--> statement-breakpoint
+
+FILE migrations/20260526160453_task5472_unique_index_constraints/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260526200000_task4301_sidecar_tenant_isolation/migration.sql [source, 102 lines]
+
+
+FILE migrations/20260526200000_task4301_sidecar_tenant_isolation/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260526210723_task4791_aca_referral_exchange_fields/migration.sql [source, 40 lines]
+
+
+FILE migrations/20260526210723_task4791_aca_referral_exchange_fields/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260527000000_task5400_ee_clients_blind_indexes/migration.sql [source, 67 lines]
+
+
+FILE migrations/20260527000000_task5400_ee_clients_blind_indexes/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260527010000_task5531_qc_reviews_program_code/migration.sql [source, 19 lines]
+
+
+FILE migrations/20260527010000_task5531_qc_reviews_program_code/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260527020000_task5702_section8_income_schedule_fy2025/migration.sql [source, 271 lines]
+
+
+FILE migrations/20260527020000_task5702_section8_income_schedule_fy2025/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260527020000_task5703_pha_waiting_list/migration.sql [source, 35 lines]
+
+
+FILE migrations/20260527020000_task5703_pha_waiting_list/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260527030000_task5925_hsds_community_referrals/migration.sql [source, 75 lines]
+
+
+FILE migrations/20260527030000_task5925_hsds_community_referrals/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260527040000_task6039_predicate_value_not_null/migration.sql [source, 104 lines]
+LIMIT L24: --   • The audit insert uses ON CONFLICT DO NOTHING on a synthetic id built
+
+FILE migrations/20260527040000_task6039_predicate_value_not_null/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260527050000_task6208_partial_index_pending_embedding/migration.sql [source, 41 lines]
+
+
+FILE migrations/20260527050000_task6208_partial_index_pending_embedding/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260527060000_task6214_ontology_terms_partial_index_embedding/migration.sql [source, 41 lines]
+
+
+FILE migrations/20260527060000_task6214_ontology_terms_partial_index_embedding/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260527060000_task6220_partial_index_human_validated/migration.sql [source, 31 lines]
+
+
+FILE migrations/20260527060000_task6220_partial_index_human_validated/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260528000000_task6224_jurisdiction_enum_tx_fl_oh_il/migration.sql [source, 24 lines]
+
+
+FILE migrations/20260528000000_task6224_jurisdiction_enum_tx_fl_oh_il/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260528010000_task6325_jurisdiction_enum_ga_wa_co_nj_de_ma_nc_tn_az/migration.sql [source, 38 lines]
+
+
+FILE migrations/20260528010000_task6325_jurisdiction_enum_ga_wa_co_nj_de_ma_nc_tn_az/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260528020000_task6274_partial_index_pending_embedding_all_tables/migration.sql [source, 47 lines]
+
+
+FILE migrations/20260528020000_task6274_partial_index_pending_embedding_all_tables/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260528030000_task6279_provision_ontology_mappings_ontology_term_id_index/migration.sql [source, 19 lines]
+
+
+FILE migrations/20260528030000_task6279_provision_ontology_mappings_ontology_term_id_index/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260528040000_task6306_ontology_idx_program_jurisdiction/migration.sql [source, 24 lines]
+
+
+FILE migrations/20260528040000_task6306_ontology_idx_program_jurisdiction/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260529000000_task6636_formal_rules_z3_smt_cfr_oscal/migration.sql [source, 28 lines]
+
+
+FILE migrations/20260529000000_task6636_formal_rules_z3_smt_cfr_oscal/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260529000001_task6647_backfill_formal_rules_cfr_oscal/migration.sql [source, 706 lines]
+
+
+FILE migrations/20260529000001_task6647_backfill_formal_rules_cfr_oscal/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260529000002_task6689_policy_engine_key/migration.sql [source, 59 lines]
+
+
+FILE migrations/20260529000002_task6689_policy_engine_key/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260529000003_task6618_qc_income_entries_nature_code/migration.sql [source, 13 lines]
+
+
+FILE migrations/20260529000003_task6618_qc_income_entries_nature_code/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260530000000_task6870_ldss_agency_column_rename/migration.sql [source, 90 lines]
+
+
+FILE migrations/20260530000000_task6870_ldss_agency_column_rename/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260530000001_task6944_qc_facesheet_fr051826/migration.sql [source, 56 lines]
+
+
+FILE migrations/20260530000001_task6944_qc_facesheet_fr051826/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260530000002_task6968_jurisdictions_associated_agencies/migration.sql [source, 223 lines]
+
+
+FILE migrations/20260530000002_task6968_jurisdictions_associated_agencies/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260530000002_task6976_dsa_columns/migration.sql [source, 227 lines]
+LIMIT L13: --   signature_request_id     — FK placeholder for future e-signature integration
+LIMIT L114: 'External e-signature request ID placeholder for future DocuSign integration (Task #7010).';
+
+FILE migrations/20260530000002_task6976_dsa_columns/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260530000002_task6983_veteran_verifications/migration.sql [source, 40 lines]
+
+
+FILE migrations/20260530000002_task6983_veteran_verifications/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260530000002_task6984_lifeline_enum/migration.sql [source, 9 lines]
+
+
+FILE migrations/20260530000002_task6984_lifeline_enum/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260530000002_task6986_life_events_table/migration.sql [source, 39 lines]
+LIMIT L8: --   • Synthetic event generation via the external-data-sources API
+
+FILE migrations/20260530000002_task6986_life_events_table/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260530000002_task7001_api_keys_dsa_id/migration.sql [source, 11 lines]
+
+
+FILE migrations/20260530000002_task7001_api_keys_dsa_id/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260530000003_task6968_jurisdictions_administrative_layer/migration.sql [source, 97 lines]
+
+
+FILE migrations/20260530000003_task6968_jurisdictions_administrative_layer/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260530000004_task7041_widen_tanf_state_code/migration.sql [source, 15 lines]
+
+
+FILE migrations/20260530000004_task7041_widen_tanf_state_code/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260530000004_task7066_case_status_enum_values/migration.sql [source, 13 lines]
+
+
+FILE migrations/20260530000004_task7066_case_status_enum_values/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260531000001_task7248_drop_ssn_last_four/migration.sql [source, 18 lines]
+
+
+FILE migrations/20260531000001_task7248_drop_ssn_last_four/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260531000002_task7436_rls_extended_tenant_isolation/migration.sql [source, 205 lines]
+
+
+FILE migrations/20260531000002_task7436_rls_extended_tenant_isolation/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260531000002_task7446_ai_intake_sessions_tenant_id/migration.sql [source, 40 lines]
+
+
+FILE migrations/20260531000002_task7446_ai_intake_sessions_tenant_id/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260531000002_task7447_household_members_tenant_id/migration.sql [source, 63 lines]
+
+
+FILE migrations/20260531000002_task7447_household_members_tenant_id/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260531100000_task7481_rename_policy_engine_result/migration.sql [source, 9 lines]
+
+
+FILE migrations/20260531100000_task7481_rename_policy_engine_result/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260601000000_add_is_demo_account/migration.sql [source, 5 lines]
+
+
+FILE migrations/20260601000000_add_is_demo_account/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260602000001_task8081_prediction_history_unique_label_index/migration.sql [source, 40 lines]
+
+
+FILE migrations/20260602000001_task8081_prediction_history_unique_label_index/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260603000001_task6571_legal_holds/migration.sql [source, 32 lines]
+
+
+FILE migrations/20260603000001_task6571_legal_holds/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260603000001_task8227_add_partner_role/migration.sql [source, 3 lines]
+
+
+FILE migrations/20260603000001_task8227_add_partner_role/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260603000002_task8360_pgvector_formal_rules/APPLIED_VERIFICATION.md [documentation, 134 lines]
+L1: # Migration Application Verification — Task #8460
+L8: ## Step 1 — Column Type Verification (pre-migration check)
+L31: ## Step 2 — Migration Run (`npm run db:pgvector-migration`)
+L47: ## Step 3 — HNSW Index Creation (`npm run db:indexes`)
+L61: ## Step 4 — pg_indexes Verification
+L87: ## Step 5 — EXPLAIN Proof: HNSW Index Used by Query Planner
+L114: ## Step 6 — Row Counts
+L127: ## Status: COMPLETE ✓
+
+FILE migrations/20260603000002_task8360_pgvector_formal_rules/migration.sql [source, 72 lines]
+
+
+FILE migrations/20260603000002_task8360_pgvector_formal_rules/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260603000003_task8428_appointments_case_id/migration.sql [source, 62 lines]
+
+
+FILE migrations/20260603000003_task8428_appointments_case_id/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260604000001_task8434_z3_fallback_used/migration.sql [source, 17 lines]
+
+
+FILE migrations/20260604000001_task8434_z3_fallback_used/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260605000001_task8779_schema_overlay_annotations/migration.sql [source, 49 lines]
+LIMIT L42: ('supervisor_alerts',        'NIST SP 800-53 SI-4',     ARRAY[]::text[],                                                          'none', 'Operational incident alerts including DATABASE_UNAVAILABLE fa
+
+FILE migrations/20260605000001_task8779_schema_overlay_annotations/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260605000001_task8809_schema_hierarchy/migration.sql [source, 249 lines]
+
+
+FILE migrations/20260605000001_task8809_schema_hierarchy/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260605000002_task8783_notice_sections_deleted_at/migration.sql [source, 22 lines]
+
+
+FILE migrations/20260605000002_task8783_notice_sections_deleted_at/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260605000003_task8839_workflow_draft_publish/migration.sql [source, 41 lines]
+
+
+FILE migrations/20260605000003_task8839_workflow_draft_publish/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260605000004_task8855_program_jurisdiction_citations/migration.sql [source, 68 lines]
+
+
+FILE migrations/20260605000004_task8855_program_jurisdiction_citations/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260605000004_task8856_benefit_programs_display_config/migration.sql [source, 41 lines]
+
+
+FILE migrations/20260605000004_task8856_benefit_programs_display_config/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260605000005_task8835_tenant_branding_full/migration.sql [source, 70 lines]
+
+
+FILE migrations/20260605000005_task8835_tenant_branding_full/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260605000006_task8884_intake_sessions/migration.sql [source, 29 lines]
+
+
+FILE migrations/20260605000006_task8884_intake_sessions/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260605000007_task8903_rls_gap_closure/migration.sql [source, 152 lines]
+LIMIT L117: -- 42 CFR § 435.1200 consent + transfer records; fail-closed for unlinked rows.
+
+FILE migrations/20260605000007_task8903_rls_gap_closure/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260605000008_task8821_cross_enrollment_z3_proof_trail/migration.sql [source, 40 lines]
+
+
+FILE migrations/20260605000008_task8821_cross_enrollment_z3_proof_trail/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260605000008_task8841_notice_template_versions/migration.sql [source, 34 lines]
+
+
+FILE migrations/20260605000008_task8841_notice_template_versions/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260606000001_task8933_schema_remediation/migration.sql [source, 92 lines]
+
+
+FILE migrations/20260606000001_task8933_schema_remediation/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260606000001_task8943_notifications_doc_complete_program_idx/migration.sql [source, 25 lines]
+
+
+FILE migrations/20260606000001_task8943_notifications_doc_complete_program_idx/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260606000002_task8951_intake_sessions_tenant_id/migration.sql [source, 47 lines]
+
+
+FILE migrations/20260606000002_task8951_intake_sessions_tenant_id/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260606000100_task8955_drop_tenant_configs/migration.sql [source, 18 lines]
+
+
+FILE migrations/20260606000100_task8955_drop_tenant_configs/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260606000101_task8955_create_phantom_tables/migration.sql [source, 112 lines]
+
+
+FILE migrations/20260606000101_task8955_create_phantom_tables/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260606000200_task8955_restore_tenant_configs/migration.sql [source, 28 lines]
+
+
+FILE migrations/20260606000200_task8955_restore_tenant_configs/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260606000301_task8974_predictive_profiles_top_burden_attribution/migration.sql [source, 14 lines]
+
+
+FILE migrations/20260606000301_task8974_predictive_profiles_top_burden_attribution/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260606093000_task8975_sms_outreach/migration.sql [source, 37 lines]
+
+
+FILE migrations/20260606093000_task8975_sms_outreach/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260606093001_task8988_drop_state_config_tenant_unique/migration.sql [source, 9 lines]
+
+
+FILE migrations/20260606093001_task8988_drop_state_config_tenant_unique/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260607000001_task8954_intake_sessions_tenant_not_null/migration.sql [source, 88 lines]
+LIMIT L44: --    the NOT NULL constraint — this is intentional (fail-closed).
+
+FILE migrations/20260607000001_task8954_intake_sessions_tenant_not_null/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260607000001_task9121_coverage_gap_reports/migration.sql [source, 40 lines]
+
+
+FILE migrations/20260607000001_task9121_coverage_gap_reports/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260607120000_task9126_qc_eligibility_certifications/migration.sql [source, 11 lines]
+
+
+FILE migrations/20260607120000_task9126_qc_eligibility_certifications/snapshot.json [config, ? lines]
+
+
+FILE migrations/20260609000001_task9208_runbook_checklist/migration.sql [source, 41 lines]
+
+
+FILE migrations/20260610000001_task9238_drop_tenants_jurisdiction/migration.sql [source, 11 lines]
+
+
+FILE migrations/20260611000001_task9266_offices_state_tenant_id_fk/migration.sql [source, 34 lines]
+
+
+FILE migrations/20260611000001_task9268_platform_metrics_regenerations/migration.sql [source, 25 lines]
+
+
+FILE migrations/20260613000001_task9282_user_type_column/migration.sql [source, 26 lines]
+
+
+FILE migrations/20260614000001_task9360_add_formal_rules_missing_cols/migration.sql [source, 9 lines]

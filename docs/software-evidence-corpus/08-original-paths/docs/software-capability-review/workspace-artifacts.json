@@ -1,0 +1,34 @@
+{
+  "review_date": "2026-11-12",
+  "inventory_scope": "registered artifacts visible in this Replit workspace",
+  "account_wide": false,
+  "account_wide_access_status": "Native project-discovery skill found and read, but its documented findResources call failed because the function is not defined in this execution context; no listing obtained",
+  "account_wide_access_check_ref": "agent-project-discovery.json",
+  "content_coverage_status": "registered identities recorded; workspace artifact source files have not yet been reconciled into the file-level review ledger",
+  "artifacts": [
+    {
+      "artifact_id": "3B4_FFSkEVBkAeYMFRJ2e",
+      "kind": "api",
+      "title": "API Server",
+      "directory": "artifacts/api-server"
+    },
+    {
+      "artifact_id": "artifacts/applied-policy-systems",
+      "kind": "web",
+      "title": "Applied Policy Systems",
+      "directory": "artifacts/applied-policy-systems"
+    },
+    {
+      "artifact_id": "artifacts/personal-portfolio",
+      "kind": "web",
+      "title": "Graham O’Neill — Portfolio",
+      "directory": "artifacts/personal-portfolio"
+    },
+    {
+      "artifact_id": "XegfDyZt7HqfW2Bb8Ghoy",
+      "kind": "design",
+      "title": "Canvas",
+      "directory": "artifacts/mockup-sandbox"
+    }
+  ]
+}

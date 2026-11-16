@@ -1,0 +1,331 @@
+FILE artifacts/jawn-iee/source/users/auth/auth.initialAdmin.integration.test.ts [test, 797 lines]
+L21: type LocalCluster = {
+L40: function postgresBinary(name: string): string | undefined {
+L53: async function findAvailablePort(): Promise<number> {
+L69: function run(
+L81: async function startLocalCluster(): Promise<{
+L226: async function setupDatabase(): Promise<void> {
+L390: function validInput(suffix: string) {
+L400: async function requestInitialAdmin(
+L406: app.use(express.json());
+L407: app.use('/api/auth', authRouter);
+L428: async function requestInitialAdminStatus(): Promise<Response> {
+L431: app.use(express.json());
+L432: app.use('/api/auth', authRouter);
+LIMIT L3: import { after, mock, test } from 'node:test';
+LIMIT L89: 'PostgreSQL prerequisite unavailable: initdb and pg_ctl must be on PATH, or set JAWN_INITIAL_ADMIN_TEST_DATABASE_URL to a disposable PostgreSQL database.',
+LIMIT L245: mock.module('../../api/db', {
+LIMIT L284: mock.module('../../users/management/organization.service', {
+
+FILE artifacts/jawn-iee/source/users/auth/auth.initialAdmin.test.ts [test, 144 lines]
+L4: type StoredUser = {
+L20: function createTransaction() {
+L85: test('a non-empty central identity table closes first-administrator setup', async () => {
+L108: test('legacy first-user creation creates no product authority and hides its password', async () => {
+L125: test('concurrent first-administrator attempts allow exactly one identity', async () => {
+LIMIT L2: import { after, mock, test } from 'node:test';
+LIMIT L71: mock.module('../../api/db', {
+LIMIT L144: after(() => mock.restoreAll());
+
+FILE artifacts/jawn-iee/source/users/auth/auth.service.ts [source, 661 lines]
+L21: type User,
+L33: export interface AuthResult {
+L39: export interface RegisterInput {
+L48: export interface LoginInput {
+L53: class AuthService {
+L661: export const authService = new AuthService();
+
+FILE artifacts/jawn-iee/source/users/auth/identitySession.test.ts [test, 111 lines]
+L10: test('identity-only login projection never aliases the requester to applicant', () => {
+L24: test('identity-only session binding rejects tenant, context, and identity revocation', () => {
+L53: test('identity middleware rechecks active identity and non-revoked persisted context', () => {
+L63: test('staff-session response survives reload without exposing a role', () => {
+L81: test('identity-session middleware is limited to onboarding and MFA ceremonies', () => {
+
+FILE artifacts/jawn-iee/source/users/auth/identitySession.ts [source, 57 lines]
+L3: export function identityOnlyLoginProjection(
+L20: export function staffSessionProjection(input: {
+L36: export function isActiveIdentityOnlySessionBinding(input: {
+
+FILE artifacts/jawn-iee/source/users/auth/passwordSecurity.service.ts [source, 350 lines]
+L43: export const BCRYPT_COST_FACTOR = 12;
+L91: interface PasswordValidationResult {
+L98: export function validatePasswordStrength(
+L268: function needsRehash(hash: string): boolean {
+L286: class PasswordSecurityService {
+L350: export const passwordSecurityService = new PasswordSecurityService();
+
+FILE artifacts/jawn-iee/source/users/auth/schema/contextualHelp.schema.ts [source, 27 lines]
+L10: export const contextualHelp = pgTable(
+L26: export type ContextualHelp = typeof contextualHelp.$inferSelect;
+L27: export type InsertContextualHelp = typeof contextualHelp.$inferInsert;
+
+FILE artifacts/jawn-iee/source/users/auth/schema/jurisdictions.schema.ts [source, 85 lines]
+L11: export interface AssociatedAgency {
+L29: export type AdministrativeLayer =
+L38: export const jurisdictions = pgTable(
+L84: export type Jurisdiction = typeof jurisdictions.$inferSelect;
+L85: export type InsertJurisdiction = typeof jurisdictions.$inferInsert;
+
+FILE artifacts/jawn-iee/source/users/auth/schema/platform.schema.ts [source, 1845 lines]
+L25: export const userProfiles = pgTable(
+L50: export type UserProfile = typeof userProfiles.$inferSelect;
+L52: export type InsertUserProfile = typeof userProfiles.$inferInsert;
+L54: export const analyticsSnapshots = pgTable(
+L88: export type AnalyticsSnapshot = typeof analyticsSnapshots.$inferSelect;
+L90: export type InsertAnalyticsSnapshot = typeof analyticsSnapshots.$inferInsert;
+L92: export const versionCheckLogs = pgTable('version_check_logs', {
+L113: export type VersionCheckLog = typeof versionCheckLogs.$inferSelect;
+L115: export type InsertVersionCheckLog = typeof versionCheckLogs.$inferInsert;
+L117: export const monitoringMetrics = pgTable(
+L145: export type MonitoringMetric = typeof monitoringMetrics.$inferSelect;
+L147: export type InsertMonitoringMetric = typeof monitoringMetrics.$inferInsert;
+L149: export const monitoringCostSnapshots = pgTable(
+L168: export type MonitoringCostSnapshot =
+L171: export type InsertMonitoringCostSnapshot =
+L174: export const apiKeys = pgTable(
+L220: export const apiUsageLogs = pgTable(
+L249: export type ApiUsageLog = typeof apiUsageLogs.$inferSelect;
+L251: export type InsertApiUsageLog = typeof apiUsageLogs.$inferInsert;
+L253: export const webhooks = pgTable(
+L286: export type Webhook = typeof webhooks.$inferSelect;
+L288: export type InsertWebhook = typeof webhooks.$inferInsert;
+L290: export const insertWebhookSchema = createInsertSchema(webhooks);
+L292: export const jurisdictionConfigurations = pgTable(
+L324: export const countyMetrics = pgTable(
+L363: export type CountyMetric = typeof countyMetrics.$inferSelect;
+L365: export type InsertCountyMetric = typeof countyMetrics.$inferInsert;
+L367: export const jurisdictionProfiles = pgTable(
+L440: export type JurisdictionProfile = typeof jurisdictionProfiles.$inferSelect;
+L442: export type InsertJurisdictionProfile =
+L445: export const securityEvents = pgTable(
+L483: export type SecurityEvent = typeof securityEvents.$inferSelect;
+L485: export type InsertSecurityEvent = typeof securityEvents.$inferInsert;
+
+FILE artifacts/jawn-iee/source/users/auth/schema/programAgencyMappings.schema.ts [source, 59 lines]
+L25: export const programAgencyMappings = pgTable(
+L57: export type ProgramAgencyMapping = typeof programAgencyMappings.$inferSelect;
+L58: export type InsertProgramAgencyMapping =
+
+FILE artifacts/jawn-iee/source/users/auth/schema/tenancy.schema.ts [source, 448 lines]
+L23: export const tenants = pgTable('tenants', {
+L64: export const jurisdictionOffices = pgTable(
+L135: export const partnerOrganizations = pgTable(
+L173: export const tenantConfigurations = pgTable(
+L200: export const counties = pgTable(
+L219: export const dssOffices = pgTable(
+L240: export const applicationProgress = pgTable(
+L278: export const userProgramScopes = pgTable(
+L313: export type UserProgramScope = typeof userProgramScopes.$inferSelect;
+L314: export type InsertUserProgramScope = typeof userProgramScopes.$inferInsert;
+L329: export const tenantPartnerOrgContracts = pgTable(
+L363: export type TenantPartnerOrgContract =
+L365: export type InsertTenantPartnerOrgContract =
+L368: export type Tenant = typeof tenants.$inferSelect;
+L369: export type InsertTenant = typeof tenants.$inferInsert;
+L371: export type PartnerOrganization = typeof partnerOrganizations.$inferSelect;
+L372: export type InsertPartnerOrganization =
+L375: export type TenantConfiguration = typeof tenantConfigurations.$inferSelect;
+L376: export type InsertTenantConfiguration =
+L390: export const tenantConfigs = pgTable(
+L407: export type TenantConfig = typeof tenantConfigs.$inferSelect;
+L408: export type InsertTenantConfig = typeof tenantConfigs.$inferInsert;
+L430: export const tenantAiConfigs = pgTable(
+L447: export type TenantAiConfig = typeof tenantAiConfigs.$inferSelect;
+L448: export type InsertTenantAiConfig = typeof tenantAiConfigs.$inferInsert;
+LIMIT L33: * TODO: The DB column is still `text` type (migration created the enum but pre-existing
+
+FILE artifacts/jawn-iee/source/users/auth/schema/training.schema.ts [source, 201 lines]
+L20: export const trainingModules = pgTable(
+L62: export const lessonPlans = pgTable(
+L100: export const lessonVerifications = pgTable(
+L153: export const trainingCompletions = pgTable(
+L191: export type TrainingModule = typeof trainingModules.$inferSelect;
+L192: export type InsertTrainingModule = typeof trainingModules.$inferInsert;
+L194: export type LessonPlan = typeof lessonPlans.$inferSelect;
+L195: export type InsertLessonPlan = typeof lessonPlans.$inferInsert;
+L197: export type LessonVerification = typeof lessonVerifications.$inferSelect;
+L198: export type InsertLessonVerification = typeof lessonVerifications.$inferInsert;
+L200: export type TrainingCompletion = typeof trainingCompletions.$inferSelect;
+L201: export type InsertTrainingCompletion = typeof trainingCompletions.$inferInsert;
+
+FILE artifacts/jawn-iee/source/users/auth/schema/webauthn.schema.ts [source, 73 lines]
+L40: export const webauthnCredentials = pgTable(
+L68: export const insertWebAuthnCredentialSchema =
+L70: export const selectWebAuthnCredentialSchema =
+L72: export type WebAuthnCredential = typeof webauthnCredentials.$inferSelect;
+L73: export type InsertWebAuthnCredential = typeof webauthnCredentials.$inferInsert;
+
+FILE artifacts/jawn-iee/source/users/auth/webauthn.service.ts [source, 584 lines]
+L27: type RegistrationResponseJSON,
+L28: type AuthenticationResponseJSON,
+L52: function resolveRpId(): string {
+L74: function resolveOrigin(rpId: string): string {
+L105: function resolveAuthenticationOrigins(
+L150: export class WebAuthnChallengeExpiredError extends Error {
+L157: export class WebAuthnVerificationError extends Error {
+L164: export class WebAuthnCredentialLimitError extends Error {
+L180: export class WebAuthnReplayError extends Error {
+L193: export class WebAuthnChallengeError extends Error {
+L205: class WebAuthnService {
+L584: export const webAuthnService = new WebAuthnService();
+LIMIT L42: // Configuration — fail-closed outside local development
+
+FILE artifacts/jawn-iee/source/users/management/authorityAppointment.service.ts [source, 371 lines]
+L21: export type AuthorityAppointmentInput = {
+L39: type AppointmentRow = {
+L55: function isQcAppointment(
+L64: function digest(value: string): string {
+L68: export function canonicalEvidenceDigest(
+L85: export function activationTokenDigest(token: string): string {
+L89: class AuthorityAppointmentService {
+L371: export const authorityAppointmentService = new AuthorityAppointmentService();
+
+FILE artifacts/jawn-iee/source/users/management/gamification/badgeEvaluation.service.ts [source, 641 lines]
+L24: export interface BadgeAwardWithNavigatorName extends CommunityNavigatorBadgeAward {
+L28: class BadgeEvaluationService {
+L179: title: 'Professional Milestone Earned',
+L269: title: 'Professional Milestone Awarded',
+L402: type ProgressRule = {
+L641: export const badgeEvaluationService = new BadgeEvaluationService();
+
+FILE artifacts/jawn-iee/source/users/management/gamification/kpi.repository.ts [source, 285 lines]
+L41: export interface TeamKpiRow {
+L68: export interface TeamKpiFilter {
+L77: export async function getLatestNavigatorKpi(
+L95: export async function createNavigatorKpi(
+L114: export async function updateNavigatorKpi(
+L139: function currentPeriodStart(periodType: string): Date {
+L183: export async function getAllNavigatorKpis(
+L187: export async function getAllNavigatorKpis(
+L191: export async function getAllNavigatorKpis(
+
+FILE artifacts/jawn-iee/source/users/management/gamification/schema/gamification.schema.ts [source, 176 lines]
+L20: export const communityNavigatorKpis = pgTable(
+L68: export type CommunityNavigatorKpi = typeof communityNavigatorKpis.$inferSelect;
+L70: export type InsertCommunityNavigatorKpi =
+L80: export const communityNavigatorBadgeDefinitions = pgTable(
+L95: export type CommunityNavigatorBadgeDefinition =
+L97: export type InsertCommunityNavigatorBadgeDefinition =
+L106: export const communityNavigatorBadgeAwards = pgTable(
+L137: export type CommunityNavigatorBadgeAward =
+L139: export type InsertCommunityNavigatorBadgeAward =
+L150: export const outreachContacts = pgTable(
+L175: export type OutreachContact = typeof outreachContacts.$inferSelect;
+L176: export type InsertOutreachContact = typeof outreachContacts.$inferInsert;
+
+FILE artifacts/jawn-iee/source/users/management/ieeStaffAccessRequest.service.test.ts [test, 174 lines]
+L13: test('IEE staff requests expose only the owner-confirmed AAL2 role', () => {
+L21: test('staff assignment activation requires a verified passkey session', () => {
+L69: test('identity-only staff requests remain bound to their registration tenant', () => {
+L75: test('request activation rejects cross-user attempts and request replays', () => {
+L94: test('request list and activation queries are scoped by requester and tenant', () => {
+L109: test('requests cannot self-select applicant, authority, VITA, or QC roles', () => {
+L132: test('database role constraint matches the owner-confirmed request allowlist', () => {
+L151: test('staff requester context is product-scoped and grants no assignment', () => {
+
+FILE artifacts/jawn-iee/source/users/management/ieeStaffAccessRequest.service.ts [source, 727 lines]
+L6: type IeeUserAssignmentRole,
+L9: type DbTransaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+L11: export const IEE_REQUESTABLE_STAFF_ROLES = [
+L15: export type IeeRequestableStaffRole =
+L17: export type IeeStaffRequestStatus =
+L25: export function isIeeStaffRequestTenantMatch(
+L32: export function canActivateIeeStaffRequest(
+L40: export function isIeeRequestableStaffRole(
+L46: export function requiredAalForIeeStaffRequest(
+L56: export function isIeeStaffActivationAssuranceSufficient(
+L69: export interface SubmitIeeStaffAccessRequest {
+L80: class IeeStaffAccessRequestService {
+L727: export const ieeStaffAccessRequestService = new IeeStaffAccessRequestService();
+LIMIT L390: if (!tenant.rows.length) throw new Error('The request tenant is unavailable');
+LIMIT L531: if (!tenant.rows.length) throw new Error('The request tenant is unavailable');
+LIMIT L580: if (!identity.rows.length) throw new Error('The requester identity is unavailable');
+
+FILE artifacts/jawn-iee/source/users/management/ieeUserAssignment.service.ts [source, 259 lines]
+L7: type IeeUserAssignmentRole,
+L12: export interface CreateIeeUserAssignmentInput {
+L20: export interface IeeUserAssignmentRow {
+L36: class IeeUserAssignmentService {
+L259: export const ieeUserAssignmentService = new IeeUserAssignmentService();
+LIMIT L62: throw new Error('The assignment tenant is unavailable');
+LIMIT L75: throw new Error('The target identity is unavailable');
+LIMIT L86: throw new Error('The assignment tenant is unavailable');
+
+FILE artifacts/jawn-iee/source/users/management/navigationConfig.service.ts [source, 1466 lines]
+L14: interface NavItem {
+L26: interface NavCategory {
+L33: interface NavigationConfigResult {
+L1427: export function getNavigationForRole(
+L1460: export function getFullNavigationConfig(): NavigationConfigResult {
+
+FILE artifacts/jawn-iee/source/users/management/organization.service.ts [source, 133 lines]
+L9: export interface OrganizationContext {
+L19: export const organizationService = {
+
+FILE artifacts/jawn-iee/source/users/management/ptinRegistry.service.ts [source, 158 lines]
+L24: export const PTIN_FORMAT_REGEX = /^P\d{8}$/;
+L29: export interface PtinValidationResult {
+L44: export async function validatePtin(
+LIMIT L65: '[ptinRegistry] IRS_PTIN_API_KEY not configured — running in stub/pass-through mode',
+LIMIT L72: 'PTIN format is valid. Registry check skipped (IRS_PTIN_API_KEY not configured).',
+
+FILE artifacts/jawn-iee/source/users/management/tenant.repository.ts [source, 196 lines]
+L10: export type TenantWithStateCode = {
+L23: export async function getTenantWithStateCodeBySlug(
+L52: export async function getTenantWithStateCodeById(
+L74: export async function getTenant(id: string): Promise<Tenant | undefined> {
+L83: export async function getTenantBySlug(
+L94: export async function getTenantByDomain(
+L105: export async function getTenants(filters?: {
+L134: export async function createTenant(data: InsertTenant): Promise<Tenant> {
+L139: export async function updateTenant(
+L151: export async function deleteTenant(id: string): Promise<void> {
+L159: export async function getTenantBranding(
+L170: export async function createTenantBranding(
+L180: export async function updateTenantBranding(
+L192: export async function deleteTenantBranding(tenantId: string): Promise<void> {
+
+FILE artifacts/jawn-iee/source/users/management/tenant.service.ts [source, 340 lines]
+L15: export class TenantService {
+L340: export const tenantService = new TenantService();
+
+FILE artifacts/jawn-iee/source/users/management/tenantCounties.service.ts [source, 469 lines]
+L266: export interface CountyInfo {
+L273: class TenantCountiesService {
+L469: export const tenantCountiesService = new TenantCountiesService();
+
+FILE artifacts/jawn-iee/source/users/management/user.repository.ts [source, 35 lines]
+L6: export async function getUser(
+L17: export type UserUpdateData = {
+L27: export async function updateUser(
+
+FILE artifacts/jawn-iee/source/users/management/workforceIntelligence.service.ts [source, 1033 lines]
+L67: export type BurnoutBand = 'low' | 'medium' | 'high';
+L69: export interface WorkerMetric {
+L83: export interface EquitySegment {
+L93: export interface EquitySnapshotUnavailable {
+L100: export interface CaseSummary {
+L109: export interface TimeOnTaskBreakdown {
+L128: function computeBurnoutScore(
+L162: async function getOverrideCountsByWorker(
+L193: async function getDecisionCountsByWorker(
+L228: async function getAvgDaysToDecisionByWorker(
+L265: export async function getWorkerMetrics(
+L380: export async function getEquitySnapshot(
+L447: type RawRow = {
+L520: export async function checkAndFireEquityAlerts(
+L587: export async function reassignCase(
+L697: title: 'Case assigned to you',
+L713: title: 'Case removed from your queue',
+L727: export async function getCasesForWorker(
+L768: export async function logActivity(params: {
+L827: function buildBreakdown(
+L868: export async function getTimeOnTask(
+L891: export async function getAllTimeOnTask(
+L951: export async function getWorkerList(
+L1023: export const workforceIntelligenceService = {
+LIMIT L93: export interface EquitySnapshotUnavailable {
+LIMIT L94: status: 'unavailable';
+LIMIT L382: ): Promise<EquitySegment[] | EquitySnapshotUnavailable> {
+LIMIT L405: status: 'unavailable',

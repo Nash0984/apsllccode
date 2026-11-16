@@ -1,0 +1,36 @@
+{
+  "commit": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+  "catalogue_capabilities": 388,
+  "catalogue_groups": 41,
+  "declared_status_counts": {
+    "partial_runtime": 328,
+    "declared_only": 27,
+    "historical_only": 2,
+    "unassessed": 31
+  },
+  "rows_with_missing_evidence_paths": 2,
+  "missing_evidence": [
+    {
+      "id": "approved_test_and_replay_fixtures",
+      "paths": "artifacts/jawn-iee/source/engine/policy/publication"
+    },
+    {
+      "id": "controlled_policy_release_and_rollback",
+      "paths": "artifacts/jawn-iee/source/engine/policy/publication"
+    }
+  ],
+  "overlap_pairs": 126,
+  "byte_identical_pairs": 0,
+  "import_normalized_equal_pairs": 0,
+  "artifact_files": {
+    "jawn-architecture-review": 95,
+    "jawn-benefits-mobile": 58,
+    "jawn-benefits-portal": 1315,
+    "jawn-canvas": 90,
+    "jawn-iee": 2079,
+    "jawn-north-star": 114,
+    "jawn-policy-reference": 93,
+    "jawn-quality-control": 293,
+    "jawn-vita-efile-diy": 230
+  }
+}

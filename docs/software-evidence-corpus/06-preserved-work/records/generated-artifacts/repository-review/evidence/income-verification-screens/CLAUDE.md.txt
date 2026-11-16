@@ -1,0 +1,11 @@
+FILE CLAUDE.md [documentation, 86 lines]
+L1: # Income Verification Screens: what to remember
+L7: ## Purpose
+L14: ## Design defaults and why
+L29: ## Standards and the tech spec
+L36: ## Best practices this repo follows
+L46: ## Research map (`docs/research/`)
+L53: ## Where things are
+L58: ## Status against "still to build before a pilot"
+L77: ## Scope: what else is open
+L81: ## Working agreements

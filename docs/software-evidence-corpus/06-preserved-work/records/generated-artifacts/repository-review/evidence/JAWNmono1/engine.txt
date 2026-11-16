@@ -1,0 +1,1561 @@
+FILE engine/INDEX.md [documentation, 127 lines]
+L1: # `engine/` — Neuro-Symbolic Eligibility Engine
+L7: ## Subdirectories
+L18: ## `hybrid/`
+L22: ### Top-level `hybrid/` files
+L39: ### `hybrid/eligibilityEngine/`
+L53: ### `hybrid/hybridGateway/`
+L67: ### `hybrid/neuroSymbolicEngine/`
+L73: ## `z3/`
+L91: ### `z3/benefitCalculation/`
+L100: ### `z3/stateRules/`
+L104: ### `z3/` Program Rule Files
+L119: ## `neural/`
+
+FILE engine/hybrid/eligibilityDetermination.service.ts [source, 158 lines]
+L22: export type EligibilityDetermination = typeof eligibilityDeterminations.$inferSelect;
+L31: export interface RulesEngineResult {
+L45: export interface Z3VerificationResult {
+L57: export interface NeuroSymbolicTrace {
+L68: export type StatutoryCitations = string[];
+L70: class EligibilityDeterminationService {
+L101: type ProgramEnum =
+L158: export const eligibilityDeterminationService = new EligibilityDeterminationService();
+
+FILE engine/hybrid/eligibilityEngine.service.ts [source, 219 lines]
+L9: export interface DeterminationResult {
+L30: class EligibilityEngineService {
+L219: export const eligibilityEngineService = new EligibilityEngineService();
+LIMIT L154: logger.warn('[EligibilityEngine] Risk scorer failed — fail-closed per PP-010', {
+LIMIT L166: reason: 'risk_scorer_unavailable',
+LIMIT L197: logger.error('[EligibilityEngine] Determination failed — fail-closed', {
+
+FILE engine/hybrid/eligibilityEngine/autoEvaluate.service.ts [source, 436 lines]
+L102: export interface AutoEvaluateParams {
+L129: export function resolveProgramsForJurisdiction(
+L160: function resolveEngineStateCode(stateCode: string, programCode: string): string {
+L175: function buildHouseholdFacts(household: {
+L198: async function runAutoEvaluate(params: AutoEvaluateParams): Promise<void> {
+L426: export function triggerAutoEvaluate(params: AutoEvaluateParams): void {
+
+FILE engine/hybrid/eligibilityEngine/autoEvaluateMetrics.store.ts [source, 243 lines]
+L28: export interface AutoEvaluateRunRecord {
+L56: export function recordAutoEvaluateRun(record: Omit<AutoEvaluateRunRecord, 'seq'>): void {
+L70: export function getRecentRuns(limit = 100, sinceMs?: number): AutoEvaluateRunRecord[] {
+L85: export interface AutoEvaluateAggregates {
+L102: export function computeAggregates(
+L162: export const CAP_TIGHT_ALERT_THRESHOLD = Math.max(
+L171: export const CAP_TIGHT_WINDOW_HOURS = Math.max(
+L181: export const CAP_TIGHT_ALERT_COOLDOWN_HOURS = Math.max(
+L189: export interface CapTightAlertStatus {
+L211: export function getCapTightAlertStatus(): CapTightAlertStatus {
+L231: export function shouldFireAlert(): boolean {
+L241: export function markAlertFired(): void {
+
+FILE engine/hybrid/eligibilityEngine/derivedAssertions.ts [source, 426 lines]
+L27: export interface DerivedFact {
+L32: type DerivedFactFn = (facts: HouseholdFactsInput, stateCode: string) => DerivedFact[];
+L36: function register(programCode: string, stateCode: string, fn: DerivedFactFn): void {
+L40: function registerWildcard(programCode: string, fn: DerivedFactFn): void {
+L121: function ohepLiheapFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L144: export const PHL_CITY_PROGRAMS = new Set([
+L163: export const MD_JURISDICTION_PROGRAMS = new Set([
+L180: export const PA_JURISDICTION_PROGRAMS = new Set([
+L188: function phlCityProgramFacts(facts: HouseholdFactsInput, stateCode: string): DerivedFact[] {
+L288: function mdPaSnapFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L306: function mdPaTanfFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L324: function mdPaMedicaidFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L340: function mdPaChipFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L362: function stateIncomeFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L405: export function getDerivedFacts(
+
+FILE engine/hybrid/eligibilityEngine/facade.ts [source, 611 lines]
+L43: type RuleViolation = {
+L77: export interface DocumentAdequacyRequest {
+L107: export interface DocumentAdequacyResult {
+L142: function isWaveEnabled(wave: 1 | 2 | 3): boolean {
+L164: function buildDocumentAssertions(
+L245: class EligibilityEngineFacadeClass {
+L610: export const eligibilityEngineFacade = new EligibilityEngineFacadeClass();
+LIMIT L160: * Build synthetic CaseAssertion objects from extracted document facts.
+LIMIT L169: let syntheticId = 1;
+LIMIT L201: id: syntheticId++,
+LIMIT L210: id: syntheticId++,
+
+FILE engine/hybrid/eligibilityEngine/facadeRegistry.ts [source, 40 lines]
+L19: type FacadeEvaluateFn = (
+L30: export function registerFacadeEvaluate(fn: FacadeEvaluateFn): void {
+L38: export function getRegisteredFacadeEvaluate(): FacadeEvaluateFn | null {
+
+FILE engine/hybrid/eligibilityEngine/facadeTypes.ts [source, 62 lines]
+L17: export type EligibilityMode = 'adjudication' | 'preview';
+L19: export interface EligibilityRequest {
+L35: export interface PreviewResult {
+L40: export interface AdjudicationResult {
+L45: export interface CircuitTrippedResult {
+L56: export type FacadeResult = PreviewResult | AdjudicationResult | CircuitTrippedResult;
+L58: export interface FacadeEvaluateOptions {
+
+FILE engine/hybrid/eligibilityEngine/ievsConsistency.ts [source, 391 lines]
+L62: export interface IevsIncomeInputs {
+L88: export interface IevsConsistencyResult {
+L202: export async function assertIevsConsistency(params: {
+
+FILE engine/hybrid/explanationClauseParser.service.ts [source, 832 lines]
+L43: interface ParsedClause {
+L60: interface ExplanationParseResult {
+L103: function segmentIntoClausesBasic(text: string): string[] {
+L121: function detectClauseType(clause: string): ParsedClause['clauseType'] {
+L132: async function extractAssertionFromClause(
+L188: class ExplanationClauseParser {
+L832: export const explanationClauseParser = new ExplanationClauseParser();
+
+FILE engine/hybrid/glassBoxEnforcer.service.ts [source, 164 lines]
+L8: export const Z3ProofSchema = z.object({
+L21: export type Z3Proof = z.infer<typeof Z3ProofSchema>;
+L24: export class GlassBoxViolationError extends Error {
+L38: export function enforceGlassBox(gatewayResult: HybridVerificationResult): Z3Proof {
+L86: export const ComplianceEnforcedResponseSchema = z.object({
+L108: export type ComplianceEnforcedResponse = z.infer<typeof ComplianceEnforcedResponseSchema>;
+L110: export function buildVerifiedEligibilityResponse(
+
+FILE engine/hybrid/hybridGateway/auditTrail.ts [source, 54 lines]
+L7: export async function logAuditTrail(
+
+FILE engine/hybrid/hybridGateway/groundedResponse.ts [source, 468 lines]
+L9: export async function generateGroundedNudge(
+L83: export async function verifyRagResponse(
+L195: export async function validateConsistency(
+L388: export function validateNeuralSymbolicConsistency(
+L461: function extractSnippetAround(text: string, keyword: string, radius: number): string {
+
+FILE engine/hybrid/hybridGateway/index.ts [source, 4190 lines]
+L122: type AAErrorInput,
+L142: function deriveAaErrorsFromViolations(violations: Array<{ ruleId: string }>): AAErrorInput[] {
+L184: function assertIntegerCents(facts: object | null | undefined, context: string): void {
+L218: export function classifyGatewayError(
+L267: export function mapErrorCategoryToHttp(
+L307: class NeuroSymbolicHybridGateway {
+L4183: export const neuroSymbolicHybridGateway = new NeuroSymbolicHybridGateway();
+LIMIT L290: errorCode: 'DATABASE_UNAVAILABLE',
+LIMIT L327: * synthetic value reaches a legally-binding determination without supervisor
+LIMIT L432: // effect. This prevents synthetic values (e.g. getSnapMaxAllotment
+LIMIT L978: // synthetic/test payloads that were never associated with a document store.
+
+FILE engine/hybrid/hybridGateway/neuralLayer.ts [source, 90 lines]
+L4: export const GRADE_6_READING_LEVEL_PROMPT = `
+L16: export const QC_PLAIN_LANGUAGE_EXPLANATIONS: Record<
+L30: export async function simplifyToGrade6(
+L55: export function buildTechnicalExplanation(
+L69: export function buildRequiredActions(
+
+FILE engine/hybrid/hybridGateway/proactiveReEvaluation.ts [source, 246 lines]
+L28: export interface ProactiveReEvaluationParams {
+L36: export interface ProactiveReEvaluationResult {
+L56: export async function triggerProactiveReEvaluation(
+
+FILE engine/hybrid/hybridGateway/symbolicLayer.ts [source, 401 lines]
+L18: export async function runZ3IncomeVerification(
+L109: export async function buildRulesAsCodeContext(
+L163: export async function createTaxAssertions(
+L278: export async function buildTaxRulesContext(
+L317: export function mapStatusToDetermination(
+L334: export function mapTaxStatusToDetermination(
+L345: export async function getGatewayStats(
+
+FILE engine/hybrid/hybridGateway/types.ts [source, 503 lines]
+L7: export type OperationType =
+L22: export interface SymbolicVerificationResult {
+L36: export interface RuleViolation {
+L45: export interface RulesAsCodeContext {
+L60: export interface FormalRuleInfo {
+L68: export interface StatutorySourceInfo {
+L75: export interface OntologyTermInfo {
+L82: export interface HybridVerificationResult {
+L131: export interface AuditTrailEntry {
+L152: export interface ConsistencyViolation {
+L160: export interface HouseholdFactsInput {
+L422: export interface IncomeVerificationInput {
+L434: export interface ConsistencyCheckInput {
+L447: export interface TaxCreditFactsInput {
+L472: export interface TaxCreditVerificationResult {
+
+FILE engine/hybrid/multiProgramAdapterConformance.service.ts [source, 915 lines]
+L10: export type ProgramType = 'WIC' | 'CCDF' | 'SECTION_8' | 'EITC' | 'CTC';
+L12: export interface ProgramTestCase {
+L36: function dbCaseToTestCase(row: MultiProgramTestCase): ProgramTestCase {
+L64: export interface ProgramTestResult {
+L81: export interface MultiProgramTestSuiteResult {
+L105: function getAnnualFPL(hhSize: number): number {
+L122: description: 'Pregnant woman with toddler, income under 185% FPL',
+L135: description: 'Child over 5, income over 185% FPL',
+L148: description: 'Breastfeeding mother with infant and toddler',
+L160: description: 'MD pregnant woman, income under 185% FPL',
+L172: description: 'CA family with young children under 185% FPL',
+L186: description: 'Working parent with preschooler, low income',
+L199: description: 'Income exceeds 85% SMI for family of 4',
+L212: description: 'Parent in training with toddler',
+L225: description: 'MD working parent, income under state limit',
+L238: description: 'UT working family with young children',
+L249: description: 'Family at 30% AMI - extremely low income',
+L259: description: 'Income exceeds 50% AMI for household of 2',
+L270: description: 'Family with disabled member, very low income',
+L280: description: 'MD family below 50% AMI',
+L290: description: 'CA family below 50% AMI in high-cost area',
+L304: description: 'Single parent with 2 children, moderate earned income',
+L317: description: 'Single filer, no children, low earned income',
+L330: description: 'Married couple with 3 children',
+L342: description: 'Single parent, income exceeds EITC limit for 1 child',
+L354: description: 'MD head of household with 2 children',
+L368: description: 'Married couple with 2 qualifying children',
+L381: description: 'Single parent with 1 qualifying child',
+L393: description: 'Single parent, income exceeds phase-out',
+L406: description: 'Married couple with 3 children under 17',
+L418: description: 'Child over 17, not qualifying',
+L422: class MultiProgramAdapterConformanceService {
+L915: export const multiProgramAdapterConformanceService = new MultiProgramAdapterConformanceService();
+
+FILE engine/hybrid/neuroSymbolicEngine/INDEX.md [documentation, 41 lines]
+L1: # engine/hybrid/neuroSymbolicEngine/
+L5: ## Pipeline stages (defined in `types.ts`, orchestrated in `index.ts`)
+L18: ## Files
+L20: ### `index.ts`
+L24: ### `policySnapshot.service.ts`
+L28: ### `supportedJurisdictions.ts`
+L32: ### `types.ts`
+
+FILE engine/hybrid/neuroSymbolicEngine/index.ts [source, 1512 lines]
+L22: type StateEligibilityInput,
+L23: type StateEligibilityResult,
+L24: type SupportedProgram,
+L27: type StateEngineMethod = (input: StateEligibilityInput) => Promise<StateEligibilityResult>;
+L40: function toHouseholdFacts(input: HouseholdFactsInput, stateCode: string): HouseholdFacts {
+L146: function toStateEligibilityInput(
+L187: interface Stage6Result {
+L202: function validateHouseholdFacts(input: HouseholdFactsInput): {
+L214: async function calculateJurisdictionBenefit(
+L382: description: 'Standard deduction applied',
+L387: description: '20% earned income disregard',
+L392: description: 'Dependent care costs',
+L397: description: 'Excess shelter deduction',
+L402: description: 'Medical expense deduction (elderly/disabled)',
+L456: class NeuroSymbolicHybridEngine {
+L1508: export const neuroSymbolicEngine = new NeuroSymbolicHybridEngine();
+LIMIT L1177: let agreement: 'full' | 'partial' | 'none' | 'pe_unavailable' = 'pe_unavailable';
+LIMIT L1207: verified: agreement === 'full' || agreement === 'partial' || agreement === 'pe_unavailable',
+
+FILE engine/hybrid/neuroSymbolicEngine/normalizedIncomeContext.ts [source, 85 lines]
+L23: export interface NormalizedIncomeContext {
+L51: export function buildNormalizedIncomeContext(
+
+FILE engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts [source, 1685 lines]
+L25: description: 'Gross monthly income must not exceed 130% of Federal Poverty Level',
+L37: description: 'Net monthly income must not exceed 100% of Federal Poverty Level',
+L49: description: 'Countable resources must not exceed $3,000 ($4,500 if elderly/disabled member)',
+L61: description: 'Household members must be U.S. citizens or qualified non-citizens',
+L73: description: 'Able-bodied adults ages 18-64 must register for work unless exempt',
+L88: description: 'MAGI income must not exceed 138% FPL for expansion adults',
+L103: description: 'Federal 60-month lifetime limit on TANF benefits',
+L128: description: '50% overall work participation rate for all families',
+L143: description: 'Must be age 65+, blind, or disabled',
+L155: description: 'Federal Benefit Rate for individuals is $967/month (CY2025)',
+L167: description: 'Federal Benefit Rate for couples is $1,450/month (CY2025)',
+L179: description: 'Resource limit for individuals is $2,000',
+L190: description: 'Resource limit for couples is $3,000',
+L204: description: 'Income must not exceed 150% FPG or 60% state median income, whichever is greater',
+L216: description: 'Must have home energy cost responsibility',
+L228: description: 'SSI recipients are categorically eligible',
+L243: description: 'Income must not exceed 185% FPL',
+L255: description: 'Must be pregnant, breastfeeding, postpartum, infant, or child under 5',
+L267: description: 'Must be determined to be at nutritional risk by competent professional authority',
+L282: description: 'Household income must not exceed 50% of area median income (very low income)',
+L294: description: '75% of new admissions must be extremely low income (30% AMI)',
+L322: description: 'Must have earned income',
+L334: description: 'Investment income must not exceed $11,950 (TY2025)',
+L345: description: 'Maximum EITC credit with 0 qualifying children: $660 (TY2025)',
+L357: description: 'Income limit for 3+ qualifying children: $61,555 (TY2025)',
+L372: description: 'Maximum CTC credit is $2,200 per qualifying child (2025)',
+L384: description: 'Qualifying child must be under age 17 at end of tax year',
+L396: description: 'Child must have valid SSN for CTC (not ITIN)',
+L408: description: 'CTC begins phasing out at $200,000 AGI for single filers ($50 per $1,000)',
+L423: description: 'Family income must not exceed 85% of state median income',
+L435: description: 'Child must be under age 13 (under 19 if disabled)',
+L447: description: 'Parent must be working, in training, or in education',
+L459: description: 'Minimum 12-month eligibility period regardless of temporary changes',
+L471: description: 'Copayments may not exceed 7% of family income for families below 150% FPL',
+L502: description: 'Must own and occupy property for at least 10 consecutive years',
+LIMIT L1251: if (snapMsg.startsWith('DATABASE_UNAVAILABLE')) throw snapErr;
+
+FILE engine/hybrid/neuroSymbolicEngine/supportedJurisdictions.ts [source, 121 lines]
+L12: * parity-guard test (`tests/domain/jurisdictionSupportedParity.test.ts`)
+L35: export const SUPPORTED_JURISDICTIONS: readonly string[] = [
+LIMIT L11: * unit tests without extensive mocking.  Extracting the list here lets the
+
+FILE engine/hybrid/neuroSymbolicEngine/swicaCrossMatch.ts [source, 138 lines]
+L31: export async function performSwicaAbawdCrossMatch(params: {
+LIMIT L113: 'These records are synthetic placeholders and must NOT be treated as verified income evidence. ' +
+
+FILE engine/hybrid/neuroSymbolicEngine/types.ts [source, 365 lines]
+L3: export type PipelineStage =
+L13: export interface PipelineContext {
+L25: export interface StageResult {
+L33: export interface PipelineError {
+L40: export interface ResolveResult {
+L47: export interface ProgramDataBundle {
+L59: export interface ProgramRule {
+L72: export interface DeductionConfig {
+L79: export interface CategoricalEligibilityConfig {
+L86: export interface ProvenanceEntry {
+L93: export interface PolicySnapshot {
+L112: export interface Z3ExpressionEntry {
+L119: export interface PolicySnapshotRule {
+L137: export interface RegulatoryTextExcerpt {
+L144: export interface AssertionSet {
+L151: export interface CaseAssertion {
+L159: export interface VerificationResult {
+L172: export interface RuleViolation {
+L182: export interface ProofChainEntry {
+L190: export interface BenefitCalculation {
+L199: export interface BenefitComponent {
+L206: export interface CrossValidationResult {
+L216: export interface CrossValidationDiscrepancy {
+L225: export interface DueProcessTrace {
+L236: export interface DueProcessNotice {
+L247: export interface AppealRights {
+L257: export interface VerificationDocumentationTrail {
+L300: export interface EngineResult {
+L326: export interface EngineOptions {
+L346: export interface SwicaCrossMatchResult {
+LIMIT L211: agreement: 'full' | 'partial' | 'none' | 'pe_unavailable';
+
+FILE engine/hybrid/neuroSymbolicGateway.service.ts [source, 406 lines]
+L27: export type DocumentType =
+L47: export interface DocumentClassificationResult {
+L55: export type EligibilityRequest = NeuroSymbolicEligibilityRequest;
+L57: export interface NeuroSymbolicResult {
+L73: export interface NeuroSymbolicTrace {
+L101: class NeuroSymbolicGateway {
+L406: export const neuroSymbolicGateway = new NeuroSymbolicGateway();
+
+FILE engine/hybrid/normalizationRegistry.ts [source, 154 lines]
+L34: export const CURRENCY_TRANSLATION_MAP: Record<string, string> = {
+L87: function toDollarCents(value: unknown): number | null {
+L107: function normalizeNode(node: unknown): unknown {
+L150: export function normalizePayloadForZ3<T>(payload: T): T {
+LIMIT L87: function toDollarCents(value: unknown): number | null {
+LIMIT L120: const cents = toDollarCents(value);
+
+FILE engine/hybrid/programAdapterMap.service.ts [source, 28 lines]
+L11: export const PROGRAM_CODE_TO_ADAPTER: Record<string, string> = {
+
+FILE engine/hybrid/rosettaStone.service.ts [source, 285 lines]
+L225: export type MdmABox = Record<string, string>;
+L228: class RosettaStoneMapper {
+L284: export const rosettaStoneMapper = new RosettaStoneMapper();
+
+FILE engine/hybrid/rulesEngine.service.ts [source, 1598 lines]
+L45: type SNAPConfig,
+L46: type CategoricalRule,
+L52: type NonSNAPHouseholdFacts,
+L53: type NonSNAPRule,
+L61: export interface RulesEngineResult {
+L72: export interface PolicyCitation {
+L79: export interface SNAPEligibilityResult {
+L128: export interface HybridEligibilityResult {
+L141: export interface HouseholdFacts {
+L205: export interface HouseholdInput {
+L220: interface Rule {
+L232: description: 'Gross income must be at or below 130% FPL',
+L249: description: 'Countable resources must be within limits',
+L267: description: 'At least one member must meet citizenship requirements',
+L282: description: 'Household must have at least one member',
+L294: description: 'Children income must be at or below 318% FPL (Maryland)',
+L315: description: 'Adults income must be at or below 138% FPL',
+L337: description: 'Applicant must reside in the state',
+L371: description: 'Household must include a dependent child under 18',
+L381: description: 'Income must be below TANF payment standard',
+L417: description: 'Must be a Maryland resident',
+L430: description: 'Must be aged 65+, blind, or disabled',
+L440: description: 'Countable income must be below Federal Benefit Rate',
+L462: description: 'Resources must be at or below limit per 20 CFR § 416.1205',
+L488: description: 'Income must be below EITC threshold based on filing status and children',
+L507: description: 'Must have earned income from employment or self-employment',
+L521: class RulesEngine {
+L1421: description: 'Government-issued photo identification',
+L1427: description: 'Pay stubs, employer letter, or tax returns',
+L1433: description: 'Utility bill, lease agreement, or mortgage statement',
+L1439: description: 'SSN for all household members',
+L1458: description: 'Medical bills, prescriptions, or insurance statements',
+L1467: description: 'Childcare or dependent care receipts',
+L1598: export const rulesEngine = new RulesEngine();
+LIMIT L1047: `DATABASE_UNAVAILABLE: SNAP income limit DB lookup failed — manualReviewRequired. (7 CFR 273.9). ` +
+LIMIT L1087: `DATABASE_UNAVAILABLE: SNAP deduction params DB lookup failed — manualReviewRequired. (7 CFR 273.9(d)). ` +
+LIMIT L1120: `DATABASE_UNAVAILABLE: SNAP allotment DB lookup failed — manualReviewRequired. (7 CFR 273.10(e)). ` +
+LIMIT L1218: assetError.message.startsWith('DATABASE_UNAVAILABLE'))
+
+FILE engine/hybrid/unverifiedDeterminations.service.ts [source, 1050 lines]
+L23: export type FallbackReason =
+L46: type ValidProgram = (typeof VALID_PROGRAMS)[number];
+L48: function normalizeProgram(raw: string | undefined | null): ValidProgram {
+L53: export interface UnverifiedQueueItem {
+L110: function buildHitlReason(reason: FallbackReason, stubSources?: string[]): string {
+L127: type ActionableItem = {
+L135: class UnverifiedDeterminationsService {
+L1050: export const unverifiedDeterminationsService = new UnverifiedDeterminationsService();
+LIMIT L9: *  - 'fallback_unverified'       : Z3 optimizer unavailable; fallback calculation ran
+LIMIT L10: *  - 'db_unavailable_unverified' : DATABASE_UNAVAILABLE thrown during rules-table lookup
+LIMIT L25: | 'db_unavailable_unverified'
+LIMIT L85: 'db_unavailable_unverified',
+
+FILE engine/hybrid/violationTrace.service.ts [source, 904 lines]
+L17: export interface CounterfactualSuggestion {
+L25: export interface ViolationTraceResult {
+L42: interface ConflictingPredicate {
+L48: interface DueProcessNotice {
+L62: interface ContestRights {
+L71: interface StateContactInfo {
+L261: class ViolationTraceService {
+L904: export const violationTraceService = new ViolationTraceService();
+
+FILE engine/neural/INDEX.md [documentation, 68 lines]
+L1: # engine/neural/
+L5: ## Files
+L7: ### `documentVision.service.ts`
+L11: ### `documentProcessor.service.ts`
+L23: ### `taxDocumentExtraction.service.ts`
+L27: ## Submodule: `documentVision/`
+L31: ### `documentVision/index.ts`
+L35: ### `documentVision/extraction.ts`
+L39: ### `documentVision/processing.ts`
+L47: ### `documentVision/validation.ts`
+L58: ### `documentVision/types.ts`
+
+FILE engine/neural/documentProcessor.service.ts [source, 134 lines]
+L13: function svcLog(
+L21: export const documentProcessor = {
+
+FILE engine/neural/documentVision.service.ts [source, 29 lines]
+
+
+FILE engine/neural/documentVision/extraction.ts [source, 529 lines]
+L32: export const _geminiOcrPolicy = createResiliencePolicy(
+L145: export async function classifyAndExtractWithAI(
+L241: export function prepareForRulesEngine(
+L337: export async function calculateVerificationSatisfaction(
+L492: function mapToJurisdictionProgram(program: string, jurisdiction: string): string {
+L513: export function createPlaceholderResult(): ExtractedDocumentData {
+LIMIT L161: return createPlaceholderResult();
+LIMIT L193: return createPlaceholderResult();
+LIMIT L200: return createPlaceholderResult();
+LIMIT L513: export function createPlaceholderResult(): ExtractedDocumentData {
+
+FILE engine/neural/documentVision/index.ts [source, 568 lines]
+L58: export class DocumentVisionService {
+L568: export const documentVisionService = new DocumentVisionService();
+LIMIT L48: import { classifyAndExtractWithAI, createPlaceholderResult } from './extraction';
+LIMIT L251: this.svcLog('warn', 'classifyAndExtract: no API key, returning placeholder');
+LIMIT L252: return createPlaceholderResult();
+LIMIT L287: () => createPlaceholderResult(),
+
+FILE engine/neural/documentVision/processing.ts [source, 612 lines]
+L8: export function buildFieldValidations(
+L186: export function buildProofTypeVerifications(
+L330: export async function buildZ3VerificationDetails(
+L491: export function buildLegalCitations(
+L514: title: 'SNAP Income Calculation',
+L520: title: 'Income Verification Requirements',
+L527: title: 'Identity Verification',
+L535: title: 'Residence Verification',
+L542: title: 'Standard Utility Allowance',
+L550: title: 'Medical Expense Deduction',
+L558: title: 'Dependent Care Deduction',
+L572: title: 'Time Limit for ABAWDs',
+L580: title: 'SNAP Verification Requirements',
+L588: export function generateHumanReadableExplanation(
+
+FILE engine/neural/documentVision/types.ts [source, 154 lines]
+L1: interface FormalRuleMatch {
+L9: export type DocumentCategory =
+L25: export const ABAWD_EXEMPTION_TYPES = {
+L64: export type DocumentSubType =
+L109: export interface DocumentClassification {
+L120: export interface VerificationSatisfaction {
+L141: export interface ExtractedDocumentData {
+
+FILE engine/neural/documentVision/validation.ts [source, 517 lines]
+L12: export function validateCategory(category: string): DocumentCategory {
+L34: export function validateSubType(subType: string): DocumentSubType {
+L85: export function evaluateABAWDExemption(
+L250: export function evaluateVolunteerHours(
+L270: export function evaluateTrainingEnrollment(
+L299: export function evaluateZ3Assertion(
+L334: export function buildVerificationNotes(
+L426: export async function queryFormalRule(
+L465: export async function getABAWDWorkRequirementRule(
+L472: export async function getABAWDExemptionRule(
+L495: export async function getExemptionCitation(
+
+FILE engine/neural/taxDocumentExtraction.service.ts [source, 611 lines]
+L27: export interface W2Data {
+L42: export interface Form1099MISCData {
+L52: export interface Form1099NECData {
+L59: export interface TaxDocumentExtractionResult {
+L76: interface _FormTemplateCacheEntry {
+L91: export function _buildFormTemplateCorpus(documentType: string): string {
+L406: export function _buildPerRequestExtractionInstruction(
+L421: export async function getOrCreateFormTemplateCache(documentType: string): Promise<string | null> {
+L465: export const taxDocumentExtractionService = {
+LIMIT L419: * unavailable or fails (provider does not support it, or Gemini API error).
+
+FILE engine/policy/INDEX.md [documentation, 72 lines]
+L1: # engine/policy/
+L5: ## Subdirectories
+L7: ### `rules/`
+L11: ### `adapters/`
+L15: ### `rulesEngines/`
+L19: ### `zenRuleEngine/`
+L23: ### `clients/`
+L27: ### `dataScrapers/`
+L31: ### `research/`
+L35: ### `services/`
+L43: ### `ontologies/`
+L47: ### `schema/`
+
+FILE engine/policy/adapters/.gitkeep [asset-or-data, ? lines]
+
+
+FILE engine/policy/adapters/fnsStateOptionsParser.service.ts [source, 433 lines]
+L31: interface FnsStateOption {
+L50: interface MarylandOptionStatus {
+L62: export class FNSStateOptionsParser {
+L433: export const fnsStateOptionsParser = new FNSStateOptionsParser();
+
+FILE engine/policy/adapters/rulesEngineAdapter.service.ts [source, 1547 lines]
+L14: type TaxCreditsInput,
+L29: export interface HybridEligibilityPayload {
+L73: export interface HybridCalculationResult {
+L111: type RulesEngineAdapter = (
+L115: class RulesEngineAdapterService {
+L1139: description: 'Property Tax/Rent Rebate',
+L1144: description: 'Philadelphia Homestead Exemption ($100K reduction)',
+L1149: description: 'Longtime Owner Occupants Program',
+L1154: description: 'Senior Citizen Tax Freeze',
+L1164: description: 'PACE/PACENET Prescription Assistance (PA)',
+L1171: description: 'Philadelphia Water Revenue Assistance Program (WRAP)',
+L1177: description: 'Philadelphia Wage Tax Refund (low-income residents)',
+L1182: description: 'Philadelphia BIRT Small Business Exemption (first $100K gross receipts)',
+L1188: description: "Maryland Renters' Tax Credit",
+L1194: description: "Homeowners' Tax Credit",
+L1200: description: 'Baltimore Senior Tax Credit',
+L1205: description: 'VA Real Estate Tax Relief',
+L1356: description: 'PA SNAP',
+L1365: description: 'VA SNAP',
+L1374: description: 'UT SNAP',
+L1383: description: 'IN SNAP',
+L1392: description: 'MI Food Assistance Program',
+L1547: export const rulesEngineAdapter = new RulesEngineAdapterService();
+LIMIT L797: // Gateway unavailable - mark as unverified and use local calculation
+LIMIT L815: breakdown.push(`⚠️ Gateway unavailable - unverified calculation`);
+LIMIT L872: `TANF rules not configured for state: ${stateCode}. Supported states: ${Object.keys(programSpecs).join(', ')}`,
+LIMIT L955: breakdown.push('⚠️ Gateway unavailable - unverified calculation');
+
+FILE engine/policy/adapters/stateConfiguration.service.ts [source, 245 lines]
+L16: export class StateConfigurationService {
+L245: export const stateConfigurationService = new StateConfigurationService();
+
+FILE engine/policy/adapters/stateEligibilityAdapter.service.ts [source, 236 lines]
+L12: export interface IncomeThresholds {
+L20: export interface AssetThresholds {
+L28: export interface DeductionRules {
+L40: export interface TimeLimitRules {
+L50: export interface ResolvedAdapter {
+L62: class StateEligibilityAdapterService {
+L236: export const stateEligibilityAdapterService = new StateEligibilityAdapterService();
+
+FILE engine/policy/adapters/stateRulesConfig.service.ts [source, 161 lines]
+L27: export interface StateRulesConfig {
+L71: export async function getStateRulesConfig(stateCode: string): Promise<StateRulesConfig> {
+L97: async function loadFromDb(stateCode: string): Promise<StateRulesConfig> {
+LIMIT L13: * Fail-closed: any DB error returns federal baseline defaults — never open.
+
+FILE engine/policy/adapters/stateRulesEngines.service.ts [source, 13986 lines]
+L23: type AdditionalProgram,
+L37: type WicAdjunctProgram,
+L49: export type SupportedProgram =
+L68: export const SUPPORTED_PROGRAMS: SupportedProgram[] = [
+L187: export const SUPPORTED_JURISDICTIONS = [
+L327: export class JurisdictionNotConfiguredError extends Error {
+L337: export function isSupportedProgram(p: string): p is SupportedProgram {
+L361: export interface StateEligibilityInput {
+L463: export interface StateEligibilityResult {
+L518: async function getFPL(householdSize: number, year?: number): Promise<number> {
+L541: async function getMonthlyFPLPercent(
+L550: interface SNAPDataBundle {
+L578: async function loadSNAPAllotmentFromDB(
+L620: async function loadSNAPStandardDeductionFromDB(
+L715: async function loadSNAPAssetLimitFromDB(
+L757: async function loadSNAPDeductionCapFromDB(
+L817: async function loadTANFMaxBenefitFromDB(stateCode: string, householdSize: number): Promise<number> {
+L851: async function loadSNAPDataBundle(
+L912: export class UtahRulesEngine {
+L1061: title: 'SNAP Eligibility',
+L1062: description: 'Utah uses federal SNAP eligibility standards without BBCE expansion',
+L1191: title: 'Family Employment Program',
+L1192: description: 'Utah TANF with 36-month lifetime limit',
+L1260: title: 'Medicaid Eligibility',
+L1261: description: 'Utah Medicaid expansion implemented 2020',
+L1307: export class IndianaRulesEngine {
+L1420: title: 'Indiana SNAP',
+L1421: description: 'Indiana uses federal SNAP eligibility without BBCE',
+L1552: title: 'Indiana TANF',
+L1553: description: '24-month consecutive limit, 60-month lifetime',
+L1618: title: 'Indiana Medicaid',
+L1619: description: 'HIP 2.0 expansion program since 2015',
+L1693: title: 'IN EAP Income Test — 60% SMI',
+L1694: description: 'Indiana EAP gross income must not exceed 60% of CY2025 State Median Income',
+L1701: export class MichiganRulesEngine {
+LIMIT L108: * TANF (Family Assistance): benefit standards per NY state OTDA plan (DB-backed, ADR-010 fail-closed).
+LIMIT L210: // TANF (Family Assistance): benefit standards per NY state OTDA plan (DB-backed, ADR-010 fail-closed).
+LIMIT L330: `Jurisdiction '${stateCode}' is not configured${context ? ` (${context})` : ''}. ` +
+LIMIT L478: /** Stub data sources used when live integration sources are unavailable (e.g. city program APIs). */
+
+FILE engine/policy/benefit.repository.ts [source, 49 lines]
+L6: export async function getBenefitProgramByCode(code: string): Promise<BenefitProgram | null> {
+L15: export async function createBenefitProgram(data: InsertBenefitProgram): Promise<BenefitProgram> {
+L20: export async function getAllBenefitPrograms(): Promise<BenefitProgram[]> {
+L24: export async function getBenefitPrograms(): Promise<BenefitProgram[]> {
+L28: export async function getBenefitProgram(id: string | number): Promise<BenefitProgram | null> {
+L37: export async function getBenefitProgramsByJurisdiction(
+
+FILE engine/policy/clients/congressGovClient.service.ts [source, 629 lines]
+L71: export interface CongressBill {
+L96: export interface BillSearchResponse {
+L104: export interface BillDetailsResponse {
+L172: export interface BillAction {
+L188: export interface BillActionsResponse {
+L196: export interface BillCosponsor {
+L209: export interface BillCosponsorsResponse {
+L217: export interface BillCommittee {
+L229: export interface BillCommitteesResponse {
+L237: export interface BillSearchParams {
+L249: export class CongressGovClient {
+L629: export const congressGovClient = new CongressGovClient();
+LIMIT L263: 'Federal bill search features will be unavailable. Set DATA_GOV_API_KEY to enable.',
+LIMIT L291: throw new Error('Congress.gov API client is not configured — DATA_GOV_API_KEY is missing.');
+
+FILE engine/policy/clients/govInfoClient.service.ts [source, 355 lines]
+L17: interface GovInfoCollectionItem {
+L27: interface GovInfoCollectionResponse {
+L36: interface GovInfoPackageMetadata {
+L54: interface DownloadOptions {
+L60: export class GovInfoClient {
+L355: export const govInfoClient = new GovInfoClient();
+LIMIT L74: 'GovInfo sync features will be unavailable. Set DATA_GOV_API_KEY to enable.',
+LIMIT L101: throw new Error('GovInfo API client is not configured — DATA_GOV_API_KEY is missing.');
+
+FILE engine/policy/clients/govInfoVersionChecker.service.ts [source, 589 lines]
+L21: export interface VersionCheckResult {
+L33: export interface VersionCheckSummary {
+L40: export class GovInfoVersionChecker {
+L589: export const govInfoVersionChecker = new GovInfoVersionChecker();
+
+FILE engine/policy/clients/peParamClient.ts [source, 194 lines]
+L24: export interface PeParams {
+L34: export interface PeCrossCheckResult {
+L46: export interface PeHealthStatus {
+L52: function isSidecarEnabled(): boolean {
+L57: async function fetchWithTimeout(url: string, opts: RequestInit = {}): Promise<Response> {
+L71: export async function checkPeSidecarHealth(): Promise<PeHealthStatus> {
+L102: export async function getPeParams(
+L144: export async function crossCheckWithPe(
+L183: export async function listPeVariables(program: string): Promise<string[]> {
+LIMIT L9: * Falls back gracefully when the sidecar is unavailable.
+LIMIT L47: status: 'ok' | 'degraded' | 'unavailable';
+LIMIT L69: * Returns { status: 'unavailable' } without throwing when the sidecar is down.
+LIMIT L73: return { status: 'unavailable', error: 'JAWN_ENABLE_PE_SIDECAR not set' };
+
+FILE engine/policy/dataScrapers/ecfrBulkDownloader.service.ts [source, 596 lines]
+L24: interface ECFRDownloadResult {
+L31: interface ECFRSection {
+L38: class ECFRBulkDownloader {
+L148: title: '7',
+L183: title: '7',
+L228: type XmlN = Record<string, unknown>;
+L596: export const ecfrBulkDownloader = new ECFRBulkDownloader();
+
+FILE engine/policy/dataScrapers/irsDirectDownloader.service.ts [source, 360 lines]
+L10: interface IRSPublication {
+L25: export class IRSDirectDownloader {
+L36: description: 'Primary VITA reference guide for volunteer tax preparation (2025 tax year)',
+L54: description: 'Updates to VITA training materials after initial printing (Rev. 1-2025)',
+L63: description: 'Required ethics training for all VITA volunteers (Rev. 5-2025)',
+L71: description: 'Practice scenarios and certification test questions (2025 tax returns)',
+L360: export const irsDirectDownloader = new IRSDirectDownloader();
+
+FILE engine/policy/dataScrapers/marylandLegislatureScraper.service.ts [source, 16 lines]
+L11: type ScrapeResult,
+L16: export const marylandLegislatureScraper = getStateLegislatureScraper('MD');
+
+FILE engine/policy/dataScrapers/primarySourceMonitor.service.ts [source, 379 lines]
+L19: export interface ExtractedRule {
+L29: interface ManualSectionMetadata {
+L36: export interface MonitoringStatus {
+L49: export interface TransmittalDocument {
+L64: export interface ManualSection {
+L74: export class PrimarySourceMonitor {
+L379: export const primarySourceMonitor = new PrimarySourceMonitor();
+
+FILE engine/policy/dataScrapers/stateLegislatureRegistry.ts [source, 626 lines]
+L21: type JurisdictionId =
+L70: export interface LegislatureConfig {
+L91: export const STATE_LEGISLATURE_CONFIGS: Record<string, LegislatureConfig> = {
+L539: export function getLegislatureConfig(stateCode: string): LegislatureConfig | undefined {
+L543: export function getSupportedLegislatureStates(): string[] {
+L552: export function isLegislatureInSession(stateCode: string): boolean {
+L569: export async function isLegislatureInSessionDb(
+L612: export async function loadSessionWindowsFromDb(): Promise<Map<string, LegislatureSessionWindow>> {
+LIMIT L14: * unavailable, so the scraper remains functional in offline/test environments.
+LIMIT L598: // DB unavailable — fall through to hardcoded values
+LIMIT L623: // DB unavailable — callers will fall back to hardcoded sessionMonths
+
+FILE engine/policy/dataScrapers/stateLegislatureScraper.service.ts [source, 598 lines]
+L23: type LegislatureConfig,
+L26: export interface ScrapeResult {
+L36: interface BillListItem {
+L45: interface BillDetails {
+L81: export class StateLegislatureScraper {
+L591: export function getStateLegislatureScraper(stateCode: string): StateLegislatureScraper {
+
+FILE engine/policy/documentation/platformDocumentation.service.ts [source, 349 lines]
+L11: export interface DocumentationSection {
+L22: export interface PlatformDocumentationConfig {
+L34: export const PLATFORM_DOCUMENTATION: PlatformDocumentationConfig = {
+L68: title: 'Neural Layer — AI Reads & Explains',
+L75: title: 'Symbolic Layer — Z3 Proves It',
+L82: title: 'Grounded Response — Conversational + Deterministic',
+L107: title: 'Upload',
+L114: title: 'Segment',
+L121: title: 'Extract (Z3 Formalization)',
+L128: title: 'Human Approval',
+L147: title: 'Critical Compliance Feature',
+L152: title: 'Built-In Safeguards',
+L161: title: 'Access Control',
+L181: title: 'Gemini 2.5 Flash',
+L193: title: 'Z3 SMT Solver',
+L206: title: 'Rules-as-Code Layer',
+L225: title: 'Z3 Theorem Prover',
+L232: title: 'Rules as Code Movement',
+L239: title: 'Neuro-Symbolic AI',
+L257: description: 'Our formal rules are derived exclusively from authoritative sources:',
+L275: description: 'JAWN provides eligibility determination support for the following programs:',
+L300: description: 'JAWN adheres to the following compliance frameworks:',
+L336: export function getPlatformDocumentation(): PlatformDocumentationConfig {
+L343: export function getDocumentationSection(sectionKey: string): DocumentationSection | undefined {
+
+FILE engine/policy/dto/policyAndRules.dto.ts [source, 160 lines]
+L19: export const PolicySourceCreateInputSchema = z.object({
+L28: export type PolicySourceCreateInput = z.infer<typeof PolicySourceCreateInputSchema>;
+L30: export const PolicySourceUpdateInputSchema = z.object({
+L41: export type PolicySourceUpdateInput = z.infer<typeof PolicySourceUpdateInputSchema>;
+L43: export const PolicySyncStatusUpdateInputSchema = z.object({
+L52: export type PolicySyncStatusUpdateInput = z.infer<typeof PolicySyncStatusUpdateInputSchema>;
+L58: export const StatutorySourceUpdateInputSchema = z.object({
+L70: export type StatutorySourceUpdateInput = z.infer<typeof StatutorySourceUpdateInputSchema>;
+L76: export const MarylandBillUpdateInputSchema = z.object({
+L90: export type MarylandBillUpdateInput = z.infer<typeof MarylandBillUpdateInputSchema>;
+L96: export const StateEligibilityAdapterUpdateInputSchema = z.object({
+L107: export type StateEligibilityAdapterUpdateInput = z.infer<
+L115: export const StateConfigurationUpdateInputSchema = z.object({
+L127: export type StateConfigurationUpdateInput = z.infer<typeof StateConfigurationUpdateInputSchema>;
+L133: export const LegalOntologyTermUpdateInputSchema = z.object({
+L144: export type LegalOntologyTermUpdateInput = z.infer<typeof LegalOntologyTermUpdateInputSchema>;
+L150: export const PolicySourceStatusUpdateInputSchema = z.object({
+L160: export type PolicySourceStatusUpdateInput = z.infer<typeof PolicySourceStatusUpdateInputSchema>;
+
+FILE engine/policy/ontologies/.gitkeep [asset-or-data, ? lines]
+
+
+FILE engine/policy/ontologies/calFreshOntology.service.ts [source, 401 lines]
+L22: export interface CalFreshConcept {
+L315: export class CalFreshOntologyService {
+L401: export const calFreshOntologyService = new CalFreshOntologyService();
+
+FILE engine/policy/ontologies/legalOntology.service.ts [source, 696 lines]
+L34: export type OntologyDomain =
+L56: export type RelationshipType =
+L67: export interface CreateTermInput {
+L81: export interface CreateRelationshipInput {
+L90: export interface SimilarTerm {
+L97: class LegalOntologyService {
+L696: export const legalOntologyService = new LegalOntologyService();
+
+FILE engine/policy/ontologies/ontology/baseConcepts.ts [source, 387 lines]
+L3: export const BASE_FEDERAL_CONCEPTS: InsertOntologyConcept[] = [
+L146: export const SNAP_CONCEPTS: InsertOntologyConcept[] = [
+L213: export const MEDICAID_CONCEPTS: InsertOntologyConcept[] = [
+L248: export const TANF_CONCEPTS: InsertOntologyConcept[] = [
+L291: export const SSI_CONCEPTS: InsertOntologyConcept[] = [
+L336: export const LIHEAP_CONCEPTS: InsertOntologyConcept[] = [
+L380: export const ALL_BASE_CONCEPTS = [
+
+FILE engine/policy/ontologies/ontology/baseRules.ts [source, 1370 lines]
+L19: export const SNAP_FEDERAL_RULES: InsertOntologyRule[] = [
+L425: export const MEDICAID_FEDERAL_RULES: InsertOntologyRule[] = [
+L662: export const TANF_FEDERAL_RULES: InsertOntologyRule[] = [
+L884: export const SSI_FEDERAL_RULES: InsertOntologyRule[] = [
+L1090: export const LIHEAP_FEDERAL_RULES: InsertOntologyRule[] = [
+L1248: export const VITA_TAX_RULES: InsertOntologyRule[] = [
+L1363: export const ALL_FEDERAL_RULES = [
+
+FILE engine/policy/ontologies/ontology/index.ts [source, 39 lines]
+
+
+FILE engine/policy/ontologies/ontology/stateRules.ts [source, 6746 lines]
+L3: export const MD_SNAP_RULES: InsertOntologyRule[] = [
+L109: export const MD_MEDICAID_RULES: InsertOntologyRule[] = [
+L243: export const MD_TANF_RULES: InsertOntologyRule[] = [
+L312: export const UT_SNAP_RULES: InsertOntologyRule[] = [
+L507: export const UT_MEDICAID_RULES: InsertOntologyRule[] = [
+L637: export const IN_SNAP_RULES: InsertOntologyRule[] = [
+L826: export const IN_MEDICAID_RULES: InsertOntologyRule[] = [
+L956: export const MI_SNAP_RULES: InsertOntologyRule[] = [
+L1193: export const MI_MEDICAID_RULES: InsertOntologyRule[] = [
+L1320: export const UT_TANF_RULES: InsertOntologyRule[] = [
+L1405: export const IN_TANF_RULES: InsertOntologyRule[] = [
+L1490: export const MI_TANF_RULES: InsertOntologyRule[] = [
+L1574: export const MD_LIHEAP_RULES: InsertOntologyRule[] = [
+L1643: export const UT_LIHEAP_RULES: InsertOntologyRule[] = [
+L1661: export const IN_LIHEAP_RULES: InsertOntologyRule[] = [
+L1679: export const MI_LIHEAP_RULES: InsertOntologyRule[] = [
+L1702: export const PA_SNAP_RULES: InsertOntologyRule[] = [
+L1777: export const VA_SNAP_RULES: InsertOntologyRule[] = [
+L1852: export const CA_SNAP_RULES: InsertOntologyRule[] = [
+L1927: export const DC_SNAP_RULES: InsertOntologyRule[] = [
+L2002: export const PHL_SNAP_RULES: InsertOntologyRule[] = [
+L2052: export const PHL_CITY_PROGRAM_RULES: InsertOntologyRule[] = [
+L2201: export const NM_SNAP_RULES: InsertOntologyRule[] = [
+L2278: export const PA_MEDICAID_RULES: InsertOntologyRule[] = [
+L2392: export const PA_TANF_RULES: InsertOntologyRule[] = [
+L2478: export const PA_LIHEAP_RULES: InsertOntologyRule[] = [
+L2516: export const VA_MEDICAID_RULES: InsertOntologyRule[] = [
+L2613: export const VA_TANF_RULES: InsertOntologyRule[] = [
+L2682: export const VA_LIHEAP_RULES: InsertOntologyRule[] = [
+L2720: export const CA_MEDICAID_RULES: InsertOntologyRule[] = [
+L2834: export const CA_TANF_RULES: InsertOntologyRule[] = [
+L2903: export const CA_LIHEAP_RULES: InsertOntologyRule[] = [
+L2942: export const DC_MEDICAID_RULES: InsertOntologyRule[] = [
+L3040: export const DC_TANF_RULES: InsertOntologyRule[] = [
+L3108: export const DC_LIHEAP_RULES: InsertOntologyRule[] = [
+
+FILE engine/policy/ontologies/ontologyMatcher.service.ts [source, 641 lines]
+L7: type OntologyConcept,
+L8: type OntologyRule,
+L16: interface ConceptMatch {
+L22: interface RuleMatch {
+L28: class OntologyMatcherService {
+L614: export const ontologyMatcherService = new OntologyMatcherService();
+L616: export async function getVerifiedFormalRulesList() {
+L636: export async function getOntologyTermCount() {
+
+FILE engine/policy/ontologies/ontologySeeder.service.ts [source, 90 lines]
+L11: class OntologySeederService {
+L90: export const ontologySeederService = new OntologySeederService();
+
+FILE engine/policy/policy.repository.ts [source, 111 lines]
+L8: type PolicySource,
+L9: type InsertPolicySource,
+L10: type MarylandBill,
+L11: type InsertMarylandBill,
+L19: export async function getPolicySources(): Promise<PolicySource[]> {
+L23: export async function getPolicySourceById(id: number | string): Promise<PolicySource | null> {
+L32: export async function getPolicySourcesByJurisdiction(
+L38: export async function getPolicySourcesByProgram(programId: number): Promise<PolicySource[]> {
+L45: export async function createPolicySource(data: InsertPolicySource): Promise<PolicySource> {
+L50: export async function updatePolicySource(
+L62: export async function updatePolicySourceSyncStatus(
+L84: export async function getMarylandBillByNumber(
+L96: export async function createMarylandBill(data: InsertMarylandBill): Promise<MarylandBill> {
+L101: export async function updateMarylandBill(
+
+FILE engine/policy/policyAnalogYamlBuilder.ts [source, 1333 lines]
+L31: export interface AllotmentRow {
+L38: export interface IncomeLimitRow {
+L45: export interface DeductionRow {
+L54: export interface FplRow {
+L62: export interface MedicaidRow {
+L73: export interface TanfRow {
+L87: export function fmtDollars(cents: number): string {
+L95: export function fmtDate(d: Date | string): string {
+L101: function uniqueStrings(values: Array<string | null | undefined>): string[] {
+L106: function buildRefBlock(
+L133: function cfrToUrl(citation: string): string | null {
+L163: function buildHouseholdBreakdown(
+L195: function buildScalarValues(
+L212: export function buildSnapYaml(
+L371: export function buildFplYaml(rows: FplRow[], generatedAt: string): string {
+L457: export function buildMedicaidYaml(rows: MedicaidRow[], generatedAt: string): string {
+L531: export function buildTanfYaml(rows: TanfRow[], generatedAt: string): string {
+L685: function buildParamMetadata(opts: {
+L726: function buildTopLevelHouseholdBreakdown(
+L759: function buildTopLevelStateHouseholdBreakdown(
+L791: export function buildSnapMaxAllotmentYaml(rows: AllotmentRow[], generatedAt: string): string {
+L804: title: '7 U.S. Code § 2017 — Value of allotment',
+L808: title: '7 CFR Part 273 — Certification of eligible households',
+L826: export function buildSnapMinBenefitYaml(rows: AllotmentRow[], generatedAt: string): string {
+L838: title: '7 U.S. Code § 2017 — Value of allotment',
+L865: export function buildSnapGrossIncomeLimitYaml(rows: IncomeLimitRow[], generatedAt: string): string {
+L878: title: '7 CFR 273.9(a) — Gross income eligibility test',
+L896: export function buildSnapNetIncomeLimitYaml(rows: IncomeLimitRow[], generatedAt: string): string {
+L909: title: '7 CFR 273.9(b) — Net income eligibility test',
+L927: export function buildSnapDeductionYaml(
+L946: title: '7 CFR 273.9(d) — Income deductions',
+L980: export function buildSnapParamFiles(
+L1025: export function buildFpgAnnualYaml(rows: FplRow[], generatedAt: string): string {
+L1039: title: '42 U.S. Code § 9902 — Definitions (poverty line)',
+L1063: export function buildFpgMonthlyYaml(rows: FplRow[], generatedAt: string): string {
+
+FILE engine/policy/policyAuthoring.service.ts [source, 588 lines]
+L16: class MissingJurisdictionError extends Error {
+L29: export const policyAuthoringService = {
+
+FILE engine/policy/policyParams.service.ts [source, 512 lines]
+L37: export interface FederalIncomeBracket {
+L48: export interface FederalTaxBracketResult {
+L56: export interface StateTaxBracket {
+L67: export interface StateTaxBracketResult {
+L73: export interface LocalTaxRateResult {
+L98: export interface StateSnapOptions {
+L146: export function flushPolicyParamsCache(): void {
+L169: export async function getStateSnapOptions(stateCode: string): Promise<StateSnapOptions | null> {
+L223: function normaliseFederalFilingStatus(filingStatus: string): string {
+L241: export async function getFederalTaxBrackets(
+L307: export async function getFederalStandardDeduction(
+L358: export async function getStateTaxBrackets(
+L429: export function normaliseLocalityCode(raw: string): string {
+L454: export async function getLocalTaxRate(
+LIMIT L1: // @adr ADR-010 — policy params from DB only via PolicyParamsService; fail-closed on DB unavailability
+LIMIT L7: * or DB connectivity failure (fail-closed, ADR-010).
+LIMIT L11: *   • DB unreachable      → throws DATABASE_UNAVAILABLE   (ops alert; case to manual review)
+LIMIT L158: * DB-first, fail-closed (ADR-010, Task #5365):
+
+FILE engine/policy/policySearch.service.ts [source, 320 lines]
+L22: export interface FormalRuleResult {
+L37: export interface DocumentChunkResult {
+L49: export interface RuleFragmentResult {
+L69: export interface PolicySearchResult {
+L77: interface FormalRuleRow {
+L92: interface RuleFragmentRow {
+L123: export async function semanticPolicySearch(
+L177: async function searchFormalRules(
+L246: async function searchRuleFragments(
+
+FILE engine/policy/programParameter.service.ts [source, 126 lines]
+L27: export interface ProgramParameterResult {
+L51: export async function getProgramParameter(
+L115: export async function getProgramParameterCents(
+
+FILE engine/policy/regulationCache.service.ts [source, 261 lines]
+L47: class RegulationCache {
+L260: export const regulationCache = new RegulationCache();
+LIMIT L73: * TTL: 24 hours (FPL updates annually on Oct 1 — ADR-010 fail-closed).
+
+FILE engine/policy/research/calFreshTestCases.ts [source, 814 lines]
+L22: export interface ThesisTestCase {
+L52: export const CALFRESH_TEST_CASES: ThesisTestCase[] = [
+L749: export const THESIS_GROUND_TRUTH_RULES = [
+L753: description: 'Gross Income Limit',
+L760: description: 'County Residency',
+L767: description: 'Elderly or Disabled Eligibility',
+L775: description: 'Citizenship Status',
+L782: description: 'Resource Limits',
+L789: description: 'Student Eligibility',
+L795: export function getTestCasesByCategory(category: ThesisTestCase['category']): ThesisTestCase[] {
+L799: export function getTestCasesByOutcome(outcome: 'SAT' | 'UNSAT'): ThesisTestCase[] {
+L803: export function getTestCaseStats() {
+
+FILE engine/policy/research/dataProvenance.service.ts [source, 291 lines]
+L5: export type ProvenanceSource =
+L13: export interface ProvenanceEntry {
+L30: class DataProvenanceService {
+L291: export const dataProvenanceService = new DataProvenanceService();
+
+FILE engine/policy/research/readability.service.ts [source, 239 lines]
+L3: export interface ReadabilityMetrics {
+L28: function computeFernandezHuerta(
+L38: export class ReadabilityService {
+L239: export const readabilityService = new ReadabilityService();
+
+FILE engine/policy/research/researchPatternsIntegration.service.ts [source, 720 lines]
+L154: class ResearchPatternsIntegrationService {
+L720: export const researchPatternsIntegrationService = new ResearchPatternsIntegrationService();
+
+FILE engine/policy/research/thesisEvaluation.service.ts [source, 312 lines]
+L22: export interface VerificationResult {
+L30: export interface CategoryMetrics {
+L40: export interface ThesisEvaluationReport {
+L78: export class ThesisEvaluationService {
+L312: export const thesisEvaluationService = new ThesisEvaluationService();
+
+FILE engine/policy/rules/INDEX.md [documentation, 17 lines]
+L1: # Policy Rules — Index
+L14: ## Related files
+
+FILE engine/policy/rules/formalRules.service.ts [source, 185 lines]
+L13: class FormalRulesService {
+L185: export const formalRulesService = new FormalRulesService();
+
+FILE engine/policy/rules/provisionMappings.service.ts [source, 136 lines]
+L5: class ProvisionMappingsService {
+L136: export const provisionMappingsService = new ProvisionMappingsService();
+
+FILE engine/policy/rules/ruleChangeLog.service.ts [source, 26 lines]
+L13: export type RuleChangeLog = typeof ruleChangeLogs.$inferSelect;
+L15: class RuleChangeLogService {
+L26: export const ruleChangeLogService = new RuleChangeLogService();
+
+FILE engine/policy/rules/snapQualityControlRules.service.ts [source, 316 lines]
+L32: export type FNS310ErrorCode =
+L59: export interface FNS310RiskFlag {
+L111: export function detectFNS310RiskFlags(caseData: CaseRiskData): FNS310RiskFlag[] {
+L279: export function calculateComprehensiveRisk(
+
+FILE engine/policy/rulesEngines/ccdfRulesEngine.service.ts [source, 370 lines]
+L25: export type CcdfProviderType =
+L31: export type CcdfActivityType =
+L37: export type CcdfPriority = 'tanf_categorical' | 'special_needs' | 'infant_toddler' | 'standard';
+L39: export interface CcdfEligibilityInput {
+L59: export interface CcdfEligibilityResult {
+L87: export const PROVIDER_RATE_MULTIPLIERS: Record<CcdfProviderType, number> = {
+L114: export function resolveApprovedActivity(input: {
+L143: export function resolvePriority(input: {
+L164: function hasEligibleChild(input: {
+L188: export function evaluateCcdfEligibility(input: CcdfEligibilityInput): CcdfEligibilityResult {
+
+FILE engine/policy/schema/coverageGapReports.schema.ts [source, 86 lines]
+L31: export const coverageGapReports = pgTable(
+L82: export const insertCoverageGapReportSchema = createInsertSchema(coverageGapReports);
+L83: export const selectCoverageGapReportSchema = createSelectSchema(coverageGapReports);
+L85: export type CoverageGapReport = typeof coverageGapReports.$inferSelect;
+L86: export type NewCoverageGapReport = typeof coverageGapReports.$inferInsert;
+
+FILE engine/policy/schema/legislatureSessionWindows.schema.ts [source, 32 lines]
+L14: export const legislatureSessionWindows = pgTable('legislature_session_windows', {
+L28: export const insertLegislatureSessionWindowSchema = createInsertSchema(legislatureSessionWindows);
+L29: export const selectLegislatureSessionWindowSchema = createSelectSchema(legislatureSessionWindows);
+L31: export type LegislatureSessionWindow = typeof legislatureSessionWindows.$inferSelect;
+L32: export type InsertLegislatureSessionWindow = typeof legislatureSessionWindows.$inferInsert;
+
+FILE engine/policy/schema/policy.schema.ts [source, 1866 lines]
+L36: export const ruleVersions = pgTable('rule_versions', {
+L56: export const ontologyConcepts = pgTable(
+L99: export const ontologyRules = pgTable(
+L139: export const caseAssertions = pgTable(
+L183: export const policySources = pgTable(
+L235: export const marylandBills = pgTable(
+L268: export type StateLegislativeBill = typeof marylandBills.$inferSelect;
+L269: export type InsertStateLegislativeBill = typeof marylandBills.$inferInsert;
+L271: export type RuleVersion = typeof ruleVersions.$inferSelect;
+L273: export type InsertRuleVersion = typeof ruleVersions.$inferInsert;
+L275: export type OntologyConcept = typeof ontologyConcepts.$inferSelect;
+L277: export type InsertOntologyConcept = typeof ontologyConcepts.$inferInsert;
+L279: export type OntologyRule = typeof ontologyRules.$inferSelect;
+L281: export type InsertOntologyRule = typeof ontologyRules.$inferInsert;
+L283: export type CaseAssertion = typeof caseAssertions.$inferSelect;
+L285: export type InsertCaseAssertion = typeof caseAssertions.$inferInsert;
+L287: export type PolicySource = typeof policySources.$inferSelect;
+L289: export type InsertPolicySource = typeof policySources.$inferInsert;
+L291: export type MarylandBill = typeof marylandBills.$inferSelect;
+L293: export type InsertMarylandBill = typeof marylandBills.$inferInsert;
+L295: export const insertOntologyConceptSchema = createInsertSchema(ontologyConcepts);
+L297: export const selectOntologyConceptSchema = createSelectSchema(ontologyConcepts);
+L299: export const insertOntologyRuleSchema = createInsertSchema(ontologyRules);
+L301: export const selectOntologyRuleSchema = createSelectSchema(ontologyRules);
+L312: export const formalRules = pgTable(
+L379: export const ruleFragments = pgTable(
+L434: export const solverRuns = pgTable(
+L485: export const ontologyTerms = pgTable(
+L531: export const ontologyRelationships = pgTable(
+L567: export const statutorySources = pgTable(
+L601: export const violationTraces = pgTable(
+L645: export type FormalRule = typeof formalRules.$inferSelect;
+L647: export type InsertFormalRule = typeof formalRules.$inferInsert;
+L649: export type RuleFragment = typeof ruleFragments.$inferSelect;
+L651: export type InsertRuleFragment = typeof ruleFragments.$inferInsert;
+
+FILE engine/policy/schema/rules.schema.ts [source, 22 lines]
+
+
+FILE engine/policy/schema/stateWaiver.schema.ts [source, 77 lines]
+L28: export const stateWaivers = pgTable(
+L76: export type StateWaiver = typeof stateWaivers.$inferSelect;
+L77: export type NewStateWaiver = typeof stateWaivers.$inferInsert;
+
+FILE engine/policy/schema/z3SkipEvents.schema.ts [source, 57 lines]
+L17: export const z3RuleSkipEvents = pgTable(
+L53: export type Z3RuleSkipEvent = typeof z3RuleSkipEvents.$inferSelect;
+L54: export type InsertZ3RuleSkipEvent = typeof z3RuleSkipEvents.$inferInsert;
+L56: export const insertZ3RuleSkipEventSchema = createInsertSchema(z3RuleSkipEvents);
+L57: export const selectZ3RuleSkipEventSchema = createSelectSchema(z3RuleSkipEvents);
+
+FILE engine/policy/services/policySourceHealthCheck.service.ts [source, 400 lines]
+L53: export interface HealthCheckResult {
+L66: export interface HealthCheckSummary {
+L80: async function pingUrl(
+L143: async function pBatch<T, R>(
+L161: function resolveThresholds(): { healthyRecheckIntervalDays: number; maxBackoffHours: number } {
+L179: function shouldSkipSource(
+L234: export async function runPolicySourceHealthCheck(): Promise<HealthCheckSummary> {
+L392: export async function getPolicySourceHealthStatus(): Promise<
+
+FILE engine/policy/services/sectionStalenessCheck.service.ts [source, 562 lines]
+L62: export type SourceTier =
+L74: export interface StalenessCheckInfo {
+L83: export interface SectionStalenessResult {
+L99: export interface SectionStalenessCheckSummary {
+L113: export function detectSourceTier(sourceUrl: string): SourceTier {
+L136: export function sourceTierLabel(tier: SourceTier): string {
+L165: interface EcfrVersionEntry {
+L177: function parseEcfrPath(
+L200: async function fetchEcfrVersionDate(title: string, part: string): Promise<Date | null> {
+L272: async function fetchHttpLastModified(rawUrl: string): Promise<Date | null> {
+L319: async function resolveLastAmended(
+L343: async function pBatch<T, R>(
+L361: export async function runSectionStalenessCheck(): Promise<SectionStalenessCheckSummary> {
+L552: async function _getSectionStalenessInfo(sectionNumber: string): Promise<StalenessCheckInfo | null> {
+LIMIT L78: checkMethod: 'ecfr_api' | 'http_header' | 'unavailable';
+LIMIT L93: checkMethod: 'ecfr_api' | 'http_header' | 'unavailable';
+LIMIT L198: * Returns null if the API is unavailable or the response is unparseable.
+LIMIT L322: ): Promise<{ date: Date | null; method: 'ecfr_api' | 'http_header' | 'unavailable' }> {
+
+FILE engine/policy/stateWaiver.service.ts [source, 226 lines]
+L34: export interface WaiverEligibilityResult {
+L79: export async function getActiveWaiverForState(
+L133: export function applyWaiverToMAGIResult(
+L200: export async function evaluateWithStateWaiver(
+LIMIT L16: *   - `getActiveWaiverForState()` is fail-closed: it throws on DB error.
+LIMIT L73: * FAIL-CLOSED: throws on DB error — callers must handle or surface the error.
+
+FILE engine/policy/taxScreenerParams.service.ts [source, 246 lines]
+L49: export interface TaxScreenerParams {
+L95: function buildSpecFplBySize(): Record<number, number> {
+L108: async function fetchFplFromDb(): Promise<Record<number, number>> {
+L152: export async function getTaxScreenerParams(stateCode: string = 'US'): Promise<TaxScreenerParams> {
+L239: export function resolveFpl(params: TaxScreenerParams, householdSize: number): number {
+
+FILE engine/policy/zenEngine.service.ts [source, 106 lines]
+L22: interface JdmNode {
+L28: interface JdmContent {
+L34: export interface JdmEvaluationResult {
+L39: export interface JdmValidationResult {
+L46: function getEngine(): ZenEngine {
+L53: export const zenEngineService = {
+
+FILE engine/policy/zenRuleEngine/snapIncomeRule.decision-table.json [config, ? lines]
+
+
+FILE engine/policy/zenRuleEngine/zenSnapRule.service.ts [source, 194 lines]
+L50: function arithmeticFallback(householdSize: number): { gross130: number; net100: number } {
+L58: export interface ZenSnapInput {
+L64: export interface ZenSnapGrossResult {
+L71: export interface ZenSnapNetResult {
+L78: export interface ZenSnapResult {
+L92: async function getZenEngine(): Promise<{ createJsEngine: (content: Buffer) => unknown }> {
+L100: type ZenEngineInstance = {
+L104: export async function evaluateSnapIncomeRule(input: ZenSnapInput): Promise<ZenSnapResult> {
+
+FILE engine/policy/zenRuleEngine/zenZ3Comparison.service.ts [source, 128 lines]
+L33: export interface Z3StyleResult {
+L43: export interface ComparisonReport {
+L66: function getSnapLimits(householdSize: number): { gross130: number; net100: number } {
+L77: function runZ3StyleCheck(input: ZenSnapInput): Z3StyleResult {
+L98: export async function compareZenVsZ3(input: ZenSnapInput): Promise<ComparisonReport> {
+
+FILE engine/z3/.gitkeep [asset-or-data, ? lines]
+
+
+FILE engine/z3/PolicyVerificationPort.ts [source, 55 lines]
+L3: export interface CaseAssertionInput {
+L10: export interface Z3VerificationResult {
+L19: export interface FormalRule {
+L30: export interface HouseholdParams {
+L38: export interface BenefitGuardrailResult {
+L45: export interface PolicyVerificationPort {
+
+FILE engine/z3/amiMicrosimulation.service.ts [source, 633 lines]
+L52: export interface MicrosimBenefitInput {
+L63: export interface MicrosimBenefitResult {
+L79: export type BenefitCalculatorFn = (input: MicrosimBenefitInput) => Promise<MicrosimBenefitResult>;
+L115: export interface AMIResult {
+L130: export function getAMI4Person(stateCode: string): number {
+L134: export function getAMIAdjusted(stateCode: string, householdSize: number): number {
+L141: export function calculateAMIResult(params: {
+L176: export interface MicrosimulationPoint {
+L200: export interface MicrosimulationResult {
+L214: export interface CliffPoint {
+L220: export interface DesertZone {
+L227: export async function runMicrosimulation(params: {
+L403: description: 'Benefit desert zone extends to simulation maximum income',
+L445: export interface LatinoCommunityProfile {
+L455: interface ProgramParticipationRate {
+L461: interface LanguageAccessFeature {
+L467: interface ImmigrationConsideration {
+L476: function buildLatinoCommunityProfile(params: {
+L627: export const amiMicrosimulation = {
+LIMIT L2: * AMI Microsimulation Service
+LIMIT L15: * 2. MICROSIMULATION ENGINE
+LIMIT L47: // The microsimulation engine is a pure analytics engine. It knows NOTHING about
+LIMIT L48: // which rules engine backs it — native simulator, Z3 hybridGateway, or a test mock.
+
+FILE engine/z3/benefitCalculation/benefitCalculationTypes.ts [source, 127 lines]
+L24: export interface HouseholdParams {
+L41: export interface BenefitResult {
+L59: export interface HouseholdInput {
+L95: export type BenefitResultSource = 'live' | 'fixture' | 'cached' | 'native' | 'skipped';
+L97: export interface BenefitCalculationResult {
+
+FILE engine/z3/benefitCalculation/jawnBenefitCalculationEngine.service.ts [source, 3454 lines]
+L78: type MedicaidWorkHoursStatus,
+L120: function getFplAnnualDollars(householdSize: number): number {
+L125: function getFplMonthlyDollars(householdSize: number): number {
+L133: function toStateInput(
+L167: function calculateCDCC(params: {
+L192: function calculateAOTC(params: {
+L224: interface SchoolMealResult {
+L230: function calculateSchoolMeals(params: {
+L275: function calculateLifeline(params: {
+L295: async function checkMedicaidChip(params: {
+L324: interface TaxBracket {
+L348: function estimateAnnualFederalTax(annualIncome: number, isMFJ: boolean): number {
+L362: function getMarginalRate(annualIncome: number, isMFJ: boolean): number {
+L388: export class JawnBenefitCalculationEngine {
+L723: export const jawnBenefitCalculationEngine = new JawnBenefitCalculationEngine();
+L755: type ChipLimitRow = { fplPercent: number; citation: string };
+L757: function getChipCacheTtlMs(): number {
+L761: function getChipCacheTtlSeconds(): number {
+L770: async function loadChipIncomeLimit(stateCode: string): Promise<ChipLimitRow | null> {
+L819: export async function invalidateChipIncomeLimitCache(stateCode: string): Promise<void> {
+L828: export function clearChipIncomeLimitCache(): void {
+L832: async function loadEITCConfig(taxYear: number, tenantId: string) {
+L891: async function loadCTCConfig(taxYear: number, tenantId: string) {
+L940: async function getFPLAnnual(householdSize: number): Promise<number> {
+L945: async function getMonthlyFPLPercent(householdSize: number, percent: number): Promise<number> {
+L961: function getSMIMonthly(householdSize: number): number {
+L1106: async function getAMIAnnual(householdSize: number, customAMI?: number): Promise<number> {
+L1128: function buildResult(params: {
+L1162: export async function calculateWICEligibility(
+L1295: title: 'WIC Program',
+L1301: title: 'WIC Income Standards',
+L1302: description: 'Income eligibility standard: 185% of Federal Poverty Level',
+L1311: title: 'WIC Adjunct Eligibility',
+L1325: title: 'WIC Food Packages',
+L1333: export async function calculateCCDFEligibility(
+LIMIT L20: * policyengine-us (open source) is an open-source microsimulation research tool. Its results
+LIMIT L426: '[JawnBenefitCalculationEngine] state_snap_options unavailable — skipping core calc',
+LIMIT L436: // FY2025_CONFIG is the fallback inside fetchBenefitParams() if DB is unavailable.
+LIMIT L500: // Requires primaryAdultAge from the caller; skipped when age is unavailable
+
+FILE engine/z3/chipRules.ts [source, 139 lines]
+L13: export interface PolicyRuleDefinition {
+L38: export const CHIP_INCOME_RULE: PolicyRuleDefinition = {
+L60: export const CHIP_CATEGORICAL_RULE: PolicyRuleDefinition = {
+L80: export const CHIP_AGE_RULE: PolicyRuleDefinition = {
+L96: export const CHIP_RULES: PolicyRuleDefinition[] = [
+L119: export const CHIP_STATE_FPL_OVERRIDES: Record<string, { fplPercent: number; citation: string }> = {
+
+FILE engine/z3/embeddings.service.ts [source, 211 lines]
+L34: export const EMBEDDING_MODEL = resolveEmbedModel();
+L35: export const EMBEDDING_DIMENSION = Number(getEnv().EMBED_DIMENSIONS ?? 768);
+L39: function getCbThreshold(): number {
+L45: function getCbResetMs(): number {
+L53: export type CircuitState = 'CLOSED' | 'OPEN' | 'HALF_OPEN';
+L55: interface CircuitBreakerState {
+L68: export function getCircuitBreakerState(): Readonly<CircuitBreakerState> {
+L76: export function resetCircuitBreaker(): void {
+L82: function onSuccess(): void {
+L94: function onFailure(): void {
+L114: function shouldAllow(): boolean {
+L142: export function buildEmbeddingText(fields: {
+L167: export function isZeroEmbedding(vec: number[]): boolean {
+L181: export async function generatePolicyEmbedding(text: string): Promise<number[] | null> {
+
+FILE engine/z3/generateSmtLib.ts [source, 310 lines]
+L32: export type SmtVarType = 'Int' | 'Bool';
+L68: function tokenize(s: string): string[] {
+L77: class TypeInferrer {
+L253: export function inferVarTypes(z3Logic: string): Map<string, SmtVarType> {
+L267: export function generateSmtLib(
+
+FILE engine/z3/lifelineRules.ts [source, 142 lines]
+L15: export interface PolicyRuleDefinition {
+L39: export const LIFELINE_INCOME_RULE: PolicyRuleDefinition = {
+L64: export const LIFELINE_ADJUNCT_RULE: PolicyRuleDefinition = {
+L87: export const LIFELINE_HOUSEHOLD_LIMIT_RULE: PolicyRuleDefinition = {
+L104: export const LIFELINE_RULES: PolicyRuleDefinition[] = [
+L114: export const LIFELINE_BENEFIT_STRUCTURE = {
+L126: export const STATE_LIFELINE_SUPPLEMENTS: Record<
+
+FILE engine/z3/nslpRules.ts [source, 137 lines]
+L14: export interface PolicyRuleDefinition {
+L32: export const NSLP_FREE_MEALS_RULE: PolicyRuleDefinition = {
+L57: export const NSLP_REDUCED_MEALS_RULE: PolicyRuleDefinition = {
+L78: export const NSLP_DIRECT_CERTIFICATION_RULE: PolicyRuleDefinition = {
+L99: export const NSLP_SCHOOL_ENROLLMENT_RULE: PolicyRuleDefinition = {
+L115: export const NSLP_RULES: PolicyRuleDefinition[] = [
+L126: export const NSLP_REIMBURSEMENT_RATES_CENTS = {
+L136: export const NSLP_FREE_MEALS_FPL = 130;
+L137: export const NSLP_REDUCED_MEALS_FPL = 185;
+
+FILE engine/z3/policyAssistant.service.ts [source, 403 lines]
+L8: type HybridEligibilityPayload,
+L16: export interface VerifyFacts {
+L31: export interface SolverProofTrail {
+L52: export interface PolicyAssistantResponse {
+L87: export class PolicyAssistantService {
+L403: export const policyAssistantService = new PolicyAssistantService();
+
+FILE engine/z3/policyManualQuery.service.ts [source, 635 lines]
+L10: type DocumentChunkSearchResult,
+L16: export interface PolicyDataRow {
+L34: export interface PolicyQueryResult {
+L39: export interface CitationEntry {
+L45: export interface HierarchyCitations {
+L51: interface PolicyDataRowWithEmbedding extends PolicyDataRow {
+L58: export async function queryPolicyDatabase(
+L177: async function fetchKeywordResults(
+L218: async function fetchSemanticResults(
+L264: function mergeAndRerank(
+L301: export function buildCitationHierarchy(
+L347: title: 'FNS Directive',
+L349: description: 'Federal Nutrition Service administrative directive.',
+L357: title: 'MeF Filing Standards',
+L366: title: 'VITA/TCE Compliance',
+L418: export async function logTransactionEntry(data: {
+L448: export async function upsertWorkerProductionMetric(data: {
+L473: export async function getQueryHistoryByUser(
+L492: export async function getProgramChapterRules(
+L541: export async function getProgramSectionRules(programCode: string): Promise<PolicyDataRow[]> {
+L571: export async function getPolicyChanges(limit = 100): Promise<Record<string, unknown>[]> {
+L602: export async function getManualSectionsList(program?: string) {
+L617: export async function getApprovedPolicyChanges(): Promise<Record<string, unknown>[]> {
+
+FILE engine/z3/ruleExtraction.service.ts [source, 1199 lines]
+L28: interface _RuleCorpusCacheEntry {
+L36: function _buildRuleCorpus(
+L70: export function _buildPerClausePrompt(clauseText: string, domain: string): string {
+L84: export async function getOrCreateRuleCorpusCache(
+L135: export type PromptStrategy = 'vanilla' | 'undirected' | 'directed_symbolic';
+L136: export type RuleType = 'requirement' | 'exception' | 'threshold' | 'verification' | 'definition';
+L137: export type EligibilityDomain =
+L149: interface _ExtractedRule {
+L158: interface ExtractionResult {
+L195: function validateZ3Syntax(z3Logic: string): { valid: boolean; errors: string[] } {
+L232: function buildVanillaPrompt(clauseText: string, domain: string): string {
+L253: function buildUndirectedPrompt(clauseText: string, domain: string, context: string): string {
+L284: function buildDirectedSymbolicPrompt(
+L317: async function extractRuleWithStrategy(
+L440: class RuleExtractionService {
+L1139: title: 'COMAR 07.03.17 - Maryland SNAP Regulations',
+L1199: export const ruleExtractionService = new RuleExtractionService();
+
+FILE engine/z3/section8Rules.ts [source, 145 lines]
+L14: export interface PolicyRuleDefinition {
+L38: export const SECTION8_INCOME_RULE: PolicyRuleDefinition = {
+L59: export const SECTION8_ELI_PREFERENCE_RULE: PolicyRuleDefinition = {
+L81: export const SECTION8_PAYMENT_STANDARD_RULE: PolicyRuleDefinition = {
+L103: export const SECTION8_CITIZENSHIP_RULE: PolicyRuleDefinition = {
+L119: export const SECTION8_RULES: PolicyRuleDefinition[] = [
+L130: export const SECTION8_INCOME_TIERS = {
+L141: export const SECTION8_FAMILY_CONTRIBUTION = {
+
+FILE engine/z3/stateRules/INDEX.md [documentation, 36 lines]
+L1: # State-Specific Z3 Rule Files — Index
+L31: ## Notes
+
+FILE engine/z3/stateRules/al.rules.ts [source, 123 lines]
+L32: export const AL_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/ar.rules.ts [source, 123 lines]
+L31: export const AR_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/az.rules.ts [source, 125 lines]
+L35: export const AZ_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/co.rules.ts [source, 117 lines]
+L31: export const CO_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/de.rules.ts [source, 117 lines]
+L30: export const DE_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/ga.rules.ts [source, 145 lines]
+L32: export const FY2026 = new Date('2025-10-01');
+L34: export interface StateAxiomSeed {
+L52: export const GA_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/ky.rules.ts [source, 119 lines]
+L30: export const KY_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/la.rules.ts [source, 121 lines]
+L31: export const LA_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/ma.rules.ts [source, 123 lines]
+L34: export const MA_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/md.rules.ts [source, 179 lines]
+L42: export const MD_FY2026 = new Date('2025-10-01');
+L49: export const MD_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/mn.rules.ts [source, 121 lines]
+L32: export const MN_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/mo.rules.ts [source, 121 lines]
+L31: export const MO_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/nc.rules.ts [source, 123 lines]
+L32: export const NC_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/nj.rules.ts [source, 117 lines]
+L30: export const NJ_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/ny.rules.ts [source, 212 lines]
+L52: export const NY_AXIOMS: StateAxiomSeed[] = [
+LIMIT L178: 'ineligibility. DB-backed at runtime (ADR-010 fail-closed). ' +
+
+FILE engine/z3/stateRules/or.rules.ts [source, 119 lines]
+L31: export const OR_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/sc.rules.ts [source, 126 lines]
+L32: export const SC_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/tn.rules.ts [source, 125 lines]
+L34: export const TN_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/wa.rules.ts [source, 122 lines]
+L33: export const WA_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/wi.rules.ts [source, 122 lines]
+L33: export const WI_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/stateRules/wv.rules.ts [source, 119 lines]
+L30: export const WV_AXIOMS: StateAxiomSeed[] = [
+
+FILE engine/z3/summerEbtRules.ts [source, 112 lines]
+L15: export interface PolicyRuleDefinition {
+L33: export const SEBT_INCOME_RULE: PolicyRuleDefinition = {
+L56: export const SEBT_CATEGORICAL_RULE: PolicyRuleDefinition = {
+L77: export const SEBT_AGE_RULE: PolicyRuleDefinition = {
+L94: export const SEBT_RULES: PolicyRuleDefinition[] = [
+L104: export const SEBT_BENEFIT_STRUCTURE = {
+
+FILE engine/z3/wicRules.ts [source, 792 lines]
+L23: export interface PolicyRuleDefinition {
+L43: export const WIC_INCOME_RULE: PolicyRuleDefinition = {
+L94: export const WIC_ADJUNCT_RULE: PolicyRuleDefinition = {
+L134: export const WIC_NUTRITIONAL_RISK_RULE: PolicyRuleDefinition = {
+L156: export const WIC_PARTICIPANT_CATEGORY_RULE: PolicyRuleDefinition = {
+L190: export const WIC_CHIP_ADJUNCT_RULE_MD: PolicyRuleDefinition = {
+L230: export const WIC_CHIP_ADJUNCT_RULE_PA: PolicyRuleDefinition = {
+L276: export const WIC_CHIP_ADJUNCT_RULE_DC: PolicyRuleDefinition = {
+L325: export const WIC_CHIP_ADJUNCT_RULE_NM: PolicyRuleDefinition = {
+L379: export const WIC_CHIP_ADJUNCT_RULE_VA: PolicyRuleDefinition = {
+L407: export const WIC_RULES: PolicyRuleDefinition[] = [
+L426: export interface WicAdjunctProgram {
+L451: export const WIC_ADJUNCT_PROGRAMS: ReadonlyArray<WicAdjunctProgram> = [
+L485: export const WIC_ADJUNCT_PROGRAMS_MD: ReadonlyArray<WicAdjunctProgram> = [
+L512: export const WIC_ADJUNCT_PROGRAMS_PA: ReadonlyArray<WicAdjunctProgram> = [
+L555: export const WIC_ADJUNCT_PROGRAMS_UT: ReadonlyArray<WicAdjunctProgram> = [
+L596: export const WIC_ADJUNCT_PROGRAMS_IN: ReadonlyArray<WicAdjunctProgram> = [
+L639: export const WIC_ADJUNCT_PROGRAMS_MI: ReadonlyArray<WicAdjunctProgram> = [
+L665: export const WIC_ADJUNCT_PROGRAMS_VA: ReadonlyArray<WicAdjunctProgram> = [
+L691: export const WIC_ADJUNCT_PROGRAMS_DC: ReadonlyArray<WicAdjunctProgram> = [
+L732: export const WIC_ADJUNCT_PROGRAMS_NM: ReadonlyArray<WicAdjunctProgram> = [
+L751: export const WIC_BENEFIT_STRUCTURE = {
+L756: label: 'Package VII (Fully Breastfeeding Women — 7 CFR 246.10(e)(7))',
+L761: label: 'Package V (Pregnant Women — 7 CFR 246.10(e)(5))',
+L766: label: 'Package IV (Children 1-4 years — 7 CFR 246.10(e)(4))',
+L771: label: 'Package VI (Postpartum Women — 7 CFR 246.10(e)(6))',
+L778: export const WIC_FEDERAL_INCOME_LIMIT_FPL = WIC_BENEFIT_STRUCTURE.INCOME_LIMIT_FPL_PERCENT;
+L785: export const WIC_MONTHLY_BENEFIT_CENTS: Record<string, number> = {
+
+FILE engine/z3/z3CacheTtl.ts [source, 44 lines]
+L17: export const Z3_DEFAULT_CACHE_TTL_SECONDS = 30 * 60;
+L26: export function getZ3CacheTtlForProgram(programCode: string): number {
+
+FILE engine/z3/z3ParserBranches.ts [source, 155 lines]
+L16: export const LESS_THAN_MATCH_RE = /\(assert\s+\(<=?\s+(\w+)\s+(\d+)\)\)/i;
+L17: export const GREATER_THAN_MATCH_RE = /\(assert\s+\(>=?\s+(\w+)\s+(\d+)\)\)/i;
+L18: export const EQUALS_BOOL_MATCH_RE = /\(assert\s+\(=\s+(\w+)\s+(true|false)\)\)/i;
+L19: export const EQUALS_NUM_MATCH_RE = /\(assert\s+\(=\s+(\w+)\s+(\d+)\)\)/i;
+L20: export const MULTIPLY_MATCH_RE = /\(assert\s+\(<=?\s+(\w+)\s+\(\*\s+([\d.]+)\s+(\w+)\)\)\)/i;
+L21: export const CROSS_MULTIPLY_MATCH_RE =
+L23: export const VAR_TO_VAR_MATCH_RE = /\(assert\s+\(<=?\s+([a-zA-Z]\w*)\s+([a-zA-Z]\w*)\)\)/i;
+L33: export const NOT_MATCH_RE = /^\s*\(assert\s+\(not\s+([\s\S]+)\)\s*\)\s*$/i;
+L34: export const COMPOUND_MATCH_RE = /^\s*\(assert\s+\((and|or)\s+([\s\S]+)\)\s*\)\s*$/i;
+L35: export const IMPLIES_MATCH_RE = /^\s*\(assert\s+\(=>\s+([\s\S]+)\)\s*\)\s*$/i;
+L50: export const DIVIDE_MATCH_RE = /\(assert\s+\(=\s+(\w+)\s+\(div\s+(\w+)\s+(\d+)\)\)\)/i;
+L75: export const LINEAR_SUM_EID_MATCH_RE =
+L95: export const VAR_MINUS_VAR_MATCH_RE =
+L116: export const SCALED_MINUS_VAR_MATCH_RE =
+L119: export type ParserBranchName =
+L135: export interface ParserBranch {
+L140: export const PARSER_BRANCHES: ReadonlyArray<ParserBranch> = [
+
+FILE engine/z3/z3SkipCounter.ts [source, 372 lines]
+L52: export interface Z3SkipEvent {
+L61: export interface Z3SkipStats {
+L72: export interface Z3PersistentSkipStats {
+L91: function buildSlackPayload(event: Z3SkipEvent, totalSkips: number): object {
+L148: async function sendSlackAlert(event: Z3SkipEvent, totalSkips: number): Promise<void> {
+L206: async function persistSkipEvent(event: Z3SkipEvent): Promise<void> {
+L246: export function recordSkippedRule(
+L288: export function getSkipStats(): Z3SkipStats {
+L305: export async function getPersistentSkipStats(): Promise<Z3PersistentSkipStats> {
+L337: export async function acknowledgeSkipEvent(
+L366: export function _resetSkipStats(): void {
+
+FILE engine/z3/z3Solver.service.ts [source, 3051 lines]
+L95: function isZ3WasmCrash(err: unknown): boolean {
+L113: function buildSolverCacheKey(
+L122: function hashCaseFacts(assertions: { predicateName: string; predicateValue: string }[]): string {
+L130: function hashRulesVersion(rules: { id: string; updatedAt: Date | null }[]): string {
+L143: export function invalidateZ3CacheForJurisdiction(stateCode: string): Promise<void> {
+L183: export class MissingFormalRulesError extends Error {
+L198: export type SolverResult = 'SAT' | 'UNSAT' | 'UNKNOWN' | 'ERROR';
+L199: export type VerificationStatus = 'eligible' | 'ineligible' | 'needs_review' | 'error';
+L218: interface CircuitBreakerState {
+L230: function checkCircuitBreaker(): boolean {
+L241: function recordZ3Success(): void {
+L252: export interface Z3CircuitOpenAlert {
+L268: export function getZ3CircuitOpenAlerts(): Readonly<Z3CircuitOpenAlert[]> {
+L272: function emitCircuitOpenAlert(
+L303: function recordZ3Failure(tenantId?: string, lastErrorType?: string): void {
+L320: export function getCircuitBreakerState(): Readonly<CircuitBreakerState> {
+L326: async function _getZ3(): Promise<Awaited<ReturnType<typeof initZ3>>> {
+L333: export interface RuleViolation {
+L341: export interface SolverRunResult {
+L363: class Z3SolverService {
+L3051: export const z3SolverService = new Z3SolverService();
+LIMIT L177: * Callers should catch this and return HTTP 503 (Service Unavailable) with a
+LIMIT L593: // without a real audit record — a synthetic run ID would violate ADR-004.
+LIMIT L1931: * When the Z3 solver is unavailable these gaps route unverified cases to the
+LIMIT L2868: '[Z3Optimizer] Returning fallback calculation — Z3 unavailable, case requires supervisor review',
+
+FILE engine/z3/z3SolverAdapter.ts [source, 187 lines]
+L22: type PolicyVerificationPort,
+L23: type CaseAssertionInput,
+L24: type Z3VerificationResult,
+L25: type FormalRule,
+L26: type HouseholdParams,
+L27: type BenefitGuardrailResult,
+L36: type PrebuiltAssertion = typeof caseAssertions.$inferSelect;
+L38: function mapAssertionsToPrebuilt(
+L87: interface RawFormalRuleRow {
+L98: function mapRawRowToFormalRule(row: RawFormalRuleRow): FormalRule {
+L116: class Z3SolverAdapter {
+L187: export const z3SolverAdapter = new Z3SolverAdapter() satisfies PolicyVerificationPort;
+
+FILE engine/z3/z3WorkerPool.service.ts [source, 289 lines]
+L36: export type Z3Instance = Awaited<ReturnType<typeof initZ3>>;
+L38: export interface WorkerSlot {
+L46: export interface Z3PoolStats {
+L58: class Z3WorkerPool {
+L289: export const z3WorkerPool = new Z3WorkerPool();

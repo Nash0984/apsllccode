@@ -1,0 +1,206 @@
+# Worldwide contact email budget
+
+## Decision and boundaries
+
+The private `aps-mailer` Worker owns one SQLite-backed Durable Object,
+`RecipientBudget`, named `contact:recipient`. Every mailer isolate and Cloudflare
+location resolves that same name in the same namespace. No user-controlled
+recipient, IP, reply-to, request ID, or content can select a different budget.
+The existing `MAILER` service binding and sender/receiver restrictions are unchanged.
+
+The object atomically reserves **20 delivery attempts per rolling 60 seconds**,
+before `EMAIL.send`. At most 20 timestamps are stored under one key, with no
+form contents or personal identifiers. A rolling window avoids the double burst
+at a fixed-window boundary. Storage transactions and Cloudflare's output gates
+prevent concurrent reservations or unconfirmed writes from granting extra sends.
+There is no process-local cache or reset on eviction, restart, or deployment.
+Expired timestamps are removed lazily on the next request; no alarms are required.
+
+The same object also atomically claims a SHA-256 fingerprint of each verified
+Turnstile token before Pages can call the mailer's send route. Claims expire five
+minutes after first use and are pruned on the next claim. The raw token is never
+sent to the mailer or stored. At most 500 active fingerprints are retained; a
+full or unavailable claim store fails closed rather than allowing delivery.
+
+The existing native limit remains an inexpensive, approximate per-location gate.
+The Pages per-isolate limits remain early filters. Neither is described as a
+worldwide guarantee. A single recipient object is deliberately a serialization
+point, suitable for this low-volume contact form; it is not a bulk-mail service.
+Managed Cloudflare Turnstile now gates the public Pages contact handler before
+`MAILER.fetch`, so callers without an accepted verification cannot reserve any
+worldwide recipient allowance. This reduces abuse; it does not prove every caller
+is human or prevent solved challenges from exhausting the budget. The form offers
+direct email as an alternative.
+After Siteverify accepts a token, Pages first claims its one-way fingerprint through
+the existing private `MAILER` binding. A replay receives a safe client error; an
+unavailable claim service returns `503` before the send route or worldwide delivery
+budget can be reached.
+
+On budget denial the Worker returns `429` with a bounded `Retry-After`.
+The existing Pages handler presents its standard wait-a-minute message.
+Missing bindings, unknown modes, corrupt state, storage errors, invalid responses,
+and timeouts fail closed with `503`; they do not fall back to regional limits.
+Delivery errors return `502` as before. Failed/ambiguous sends or reservation
+responses **still count**: no refund or automatic retry can accidentally duplicate
+email or exceed the ceiling. Recovery uses the same namespace and stored window.
+
+## Provision before requiring the resource
+
+**No deployment or real test email is authorized by this document.** The commands
+below are instructions for a future owner-approved release, not completed work.
+Do not change Google Workspace MX records or enable inbound Email Routing.
+
+1. Obtain explicit release approval and verify the target Cloudflare account,
+   the existing `aps-mailer` Worker and Pages `MAILER` binding. The locked Wrangler
+   supports the declarative `exports` field, which provisions the SQLite namespace.
+   Keep the Worker private (`workers_dev = false`, `preview_urls = false`, no routes).
+   No new binding or resource is required on Pages.
+2. **Provision-only release first.** From the repository root, the approved
+   operator can run:
+
+   ```sh
+   pnpm --filter @aps/mailer exec wrangler deploy --var RECIPIENT_BUDGET_MODE:prepare
+   ```
+
+   This provisions the exported class and binding while the `prepare` mode retains
+   existing native-limiter-only sending behavior. It explicitly does **not** claim
+   worldwide enforcement yet. A missing/unready new resource cannot interrupt
+   sending in this mode. Do not leave this temporary mode as the final release.
+3. Verify Cloudflare reports the `RecipientBudget` SQLite namespace and binding.
+   Using an **approved private service-binding caller**, make
+   `GET https://aps-mailer/_budget/ready` via `MAILER.fetch`. Do not add a public
+   route for this probe. Require HTTP `200`, JSON `ok: true` and `mode: "prepare"`.
+   The probe reads and writes the budget without consuming an allowance or
+   invoking `EMAIL.send`. Repeat after provisioning errors are resolved.
+4. Only after readiness succeeds, approve and deploy the enforcing release:
+
+   ```sh
+   pnpm --filter @aps/mailer exec wrangler deploy
+   ```
+
+   The checked-in `RECIPIENT_BUDGET_MODE = "enforce"` requires the resource.
+   Recheck the private readiness probe and require `mode: "enforce"`.
+   Do not send a real form submission unless separately authorized. Review
+   safe `429`/`503` outcomes without logging message contents or provider errors.
+
+Do not use gradual version uploads to provision a new Durable Object class.
+Do not delete/rename/recreate the namespace or change `contact:recipient` during
+recovery: that resets the protection. Lifecycle changes can prevent rollback to
+pre-provisioning versions. Prefer a forward fix preserving the exported class and
+binding. Returning to `prepare` is an explicit, owner-approved temporary reduction
+in protection, **not** an automatic availability fallback. Switching modes preserves
+existing reservations, but prepare-mode sends are not recorded globally.
+
+## Development and verification
+
+The approved `--email=gmail` development adapter is unchanged. It bypasses the
+Cloudflare Worker and has only the existing gateway/per-isolate protections,
+not this worldwide budget or the shared challenge replay barrier. Its local
+preflight is a no-op and must not be treated as production replay protection.
+Do not add a Cloudflare dependency to that path.
+The development gateway alone injects an accepting verifier and reports
+`mode: "development"` on `GET /api/contact`. There is no environment, request-body,
+Origin, or header bypass in the production Pages handler. Disabling Gmail still
+returns `503` on a valid submission, never a false success. No Turnstile secrets
+need to be forwarded into this development path.
+
+## Bot verification decision and owner-approved activation
+
+**Implemented and configured; not deployed by this work.** A managed widget named
+`APS Contact Form` accepts `appliedpolicysystems.com`,
+`www.appliedpolicysystems.com`, and `apsllccode.pages.dev`. Its production site key,
+exact hostname list and secret are registered on the `apsllccode` Pages project;
+the secret is stored as a Cloudflare secret and is not present in source or Replit
+environment variables. We verified the widget settings, public values and secret
+type without reading the secret. No code was deployed, no live contact submission
+was made, and no email was sent. Until an approved release deploys this code,
+current production behavior is unchanged.
+
+Managed Turnstile is preferred to visual CAPTCHA puzzles or site-wide challenge
+pages: it normally completes without interaction, can request a checkbox when
+necessary, and Cloudflare documents WCAG 2.2 AA support. A managed widget also
+shows visitors what is happening, unlike invisible mode. Honeypots and Origin
+checks alone cannot stop direct HTTP callers. This choice adds one external
+browser script/iframe only on the contact page; no new npm dependency is needed.
+
+1. The connected Cloudflare account and Pages project were verified. The
+   production widget has an explicit hostname allow-list, managed mode, and
+   pre-clearance disabled. No DNS, MX, mailer, regional limiter, or Durable
+   Object setting was changed.
+2. Production Pages variables are configured as public `TURNSTILE_SITE_KEY`,
+   `TURNSTILE_HOSTNAMES` (comma-separated exact hostnames), and secret
+   `TURNSTILE_SECRET_KEY`. Preview and local development have no verification
+   credentials; the approved local Gmail gateway explicitly skips Turnstile.
+3. `GET /api/contact` returns only public mode/site-key configuration with
+   `Cache-Control: no-store`; a missing setting returns `503`. The browser loads
+   the explicit-render Turnstile script and submits `turnstileToken` with action
+   `contact`. No build-time secret or `VITE_` secret is used.
+4. After the existing body validation and inexpensive per-isolate/client gates,
+   Pages calls the fixed Siteverify endpoint with only the secret and token,
+   with a five-second timeout and no automatic retry. It requires `success: true`,
+   action `contact`, and an exact allowed hostname before invoking MAILER.
+   Missing/invalid/expired/duplicate or wrong-context tokens return safe `400`;
+   missing configuration, provider outage, malformed response or server-secret
+   failure returns `503`. Both retain direct-email guidance. No provider body,
+   token, exception, message, IP, or secret is logged by this verifier.
+5. The private mailer claim route is part of the new Pages flow. For a future
+   owner-approved release, update the mailer first, then Pages; Pages intentionally
+   fails closed if the claim route is missing or unavailable. No new Pages binding
+   or Durable Object namespace is required. Approve a Pages release only after
+   fake-only verification. The CSP permits
+   script, frame, and connection access to exactly `https://challenges.cloudflare.com` while
+   keeping `object-src 'none'`, `frame-ancestors 'none'`, and no inline-script
+   exception. No CSP changes are made to the legacy portfolio.
+
+Tokens expire after five minutes and are intended for one validation. The UI
+clears expired/error tokens, announces status, offers keyboard-accessible retry,
+and requests a fresh challenge after **every** submission result, including
+ambiguous email failures. Typed fields survive errors; only successful sends
+clear them. Loading/config/script/timeouts have explicit unavailable states.
+Direct email remains available without passing verification. Privacy copy links
+Cloudflare's Turnstile Privacy Addendum.
+
+Cloudflare documents eventually consistent token-reuse detection, so Siteverify by
+itself is not an atomic replay barrier. The Pages handler now hashes each accepted
+token and claims it transactionally in the mailer's existing worldwide Durable
+Object before dispatch. Concurrent submissions with the same token can therefore
+admit at most one mailer dispatch, provided the updated mailer and Pages versions
+are both running. Claims fail closed on storage errors and expire after five
+minutes. Solving services, false negatives, and exhaustion of early per-isolate
+gates remain possible. Turnstile and replay claims do not replace the strict
+persistent worldwide mail budget.
+
+Fake-only Pages tests exercise missing/malformed/oversized tokens, wrong
+hostname/action, provider errors/timeouts, sequential replay, concurrent replay
+across separate Pages handlers, claim-service failure, public config, default
+fail-closed behavior, and 50 rejected callers leaving 20 fake recipient allowances
+available. Mailer tests prove atomic claims across fresh Durable Object stubs,
+expiry, capacity and storage-failure handling; the local workerd test exercises
+two Worker instances, Pages-style callers and restart persistence. The new code
+has not been deployed and these tests do not prove a live integration or inbox
+delivery. Never send real email or deploy without separate authorization.
+
+Run `pnpm --filter @aps/mailer test` for fake-only tests. Deterministic tests cover
+concurrency across fresh instances, rolling expiry, backwards clocks, restart,
+storage failures/recovery, ambiguous responses, failures without refunds, staged
+readiness and fail-closed behavior. A local workerd/Miniflare test uses real SQLite
+storage, two Worker instances and Pages-style `MAILER` callers, then restarts the
+runtime and races requests against the same stored allowance. Its email sink is
+local and fake: it has no `send_email`, credentials, Gmail access, or real provider.
+Temporary SQLite output stays in ignored `generated-artifacts/` and is removed.
+
+A safe offline package check is:
+
+```sh
+pnpm --filter @aps/mailer exec wrangler deploy --dry-run --outdir ../../generated-artifacts/mailer
+```
+
+This neither provisions nor deploys. Local runtime tests and dry runs are not
+evidence of a deployed worldwide budget.
+
+References:
+- [Cloudflare Durable Object storage transactions and output gates](https://developers.cloudflare.com/durable-objects/api/legacy-kv-storage-api/)
+- [Cloudflare class provisioning and lifecycle constraints](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/)
+- [Turnstile overview and accessibility](https://developers.cloudflare.com/turnstile/)
+- [Siteverify validation and token reuse convergence](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)
+- [Turnstile content security policy](https://developers.cloudflare.com/turnstile/reference/content-security-policy/)

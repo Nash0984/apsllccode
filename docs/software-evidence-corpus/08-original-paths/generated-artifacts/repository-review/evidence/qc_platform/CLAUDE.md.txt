@@ -1,0 +1,9 @@
+FILE CLAUDE.md [documentation, 74 lines]
+L1: # Working in qc-platform
+L5: ## How to work
+L24: ## Git
+L40: ## Skills for development tasks
+L46: ## Deliverables
+L50: ## File top matter
+L58: ## Copy
+L62: ## Commands and layout

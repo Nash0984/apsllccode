@@ -1,0 +1,181 @@
+{
+  "schema_kind": "direct_source_content_review_session",
+  "repository": "Nash0984/jawnarch",
+  "branch": "main",
+  "observed_head_for_traceability_only": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+  "source_root": "generated-artifacts/repository-review/jawnarch",
+  "source_url_prefix": "https://github.com/Nash0984/jawnarch/blob/main/",
+  "preceding_assessment": "database-provisioning-paths.json",
+  "plain_language_map": "policy-reference-implementation.md",
+  "inspection_status": "direct_full_file_context_assessed",
+  "ledger_reconciliation_pending": true,
+  "method": "Complete, untruncated direct reads of fifteen source/configuration/fixture/test files. Read the Python entry point through its actual final line 1792, not the newline-count value 1791. Assessed browser-to-service wiring, separate reader/writer identities, governance routes, publication provenance, date selection and actual persistence boundary. Source-only AST name inspection, SHA-256 identity comparison, JSON parsing and retained-fixture byte checks were used; no source module, pytest test, SQL, seed, server, auth request or browser was run.",
+  "count_scope": "Fifteen additional full-file semantic assessments. Thirty-eight assessed files across this and the previous two sessions await consolidation into the base occurrence/status ledgers; the last consolidated totals are not increased here. These are file assessments, not fifteen applications, working demonstrations or validated legal rules.",
+  "files": [
+    {
+      "id": "PREF-SERVICE",
+      "path": "artifacts/jawn-policy-reference/service/main.py",
+      "sha256": "bcadf66cb8bc17cefc5c9d85b3977dd916855e439ddb762e7307b6b6cc792d38",
+      "start_line": 1,
+      "end_line": 1792,
+      "finding": "Implements a distinct FastAPI publication/reference service: cookie-backed IEE identity lookup; product-local roles and assurance gates; operator appointments; activation and role management; source-snapshot drafts and publication; dedicated read-only publication loading with identity/schema/grant/RLS/provenance checks; expiry warnings; readiness/liveness; historical parameter and coverage endpoints. PERSISTENCE_PAUSED=True skips warmup and intercepts every business route with 503, while preserving documentation and liveness. Dormant routes and reader behavior must not be described as currently working services. Detailed actual data/control flow and static implementation limits are recorded below and in the companion map."
+    },
+    {
+      "id": "PREF-ROUTE-BINDINGS",
+      "path": "artifacts/jawn-policy-reference/service/route_authorization.py",
+      "sha256": "543fe6992c4d3d84bd9aab91dfc61483a97074e10c11d4c67d72419f1a8efd1f",
+      "start_line": 1,
+      "end_line": 48,
+      "finding": "Binds five protected method/path patterns to curator AAL2 or publisher AAL3 and named product permissions. Normalizes method case and trailing slash, then requires full route-pattern, exact role and exact declared minimum-assurance match. Unknown bindings deny. permission_for_route returns metadata; route_binding_matches does not itself query an organization permission service. The main service separately verifies the trusted session and active product-role assignment. Operator appointment, activation and /authority/me use their own explicit controls rather than this five-route table."
+    },
+    {
+      "id": "PREF-ERROR-CATEGORIES",
+      "path": "artifacts/jawn-policy-reference/service/errors.py",
+      "sha256": "55402a8840f2a55c58c28158a7a0617ef8a58fdba8b49927369a0c28495f2aa1",
+      "start_line": 1,
+      "end_line": 26,
+      "finding": "Defines dependency-free database-boundary, transient-dependency and publication-integrity exceptions with stable code/retryable attributes. Only transient dependency is retryable. These attributes feed readiness/error classification; their existence is not an implemented retry loop."
+    },
+    {
+      "id": "PREF-REVIEW-GATE-TESTS",
+      "path": "artifacts/jawn-policy-reference/service/test_publication_review_gates.py",
+      "sha256": "b92e32015877ffd0fc3b7f1119d760457ba00cb2762cb34b882594de58a4c72d",
+      "start_line": 1,
+      "end_line": 102,
+      "finding": "Inspected test bodies cover publication evidence retention, required reviewer/reference fields, three-way author/reviewer/publisher distinction, rejection of unassigned reviewers and anonymous publication. Most call the handler with mocked authorization and database connection; the anonymous HTTP case explicitly monkeypatches persistence off. These tests do not establish live session assurance, actual DB grants, independent reviewer participation or normal paused-service publication. No tests were executed."
+    },
+    {
+      "id": "PREF-FIXTURE-TESTS",
+      "path": "artifacts/jawn-policy-reference/service/test_publication_fixture.py",
+      "sha256": "cf30935b8910f63a5cbfb9cf20bd767b78b17822e5bde09db141e94c66bb3793",
+      "start_line": 1,
+      "end_line": 55,
+      "finding": "Two test bodies extract retained HTML bytes from the SQL fixture and compare manifest length/digest, then regex-check three specified SNAP fixture amounts and two period dates. The numeric assertions are source expectations, not independent inspection of a USDA numerical table or executed service/DB behavior. The review independently performed only the safe static byte/digest comparison, not pytest."
+    },
+    {
+      "id": "PREF-APPROVED-FIXTURE",
+      "path": "artifacts/jawn-policy-reference/service/fixtures/approved_snap_fy2026.sql",
+      "sha256": "ce8fd2a5e84e47b13b5d264246be11c34fe9113ac54d18234f3b5ef6a6ec652f",
+      "start_line": 1,
+      "end_line": 205,
+      "finding": "Transactional seed source creates one publication/revision, retained HTML snapshot, locator, citation, fragment, comparison metadata, three approved SNAP/US reference limits and an audit record. Its period is 2025-10-01 through exclusive 2026-10-01, already expired at this review, not current FY2027 data. Conflict guards generally leave existing records unchanged; the explicit source-snapshot link update only fills a NULL link. The 1,803 retained HTML bytes match their declared digest and manifest, but contain none of the numeric strings 3483, 223 or 994 assigned to the three limits. Thus integrity of retained bytes is established, not semantic derivation or legal correctness of those numerical limits. No seed was executed."
+    },
+    {
+      "id": "PREF-RELEASE-MANIFEST",
+      "path": "governance/policy-reference-publication-release.json",
+      "sha256": "50c9519833802f6230b213f50ce1adadd8168dd33019ab055030265753d4bebf",
+      "start_line": 1,
+      "end_line": 76,
+      "finding": "Retains a September publication approval, source/snapshot identity, independent-review metadata, warning windows, advisory-only limitation, artifact/configuration digests, dedicated database contract and historical verification declarations for three approved rows. Expiry is 2026-10-01, not a current-ready claim. The reviewer checked the retained snapshot's length/hash agreement only; did not rewrite historical digests, rerun this receipt's checks, establish current deployed configuration, or independently validate agency source/authorship/approval assertions."
+    },
+    {
+      "id": "PREF-APP",
+      "path": "artifacts/jawn-policy-reference/source/App.tsx",
+      "sha256": "1c192d555c25270c79e18015c012f9edaf5b9a58085220a725f6cfb6caaac598",
+      "start_line": 1,
+      "end_line": 135,
+      "finding": "Renders one policy-authority console containing AuthorityWorkspace and a lifecycle-grouped linked directory. Registry records determine labels, owners, links and declared access classes. It explicitly does not proxy target-product authority. This component has no parameter-query form, household intake, calculation or independently authenticated access to linked workflows. The nineteen directory records must not be counted as nineteen implemented features verified by this file."
+    },
+    {
+      "id": "PREF-AUTHORITY-UI",
+      "path": "artifacts/jawn-policy-reference/source/components/AuthorityWorkspace.tsx",
+      "sha256": "8a50c54b6138f8d85d9fb275af972c4f7a1e75355eb02ed5d8494b0489dc7388",
+      "start_line": 1,
+      "end_line": 380,
+      "finding": "Uses cookie credentials and /jawn-policy-reference-api for identity, member listing, draft submission, publication, appointment activation and role assignment/revocation. Curator/publisher fields are conditionally visible by returned roles; owner/AAL enforcement remains server-side. It offers no operator registrar-key form and no publication_limit editing form. All identity-fetch failures, including the hard pause's 503, become a sign-in message. POST error handling assumes string detail although the pause returns an object, and the member-list request has no catch. The UI accepts mixed-case hex revisions while draft creation accepts lowercase only. These are inspected control/feedback mismatches, not browser-observed failures."
+    },
+    {
+      "id": "PREF-REACT-ENTRY",
+      "path": "artifacts/jawn-policy-reference/source/main.tsx",
+      "sha256": "e7e03b61f962dc1787ea029d4941424475455366b5a4f079c8fcb4f5df4d076c",
+      "start_line": 1,
+      "end_line": 17,
+      "finding": "Mounts App under the local ErrorBoundary, imports the global stylesheet and logs React-caught errors/component stacks. Does not mount a second calculator/router or supply auth/data mocks. Error-boundary recovery is separate from handling rejected asynchronous fetches."
+    },
+    {
+      "id": "PREF-PACKAGE",
+      "path": "artifacts/jawn-policy-reference/package.json",
+      "sha256": "fe539777f6f298852fb472ca6f0af93841fcd0982f9bc80806074c69321880e0",
+      "start_line": 1,
+      "end_line": 69,
+      "finding": "Separates Vite dev/build/preview from api:dev's Python launcher; build alone builds the UI, not a running API. test:readiness names test_main and test_route_authorization only, not every service test. Declares React/Vite and many reusable UI dependencies; dependency presence does not prove those components are mounted or commercially cleared at every version. No package installation, build, typecheck, script or dependency audit was run."
+    },
+    {
+      "id": "PREF-API-DEV-LAUNCHER",
+      "path": "artifacts/jawn-policy-reference/scripts/dev_server.py",
+      "sha256": "14f33517a6e684b18ca238c8cb0e7aa03f041bbf60e7229b3b0c861ad2b84591",
+      "start_line": 1,
+      "end_line": 33,
+      "finding": "Execs the current Python interpreter's uvicorn module with service.main:app, a service-directory app-dir, host 0.0.0.0 and PORT/default 22053 while preserving the environment. It does not migrate, seed, turn off PERSISTENCE_PAUSED or start Vite. Inherited working directory/module-search context remains relevant; this launcher was not executed."
+    },
+    {
+      "id": "PREF-WORKFLOW-DIRECTORY",
+      "path": "artifacts/jawn-policy-reference/source/rules-surface-registry.json",
+      "sha256": "bf5cb6a56d4668abf0379941f7a4da9655e15297fa7f98ce8c7f826dcc6dceb3",
+      "start_line": 1,
+      "end_line": 331,
+      "finding": "Nineteen content-assessed directory declarations connect Portal policy/source/authoring/coverage/scenario/manual workflows, a QC cross-check, IEE API documentation and a protected VITA rules-catalog contract. Records include owner, route, declared access/lifecycle/type, descriptions and expected declaration-file snippets. This is a UI directory and comparison lead, not source verification of those targets. Root-relative links depend on shared ingress, and a service endpoint link is not a browser-authorized workflow."
+    },
+    {
+      "id": "PREF-ERROR-BOUNDARY",
+      "path": "artifacts/jawn-policy-reference/source/components/error-boundary.tsx",
+      "sha256": "c1ea4d88be8cd206a46bd87f19edf025b2504a70a2b65cd9c438e4a0e62dafe0",
+      "start_line": 1,
+      "end_line": 106,
+      "finding": "Normalizes thrown values to Error, catches child-render errors, logs error/stack, supports injected fallback, explicit reset and resetKey-driven recovery. Default fallback shows message details only in development. The current root mounts it without a resetKey. This component does not catch every asynchronous network rejection or prove the entire remaining app is visibly running after a root-child failure."
+    },
+    {
+      "id": "PREF-STYLESHEET",
+      "path": "artifacts/jawn-policy-reference/source/index.css",
+      "sha256": "7d9b6a9eaa259c44da7d1a7d752755f6a41dbd669b5a2adaaafba3c04d7bd8c9",
+      "start_line": 1,
+      "end_line": 422,
+      "finding": "Defines externally loaded fonts, product tokens, console/cards/lifecycle-link presentation, focus and skip-link styling, 3/2/1-column directory breakpoints, small-screen headers and reduced-motion handling. Body minimum width is 320px. These are implementation provisions, not a rendered responsive/accessibility audit or proof that every authority form and fallback utility class is styled correctly."
+    }
+  ],
+  "service_context_assessment": [
+    {
+      "source_span": "PREF-SERVICE:56-252",
+      "finding": "Persistence is a literal source-level True, not an environment-controlled feature switch. Lifespan skips both database warmup and expiry monitoring. Middleware permits docs/redoc/OpenAPI and GET /live, returns no-store 503 for GET readiness probes, and denies every other route before business handling. Reading endpoint definitions or monkeypatched tests must not be promoted into presently available operations."
+    },
+    {
+      "source_span": "PREF-SERVICE:255-621",
+      "finding": "Authority writes use a separate configured connection from the read-only reference URL. Session identity comes from a cookie-bearing request to configured IEE /api/auth/user, not caller role headers. Role-protected actions combine method/template binding, returned assurance and active product-local DB assignment. Operator appointments require a shared registrar key and matching deterministic approval digest; activation requires trusted AAL3 and matching external subject. Owner-only assignment/revocation has additional publisher AAL3 and last-curator/owner protections. The authority connection itself has no reader-style URL/role preflight in this module, so authority migration/grant definitions remain a separate review obligation."
+    },
+    {
+      "source_span": "PREF-SERVICE:624-769",
+      "finding": "Draft creation transactionally retains at most 1 MiB of caller-supplied UTF-8 source text, its hash, revision, locator and audit entry. HTTPS prefix and hash-shaped revision are syntactic checks, not source retrieval or verification that a site is official. Publish requires publisher AAL3, a distinct owner/publisher/reviewer triple, an active curator reviewer and an approval-reference string; it updates statuses and audit within the writer transaction. This handler verifies a supplied reviewer's membership, not an independently signed review action. Neither handler inserts publication_limit rows, so this pair alone is not a complete self-service parameter-authoring pipeline."
+    },
+    {
+      "source_span": "PREF-SERVICE:788-1086",
+      "finding": "Reader configuration rejects ambient DATABASE_URL, malformed/identity-overridden URLs and inappropriate physical database, and checks libpq parsing plus bounded statement timeout. Read-only connections verify direct login, restricted role attributes, search path, nine tables, forced RLS, SELECT-only table grants, migration receipts, named constraints/indexes, audit ownership and foreign-product access. The dormant _database_preflight binds local role but passes unbound runtime_role at line 1072. Static AST/module inspection found no corresponding module/import/local binding; without external monkeypatching that path raises before the catalog helper and is wrapped as a transient dependency failure. This is a source-level startup defect behind the hard pause, not an executed failure or a reason to alter source during this review."
+    },
+    {
+      "source_span": "PREF-SERVICE:1105-1378",
+      "finding": "Loads approved limits joined to active publications, approved revisions, one locator and retained snapshot. Validates canonical codes without jurisdiction/program enums, uppercases mixed/lowercase codes, validates period/provenance/snapshot bytes/hash/reviewer distinction, rejects duplicate starts and overlapping periods per program/jurisdiction/key, and builds independent coverage/revision maps. A NULL limit expiry is not rejected when the revision expires; later active-record selection checks only the limit's dates. Thus the claimed limit-within-revision condition is incomplete for that input shape. This conditional source finding is not evidence of a stored offending row."
+    },
+    {
+      "source_span": "PREF-SERVICE:142-173,1381-1656",
+      "finding": "The release-manifest snapshot comparison applies if its named revision is among loaded revisions; absence returns without failure. Warmup bounds awaited phases and retains readiness/error metadata, not a lasting parameter cache. Hourly expiry monitoring logs configured windows; per-request reads reload data. Readiness requires a current revision for every returned publication using UTC today, while historical selection uses a separate requested date. Error categories/retryable fields do not implement automatic startup retry. The historical manifest's pass declarations are not current checks."
+    },
+    {
+      "source_span": "PREF-SERVICE:1659-1785",
+      "finding": "Requires a valid explicit ISO as-of date and IANA timezone, route-year equality and no future local date. Program/jurisdiction inputs normalize case without an enum prerequisite. Non-US jurisdiction must be explicitly represented in coverage; federal-only data is not universal state coverage. Selects one effective record per key/scope, applies US baseline before jurisdiction overrides, and returns publication provenance. This is reference-data lookup, not household eligibility or tax computation. Coverage includes represented approved periods rather than proving every listed scope is current; global readiness can prevent historical-only access."
+    },
+    {
+      "source_span": "PREF-AUTHORITY-UI:43-94,155-369;PREF-APP:33-131",
+      "finding": "The rendered UI actually wires governance forms to matching authority endpoints. It does not consume the params endpoint itself or turn its linked workflow registry into one integrated authoring/calculation engine. Role-based visibility is a convenience, not authority. The paused service's identity response is presented as a sign-in failure, so UI feedback alone is not a reliable diagnosis of authentication versus persistence state."
+    },
+    {
+      "source_span": "PREF-APPROVED-FIXTURE:1-205;PREF-RELEASE-MANIFEST:7-46,69-76;PREF-FIXTURE-TESTS:21-55",
+      "finding": "The provided reference example is three SNAP/US amounts for an expired FY2026 period. Static extraction confirmed the retained 1803-byte HTML snapshot matches manifest digest; the numerical amounts do not occur in those retained bytes. It demonstrates a source-retention/integrity mechanism and declared fixture values, not independently corroborated numerical policy derivation, nationwide program coverage or present-day readiness."
+    }
+  ],
+  "verification": {
+    "source_identity": "All fifteen actual SHA-256 identities matched the existing current-branch occurrence inventory before recording these assessments.",
+    "fixture_integrity": "Static SQL-text extraction only: retained byte length and SHA-256 matched the manifest. No SQL or pytest execution.",
+    "preflight_symbol": "Static AST inspection only: runtime_role reference at line 1072 without module/import binding; function instead binds role.",
+    "execution": "No source application, source test, migration, seed, actual DB rows, session probe, external notification, website or deployment was changed or executed."
+  },
+  "remaining_scope": "This is a completed assessment of the named files and their current UI/service flow, not the whole policy-reference artifact or software audit. Database migrations/authority grants, remaining tests/configuration and reusable UI files still require their own dispositions. Then complete the remaining applications, versions, archive/catalogue reconciliation and whole-body map. Another agent owns rule-body inventory."
+}

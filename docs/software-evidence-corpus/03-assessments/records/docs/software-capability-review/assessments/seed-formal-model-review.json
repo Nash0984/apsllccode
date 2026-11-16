@@ -1,0 +1,110 @@
+{
+  "source_repository": "Nash0984/jawnarch",
+  "branch": "main",
+  "source_path": "artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts",
+  "status": "full content supplied to model; reviewing-agent source validation pending; not counted complete",
+  "analysis": {
+    "declarations": [
+      {
+        "behavior": "Literal numeric constant representing the federal ABAWD age ceiling.",
+        "lines": "L30",
+        "name": "ABAWD_MAX_AGE"
+      },
+      {
+        "behavior": "Interface defining structure for statutory metadata.",
+        "lines": "L44-L56",
+        "name": "HrOneStatutorySource"
+      },
+      {
+        "behavior": "Constant record of H.R. 1 statutory provisions.",
+        "lines": "L57-L86",
+        "name": "hrOneStatutorySource"
+      },
+      {
+        "behavior": "Interface for federal rule axioms used in Z3 logic.",
+        "lines": "L88-L103",
+        "name": "FederalAxiom"
+      },
+      {
+        "behavior": "Interface for metadata fields backfilled into axioms.",
+        "lines": "L105-L109",
+        "name": "AxiomEnrichment"
+      },
+      {
+        "behavior": "Function generating jurisdiction-specific WIC income axioms.",
+        "lines": "L137-L169",
+        "name": "buildWicStateAxioms"
+      },
+      {
+        "behavior": "Array of formal rule definitions for federal program eligibility.",
+        "lines": "L171-L1521",
+        "name": "FEDERAL_AXIOMS"
+      },
+      {
+        "behavior": "Registry mapping axiom IDs to metadata including CFR citations, OSCAL controls, and SMT logic.",
+        "lines": "L1537-L2428",
+        "name": "AXIOM_ENRICHMENTS"
+      },
+      {
+        "behavior": "Interface defining structure for state-level axioms.",
+        "lines": "L2456-L2467",
+        "name": "StateAxiom"
+      },
+      {
+        "behavior": "Array of state-specific tax credit axiom definitions.",
+        "lines": "L2469-L2826",
+        "name": "STATE_TAX_CREDIT_AXIOMS"
+      },
+      {
+        "behavior": "Array of state-specific LIHEAP axiom definitions.",
+        "lines": "L2842-L3312",
+        "name": "STATE_ENERGY_AXIOMS"
+      },
+      {
+        "behavior": "Array of Philadelphia city-funded program axioms.",
+        "lines": "L3320-L3696",
+        "name": "PHL_CITY_AXIOMS"
+      },
+      {
+        "behavior": "Array of Chicago-specific procedural axiom definitions.",
+        "lines": "L3868-L4172",
+        "name": "CHI_CITY_AXIOMS"
+      },
+      {
+        "behavior": "Array of Maryland state program axioms.",
+        "lines": "L3709-L3816",
+        "name": "MD_STATE_PROGRAM_AXIOMS"
+      },
+      {
+        "behavior": "Array of Pennsylvania state program axioms.",
+        "lines": "L4174-L4332",
+        "name": "PA_STATE_PROGRAM_AXIOMS"
+      }
+    ],
+    "follow_up_sources": [
+      "../../../../shared/config/jurisdictionEitcTables",
+      "../../../../engine/policy/governedRules/wicRules",
+      "../../../../shared/citations/citationResolver",
+      "api/db/authority/sources/axiomData/chi.rules.ts",
+      "server/config/smiThresholds.ts"
+    ],
+    "supported_findings": [
+      {
+        "finding": "No automated database writes or runtime seeding.",
+        "lines": "L4-L7",
+        "quotation": "This module defines typed source payloads only. It does not write to `formal_rules` or `rac_rules`, and its historical filename does not make it a runnable seed."
+      },
+      {
+        "finding": "Use of integer cents representation to avoid floating-point issues.",
+        "lines": "L1488-L1491",
+        "quotation": "This encoding is consistent with ievsCrossMatch.adapter.ts and avoids any floating-point imprecision in the Z3 SMT solver."
+      }
+    ]
+  },
+  "source_sha256": "fe143a9c8c74a826569b8547ee47cd93b3ee1af21e72a28d11989ad3b7f04d03",
+  "original_source_bytes": 224344,
+  "source_lines": 4332,
+  "contact_values_redacted_before_model": true,
+  "model_output_is_not_verified_source_conclusions": true,
+  "analyst_note": "Retain as navigation and assessment leads. No source-availability claim, array count, legal conclusion or completed direct-file assessment is established by this model output."
+}

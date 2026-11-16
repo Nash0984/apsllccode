@@ -1,0 +1,815 @@
+FILE integrations/INDEX.md [documentation, 192 lines]
+L1: # `integrations/` — External Integrations Directory
+L7: ## Subdirectories
+L18: ## `github/`
+L41: ## `employer/`
+L51: ### `employer/externalDataSources/`
+L58: ### `employer/schema/`
+L66: ## `federal/`
+L79: ### `federal/adapters/`
+L85: ### `federal/schema/`
+L93: ## `state/`
+L110: ### `state/schema/`
+L123: ### `state/schema/xsd/`
+
+FILE integrations/docassemble/docassembleClient.ts [source, 209 lines]
+L30: export interface DocassembleSession {
+L35: export interface DocassembleTempUrl {
+L40: export interface DocassembleInterviewData {
+L46: export class DocassembleClientError extends Error {
+L57: function getApiKey(tenantId: string): string {
+L70: async function doFetch(
+L109: export async function createSession(
+L136: export async function setVariables(
+L161: export async function getTempUrl(
+L189: export async function getInterviewData(
+
+FILE integrations/docassemble/phiGuard.ts [source, 148 lines]
+L21: export interface DocassembleFactBundle {
+L71: export function enforcePhiAllowlist(raw: Record<string, unknown>): DocassembleFactBundle {
+L131: export function stripProhibitedKeys(raw: Record<string, unknown>): Record<string, unknown> {
+L145: export function sanitizeBundle(raw: Record<string, unknown>): DocassembleFactBundle {
+
+FILE integrations/ebt/ebtProcessor/adapter.interface.ts [source, 153 lines]
+L35: export interface AdapterVersionMeta {
+L42: export interface CircuitBreakerConfig {
+L51: export interface EBTCardBalance {
+L59: export interface EBTPinResetResult {
+L67: export interface EBTCardActivationResult {
+L80: export interface EBTTheftReportResult {
+L88: export interface EBTCardStatus {
+L95: export interface EBTConnectionStatus {
+L115: export interface IEBTProcessorAdapter {
+LIMIT L20: *   MOCK        — test-only adapter; never deployed in production
+LIMIT L39: protocol: 'REST' | 'SOAP' | 'MOCK' | 'AGGREGATOR';
+
+FILE integrations/ebt/ebtProcessor/adapters/conduent.adapter.ts [source, 300 lines]
+L34: type CircuitBreakerState,
+L35: type ResilienceConfig,
+L49: export class AdapterNotConfiguredError extends Error {
+L58: class ConducentEBTAdapter implements IEBTProcessorAdapter {
+L300: export const conduentEBTAdapter = new ConducentEBTAdapter();
+LIMIT L14: *   Returns realistic synthetic data in dev/test mode.
+LIMIT L52: super(`[${adapterName}] Integration not configured. Missing: ${missingVars.join(', ')}`);
+LIMIT L238: '[ConducentEBTAdapter] reportTheft: STUB MODE — returning synthetic queued result',
+LIMIT L280: endpoint: this.apiUrl || 'https://ebt.conduent.com/api (not configured)',
+
+FILE integrations/ebt/ebtProcessor/adapters/fis.adapter.ts [source, 290 lines]
+L34: type CircuitBreakerState,
+L35: type ResilienceConfig,
+L50: class FISEBTAdapter implements IEBTProcessorAdapter {
+L290: export const fisEBTAdapter = new FISEBTAdapter();
+LIMIT L14: *   Returns realistic synthetic data in dev/test mode.
+LIMIT L229: logger.warn('[FISEBTAdapter] reportTheft: STUB MODE — returning synthetic queued result');
+LIMIT L270: endpoint: this.apiUrl || 'https://ebt.fisglobal.com/api (not configured)',
+
+FILE integrations/ebt/ebtProcessor/adapters/nttdata.adapter.ts [source, 290 lines]
+L34: type CircuitBreakerState,
+L35: type ResilienceConfig,
+L50: class NTTDataEBTAdapter implements IEBTProcessorAdapter {
+L290: export const nttDataEBTAdapter = new NTTDataEBTAdapter();
+LIMIT L14: *   Returns realistic synthetic data in dev/test mode.
+LIMIT L229: logger.warn('[NTTDataEBTAdapter] reportTheft: STUB MODE — returning synthetic queued result');
+LIMIT L270: endpoint: this.apiUrl || 'https://ebt.nttdata.com/api (not configured)',
+
+FILE integrations/ebt/ebtProcessor/adapters/propel.adapter.ts [source, 256 lines]
+L46: class PropelEBTAdapter implements IEBTProcessorAdapter {
+L256: export const propelEBTAdapter = new PropelEBTAdapter();
+LIMIT L21: *   In stub mode (dev/demo): returns synthetic data with stub:true.
+
+FILE integrations/ebt/ebtProcessor/registry.ts [source, 201 lines]
+L46: class EBTProcessorRegistry {
+L186: export const ebtProcessorRegistry = new EBTProcessorRegistry();
+
+FILE integrations/ebt/ebtProcessor/stateProcessorMap.ts [source, 73 lines]
+L21: export const STATE_PROCESSOR_MAP: Record<string, string> = {
+
+FILE integrations/ebt/propelHttpClient.ts [source, 87 lines]
+L38: export async function callPropelApi<T>(
+
+FILE integrations/employer/employmentVerification.service.ts [source, 519 lines]
+L8: type CircuitBreakerState,
+L9: type ResilienceConfig,
+L13: interface EmploymentRecord {
+L26: interface NewHireRecord {
+L37: interface EquifaxTwnResult {
+L49: interface AuditLogEntry {
+L84: class EmploymentVerificationService {
+L519: export const employmentVerificationService = new EmploymentVerificationService();
+LIMIT L76: * - Returns mock employment data for testing workflows
+LIMIT L215: `PRODUCTION EMPLOYMENT VERIFICATION BLOCKED: ${methodName} - Real API integration not implemented`,
+LIMIT L297: return this.getMockNewHireRecords(params);
+LIMIT L350: return this.getMockTwnResult(params);
+
+FILE integrations/employer/externalDataIntegration.service.ts [source, 759 lines]
+L19: type CircuitBreakerState,
+L20: type ResilienceConfig,
+L24: export interface EEDataDictionaryFields {
+L89: export interface EEHouseholdMember {
+L99: export interface WageVerificationResult {
+L114: export interface EmploymentRegistryResult {
+L124: export interface EmployerRecord {
+L135: export interface EmploymentSeparation {
+L143: interface AuditLogEntry {
+L155: class ExternalDataIntegrationService {
+L759: export const externalDataIntegrationService = new ExternalDataIntegrationService();
+LIMIT L366: 'External data integration is not configured for production. Contact platform administrator.',
+LIMIT L381: const mockQuarterlyWages = reportedIncome * 3;
+LIMIT L382: const discrepancy = Math.abs(mockQuarterlyWages - reportedIncome * 3) > 500;
+LIMIT L390: quarterlyWages: mockQuarterlyWages,
+
+FILE integrations/employer/externalDataSources/index.ts [source, 48 lines]
+L3: export const DATA_SOURCE_CONFIGS: Record<string, unknown> = {};
+L5: export interface WageDataSource {
+L14: export interface BeaconDataSource {
+L18: export interface MVADataSource {
+L24: class DataSourceRegistry {
+L46: export const dataSourceRegistry = new DataSourceRegistry();
+L48: export function initializeExternalDataSources(): void {}
+
+FILE integrations/employer/externalDataSources/lifeEventMonitor.ts [source, 270 lines]
+L37: class LifeEventMonitor {
+L270: export const lifeEventMonitor = new LifeEventMonitor();
+LIMIT L163: async generateSyntheticLifeEvent(
+LIMIT L172: eventType: String(data.eventType ?? 'synthetic'),
+LIMIT L175: source: 'synthetic',
+LIMIT L182: logger.warn('[LifeEventMonitor] generateSyntheticLifeEvent: DB insert failed', {
+
+FILE integrations/employer/integrationResilience.service.ts [source, 1084 lines]
+L4: type ResilienceConfig,
+L52: type CircuitBreakerState,
+L53: type ResilienceConfig,
+L67: export const integrationStatusEmitter = new EventEmitter();
+L80: function writeCircuitBreakerMetric(
+L117: export function createResilienceConfigWithMonitoring(
+L133: export interface IntegrationHealthStatus {
+L143: export interface ExternalStubHealthReport {
+L174: export function registerIntegration(status: IntegrationHealthStatus): void {
+L178: export function getIntegrationHealth(): Record<string, IntegrationHealthStatus> {
+L182: export function registerKnownIntegrations(): void {
+L257: export function getAllIntegrationStatus(): {
+L275: export function getExternalStubHealth(serviceName: string): ExternalStubHealthReport | null {
+L985: export async function checkSlcspKeyAuthHealth(): Promise<{
+L1049: export function getAllExternalStubHealth(): Record<string, ExternalStubHealthReport> {
+LIMIT L379: 'SAVE_API_KEY absent → all immigration status checks fail closed (ineligible); VERIFICATION_STUB_MODE=true skips Z3 verification',
+LIMIT L998: 'SLCSP_API_URL or ACA_EXCHANGE_API_KEY not configured — SLCSP service running in stub mode',
+
+FILE integrations/employer/schema/lifeEvents.schema.ts [source, 44 lines]
+L21: export const lifeEvents = pgTable(
+L43: export type LifeEvent = typeof lifeEvents.$inferSelect;
+L44: export type NewLifeEvent = typeof lifeEvents.$inferInsert;
+LIMIT L9: *   (c) Synthetic test events generated via the external-data-sources API
+
+FILE integrations/federal/adapters/marketplaceTransfer.adapter.ts [source, 224 lines]
+L38: export interface MarketplaceTransferPayload {
+L47: export interface MarketplaceTransferResult {
+L58: export class MarketplaceTransferError extends Error {
+L74: function backoffDelay(baseMs: number): Promise<void> {
+L83: async function attemptPost(url: string, payload: MarketplaceTransferPayload): Promise<Response> {
+L111: export async function transferToMarketplace(
+
+FILE integrations/federal/cmsBlueButton.service.ts [source, 443 lines]
+L11: type CircuitBreakerState,
+L12: type ResilienceConfig,
+L44: export interface CMSBBTokenSet {
+L53: export interface CMSBBAuthResult {
+L59: export interface CMSBBEOBResult {
+L66: export interface CMSBBCoverageResult {
+L73: function requireCMSConfig(): { clientId: string; clientSecret: string; redirectUri: string } {
+L87: function deriveEncryptionKey(): Buffer {
+L97: function encryptToken(plaintext: string): string {
+L106: function decryptToken(ciphertext: string): string {
+L119: class CMSBlueButtonService {
+L443: export const cmsBlueButtonService = new CMSBlueButtonService();
+
+FILE integrations/federal/fdshAdapter.service.ts [source, 524 lines]
+L66: export const FdshLiveResponseSchema = z.object({
+L83: export class NormalizationError extends Error {
+L101: export class FDSHNotConfiguredError extends Error {
+L129: export interface FdshVerifyParams {
+L136: export interface TwnVerifyParams {
+L148: export interface ExternalIncomePayload {
+L166: class FdshAdapterService {
+L524: export const fdshAdapterService = new FdshAdapterService();
+LIMIT L105: 'FDSH income verification is not configured. ' +
+LIMIT L232: const errMsg = `${source.toUpperCase()} circuit breaker open — income verification unavailable`;
+LIMIT L268: // This preserves the documented fail-closed contract: a deliberately open
+LIMIT L274: const errMsg = `FDSH circuit breaker open — income verification unavailable`;
+
+FILE integrations/federal/fhir.service.ts [source, 813 lines]
+L15: export interface FHIRAddress {
+L23: export interface FHIRHouseholdMember {
+L37: export interface FHIRCoverageInput {
+L52: export interface FHIRClaimInput {
+L69: export interface FHIREOBInput {
+L87: export interface FHIRBundleResult {
+L97: export interface FHIRPatientResult {
+L104: function requireFhirConfig(): { baseUrl: string; bearerToken?: string } {
+L112: function buildAuthHeaders(bearerToken?: string): Record<string, string> {
+L121: class HL7FHIRService {
+L813: export const hl7FhirService = new HL7FHIRService();
+
+FILE integrations/federal/ievsCrossMatch.adapter.ts [source, 404 lines]
+L47: export const _ievsPolicy = createResiliencePolicy(
+L67: export type IevsMatchStatus = 'matched' | 'discrepancy' | 'no_data' | 'pending_ssa';
+L95: export const IevsLiveResponseSchema = z.object({
+L100: export type IevsSourceType =
+L122: export type IevsIncomeVerificationMethod =
+L128: export interface IevsSourceRecord {
+L136: export interface IevsCrossMatchRequest {
+L147: export interface IevsCrossMatchResult {
+L169: export const IEVS_RESPONSE_CODES: Record<IevsMatchStatus, string> = {
+L193: class IevsCrossMatchAdapter {
+L404: export const ievsCrossMatchAdapter = new IevsCrossMatchAdapter();
+LIMIT L255: 'IEVS_LIVE=true but IRS_IVES_URL/IRS_IVES_API_KEY not configured',
+
+FILE integrations/federal/schema/veteranVerifications.schema.ts [source, 69 lines]
+L35: export const veteranVerifications = pgTable(
+L63: export type VeteranVerification = typeof veteranVerifications.$inferSelect;
+L64: export type InsertVeteranVerification = typeof veteranVerifications.$inferInsert;
+L66: export const insertVeteranVerificationSchema = createInsertSchema(veteranVerifications);
+L67: export const selectVeteranVerificationSchema = createSelectSchema(veteranVerifications);
+L69: export type VeteranVerificationInput = z.infer<typeof insertVeteranVerificationSchema>;
+
+FILE integrations/federal/ssaDmf.service.ts [source, 216 lines]
+L24: export type GhostMemberCheckStatus = 'NO_MATCH' | 'DECEASED_MATCH' | 'STUB_MODE';
+L33: export const SSA_DMF_RESPONSE_CODES: Record<GhostMemberCheckStatus, string> = {
+L41: export interface GhostMemberCheckResult {
+L49: interface FdshDmfRequest {
+L70: class SSADmfService {
+L216: export const ssaDmfService = new SSADmfService();
+LIMIT L130: stubReason: 'GHOST_MEMBER_LIVE=true but FDSH_BASE_URL/FDSH_API_KEY not configured',
+
+FILE integrations/federal/vaLighthouse.service.ts [source, 341 lines]
+L36: export type VeteranStatus = 'confirmed' | 'not_confirmed' | 'error';
+L38: export interface VeteranVerificationResult {
+L50: interface TokenCache {
+L55: interface CircuitBreakerState {
+L71: class VaLighthouseService {
+L341: export const vaLighthouseService = new VaLighthouseService();
+LIMIT L24: * mock data so all downstream code paths remain testable without live credentials.
+
+FILE integrations/github/github.client.ts [source, 239 lines]
+L40: export class GitHubAdapterNotConfiguredError extends Error {
+L49: export class GitHubAdapterTokenError extends Error {
+L71: export async function getGitHubToken(): Promise<string> {
+L114: export async function getGitHubClient(): Promise<Octokit> {
+L121: export interface GetRepoParams {
+L126: export type GetRepoResult = RestEndpointMethodTypes['repos']['get']['response']['data'];
+L131: export async function getRepo(params: GetRepoParams): Promise<GetRepoResult> {
+L140: export interface ListOpenIssuesParams {
+L146: export type ListOpenIssuesResult =
+L152: export async function listOpenIssues(params: ListOpenIssuesParams): Promise<ListOpenIssuesResult> {
+L170: export interface PostIssueCommentParams {
+L177: export type PostIssueCommentResult =
+L183: export async function postIssueComment(
+L203: export interface OpenPullRequestParams {
+L213: export type OpenPullRequestResult = RestEndpointMethodTypes['pulls']['create']['response']['data'];
+L218: export async function openPullRequest(
+LIMIT L42: message = 'GitHub connector is not configured. Authorize via the Replit GitHub integration (connector: ccfg_github_01K4B9XD3VRVD2F99YM91YTCAF).',
+
+FILE integrations/github/index.ts [source, 20 lines]
+
+
+FILE integrations/shared/fieldMap.util.ts [source, 51 lines]
+L38: export function applyFieldMap<T extends Record<string, unknown> = Record<string, unknown>>(
+
+FILE integrations/state/UnifiedIngestionService.ts [source, 605 lines]
+L40: export const KNOWN_SOURCES = new Set([
+L203: export interface IngestionResult {
+L219: export interface BatchIngestionResult {
+L244: function applyCanonicalAliases(obj: Record<string, unknown>): {
+L268: function isMonetaryFieldName(key: string): boolean {
+L280: export function dollarsToCents(raw: unknown): unknown {
+L298: function normalizeMonetary(
+L326: function validateSinglePayload(source: string, rawPayload: unknown): Record<string, unknown> {
+L350: function normalizeRecord(rawData: Record<string, unknown>): {
+L373: export class UnifiedIngestionService {
+L605: export const unifiedIngestionService = new UnifiedIngestionService();
+
+FILE integrations/state/accountTransfer.service.ts [source, 456 lines]
+L38: type CircuitBreakerState,
+L39: type ResilienceConfig,
+L76: export interface CmsAccountTransferPayload {
+L135: export interface GenerateAtPayloadInput {
+L172: export interface AtTransmissionResult {
+L193: export function generateAtPayload(input: GenerateAtPayloadInput): CmsAccountTransferPayload {
+L275: async function attemptAtPost(url: string, payload: CmsAccountTransferPayload): Promise<Response> {
+L308: export async function transmitAtPayload(
+
+FILE integrations/state/communityResources.service.ts [source, 412 lines]
+L37: export type JawnProgram =
+L49: export interface CommunityResource {
+L61: export interface CommunityResourcesResult {
+L71: interface CircuitBreakerState {
+L98: class CommunityResourcesService {
+L412: export const communityResourcesService = new CommunityResourcesService();
+LIMIT L24: *   STUB      Dev / no-key mode         (deterministic mock data)
+
+FILE integrations/state/cseaAdapter.service.ts [source, 368 lines]
+L43: export interface CseaMatchRecord {
+L56: export interface CseaMatchParams {
+L62: export interface CseaAssertionResult {
+L75: function buildStubRecord(stateCode: string, reason: string): CseaMatchRecord {
+L90: class CseaAdapterService {
+L368: export const cseaAdapter = new CseaAdapterService();
+LIMIT L115: `${SERVICE_NAME}: CSEA_API_KEY or CSEA_API_URL not configured — returning stub. ` +
+LIMIT L135: return buildStubRecord(params.stateCode, 'CSEA_API_KEY or CSEA_API_URL not configured');
+
+FILE integrations/state/dataConnectionStatus.service.ts [source, 316 lines]
+L40: export type ConnectionMode = 'live' | 'stub' | 'unconfigured';
+L47: export interface SourceAdapterStatus {
+L59: export interface DataSourceStatus {
+L73: export interface ConnectionStatusReport {
+L83: function isPresent(val: string | undefined): boolean {
+L87: interface SourceDefinition {
+L209: function resolveEffectiveMode(def: SourceDefinition, globalOverride: boolean): ConnectionMode {
+L221: export function getSourceAdapterStatus(sourceId: string): SourceAdapterStatus {
+L240: export function isSourceConfigured(sourceId: string): boolean {
+L248: export function getConnectionStatus(): ConnectionStatusReport {
+L287: export function logDataConnectionStatus(): void {
+LIMIT L18: * engine to fail closed to pending_review per 42 CFR § 435.916.
+LIMIT L238: * Used by the renewal decision engine; unknown sources return false (fail-closed).
+
+FILE integrations/state/eligibilityChangeEventAdapter.ts [source, 130 lines]
+L23: export type ExternalDataChangeSource =
+L28: export interface ExternalDataChangeEvent {
+L42: export interface EligibilityChangeEventResult {
+L65: export async function handleExternalDataChange(
+
+FILE integrations/state/hsdsIngestion.service.ts [source, 591 lines]
+L42: export type HsdsSyncSource = 'findhelp' | 'open211';
+L44: export interface HsdsSyncResult {
+L56: interface HsdsOrganization {
+L68: interface HsdsService {
+L79: interface HsdsLocation {
+L92: interface HsdsPhone {
+L98: interface HsdsOrganizationRecord {
+L107: class HsdsIngestionService {
+L591: export const hsdsIngestionService = new HsdsIngestionService();
+
+FILE integrations/state/partnerOrganization.service.ts [source, 58 lines]
+L4: export async function findPartnerByApiKey(prefix: string, hash: string) {
+L17: export async function insertPartnerActivitySubmission(data: {
+L47: export async function getPartnerComplianceByCase(caseId: string, partnerId: string) {
+
+FILE integrations/state/propelPartner.types.ts [source, 200 lines]
+L19: export type PropelBenefitProgram = 'SNAP' | 'TANF' | 'WIC' | 'CCDF' | 'LIHEAP';
+L21: export type PropelEBTStatus = 'active' | 'suspended' | 'cancelled' | 'pending_issuance';
+L23: export type PropelOutboundStatus =
+L34: export interface PropelInboundPayload {
+L52: export interface PropelOutboundPayload {
+L76: export interface PropelWebhookEvent {
+L102: export interface PropelLockCardWebhookPayload {
+L120: export interface PropelLockCardWebhookResponse {
+L137: export const PROPEL_CARD_OP_STATUS_CODES: Record<string, string> = {
+L151: export interface PropelPinResetRequest {
+L165: export interface PropelPinResetResponse {
+L180: export interface PropelCardActivationRequest {
+L194: export interface PropelCardActivationResponse {
+LIMIT L141: 'PROPEL_API_KEY absent or Propel API unavailable; operation queued for partner integration. HTTP 503 returned; audit log always written.',
+
+FILE integrations/state/schema/healthDataExchange.schema.ts [source, 182 lines]
+L14: export const x12TransactionLog = pgTable(
+L47: export const fhirResourceLog = pgTable(
+L78: export const cmsBbTokens = pgTable(
+L104: export const communityReferrals = pgTable(
+L132: export const hsdsSyncLog = pgTable(
+L159: export const insertX12TransactionLogSchema = createInsertSchema(x12TransactionLog);
+L160: export const selectX12TransactionLogSchema = createSelectSchema(x12TransactionLog);
+L161: export type X12TransactionLog = typeof x12TransactionLog.$inferSelect;
+L162: export type InsertX12TransactionLog = typeof x12TransactionLog.$inferInsert;
+L164: export const insertCommunityReferralSchema = createInsertSchema(communityReferrals);
+L165: export const selectCommunityReferralSchema = createSelectSchema(communityReferrals);
+L166: export type CommunityReferral = typeof communityReferrals.$inferSelect;
+L167: export type InsertCommunityReferral = typeof communityReferrals.$inferInsert;
+L169: export const insertHsdsSyncLogSchema = createInsertSchema(hsdsSyncLog);
+L170: export const selectHsdsSyncLogSchema = createSelectSchema(hsdsSyncLog);
+L171: export type HsdsSyncLog = typeof hsdsSyncLog.$inferSelect;
+L172: export type InsertHsdsSyncLog = typeof hsdsSyncLog.$inferInsert;
+L174: export const insertFhirResourceLogSchema = createInsertSchema(fhirResourceLog);
+L175: export const selectFhirResourceLogSchema = createSelectSchema(fhirResourceLog);
+L176: export type FhirResourceLog = typeof fhirResourceLog.$inferSelect;
+L177: export type InsertFhirResourceLog = typeof fhirResourceLog.$inferInsert;
+L179: export const insertCmsBbTokensSchema = createInsertSchema(cmsBbTokens);
+L180: export const selectCmsBbTokensSchema = createSelectSchema(cmsBbTokens);
+L181: export type CmsBbTokens = typeof cmsBbTokens.$inferSelect;
+L182: export type InsertCmsBbTokens = typeof cmsBbTokens.$inferInsert;
+
+FILE integrations/state/schema/mcoEncounter.schema.ts [source, 154 lines]
+L19: export const mcoEncounterSubmissions = pgTable(
+L51: export const insertMcoEncounterSubmissionSchema = createInsertSchema(mcoEncounterSubmissions);
+L52: export const selectMcoEncounterSubmissionSchema = createSelectSchema(mcoEncounterSubmissions);
+L53: export type McoEncounterSubmission = typeof mcoEncounterSubmissions.$inferSelect;
+L54: export type InsertMcoEncounterSubmission = typeof mcoEncounterSubmissions.$inferInsert;
+L60: export const mcoEncounterRecords = pgTable(
+L95: export const insertMcoEncounterRecordSchema = createInsertSchema(mcoEncounterRecords);
+L96: export const selectMcoEncounterRecordSchema = createSelectSchema(mcoEncounterRecords);
+L97: export type McoEncounterRecord = typeof mcoEncounterRecords.$inferSelect;
+L98: export type InsertMcoEncounterRecord = typeof mcoEncounterRecords.$inferInsert;
+L104: export const mcoEncounterDiscrepancies = pgTable(
+L127: export const insertMcoEncounterDiscrepancySchema = createInsertSchema(mcoEncounterDiscrepancies);
+L128: export const selectMcoEncounterDiscrepancySchema = createSelectSchema(mcoEncounterDiscrepancies);
+L129: export type McoEncounterDiscrepancy = typeof mcoEncounterDiscrepancies.$inferSelect;
+L130: export type InsertMcoEncounterDiscrepancy = typeof mcoEncounterDiscrepancies.$inferInsert;
+L134: export const DiscrepancyType = {
+L142: export type DiscrepancyTypeValue = (typeof DiscrepancyType)[keyof typeof DiscrepancyType];
+L144: export const SubmissionStatus = {
+L152: export const submitMcoEncounterSchema = z.object({
+
+FILE integrations/state/schema/mef.schema.ts [source, 128 lines]
+L17: export const mefSessionStatusEnum = pgEnum('mef_session_status', [
+L26: export const mefSessionPool = pgTable(
+L51: export const mefSubmissionQueue = pgTable(
+L87: export const insertMefSessionPoolSchema = createInsertSchema(mefSessionPool);
+L88: export const selectMefSessionPoolSchema = createSelectSchema(mefSessionPool);
+L89: export type MefSessionPool = typeof mefSessionPool.$inferSelect;
+L90: export type InsertMefSessionPool = typeof mefSessionPool.$inferInsert;
+L92: export const insertMefSubmissionQueueSchema = createInsertSchema(mefSubmissionQueue);
+L93: export const selectMefSubmissionQueueSchema = createSelectSchema(mefSubmissionQueue);
+L94: export type MefSubmissionQueue = typeof mefSubmissionQueue.$inferSelect;
+L95: export type InsertMefSubmissionQueue = typeof mefSubmissionQueue.$inferInsert;
+L97: export const efileAckStatusEnum = pgEnum('efile_ack_status', ['A', 'R', 'P']);
+L99: export const efileAcknowledgments = pgTable(
+L125: export const insertEfileAcknowledgmentSchema = createInsertSchema(efileAcknowledgments);
+L126: export const selectEfileAcknowledgmentSchema = createSelectSchema(efileAcknowledgments);
+L127: export type EfileAcknowledgment = typeof efileAcknowledgments.$inferSelect;
+L128: export type InsertEfileAcknowledgment = typeof efileAcknowledgments.$inferInsert;
+
+FILE integrations/state/schema/taxVita.schema.ts [source, 1610 lines]
+L27: export const taxYearEitcConfig = pgTable(
+L57: export type TaxYearEitcConfig = typeof taxYearEitcConfig.$inferSelect;
+L59: export type InsertTaxYearEitcConfig = typeof taxYearEitcConfig.$inferInsert;
+L65: export const taxYearCtcConfig = pgTable(
+L95: export type TaxYearCtcConfig = typeof taxYearCtcConfig.$inferSelect;
+L97: export type InsertTaxYearCtcConfig = typeof taxYearCtcConfig.$inferInsert;
+L133: export const vitaIntakeSessions = pgTable(
+L422: export type VitaIntakeSession = typeof vitaIntakeSessions.$inferSelect;
+L424: export type InsertVitaIntakeSession = typeof vitaIntakeSessions.$inferInsert;
+L430: export const federalTaxReturns = pgTable(
+L490: export type FederalTaxReturn = typeof federalTaxReturns.$inferSelect;
+L492: export type InsertFederalTaxReturn = typeof federalTaxReturns.$inferInsert;
+L498: export const marylandTaxReturns = pgTable(
+L553: export type MarylandTaxReturn = typeof marylandTaxReturns.$inferSelect;
+L555: export type InsertMarylandTaxReturn = typeof marylandTaxReturns.$inferInsert;
+L557: export const taxDocuments = pgTable('tax_documents', {
+L581: export type TaxDocument = typeof taxDocuments.$inferSelect;
+L583: export type InsertTaxDocument = typeof taxDocuments.$inferInsert;
+L591: export const localTaxRates = pgTable(
+L619: export type LocalTaxRate = typeof localTaxRates.$inferSelect;
+L620: export type InsertLocalTaxRate = typeof localTaxRates.$inferInsert;
+L622: export type CountyTaxRate = LocalTaxRate;
+L623: export type InsertCountyTaxRate = InsertLocalTaxRate;
+L633: export const vitaSites = pgTable(
+L711: export type VitaSite = typeof vitaSites.$inferSelect;
+L713: export type InsertVitaSite = typeof vitaSites.$inferInsert;
+L719: export const vitaPreparerCertifications = pgTable(
+L777: export type VitaPreparerCertification = typeof vitaPreparerCertifications.$inferSelect;
+L779: export type InsertVitaPreparerCertification = typeof vitaPreparerCertifications.$inferInsert;
+L785: export const vitaReturnSummaries = pgTable(
+L894: export type VitaReturnSummary = typeof vitaReturnSummaries.$inferSelect;
+L896: export type InsertVitaReturnSummary = typeof vitaReturnSummaries.$inferInsert;
+L902: export const vitaSiteStatistics = pgTable(
+L975: export type VitaSiteStatistic = typeof vitaSiteStatistics.$inferSelect;
+L977: export type InsertVitaSiteStatistic = typeof vitaSiteStatistics.$inferInsert;
+
+FILE integrations/state/schema/vitaEroAttestation.schema.ts [source, 90 lines]
+L47: export const vitaEroAttestations = pgTable(
+L83: export const insertVitaEroAttestationSchema = createInsertSchema(vitaEroAttestations, {
+L87: export const selectVitaEroAttestationSchema = createSelectSchema(vitaEroAttestations);
+L89: export type VitaEroAttestation = typeof vitaEroAttestations.$inferSelect;
+L90: export type InsertVitaEroAttestation = typeof vitaEroAttestations.$inferInsert;
+
+FILE integrations/state/schema/vitaSponsors.schema.ts [source, 54 lines]
+L23: export const vitaSponsors = pgTable(
+L43: export const insertVitaSponsorSchema = createInsertSchema(vitaSponsors, {
+L51: export const selectVitaSponsorSchema = createSelectSchema(vitaSponsors);
+L53: export type VitaSponsor = typeof vitaSponsors.$inferSelect;
+L54: export type InsertVitaSponsor = typeof vitaSponsors.$inferInsert;
+
+FILE integrations/state/schema/xsd/NOTICE.md [documentation, 77 lines]
+L1: # IRS MeF Schema — Access Notice
+L3: ## Why the actual IRS MeF XSD files are not committed here
+L20: ## What `efile-return-2024.xsd` is and how its element names were verified
+L48: ## IRS1040 body uses `xs:any`
+L63: ## Path to full IRS XSD validation
+
+FILE integrations/state/schema/xsd/efile-return-2024.xsd [asset-or-data, ? lines]
+
+
+FILE integrations/state/schema/xsd/md-ifile-502.xsd [asset-or-data, ? lines]
+
+
+FILE integrations/state/stateLegacySystem/adapter.interface.ts [source, 180 lines]
+L35: export interface AdapterVersionMeta {
+L42: export interface CircuitBreakerConfig {
+L50: export interface CaseSearchParams {
+L57: export interface EECaseSearchResult {
+L72: export interface EECaseHistory {
+L84: export interface EEEligibilityParams {
+L93: export interface EEEligibilityResult {
+L103: export interface EEBenefitParams {
+L119: export interface EEBenefitResult {
+L132: export interface EEWageRecord {
+L140: export interface EECaseSubmission {
+L147: export interface EESubmissionResult {
+L154: export interface EEConnectionStatus {
+L162: export interface StateLegacySystemAdapter {
+LIMIT L39: protocol: 'REST' | 'SOAP' | 'MIS' | 'GATEWAY' | 'MOCK';
+
+FILE integrations/state/stateLegacySystem/adapters/arizonaDESONE.adapter.ts [source, 402 lines]
+L63: type CircuitBreakerState,
+L64: type ResilienceConfig,
+L82: function redactKey(key: string): string {
+L91: export const FIELD_MAP: Record<string, string> = {
+L114: class ArizonaDESONEAdapter implements StateLegacySystemAdapter {
+L402: export const arizonaDESONEAdapter = new ArizonaDESONEAdapter();
+LIMIT L378: endpoint: this.apiUrl || 'https://des.az.gov/desone/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/calSAWS.adapter.ts [source, 379 lines]
+L29: type CircuitBreakerState,
+L30: type ResilienceConfig,
+L51: interface OAuthTokenCache {
+L56: function redactSecret(s: string): string {
+L65: export const FIELD_MAP: Record<string, string> = {
+L88: class CalSAWSAdapter implements StateLegacySystemAdapter {
+L379: export const calSAWSAdapter = new CalSAWSAdapter();
+LIMIT L13: * Fail-closed design:
+LIMIT L355: endpoint: this.apiUrl || 'https://calsaws.org/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/coloradoCBMS.adapter.ts [source, 399 lines]
+L64: type CircuitBreakerState,
+L65: type ResilienceConfig,
+L83: function redactKey(key: string): string {
+L92: export const FIELD_MAP: Record<string, string> = {
+L115: class ColoradoCBMSAdapter implements StateLegacySystemAdapter {
+L399: export const coloradoCBMSAdapter = new ColoradoCBMSAdapter();
+LIMIT L375: endpoint: this.apiUrl || 'https://cbms.cdhs.state.co.us/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/floridaACCESS.adapter.ts [source, 367 lines]
+L33: type CircuitBreakerState,
+L34: type ResilienceConfig,
+L52: function redactKey(key: string): string {
+L61: export const FIELD_MAP: Record<string, string> = {
+L84: class FloridaACCESSAdapter implements StateLegacySystemAdapter {
+L367: export const floridaACCESSAdapter = new FloridaACCESSAdapter();
+LIMIT L343: endpoint: this.apiUrl || 'https://access.dcf.state.fl.us/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/georgiaCompass.adapter.ts [source, 403 lines]
+L64: type CircuitBreakerState,
+L65: type ResilienceConfig,
+L83: function redactKey(key: string): string {
+L92: export const FIELD_MAP: Record<string, string> = {
+L115: class GeorgiaCOMPASSAdapter implements StateLegacySystemAdapter {
+L403: export const georgiaCOMPASSAdapter = new GeorgiaCOMPASSAdapter();
+LIMIT L379: endpoint: this.apiUrl || 'https://compass.dhs.georgia.gov/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/illinoisIES.adapter.ts [source, 417 lines]
+L48: type CircuitBreakerState,
+L49: type ResilienceConfig,
+L52: function redactKey(key: string): string {
+L57: function buildSoapEnvelope(operation: string, body: Record<string, unknown>): string {
+L76: async function parseSoapResponse<T>(xml: string, operation: string): Promise<T> {
+L89: export const FIELD_MAP: Record<string, string> = {
+L112: class IllinoisIESAdapter implements StateLegacySystemAdapter {
+L417: export const illinoisIESAdapter = new IllinoisIESAdapter();
+LIMIT L12: * Fail-closed design:
+LIMIT L394: endpoint: this.apiUrl || 'https://ilies.illinois.gov/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/maineACES.adapter.ts [source, 387 lines]
+L53: type CircuitBreakerState,
+L54: type ResilienceConfig,
+L72: function redactKey(key: string): string {
+L81: export const FIELD_MAP: Record<string, string> = {
+L104: class MaineACESAdapter implements StateLegacySystemAdapter {
+L387: export const maineACESAdapter = new MaineACESAdapter();
+LIMIT L363: endpoint: this.apiUrl || 'https://ofi.dhhs.maine.gov/aces/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/marylandBeacon.adapter.ts [source, 554 lines]
+L37: type CircuitBreakerState,
+L38: type ResilienceConfig,
+L49: export const BeaconEligibilityResponseSchema = z.object({
+L61: export const BeaconCaseSearchResponseSchema = z.object({
+L95: interface AuditLogEntry {
+L111: export const FIELD_MAP: Record<string, string> = {
+L134: class MarylandBEACONAdapter implements StateLegacySystemAdapter {
+L554: export const marylandBeaconAdapter = new MarylandBEACONAdapter();
+LIMIT L9: *   Returns mock data for testing workflows. Logs all operations for audit trail.
+LIMIT L10: *   Fail-closed: all production-only operations return explicit error messages.
+LIMIT L284: const mockResults = this.getMockCaseSearchResults(params);
+LIMIT L285: return { ...mockResults, stub: this.isStubMode };
+
+FILE integrations/state/stateLegacySystem/adapters/mdThink.adapter.ts [source, 298 lines]
+L29: type CircuitBreakerState,
+L30: type ResilienceConfig,
+L48: export class AdapterNotConfiguredError extends Error {
+L57: function redactKey(key: string): string {
+L66: export const FIELD_MAP: Record<string, string> = {
+L89: class MDThinkAdapter implements StateLegacySystemAdapter {
+L298: export const mdThinkAdapter = new MDThinkAdapter();
+LIMIT L16: * Fail-closed design:
+LIMIT L51: super(`[${adapterName}] Integration not configured. Missing: ${missingVars.join(', ')}`);
+LIMIT L275: endpoint: this.apiUrl || 'https://mdthink.maryland.gov/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/minnesotaMAXIS.adapter.ts [source, 432 lines]
+L35: type CircuitBreakerState,
+L36: type ResilienceConfig,
+L55: function redactKey(key: string): string {
+L64: export const FIELD_MAP: Record<string, string> = {
+L85: class MinnesotaMAXISAdapter implements StateLegacySystemAdapter {
+L432: export const minnesotaMAXISAdapter = new MinnesotaMAXISAdapter();
+LIMIT L408: endpoint: this.apiUrl || 'https://mis.dhs.mn.gov/v1 (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/missouriFAMIS.adapter.ts [source, 395 lines]
+L57: type CircuitBreakerState,
+L58: type ResilienceConfig,
+L76: function redactKey(key: string): string {
+L85: export const FIELD_MAP: Record<string, string> = {
+L108: class MissouriFAMISAdapter implements StateLegacySystemAdapter {
+L395: export const missouriFAMISAdapter = new MissouriFAMISAdapter();
+LIMIT L371: endpoint: this.apiUrl || 'https://famis.dss.mo.gov/connect/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/newJerseyTEPS.adapter.ts [source, 436 lines]
+L60: type CircuitBreakerState,
+L61: type ResilienceConfig,
+L79: interface OAuthTokenCache {
+L84: function redactKey(key: string): string {
+L93: export const FIELD_MAP: Record<string, string> = {
+L116: class NewJerseyTEPSAdapter implements StateLegacySystemAdapter {
+L436: export const newJerseyTEPSAdapter = new NewJerseyTEPSAdapter();
+LIMIT L412: endpoint: this.apiUrl || 'https://connect.state.nj.us/teps/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/newMexicoASPEN.adapter.ts [source, 396 lines]
+L60: type CircuitBreakerState,
+L61: type ResilienceConfig,
+L79: function redactKey(key: string): string {
+L88: export const FIELD_MAP: Record<string, string> = {
+L111: class NewMexicoASPENAdapter implements StateLegacySystemAdapter {
+L396: export const newMexicoASPENAdapter = new NewMexicoASPENAdapter();
+LIMIT L372: endpoint: this.apiUrl || 'https://isd.hsd.state.nm.us/aspen/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/newYorkWMS.adapter.ts [source, 442 lines]
+L35: type CircuitBreakerState,
+L36: type ResilienceConfig,
+L55: function redactKey(key: string): string {
+L64: export const FIELD_MAP: Record<string, string> = {
+L84: class NewYorkWMSAdapter implements StateLegacySystemAdapter {
+L442: export const newYorkWMSAdapter = new NewYorkWMSAdapter();
+LIMIT L418: endpoint: this.apiUrl || 'https://nyshelps.otda.ny.gov/gateway (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/northCarolinaNcFast.adapter.ts [source, 405 lines]
+L65: type CircuitBreakerState,
+L66: type ResilienceConfig,
+L84: function redactKey(key: string): string {
+L93: export const FIELD_MAP: Record<string, string> = {
+L116: class NorthCarolinaNcFastAdapter implements StateLegacySystemAdapter {
+L405: export const northCarolinaNcFastAdapter = new NorthCarolinaNcFastAdapter();
+LIMIT L381: endpoint: this.apiUrl || 'https://ncfast.dhhs.nc.gov/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/ohioBenefits.adapter.ts [source, 439 lines]
+L36: type CircuitBreakerState,
+L37: type ResilienceConfig,
+L55: interface OAuthTokenCache {
+L60: function redactSecret(s: string): string {
+L69: export const FIELD_MAP: Record<string, string> = {
+L92: class OhioBenefitsAdapter implements StateLegacySystemAdapter {
+L439: export const ohioBenefitsAdapter = new OhioBenefitsAdapter();
+LIMIT L415: endpoint: this.apiUrl || 'https://ohiobenefits.odjfs.state.oh.us/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/pennsylvaniaCOMPASS.adapter.ts [source, 443 lines]
+L40: type CircuitBreakerState,
+L41: type ResilienceConfig,
+L59: function redactKey(key: string): string {
+L68: export const FIELD_MAP: Record<string, string> = {
+L91: class PennsylvaniaCOMPASSAdapter implements StateLegacySystemAdapter {
+L443: export const pennsylvaniaCOMPASSAdapter = new PennsylvaniaCOMPASSAdapter();
+LIMIT L419: endpoint: this.apiUrl || 'https://compass.dhs.pa.gov/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/texasTIERS.adapter.ts [source, 372 lines]
+L35: type CircuitBreakerState,
+L36: type ResilienceConfig,
+L54: function redactKey(key: string): string {
+L63: export const FIELD_MAP: Record<string, string> = {
+L86: class TexasTIERSAdapter implements StateLegacySystemAdapter {
+L372: export const texasTIERSAdapter = new TexasTIERSAdapter();
+LIMIT L348: endpoint: this.apiUrl || 'https://tiers.hhsc.texas.gov/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/virginiaCommonHelp.adapter.ts [source, 415 lines]
+L65: type CircuitBreakerState,
+L66: type ResilienceConfig,
+L84: function redactKey(key: string): string {
+L93: export const FIELD_MAP: Record<string, string> = {
+L116: class VirginiaCommonHelpAdapter implements StateLegacySystemAdapter {
+L415: export const virginiaCommonHelpAdapter = new VirginiaCommonHelpAdapter();
+LIMIT L391: endpoint: this.apiUrl || 'https://commonhelp.dss.virginia.gov/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/adapters/washingtonACES.adapter.ts [source, 430 lines]
+L36: type CircuitBreakerState,
+L37: type ResilienceConfig,
+L55: interface OAuthTokenCache {
+L60: function redactSecret(s: string): string {
+L69: export const FIELD_MAP: Record<string, string> = {
+L92: class WashingtonACESAdapter implements StateLegacySystemAdapter {
+L430: export const washingtonACESAdapter = new WashingtonACESAdapter();
+LIMIT L328: // instead of the hardcoded placeholder. getSnapMaxAllotment is synchronous
+LIMIT L406: endpoint: this.apiUrl || 'https://aces.dshs.wa.gov/api (not configured)',
+
+FILE integrations/state/stateLegacySystem/registry.ts [source, 220 lines]
+L56: class StateLegacySystemRegistry {
+L179: export const stateLegacySystemRegistry = new StateLegacySystemRegistry();
+
+FILE integrations/state/swica/adapters/md.swica.adapter.ts [source, 177 lines]
+L47: function stubRecords(quarterRange: QuarterRange): WageRecord[] {
+L70: class MarylandSwicaAdapter implements SwicaAdapter {
+L177: export const mdSwicaAdapter: SwicaAdapter = new MarylandSwicaAdapter();
+LIMIT L13: * CIRCUIT-BREAKER FALLBACK (5xx or network failure; upstream unavailable):
+LIMIT L14: *   Returns synthetic wage records with stub=true.
+LIMIT L24: *     (circuit-breaker pattern: upstream unavailable, not misconfigured).
+LIMIT L85: 'or use integrations/state/swica/stubs/mdSwica.stub.ts explicitly for synthetic data.',
+
+FILE integrations/state/swica/adapters/ny.swica.adapter.ts [source, 176 lines]
+L46: function stubRecords(quarterRange: QuarterRange): WageRecord[] {
+L69: class NewYorkSwicaAdapter implements SwicaAdapter {
+L176: export const nySwicaAdapter: SwicaAdapter = new NewYorkSwicaAdapter();
+LIMIT L13: * CIRCUIT-BREAKER FALLBACK (5xx or network failure; upstream unavailable):
+LIMIT L14: *   Returns synthetic wage records with stub=true.
+LIMIT L84: 'or use integrations/state/swica/stubs/nySwica.stub.ts explicitly for synthetic data.',
+LIMIT L90: `${LOG_TAG} Circuit OPEN — NY DOL SWICA unavailable; returning circuit-breaker stub fallback.`,
+
+FILE integrations/state/swica/adapters/pa.swica.adapter.ts [source, 176 lines]
+L46: function stubRecords(quarterRange: QuarterRange): WageRecord[] {
+L69: class PennsylvaniaSwicaAdapter implements SwicaAdapter {
+L176: export const paSwicaAdapter: SwicaAdapter = new PennsylvaniaSwicaAdapter();
+LIMIT L13: * CIRCUIT-BREAKER FALLBACK (5xx or network failure; upstream unavailable):
+LIMIT L14: *   Returns synthetic wage records with stub=true.
+LIMIT L84: 'or use integrations/state/swica/stubs/paSwica.stub.ts explicitly for synthetic data.',
+LIMIT L90: `${LOG_TAG} Circuit OPEN — PA OUC SWICA unavailable; returning circuit-breaker stub fallback.`,
+
+FILE integrations/state/swica/index.ts [source, 188 lines]
+L76: export function getSwicaAdapter(stateCode: string): SwicaAdapter | null {
+L83: export function getSupportedSwicaStates(): string[] {
+L95: export type SwicaMouUrgency = 'expired' | 'critical_7' | 'warning_30' | 'warning_60' | 'ok';
+L97: export interface SwicaMouExpiryStatus {
+L111: export function getSwicaMouExpiryStatus(): SwicaMouExpiryStatus[] {
+L172: export function getSwicaAdapterStatus(): Array<{
+
+FILE integrations/state/swica/stubs/flSwica.stub.ts [source, 107 lines]
+L21: class FloridaSwicaAdapter implements SwicaAdapter {
+L107: export const flSwicaAdapter: SwicaAdapter = new FloridaSwicaAdapter();
+LIMIT L5: *   Returns synthetic wage records; SSN is NOT transmitted.
+LIMIT L35: `${LOG_TAG} STUB — FL DEO CONNECT SWICA live integration not configured. ` +
+
+FILE integrations/state/swica/stubs/ilSwica.stub.ts [source, 107 lines]
+L21: class IllinoisSwicaAdapter implements SwicaAdapter {
+L107: export const ilSwicaAdapter: SwicaAdapter = new IllinoisSwicaAdapter();
+LIMIT L5: *   Returns synthetic wage records; SSN is NOT transmitted.
+LIMIT L35: `${LOG_TAG} STUB — IL IDES SWICA live integration not configured. ` +
+
+FILE integrations/state/swica/stubs/mdSwica.stub.ts [source, 110 lines]
+L24: class MarylandSwicaAdapter implements SwicaAdapter {
+L110: export const mdSwicaAdapter: SwicaAdapter = new MarylandSwicaAdapter();
+LIMIT L9: *   Returns synthetic wage records; SSN is NOT transmitted in stub mode.
+
+FILE integrations/state/swica/stubs/nySwica.stub.ts [source, 107 lines]
+L21: class NewYorkSwicaAdapter implements SwicaAdapter {
+L107: export const nySwicaAdapter: SwicaAdapter = new NewYorkSwicaAdapter();
+LIMIT L5: *   Returns synthetic wage records; SSN is NOT transmitted.
+LIMIT L35: `${LOG_TAG} STUB — NY DOL SWICA live integration not configured. ` +
+
+FILE integrations/state/swica/stubs/ohSwica.stub.ts [source, 107 lines]
+L21: class OhioSwicaAdapter implements SwicaAdapter {
+L107: export const ohSwicaAdapter: SwicaAdapter = new OhioSwicaAdapter();
+LIMIT L5: *   Returns synthetic wage records; SSN is NOT transmitted.
+LIMIT L35: `${LOG_TAG} STUB — OH ODJFS WRIS2 live integration not configured. ` +
+
+FILE integrations/state/swica/stubs/paSwica.stub.ts [source, 107 lines]
+L21: class PennsylvaniaSwicaAdapter implements SwicaAdapter {
+L107: export const paSwicaAdapter: SwicaAdapter = new PennsylvaniaSwicaAdapter();
+LIMIT L5: *   Returns synthetic wage records; SSN is NOT transmitted.
+LIMIT L35: `${LOG_TAG} STUB — PA OUC SWICA live integration not configured. ` +
+
+FILE integrations/state/swica/stubs/txSwica.stub.ts [source, 107 lines]
+L21: class TexasSwicaAdapter implements SwicaAdapter {
+L107: export const txSwicaAdapter: SwicaAdapter = new TexasSwicaAdapter();
+LIMIT L5: *   Returns synthetic wage records; SSN is NOT transmitted.
+LIMIT L35: `${LOG_TAG} STUB — TX TWC SWICA live integration not configured. ` +
+
+FILE integrations/state/swica/swica.circuit-breaker.ts [source, 72 lines]
+L18: export type CircuitState = 'CLOSED' | 'OPEN' | 'HALF_OPEN';
+L20: export interface CircuitBreakerOptions {
+L26: export class SwicaCircuitBreaker {
+
+FILE integrations/state/swica/swica.interface.ts [source, 59 lines]
+L25: export interface QuarterRange {
+L33: export interface WageRecord {
+L52: export interface SwicaAdapter {
+LIMIT L18: * available; all others log a stub warning and return placeholder records.
+LIMIT L50: *   realistic synthetic records.
+
+FILE integrations/state/webhook.repository.ts [source, 39 lines]
+L5: type Webhook,
+L6: type InsertWebhookDeliveryLog,
+L10: export async function getWebhook(id: string): Promise<Webhook | undefined> {
+L15: export async function getWebhooks(filters?: {
+L28: export async function updateWebhook(id: string, updates: Partial<Webhook>): Promise<Webhook> {
+L37: export async function createWebhookDeliveryLog(data: InsertWebhookDeliveryLog): Promise<void> {

@@ -1,0 +1,168 @@
+FILE .handoff/backlog.md [documentation, 245 lines]
+L6: # Backlog
+L13: ## Security findings not yet fixed (2026-10-21)
+L25: ## Docs and copy
+L101: ## Workflow setup findings (2026-10-31)
+L153: ## Whole-application review of 2026-11-09 (items that need an owner decision or a new name)
+L159: ## Security passes of 2026-11-01
+
+FILE .handoff/closed_questions.md [documentation, 37 lines]
+L6: # Closed questions
+L10: ## JAWN code and data
+L17: ## Docs and GitBook
+L23: ## Better Government Lab research
+L35: ## Competitors
+
+FILE .handoff/handoff-qc-platform-jawn-10.md [documentation, 256 lines]
+L6: # active-memory handoff: QC Platform JAWN
+L10: ## 0. Instructions for Claude (read first)
+L21: ## 1. Mission
+L28: ## 2. About the user (as relevant to this work)
+L36: ## 3. Style & communication
+L45: ## 4. Hard rules (word for word)
+L79: ## 5. Corrections log
+L150: ## 6. Decisions
+L171: ## 7. Changed / rejected
+L182: ## 8. Data & facts (exact)
+L202: ## 9. People, terms & names
+L208: ## 10. Work state
+
+FILE .handoff/handoff-qc-platform-jawn-11.md [documentation, 259 lines]
+L6: # active-memory handoff: QC Platform JAWN
+L10: ## 0. Instructions for Claude (read first)
+L21: ## 1. Mission
+L28: ## 2. About the user (as relevant to this work)
+L36: ## 3. Style & communication
+L45: ## 4. Hard rules (word for word)
+L79: ## 5. Corrections log
+L150: ## 6. Decisions
+L171: ## 7. Changed / rejected
+L182: ## 8. Data & facts (exact)
+L204: ## 9. People, terms & names
+L210: ## 10. Work state
+
+FILE .handoff/handoff-qc-platform-jawn-12.md [documentation, 273 lines]
+L6: # active-memory handoff: QC Platform JAWN
+L10: ## 0. Instructions for Claude (read first)
+L21: ## 1. Mission
+L28: ## 2. About the user (as relevant to this work)
+L36: ## 3. Style & communication
+L45: ## 4. Hard rules (word for word)
+L79: ## 5. Corrections log
+L153: ## 6. Decisions
+L180: ## 7. Changed / rejected
+L195: ## 8. Data & facts (exact)
+L219: ## 9. People, terms & names
+L225: ## 10. Work state
+
+FILE .handoff/handoff-qc-platform-jawn-13.md [documentation, 312 lines]
+L6: # active-memory handoff: QC Platform JAWN
+L10: ## 0. Instructions for Claude (read first)
+L21: ## 1. Mission
+L28: ## 2. About the user (as relevant to this work)
+L36: ## 3. Style & communication
+L45: ## 4. Hard rules (word for word)
+L81: ## 5. Corrections log
+L159: ## 6. Decisions
+L191: ## 7. Changed / rejected
+L209: ## 8. Data & facts (exact)
+L230: ## 9. People, terms & names
+L236: ## 10. Work state
+
+FILE .handoff/handoff-qc-platform-jawn-14.md [documentation, 370 lines]
+L6: # active-memory handoff: QC Platform JAWN
+L10: ## 0. Instructions for Claude (read first)
+L21: ## 1. Mission
+L28: ## 2. About the user (as relevant to this work)
+L36: ## 3. Style & communication
+L45: ## 4. Hard rules (word for word)
+L89: ## 5. Corrections log
+L179: ## 6. Decisions
+L225: ## 7. Changed / rejected
+L249: ## 8. Data & facts (exact)
+L291: ## 9. People, terms & names
+L297: ## 10. Work state
+
+FILE .handoff/handoff-qc-platform-jawn-15.md [documentation, 375 lines]
+L6: # active-memory handoff: QC Platform JAWN
+L10: ## 0. Instructions for Claude (read first)
+L21: ## 1. Mission
+L28: ## 2. About the user (as relevant to this work)
+L36: ## 3. Style & communication
+L45: ## 4. Hard rules (word for word)
+L89: ## 5. Corrections log
+L181: ## 6. Decisions
+L236: ## 7. Changed / rejected
+L265: ## 8. Data & facts (exact)
+L316: ## 9. People, terms & names
+L322: ## 10. Work state
+
+FILE .handoff/handoff-qc-platform-jawn-16.md [documentation, 406 lines]
+L6: # active-memory handoff: QC Platform JAWN
+L10: ## 0. Instructions for Claude (read first)
+L21: ## 1. Mission
+L28: ## 2. About the user (as relevant to this work)
+L36: ## 3. Style & communication
+L45: ## 4. Hard rules (word for word)
+L92: ## 5. Corrections log
+L186: ## 6. Decisions
+L249: ## 7. Changed / rejected
+L281: ## 8. Data & facts (exact)
+L349: ## 9. People, terms & names
+L355: ## 10. Work state
+
+FILE .handoff/handoff-qc-platform-jawn-17.md [documentation, 423 lines]
+L6: # active-memory handoff: QC Platform JAWN
+L10: ## 0. Instructions for Claude (read first)
+L21: ## 1. Mission
+L28: ## 2. About the user (as relevant to this work)
+L36: ## 3. Style & communication
+L45: ## 4. Hard rules (word for word)
+L92: ## 5. Corrections log
+L191: ## 6. Decisions
+L254: ## 7. Changed / rejected
+L290: ## 8. Data & facts (exact)
+L366: ## 9. People, terms & names
+L372: ## 10. Work state
+
+FILE .handoff/handoff-qc-platform-jawn-8.md [documentation, 272 lines]
+L6: # active-memory handoff: QC Platform JAWN
+L10: ## 0. Instructions for Claude (read first)
+L21: ## 1. Mission
+L27: ## 2. About the user (as relevant to this work)
+L34: ## 3. Style & communication
+L43: ## 4. Hard rules (word for word)
+L74: ## 5. Corrections log
+L139: ## 6. Decisions
+L173: ## 7. Changed / rejected
+L195: ## 8. Data & facts (exact)
+L224: ## 9. People, terms & names
+L231: ## 10. Work state
+
+FILE .handoff/handoff-qc-platform-jawn-9.md [documentation, 283 lines]
+L6: # active-memory handoff: QC Platform JAWN
+L10: ## 0. Instructions for Claude (read first)
+L21: ## 1. Mission
+L28: ## 2. About the user (as relevant to this work)
+L36: ## 3. Style & communication
+L45: ## 4. Hard rules (word for word)
+L77: ## 5. Corrections log
+L145: ## 6. Decisions
+L182: ## 7. Changed / rejected
+L206: ## 8. Data & facts (exact)
+L234: ## 9. People, terms & names
+L241: ## 10. Work state
+
+FILE .handoff/handoff-qc-platform.md [documentation, 364 lines]
+L1: # active-memory handoff: qc-platform workflow check, audit trail review, policy chat retrieval and CI on CircleCI
+L5: ## 0. Instructions for Claude (read first)
+L16: ## 1. Mission
+L25: ## 2. About the user (as relevant to this work)
+L32: ## 3. Style & communication
+L41: ## 4. Hard rules (word for word)
+L73: ## 5. Corrections log
+L132: ## 6. Decisions
+L182: ## 7. Changed / rejected
+L216: ## 8. Data & facts (exact)
+L258: ### Results of the three skills run for this handoff (2026-10-22)
+L264: ## 9. People, terms & names

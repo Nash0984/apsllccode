@@ -1,0 +1,25 @@
+FILE deploy/docker-compose.yml [config, ? lines]
+
+
+FILE deploy/env.example [asset-or-data, ? lines]
+
+
+FILE deploy/k3s/tier0-qc-sidecar.yaml [config, ? lines]
+
+
+FILE deploy/k3s/tier1-monolith.yaml [config, ? lines]
+
+
+FILE deploy/k8s/kustomization.yaml [config, ? lines]
+
+
+FILE deploy/k8s/migrate-job-helm-hook.yaml [config, ? lines]
+
+
+FILE deploy/k8s/migrate-job.yaml [config, ? lines]
+
+
+FILE deploy/k8s/overlays/production/kustomization.yaml [config, ? lines]
+
+
+FILE deploy/k8s/overlays/staging/kustomization.yaml [config, ? lines]

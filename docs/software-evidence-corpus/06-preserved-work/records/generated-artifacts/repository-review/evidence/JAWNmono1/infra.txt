@@ -1,0 +1,44 @@
+FILE infra/pulumi/.gitignore [asset-or-data, ? lines]
+
+
+FILE infra/pulumi/Pulumi.dev.yaml.example [asset-or-data, ? lines]
+
+
+FILE infra/pulumi/Pulumi.yaml [config, ? lines]
+
+
+FILE infra/pulumi/README.md [documentation, 72 lines]
+L1: # JAWN Tier-2 Pulumi Infrastructure Stack
+L6: ## Architecture
+L16: ## Prerequisites
+L24: ## Configuration
+L29: # 1. Create/select the stack
+L32: # 2. Set required secrets
+L38: # 3. Set required plain values
+L43: # 4. Optional overrides
+L50: ## Deploy
+L66: ## Destroy
+
+FILE infra/pulumi/index.ts [source, 225 lines]
+L72: description: 'SSH restricted to deployer',
+L79: description: 'HTTP (redirect to HTTPS)',
+L86: description: 'HTTPS public',
+L93: description: 'All outbound',
+L206: export const serverIpv4 = server.ipv4Address;
+L207: export const serverId = server.id;
+L208: export const networkId = network.id;
+L209: export const firewallId = firewall.id;
+L211: export const dnsFqdn = fqdn;
+L212: export const dnsRecordId = dnsRecord.id;
+L214: export const kubeconfig = pulumi.secret(kubeconfigFetch.stdout);
+L219: export const databaseUrl = pulumi.secret(
+L223: export const redisUrl = pulumi.secret(pulumi.interpolate`redis://:${redisPassword}@10.0.1.12:6379`);
+L225: export const stateCodeOut = stateCode;
+
+FILE infra/pulumi/package-lock.json [config, ? lines]
+
+
+FILE infra/pulumi/package.json [config, 18 lines]
+{"name": "jawn-infra", "description": "JAWN Pulumi TypeScript IaC — Hetzner Cloud Tier-2 provisioning", "scripts": {"build": "tsc"}, "dependencies": {"@pulumi/hcloud": "^1.21.0", "@pulumi/pulumi": "^3.136.0", "@pulumi/command": "^1.0.1"}}
+
+FILE infra/pulumi/tsconfig.json [config, ? lines]

@@ -1,0 +1,615 @@
+FILE settings/agencies/de/deployment.json [config, ? lines]
+
+
+FILE settings/agencies/de/policy.json [config, ? lines]
+
+
+FILE settings/agencies/demo/deployment.json [config, ? lines]
+
+
+FILE settings/agencies/demo/policy.json [config, ? lines]
+
+
+FILE settings/agencies/dev-keycloak/deployment.json [config, ? lines]
+
+
+FILE settings/agencies/dev-keycloak/policy.json [config, ? lines]
+
+
+FILE settings/agencies/training/deployment.json [config, ? lines]
+
+
+FILE settings/agencies/training/policy.json [config, ? lines]
+
+
+FILE settings/compliance/nist-800-53-moderate.json [config, ? lines]
+
+
+FILE settings/data/fns-245-codes.json [config, ? lines]
+
+
+FILE settings/data/fns-380-1-codes.json [config, ? lines]
+
+
+FILE settings/data/snap-national-error-rates.json [config, ? lines]
+
+
+FILE settings/data/snap-state-error-rates.json [config, ? lines]
+
+
+FILE settings/design/uswds-system-colors.json [config, ? lines]
+
+
+FILE settings/iee/composite-test.json [config, ? lines]
+
+
+FILE settings/policy/base.json [config, ? lines]
+
+
+FILE settings/rules/snap-eligibility.json [config, ? lines]
+
+
+FILE settings/rules/snap-procedure.json [config, ? lines]
+
+
+FILE settings/rules/snap-qc-liability.json [config, ? lines]
+
+
+FILE settings/rules/snap-qc-procedure.json [config, ? lines]
+
+
+FILE settings/rules/snap-qc-sampling.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-bbce.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-options.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-regs-ca.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-regs-de.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-regs-il.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-regs-md.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-regs-me.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-regs-nj.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-regs-ny.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-regs-pa.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-regs-va.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-sampling-ks.json [config, ? lines]
+
+
+FILE settings/rules/snap-state-utility.json [config, ? lines]
+
+
+FILE settings/rules/snap.json [config, ? lines]
+
+
+FILE settings/screening/giannella-snap-qc/DATA_DICTIONARY.md [documentation, 241 lines]
+L1: # Data dictionary
+L14: ## Model features
+L16: ### `cert_HH_size_FS_n`
+L22: ### `children_i`
+L30: ### `elderly_disabled_i`
+L38: ### `deductions_by_hh_size`
+L53: ### `expedited_i`
+L59: ### `cat_elig`
+L70: ### `rawben_rel_max`
+L77: ### `medical_deductions`
+L84: ### `shelter_expenses`
+L90: ### `utilities`
+
+FILE settings/screening/giannella-snap-qc/LICENSE [asset-or-data, ? lines]
+
+
+FILE settings/screening/giannella-snap-qc/MANIFEST.json [config, ? lines]
+
+
+FILE settings/screening/giannella-snap-qc/SOURCE.md [documentation, 11 lines]
+L1: # Source of these files
+
+FILE settings/screening/giannella-snap-qc/UPSTREAM_LISTS_README.md [documentation, 184 lines]
+L1: # Blended delivery lists by state (2022-24 public QC data)
+L26: ## How each list is built
+L68: ## File names: the statistic-goal pairing
+L88: ## National-only lists (`national_delivery_*`)
+L119: ## Columns
+L165: ## Caveats
+
+FILE settings/screening/giannella-snap-qc/lists/blended_delivery_Delaware_2022_2024_budget05.csv [asset-or-data, ? lines]
+
+
+FILE settings/screening/giannella-snap-qc/lists/blended_delivery_Delaware_2022_2024_budget10.csv [asset-or-data, ? lines]
+
+
+FILE settings/screening/giannella-snap-qc/lists/national_delivery_Delaware_2022_2024_budget05.csv [asset-or-data, ? lines]
+
+
+FILE settings/screening/giannella-snap-qc/lists/national_delivery_Delaware_2022_2024_budget10.csv [asset-or-data, ? lines]
+
+
+FILE settings/sources/cdss-acin-i-40-26.txt [documentation, 333 lines]
+L1: September 10, 2026
+L6:                 CALIFORNIA DEPARTMENT OF SOCIAL SERVICES
+L8:                               EXECUTIVE SUMMARY
+
+FILE settings/sources/cdss-acin-i-45-24.txt [documentation, 329 lines]
+L1: September 23, 2024
+L6:                      CALIFORNIA DEPARTMENT OF SOCIAL SERVICES
+L8:                                    EXECUTIVE SUMMARY
+
+FILE settings/sources/cdss-acin-i-46-25-original.txt [documentation, 351 lines]
+L1: September 3, 2025
+L6:                  CALIFORNIA DEPARTMENT OF SOCIAL SERVICES
+L8:                                 EXECUTIVE SUMMARY
+
+FILE settings/sources/cdss-acin-i-48-23.txt [documentation, 327 lines]
+L1: September 11, 2023
+L6:                      CALIFORNIA DEPARTMENT OF SOCIAL SERVICES
+L8:                                    EXECUTIVE SUMMARY
+
+FILE settings/sources/cdss-acl-14-66.txt [documentation, 595 lines]
+L1:                                                             REASON FOR THIS TRANSMITTAL
+L2: September 19, 2014
+L3:                                                             [X] State Law Change
+
+FILE settings/sources/cdss-acl-24-59.txt [documentation, 202 lines]
+L1: August 16, 2024
+L6:                   CALIFORNIA DEPARTMENT OF SOCIAL SERVICES
+L8:                              EXECUTIVE SUMMARY
+
+FILE settings/sources/cdss-acl-25-68.txt [documentation, 408 lines]
+L1: September 18, 2025
+L6:                  CALIFORNIA DEPARTMENT OF SOCIAL SERVICES
+L8:                                 EXECUTIVE SUMMARY
+
+FILE settings/sources/cdss-acl-25-91.txt [documentation, 156 lines]
+L1: December 30, 2025
+L6:                 CALIFORNIA DEPARTMENT OF SOCIAL SERVICES
+L8:                               EXECUTIVE SUMMARY
+
+FILE settings/sources/cdss-acl-26-04.txt [documentation, 817 lines]
+L1: January 15, 2026
+L6:                 CALIFORNIA DEPARTMENT OF SOCIAL SERVICES
+L8:                               EXECUTIVE SUMMARY
+
+FILE settings/sources/comar-07-03-17.txt [documentation, 3450 lines]
+L1: === Md. Code Regs. 07.03.17.01 - Purpose ===
+L2: Source: https://www.law.cornell.edu/regulations/maryland/COMAR-07-03-17-01
+L3: The Food Supplement Program, formerly known as the Food Stamp Program, provides nutrition assistance to help eligible low-income households buy the food they need for good health.
+
+FILE settings/sources/data/giannella-fns_payment_error_rates_fy2024.csv [asset-or-data, ? lines]
+
+
+FILE settings/sources/data/giannella-max_allotments.csv [asset-or-data, ? lines]
+
+
+FILE settings/sources/data/giannella-qc_elements.csv [asset-or-data, ? lines]
+
+
+FILE settings/sources/data/giannella-qc_natures.csv [asset-or-data, ? lines]
+
+
+FILE settings/sources/data/giannella-snap_state_options_all_years.csv [asset-or-data, ? lines]
+
+
+FILE settings/sources/data/giannella-snap_state_options_long_all_years.csv [asset-or-data, ? lines]
+
+
+FILE settings/sources/data/giannella-standard_deductions.csv [asset-or-data, ? lines]
+
+
+FILE settings/sources/data/giannella-standard_medical_deductions.csv [asset-or-data, ? lines]
+
+
+FILE settings/sources/data/giannella-state_data.csv [asset-or-data, ? lines]
+
+
+FILE settings/sources/data/giannella-state_sua.csv [asset-or-data, ? lines]
+
+
+FILE settings/sources/de-dssm-9000.txt [documentation, 5619 lines]
+L1: DEPARTMENT OF HEALTH AND SOCIAL SERVICES
+L3: Division of Social Services
+L5: Division of Social Services
+
+FILE settings/sources/ecfr-7cfr-271.txt [documentation, 590 lines]
+L1: (a) Purpose of SNAP. SNAP is designed to promote the general welfare and to safeguard the health and well-being of the Nation's population by raising the levels of nutrition among low-income household
+L3: (b) Scope of the regulations. Part 271 contains general information, definitions, and other material applicable to all parts of this subchapter. Part 272 sets forth policies and procedures governing S
+L5: Access device means any card, plate, code, account number, or other means of access that can be used alone, or in conjunction with another access device, to obtain payments, allotments, benefits, mone
+
+FILE settings/sources/ecfr-7cfr-272.txt [documentation, 1757 lines]
+L1: (a) Coupons do not reduce benefits. The coupon allotment provided any eligible household shall not be considered income or resources for any purpose under any Federal, State, or local laws including, 
+L3: (b) No sales taxes on SNAP purchases. (1) A State shall not participate in SNAP if State or local sales taxes or other taxes or fees, including but not limited to excise taxes, are collected within th
+L5: (2) State and/or local law shall not permit the imposition of tax on food paid for with coupons. FNS may terminate the issuance of coupons and disallow administrative funds otherwise payable pursuant 
+
+FILE settings/sources/ecfr-7cfr-273.xml [asset-or-data, ? lines]
+
+
+FILE settings/sources/ecfr-7cfr-274.xml [asset-or-data, ? lines]
+
+
+FILE settings/sources/ecfr-7cfr-275.xml [asset-or-data, ? lines]
+
+
+FILE settings/sources/ecfr-7cfr-277-12.txt [documentation, 1 lines]
+L1: § 277.12 Retention and custody of records. (a) Retention period. All financial records, supporting documents, statistical records, negotiated contracts, and all other records pertinent to program fund
+
+FILE settings/sources/ecfr-7cfr-277.txt [documentation, 1131 lines]
+L1: (a) Purpose. This part establishes uniform requirements for the management of administrative funds provided to State agencies and sets forth principles for claiming costs of activities paid with admin
+L3: (b) Scope and applicability. Upon compliance with the provisions of this part, payments to State agencies will be made for cost(s) incurred for administration of SNAP and for administration of the Foo
+L5: For the purpose of this part the term:
+
+FILE settings/sources/ers-snap-policy-database-variables.txt [documentation, 546 lines]
+L1: SNAP Policy Database: Variable Definitions
+L2: and Coding Descriptions
+L3: This document provides a complete list of variables in the USDA, Economic Research Service (ERS) SNAP
+
+FILE settings/sources/fna-handbook-310-2026.txt [documentation, 17209 lines]
+L1: September 17, 2026
+L3: SUBJECT:      Updates to the FNA Handbook 310, Supplemental Nutrition Assistance
+L4:               Program (SNAP) Quality Control (QC) Review
+
+FILE settings/sources/fna-snap-advanced-automation-memo-2025-02-24.txt [documentation, 41 lines]
+L1: > Food and Nutrition Service, Braddock Metro Center, 1320 Braddock Place, Alexandria, VA 22314 USDA is an Equal Opportunity Provider, Employer, and Lender
+L3: DATE: February 24, 2025 REVISED SUBJECT: Supplemental Nutrition Assistance Program -- Use of Advanced Automation in SNAP
+L5: TO: All SNAP State Agencies All Regions The Food and Nutrition Service (FNS) has seen an increased interest from State agencies in adopting advanced automation technologies for Supplemental Nutrition 
+
+FILE settings/sources/fna-snap-bbce.txt [documentation, 63 lines]
+L1: # Broad-Based Categorical Eligibility (BBCE)
+
+FILE settings/sources/fna-snap-cola-fy2027.txt [documentation, 1 lines]
+L1: SNAP Cost-of-Living Adjustment (COLA) Information | Food and Nutrition Administration Skip to main content An official website of the United States government Here's how you know Here's how you know O
+
+FILE settings/sources/fna-snap-obbb-abawd-exceptions-memo-2025-10-03.txt [documentation, 72 lines]
+L72: ## RONALD WARD Digitally signed by RONALD WARD Date: 2025.10.03 14:06:43 -04'00' Guidance documents lack the force and effect of law, unless expressly authorized by statute or incorporated into a cont
+
+FILE settings/sources/fna-snap-obbb-alien-eligibility-memo-2025-10-31.txt [documentation, 10 lines]
+L1: Food and Nutrition Service, Braddock Metro Center, 1320 Braddock Place, Alexandria, VA 22314 USDA is an equal opportunity provider, employer, and lender. DATE: SUBJECT: TO: [date set in a font with no
+L2: SNAP Alien Eligibility Section 10108 of the OBBB amends section 6(f) of the Food and Nutrition Act of 2008 (FNA), limiting eligibility for SNAP to the following groups: U.S. citizens, U.S. nationals, 
+L3: Prior to the OBBB, certain lawfully present aliens, as defined by the Personal Responsibility and Work Opportunity Act (PRWORA)2 were eligible to receive SNAP benefits, provided they met all other SNA
+
+FILE settings/sources/fna-snap-qc-ett-2026-10.txt [documentation, 1 lines]
+L1: SNAP Quality Control - Error Tolerance Threshold | Food and Nutrition Administration Skip to main content An official website of the United States government Here's how you know Here's how you know Of
+
+FILE settings/sources/fna-snap-qc-ett.txt [documentation, 1 lines]
+L1: SNAP Quality Control - Error Tolerance Threshold | Food and Nutrition Administration Skip to main content An official website of the United States government Here's how you know Here's how you know Of
+
+FILE settings/sources/fna-snap-qc-process.txt [documentation, 136 lines]
+L1: SNAP Quality Control
+L3: Breadcrumb
+L5: -
+
+FILE settings/sources/fns-245-with-instructions.txt [documentation, 877 lines]
+L1:              FNS HANDBOOK 310
+L4: APPENDIX D
+L9: D-1
+
+FILE settings/sources/fns-380-1-schedule.txt [documentation, 1807 lines]
+L1: Print
+L2:                                                                     U.S. Department of Agriculture - Food and Nutrition Service                                      OMB APPROVED NO. 0584-0299
+L3:                                                                                                                                                                          Expiration Date: 09/30/2026
+
+FILE settings/sources/fns-380-1-with-instructions.txt [documentation, 1807 lines]
+L1: Print
+L2:                                                                     U.S. Department of Agriculture - Food and Nutrition Service                                      OMB APPROVED NO. 0584-0299
+L3:                                                                                                                                                                          Expiration Date: 09/30/2026
+
+FILE settings/sources/fns-380-worksheet.txt [documentation, 1079 lines]
+L1: Print
+L2:                                                                                                                                                                OMB APPROVED NO. 0584-0074
+L3:                                                                                                                                                                    Expiration Date: 04/30/2023
+
+FILE settings/sources/fns-snap-fy26-allotments-deductions.txt [documentation, 80 lines]
+L1: Supplemental Nutrition Assistance Program (SNAP) Fiscal Year
+L2: (FY) 2026 Maximum Allotments and Deductions
+L3: The following tables provide the monthly maximum allotment and allowable deductions for
+
+FILE settings/sources/fns-snap-per-fy24.txt [documentation, 68 lines]
+L1:         SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM: PAYMENT ERROR RATES
+L2:                                     FISCAL YEAR 2024 1
+L3:             State/Territory                   Over Payments                   Under Payments              Payment Error Rates 2
+
+FILE settings/sources/fns-snap-per-fy25.txt [documentation, 67 lines]
+L1:                SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM: PAYMENT ERROR RATES
+L2:                                        FISCAL YEAR 2025 1
+L3:           State/Territory                  Over Payments                Under Payments             Payment Error Rates 2
+
+FILE settings/sources/fns-snap-qc-annual-report-fy22.txt [documentation, 2860 lines]
+L1: Supplemental Nutrition
+L2: Assistance Program
+L3: Quality Control Annual Report
+
+FILE settings/sources/fns-snap-qc-annual-report-fy23.txt [documentation, 2681 lines]
+L1: Supplemental Nutrition
+L2: Assistance Program (SNAP)
+L3: Quality Control Annual Report
+
+FILE settings/sources/fns-snap-qc-pm25-01-hb310-updates.txt [documentation, 16875 lines]
+L1:       October 28, 2024
+L3:       SUBJECT:         Updates to the FNS Handbook 310, Supplemental Nutrition Assistance
+L4:                        Program (SNAP) Quality Control (QC) Review Handbook
+
+FILE settings/sources/fns-snap-state-options-report-17.txt [documentation, 4886 lines]
+L1: State
+L2: SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM
+L3: Program Development Division                2025
+
+FILE settings/sources/il-89-121-ilga.txt [documentation, 58 lines]
+L1: Official text of selected sections of 89 Ill. Adm. Code 121 (Supplemental Nutrition Assistance Program), Title 89 Social Services, Chapter IV Department of Human Services, Subchapter b Assistance Prog
+L2: Published by the Illinois General Assembly, Joint Committee on Administrative Rules: https://www.ilga.gov/commission/jcar/admincode/089/
+L3: Retrieved 2026-10-12 through TinyFish fetch (the shell could not verify the ilga.gov certificate chain). Sections: 121.60, 121.61, 121.63, 121.64. The gross income standards table in 121.61(b) did not
+
+FILE settings/sources/il-89-121.txt [documentation, 5704 lines]
+L1: === Ill. Admin. Code tit. 89, § 121.1 - Application for Assistance ===
+L2: Source: https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-89-SS-121.1
+L3: a)
+
+FILE settings/sources/irs-rev-proc-2013-14.txt [documentation, 219 lines]
+L1: Rev. Proc. 2013-14
+L3: SECTION 1. PURPOSE
+L5: This revenue procedure provides guidance to tax return preparers regarding the format and content of taxpayer consents to disclose and consents to use tax return information with respect to taxpayers 
+
+FILE settings/sources/manifest.json [config, ? lines]
+
+
+FILE settings/sources/me-snap-ch301-2026-217.txt [documentation, 7281 lines]
+L1: 10-144
+L3: DEPARTMENT OF HEALTH AND HUMAN SERVICES
+L5: OFFICE FOR FAMILY INDEPENDENCE
+
+FILE settings/sources/me-snap-rule-244a-basis.txt [documentation, 45 lines]
+L1:                                           BASIS STATEMENT
+L2:          10-144 C.M.R. Ch. 301; Supplemental Nutrition Assistance Program (SNAP) Rules
+L3:                                          Section 999-3
+
+FILE settings/sources/me-snap-rule-244a-pages.txt [documentation, 366 lines]
+L1:                                10-144
+L3:        DEPARTMENT OF HEALTH AND HUMAN SERVICES
+L5:               OFFICE FOR FAMILY INDEPENDENCE
+
+FILE settings/sources/me-snap-rule-248p-fact-sheet.txt [documentation, 91 lines]
+L1:                                                                                          Rulemaking Fact Sheet
+L2:                                         S TATE OF M AINE
+L3:                               DEPARTMENT OF THE S ECRETARY OF S TATE
+
+FILE settings/sources/me-snap-rule-248p-pages.txt [documentation, 1196 lines]
+L1:                                            10-144
+L3:                    DEPARTMENT OF HEALTH AND HUMAN SERVICES
+L5:                            OFFICE FOR FAMILY INDEPENDENCE
+
+FILE settings/sources/nist-ai-100-1.txt [documentation, 2001 lines]
+L1:                               NIST AI 100-1
+L6: Artificial Intelligence Risk Management
+L7:                 Framework (AI RMF 1.0)
+
+FILE settings/sources/njac-10-87.txt [documentation, 19841 lines]
+L1:                                        N.J.A.C. 10:87
+L2: This file includes all Regulations adopted and published through the New Jersey Register, Vol.
+L3:                                     57 No. 19, October 6, 2025
+
+FILE settings/sources/ny-18-nycrr-387.txt [documentation, 6496 lines]
+L1: === N.Y. Comp. Codes R. & Regs. Tit. 18 § 387.0 - Applicability; responsibilities of the department and local social services department ===
+L2: Source: https://www.law.cornell.edu/regulations/new-york/18-NYCRR-387.0
+L3: (a)
+
+FILE settings/sources/omb-m-25-21.txt [documentation, 1165 lines]
+L1:                                   EXECUTIVE OFFICE OF THE PRESIDENT
+L2:                                     OFFlCEOFMANAGEMENTANDBUDGET
+L3:                                           WASHINGTON , D.C. 20503
+
+FILE settings/sources/pa-55-501.txt [documentation, 267 lines]
+L1: Source: https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html (Pennsylvania Code, official publication)
+L2: CHAPTER 501. FOOD STAMP DISCRETIONARY
+L3: PROVISIONS
+
+FILE settings/sources/raw/cdss-acin-i-40-26.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/cdss-acin-i-45-24.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/cdss-acin-i-46-25-original.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/cdss-acin-i-48-23.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/cdss-acl-14-66.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/cdss-acl-24-59.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/cdss-acl-25-68.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/cdss-acl-25-91.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/cdss-acl-26-04.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/ers-snap-policy-database-variables.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/ers-snap-policy-database.xlsx [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/fna-snap-qc-process.htm [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/fns-245-with-instructions.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/fns-380-1-with-instructions.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/fns-snap-per-fy24.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/fns-snap-per-fy25.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/fns-snap-qc-annual-report-fy22.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/fns-snap-qc-annual-report-fy23.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/fns-snap-qc-pm25-01-hb310-updates.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/fns-snap-state-options-report-17.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/irs-rev-proc-2013-14.htm [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/me-snap-ch301-2026-217.docx [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/me-snap-rule-244a-basis.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/me-snap-rule-244a-pages.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/me-snap-rule-248p-fact-sheet.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/me-snap-rule-248p-pages.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/nist-ai-100-1.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/njac-10-87.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/omb-m-25-21.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/snapqc-fy2022-technical-documentation.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/snapqcdata-data-access.htm [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/us-medicaid-work-requirement-pl-119-21-sec-71119.htm [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/va-medicaid-expansion-adults-page-2026-10-17.htm [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/va-medicaid-provider-bulletin-2026-09-04.htm [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/va-medicaid-work-requirement-faq-2026-09-15.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/va-medicaid-work-requirement-page-2026-10-17.htm [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/va-snap-manual-2025-10.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/va-snap-part-x-2024-10.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/raw/va-snap-transmittal-36.pdf [asset-or-data, ? lines]
+
+
+FILE settings/sources/snapqc-fy2022-technical-documentation.txt [documentation, 8044 lines]
+L1: Technical Documentation for the
+L2: Fiscal Year 2022 Supplemental Nutrition
+L3: Assistance Program Quality Control
+
+FILE settings/sources/snapqcdata-data-access.txt [documentation, 547 lines]
+L1: Quality Control Data Access | Supplemental Nutrition Assistance Program (SNAP) Quality Control Data
+L3: Skip to main content
+L5: Toggle navigation
+
+FILE settings/sources/us-medicaid-work-requirement-pl-119-21-sec-71119.txt [documentation, 582 lines]
+L1: SEC. 71119. <<NOTE: Time periods.>> REQUIREMENT FOR STATES TO 
+L2:                             ESTABLISH MEDICAID COMMUNITY 
+L3:                             ENGAGEMENT REQUIREMENTS FOR CERTAIN 
+
+FILE settings/sources/usc-5-6103.txt [documentation, 1 lines]
+L1:  PART III > Subpart E > CHAPTER 61 > SUBCHAPTER I > § 6103" /> 5 U.S. Code § 6103 - Holidays | U.S. Code | US Law | LII / Legal Information Institute Please help us improve our site! × No thank you Sk
+
+FILE settings/sources/usc-7-2012.txt [documentation, 3020 lines]
+L2:  CHAPTER 51 > § 2012" />
+L3: 7 U.S. Code § 2012 - Definitions | U.S. Code | US Law | LII / Legal Information Institute
+L4: Please help us improve our site!
+
+FILE settings/sources/usc-7-2013.txt [documentation, 311 lines]
+L1: CHAPTER 51 > § 2013" />
+L2:  7 U.S. Code § 2013 - Establishment of supplemental nutrition assistance program | U.S. Code | US Law | LII / Legal Information Institute 
+L3:  Please help us improve our site! 
+
+FILE settings/sources/usc-7-2014.txt [documentation, 4070 lines]
+L2:  CHAPTER 51 > § 2014" />
+L3: 7 U.S. Code § 2014 - Eligible households | U.S. Code | US Law | LII / Legal Information Institute
+L4: Please help us improve our site!
+
+FILE settings/sources/usc-7-2015.txt [documentation, 3862 lines]
+L2:  CHAPTER 51 > § 2015" />
+L3: 7 U.S. Code § 2015 - Eligibility disqualifications | U.S. Code | US Law | LII / Legal Information Institute
+L4: Please help us improve our site!
+
+FILE settings/sources/usc-7-2016.txt [documentation, 2747 lines]
+L2:  CHAPTER 51 > § 2016" />
+L3: 7 U.S. Code § 2016 - Issuance and use of program benefits | U.S. Code | US Law | LII / Legal Information Institute
+L4: Please help us improve our site!
+
+FILE settings/sources/usc-7-2025.txt [documentation, 1 lines]
+L1:  CHAPTER 51 > § 2025" /> 7 U.S. Code § 2025 - Administrative cost-sharing and quality control | U.S. Code | US Law | LII / Legal Information Institute Please help us improve our site! × No thank you S
+
+FILE settings/sources/va-medicaid-expansion-adults-page-2026-10-17.txt [documentation, 55 lines]
+L1: # Adults 19-64 Years Old
+
+FILE settings/sources/va-medicaid-provider-bulletin-2026-09-04.txt [documentation, 134 lines]
+L1: # Search For:
+L3: ### H.R. 1 Federal Work Requirement, Six-Month Renewals, and Medicaid Eligibility Changes for Non-Citizen, Non-Pregnant Adults
+
+FILE settings/sources/va-medicaid-work-requirement-faq-2026-09-15.txt [documentation, 348 lines]
+L1:                                 Federal Medicaid Work Requirement FAQs
+L2:                                                                         Updated: September 2026
+L4: Table of Contents
+
+FILE settings/sources/va-medicaid-work-requirement-page-2026-10-17.txt [documentation, 92 lines]
+L1: ### Federal Work Requirements
+
+FILE settings/sources/va-snap-manual-2025-10.txt [documentation, 33840 lines]
+L19456: # removal of the network access to the           #D-SNAP LDAP User Administration
+
+FILE settings/sources/va-snap-part-x-2024-10.txt [documentation, 521 lines]
+L1: VIRGINIA DEPARTMENT
+L2: OF SOCIAL SERVICES                              TABLE OF CONTENTS
+L4: 10/24                                       VOLUME V, PART X, PAGE i
+
+FILE settings/sources/va-snap-transmittal-36.txt [documentation, 9317 lines]
+L1: September 18, 2025
+L3: Manual - Supplemental Nutrition Assistance Program Manual - Volume V
+L5: Transmittal # 36
+
+FILE settings/spec/row-ids.json [config, ? lines]

@@ -1,0 +1,412 @@
+FILE docs/ACCOUNT_MANAGEMENT.md [documentation, 121 lines]
+L5: # Account management (NIST 800-53 AC-2)
+L19: ## The watch must run
+L27: ## What the platform does
+L44: ## Who is privileged
+L48: ## Who gets notices
+L57: ## Unusual-use signals
+L80: ## Reviews
+L89: ## Settings checks
+L103: ## Privacy
+L113: ## Open decisions
+
+FILE docs/ARCHITECTURE.md [documentation, 125 lines]
+L5: # Architecture
+L9: ## Parts
+L18: ## Server modules
+L33: ## Rules the server checks at start
+L47: ## Case life cycle
+L66: ## Human decision gates
+L83: ## Separation of duties
+L95: ## Intake from the eligibility system
+L107: ## Policy manual
+L123: ## Extra check list
+
+FILE docs/AUTH0.md [documentation, 139 lines]
+L5: # Auth0 as an OIDC provider
+L13: ## Before you start
+L23: ## Connect Auth0
+L116: ## Settings that need care
+L123: ## How an account is created or found
+L135: ## Sources
+
+FILE docs/AUTH_DESIGN.md [documentation, 225 lines]
+L5: # Authentication design
+L13: ## Sign in with a password
+L27: ## Passwords and lockout
+L38: ## Second sign-in step
+L61: ### Accounts that need a passkey or security key
+L75: ### Lost key
+L88: ### Step-up
+L92: ## Privileged roles need a second person (gate HG-14)
+L111: ### Turning a privileged account back on
+L115: ### The first security manager
+L121: ### Settings check
+L127: ## Sessions
+
+FILE docs/CHANGELOG.md [documentation, 1177 lines]
+L5: # Changelog
+L15: ## 2026-11-11 BGL rule normalization adapted under Apache-2.0
+L21: ## 2026-11-09 Case review walkthrough fixes and review findings, branch build/case
+L34: ## 2026-11-09 Four gaps found by using the screens: upload file save, household language, plan approver, Turn on
+L43: ## 2026-11-09 Staff web app design pass: 44px buttons, readable field hints, plain passkey errors
+L51: ## 2026-11-08 Policy chat meaning search, part 1: pgvector, sections, embedder and loader
+L59: ## 2026-11-08 Codacy gets coverage from both CI services, and its pull request gate checks it
+L66: ## 2026-11-08 Case review: fixes from the independent review of the exclusion work
+L75: ## 2026-11-08 Negative cases: the SAVE exclusion and the reasons for not complete (REV-27, REV-28)
+L83: ## 2026-11-08 Case review: the 7 CFR 275.12(d)(2) variance exclusions are checked (REV-06, 07, 10, 12 to 21)
+L92: ## 2026-11-08 Sources: the two OBBB implementation memos are stored
+L98: ## 2026-11-08 Negative cases: REV-26 and REV-29 proved
+
+FILE docs/CLERK.md [documentation, 137 lines]
+L5: # Signing in through Clerk
+L15: ## When to use Clerk
+L23: ## What differs from Okta
+L34: ## Before you start
+L42: ## Set up sign-in
+L124: ## When a person leaves
+L130: ## Sources
+
+FILE docs/CLERK_AUTH.md [documentation, 102 lines]
+L4: # Clerk sign-in and software-owner recovery
+L14: ## Explicit linking
+L38: ## Independent production/client bootstrap
+L79: ## Dependency licenses
+L87: ## Verification
+
+FILE docs/COMPETITOR_PARITY.md [documentation, 59 lines]
+L5: # Competitor parity
+L13: ## How to read the table
+L21: ## Capability by capability
+L51: ## Where this is designed to differ
+
+FILE docs/CONVENTIONS.md [documentation, 190 lines]
+L5: # Conventions
+L9: ## Top matter on every source file
+L41: ## How it is enforced
+L56: ## Scripts
+L79: ## Formatting
+L91: ## Names
+L97: ## API contract
+L108: ## State settings
+L125: ## Outbound calls
+L133: ## Dependencies
+L142: ## Security headers
+L146: ## Copy standard
+
+FILE docs/COPY_STANDARD.md [documentation, 169 lines]
+L5: # Copy standard
+L9: ## Sources
+L26: ## Rules
+L28: ### Reading level and sentences
+L38: ### Terms that must stay
+L43: ### Names and labels
+L57: ### Buttons and actions
+L63: ### Errors and empty states
+L71: ### Numbers, dates and statistics
+L80: ### Words to avoid
+L87: ### Emphasis and lists
+L92: ### Accessibility in copy
+
+FILE docs/DATABASE.md [documentation, 197 lines]
+L5: # Database
+L15: ## Connect to the database
+L30: ## How agencies stay apart
+L58: ### Known limits
+L63: ### Add an agency login
+L85: ## Federal tax information
+L93: ## Change the schema
+L102: ## Run migrations at deploy
+L122: ## Data loaded at start
+L130: ## Back up and restore
+L153: ## Rebuild a database (before launch only)
+L177: ## Items that need a paid Neon plan
+
+FILE docs/DESIGN_TOKENS.md [documentation, 98 lines]
+L5: # Design tokens
+L9: ## Token layers
+L20: ## Type
+L26: ## Contrast
+L55: ## Shared parts
+L73: ## USWDS rules in the code
+L85: ## Known defects
+L90: ## Candidates, not adopted
+
+FILE docs/IEE_ADAPTERS_DESIGN.md [documentation, 189 lines]
+L5: # Eligibility-system (IEE) adapters: design
+L11: ## What the layer does
+L19: ## What is built
+L44: ## How a load works
+L62: ## Connectors
+L75: ## Readers
+L85: ## The mapping
+L101: ### Approving a mapping
+L120: ## The case record
+L134: ## Saved extracts
+L148: ## Schedules
+L158: ## Recalculation
+
+FILE docs/KEYCLOAK.md [documentation, 95 lines]
+L5: # Signing in through Keycloak (development)
+L13: ## Run it
+L48: ## What the realm holds
+L57: ## What happens at sign-in
+L65: ## Ending access
+L84: ## Production Keycloak
+L92: ## Sources
+
+FILE docs/LOAD_TEST.md [documentation, 49 lines]
+L5: # Load test result
+L13: ## What the test did
+L20: ## Results
+L31: ## What this test does not cover
+L37: ## Run the test again
+
+FILE docs/M-25-21_DETERMINATION.md [documentation, 93 lines]
+L5: # OMB M-25-21 determination for the extra check list
+L15: ## What was asked
+L19: ## The test, from the memorandum
+L44: ## Determination proposed
+L64: ## Conditions that void this determination
+L73: ## Practices already in place
+L89: ## Open before signing
+
+FILE docs/ML_PIPELINE_REVIEW_2026-10-14.md [documentation, 69 lines]
+L5: # Review of the predictive modules against the ML pipeline rules
+L9: ## What the system trains
+L17: ## Findings
+L32: ## Recalibration
+L44: ## Other programs
+L48: ## Retraining plan
+L65: ## Open decision
+
+FILE docs/NIST_800_53_MAP.md [documentation, 183 lines]
+L5: # NIST SP 800-53 control map
+L27: ## AC: Access control
+L41: ## AT: Awareness and training
+L47: ## AU: Audit and accountability
+L60: ## CA: Assessment, authorization and monitoring
+L68: ## CM: Configuration management
+L77: ## CP: Contingency planning
+L86: ## IA: Identification and authentication
+L95: ## IR: Incident response
+L102: ## MP: Media protection
+L108: ## PE: Physical and environmental protection
+L114: ## PL: Planning
+
+FILE docs/NORTH_STAR_TECHNICAL.md [documentation, 158 lines]
+L5: # qc-platform: Technical North Star (target-state specification)
+L13: ## What the platform is
+L21: ## Federal rules the platform must follow
+L42: ## Who can do what
+L48: ## What is built
+L79: ## Rules as data
+L92: ## Predictive analytics
+L104: ## Human review
+L108: ## Connections to other systems
+L112: ## Requirements that apply to every part
+L120: ## What is left to decide
+L136: ## What to build next
+
+FILE docs/OKTA.md [documentation, 188 lines]
+L5: # Signing in through Okta
+L17: ## Plan for two Okta apps
+L28: ## Before you start
+L37: ## Set up sign-in
+L122: ## Okta's multi-factor authentication
+L126: ## Set up account feeds with SCIM
+L179: ## There is no live Okta check
+L183: ## Sources
+
+FILE docs/OWNERSHIP_AND_LICENSING_277_18.md [documentation, 115 lines]
+L5: # Ownership, license and the commercial software position
+L11: ## Sources and dates
+L18: ## What the rule says
+L33: ## Whether the rule applies
+L51: ## The product's position
+L67: ## Who owns what
+L77: ## Contract template clauses (draft for counsel)
+L93: ## Actions before a contract goes out
+
+FILE docs/PRE_APPROVAL_CHECKS.md [documentation, 116 lines]
+L5: # Extra checks before approval
+L9: ## What is built
+L21: ## How it works
+L37: ### Publish element lists
+L43: ### Name the extract
+L51: ### Run
+L57: ### Look up a case
+L63: ### Record an answer
+L71: ## Answers
+L79: ## Who sees what
+L92: ## Limits to state in any pilot
+L100: ## Pages and routes
+
+FILE docs/PRODUCTION_CONTROLS_DESIGN.md [documentation, 175 lines]
+L5: # Designing the qc_platform production controls (Phase 4)
+L9: ## 1. Defining the requirements
+L11: ### Listing what each control must do
+L26: ### Setting the quality targets
+L33: ### Working within the constraints
+L40: ## 2. Laying out the components
+L67: ## 3. Designing each control
+L69: ### C1: Requiring a second approver for role grants
+L75: ### C2: Turning on server logging
+L82: ### C3: Sending every security event to the SIEM
+L91: ### C4: Checking every outbound redirect
+L96: ### C5: Limiting request rates
+
+FILE docs/PROVISIONING.md [documentation, 128 lines]
+L5: # Accounts from the State's identity provider
+L15: ## How accounts work
+L28: ## Choose one model for each provider
+L43: ## What happens at sign-in
+L69: ### Link an existing account
+L80: ## SCIM server
+L103: ### Turn an account off and on
+L108: ## Notices to the person
+L120: ## Account management
+L126: ## Not built
+
+FILE docs/README.md [documentation, 25 lines]
+L6: # qc-platform documentation
+L14: ## Where to start
+L23: ## How these pages are written
+
+FILE docs/REAL_DATA_READINESS.md [documentation, 116 lines]
+L1: # Real-data readiness: not approved
+L8: ## Benefit-figure source checks
+L61: ## Upload scanner
+L104: ## Required before real-data use
+
+FILE docs/ROLE_MODEL.md [documentation, 158 lines]
+L5: # Role model: who may see and do what
+L13: ## What the rules rest on
+L23: ## The roles
+L27: ### Flags and scope
+L58: ### Permissions
+L83: ### Roles that cannot be combined
+L93: ### Separation of duties
+L97: ### Break-glass approval
+L101: ## Reviewer grades and Level II reads
+L114: ## Eligibility staff and the trainer
+L127: ## Changing who sees what
+L150: ## Open decisions
+
+FILE docs/SECOND_LOOK_DESIGN.md [documentation, 312 lines]
+L5: # Extra check list: design
+L11: ## What the list does
+L21: ## What is built
+L41: ## How one case is checked
+L64: ## The 19 features
+L77: ## Rule lists
+L103: ## Record of every look
+L119: ## Who does what
+L133: ## The work list
+L155: ## Settings and turning the list on
+L176: ### Prepare the evidence
+L182: ### Propose the change
+
+FILE docs/SUMMARY.md [documentation, 51 lines]
+L1: # Table of contents
+L7: ## Sign-in and accounts
+L19: ## Case review
+L27: ## Testing and training
+L33: ## Compliance and ownership
+L41: ## Rules for writers and builders
+L49: ## History
+
+FILE docs/SUPERVISOR_DUTIES.md [documentation, 53 lines]
+L5: # QC supervisor duties (configuration, with sources)
+L11: ## Duties
+L26: ## What the code enforces
+L39: ## Not built
+
+FILE docs/TEST_MAP.md [documentation, 110 lines]
+L5: # Test map: Delaware rows marked Built to the tests that exercise them
+L13: ## How the tests are built
+L19: ## Coverage labels
+L28: ## Case workflow
+L42: ## Alerts, letters and notices
+L54: ## Security and access
+L73: ## Rules
+L81: ## Reports
+L88: ## Open items
+L98: ## Update this page
+
+FILE docs/TRAINING_ENVIRONMENT.md [documentation, 82 lines]
+L5: # Training environment
+L9: ## Start a training deployment
+L30: ## What keeps it safe
+L50: ## Scan for real data
+L63: ## Set up training for your jurisdiction
+
+FILE docs/agent_engineering.md [documentation, 93 lines]
+L5: # Workflow guide
+L11: ## Read before each step
+L21: ## Where each topic lives
+L49: ## Which skill fits each task
+L67: ## Setup choices
+L91: ## Gaps found during setup
+
+FILE docs/browser-evidence/01-login.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/02-enrol-second-step.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/03-recovery-codes.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/04-home.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/05-chat-empty.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/06-chat-answer.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/07-chat-source-panel.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/08-chat-decision.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/09-chat-follow-up.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/09b-chat-no-answer.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/10-chat-with-case.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/11-chat-reopen-thread.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/12-chat-phone-width.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/13-cases.png [asset-or-data, ? lines]
+
+
+FILE docs/browser-evidence/results.json [config, ? lines]
+
+
+FILE docs/manual-link-candidates.json [config, ? lines]
+
+
+FILE docs/rules-layout.md [documentation, 58 lines]
+L5: # Rule file layout
+L9: ## Part 1: the layout today
+L19: ### What a rule record holds
+L29: ### How a jurisdiction's rule replaces the rule above it
+L38: ### Other rules of the layout
+L44: ## Part 2: the layout chosen for later
+
+FILE docs/third_party/BETTER_GOVERNMENT_LAB_SNAP_QC.md [documentation, 31 lines]
+L5: # Better Government Lab `snap_qc` code integration
+L7: ## Source and permission
+L16: ## What was adapted
+L27: ## Deliberate limits

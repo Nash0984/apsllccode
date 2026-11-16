@@ -1,0 +1,740 @@
+FILE artifacts/jawn-iee/source/compliance/INDEX.md [documentation, 123 lines]
+L1: # `compliance/` — Compliance Directory
+L7: ## Subdirectories
+L20: ## `audit/`
+L31: ### `audit/repositories/`
+L39: ## `dsa/`
+L50: ## `notices/`
+L63: ## `pii/`
+L82: ## `reporting/`
+L92: ### `reporting/dto/`
+L98: ### `reporting/schema/`
+L117: ## `research/`
+
+FILE artifacts/jawn-iee/source/compliance/audit/audit.repository.ts [source, 42 lines]
+L12: export async function createAuditLog(data: {
+
+FILE artifacts/jawn-iee/source/compliance/audit/auditLog.schema.ts [source, 132 lines]
+L15: export const auditLogs = pgTable(
+L73: export const auditLogsArchive = pgTable(
+L129: export type AuditLog = typeof auditLogs.$inferSelect;
+L130: export type InsertAuditLog = typeof auditLogs.$inferInsert;
+L131: export type AuditLogArchive = typeof auditLogsArchive.$inferSelect;
+L132: export type InsertAuditLogArchive = typeof auditLogsArchive.$inferInsert;
+
+FILE artifacts/jawn-iee/source/compliance/audit/auditLog.service.test.ts [test, 122 lines]
+L7: test('error audits preserve the authenticated request tenant and await persistence', async () => {
+L22: path: '/api/cases/1',
+L38: function recordingPoolClient(statements: string[]) {
+L51: test('a signed-in request without a tenant context writes its audit row on a connection holding the agency setting', async () => {
+L92: test('an audit row inside an existing tenant context reuses that connection', async () => {
+
+FILE artifacts/jawn-iee/source/compliance/audit/auditLog.service.ts [source, 976 lines]
+L18: interface InsertSecurityEvent {
+L56: export interface AuditLogOptions {
+L83: interface SecurityEventOptions {
+L105: export function computeAuditHmac(
+L130: export class AuditLogService {
+L976: export const auditLogService = new AuditLogService();
+
+FILE artifacts/jawn-iee/source/compliance/audit/auditLogs.repository.ts [source, 38 lines]
+L6: export class AuditLogsRepository extends BaseRepository<typeof auditLogs> {
+L38: export const auditLogsRepository = new AuditLogsRepository();
+
+FILE artifacts/jawn-iee/source/compliance/audit/eeData.repository.ts [source, 115 lines]
+L10: export async function createEeDataset(
+L17: export async function getEeDataset(id: string): Promise<EeDataset | null> {
+L26: export async function getEeDatasets(filters?: {
+L41: export async function updateEeDataset(
+L53: export async function deleteEeDataset(id: string): Promise<boolean> {
+L65: export async function createEeDatasetFile(
+L76: export async function createEeClient(data: InsertEeClient): Promise<EeClient> {
+L81: export async function getEeClient(id: string): Promise<EeClient | null> {
+L90: export async function getEeClients(filters: {
+L105: export async function updateEeClient(
+
+FILE artifacts/jawn-iee/source/compliance/audit/ftiAuditLog.service.ts [source, 131 lines]
+L26: export type FtiDataType =
+L41: export type FtiAccessType = 'read' | 'create' | 'update' | 'transmit' | 'query';
+L43: export interface FtiAccessEvent {
+L71: class FtiAuditLogService {
+L131: export const ftiAuditLogService = new FtiAuditLogService();
+
+FILE artifacts/jawn-iee/source/compliance/audit/jawnDataBridge.service.ts [source, 269 lines]
+L25: export type DataSource = 'db' | 'empty-db';
+L31: export interface PerDashboardResult {
+L43: export async function getPerDashboard(): Promise<PerDashboardResult> {
+L114: export interface RiskQueueItem {
+L128: export interface RiskScoreQueueResult {
+L135: export async function getRiskScoreQueue(): Promise<RiskScoreQueueResult> {
+L177: export interface NudgeItem {
+L191: export interface HighPriorityNudgesResult {
+L205: interface RawNudgeRow extends Record<string, unknown> {
+L218: export async function getHighPriorityNudges(): Promise<HighPriorityNudgesResult> {
+
+FILE artifacts/jawn-iee/source/compliance/audit/persistentLogging.ts [source, 3 lines]
+L1: export function isPersistentLoggingEnabled(): boolean {
+
+FILE artifacts/jawn-iee/source/compliance/audit/rbacAuditExportScheduler.service.ts [source, 245 lines]
+L33: function csvEscape(value: string | null | undefined): string {
+L42: function buildCsvContent(rows: (typeof auditLogs.$inferSelect)[]): string {
+L99: export async function runRbacAuditExportForSchedule(
+L216: export async function runRbacAuditExportSweep(
+LIMIT L12: * If SMTP is not configured the job logs a warning and skips gracefully.
+LIMIT L183: '[rbacAuditExportScheduler] SMTP not configured — skipping email delivery',
+
+FILE artifacts/jawn-iee/source/compliance/audit/repositories/compliance.repository.ts [source, 44 lines]
+L6: export class ComplianceRulesRepository extends BaseRepository<
+L44: export const complianceRulesRepository = new ComplianceRulesRepository();
+
+FILE artifacts/jawn-iee/source/compliance/audit/restore-exercise-report.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/compliance/controlAnnotationCoverage.service.ts [source, 143 lines]
+L41: export interface ControlCoverageSummary {
+L52: function listTsFiles(): string[] {
+L84: function isAnnotated(absPath: string): boolean {
+L93: function loadBaseline(): Set<string> {
+L105: export function runControlAnnotationCoverageCheck(): ControlCoverageSummary {
+
+FILE artifacts/jawn-iee/source/compliance/dsa/dsaReviewer.service.ts [source, 236 lines]
+L31: export interface DsaReviewFinding {
+L40: export interface DsaReviewResult {
+L127: function extractJson(raw: string): string {
+L132: export async function reviewDsaDocument(
+L234: export const dsaReviewerService = {
+LIMIT L143: documentSummary: 'AI review unavailable — manual review required.',
+
+FILE artifacts/jawn-iee/source/compliance/dsa/dsaTemplates.service.ts [source, 781 lines]
+L21: export type DsaTemplateType =
+L28: export const CmaVariablesSchema = z.object({
+L42: export type CmaVariables = z.infer<typeof CmaVariablesSchema>;
+L44: export const DuaVariablesSchema = z.object({
+L60: export type DuaVariables = z.infer<typeof DuaVariablesSchema>;
+L62: export const PartnerDataSharingVariablesSchema = z.object({
+L79: export type PartnerDataSharingVariables = z.infer<
+L83: export const ResearchDataUseVariablesSchema = z.object({
+L96: export type ResearchDataUseVariables = z.infer<
+L100: export const AbawdWorkCertificateVariablesSchema = z.object({
+L118: export type AbawdWorkCertificateVariables = z.infer<
+L122: export interface DsaTemplatePayload {
+L138: function generateAgreementCode(type: DsaTemplateType): string {
+L151: export function generateCmaTemplate(vars: CmaVariables): DsaTemplatePayload {
+L282: export function generateDuaTemplate(vars: DuaVariables): DsaTemplatePayload {
+L418: export function generatePartnerDataSharingTemplate(
+L540: export function generateResearchDataUseTemplate(
+L657: export function generateAbawdWorkCertificateTemplate(
+L750: export const dsaTemplatesService = {
+
+FILE artifacts/jawn-iee/source/compliance/generated/.gitkeep [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-iee/source/compliance/legalHold/legalHold.service.ts [source, 196 lines]
+L26: type InsertLegalHold,
+L32: export interface LegalHoldCheckResult {
+L38: export interface CreateLegalHoldParams {
+L49: export interface ReleaseLegalHoldParams {
+L55: export class LegalHoldService {
+L196: export const legalHoldService = new LegalHoldService();
+
+FILE artifacts/jawn-iee/source/compliance/notices/adaCompliance.service.ts [source, 858 lines]
+L28: export interface WCAGAudit {
+L46: export interface WCAGIssue {
+L67: export interface ADADeadline {
+L81: export interface WCAGCriterion {
+L93: export interface AssistiveTechTest {
+L110: interface RawAuditRow {
+L128: interface RawIssueRow {
+L149: interface RawTechTestRow {
+L166: interface RawDeadlineRow {
+L180: interface RawCriterionRow {
+L192: interface RawFeatureRow {
+L201: interface RawRequirementRow {
+L210: interface RawAuditHistoryRow {
+L226: interface RawPrincipleRow {
+L231: interface RawSeverityRow {
+L236: export interface ComplianceSummary {
+L248: class ADAComplianceService {
+L858: export const adaComplianceService = new ADAComplianceService();
+
+FILE artifacts/jawn-iee/source/compliance/notices/citationRegistry.service.ts [source, 297 lines]
+L24: type ResolvedCitation,
+L25: type JurisdictionCitation,
+L41: export async function resolveCitationFromDb(
+L131: export async function resolveAllCitationsFromDb(
+L205: export async function resolveNoticeCitationsFromDb(
+L278: export async function resolveCitationsBulk(
+
+FILE artifacts/jawn-iee/source/compliance/notices/complianceRules.service.ts [source, 95 lines]
+L7: export async function listComplianceRules(filters: {
+L35: export async function deleteComplianceRule(id: string) {
+L39: export async function listComplianceViolations(filters: {
+L54: export async function acknowledgeComplianceViolation(
+L65: export async function resolveComplianceViolation(
+L77: export async function listComplianceNoticeHistory() {
+
+FILE artifacts/jawn-iee/source/compliance/notices/jargonTerms.service.ts [source, 79 lines]
+L21: export interface JargonRule {
+L32: export async function getJargonRules(tenantId: string): Promise<JargonRule[]> {
+L76: export async function getJargonTerms(tenantId: string): Promise<string[]> {
+
+FILE artifacts/jawn-iee/source/compliance/notices/noticeVault.service.ts [source, 266 lines]
+L30: export class NoticeNotFoundError extends Error {
+L37: export class NoticeAlreadyAcknowledgedError extends Error {
+L44: class NoticeVaultService {
+L266: export const noticeVaultService = new NoticeVaultService();
+
+FILE artifacts/jawn-iee/source/compliance/notices/plainLanguageCompliance.service.ts [source, 1136 lines]
+L12: export interface PlainLanguageAudit {
+L41: export interface TemplateComplianceRow {
+L53: export interface PlainLanguageDictionaryEntry {
+L64: export interface FormStandard {
+L77: export interface UserTest {
+L96: export interface PlainLanguageSummary {
+L111: export interface HeaderAnalysis {
+L125: export interface FormAssessment {
+L145: class PlainLanguageComplianceService {
+L1135: export const plainLanguageComplianceService =
+
+FILE artifacts/jawn-iee/source/compliance/notices/proofExplainer.service.ts [source, 219 lines]
+L19: export interface ProofExplanationBullet {
+L26: export interface ProofExplainerInput {
+L51: function buildPrompt(input: ProofExplainerInput): string {
+L116: function parseBullets(raw: string): ProofExplanationBullet[] {
+L150: function buildFallbackBullets(
+L185: export async function explainProof(
+
+FILE artifacts/jawn-iee/source/compliance/notices/proofExplainerHook.ts [source, 73 lines]
+L20: type ProofExplainerInput,
+L29: export function scheduleProofExplanation(
+L46: async function runProofExplanation(
+
+FILE artifacts/jawn-iee/source/compliance/pii/blindIndexStartupAlert.service.ts [source, 191 lines]
+L44: export function getBlindIndexGapCooldownMs(): number {
+L56: interface _BlindIndexGapAlertState {
+L66: export function _resetBlindIndexGapAlert(): void {
+L81: export function notifyBlindIndexGap(
+
+FILE artifacts/jawn-iee/source/compliance/pii/blindIndexStartupCheck.service.ts [source, 133 lines]
+L28: export interface BlindIndexStartupResult {
+L56: export async function runBlindIndexStartupCheck(): Promise<BlindIndexStartupResult> {
+
+FILE artifacts/jawn-iee/source/compliance/pii/consent.service.ts [source, 67 lines]
+L19: export class ConsentService {
+L67: export const consentService = new ConsentService();
+
+FILE artifacts/jawn-iee/source/compliance/pii/dataRetention.service.ts [source, 949 lines]
+L27: interface DataDisposalLog {
+L39: export class DataRetentionService {
+L949: export const dataRetentionService = new DataRetentionService();
+LIMIT L544: // This is a placeholder for future implementation
+
+FILE artifacts/jawn-iee/source/compliance/pii/encryptedPiiNullCheck.service.ts [source, 338 lines]
+L66: export interface PiiNullCheckRow {
+L73: export interface PiiNullCheckSummary {
+L92: export async function runEncryptedPiiNullCheck(): Promise<PiiNullCheckSummary> {
+
+FILE artifacts/jawn-iee/source/compliance/pii/encryption.service.ts [source, 1745 lines]
+L16: type _AWSKMSClient = unknown;
+L17: type _GCPKMSClient = unknown;
+L18: type _AzureKeyClient = unknown;
+L19: type _AzureCredential = unknown;
+L48: interface EncryptionResult {
+L68: interface KmsProvider {
+L88: class AwsKmsProvider implements KmsProvider {
+L174: class GcpKmsProvider implements KmsProvider {
+L253: class AzureKmsProvider implements KmsProvider {
+L357: export function getProviderForBlob(wrappedBlob: string): KmsProvider {
+L420: class EncryptionService {
+L1721: export const encryptionService = new EncryptionService();
+L1739: export function resetKmsProviderCacheForTest(): void {
+L1743: type KmsServiceInternals = { _kmsProvider: KmsProvider | null };
+LIMIT L443: * No configured provider: fail closed
+LIMIT L1553: throw new Error(`DEK ${dekId} is unavailable (shredded or not found)`);
+LIMIT L1583: throw new Error(`DEK ${dekId} is unavailable (shredded or not found)`);
+LIMIT L1632: throw new Error(`DEK ${dekId} is unavailable (shredded or not found)`);
+
+FILE artifacts/jawn-iee/source/compliance/pii/gdpr.service.ts [source, 1923 lines]
+L52: export class GdprService {
+L1923: export const gdprService = new GdprService();
+
+FILE artifacts/jawn-iee/source/compliance/pii/hipaa.service.ts [source, 596 lines]
+L22: export class HipaaComplianceService {
+L596: export const hipaaService = new HipaaComplianceService();
+
+FILE artifacts/jawn-iee/source/compliance/pii/hipaaAccessDefaults.test.ts [test, 50 lines]
+L20: test('omitted HIPAA PHI access outcome defaults to false without rewriting existing rows', () => {
+L33: test('fair-hearing representative scope must be explicitly selected', () => {
+LIMIT L8: new URL('../../../migrations/0030_fail_closed_access_and_explicit_rep_scope.sql', import.meta.url),
+
+FILE artifacts/jawn-iee/source/compliance/pii/piiEncryption.service.ts [source, 85 lines]
+L18: export function encryptPII(plaintext: string): string {
+L25: export function decryptPII(ciphertext: string): string {
+L44: export async function encryptPIIAsync(
+L54: export async function decryptPIIAsync(
+L71: export function isEncrypted(value: string): boolean {
+
+FILE artifacts/jawn-iee/source/compliance/pii/piiFieldEncryption.service.ts [source, 458 lines]
+L60: function getBlindIndexKey(): Buffer {
+L84: export function hmacBlindIndex(value: string): string {
+L102: export function hmacVitaSsnBlindIndex(
+L125: function getDobBlindIndexKey(): Buffer {
+L151: export function computeDobBlindIndex(dob: string | null | undefined): string {
+L165: function encryptField(plaintext: string): string {
+L175: function decryptField(ciphertext: string | null | undefined): string | null {
+L191: export function encryptDOB(dob: string | null | undefined): string | null {
+L201: export function decryptDOB(
+L212: export function encryptIncomeAmount(
+L225: export function decryptIncomeAmount(
+L249: export function encryptSSNLastFour(
+L267: export function decryptSSNLastFour(
+L301: export function resolveHouseholdMemberPii(member: {
+L324: export function encryptSSN(ssn: string | null | undefined): string | null {
+L334: export function decryptSSN(
+L347: export function extractSsnFromJsonb(raw: unknown): string | null {
+L369: function _resolveVitaSessionSsnPii(session: {
+L396: export function resolveHouseholdProfilePii(profile: {
+L429: export function isEncryptedField(value: string | null | undefined): boolean {
+
+FILE artifacts/jawn-iee/source/compliance/pii/piiRedaction.service.ts [source, 213 lines]
+L27: export type PiiField =
+L40: export const ROLE_CLEARANCE: Record<string, number> = {
+L75: export function getClearance(role: string): number {
+L79: function maskSsn(value: string, clearance: number): string {
+L88: function maskPhoneNumber(value: string, clearance: number): string {
+L94: function maskEmail(value: string, clearance: number): string {
+L102: function maskAddress(value: string, clearance: number): string {
+L108: function maskDateOfBirth(value: string, clearance: number): string {
+L113: function maskBankAccount(value: string, clearance: number): string {
+L118: function maskName(value: string, clearance: number): string {
+L127: export function redactField(
+L168: export function redactRecord<T extends Record<string, unknown>>(
+L192: export function redactRecords<T extends Record<string, unknown>>(
+L203: export function canRevealField(field: PiiField, role: string): boolean {
+L207: export const piiRedactionService = {
+
+FILE artifacts/jawn-iee/source/compliance/pii/signature.service.ts [source, 878 lines]
+L65: export type SignatureType =
+L73: export type SignatureStatus =
+L76: export interface SignatureRequest {
+L96: export interface SignatureData {
+L106: export interface AuditLogEntry {
+L120: export interface CreateSignatureRequestInput {
+L135: export interface SignDocumentInput {
+L142: export interface VerifySignatureResult {
+L171: export interface ConsumerDisclosure {
+L187: export const ESIGN_CONSUMER_DISCLOSURE: ConsumerDisclosure = {
+L235: class SignatureService {
+L862: export interface SignatureCertificate {
+L878: export const signatureService = new SignatureService();
+
+FILE artifacts/jawn-iee/source/compliance/reporting/dataGovernance.service.ts [source, 1309 lines]
+L12: export interface OrgStructure {
+L29: export interface StewardshipRole {
+L45: export interface DataSharingAgreement {
+L69: export interface EnterprisePolicy {
+L88: export interface GovernanceMetric {
+L105: export interface GovernanceConfig {
+L109: async function getOrgStructure(
+L320: async function getStewardshipRoles(
+L408: async function getDataSharingAgreements(
+L474: async function getEnterprisePolicies(
+L535: async function getGovernanceMetrics(
+L766: async function getGovernanceConfig(
+L819: async function getGovernanceSummary(tenantId: string): Promise<{
+L842: function catchModule<T>(name: string, fallback: T) {
+L935: async function logGovernanceAction(
+L961: export interface CreateDsaInput {
+L982: export interface UpdateDsaInput {
+L1002: async function createDataSharingAgreement(
+L1063: async function updateDataSharingAgreement(
+L1101: async function softDeleteDataSharingAgreement(id: number): Promise<void> {
+L1118: async function getDataSharingAgreementById(
+L1183: async function getActiveDsaForOrg(
+L1215: async function getActiveDsaForTenant(
+L1248: export interface OrgGovernanceConfigInput {
+L1256: async function upsertOrgGovernanceConfig(
+L1293: export const dataGovernanceService = {
+
+FILE artifacts/jawn-iee/source/compliance/reporting/dto/compliance.dto.ts [source, 306 lines]
+L22: export const GdprErasureRequestInputSchema = z.object({
+L34: export type GdprErasureRequestInput = z.infer<
+L38: export const GdprRectificationInputSchema = z.object({
+L46: export type GdprRectificationInput = z.infer<
+L50: export const GdprPortabilityRequestInputSchema = z.object({
+L60: export type GdprPortabilityRequestInput = z.infer<
+L68: export const HipaaRiskAssessmentUpdateInputSchema = z.object({
+L81: export type HipaaRiskAssessmentUpdateInput = z.infer<
+L85: export const HipaaSecurityIncidentUpdateInputSchema = z.object({
+L101: export type HipaaSecurityIncidentUpdateInput = z.infer<
+L109: export const CapStatusUpdateInputSchema = z.object({
+L118: export type CapStatusUpdateInput = z.infer<typeof CapStatusUpdateInputSchema>;
+L120: export const CapActionItemUpdateInputSchema = z.object({
+L134: export type CapActionItemUpdateInput = z.infer<
+L142: export const WcagIssueStatusUpdateInputSchema = z.object({
+L158: export type WcagIssueStatusUpdateInput = z.infer<
+L166: export const ConsentRecordCreateInputSchema = z.object({
+L180: export type ConsentRecordCreateInput = z.infer<
+L184: export const ConsentWithdrawalInputSchema = z.object({
+L194: export type ConsentWithdrawalInput = z.infer<
+L202: export const DataGovernanceActionInputSchema = z.object({
+L214: export type DataGovernanceActionInput = z.infer<
+L222: export const AuditLogCreateInputSchema = z.object({
+L229: export type AuditLogCreateInput = z.infer<typeof AuditLogCreateInputSchema>;
+L235: export const DataDisposalLogCreateInputSchema = z.object({
+L256: export type DataDisposalLogCreateInput = z.infer<
+L264: export const FtiAccessLogCreateInputSchema = z.object({
+L280: export type FtiAccessLogCreateInput = z.infer<
+L288: export const SignatureCreateInputSchema = z.object({
+L306: export type SignatureCreateInput = z.infer<typeof SignatureCreateInputSchema>;
+
+FILE artifacts/jawn-iee/source/compliance/reporting/exportJob.service.ts [source, 629 lines]
+L30: type ExportFormat = 'XML' | 'CSV' | 'JSON' | 'XLSX';
+L31: type ExportStatus = 'queued' | 'running' | 'done' | 'failed';
+L33: interface ExportTemplate {
+L42: export interface ExportJob {
+L56: interface InternalJob extends ExportJob {
+L68: export const EXPORT_TEMPLATES: ExportTemplate[] = [
+L72: description: 'Federal QC reporting export — required by 7 CFR 275.12',
+L89: description: 'Medicaid enrollees by eligibility category and renewal date',
+L145: function pruneExpiredJobs(): void {
+L161: function generateJobId(): string {
+L172: async function buildCsvBuffer(
+L193: async function generateSnapCaseloadCsv(
+L221: async function generateMedicaidEnrollmentCsv(
+L249: async function generateErrorAnalysisXlsx(
+L310: async function generateVitaOutcomesJson(
+L348: async function generateLangAccessCsv(
+L394: async function generateFns380Xml(
+L418: function resolveCutoff(dateRange: string): Date {
+L449: async function processJob(
+L519: export function enqueueExport(
+L568: export function listJobs(requestedBy: string): ExportJob[] {
+L582: export function getJobFile(
+L611: export async function readExportArtifact(storedPath: string): Promise<Buffer> {
+L615: function publicJob(job: InternalJob): ExportJob {
+
+FILE artifacts/jawn-iee/source/compliance/reporting/insertSecurityExceptionAlertLogRow.ts [source, 56 lines]
+L32: type InsertSecurityExceptionAlertLog,
+L47: export async function insertSecurityExceptionAlertLogRow(
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/accessibilityTesting.schema.ts [source, 34 lines]
+L12: export const assistiveTechTesting = pgTable('assistive_tech_testing', {
+L32: export type AssistiveTechTesting = typeof assistiveTechTesting.$inferSelect;
+L33: export type InsertAssistiveTechTesting =
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/adminBurden.schema.ts [source, 226 lines]
+L17: export const adminBurdenAssessments = pgTable('admin_burden_assessments', {
+L44: export const adminBurdenComponents = pgTable(
+L69: export const adminBurdenConfig = pgTable(
+L90: export const adminBurdenDocRequirements = pgTable(
+L118: export const adminBurdenEquityMetrics = pgTable(
+L154: export const adminBurdenInitiatives = pgTable(
+L181: export const adminBurdenStaffFeedback = pgTable('admin_burden_staff_feedback', {
+L206: export const adminBurdenUncertaintyFactors = pgTable(
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/compliance.schema.ts [source, 762 lines]
+L38: export const benefitsAccessReviews = pgTable('benefits_access_reviews', {
+L89: export type BenefitsAccessReview = typeof benefitsAccessReviews.$inferSelect;
+L90: export type InsertBenefitsAccessReview =
+L97: export const complianceRules = pgTable(
+L135: export const dataDisposalLogs = pgTable('data_disposal_logs', {
+L156: export const dataGovernanceAuditLog = pgTable('data_governance_audit_log', {
+L178: export const dataSharingAgreements = pgTable(
+L242: export const enterpriseDataPolicies = pgTable(
+L280: export const accessibilityFeatures = pgTable('accessibility_features', {
+L304: export const adaComplianceDeadlines = pgTable('ada_compliance_deadlines', {
+L331: export const wcagComplianceAudits = pgTable('wcag_compliance_audits', {
+L360: export const wcagIssueTracking = pgTable('wcag_issue_tracking', {
+L393: export const wcagSuccessCriteria = pgTable(
+L419: export const assistiveTechRequirements = pgTable(
+L436: export const tmsisComplianceStatus = pgTable('tmsis_compliance_status', {
+L468: export const workflowInstances = pgTable(
+L501: export type WorkflowInstance = typeof workflowInstances.$inferSelect;
+L502: export type InsertWorkflowInstance = typeof workflowInstances.$inferInsert;
+L504: export const workflowGates = pgTable(
+L534: export type WorkflowGate = typeof workflowGates.$inferSelect;
+L535: export type InsertWorkflowGate = typeof workflowGates.$inferInsert;
+L542: export const abawdMonthTracker = pgTable(
+L569: export type AbawdMonthTracker = typeof abawdMonthTracker.$inferSelect;
+L570: export type InsertAbawdMonthTracker = typeof abawdMonthTracker.$inferInsert;
+L572: export const dataProvenance = pgTable(
+L607: export const insertDataProvenanceSchema = createInsertSchema(dataProvenance);
+L608: export const selectDataProvenanceSchema = createSelectSchema(dataProvenance);
+L609: export type DataProvenance = typeof dataProvenance.$inferSelect;
+L610: export type InsertDataProvenance = typeof dataProvenance.$inferInsert;
+L611: export const dataProvenanceSchema = z.object({
+L637: export const encryptionKeys = pgTable(
+L653: export type EncryptionKey = typeof encryptionKeys.$inferSelect;
+L654: export type InsertEncryptionKey = typeof encryptionKeys.$inferInsert;
+L661: export const mesApdDocuments = pgTable(
+L694: export type MesApdDocument = typeof mesApdDocuments.$inferSelect;
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/complianceTrustBadges.schema.ts [source, 40 lines]
+L26: export const complianceTrustBadges = pgTable('compliance_trust_badges', {
+L38: export type ComplianceTrustBadge = typeof complianceTrustBadges.$inferSelect;
+L39: export type InsertComplianceTrustBadge =
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/consentForms.schema.ts [source, 137 lines]
+L18: export const consentForms = pgTable('consent_forms', {
+L54: export const programLegalDisclosures = pgTable(
+L90: export const clientConsents = pgTable('client_consents', {
+L117: export const userConsents = pgTable(
+L137: export type InsertUserConsent = typeof userConsents.$inferInsert;
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/crossProgramQC.schema.ts [source, 256 lines]
+L42: export const permSampleCases = pgTable('perm_sample_cases', {
+L81: export const meqcReviews = pgTable('meqc_reviews', {
+L119: export const tanfTdpSubmissions = pgTable('tanf_tdp_submissions', {
+L165: export const liheapLpiwgMetrics = pgTable('liheap_lpiwg_metrics', {
+L216: export const qcFrameworkConfig = pgTable('qc_framework_config', {
+L238: export type PermSampleCase = typeof permSampleCases.$inferSelect;
+L239: export type InsertPermSampleCase = typeof permSampleCases.$inferInsert;
+L240: export type MeqcReview = typeof meqcReviews.$inferSelect;
+L241: export type InsertMeqcReview = typeof meqcReviews.$inferInsert;
+L242: export type TanfTdpSubmission = typeof tanfTdpSubmissions.$inferSelect;
+L243: export type InsertTanfTdpSubmission = typeof tanfTdpSubmissions.$inferInsert;
+L244: export type LiheapLpiwgMetric = typeof liheapLpiwgMetrics.$inferSelect;
+L245: export type InsertLiheapLpiwgMetric = typeof liheapLpiwgMetrics.$inferInsert;
+L246: export type QcFrameworkConfig = typeof qcFrameworkConfig.$inferSelect;
+L247: export type InsertQcFrameworkConfig = typeof qcFrameworkConfig.$inferInsert;
+L249: export const insertPermSampleCaseSchema = createInsertSchema(permSampleCases);
+L250: export const insertMeqcReviewSchema = createInsertSchema(meqcReviews);
+L251: export const insertTanfTdpSubmissionSchema =
+L253: export const insertLiheapLpiwgMetricSchema =
+L255: export const insertQcFrameworkConfigSchema =
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/envHealthChecks.schema.ts [source, 47 lines]
+L33: export const envHealthChecks = pgTable('env_health_checks', {
+L46: export type EnvHealthCheck = typeof envHealthChecks.$inferSelect;
+L47: export type InsertEnvHealthCheck = typeof envHealthChecks.$inferInsert;
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/federalGrants.schema.ts [source, 28 lines]
+L10: export const federalComplianceGrants = pgTable('federal_compliance_grants', {
+L25: export type FederalComplianceGrant =
+L27: export type InsertFederalComplianceGrant =
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/gdprCompliance.schema.ts [source, 163 lines]
+L19: export const gdprConsents = pgTable('gdpr_consents', {
+L40: export const gdprDataSubjectRequests = pgTable(
+L74: export const gdprDataProcessingActivities = pgTable(
+L98: export const gdprPrivacyImpactAssessments = pgTable(
+L122: export const gdprBreachIncidents = pgTable('gdpr_breach_incidents', {
+L148: export type GdprConsent = typeof gdprConsents.$inferSelect;
+L149: export type InsertGdprConsent = typeof gdprConsents.$inferInsert;
+L150: export type GdprDataSubjectRequest =
+L152: export type InsertGdprDataSubjectRequest =
+L154: export type GdprDataProcessingActivity =
+L156: export type InsertGdprDataProcessingActivity =
+L158: export type GdprPrivacyImpactAssessment =
+L160: export type InsertGdprPrivacyImpactAssessment =
+L162: export type GdprBreachIncident = typeof gdprBreachIncidents.$inferSelect;
+L163: export type InsertGdprBreachIncident = typeof gdprBreachIncidents.$inferInsert;
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/hipaaCompliance.schema.ts [source, 273 lines]
+L21: export const hipaaPhiAccessLogs = pgTable('hipaa_phi_access_logs', {
+L51: export const hipaaBusinessAssociateAgreements = pgTable(
+L86: export const hipaaRiskAssessments = pgTable(
+L122: export const hipaaSecurityIncidents = pgTable(
+L159: export const hipaaAuditLogs = pgTable('hipaa_audit_logs', {
+L184: export const ftiAccessLogs = pgTable(
+L226: export const ftiAccessLogsArchive = pgTable(
+L257: export type FtiAccessLogsArchive = typeof ftiAccessLogsArchive.$inferSelect;
+L258: export type InsertFtiAccessLogsArchive =
+L260: export type HipaaPhiAccessLog = typeof hipaaPhiAccessLogs.$inferSelect;
+L261: export type InsertHipaaPhiAccessLog = typeof hipaaPhiAccessLogs.$inferInsert;
+L262: export type HipaaBusinessAssociateAgreement =
+L264: export type InsertHipaaBusinessAssociateAgreement =
+L266: export type HipaaRiskAssessment = typeof hipaaRiskAssessments.$inferSelect;
+L267: export type InsertHipaaRiskAssessment =
+L269: export type HipaaSecurityIncident = typeof hipaaSecurityIncidents.$inferSelect;
+L270: export type InsertHipaaSecurityIncident =
+L272: export type HipaaAuditLog = typeof hipaaAuditLogs.$inferSelect;
+L273: export type InsertHipaaAuditLog = typeof hipaaAuditLogs.$inferInsert;
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/noticeVault.schema.ts [source, 77 lines]
+L21: export const privacyNotices = pgTable(
+L47: export const noticeAcknowledgements = pgTable(
+L64: export const insertPrivacyNoticeSchema = createInsertSchema(privacyNotices);
+L65: export const selectPrivacyNoticeSchema = createSelectSchema(privacyNotices);
+L66: export type PrivacyNotice = typeof privacyNotices.$inferSelect;
+L67: export type InsertPrivacyNotice = typeof privacyNotices.$inferInsert;
+L69: export const insertNoticeAcknowledgementSchema = createInsertSchema(
+L72: export const selectNoticeAcknowledgementSchema = createSelectSchema(
+L75: export type NoticeAcknowledgement = typeof noticeAcknowledgements.$inferSelect;
+L76: export type InsertNoticeAcknowledgement =
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/qcPer.schema.ts [source, 1978 lines]
+L42: export const perReviewQueue = pgTable(
+L87: export const perAuditLogs = pgTable(
+L113: export const perReviewQueueRelations = relations(
+L124: export const perAuditLogsRelations = relations(perAuditLogs, ({ one }) => ({
+L131: export type PERReviewItem = typeof perReviewQueue.$inferSelect;
+L133: export type InsertPERReviewItem = typeof perReviewQueue.$inferInsert;
+L135: export type PERAuditLog = typeof perAuditLogs.$inferSelect;
+L137: export type InsertPERAuditLog = typeof perAuditLogs.$inferInsert;
+L143: export const perCorrectionDeadlines = pgTable(
+L174: export type PERCorrectionDeadline = typeof perCorrectionDeadlines.$inferSelect;
+L176: export type InsertPERCorrectionDeadline =
+L183: export const perPriorityThresholds = pgTable(
+L212: export type PERPriorityThreshold = typeof perPriorityThresholds.$inferSelect;
+L214: export type InsertPERPriorityThreshold =
+L221: export const perErrorTypeMappings = pgTable(
+L251: export type PERErrorTypeMapping = typeof perErrorTypeMappings.$inferSelect;
+L253: export type InsertPERErrorTypeMapping =
+L264: export const qcVerificationStandards = pgTable(
+L333: export type QCVerificationStandard =
+L336: export type InsertQCVerificationStandard =
+L342: export const errorReports = pgTable(
+L411: export const remediationActions = pgTable(
+L453: export type ErrorReport = typeof errorReports.$inferSelect;
+L455: export type InsertErrorReport = typeof errorReports.$inferInsert;
+L457: export type RemediationAction = typeof remediationActions.$inferSelect;
+L459: export type InsertRemediationAction = typeof remediationActions.$inferInsert;
+L461: export const eligibilityReviewNudges = pgTable(
+L508: export const eligibilityReviewNudgesRelations = relations(
+L522: export type EligibilityReviewNudge =
+L525: export type InsertEligibilityReviewNudge =
+L533: export const fnsErrorReports = pgTable(
+L589: export type FnsErrorReport = typeof fnsErrorReports.$inferSelect;
+L591: export type InsertFnsErrorReport = typeof fnsErrorReports.$inferInsert;
+L598: export const fns310ErrorElements = pgTable(
+L640: export type Fns310ErrorElement = typeof fns310ErrorElements.$inferSelect;
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/securityExceptionAlertLog.schema.ts [source, 49 lines]
+L30: export const securityExceptionAlertLog = pgTable(
+L46: export type SecurityExceptionAlertLog =
+L48: export type InsertSecurityExceptionAlertLog =
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/signatureCompliance.schema.ts [source, 121 lines]
+L38: export const signatureRequests = pgTable(
+L90: export const signatureAuditLogs = pgTable(
+L118: export type SignatureRequest = typeof signatureRequests.$inferSelect;
+L119: export type InsertSignatureRequest = typeof signatureRequests.$inferInsert;
+L120: export type SignatureAuditLog = typeof signatureAuditLogs.$inferSelect;
+L121: export type InsertSignatureAuditLog = typeof signatureAuditLogs.$inferInsert;
+
+FILE artifacts/jawn-iee/source/compliance/reporting/schema/tanfFederalReporting.schema.ts [source, 317 lines]
+L31: export const acfExtractTypeEnum = jawnIeeSchema.enum('acf_extract_type', [
+L36: export const tanfSubmissionMethodEnum = jawnIeeSchema.enum('tanf_submission_method', [
+L44: export const tanfSubmissionStatusEnum = jawnIeeSchema.enum('tanf_submission_status', [
+L51: export const acfExtractStatusEnum = jawnIeeSchema.enum('acf_extract_status', [
+L58: export const acf199SectionEnum = jawnIeeSchema.enum('acf199_section', [
+L68: export const tanfFederalExtractRuns = pgTable(
+L110: export const tanfAcf199Records = pgTable(
+L205: export const tanfAcf196rRecords = pgTable(
+L284: export const tanfSubmissionLog = pgTable(
+L313: export type TanfFederalExtractRun = typeof tanfFederalExtractRuns.$inferSelect;
+L314: export type InsertTanfAcf199Record = typeof tanfAcf199Records.$inferInsert;
+L315: export type InsertTanfAcf196rRecord = typeof tanfAcf196rRecords.$inferInsert;
+L316: export type TanfSubmissionLog = typeof tanfSubmissionLog.$inferSelect;
+L317: export type InsertTanfSubmissionLog = typeof tanfSubmissionLog.$inferInsert;
+
+FILE artifacts/jawn-iee/source/compliance/reporting/tanfFederalReporting.service.ts [source, 1247 lines]
+L29: type InsertTanfAcf199Record,
+L30: type InsertTanfAcf196rRecord,
+L31: type TanfFederalExtractRun,
+L32: type TanfSubmissionLog,
+L33: type InsertTanfSubmissionLog,
+L41: export type ReportingQuarter = 'Q1' | 'Q2' | 'Q3' | 'Q4';
+L43: export interface ExtractOptions {
+L52: interface QuarterDateRange {
+L57: function getQuarterDateRange(
+L76: function formatReportingQuarter(
+L83: function stateCodeFromJurisdiction(jurisdictionCode: string): string {
+L95: function toCsv(
+L129: export const TDRS_RECORD_LENGTH = 123;
+L132: function padField(
+L144: function zeroPadField(val: number | null | undefined, len: number): string {
+L150: function familyTypeCode(ft: string | null | undefined): string {
+L309: export const TDRS_ACF199_FIELDS: ReadonlyArray<{
+L391: function computeWorkParticipationRate(
+L408: export class TanfFederalReportingService {
+L1247: export const tanfFederalReportingService = new TanfFederalReportingService();
+
+FILE artifacts/jawn-iee/source/compliance/research/researchData.service.ts [source, 454 lines]
+L11: export interface PaginationParams {
+L19: export interface PaginatedResult<T> {
+L26: export interface EligibilityRecord {
+L40: export interface OutcomeRecord {
+L52: export interface DemographicsRecord {
+L64: export interface PermRecord {
+L77: export interface PerMetrics {
+L103: function buildIncomeRange(cents: number | null): string | null {
+L114: function buildBenefitAmountRange(cents: number | null): string | null {
+L124: export async function getEligibilityRecords(
+L191: export async function getOutcomeRecords(
+L254: export async function getDemographicsRecords(
+L323: export async function getPermRecords(
+L381: export async function getPerMetrics(
+L448: export const researchDataService = {
+
+FILE artifacts/jawn-iee/source/compliance/security/securityExceptionExpiry.service.ts [source, 673 lines]
+L53: function isAccepted(disposition: string): boolean {
+L57: export interface AuditException {
+L71: export interface ExceptionExpiryCheckResult {
+L82: function getDaysUntilExpiry(expiresOn: string): number {
+L92: function loadExceptions(): AuditException[] {
+L114: async function loadAlreadyNotified(): Promise<Set<string>> {
+L158: async function pruneOrphanedAlertLogRows(
+L231: async function recordNotified(
+L246: async function getAdminEmails(): Promise<string[]> {
+L301: async function sendSlackNotification(
+L411: function buildEmailHtml(
+L477: function buildEmailText(
+L525: export async function runSecurityExceptionExpirySweep(): Promise<ExceptionExpiryCheckResult> {
+LIMIT L624: '[securityExceptionExpiry] SMTP not configured — email notifications suppressed',
+
+FILE artifacts/jawn-iee/source/compliance/terminology/terminologyAuthority.test.ts [test, 411 lines]
+L6: type CitationAuthoritySource,
+L7: type GlossaryAuthoritySource,
+L8: type PlainLanguageAuthoritySource,
+L9: type PolicyAuthoritySource,
+L18: description: 'SNAP work requirement category. Source: 7 CFR 273.24.',
+L69: function resolve(
+L87: test('builds an approved, citation-bound formal-to-user authority record', () => {
+L123: test('returns reviewed federal and state sources together without priority selection', () => {
+L166: test('prefers an exact-jurisdiction glossary row over a generic row', () => {
+L213: test('does not fall back to a generic link when the exact term link is unapproved', () => {
+L243: test('deduplicates identical term sources while preserving each review link', () => {
+L262: test('fails closed when a term has no explicit reviewed association', () => {
+L269: test('does not use an active but unreviewed association', () => {
+L285: test('rejects linked citations outside the requested scope', () => {
+L301: test('rejects unsafe non-HTTPS citation targets', () => {
+L332: test('fails closed when the live policy authority is missing', () => {
+L341: test('fails closed when policy authority is present but not approved', () => {
+L361: test('reports expired policy authority distinctly from missing authority', () => {
+L377: test('fails closed on conflicting user explanations instead of choosing silently', () => {
+L395: test('fails closed when the scoped citation is missing', () => {
+L404: test('fails closed when the requested locale has no approved translation', () => {
+LIMIT L239: { status: 'unavailable', reasonCode: 'not_approved' },
+LIMIT L264: status: 'unavailable',
+LIMIT L281: { status: 'unavailable', reasonCode: 'not_approved' },
+LIMIT L290: { status: 'unavailable', reasonCode: 'scope_mismatch' },
+
+FILE artifacts/jawn-iee/source/compliance/terminology/terminologyAuthority.ts [source, 497 lines]
+L3: export const TERMINOLOGY_CONTRACT_VERSION = '1.1.0';
+L7: export const terminologyAudienceSchema = z.enum([
+L15: export type TerminologyAudience = z.infer<typeof terminologyAudienceSchema>;
+L25: export const terminologyAuthorityRecordSchema = z.object({
+L87: export type TerminologyAuthorityRecord = z.infer<
+L91: export const terminologyUnavailableReasonSchema = z.enum([
+L103: export type TerminologyUnavailableReason = z.infer<
+L107: export type TerminologyResolution =
+L117: export interface GlossaryAuthoritySource {
+L127: export interface PlainLanguageAuthoritySource {
+L136: export interface CitationAuthoritySource {
+L156: export interface PolicyAuthoritySource {
+L167: export interface ResolveTerminologyAuthorityInput {
+L188: function normalize(value: string): string {
+L192: function toDate(value: Date | string | null): Date | null {
+L198: function sameTerm(left: string, right: string): boolean {
+L202: function isReviewedAssociation(
+L218: function isHttpsUrl(value: string): boolean {
+L226: function selectOne<T>(candidates: T[]): { value?: T; conflict: boolean } {
+L232: function unavailable(
+L238: export function resolveTerminologyAuthority(
+LIMIT L91: export const terminologyUnavailableReasonSchema = z.enum([
+LIMIT L103: export type TerminologyUnavailableReason = z.infer<
+LIMIT L104: typeof terminologyUnavailableReasonSchema
+LIMIT L113: status: 'unavailable';

@@ -1,0 +1,4 @@
+FILE commit_message.txt [documentation, 6 lines]
+L1: fix(federalBenefitTables): correct HHS poverty guideline reference for FY2027
+L3: Update the FY2027_CONFIG comments to remove the inaccurate TODO.
+L4: For SNAP FY2027 (starting Oct 2026), the correct permanent baseline

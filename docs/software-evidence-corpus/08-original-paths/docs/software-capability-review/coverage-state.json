@@ -1,0 +1,69 @@
+{
+  "review_date": "2026-11-13",
+  "task_complete": false,
+  "exhaustive_content_review": false,
+  "current_source_direction": "current-source-direction.json",
+  "source_universe_status": "Current default branches of five known in-scope repositories have file inventories; prior findings are reused only on exact identity. This is not account-wide enumeration. Workspace sources, archives, other scopes and most semantic assessment remain incomplete.",
+  "legacy_counts_are_historical": true,
+  "current_branch_registers": {
+    "Nash0984/jawnarch": "current-jawnarch-source.json",
+    "Nash0984/qc_platform": "current-qc_platform-source.json",
+    "Nash0984/JAWNmono1": "current-JAWNmono1-source.json",
+    "Nash0984/income-verification-screens": "current-income-verification-screens-source.json",
+    "Nash0984/og2": "current-og2-source.json"
+  },
+  "current_rule_export_inspection": "rule-export-inspection.json",
+  "current_workbook_inspection": "workbook-content-inspection.json",
+  "pinned_repository_files": 11549,
+  "exact_content_groups": 11105,
+  "identity_verification": "identity-verification.json",
+  "per_file_status_counts": {
+    "content_assessment_pending": 11364,
+    "direct_full_file_context_assessed": 39,
+    "prior_inspection_scope_preserved": 24,
+    "excluded_from_further_review_by_user_direction": 122
+  },
+  "status_meaning": "Direct full-file context assessment means the entire named file was read in the stated implementation context, not executed or proven correct. Prior citations preserve their original selective/document/catalogue/identity scope.",
+  "prior_notes_reconciliation": "32 notes retained; file-level conclusions without exact content identity and inspection scope remain leads",
+  "workspace_source_file_coverage": "not yet reconciled; four artifact identities recorded separately",
+  "access_and_safety_limits": "access-limitations.json",
+  "scope_exclusions": "scope-exclusions.json",
+  "last_scope_amendment_date": "2026-11-13",
+  "paused_at_gap_ref": null,
+  "previous_pause_reclassified_ref": "handoff/continuation-pause.json#rule_body_conflict_pause",
+  "research_state": "task_94_full_software_evidence_review_continues_original_audit_incomplete",
+  "further_recovery_searches_authorized": false,
+  "scope_reduced": false,
+  "handoff": "handoff/README.md",
+  "per_file_status_counts_universe": "historical six-snapshot inventory only; not the current branch totals",
+  "current_tracked_file_occurrences": 11401,
+  "current_per_file_status_counts": {
+    "content_assessment_pending": 11309,
+    "direct_full_file_context_assessed": 48,
+    "prior_inspection_scope_preserved": 22,
+    "model_assisted_full_content_read_analyst_validation_pending": 1,
+    "model_assisted_full_content_read_analyst_validated": 1,
+    "structured_payload_content_parsed_semantic_assessment_pending": 16,
+    "workbook_cells_parsed_semantic_assessment_pending": 3,
+    "excluded_archive_origin_no_body_reopened": 1
+  },
+  "approved_gap_dispositions": [
+    "access-limitations.json#github",
+    "access-limitations.json#local_sqlite",
+    "catalogue-source-gap.json",
+    "catalogue-count-inconsistency.json",
+    "policyengine-source-gap.json",
+    "scope-exclusions.json",
+    "sidecar-seed-gap.json"
+  ],
+  "next_resume_point": "Reuse the six latest implementation assessments and two application maps: eighty-eight complete files have new contextual assessments, eleven consolidated and seventy-seven awaiting base-ledger reconciliation. This is implementation evidence, not a capability count. QC browser entry, human MFA, cookie client, product-local human/machine authorization and the actual textual direction-check handler are now assessed; unchanged server J10 was identity-reconciled and reused without new full-file credit. Next assess workspace submission/results through qc.routes.ts and its service/store path, then model/governance and CAP/report flows plus the IEE product-session projection. All remaining reusable source, applications, versions, archives, catalogue and original acceptance obligations stay in scope; another agent owns rule-body inventory. No source application, database rows, build, seed, migration or source tests were executed.",
+  "current_repository_summary": "current-repository-summary.json",
+  "pending_assessment_reconciliations": [
+    "assessments/gateway-preview-governance.json",
+    "assessments/database-provisioning-paths.json",
+    "assessments/policy-reference-implementation.json",
+    "assessments/policy-reference-schema-tests-config.json",
+    "assessments/qc-browser-identity-cross-check.json"
+  ],
+  "current_count_scope": "Last consolidated base ledgers; the seventeen additional contextual assessments explicitly marked pending ledger reconciliation are retained separately, not silently credited or lost."
+}

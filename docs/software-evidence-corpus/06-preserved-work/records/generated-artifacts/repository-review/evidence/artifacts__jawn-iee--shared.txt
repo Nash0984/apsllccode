@@ -1,0 +1,889 @@
+FILE artifacts/jawn-iee/source/shared/INDEX.md [documentation, 109 lines]
+L1: # `shared/` — Shared Types, Schema, and Constants
+L9: ## Subdirectories
+L23: ## Top-level files
+L38: ## `schema/`
+L46: ## `models/`
+L54: ## `config/`
+L64: ## `constants/`
+L75: ## `interfaces/`
+L92: ## `types/`
+L105: ## `competitiveIntelligence/`
+
+FILE artifacts/jawn-iee/source/shared/abawdPolicyConstants.ts [source, 34 lines]
+L18: export const ABAWD_REQUIRED_WEEKLY_HOURS = 20;
+L24: export const ABAWD_REQUIRED_MONTHLY_HOURS = 80;
+L34: export const ABAWD_REQUIRED_QUARTERLY_HOURS = 240;
+
+FILE artifacts/jawn-iee/source/shared/acaPolicyConstants.ts [source, 70 lines]
+L33: export const ACA_APTC_MEDICAID_FPL_FLOOR_PCT = 100;
+L44: export const ACA_APTC_MAX_APPLICABLE_PCT = 0.085;
+L59: export const ACA_APPLICABLE_PERCENTAGE_TABLE_2025: ReadonlyArray<
+
+FILE artifacts/jawn-iee/source/shared/auth/ability.ts [source, 184 lines]
+L42: type MongoAbility,
+L57: export type AppAction = string;
+L58: export type AppSubject = string;
+L59: export type AppAbility = MongoAbility<[AppAction, AppSubject]>;
+L71: function parsePermission(p: Permission): [AppAction, AppSubject] {
+L81: export interface AbilityUser {
+L112: export function defineAbilityFor(user: AbilityUser): AppAbility {
+L167: export function canPermission(
+L179: export function toPermissionString(
+
+FILE artifacts/jawn-iee/source/shared/auth/ieeProductAssignments.test.ts [test, 27 lines]
+L8: test('allows tenant-scoped service roles and derives their required assurance', () => {
+L17: test('administrative roles remain appointment-only and cannot be assigned', () => {
+
+FILE artifacts/jawn-iee/source/shared/auth/ieeProductAssignments.ts [source, 60 lines]
+L7: export const IEE_USER_ASSIGNMENT_ROLES = [
+L30: export type IeeUserAssignmentRole =
+L32: export type AuthenticatorAssuranceLevel = 1 | 2 | 3;
+L48: export function isIeeUserAssignmentRole(
+L54: export function requiredAalForIeeRole(
+
+FILE artifacts/jawn-iee/source/shared/auth/ieeProductLocalDecisions.contract.test.ts [test, 52 lines]
+L15: function sourceAt(relativePath: string): string {
+L19: describe('IEE product-local user authority contracts', () => {
+L20: it('does not base the scoped decisions on central user role or tenant fields', () => {
+L31: it('resolves route permissions through active product-local authority', () => {
+L45: it('uses explicit operation permissions rather than role rank', () => {
+
+FILE artifacts/jawn-iee/source/shared/auth/rbac.ts [source, 67 lines]
+L33: type UserRole,
+L63: type AppAbility,
+L64: type AppAction,
+L65: type AppSubject,
+L66: type AbilityUser,
+
+FILE artifacts/jawn-iee/source/shared/ccdfPolicyConstants.ts [source, 37 lines]
+L37: export const CCDF_FEDERAL_CEILING_SMI_PCT = 85;
+
+FILE artifacts/jawn-iee/source/shared/citations/cfrCitationConstants.ts [source, 427 lines]
+L36: export const CFR_CITATIONS = {
+L201: export type CfrCitationKey = keyof typeof CFR_CITATIONS;
+L202: export type CfrCitationValue = (typeof CFR_CITATIONS)[CfrCitationKey];
+L211: export const STATUTORY_CITATIONS = {
+L302: export type StatutoryCitationKey = keyof typeof STATUTORY_CITATIONS;
+L303: export type StatutoryCitationValue =
+L311: export const LEGAL_CITATIONS = {
+L330: export type LegalCitationKey = keyof typeof LEGAL_CITATIONS;
+L331: export type LegalCitationValue = (typeof LEGAL_CITATIONS)[LegalCitationKey];
+L338: export const CFR7_CITATIONS = {
+L349: export type Cfr7CitationKey = keyof typeof CFR7_CITATIONS;
+L350: export type Cfr7CitationValue = (typeof CFR7_CITATIONS)[Cfr7CitationKey];
+L358: export const CITATION_PREFIXES = {
+L369: export type CitationPrefixKey = keyof typeof CITATION_PREFIXES;
+L370: export type CitationPrefixValue = (typeof CITATION_PREFIXES)[CitationPrefixKey];
+L385: export const LIHEAP_CITATIONS = {
+L426: export type LiheapCitationKey = keyof typeof LIHEAP_CITATIONS;
+L427: export type LiheapCitationValue = (typeof LIHEAP_CITATIONS)[LiheapCitationKey];
+
+FILE artifacts/jawn-iee/source/shared/citations/citationResolver.ts [source, 6531 lines]
+L23: export type CitationSourceType =
+L29: export interface JurisdictionCitation {
+L40: export interface ResolvedCitation {
+L81: export function normalizeProgramCode(programCode: string): string {
+L103: export const PROGRAM_JURISDICTION_CITATIONS: Record<
+L6047: export const FEDERAL_FLOOR_CITATIONS_FOR_SEED: Record<
+L6064: export const FEDERAL_FLOOR_CITATIONS = FEDERAL_FLOOR_CITATIONS_FOR_SEED;
+L6072: function getFederalFallback(
+L6107: export function resolveCitation(
+L6147: export function resolveAllCitations(
+L6176: export function hasJurisdictionCitation(
+L6192: export function getRegisteredProgramCodes(): string[] {
+L6199: export function getRegisteredJurisdictions(programCode: string): string[] {
+L6219: export const NOTICE_TYPE_TO_PROGRAM_CODE: Record<string, string> = {
+L6260: export const NOTICE_CITATION_OVERRIDES: Record<
+L6505: export function resolveNoticeCitations(
+LIMIT L6068: * federal-law placeholder when no US entry is registered.
+
+FILE artifacts/jawn-iee/source/shared/citations/schema.ts [source, 153 lines]
+L29: export const programJurisdictionCitations = pgTable(
+L117: export type ProgramJurisdictionCitation =
+L119: export type InsertProgramJurisdictionCitation =
+L122: export const insertProgramJurisdictionCitationSchema = createInsertSchema(
+L145: export interface ProgramCardCitation {
+L151: export const selectProgramJurisdictionCitationSchema = createSelectSchema(
+
+FILE artifacts/jawn-iee/source/shared/config/allPageCatalog.ts [source, 8598 lines]
+L1: export interface PageCatalogEntry {
+L17: path: '/',
+L18: label: 'Home',
+L52: path: '/programs/:jurisdiction',
+L53: label: 'Programs by Jurisdiction',
+L87: path: '/home',
+L88: label: 'Home',
+L122: path: '/landing',
+L123: label: 'Welcome',
+L124: description: 'Welcome to the benefits platform',
+L156: path: '/platform',
+L157: label: 'Platform Overview',
+L191: path: '/screener',
+L192: label: 'Screen Selected Programs',
+L226: path: '/ccdf-screener',
+L227: label: 'Child Care Assistance Screener',
+L261: path: '/apply/snap',
+L262: label: 'SNAP Application',
+L263: description: 'Get help buying nutritious food for your household',
+L295: path: '/apply/medicaid',
+L296: label: 'Medicaid Application',
+L297: description: 'Health coverage for you and your family',
+L329: path: '/apply/tanf',
+L330: label: 'TANF Application',
+L364: path: '/apply/ohep',
+L365: label: 'Energy Application',
+L366: description: 'Help paying your energy bills',
+L398: path: '/apply/liheap',
+L399: label: 'LIHEAP Application',
+L400: description: 'Help paying your heating and cooling bills',
+L432: path: '/apply/chip',
+L433: label: 'CHIP Application',
+L467: path: '/apply/wic',
+L468: label: 'WIC Application',
+L502: path: '/apply/nslp',
+
+FILE artifacts/jawn-iee/source/shared/config/eitcduediligence.ts [source, 256 lines]
+L23: export interface Requirement {
+L33: export interface Form8867Question {
+L39: export interface Form8867Part {
+L45: export interface SafeHarborItem {
+L55: export const REQUIREMENTS: Requirement[] = [
+L58: title: 'Complete and Submit Form 8867',
+L69: title: 'Compute the Credit and Complete Required Worksheets',
+L81: title: 'Knowledge Requirement — Ask Adequate Questions',
+L93: title: 'Retain Records for 3 Years',
+L105: export const FORM_8867_PARTS: Form8867Part[] = [
+L108: title: 'All Taxpayers',
+L128: title: 'EITC-Specific Questions',
+L170: title: 'CTC / ACTC / ODC and AOTC Questions',
+L190: title: 'Head of Household Questions',
+L202: title: 'OBBBA Qualifying Certificate (New — TY2025)',
+L215: export const SAFE_HARBOR_ITEMS: SafeHarborItem[] = [
+
+FILE artifacts/jawn-iee/source/shared/config/eitcfederaltables.ts [source, 397 lines]
+L25: export interface EitcBracketParams {
+L36: export interface StateEitcRow {
+L45: export interface ObbbaChange {
+L57: function createEitcParameters(taxYear: number): Record<number, EitcBracketParams> {
+L81: export const EITC_PARAMS = createEitcParameters(2025);
+L84: export const EITC_PARAMS_TY2026 = createEitcParameters(2026);
+L86: export const JURISDICTION_EITC_DATA: StateEitcRow[] = [
+L361: export const OBBBA_CHANGES: ObbbaChange[] = [
+L363: title: 'CTC Raised to $2,200',
+L370: title: 'EITC Pre-Certification Requirement (New)',
+L377: title: 'EITC Max Credit (3+ Children): $8,046',
+L384: title: 'SNAP ABAWD Work Requirement Age Expanded',
+L391: title: 'Medicaid Work Requirements (States Must Implement by Oct 2026)',
+
+FILE artifacts/jawn-iee/source/shared/config/index.ts [source, 46 lines]
+L22: export const APP_VERSION = 'v10.0.0' as const;
+L23: export const COMPLIANCE_STANDARD = 'Federal Standard' as const;
+L24: export const BRAND_NAME = 'JAWN' as const;
+L25: export const BRAND_FULL_NAME = 'Joint Access Welfare Network' as const;
+L26: export const CURRENT_FISCAL_YEAR = 'FY2026' as const;
+L27: export const DEFAULT_TAX_YEAR = 2025 as const;
+L28: export const GATEWAY_ENGINE_VERSION = '3.0.0' as const;
+L30: export const PLATFORM_DESCRIPTION =
+L35: export const THESIS_CITATION = {
+L36: title: 'Legally Grounded Explainability in Public-Benefit Decision Systems',
+
+FILE artifacts/jawn-iee/source/shared/config/jawnQcDemoDatasets.test.ts [test, 12 lines]
+L4: describe('jawn_qc demo dataset provenance', () => {
+L5: it('marks scripted values as non-authoritative fixtures', () => {
+
+FILE artifacts/jawn-iee/source/shared/config/jawnQcDemoDatasets.ts [source, 2272 lines]
+L16: export type DemoData = {
+L64: export const DEMO_DATASET_METADATA = {
+L71: export const DEMO_DATA_PA: DemoData = {
+L176: export const DEMO_DATA_OH: DemoData = {
+L281: export const DEMO_DATA_TX: DemoData = {
+L386: export const DEMO_DATA_NY: DemoData = {
+L491: export const DEMO_DATA_CA: DemoData = {
+L596: export const DEMO_DATA_FL: DemoData = {
+L701: export const DEMO_DATA_IL: DemoData = {
+L805: export const DEMO_DATA_GA: DemoData = {
+L910: export const DEMO_DATA_MD: DemoData = {
+L1015: export const DEMO_DATA_NJ: DemoData = {
+L1120: export const DEMO_DATA_WA: DemoData = {
+L1225: export const DEMO_DATA_MN: DemoData = {
+L1330: export const DEMO_DATA_MO: DemoData = {
+L1435: export const DEMO_DATA_NC: DemoData = {
+L1540: export const DEMO_DATA_ME: DemoData = {
+L1645: export const DEMO_DATA_AZ: DemoData = {
+L1750: export const DEMO_DATA_CO: DemoData = {
+L1855: export const DEMO_DATA_VA: DemoData = {
+L1960: export const DEMO_DATA_NM: DemoData = {
+L2065: export const DEMO_DATA_UT: DemoData = {
+L2170: export const DEMO_DATA_ID: DemoData = {
+
+FILE artifacts/jawn-iee/source/shared/config/jurisdictionEitcTables.ts [source, 2 lines]
+L2: export const JURISDICTION_EITC_TAX_YEAR = 2025;
+
+FILE artifacts/jawn-iee/source/shared/config/jurisdictionStaticData.ts [source, 1941 lines]
+L45: export const SUPPORTED_STATES: readonly string[] = SUPPORTED_JURISDICTION_CODES;
+L47: export const SUPPORTED_STATE_NAMES: Record<string, string> = Object.fromEntries(
+L56: export function getStateName(code: string): string {
+L60: export function isValidJurisdiction(
+L68: export interface EnergyProgramConfig {
+L81: export const JURISDICTION_ENERGY_PROGRAMS: Record<string, EnergyProgramConfig> =
+L763: export const DEFAULT_JURISDICTION_ENERGY_PROGRAM: EnergyProgramConfig = {
+L776: export function getEnergyProgramConfig(code: string): EnergyProgramConfig {
+L783: export function getEnergyProgramDisplayName(code: string): string {
+L787: export function getEnergyProgramAcronym(code: string): string {
+L791: export function getEnergyProgramName(code: string): string {
+L795: export interface AgencyConfig {
+L803: export const JURISDICTION_AGENCY_CONFIG: Record<string, AgencyConfig> = {
+L1121: export const DEFAULT_JURISDICTION_AGENCY: AgencyConfig = {
+L1129: export function getAgencyConfig(code: string): AgencyConfig {
+L1136: export interface EESystemConfig {
+L1141: export const JURISDICTION_EE_SYSTEMS: Record<string, EESystemConfig> = {
+L1144: description: 'Federal Data Services Hub (CMS/SSA/IRS)',
+L1148: description: 'Maryland Total Human-services Integrated NetworK',
+L1152: description: 'Electronic Resource and Eligibility Product',
+L1160: description: 'California Statewide Automated Welfare System',
+L1165: description: 'Automated System Program and Eligibility Network',
+L1176: description: 'Iowa HHS integrated eligibility and case management system',
+L1180: description: 'Kansas Eligibility Enforcement System (Kansas DCF)',
+L1189: description: 'Nebraska DHHS online benefits access and eligibility system',
+L1198: description: 'Family Assistance Case System (Oklahoma DHS)',
+L1202: description: 'Texas Integrated Eligibility Redesign System (TX HHSC)',
+L1211: description: 'Ohio Benefits integrated eligibility system (OH DJFS)',
+L1215: description: 'Application for Benefits Eligibility (Illinois DHS)',
+L1224: description: 'Alabama Integrated Eligibility System (AL DHR)',
+L1233: description: 'Hawaii Qualified Eligibility System (HI DHS)',
+L1237: description: 'Idaho Benefit Eligibility System (ID DHW)',
+L1246: description: 'Common Access Front-End Louisiana Benefits Portal (LA DCFS)',
+L1250: description: 'Automated Client Eligibility System (ME DHHS)',
+L1254: description: 'Minnesota Automated Income and Eligibility System (MN DHS)',
+
+FILE artifacts/jawn-iee/source/shared/config/programs.ts [source, 65 lines]
+L14: export const BENEFIT_PROGRAMS = [
+L29: export type ProgramCode = (typeof BENEFIT_PROGRAMS)[number];
+L31: export const PROGRAM_DISPLAY_NAMES: Record<ProgramCode, string> = {
+L47: export const PROGRAM_SHORT_NAMES: Record<ProgramCode, string> = {
+L63: export function getProgramDisplayName(programCode: string): string {
+
+FILE artifacts/jawn-iee/source/shared/config/regulatory.fplGuidelineYear.test.ts [test, 40 lines]
+L16: void test('picks the guideline year in effect on the given day', () => {
+L34: void test('callers that pass no date get the guidelines in effect today', () => {
+
+FILE artifacts/jawn-iee/source/shared/config/regulatory.ts [source, 965 lines]
+L20: export function getFederalPovertyLevel(
+L50: export function getFPLPercentage(
+L64: export const STATUTORY_HIERARCHY_LEVELS = [
+L69: export type StatutoryLevel = (typeof STATUTORY_HIERARCHY_LEVELS)[number];
+L71: export const INCOME_DISCREPANCY_TOLERANCE_PERCENT = 10;
+L72: export const INCOME_DISCREPANCY_TOLERANCE_ABSOLUTE = 50;
+L73: export const POLICY_ENGINE_VARIANCE_TOLERANCE_PERCENT = 2;
+L75: export const SNAP_CFR_CITATIONS = {
+L112: export const MEDICAID_REASONABLE_COMPAT_THRESHOLD_DEFAULT = 10;
+L120: export const MEDICAID_REASONABLE_COMPAT_CFR =
+L123: export const MEDICAID_CFR_CITATIONS = {
+L145: export const TANF_CFR_CITATIONS = {
+L164: export const ENERGY_CFR_CITATIONS = {
+L181: export const TAX_IRC_CITATIONS = {
+L187: title: 'Earned Income Tax Credit',
+L192: title: 'Child Tax Credit',
+L197: title: 'American Opportunity Tax Credit',
+L202: title: "Saver's Credit",
+L207: title: 'Premium Tax Credit',
+L212: title: 'Child and Dependent Care Credit',
+L245: export const SSI_CFR_CITATIONS = {
+L264: export const TANF_STATE_NEED_STANDARDS: Record<
+L277: export function getTanfNeedStandard(
+L290: export const SSI_STATE_SUPPLEMENTS: Record<
+L312: export function getSSIStateSupplement(
+L321: export const WIC_CFR_CITATIONS = {
+L340: export const CCDF_CFR_CITATIONS = {
+L360: export const SECTION8_CFR_CITATIONS = {
+L385: export const OHEP_CFR_CITATIONS = {
+L410: export const SEBT_CFR_CITATIONS = {
+L427: export const ALL_CITATION_REGISTRIES = {
+L441: export function getCitationRegistry(
+L451: export function getStateAdminCode(
+L496: export const Z3_FPL_ENGINE_REFERENCE = {
+L505: export function getMonthlyFederalPovertyLevel(
+
+FILE artifacts/jawn-iee/source/shared/constants/eeDictionary.ts [source, 277 lines]
+L10: export const EE_FIELD_MAPPING: Record<
+L26: description: 'Primary case identifier',
+L33: description: 'State jurisdiction code',
+L40: description: 'Benefit program type',
+L47: description: 'Date of eligibility determination',
+L54: description: 'E&E system eligibility result',
+L61: description: 'Monthly benefit amount (integer cents)',
+L68: description: 'Reason for denial if ineligible',
+L75: description: 'Total household members',
+L83: description: 'SNAP assistance unit size',
+L90: description: 'Total gross income (integer cents)',
+L98: description: 'Income from employment (integer cents)',
+L106: description: 'Non-employment income (integer cents)',
+L114: description: 'Primary income source type',
+L121: description: 'Payment frequency',
+L128: description: 'Total countable assets (integer cents)',
+L136: description: 'Cash and checking (integer cents)',
+L143: description: 'Standard SNAP deduction (integer cents)',
+L151: description: '20% earned income deduction (integer cents)',
+L159: description: 'Medical expenses over $35 (integer cents)',
+L167: description: 'Dependent care costs (integer cents)',
+L175: description: 'Child support paid (integer cents)',
+L183: description: 'Shelter costs (integer cents)',
+L191: description: 'Whether shelter cap applies',
+L198: description: 'SUA/LUA/TELEPHONE',
+L206: description: 'Immigration status',
+L214: description: 'State residency confirmed',
+L222: description: 'ID verification complete',
+L230: description: 'Work requirements satisfied',
+L238: description: 'Able-bodied adult status',
+L246: description: 'Higher ed enrollment',
+L254: description: 'Disability determination',
+L261: description: 'Household has 60+ or disabled member',
+L268: description: 'Categorical eligibility status',
+L275: description: 'Homeless household indicator',
+
+FILE artifacts/jawn-iee/source/shared/constants/fnsEtActivityCodes.test.ts [test, 28 lines]
+L11: void test('every E&T component code cites 7 CFR 273.7(e)(2)', () => {
+L17: void test('named components cite their exact paragraph', () => {
+L26: void test('community service cites unpaid work, not an E&T component', () => {
+
+FILE artifacts/jawn-iee/source/shared/constants/fnsEtActivityCodes.ts [source, 88 lines]
+L16: export const FNS_ET_ACTIVITY_CODES = {
+L19: label: 'Job Search and Job Search Training',
+L29: label: 'Education',
+L37: label: 'Work Experience',
+L45: label: 'On-the-Job Training',
+L53: label: 'Vocational Training and Job Skills Training',
+L61: label: 'Workfare',
+L72: label: 'Community Service',
+L80: export type FnsEtActivityCode = keyof typeof FNS_ET_ACTIVITY_CODES;
+L82: export const FNS_ET_CODE_LIST: readonly FnsEtActivityCode[] = Object.keys(
+L86: export function isFnsEtActivityCode(code: string): code is FnsEtActivityCode {
+
+FILE artifacts/jawn-iee/source/shared/constants/jurisdictionCentroids.ts [source, 84 lines]
+L3: export interface JurisdictionCentroid {
+L18: export const JURISDICTION_CENTROIDS: Record<
+
+FILE artifacts/jawn-iee/source/shared/constants/programManual.ts [source, 23 lines]
+L12: export const MANUAL_PROGRAM_SLUGS = [
+L21: export type ManualProgramSlug = (typeof MANUAL_PROGRAM_SLUGS)[number];
+L23: export const VALID_MANUAL_PROGRAMS = new Set<string>(MANUAL_PROGRAM_SLUGS);
+
+FILE artifacts/jawn-iee/source/shared/constants/submissionCapabilities.ts [source, 103 lines]
+L45: export function canSubmitDirect(program: ProgramCode, jur: string): boolean {
+L68: export async function getSubmittingAgencyName(
+
+FILE artifacts/jawn-iee/source/shared/eitcPolicyConstants.ts [source, 159 lines]
+L81: export const EITC_TY2025_INCOME_LIMITS: Record<number, number> =
+L100: export const EITC_TY2025_MAX_CREDITS: Record<number, number> =
+L135: export const CTC_TY2025_AMOUNT_PER_CHILD_DOLLARS = ctcTy2025.perChild;
+L142: export const CTC_TY2025_PHASEOUT_START_SINGLE_DOLLARS =
+L150: export const CTC_TY2025_PHASEOUT_START_JOINT_DOLLARS =
+L158: export const CTC_TY2025_PHASEOUT_RATE_DOLLARS_PER_1K =
+
+FILE artifacts/jawn-iee/source/shared/embeddingContract.ts [source, 37 lines]
+L7: export const POLICY_EMBEDDING_DIMENSIONS = 768;
+L9: export function resolveEmbeddingDimensions(
+L26: export function assertEmbeddingDimensions(
+
+FILE artifacts/jawn-iee/source/shared/interfaces/aigateway.ts [source, 285 lines]
+L1: export type OperationType =
+L15: export interface ExtractedFact {
+L27: export interface RuleViolation {
+L36: export interface FormalRuleInfo {
+L44: export interface StatutorySourceInfo {
+L51: export interface OntologyTermInfo {
+L58: export interface RulesAsCodeContext {
+L66: export interface SymbolicVerificationResult {
+L80: export interface AuditTrailEntry {
+L91: export interface HybridVerificationResult {
+L125: export interface HouseholdFactsInput {
+L167: export interface EligibilityVerificationInput {
+L175: export interface IncomeVerificationInput {
+L184: export interface ConsistencyCheckInput {
+L197: export interface TaxCreditFactsInput {
+L217: export interface TaxCreditVerificationInput {
+L223: export interface TaxCreditVerificationResult {
+L251: export interface ExplanationResult {
+L257: export interface PolicyQueryResult {
+L263: export interface IAiGateway {
+
+FILE artifacts/jawn-iee/source/shared/interfaces/audit.ts [source, 89 lines]
+L3: export interface AuditLogOptions {
+L18: export interface AuditLogEntry {
+L29: export interface ErrorLogEntry {
+L43: export interface RequestLogEntry {
+L58: export interface PerformanceLogEntry {
+L67: export interface AuditQuery {
+L77: export interface DateRange {
+L82: export interface IAuditService {
+
+FILE artifacts/jawn-iee/source/shared/interfaces/auth.ts [source, 39 lines]
+L3: export interface AuthResult {
+L9: export interface RegisterInput {
+L17: export interface LoginInput {
+L22: export interface Session {
+L29: export interface TokenPair {
+L34: export interface IAuthService {
+
+FILE artifacts/jawn-iee/source/shared/interfaces/eligibility.ts [source, 50 lines]
+L1: export interface BaseEligibilityRequest {
+L8: export interface NeuroSymbolicEligibilityRequest {
+L30: export interface DigitalTwinEligibilityRequest {
+
+FILE artifacts/jawn-iee/source/shared/interfaces/index.ts [source, 10 lines]
+
+
+FILE artifacts/jawn-iee/source/shared/interfaces/notification.ts [source, 55 lines]
+L3: export interface CreateNotificationParams {
+L15: export interface INotificationService {
+
+FILE artifacts/jawn-iee/source/shared/interfaces/ontology.ts [source, 49 lines]
+L1: export interface OntologyConcept {
+L12: export interface OntologyRule {
+L25: export interface OntologyCondition {
+L42: export interface IOntologyService {
+
+FILE artifacts/jawn-iee/source/shared/lib/piiMask.ts [source, 116 lines]
+L18: export function maskEmail(email: string | null | undefined): string {
+L27: export function maskId(id: string | null | undefined): string {
+L34: export function maskPhone(phone: string | null | undefined): string {
+L84: export function redactPiiFields(
+
+FILE artifacts/jawn-iee/source/shared/lifelinePolicyConstants.ts [source, 35 lines]
+L35: export const LIFELINE_INCOME_FPL_PCT = 135;
+
+FILE artifacts/jawn-iee/source/shared/models/auth.ts [source, 241 lines]
+L23: export const sessions = pgTable(
+L36: export const users = pgTable(
+L124: export const jawnQcAssignments = pgTable(
+L159: export const jawnIeeUserAssignments = pgTable(
+L196: export const jawnQcIdentityLifecycleAudit = pgTable(
+L215: export type UpsertUser = typeof users.$inferInsert;
+L216: export type User = typeof users.$inferSelect;
+L233: export interface AuthUser extends User {
+
+FILE artifacts/jawn-iee/source/shared/monitoring.ts [source, 180 lines]
+L8: export interface CircuitBreakerEvent {
+L15: export interface CircuitBreakerMetrics {
+L22: export interface MonitoringDashboardMetrics {
+L34: export interface EngineMetrics {
+L81: export interface GatewayMetrics {
+L102: export interface ErrorMetrics {
+L109: export interface SecurityMetrics {
+L117: export interface PerformanceMetrics {
+L129: export interface EFilingMetrics {
+L143: export interface AIMetrics {
+L155: export interface HealthMetrics {
+
+FILE artifacts/jawn-iee/source/shared/permissions.parity.test.ts [test, 14 lines]
+L6: test('security_admin remains domain-isolated from the jurisdiction admin chain', () => {
+
+FILE artifacts/jawn-iee/source/shared/permissions.ts [source, 937 lines]
+L18: type UserRole,
+L30: export const PERMISSIONS = {
+L159: export type Permission = keyof typeof PERMISSIONS;
+L598: function collectPermissions(
+L617: function computeInheritedPermissions(role: UserRole): Set<Permission> {
+L626: export const ROLE_PERMISSIONS: Record<UserRole, Set<Permission>> = {
+L673: export const STAFF_DESIGNATIONS = {
+L680: export type StaffDesignation = keyof typeof STAFF_DESIGNATIONS;
+L686: export interface DesignationCheckUser {
+L701: export function hasDesignation(
+L715: export function hasPermission(role: string, permission: Permission): boolean {
+L728: export function hasAllPermissions(
+L738: export function hasAnyPermission(
+L748: export function getPermissionsForRole(role: string): Permission[] {
+L756: export function getRolesWithPermission(permission: Permission): UserRole[] {
+L763: export function getMinimumRoleForPermission(
+L807: export const ROLE_SOD_CONFLICTS: ReadonlyArray<
+L846: export function checkRoleSoDConflict(
+L861: export const PERMISSION_CATEGORIES = {
+
+FILE artifacts/jawn-iee/source/shared/platformFacts.types.ts [source, 78 lines]
+L8: export interface PlatformFacts {
+
+FILE artifacts/jawn-iee/source/shared/programCaseConfig.ts [source, 1083 lines]
+L33: export interface ProgramCaseConfig {
+L465: export const PROGRAM_CASE_CONFIG: Record<
+L1052: export function getProgramCaseConfig(
+L1061: export type LegacyAppealCitation = {
+L1071: export function toLegacyAppealCitation(
+
+FILE artifacts/jawn-iee/source/shared/programs.ts [source, 258 lines]
+L1: export interface ProgramDefinition {
+L8: export const PROGRAM_DEFINITIONS: ProgramDefinition[] = [
+L11: label: 'SNAP',
+L17: label: 'Medicaid',
+L23: label: 'CHIP',
+L29: label: 'TANF',
+L35: label: 'LIHEAP',
+L41: label: 'WIC',
+L47: label: 'Child Care',
+L53: label: 'VITA',
+L59: label: 'Summer EBT',
+L65: label: 'SSI',
+L71: label: 'Section 8',
+L77: label: 'EITC',
+L84: label: 'NSLP',
+L90: label: 'Lifeline',
+L96: label: 'CDCC',
+L102: label: 'AOTC',
+L108: label: 'AOC (Tax)',
+L114: label: 'LLC (Tax)',
+L120: label: "Saver's Credit",
+L126: label: 'Dependent Care (Tax)',
+L132: label: 'CalEITC',
+L138: label: 'DC EITC',
+L144: label: 'VA EITC',
+L150: label: 'IN EITC',
+L156: label: 'MI EITC',
+L162: label: 'NM EITC',
+L168: label: 'PA EITC',
+L174: label: 'PHL BSRP',
+L180: label: 'PHL City ID',
+L186: label: 'PHL SPLASH',
+L192: label: 'PHL UESF',
+L198: label: 'PHL Tax Freeze',
+L204: label: 'PHL Homestead',
+
+FILE artifacts/jawn-iee/source/shared/qcConstants.ts [source, 74 lines]
+L1: export const ERROR_CATEGORY_LABELS: Record<string, string> = {
+L13: export const QC_REVIEW_STATUSES = [
+L21: export type QCReviewStatus = (typeof QC_REVIEW_STATUSES)[number];
+L23: export const QC_FINDING_TYPES = [
+L31: export type QCFindingType = (typeof QC_FINDING_TYPES)[number];
+L33: export const ERROR_SEVERITY_LEVELS = {
+L40: export const FNS_ERROR_CODES: Record<
+L46: description: 'Incorrect income determination',
+L51: description: 'Household composition error',
+L56: description: 'Resource limit exceeded',
+L61: description: 'Work requirement violation',
+L66: description: 'Benefit calculation error',
+L71: description: 'Documentation insufficient',
+
+FILE artifacts/jawn-iee/source/shared/qcRegressionTrees.ts [source, 37 lines]
+L15: export interface RegressionTreesResponse {
+L26: export const SNAP_QC_CART_SOURCE = SNAP_QC_SOURCE_CITATION;
+L27: export const SNAP_QC_CART_TREES = toSnapQcRegressionTrees();
+L28: export const SNAP_QC_CART_MODEL_META = Object.freeze({
+
+FILE artifacts/jawn-iee/source/shared/rmpElderlyCheck.ts [source, 21 lines]
+L7: export function isMemberElderly(
+
+FILE artifacts/jawn-iee/source/shared/rmpEligibility.ts [source, 103 lines]
+L19: export interface RmpHouseholdMemberFlags {
+L26: export interface RmpEligibilityInput {
+L56: export function hasRmpEligibilitySignal(input: RmpEligibilityInput): boolean {
+L71: export function isRmpEligible(
+
+FILE artifacts/jawn-iee/source/shared/schema.ts [source, 97 lines]
+L95: type ComplianceTrustBadge,
+L96: type InsertComplianceTrustBadge,
+
+FILE artifacts/jawn-iee/source/shared/schema/documentTemplates.ts [source, 21 lines]
+L3: export const DocumentTemplateSchema = z.object({
+L19: export type DocumentTemplate = z.infer<typeof DocumentTemplateSchema>;
+L21: export const DocumentTemplateArraySchema = z.array(DocumentTemplateSchema);
+
+FILE artifacts/jawn-iee/source/shared/schema/engineCodes.ts [source, 396 lines]
+L49: export const UTILITY_SUB_PROGRAM_CODES = [
+L60: export type UtilitySubProgramCode = (typeof UTILITY_SUB_PROGRAM_CODES)[number];
+L66: export const utilitySubProgramCodeEnum = jawnIeeSchema.enum(
+L71: export function isUtilitySubProgramCode(s: string): s is UtilitySubProgramCode {
+L103: export type EngineCode = ProgramCode | (string & Record<never, never>);
+L125: export const SOLVER_RESULT_VALUES = [
+L142: export type SolverResultValue = (typeof SOLVER_RESULT_VALUES)[number];
+L157: export const solverResultEnum = jawnIeeSchema.enum('solver_result', SOLVER_RESULT_VALUES);
+L159: export function isSolverResultValue(s: string): s is SolverResultValue {
+L216: export const Z3_CHECK_SAT_RESULTS = ['sat', 'unsat', 'unknown'] as const;
+L217: export type Z3CheckSatResult = (typeof Z3_CHECK_SAT_RESULTS)[number];
+L229: export const Z3_TO_SOLVER_RESULT_MAP: Record<
+L275: export const solverJurisdictionEnum = jawnIeeSchema.enum(
+L280: export type SolverJurisdictionCode =
+L283: export function isSolverJurisdictionCode(
+L312: export const KNOWN_ENGINE_ONLY_CODES = [
+L325: export type KnownEngineOnlyCode = (typeof KNOWN_ENGINE_ONLY_CODES)[number];
+L362: export interface EngineTextOnlyColumn {
+L377: export const ENGINE_TEXT_ONLY_COLUMNS: readonly EngineTextOnlyColumn[] = [
+LIMIT L374: * will cause DB-level INSERT failures for engine-only codes while mocked unit
+
+FILE artifacts/jawn-iee/source/shared/schema/enums.ts [source, 1411 lines]
+L35: export const ROLE_LEVEL: Record<UserRole, number> = {
+L93: export const ROLE_INHERITANCE_PARENTS: Readonly<
+L140: export const LATERAL_ROLES: ReadonlySet<UserRole> = new Set(
+L154: export const ROLE_DISPLAY_NAMES: Record<UserRole, string> = {
+L184: export const ROLE_DESCRIPTIONS: Record<UserRole, string> = {
+L236: export const STAFF_ROLES: UserRole[] = [
+L266: export const ADMIN_ROLES: UserRole[] = [
+L275: export const QC_ROLES: UserRole[] = [
+L284: export const TRAINING_ROLES: UserRole[] = [
+L299: export const SYSTEM_ACCOUNT_USERNAMES: readonly string[] = ['admin'];
+L312: function isAncestorOrSelf(
+L341: export function hasMinimumRole(
+L352: export function isStaffRole(role: string): boolean {
+L359: export function isAdminRole(role: string): boolean {
+L366: export function isValidRole(role: string): role is UserRole {
+L371: export const userRoleSchema = z.enum(USER_ROLES);
+L377: export const roleEnum = jawnIeeSchema.enum('role', USER_ROLES);
+L379: export const caseStatusEnum = jawnIeeSchema.enum('case_status', [
+L417: export const determinationVerificationPathEnum = jawnIeeSchema.enum(
+L431: export const programEnum = jawnIeeSchema.enum('program', [
+L513: export type ProgramType = (typeof programEnum.enumValues)[number];
+L531: export const tenantTypeEnum = jawnIeeSchema.enum('tenant_type', [
+L542: export const verificationStatusEnum = jawnIeeSchema.enum('verification_status', [
+L549: export const conceptTypeEnum = jawnIeeSchema.enum('concept_type', [
+L559: export const modalityEnum = jawnIeeSchema.enum('modality', [
+L565: export const jurisdictionEnum = jawnIeeSchema.enum('jurisdiction', [
+L653: export const ALL_JURISDICTIONS = [
+L722: export type JurisdictionCode = (typeof ALL_JURISDICTIONS)[number];
+L738: export const SUPPORTED_JURISDICTION_CODES = [
+L806: export type SupportedJurisdictionCode =
+L830: export const SUB_STATE_JURISDICTION_CODES = [
+L834: export type SubStateJurisdictionCode =
+L843: export const APPOINTMENT_CALENDAR_PROGRAM_CODES = [
+L851: export type AppointmentProgramCode =
+L859: export const APPOINTMENT_CALENDAR_PROGRAM_TABS: ReadonlyArray<{
+LIMIT L422: 'db_unavailable_unverified',
+LIMIT L423: 'snap_policy_unavailable',
+
+FILE artifacts/jawn-iee/source/shared/schema/jawnIeeSchema.ts [source, 4 lines]
+L4: export const jawnIeeSchema = pgSchema('jawn_iee');
+
+FILE artifacts/jawn-iee/source/shared/schema/programs.ts [source, 665 lines]
+L27: export const PROGRAM_CODES = [
+L82: export type ProgramCode = (typeof PROGRAM_CODES)[number];
+L88: export const programCodeEnum = jawnIeeSchema.enum('program_code', PROGRAM_CODES);
+L93: export function isProgramCode(p: string): p is ProgramCode {
+L103: export function toProgramCode(raw: string): ProgramCode | undefined {
+L127: export const JURISDICTION_EITC_EXTENSION_CODES = [
+L137: export type JurisdictionEitcExtensionCode =
+L151: export function isKnownEligibilityCode(
+L172: export const FEDERAL_BENEFIT_PROGRAMS: readonly ProgramCode[] = [
+L189: export const TAX_PROGRAMS: readonly ProgramCode[] = [
+L201: export const PHL_PROGRAMS: readonly ProgramCode[] = [
+L215: export const NYC_PROGRAMS: readonly ProgramCode[] = [
+L221: export const CHI_PROGRAMS: readonly ProgramCode[] = [
+L248: export type ProgramAdministrationLevel =
+L267: export const PROGRAM_ADMINISTRATION_LEVEL: Record<
+L334: export const STATE_ADMINISTERED_PROGRAMS: readonly ProgramCode[] = (
+L347: export const SSA_ADMINISTERED_PROGRAMS: readonly ProgramCode[] = (
+L360: export const TAX_EFILE_PROGRAMS: readonly ProgramCode[] = (
+L370: export const ELIGIBILITY_CHECK_PROGRAMS: readonly ProgramCode[] = [
+L377: export type EligibilityCheckProgram =
+L381: export const SCOPE_MANAGER_PROGRAMS: readonly ProgramCode[] = [
+L389: export type ScopeManagerProgram = (typeof SCOPE_MANAGER_PROGRAMS)[number];
+L392: export const DESK_AID_PROGRAMS: readonly ProgramCode[] = [
+L406: export type DeskAidProgram = (typeof DESK_AID_PROGRAMS)[number];
+L409: export const ELIGIBILITY_CHECKER_DEFAULT_PROGRAMS: readonly ProgramCode[] = [
+L424: export const APPOINTMENT_PROGRAMS: readonly ProgramCode[] = [
+L438: export const DOCUMENT_REQUIREMENT_PROGRAM_GROUPS: ReadonlyArray<{
+L443: heading: 'Core Federal Programs',
+L454: heading: 'Additional Federal Programs',
+L468: heading: 'Philadelphia Programs',
+L472: label: 'Philadelphia Property Programs (LOOP / Tax Freeze / BSRP)',
+L476: label: 'Philadelphia Utility Assistance (SPLASH / UESF)',
+L487: export const BAR_DASHBOARD_PROGRAM_FILTER_OPTIONS = [
+L503: export const PROGRAM_DISPLAY_NAMES: Record<ProgramCode, string> = {
+L550: export const PROGRAM_SHORT_NAMES: Record<ProgramCode, string> = {
+
+FILE artifacts/jawn-iee/source/shared/schema/userRoles.ts [source, 58 lines]
+L31: export const USER_ROLES = [
+L58: export type UserRole = (typeof USER_ROLES)[number];
+
+FILE artifacts/jawn-iee/source/shared/schemas/eeDataDictionary.ts [source, 849 lines]
+L11: export const EE_FIELD_MAPPING: Record<
+L27: description: 'Primary case identifier',
+L34: description: 'State jurisdiction code',
+L41: description: 'Benefit program type',
+L48: description: 'Date of eligibility determination',
+L55: description: 'E&E system eligibility result',
+L62: description: 'Monthly benefit amount',
+L69: description: 'Reason for denial if ineligible',
+L76: description: 'Total household members',
+L84: description: 'SNAP assistance unit size',
+L91: description: 'Total gross income',
+L99: description: 'Income from employment',
+L107: description: 'Non-employment income',
+L115: description: 'Primary income source type',
+L122: description: 'Payment frequency',
+L129: description: 'Total countable assets',
+L137: description: 'Cash and checking',
+L144: description: 'Standard SNAP deduction',
+L152: description: 'Earned income deduction amount',
+L160: description: 'Qualifying medical expense deduction amount',
+L168: description: 'Dependent care costs',
+L176: description: 'Child support paid',
+L184: description: 'Shelter costs',
+L192: description: 'Whether shelter cap applies',
+L199: description: 'SUA/LUA/TELEPHONE',
+L207: description: 'Immigration status',
+L215: description: 'State residency confirmed',
+L223: description: 'ID verification complete',
+L231: description: 'Work requirements satisfied',
+L239: description: 'Able-bodied adult status',
+L247: description: 'Higher ed enrollment',
+L255: description: 'Disability determination',
+L262: description: 'Household has 60+ or disabled member',
+L269: description: 'Categorical eligibility status',
+L276: description: 'Homeless household indicator',
+
+FILE artifacts/jawn-iee/source/shared/section8PolicyConstants.ts [source, 53 lines]
+L31: export const SECTION8_VERY_LOW_AMI_PCT = 50;
+L42: export const SECTION8_EXTREMELY_LOW_AMI_PCT = 30;
+L53: export const SECTION8_TENANT_PAYMENT_PCT = 30;
+
+FILE artifacts/jawn-iee/source/shared/snapErrorRates.ts [source, 496 lines]
+L20: export interface SnapErrorRateEntry {
+L29: export const SUPPORTED_FISCAL_YEARS = ['FY2023'] as const;
+L30: export type SupportedFiscalYear = (typeof SUPPORTED_FISCAL_YEARS)[number];
+L478: export const SNAP_ERROR_RATES_BY_YEAR: Record<string, SnapErrorRateEntry[]> = {
+L482: export const FNS_SNAP_ERROR_RATES: SnapErrorRateEntry[] = FY2023_RATES;
+L496: export const SNAP_NATIONAL_AVG_ERROR_RATE_PCT = 10.9;
+
+FILE artifacts/jawn-iee/source/shared/statusConstants.ts [source, 385 lines]
+L14: export const CASE_STATUSES = [
+L34: export type CaseStatus = (typeof CASE_STATUSES)[number];
+L36: export const CASE_STATUS_LABELS: Record<CaseStatus, string> = {
+L56: export const CASE_STATUS_COLORS: Record<
+L151: export const WORKFLOW_GATE_STATUSES = [
+L159: export type WorkflowGateStatus = (typeof WORKFLOW_GATE_STATUSES)[number];
+L161: export const WORKFLOW_GATE_STATUS_LABELS: Record<WorkflowGateStatus, string> = {
+L169: export const WORKFLOW_GATE_STATUS_COLORS: Record<
+L204: export const REVIEW_STATUSES = [
+L215: export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
+L217: export const REVIEW_STATUS_LABELS: Record<ReviewStatus, string> = {
+L232: export const DOCUMENT_PROCESSING_STATUSES = [
+L242: export type DocumentProcessingStatus =
+L245: export const DOCUMENT_PROCESSING_STEPS = [
+L254: export type DocumentProcessingStep = (typeof DOCUMENT_PROCESSING_STEPS)[number];
+L256: export const DOCUMENT_STATUSES = [
+L263: export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];
+L265: export function getDocumentStatusIcon(
+L274: export function getDocumentStatusColorClass(status: string): string {
+L291: export const APPLICATION_STATUSES = [
+L303: export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
+L305: export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
+L321: export const RISK_LEVELS = ['low', 'medium', 'high', 'critical'] as const;
+L323: export type RiskLevel = (typeof RISK_LEVELS)[number];
+L325: export const RISK_LEVEL_COLORS: Record<
+L351: export function getCaseStatusLabel(status: string): string {
+L358: export function getCaseStatusColor(status: string): {
+L372: export function isTerminalCaseStatus(status: string): boolean {
+L376: export function requiresAction(status: string): boolean {
+
+FILE artifacts/jawn-iee/source/shared/tanfPolicyConstants.ts [source, 48 lines]
+L37: export const TANF_FEDERAL_WORK_PARTICIPATION_RATE_PCT = 50;
+L48: export const TANF_FEDERAL_TWO_PARENT_WORK_RATE_PCT = 90;
+
+FILE artifacts/jawn-iee/source/shared/types/eedictionary.test.ts [test, 71 lines]
+L27: test('preserves the exact supported jurisdiction and distinct OHEP program', () => {
+L38: test('does not turn a missing income fact into zero', () => {
+L45: test('does not substitute Maryland for an unknown jurisdiction', () => {
+L52: test('does not substitute SNAP for an unknown program', () => {
+L59: test('does not substitute a household of one for an invalid size', () => {
+L66: test('rejects malformed eligibility flags instead of treating them as false', () => {
+
+FILE artifacts/jawn-iee/source/shared/types/eedictionary.ts [source, 578 lines]
+L24: export const StateCodeEnum = z.enum(SUPPORTED_JURISDICTION_CODES);
+L25: export type StateCode = z.infer<typeof StateCodeEnum>;
+L27: export const ProgramCodeEnum = z.enum([
+L35: export type ProgramCode = z.infer<typeof ProgramCodeEnum>;
+L37: export const CitizenshipStatusEnum = z.enum([
+L46: export type CitizenshipStatus = z.infer<typeof CitizenshipStatusEnum>;
+L48: export const IncomeTypeCodeEnum = z.enum([
+L61: export type IncomeTypeCode = z.infer<typeof IncomeTypeCodeEnum>;
+L63: export const IncomeFrequencyCodeEnum = z.enum([
+L72: export type IncomeFrequencyCode = z.infer<typeof IncomeFrequencyCodeEnum>;
+L74: export const UtilityStandardCodeEnum = z.enum([
+L81: export type UtilityStandardCode = z.infer<typeof UtilityStandardCodeEnum>;
+L83: export const AbawdStatusEnum = z.enum([
+L89: export type AbawdStatus = z.infer<typeof AbawdStatusEnum>;
+L91: export const DisabilityStatusEnum = z.enum([
+L99: export type DisabilityStatus = z.infer<typeof DisabilityStatusEnum>;
+L101: export const StudentStatusEnum = z.enum([
+L110: export type StudentStatus = z.infer<typeof StudentStatusEnum>;
+L112: export const RelationshipCodeEnum = z.enum([
+L123: export type RelationshipCode = z.infer<typeof RelationshipCodeEnum>;
+L131: export const HouseholdMemberSchema = z.object({
+L150: export type HouseholdMember = z.infer<typeof HouseholdMemberSchema>;
+L152: export const HouseholdSchema = z.object({
+L160: export type Household = z.infer<typeof HouseholdSchema>;
+L162: export const IncomeSourceSchema = z.object({
+L173: export type IncomeSource = z.infer<typeof IncomeSourceSchema>;
+L175: export const FinancialsSchema = z.object({
+L187: export type Financials = z.infer<typeof FinancialsSchema>;
+L189: export const DeductionsSchema = z.object({
+L203: export type Deductions = z.infer<typeof DeductionsSchema>;
+L205: export const EligibilityFactorsSchema = z.object({
+L223: export type EligibilityFactors = z.infer<typeof EligibilityFactorsSchema>;
+L225: export const EEEDeterminationSchema = z.object({
+L234: export type EEEDetermination = z.infer<typeof EEEDeterminationSchema>;
+L236: export const DeterminationRequestSchema = z.object({
+
+FILE artifacts/jawn-iee/source/shared/types/fns310.ts [source, 56 lines]
+L19: export interface Fns310ElementSpec {
+L39: export interface Fns310Element extends Fns310ElementSpec {
+
+FILE artifacts/jawn-iee/source/shared/types/qcreviewschema.ts [source, 42 lines]
+L17: export const QCDataQuestionApiSchema = z.object({
+L26: export const QCReviewApiSchema = z.object({
+L41: export type QCReviewApiShape = z.infer<typeof QCReviewApiSchema>;
+L42: export type QCDataQuestionApiShape = z.infer<typeof QCDataQuestionApiSchema>;
+
+FILE artifacts/jawn-iee/source/shared/types/taxDocumentFields.ts [source, 61 lines]
+L20: export const ConfirmedTaxFieldsSchema = z.object({
+L61: export type ConfirmedTaxFields = z.infer<typeof ConfirmedTaxFieldsSchema>;
+
+FILE artifacts/jawn-iee/source/shared/types/taxcredits.ts [source, 14 lines]
+L1: export interface ScreenerCreditParams {
+
+FILE artifacts/jawn-iee/source/shared/types/workstatus.test.ts [test, 105 lines]
+L18: test('ExemptionType no longer defines the exemptions removed by P.L. 119-21', () => {
+L25: test('ExemptionType keeps the Indian and dependent-child-under-14 exemptions', () => {
+L30: test('REMOVED_ABAWD_EXEMPTION_TYPES lists exactly the three removed codes', () => {
+L34: test('isRemovedAbawdExemption flags removed codes and nothing else', () => {
+L44: test('MedicaidExemptionCategory covers the P.L. 119-21 Sec. 71119 exemption set', () => {
+L62: test('MedicaidExemptionCategory keeps caretaker_child_under_6 for stored records', () => {
+L66: test('SNAP-ABAWD-only removed codes are not Medicaid exemption categories', () => {
+L75: test('the portal copy of the work-status types matches this file', () => {
+L81: test('isKnownAbawdExemption is true only for current codes', () => {
+L90: test('classifyStoredExemption returns none, current, removed or unknown', () => {
+L100: test('decideCountdownAction: null runs, removed runs, current stops, garbage holds', () => {
+
+FILE artifacts/jawn-iee/source/shared/types/workstatus.ts [source, 312 lines]
+L54: export const REMOVED_ABAWD_EXEMPTION_TYPES: readonly string[] = [
+L60: export function isRemovedAbawdExemption(
+L69: export function isKnownAbawdExemption(
+L78: export type StoredExemptionClass = 'none' | 'current' | 'removed' | 'unknown';
+L84: export function classifyStoredExemption(
+L93: export type CountdownAction = 'run' | 'stop' | 'hold';
+L100: export function decideCountdownAction(tracking: {
+L123: export interface EtProgramSummary {
+L134: export interface WorkRequirementStatus {
+L202: export interface MedicaidWorkHoursStatus {
+L245: export type SafeWorkStatus = Pick<
+L292: type _PiiExcludedFields = never;
+L305: type _UnclassifiedFields = Exclude<
+
+FILE artifacts/jawn-iee/source/shared/utils/fnsEtQcGrouping.ts [source, 79 lines]
+L17: type FnsEtActivityCode,
+L20: export interface PartnerSubmissionRow {
+L26: export interface EtComponentQcGroup {
+L43: export function groupPartnerSubmissionsByEtComponent(
+
+FILE artifacts/jawn-iee/source/shared/wicPolicyConstants.test.ts [test, 14 lines]
+L5: test('resolves the effective federal WIC percentage from policy data', () => {
+L9: test('requires manual review when WIC policy data is not effective', () => {
+
+FILE artifacts/jawn-iee/source/shared/wicPolicyConstants.ts [source, 24 lines]
+L8: export function getWicIncomeLimitFplPercent(asOfDate: string): number {
+
+FILE artifacts/jawn-iee/source/shared/wiringDomains.test.ts [test, 24 lines]
+L8: test('the wiring-map database links come from the API domain registry', () => {
+
+FILE artifacts/jawn-iee/source/shared/wiringDomains.ts [source, 335 lines]
+L34: export interface WiringDomainDef {
+L58: export const EXCLUDED_COVERAGE_DOMAINS = new Set(['other', 'infrastructure']);
+L64: export const WIRING_DOMAIN_REGISTRY: Record<string, WiringDomainDef> = {
+L330: export const WIRING_DOMAIN_DATABASE_MAP: Record<string, string[]> =

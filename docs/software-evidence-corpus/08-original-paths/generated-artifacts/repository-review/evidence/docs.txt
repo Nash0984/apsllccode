@@ -1,0 +1,22 @@
+FILE docs/OPERATIONS.md [documentation, 105 lines]
+L1: # JAWN Operations Guide
+L7: ## Start and stop safely
+L28: ## Environment and secrets
+L48: ## Identity and access
+L60: ## Database changes
+L76: ## Incident and recovery rules
+L90: ## Release boundary
+
+FILE docs/PRODUCT-READINESS.md [documentation, 63 lines]
+L1: # Product readiness register
+L15: ## Current decision
+L30: ## Readiness decision rules
+L50: ## Evidence still required from outside the repository
+
+FILE docs/case-data-contract-versioning.md [documentation, 115 lines]
+L1: # Case-read contract version-transition policy
+L7: ## Release rehearsal
+L41: ## Compatibility rule
+L60: ## Introducing a breaking version
+L86: ## Retiring the old version
+L101: ## Invariants that do not change during rollout

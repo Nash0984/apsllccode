@@ -1,0 +1,282 @@
+FILE artifacts/jawn-iee/.replit-artifact/artifact.toml [config, 38 lines]
+L1: kind = "api"
+L2: previewPath = "/api"
+L3: title = "jawn_iee"
+L4: version = "1.0.0"
+L5: id = "3B4_FFSkEVBkAeYMFRJ2e"
+L6: 
+L7: [[services]]
+L8: localPort = 8080
+L9: name = "jawn_iee"
+L10: paths = ["/api"]
+L11: 
+L12: [services.development]
+L13: run = "pnpm --filter @workspace/jawn_iee run dev"
+L14: 
+L15: [services.production]
+L16: 
+L17: [services.production.build]
+L18: args = ["pnpm", "--filter", "@workspace/jawn_iee", "run", "build"]
+L19: 
+L20: [services.production.build.env]
+L21: NODE_ENV = "production"
+L22: 
+L23: [services.production.run]
+L24: # we don't run through pnpm to make startup faster in production
+L25: args = ["node", "--enable-source-maps", "artifacts/jawn-iee/dist/index.mjs"]
+L26: 
+L27: [services.production.run.env]
+L28: PORT = "8080"
+L29: NODE_ENV = "production"
+L30: 
+L31: [services.production.health.startup]
+L32: path = "/api/health"
+L33: 
+L34: [services.env]
+L35: jawn_iee_database_role = "jawn_iee_runtime"
+L36: jawn_iee_rls_enabled = "true"
+L37: PORT = "8080"
+L38: BASE_PATH = "/api"
+
+FILE artifacts/jawn-iee/README.md [documentation, 164 lines]
+L1: # jawn_iee
+L13: ## Commands
+L79: ### Initial Neon development setup
+
+FILE artifacts/jawn-iee/build.mjs [source, 43 lines]
+L8: async function buildAll() {
+
+FILE artifacts/jawn-iee/migrations/0000_jawn_iee_baseline.sql [source, 14849 lines]
+LIMIT L63: CREATE TYPE "public"."determination_verification_path" AS ENUM('z3_verified', 'fallback_unverified', 'db_unavailable_unverified', 'qc_risk_blocked', 'stub_data_detected', 'doc_completeness_incomplete'
+LIMIT L8054: CREATE TABLE "ee_synthetic_abawd" (
+LIMIT L8082: CREATE TABLE "ee_synthetic_cases" (
+LIMIT L10312: ALTER TABLE "ee_synthetic_abawd" ADD CONSTRAINT "ee_synthetic_abawd_tenant_id_tenants_id_fk" FOREIGN KEY ("tenant_id") REFERENCES "public"."tenants"("id") ON DELETE no action ON UPDATE no action;--> s
+
+FILE artifacts/jawn-iee/migrations/0001_shared_development_reconciliation.sql [source, 277 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0002_policy_embedding_backfill.sql [source, 41 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0003_audit_logs_tenant_policy.sql [source, 10 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0004_audit_log_purge_authority.sql [source, 53 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0005_conformal_configuration_tenant_scope.sql [source, 10 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0006_operational_database_startup_contract.sql [source, 102 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0007_embedding_writer_retrieval_policies.sql [source, 37 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0008_embedding_writer_formal_policy_helper.sql [source, 5 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0009_embedding_writer_role_policies.sql [source, 47 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0010_restrict_tenant_helper_execution.sql [source, 11 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0011_reconcile_embedding_writer_memberships.sql [source, 7 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0012_authentication_runtime_contract.sql [source, 114 lines]
+LIMIT L87: -- grant. DELETE/TRUNCATE and all DDL remain unavailable unless listed below.
+
+FILE artifacts/jawn-iee/migrations/0013_authentication_boundary_reconciliation.sql [source, 252 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0014_dedicated_schema_ownership.sql [source, 20 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0015_cross_product_tenant_policy_reconciliation.sql [source, 114 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0016_embedding_writer_tenant_helper_execution.sql [source, 34 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0017_retire_legacy_schema_object_ownership.sql [source, 170 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0018_conformal_approved_period_integrity.sql [source, 28 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0019_authority_appointment_product_roles.sql [source, 19 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0020_jawn_iee_user_assignments.sql [source, 124 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0021_retire_jawn_api_local_access.sql [source, 148 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0022_allow_isolated_test_data_writer.sql [source, 11 lines]
+LIMIT L1: -- The test-data command has one explicit synthetic-data surface.  Keep its
+
+FILE artifacts/jawn-iee/migrations/0023_remove_legacy_audit_policy.sql [source, 51 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0024_rac_joint_governing_sources.sql [source, 114 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0025_glossary_term_citation_links.sql [source, 217 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0026_grant_tenant_policy_helper_execution.sql [source, 124 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0027_program_parameters_shared_and_tenant_read.sql [source, 53 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0028_secure_multi_benefit_account_link.sql [source, 11 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0029_jawn_iee_staff_access_requests.sql [source, 80 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0030_fail_closed_access_and_explicit_rep_scope.sql [source, 10 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0031_jawn_iee_identity_contexts.sql [source, 36 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0032_revoke_jawn_iee_identity_contexts.sql [source, 4 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0033_jawn_iee_tenant_resolution_reads.sql [source, 8 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0034_reference_reviewer_read_access.sql [source, 318 lines]
+LIMIT L109: -- Fail closed on every other policy, including an existing reviewer policy.
+
+FILE artifacts/jawn-iee/migrations/0035_runtime_program_catalog_and_rule_reads.sql [source, 6 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0036_remove_veteran_verification_cache.sql [source, 1 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0037_tax_parameter_approval_and_effectivity.sql [source, 78 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0038_program_parameter_owner_tiers.sql [source, 16 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0039_snap_utility_allowance_approval.sql [source, 11 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0040_determination_parameter_binding.sql [source, 29 lines]
+
+
+FILE artifacts/jawn-iee/migrations/0041_parameter_binding_primary_source_refs.sql [source, 29 lines]
+
+
+FILE artifacts/jawn-iee/migrations/README.md [documentation, 31 lines]
+L1: # jawn_iee database migrations
+
+FILE artifacts/jawn-iee/migrations/legacy-local-access-inventory.md [documentation, 71 lines]
+L1: # jawn_iee legacy database-access inventory
+
+FILE artifacts/jawn-iee/migrations/meta/0000_snapshot.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/migrations/meta/_journal.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/outputs/legacy-persistence-binding-inventory.md [documentation, 73 lines]
+L1: # Legacy persistence binding inventory
+L6: ## Current runtime state
+L15: ## Replit secret names related to database access
+L37: ## Replit secret names related to object storage
+L47: ## Remaining source references
+L57: ## Keep; not database or object-storage credentials
+L71: ## Owner-side cleanup
+
+FILE artifacts/jawn-iee/package.json [config, 148 lines]
+{"name": "@workspace/jawn_iee", "scripts": {"dev": "exec tsx source/api/dev.ts", "db:provision-development-runtime": "tsx source/api/db/provisionDevelopmentRuntime.ts", "build": "node ./build.mjs", "start": "node source/api/persistencePausedServer.mjs", "typecheck": "NODE_OPTIONS=--max-old-space-size=3072 tsc -p tsconfig.json --noEmit", "generate:openapi": "tsx source/api/contracts/generateOpenApi.ts", "check:openapi": "tsx source/api/contracts/generateOpenApi.ts --check", "check:schema-import-boundary": "tsx ../../scripts/ci/check-iee-schema-import-boundary.ts", "check:generated-state-rules": "node scripts-generate-state-rules.mjs", "check:generated-policy-data": "node scripts-check-generated-policy-data.mjs", "check:rac-coverage": "tsx source/api/db/authority/racCoverageReport.ts", "test:case-data-contract-integration": "tsx --test --experimental-test-module-mocks source/api/routes/caseDataContract.routes.integration.test.ts", "test:db-lifecycle": "tsx --test source/api/db/runtimeDatabaseSession.test.ts source/api/db/rlsVerification.test.ts source/api/db/lifecycle/lifecycle.test.ts source/api/db/lifecycle/cliArguments.test.ts source/api/db/authority/databaseAuthority.test.ts source/api/db/authority/databaseAuthority.baselineRoles.test.ts source/api/db/lifecycle/drizzleMigrations.integration.test.ts source/api/db/lifecycle/policyEmbeddingBackfill.test.ts source/api/db/lifecycle/rulesAsCodeReconciliation.test.ts source/api/db/lifecycle/lifecycle.authority.integration.test.ts && tsx --test --experimental-test-module-mocks source/api/db/lifecycle/referenceReconciliation.integration.test.ts", "test:conformal-prediction": "tsx --test --experimental-test-module-mocks source/cases/determinations/conformalPrediction.scoped.integration.test.ts source/cases/determinations/rpaNoTouch.conformal.runtime.test.ts && tsx --test source/cases/determinations/conformalPrediction.service.test.ts", "test:policy-embedding-route": "tsx --test --experimental-test-module-mocks source/api/routes/policyEmbeddings.routes.contract.test.ts", "test:work-status-types": "tsx --test source/shared/types/workstatus.test.ts", "test:rules-engine-runtime": "tsx --test source/engine/policy/zenEngine.runtime.test.ts", "test:benefit-calculation-policy-data": "tsx --test source/engine/z3/benefitCalculation/jawnBenefitCalculationEngine.policy-data.test.ts", "test:terminology-authority": "tsx --test source/compliance/terminology/terminologyAuthority.test.ts", "test:product-storage": "tsx --test source/api/infrastructure/productStorage.service.test.ts", "test:retired-write-routes": "tsx --test --experimental-test-module-mocks source/api/routes/policyAuthoring.routes.contract.test.ts source/api/routes/admin/adminBenefitParamsCore.routes.contract.test.ts", "test:integration-readiness-contract": "tsx --test --experimental-test-module-mocks source/api/routes/integrationReadiness.routes.contract.test.ts", "test:fpl-guideline-year": "tsx --test source/shared/config/regulatory.fplGuidelineYear.test.ts", "test:document-state-tenant-scope": "tsx --test --experimental-test-module-mocks source/api/routes/documents/documentState.tenantScope.routes.test.ts", "test:sensitive-file-flows": "tsx --test --experimental-test-module-mocks source/api/infrastructure/sensitiveFileFlows.integration.test.ts source/api/routes/documents/applicantDocuments.routes.integration.test.ts", "test:partner-portal-contract": "tsx --test --experimental-test-module-mocks source/api/routes/partnerPortal.routes.contract.test.ts", "test:public-screening-contract": "tsx --test --experimental-test-module-mocks source/api/routes/publicScreening.routes.contract.test.ts", "test:summer-ebt": "tsx --test source/api/routes/publicScreening.summerEbt.test.ts", "test:https-enforcement": "tsx --test source/api/middleware/securityHeaders.httpsEnforcement.test.ts", "test:cors-config": "tsx --test source/api/middleware/corsConfig.test.ts", "test:unified-intake-contract": "tsx --test --experimental-test-module-mocks source/api/routes/unifiedIntake.routes.contract.test.ts", "test:anonymous-sensitive-routes": "tsx --test --experimental-test-module-mocks source/api/routes/unifiedIntake.routes.contract.test.ts source/api/routes/casework/applications/applicationTracking.routes.contract.test.ts source/api/routes/casework/applicationProgress.routes.contract.test.ts source/api/routes/casework/applications/multiProgramApplications.routes.contract.test.ts source/api/routes/casework/applications/snapApplications.routes.contract.test.ts source/api/routes/lifelineApplication.routes.contract.test.ts"}, "dependencies": {"@asteasolutions/zod-to-openapi": "^7.3.4", "@casl/ability": "^7.0.2", "@clerk/express": "^2.1.83", "@clerk/shared": "^4.41.1", "@emnapi/core": "^1.11.3", "@emnapi/runtime": "^1.11.3", "@google/genai": "^1.52.0", "@gorules/zen-engine": "^0.54.0", "@levischuck/tiny-cbor": "^0.2.11", "@nodable/entities": "^2.2.0", "@simplewebauthn/server": "^13.3.3", "@workspace/domain-contracts": "workspace:*", "@workspace/policy-parameters": "workspace:*", "@workspace/snap-qc-model": "workspace:*", "archiver": "^8.0.0", "axios": "^1.21.0", "bcryptjs": "^3.0.3", "cheerio": "^1.2.0", "cockatiel": "^3.2.1", "commander": "^14.0.3", "compression": "^1.8.2", "connect-pg-simple": "^10.0.0", "cors": "^2.8.6", "csv-stringify": "^6.9.0", "date-fns": "^3.6.0", "diff": "^9.0.0", "dompurify": "^3.4.17", "drizzle-orm": "^0.45.4", "drizzle-zod": "^0.7.1", "exceljs": "^4.4.0", "express": "^4.22.3", "express-rate-limit": "^8.7.1", "express-session": "^1.19.0", "express-static-gzip": "^3.0.2", "fast-xml-parser": "^5.11.2", "file-type": "^21.3.4", "helmet": "^8.3.0", "http-proxy-middleware": "^3.0.10", "ioredis": "^5.11.1", "jsdom": "^27.4.0", "jsonwebtoken": "^9.0.3", "jspdf": "^4.2.1", "lru-cache": "^10.4.3", "multer": "^2.5.0", "nanoid": "^5.1.16", "node-cron": "^4.6.0", "nodemailer": "^10.2.1", "openai": "^6.49.0", "p-limit": "^7.3.3", "papaparse": "^5.7.0", "pdf-lib": "^1.17.1", "pdf-parse": "^2.4.5", "pdfjs-dist": "^6.4.299", "pg": "^8.23.1", "pino": "^10.4.0", "pino-http": "^11.0.0", "qrcode": "^1.5.4", "rate-limit-redis": "^4.3.1", "speakeasy": "^2.0.0", "tesseract.js": "^7.0.0", "text-readability": "^1.1.1", "twilio": "^6.2.0", "undici": "^7.30.2", "uuid": "^13.0.2", "web-push": "^3.6.7", "ws": "^8.22.0", "x12-parser": "^1.3.0", "xml2js": "^0.6.2", "xmllint-wasm": "^5.3.0", "xstate": "^5.33.3", "z3-solver": "^4.16.0", "zod": "^3.25.0", "zxcvbn": "^4.4.2"}}
+
+FILE artifacts/jawn-iee/policy-data/review/ccdf-limit-assumptions.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/product-boundary.json [config, 48 lines]
+L1: {
+L2:   "productId": "jawn_iee",
+L3:   "databaseOwnership": "dedicated_required",
+L4:   "databaseBoundary": {
+L5:     "databaseId": "jawn_iee",
+L6:     "schema": "jawn_iee",
+L7:     "runtimeRole": "jawn_iee_runtime",
+L8:     "migrationOwner": "jawn_iee_migrations",
+L9:     "backupRestoreContract": "jawn_iee_backup_restore",
+L10:     "retentionPolicy": "jawn_iee_retention",
+L11:     "auditStream": "jawn_iee.audit_event"
+L12:   },
+L13:   "ownedSchemas": ["jawn_iee", "jawn_iee_migration_evidence"],
+L14:   "authoritativeRecords": [
+L15:     "tenant",
+L16:     "principal",
+L17:     "role_assignment",
+L18:     "jurisdiction",
+L19:     "program",
+L20:     "person",
+L21:     "household",
+L22:     "application",
+L23:     "case",
+L24:     "case_participant",
+L25:     "case_event",
+L26:     "eligibility_fact",
+L27:     "verification_requirement",
+L28:     "evidence_item",
+L29:     "evidence_assertion",
+L30:     "evidence_review",
+L31:     "determination",
+L32:     "notice",
+L33:     "renewal",
+L34:     "appeal",
+L35:     "work_item",
+L36:     "integration_source",
+L37:     "integration_product_binding",
+L38:     "authority_record",
+L39:     "agreement_record",
+L40:     "validation_run",
+L41:     "readiness_revision",
+L42:     "integration_call_attempt",
+L43:     "audit_event"
+L44:   ],
+L45:   "serverSideAccessRequired": true,
+L46:   "directClientDatabaseAccessAllowed": false,
+L47:   "implementationStatus": "partial"
+L48: }
+
+FILE artifacts/jawn-iee/scripts-check-generated-policy-data.mjs [source, 15 lines]
+
+
+FILE artifacts/jawn-iee/scripts-generate-state-rules.mjs [source, 22 lines]
+
+
+FILE artifacts/jawn-iee/scripts/provision-database-authority.ts [source, 345 lines]
+L20: type BootstrapOnlyRoleStatus,
+L32: type BootstrapOnlyRole = (typeof BASELINE_BOOTSTRAP_ONLY_ROLES)[number];
+L37: function hasCapability(name: string): boolean {
+L49: async function releaseRoleInDatabase(
+L83: function errorMessage(error: unknown): string {
+L88: function errorDetail(error: unknown): string {
+L97: function requireAuthorityUrl(): string {
+L120: async function assertAuthorityPrincipal(client: pg.PoolClient): Promise<void> {
+L147: async function assertNoUnsafeExistingRoles(
+L160: async function isBaselineApplied(client: pg.PoolClient): Promise<boolean> {
+L171: async function releaseRoleInOtherDatabases(
+L187: async function planBootstrapOnlyRoleDrops(
+L212: async function applyAuthorityRoleSql(
+L227: async function dropBootstrapOnlyRole(
+L243: async function dropBootstrapOnlyRoles(
+L255: async function findEmbeddingWriterMembershipErrors(
+L275: async function findUnresolvedRoles(
+L293: async function provisionAuthorityRoles(
+L318: async function main(): Promise<void> {
+
+FILE artifacts/jawn-iee/tsconfig.json [config, ? lines]

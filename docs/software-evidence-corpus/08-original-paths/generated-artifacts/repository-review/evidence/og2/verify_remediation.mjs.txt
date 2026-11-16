@@ -1,0 +1,3 @@
+FILE verify_remediation.mjs [source, 144 lines]
+L9: function walkSync(dir, filelist = []) {
+LIMIT L77: console.log("\n[FAIL] Placeholder naming found in:");

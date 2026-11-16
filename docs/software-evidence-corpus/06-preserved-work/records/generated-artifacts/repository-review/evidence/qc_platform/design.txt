@@ -1,0 +1,5 @@
+FILE design/PHILOSOPHY.md [documentation, 11 lines]
+L1: # Measured Variance
+
+FILE design/make.py [source, 71 lines]
+LIMIT L20: # hashlib is the standard library's hash; Python's random module is for simulations, and code scanners flag it.

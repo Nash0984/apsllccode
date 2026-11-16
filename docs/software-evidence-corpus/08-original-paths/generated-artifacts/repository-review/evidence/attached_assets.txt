@@ -1,0 +1,76 @@
+FILE attached_assets/0_5255_1790886384967.png [asset-or-data, ? lines]
+
+
+FILE attached_assets/1_5256_1790886384988.png [asset-or-data, ? lines]
+
+
+FILE attached_assets/Pasted--artifacts-jawn-iee-Predictive-analytics-error-predicti_1791929723206.txt [documentation, 394 lines]
+L1: ## `artifacts/jawn-iee`
+L3: ### Predictive analytics, error prediction, and risk scoring
+L119: ### Neural and hybrid eligibility processing
+L165: ## `artifacts/jawn-benefits-portal`
+L167: ### Predictive, fairness, conformal, and risk interfaces
+L236: ## `artifacts/jawn-quality-control`
+L238: ### Prediction, risk, and model services
+L305: ### QC and predictive routes, pages, and tests
+L358: ## Shared implementation and repository tooling
+L388: ## `artifacts/jawn-benefits-mobile`
+L392: ## Requested hidden, ignored, asset, and output locations
+
+FILE attached_assets/Screenshot_20261002-181707_1790979536966.png [asset-or-data, ? lines]
+
+
+FILE attached_assets/Screenshot_20261004-113851_1791128353483.png [asset-or-data, ? lines]
+
+
+FILE attached_assets/Screenshot_20261005-070258_1791198189164.png [asset-or-data, ? lines]
+
+
+FILE attached_assets/check-artifact-health_1791166575860.ts [source, 667 lines]
+L19: type ArtifactStatus = 'PASS' | 'BLOCKED' | 'UNVERIFIED';
+L21: interface ArtifactDefinition {
+L29: interface ArtifactServiceManifest {
+L38: interface ArtifactManifest {
+L43: interface CheckResult {
+L49: interface ArtifactResult {
+L118: function readJson(path: string): Record<string, unknown> {
+L122: function asRecord(value: unknown): Record<string, unknown> {
+L128: function asString(value: unknown): string | null {
+L132: function asNumber(value: unknown): number | null {
+L136: function asStrings(value: unknown): string[] {
+L142: function parseService(value: unknown): ArtifactServiceManifest {
+L160: function parseManifest(path: string): ArtifactManifest {
+L171: function check(name: string, passed: boolean, detail: string): CheckResult {
+L206: function checkProductDatabaseBinding(
+L244: function gitOutput(args: string[]): string {
+L260: function runPackageScript(
+L288: async function probe(serviceName: string, url: string): Promise<CheckResult> {
+L311: function classify(
+L335: async function inspectArtifact(
+L529: async function main(): Promise<void> {
+L608: function scanClientAndPreviewBoundary(
+L651: function walkFiles(path: string, required = false): string[] {
+LIMIT L9: * unavailable service into a successful-looking result. Runtime probes are
+
+FILE attached_assets/image_1791209797687.png [asset-or-data, ? lines]
+
+
+FILE attached_assets/image_1791209806771.png [asset-or-data, ? lines]
+
+
+FILE attached_assets/image_1791209816770.png [asset-or-data, ? lines]
+
+
+FILE attached_assets/image_1791219363954.png [asset-or-data, ? lines]
+
+
+FILE attached_assets/image_1791219518381.png [asset-or-data, ? lines]
+
+
+FILE attached_assets/postgresql-database-inventory-2026-10-02-full_1791210534770.xlsx [asset-or-data, ? lines]
+
+
+FILE attached_assets/postgresql-database-inventory-2026-10-02-source-evidence.xlsx_1791166480778.zip [asset-or-data, ? lines]
+
+
+FILE attached_assets/postgresql-database-inventory-2026-10-02-source-evidence_1791210212724.xlsx [asset-or-data, ? lines]

@@ -1,0 +1,7 @@
+FILE SECURITY.md [documentation, 65 lines]
+L1: # Security Policy
+L3: ## Supported Versions
+L10: ## Reporting a Vulnerability
+L30: ## Security Architecture
+L50: ## Compliance
+L61: ## Dependency Management

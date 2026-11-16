@@ -1,0 +1,215 @@
+FILE governance/authorization-central-identity-inventory.md [documentation, 45 lines]
+L1: # Central identity authorization inventory
+
+FILE governance/jawn-capability-catalog.json [config, ? lines]
+
+
+FILE governance/jawn-capability-catalog.schema.json [config, ? lines]
+
+
+FILE governance/jawn-iee-non-iee-domain-review-register.json [config, ? lines]
+
+
+FILE governance/jawn-iee-rename-residual-report.json [config, ? lines]
+
+
+FILE governance/jawn-iee-tax-vita-ownership-manifest.json [config, ? lines]
+
+
+FILE governance/jawn-portfolio-specification.json [config, ? lines]
+
+
+FILE governance/jawn-product-authorization-catalog.schema.json [config, ? lines]
+
+
+FILE governance/jawn-product-authorization-catalogs.json [config, ? lines]
+
+
+FILE governance/jawn-product-layout-proposal.md [documentation, 717 lines]
+L1: # JAWN product layout — proposal for owner decision
+L63: ## Decision proposed: name capabilities and owners, not today's folders
+L125: ### Plain-language naming candidates (not approved names)
+L148: ## Owner-approved core and proposed greenfield portfolio shape
+L180: ### Proposed naming layers
+L200: ### Capability-first source architecture
+L225: ## Current eight-artifact comparison
+L259: ## Capability and governance boundaries that layout must not erase
+L363: ## Algorithmic, automated-decision, and model governance by actual capability
+L430: ### Current product consequences
+L445: ### Confirmed claim and implementation conflicts
+L486: ## NIST and program security requirements by actual data boundary
+
+FILE governance/jawn-product-topology.json [config, ? lines]
+
+
+FILE governance/jawn-vita-tax-runtime-transfer-retirement-plan.json [config, ? lines]
+
+
+FILE governance/jawn-workbook-defect-register.json [config, ? lines]
+
+
+FILE governance/policy-reference-publication-release.json [config, ? lines]
+
+
+FILE governance/product-readiness.json [config, ? lines]
+
+
+FILE governance/product-readiness.schema.json [config, ? lines]
+
+
+FILE governance/release-certification-schema.json [config, ? lines]
+
+
+FILE governance/staged-launch/approvals/internal-greenfield-pilot-2026-09-16.json [config, ? lines]
+
+
+FILE governance/staged-launch/evidence/jawn_architecture_review.json [config, ? lines]
+
+
+FILE governance/staged-launch/evidence/jawn_canvas.json [config, ? lines]
+
+
+FILE governance/staged-launch/evidence/jawn_iee.json [config, ? lines]
+
+
+FILE governance/staged-launch/evidence/jawn_mobile.json [config, ? lines]
+
+
+FILE governance/staged-launch/evidence/jawn_policy_reference.json [config, ? lines]
+
+
+FILE governance/staged-launch/evidence/jawn_portal.json [config, ? lines]
+
+
+FILE governance/staged-launch/evidence/jawn_qc.json [config, ? lines]
+
+
+FILE governance/staged-launch/evidence/jawn_vita_efile_diy.json [config, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/fresh-release-recovery-44c33cbb812b1c59e5837c9874697c0c3ddddc50.json [config, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-boundary-check-145e8a689447eca0eb3e6d13ad473aa466168651.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-boundary-check-3621e03d86bedefb697d0dca0174d385cba72de8.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-boundary-check-44c33cbb812b1c59e5837c9874697c0c3ddddc50.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_api-recovery-44c33cbb812b1c59e5837c9874697c0c3ddddc50.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_architecture_review-145e8a689447eca0eb3e6d13ad473aa466168651.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_architecture_review-3621e03d86bedefb697d0dca0174d385cba72de8.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_architecture_review-recovery-44c33cbb812b1c59e5837c9874697c0c3ddddc50.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_canvas-145e8a689447eca0eb3e6d13ad473aa466168651.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_canvas-3621e03d86bedefb697d0dca0174d385cba72de8.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_canvas-recovery-44c33cbb812b1c59e5837c9874697c0c3ddddc50.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_iee-145e8a689447eca0eb3e6d13ad473aa466168651.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_iee-3621e03d86bedefb697d0dca0174d385cba72de8.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_mobile-145e8a689447eca0eb3e6d13ad473aa466168651.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_mobile-3621e03d86bedefb697d0dca0174d385cba72de8.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_mobile-recovery-44c33cbb812b1c59e5837c9874697c0c3ddddc50.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_policy_reference-145e8a689447eca0eb3e6d13ad473aa466168651.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_policy_reference-3621e03d86bedefb697d0dca0174d385cba72de8.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_policy_reference-recovery-44c33cbb812b1c59e5837c9874697c0c3ddddc50.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_portal-145e8a689447eca0eb3e6d13ad473aa466168651.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_portal-3621e03d86bedefb697d0dca0174d385cba72de8.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_portal-recovery-44c33cbb812b1c59e5837c9874697c0c3ddddc50.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_qc-145e8a689447eca0eb3e6d13ad473aa466168651.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_qc-3621e03d86bedefb697d0dca0174d385cba72de8.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_qc-recovery-44c33cbb812b1c59e5837c9874697c0c3ddddc50.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_vita-recovery-44c33cbb812b1c59e5837c9874697c0c3ddddc50.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_vita_efile_diy-145e8a689447eca0eb3e6d13ad473aa466168651.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/evidence/recovery/raw/fresh-release-jawn_vita_efile_diy-3621e03d86bedefb697d0dca0174d385cba72de8.log [asset-or-data, ? lines]
+
+
+FILE governance/staged-launch/incident-runbook.md [documentation, 29 lines]
+L1: # jawn internal greenfield release-evidence runbook
+L7: ## Evidence subject
+L15: ## Capture rules
+L19: ## Operating controls
+L23: ## Recovery and rollback
+L27: ## Readiness boundary
+
+FILE governance/staged-launch/manifests/jawn_architecture_review.json [config, ? lines]
+
+
+FILE governance/staged-launch/manifests/jawn_canvas.json [config, ? lines]
+
+
+FILE governance/staged-launch/manifests/jawn_iee.json [config, ? lines]
+
+
+FILE governance/staged-launch/manifests/jawn_mobile.json [config, ? lines]
+
+
+FILE governance/staged-launch/manifests/jawn_policy_reference.json [config, ? lines]
+
+
+FILE governance/staged-launch/manifests/jawn_portal.json [config, ? lines]
+
+
+FILE governance/staged-launch/manifests/jawn_qc.json [config, ? lines]
+
+
+FILE governance/staged-launch/manifests/jawn_vita_efile_diy.json [config, ? lines]
+
+
+FILE governance/staged-launch/staged-launch-plan.json [config, ? lines]
+
+
+FILE governance/workbook/cells.jsonl [asset-or-data, ? lines]
+
+
+FILE governance/workbook/lifecycle-authority-inventory.json [config, ? lines]
+
+
+FILE governance/workbook/manifest.json [config, ? lines]

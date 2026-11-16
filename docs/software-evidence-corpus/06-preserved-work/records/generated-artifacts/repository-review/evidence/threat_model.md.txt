@@ -1,0 +1,13 @@
+FILE threat_model.md [documentation, 167 lines]
+L1: # Threat Model
+L3: ## Project Overview
+L16: ## Assets
+L41: ## Trust Boundaries
+L69: ## Scan Anchors
+L84: ## Threat Categories
+L86: ### Spoofing
+L94: ### Tampering
+L103: ### Repudiation
+L111: ### Information Disclosure
+L120: ### Denial of Service
+L129: ### Elevation of Privilege

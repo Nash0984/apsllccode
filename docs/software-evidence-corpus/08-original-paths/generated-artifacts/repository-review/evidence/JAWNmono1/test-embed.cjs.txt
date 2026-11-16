@@ -1,0 +1,2 @@
+FILE test-embed.cjs [source, 58 lines]
+L5: async function main() {

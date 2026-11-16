@@ -1,0 +1,1 @@
+FILE spec/abawd-partner-api.openapi.json [config, ? lines]

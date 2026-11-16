@@ -1,0 +1,134 @@
+FILE scripts/agency-recovery.js [source, 62 lines]
+L18: function option(name) {
+LIMIT L2: //   node scripts/agency-recovery.js backup --agency synthetic-demo --output /secure/backups/synthetic-demo-2026-11-10
+LIMIT L3: //   node scripts/agency-recovery.js restore --agency synthetic-demo --from /secure/backups/synthetic-demo-2026-11-10
+
+FILE scripts/build-staff-auth.js [source, 24 lines]
+
+
+FILE scripts/check-ai-provider-settings-browser.js [source, 148 lines]
+L101: path: '/',
+LIMIT L13: id: 'synthetic-text',
+LIMIT L14: displayName: 'Synthetic Test Adapter',
+LIMIT L17: validateModelId: (modelId) => modelId === 'synthetic-model-v1',
+LIMIT L21: app.staff.assignOwner('tester', 'synthetic browser fixture');
+
+FILE scripts/check-code-delivery-browser.js [source, 136 lines]
+LIMIT L1: // Optional real-browser regression check. Uses only an isolated in-memory synthetic app,
+LIMIT L74: await evaluate(`document.querySelector('#cd-destination-${caseId}').value='[email redacted]';document.querySelector('.cd-card.cd-form').requestSubmit();`);
+LIMIT L76: assert.equal(await evaluate("document.querySelector('.cd-record').textContent.includes('synthetic-browser')"), false);
+
+FILE scripts/check-platform-owner-browser.js [source, 138 lines]
+LIMIT L1: // Isolated synthetic browser regression. A test-only gateway supplies the verified
+LIMIT L28: response.end(JSON.stringify(historyMode === 'error' ? { message: 'Synthetic history failure' } : { events: [] }));
+LIMIT L109: await wait("document.querySelector('#owner-history')?.textContent.includes('Synthetic history failure')");
+LIMIT L115: await evaluate("document.querySelector('#owner-agency').value='synthetic-alt';document.querySelector('#owner-reason').value='staff_support';document.querySelector('#owner-agency').closest('form').requ
+
+FILE scripts/check-program-directory-browser.js [source, 138 lines]
+LIMIT L91: await evaluate("document.querySelector('#simulation-program').value='phl-homestead';document.querySelector('#simulation-form').requestSubmit()");
+LIMIT L92: await wait("!document.querySelector('#simulation-result').hidden");
+LIMIT L93: const simulated = await evaluate("document.querySelector('#simulation-result').textContent");
+LIMIT L126: console.log('Public workflow browser checks passed: directory alias, filters, synthetic routing/disclosures, applicant keyboard navigation, and 390/768/1280px layouts.');
+
+FILE scripts/check-staff-management-browser.js [source, 275 lines]
+LIMIT L2: // Uses isolated in-memory synthetic stores only. Local password authentication in this
+LIMIT L17: app.staff.assignOwner('tester', 'synthetic browser fixture');
+LIMIT L19: app.staff.linkClerkAccount({ code: app.staff.issueClerkLink(username, 'synthetic browser fixture').code }, identity);
+LIMIT L30: response.end(JSON.stringify({ message: 'Synthetic save failure' }));
+
+FILE scripts/competitive-analysis-data.mjs [source, 643 lines]
+L1: export const report = {
+L2: title: "A competitive strategy for public benefits verification",
+L79: title: "Agency-controlled overlay",
+L80: label: "Recommended first",
+L89: title: "Embedded or partner module",
+L90: label: "Distribution option",
+L99: title: "Focused workflow specialist",
+L100: label: "Narrow challenger",
+L109: title: "Full-suite challenger",
+L110: label: "Defer",
+L180: title: "Cited-rule AI evaluation kit",
+L187: title: "Pay-stub reading assistance",
+L194: title: "Aggregate workload forecasting",
+L212: label: "End-to-end eligibility platform",
+L216: label: "Applicant self-service",
+L220: label: "Live state deployments described",
+L224: label: "SNAP and Medicaid scope",
+L228: label: "Agency-scoped workflow controls",
+L232: label: "Pre-decision verification tools",
+L255: title: "Basic expectations",
+L259: title: "Performance drivers",
+L263: title: "Potential delighter",
+L272: title: "State context is the product",
+L280: title: "Applicant and worker jobs diverge",
+L288: title: "Program boundaries must be explicit",
+L429: title: "Agency-level workload forecasting",
+L439: title: "Verification-check outcome monitoring",
+L449: title: "Independent model-approval gates",
+L501: title: "Philadelphia property-tax application",
+L516: title: "Other Revenue and homeowner services",
+L533: title: "Water, utilities, housing, and local services",
+L556: label: "JAWN live repository at inspected HEAD",
+L560: label: "QC Platform live repository at inspected HEAD",
+L564: label: "JAWN and QC design-system board",
+L568: label: "QC Platform screen map",
+LIMIT L8: "The imported verification app is a focused synthetic workspace, while separate live JAWN and QC repositories contain broader eligibility and quality-control code. Do not treat those codebases as one 
+LIMIT L15: "Present: synthetic SNAP income calculation and review, applicant access codes and document upload, partner records and consent, exemption flows, staff access controls, audit history, agency isolation
+LIMIT L83: advantage: "Fits the current synthetic workflow and avoids competing feature-for-feature with full suites.",
+LIMIT L147: test: "Run the same synthetic task in the current workflow and prototype; compare completion, duplicate entry, and staff ability to explain the next action.",
+
+FILE scripts/competitive-analysis-preview.jsx [source, 272 lines]
+L7: function Page({ number, kicker, title, subtitle, children }) {
+L20: function Card({ children, tint = false, dark = false, className = '' }) {
+L24: function SourceRefs({ ids }) {
+L28: function Preview() {
+LIMIT L73: e('div', { className: 'chart', role: 'img', 'aria-label': 'Directional map of narrow verification scope versus full eligibility lifecycle and synthetic prototype versus state-scale deployment claims' 
+LIMIT L155: e(Page, { number: 10, kicker: 'Design thinking | Deliver', title: 'Validate before expanding scope', subtitle: 'Start with the narrowest workflow that tests integration-first value. Keep testing synth
+LIMIT L164: e(Page, { number: 11, kicker: 'Design thinking | Test', title: 'Questions before a pilot', subtitle: 'Ask applicants/helpers, caseworkers, agency leaders, and IT/integration staff separately. Keep the
+
+FILE scripts/generate-competitive-analysis.mjs [source, 661 lines]
+L22: function startPage(kicker, title, subtitle = '') {
+L44: function paragraph(text, x, y, width, options = {}) {
+L54: function label(text, x, y, color = teal) {
+L61: function bullet(text, x, y, width, options = {}) {
+L67: function card(x, y, width, height, options = {}) {
+L74: function footer() {
+L88: function pageOne() {
+L119: function pageTwo() {
+L146: function pageThree() {
+L187: function pageFour() {
+L247: function pageCompetitionOptions() {
+L290: function pageNovelIdeas() {
+L313: function pageMachineLearning() {
+L349: function pageFive() {
+L370: function pageSix() {
+L392: function pageSeven() {
+L410: function pageEight() {
+L430: function pageNine() {
+L453: function pagePortfolioAudit() {
+L477: function pagePortfolioEvidence() {
+L502: function drawReusePlan(item, y, height = 260) {
+L514: function pageReusePlans() {
+L525: function pageModelGatePlan() {
+L539: function pageGithubFindings() {
+L565: function pagePhiladelphiaTaxTransfer() {
+L594: function pagePhiladelphiaProgramInventory() {
+LIMIT L116: paragraph('Prepared for product planning. Synthetic development only; not a procurement, compliance, or production-readiness assessment.', margin, 728, contentWidth, { size: 8, color: muted, leading: 
+LIMIT L208: doc.text('Synthetic / unconnected', plotX - 4, plotY + plotH - 4);
+LIMIT L393: let y = startPage('Design thinking | Deliver', 'Validate before expanding scope', 'Start with the narrowest workflow that tests the integration-first value proposition. Keep all testing synthetic unti
+LIMIT L411: let y = startPage('Design thinking | Test', 'Questions before a pilot', 'Ask applicants/helpers, caseworkers, agency leaders, and IT/integration staff separately. Keep the prototype synthetic and the 
+
+FILE scripts/partner-sign.js [source, 26 lines]
+
+
+FILE scripts/platform-owner.js [source, 108 lines]
+L18: function option(name) {
+L26: function assertArguments(allowed) {
+L35: function requiredFlags(names) {
+L38: async function promptPassphrase() {
+
+FILE scripts/post-merge.sh [source, 12 lines]
+
+
+FILE scripts/staff-admin.js [source, 97 lines]
+L49: function requirePrivateTerminal() {
