@@ -19,3 +19,4 @@
 - [JAWN rule-body inventory](rule-body-inventory.md) — the user expects 5,000–10,000 rule bodies to find; record this as scope, not as a verified count.
 - [Current-source review](source-review-freshness.md) — the user forbids using pinned GitHub snapshots as the review baseline; inspect current branches and label earlier findings historical.
 - [Evidence-generation boundaries](evidence-generation.md) — preserve accepted gap decisions and resume points; verify source identity and reuse retained findings without recovery searches.
+- [Solo ownership](solo-ownership.md) — assess files by their purpose and evidence; do not assume another contributor or defer to unexplained prior choices.
