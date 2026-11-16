@@ -6,8 +6,12 @@ Email Routing, or alter Google Workspace MX records.
 
 ## Status and owner-visible path
 
-The code and bindings are ready for an owner-approved release; this repository
-change does **not** deploy them or claim monitoring is active.
+As of 2026-11-16, the private `aps-contact-monitor` Worker is deployed with its
+Durable Object binding and no public route. Its `CONTACT_ALERT_WEBHOOK` secret
+has not been configured, and production Pages Functions have not been
+redeployed. Monitoring and the verified contact gate are therefore **not
+active**. The existing `aps-mailer` Worker delivers contact email; it is not the
+alert destination.
 
 The private `aps-contact-monitor` Worker accepts only one enumerated outcome per
 request from service bindings. A single SQLite Durable Object (`contact-mail`)
@@ -22,6 +26,33 @@ chat, logs, a ticket, command arguments, or this file. Enter it through the
 Cloudflare Worker's secret UI or an interactive secret prompt. The endpoint is
 not configured by this change. Choose/authorize a notification destination
 before activation.
+
+## Owner setup: configure the alert destination
+
+Choose an owner-controlled HTTPS webhook that visibly notifies you. It must
+accept a JSON `POST` with a `text` field and return a 2xx response only after it
+has accepted the notification. A Slack-compatible incoming webhook is one
+example. Do not use `aps-mailer`, `/api/contact`, or an endpoint that sends
+through the contact-email path.
+
+Set the destination on the already-deployed Worker in Cloudflare:
+
+1. Open **Workers & Pages**, select `aps-contact-monitor`, then open
+   **Settings** → **Variables and Secrets**.
+2. Select **Add**, choose type **Secret**, and enter the name
+   `CONTACT_ALERT_WEBHOOK`.
+3. Paste the webhook URL into **Value**, then select **Deploy**. Cloudflare
+   hides the value after saving it.
+4. Do not paste the URL into chat, source files, repository variables, tickets,
+   or command arguments. Tell the release operator only that the secret is set;
+   the operator can verify the secret name without reading its value.
+   Cloudflare's [Worker secrets instructions](https://developers.cloudflare.com/workers/configuration/secrets/)
+   document this dashboard flow.
+
+This dashboard change deploys a Worker version, but does not publish the Pages
+Functions or enable the contact gate. A monitor delivery test sends a real
+notification to this destination; it requires separate approval. Do not test
+by submitting the public contact form or sending real email.
 
 ## Rules and response
 
@@ -90,25 +121,34 @@ and do not require another visitor submission. They never retry contact email.
   and check the monitor's safe logs during incidents. No full HTTP log export
   or provider-response capture is required.
 
-## Activation checklist (after merge, with owner approval)
+## Activation checklist (with owner approval)
 
-1. Confirm the owner notification destination, Cloudflare account plan/support
-   for SQLite Durable Objects, and its operating cost. No infrastructure has
-   been provisioned by this task.
-2. Create the independent Worker using `apps/mailer/wrangler.monitor.toml`.
-   Set its `CONTACT_ALERT_WEBHOOK` secret through the secure UI/prompt; never
-   give it `EMAIL`, `MAILER`, form data or unrelated workspace secrets.
-3. Release the monitor **before** the mail Worker and Pages changes: both
-   declare the `CONTACT_MONITOR` service binding to `aps-contact-monitor`.
-   Keep preview/development traffic separate; do not bind local Gmail tests
-   to the live monitor. No public URL or route should be enabled.
-4. In the owner's notification endpoint, use its own test control, or send a
-   synthetic `mailer_unconfigured` outcome through an authorized private
-   service binding. Confirm visible receipt. This does not call `EMAIL.send`.
-   Verify a simulated notification rejection leaves an alarm/pending notice.
-5. Check the Worker safe logs for monitor configuration/ingestion errors and
-   `contact_monitor.notified`. Record owner acknowledgment outside the contact
-   system. Do not validate by submitting a real inquiry or sending real email.
+1. Confirm the selected destination is owner-controlled, supports HTTPS, and
+   visibly notifies the owner. Confirm the Cloudflare account plan and
+   Durable Objects pricing before activation. SQLite-backed Durable Objects
+   are available on Workers Free and Workers Paid; Free has daily usage limits,
+   while Paid usage beyond included amounts can incur charges. See
+   [Cloudflare Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/).
+2. Configure `CONTACT_ALERT_WEBHOOK` as a **Secret** on the already-deployed
+   `aps-contact-monitor` Worker using the owner steps above. Never give this
+   Worker `EMAIL`, `MAILER`, form data, or unrelated workspace secrets.
+3. Verify the secret name exists without reading its value. Confirm
+   `aps-contact-monitor` still has no public route or target. Keep
+   preview/development traffic separate; do not bind local Gmail tests to the
+   live monitor.
+4. A synthetic `mailer_unconfigured` outcome through an authorized private
+   service binding sends a real notification to the chosen destination. Obtain
+   separate owner approval before running this test. If approved, confirm
+   visible receipt and that a simulated notification rejection leaves an
+   alarm/pending notice. The test does not call `EMAIL.send`.
+5. Only after the secret is configured, retry the approved production Pages
+   deployment so its `CONTACT_MONITOR` service binding can resolve. Do not
+   activate Pages while the alert destination is unset.
+6. Check the Worker safe logs for monitor configuration/ingestion errors and
+   `contact_monitor.notified` if the notification test was authorized. Record
+   owner acknowledgment outside the contact system. Verify `GET /api/contact`
+   returns only public widget configuration. Do not submit a real inquiry or
+   send real email.
 
 For investigation, filter Worker logs by the exact safe event codes above.
 Do not tail/export raw request payloads or dump bindings/environment objects.
