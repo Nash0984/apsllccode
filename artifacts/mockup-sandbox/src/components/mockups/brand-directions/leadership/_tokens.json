@@ -1,0 +1,78 @@
+{
+  "direction": 1,
+  "status": "proposed",
+  "brands": {
+    "portfolio": {
+      "reference": "BRAND-PORT-1",
+      "name": "Graham O’Neill — Public Leadership",
+      "colors": {
+        "background": "#F5F1E8", "foreground": "#26342F", "primary": "#85452F",
+        "primaryForeground": "#FFF9EF", "secondary": "#E8DFCE", "accent": "#D2A64E",
+        "muted": "#53645B", "mutedForeground": "#53645B", "border": "#72796F", "focus": "#145B57"
+      },
+      "darkColors": {
+        "background": "#202D29", "foreground": "#F4F0E6", "primary": "#E6A16F",
+        "primaryForeground": "#202D29", "secondary": "#36443E", "accent": "#F2C66D",
+        "muted": "#C1C9BE", "mutedForeground": "#C1C9BE", "border": "#87958A", "focus": "#F2C66D"
+      },
+      "neutralScale": {"50":"#FBF9F3","100":"#F1EDE3","200":"#E1DDD1","300":"#C8C7B9","400":"#A7AA9F","500":"#858D83","600":"#69746C","700":"#53645B","800":"#394940","900":"#26342F"},
+      "typography": {"display":"Source Serif 4","body":"Source Sans 3","mono":"ui-monospace"},
+      "pairings": [
+        {"foreground":"#26342F","background":"#F5F1E8","use":"Light main text","minimum":4.5},
+        {"foreground":"#53645B","background":"#F5F1E8","use":"Light supporting text","minimum":4.5},
+        {"foreground":"#FFF9EF","background":"#85452F","use":"Light primary action text","minimum":4.5},
+        {"foreground":"#145B57","background":"#F5F1E8","use":"Light focus/control outline","minimum":4.5},
+        {"foreground":"#F4F0E6","background":"#202D29","use":"Dark main text","minimum":4.5},
+        {"foreground":"#C1C9BE","background":"#202D29","use":"Dark supporting text","minimum":4.5},
+        {"foreground":"#202D29","background":"#E6A16F","use":"Dark primary action text","minimum":4.5},
+        {"foreground":"#F2C66D","background":"#202D29","use":"Dark focus/control outline","minimum":4.5},
+        {"foreground":"#72796F","background":"#F5F1E8","use":"Light UI boundary","minimum":3},
+        {"foreground":"#87958A","background":"#202D29","use":"Dark UI boundary","minimum":3}
+      ],
+      "voice": {
+        "headline":"I make complex public programs easier to use—and easier to run.",
+        "welcome":"Start with the work that matters to you: public-program leadership, practical tools, or the evidence behind a project.",
+        "error":"That page didn’t load. Try again, or return to the work index.",
+        "empty":"No projects match this view yet. Clear the filters to see the full record.",
+        "cta":"Read the project notes"
+      },
+      "guidance":["Lead with public-service purpose and Graham’s accountable role; make engineering evidence visible in the same reading path.","Pair each claim with contribution, evidence or source, and an honest boundary.","Use the supplied portrait as a human introduction, not a decorative headshot tile.","The exact approved headline stays verbatim; supporting copy can clarify leadership and hands-on work."]
+    },
+    "aps": {
+      "reference":"BRAND-APS-1",
+      "name":"Applied Policy Systems — Civic Delivery",
+      "colors":{
+        "background":"#F1F5F1","foreground":"#1E3438","primary":"#17645F",
+        "primaryForeground":"#FFFFFF","secondary":"#E3EAE5","accent":"#B77927",
+        "muted":"#4C6261","mutedForeground":"#4C6261","border":"#6F827B","focus":"#8B4A19"
+      },
+      "darkColors":{
+        "background":"#1E302F","foreground":"#F1F4ED","primary":"#8FC8B7",
+        "primaryForeground":"#17302E","secondary":"#304443","accent":"#F0C56D",
+        "muted":"#C0D0C8","mutedForeground":"#C0D0C8","border":"#718580","focus":"#F0C56D"
+      },
+      "neutralScale":{"50":"#F8FAF6","100":"#EDF2EC","200":"#DCE5DF","300":"#C2D0C9","400":"#9AADA6","500":"#758D86","600":"#5D7772","700":"#4C6261","800":"#344A4B","900":"#1E3438"},
+      "typography":{"display":"Merriweather Web","body":"Public Sans Web","mono":"ui-monospace"},
+      "pairings":[
+        {"foreground":"#1E3438","background":"#F1F5F1","use":"Light main text","minimum":4.5},
+        {"foreground":"#4C6261","background":"#F1F5F1","use":"Light supporting text","minimum":4.5},
+        {"foreground":"#FFFFFF","background":"#17645F","use":"Light primary action text","minimum":4.5},
+        {"foreground":"#8B4A19","background":"#F1F5F1","use":"Light focus/control outline","minimum":4.5},
+        {"foreground":"#F1F4ED","background":"#1E302F","use":"Dark main text","minimum":4.5},
+        {"foreground":"#C0D0C8","background":"#1E302F","use":"Dark supporting text","minimum":4.5},
+        {"foreground":"#17302E","background":"#8FC8B7","use":"Dark primary action text","minimum":4.5},
+        {"foreground":"#F0C56D","background":"#1E302F","use":"Dark focus/control outline","minimum":4.5},
+        {"foreground":"#6F827B","background":"#F1F5F1","use":"Light UI boundary","minimum":3},
+        {"foreground":"#718580","background":"#1E302F","use":"Dark UI boundary","minimum":3}
+      ],
+      "voice":{
+        "headline":"Make policy practical for the people who have to use it.",
+        "welcome":"We help public-program teams connect policy intent to day-to-day operations, build-ready requirements, and carefully bounded prototypes.",
+        "error":"We couldn’t load this material. Please try again, or contact us about the document you need.",
+        "empty":"There are no materials in this collection yet. Ask us what documentation is available.",
+        "cta":"Discuss a project"
+      },
+      "guidance":["Lead with the client’s service challenge, our possible deliverable, its limits, and a clear next step.","Keep company voice in “we”; reserve founder biography and attributed prior-work evidence for the appropriate context.","Describe prototypes as illustrative, using sample or fabricated data; people make program decisions.","Use USWDS as a design reference for familiar, accessible public-service patterns. This is not a government affiliation or certification."]
+    }
+  }
+}

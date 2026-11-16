@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.ts";
-import { RecipientBudget, checkRecipientBudget } from "../src/recipientBudget.ts";
+import {
+  CHALLENGE_CLAIM_TTL_MS,
+  MAX_ACTIVE_CHALLENGE_CLAIMS,
+  RecipientBudget,
+  checkRecipientBudget,
+  claimVerifiedChallenge,
+} from "../src/recipientBudget.ts";
 import { FakeStorage, fakeEnv, mailRequest, namespace } from "./budgetHelpers.ts";
 
 test("fresh mailer environments share exactly 20 reservations under concurrent distributed requests", async () => {
@@ -157,4 +163,115 @@ test("invalid mail never consumes persistent allowance, and object rejects unkno
   assert.equal((await object.fetch(new Request("https://budget/reserve"))).status, 404);
   assert.equal((await object.fetch(new Request("https://budget/reset", { method: "POST" }))).status, 404);
   assert.equal(storage.data.size, 0);
+});
+
+test("challenge fingerprints are atomic across fresh stubs, expire and fail closed", async (t) => {
+  let now = 200_000;
+  t.mock.method(Date, "now", () => now);
+  t.mock.method(console, "error", () => {});
+  const storage = new FakeStorage();
+  let sends = 0;
+  const env = fakeEnv(storage, async () => { sends++; });
+  const hash = "f".repeat(64);
+  const claimRequest = (tokenHash: string) => new Request("https://aps-mailer/_contact/challenge/claim", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ tokenHash }),
+  });
+
+  const claims = await Promise.all(Array.from({ length: 40 }, () =>
+    worker.fetch(claimRequest(hash), env)));
+  assert.equal(claims.filter((response) => response.status === 204).length, 1);
+  assert.equal(claims.filter((response) => response.status === 409).length, 39);
+  assert.equal(sends, 0, "claim requests never send mail");
+  const saved = storage.data.get("challenge-claims") as { claims: { tokenHash: string }[] };
+  assert.deepEqual(saved.claims.map((claim) => claim.tokenHash), [hash]);
+  assert.ok(!JSON.stringify(saved).includes("raw-token"));
+
+  now += CHALLENGE_CLAIM_TTL_MS;
+  assert.equal((await worker.fetch(claimRequest(hash), env)).status, 204);
+  const active = storage.data.get("challenge-claims") as { claims: unknown[] };
+  assert.equal(active.claims.length, 1, "expired fingerprints are pruned when the next claim arrives");
+
+  storage.failWrite = true;
+  assert.equal((await worker.fetch(claimRequest("e".repeat(64)), env)).status, 503);
+  assert.equal(sends, 0);
+  storage.failWrite = false;
+
+  now += CHALLENGE_CLAIM_TTL_MS;
+  const namespace = env.RECIPIENT_BUDGET;
+  for (let i = 0; i < MAX_ACTIVE_CHALLENGE_CLAIMS; i++) {
+    await claimVerifiedChallenge(namespace, i.toString(16).padStart(64, "0"));
+  }
+  assert.equal((await worker.fetch(claimRequest("c".repeat(64)), env)).status, 503);
+  assert.equal(sends, 0);
+});
+
+test("idle alarms remove only expired hashes, reschedule active claims and leave allowance untouched", async (t) => {
+  let now = 100_000;
+  t.mock.method(Date, "now", () => now);
+  const storage = new FakeStorage();
+  const budget = namespace(storage);
+  const first = "a".repeat(64);
+  const second = "b".repeat(64);
+  await claimVerifiedChallenge(budget, first);
+  const firstExpiry = now + CHALLENGE_CLAIM_TTL_MS;
+  assert.equal(storage.alarmAt, firstExpiry);
+  now += 30_000;
+  await claimVerifiedChallenge(budget, second);
+  assert.equal(await claimVerifiedChallenge(budget, first), false);
+  assert.equal(storage.alarmAt, firstExpiry, "later or duplicate claims cannot postpone cleanup");
+  for (let i = 0; i < 20; i++) await checkRecipientBudget(budget);
+  const attempts = structuredClone(storage.data.get("attempts"));
+
+  // An early alarm (including clock rollback) cannot erase active claims.
+  now = 90_000;
+  await new RecipientBudget({ storage }).alarm();
+  assert.equal(storage.alarmAt, firstExpiry);
+  now = firstExpiry - 1;
+  await new RecipientBudget({ storage }).alarm();
+  assert.equal((storage.data.get("challenge-claims") as { claims: unknown[] }).claims.length, 2);
+  now = firstExpiry;
+  await new RecipientBudget({ storage }).alarm();
+  assert.deepEqual(storage.data.get("challenge-claims"), {
+    observedAt: now, claims: [{ tokenHash: second, expiresAt: firstExpiry + 30_000 }],
+  });
+  assert.deepEqual(storage.data.get("attempts"), attempts);
+  assert.equal(storage.alarmAt, firstExpiry + 30_000);
+  now += 30_000;
+  await new RecipientBudget({ storage }).alarm();
+  assert.equal(storage.data.has("challenge-claims"), false, "delete the final hash and its metadata");
+  assert.equal(storage.alarmAt, null);
+  await new RecipientBudget({ storage }).alarm(); // Retried delivery is harmless.
+  assert.deepEqual(storage.data.get("attempts"), attempts);
+});
+
+test("alarm scheduling and cleanup failures roll back claims without changing allowance", async (t) => {
+  let now = 100_000;
+  t.mock.method(Date, "now", () => now);
+  const storage = new FakeStorage();
+  const budget = namespace(storage);
+  await checkRecipientBudget(budget);
+  const attempts = structuredClone(storage.data.get("attempts"));
+  storage.failAlarm = true;
+  await assert.rejects(claimVerifiedChallenge(budget, "a".repeat(64)));
+  assert.equal(storage.data.has("challenge-claims"), false);
+  assert.equal(storage.alarmAt, null);
+  storage.failAlarm = false;
+  await claimVerifiedChallenge(budget, "a".repeat(64));
+  const claims = structuredClone(storage.data.get("challenge-claims"));
+  const alarmAt = storage.alarmAt;
+  now += CHALLENGE_CLAIM_TTL_MS;
+  for (const failure of ["failRead", "failWrite", "failCommit", "failAlarm"] as const) {
+    storage[failure] = true;
+    await assert.rejects(new RecipientBudget({ storage }).alarm());
+    assert.deepEqual(storage.data.get("challenge-claims"), claims);
+    assert.deepEqual(storage.data.get("attempts"), attempts);
+    assert.equal(storage.alarmAt, alarmAt);
+    storage[failure] = false;
+  }
+  await new RecipientBudget({ storage }).alarm();
+  assert.equal(storage.data.has("challenge-claims"), false);
+  assert.equal(storage.alarmAt, null);
+  assert.deepEqual(storage.data.get("attempts"), attempts);
 });

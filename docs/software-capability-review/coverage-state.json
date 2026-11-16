@@ -30,17 +30,19 @@
   "scope_exclusions": "scope-exclusions.json",
   "last_scope_amendment_date": "2026-11-13",
   "paused_at_gap_ref": null,
-  "research_state": "stopped_at_owner_wrap_up_direction_retained_research_handoff_finalized_original_audit_incomplete",
+  "previous_pause_reclassified_ref": "handoff/continuation-pause.json#rule_body_conflict_pause",
+  "research_state": "task_94_full_software_evidence_review_continues_original_audit_incomplete",
   "further_recovery_searches_authorized": false,
   "scope_reduced": false,
   "handoff": "handoff/README.md",
   "per_file_status_counts_universe": "historical six-snapshot inventory only; not the current branch totals",
   "current_tracked_file_occurrences": 11401,
   "current_per_file_status_counts": {
-    "content_assessment_pending": 11322,
-    "direct_full_file_context_assessed": 36,
+    "content_assessment_pending": 11309,
+    "direct_full_file_context_assessed": 48,
     "prior_inspection_scope_preserved": 22,
     "model_assisted_full_content_read_analyst_validation_pending": 1,
+    "model_assisted_full_content_read_analyst_validated": 1,
     "structured_payload_content_parsed_semantic_assessment_pending": 16,
     "workbook_cells_parsed_semantic_assessment_pending": 3,
     "excluded_archive_origin_no_body_reopened": 1
@@ -54,6 +56,14 @@
     "scope-exclusions.json",
     "sidecar-seed-gap.json"
   ],
-  "next_resume_point": "Only resume source analysis on new owner direction. Both older Alabama references have current counterparts fully read in the jurisdiction session. Next trace route mounting and the located BenefitParameters.tsx staff UI, whose body is not assessed, then the remaining policy-library, TS/SQL/JSON seed/migration and all-source workstreams. Reuse the findings and recovery indices already saved; do not search for earlier findings again. Preserve original scopes, per-occurrence origins and exact identity checks. See handoff/resume.json for all remaining requirements.",
-  "current_repository_summary": "current-repository-summary.json"
+  "next_resume_point": "Reuse the six latest implementation assessments and two application maps: eighty-eight complete files have new contextual assessments, eleven consolidated and seventy-seven awaiting base-ledger reconciliation. This is implementation evidence, not a capability count. QC browser entry, human MFA, cookie client, product-local human/machine authorization and the actual textual direction-check handler are now assessed; unchanged server J10 was identity-reconciled and reused without new full-file credit. Next assess workspace submission/results through qc.routes.ts and its service/store path, then model/governance and CAP/report flows plus the IEE product-session projection. All remaining reusable source, applications, versions, archives, catalogue and original acceptance obligations stay in scope; another agent owns rule-body inventory. No source application, database rows, build, seed, migration or source tests were executed.",
+  "current_repository_summary": "current-repository-summary.json",
+  "pending_assessment_reconciliations": [
+    "assessments/gateway-preview-governance.json",
+    "assessments/database-provisioning-paths.json",
+    "assessments/policy-reference-implementation.json",
+    "assessments/policy-reference-schema-tests-config.json",
+    "assessments/qc-browser-identity-cross-check.json"
+  ],
+  "current_count_scope": "Last consolidated base ledgers; the seventeen additional contextual assessments explicitly marked pending ledger reconciliation are retained separately, not silently credited or lost."
 }

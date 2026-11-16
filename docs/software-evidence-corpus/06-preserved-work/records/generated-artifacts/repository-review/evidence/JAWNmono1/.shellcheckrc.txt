@@ -1,1 +1,0 @@
-FILE .shellcheckrc [asset-or-data, ? lines]

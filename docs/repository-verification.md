@@ -1,6 +1,328 @@
 # Repository verification
 
-## Bottom line
+## Current preparation update — November 14, 2026
+
+**Release remains no-go.** Git review/preparation, current-LTS alignment and
+incremental verification are owner-approved. A push is not approved: pushing
+the deployment-linked branch can publish changes. Canvas reconciliation is
+deferred; no snapshot has been refreshed or represented as current.
+
+This update supplements, rather than replaces, the dated inspection below.
+
+### Verified in this preparation pass
+
+- Local `main` is 30 commits ahead of the freshly inspected GitHub `main`
+  (`4a9ebc74ea218d103539171f61c0e99eacc17db6`); no push was made.
+  The outgoing comparison contains 123 changed files, including application,
+  mailer, CI, runtime and evidence/review changes—not documentation alone.
+  These counts describe the snapshot before this update, not future checkpoints.
+- `git fsck --full --no-dangling` and the outgoing `git diff --check` passed.
+  No merge, history rewrite, cleanup deletion or application dependency
+  installation occurred.
+- At the start of preparation, the existing runtime check passed on Node 24.22.1.
+  That verified the then-current Node-24 configuration, not the Node-26 target;
+  the fresh Node-26 verification is recorded below.
+- `pnpm run check:dependencies` reported no known vulnerabilities.
+  `pnpm run check:licenses` examined 621 installed packages, including eight
+  previously owner-reviewed exceptions; none required new review.
+  The outgoing dependency lockfile is unchanged.
+
+### Runtime installation limitation resolved in the same preparation
+
+The approved target is the current suitable LTS, Node 26, accepting supported
+patch updates rather than freezing an exact patch release. The root engine
+range and version files now select Node 26. The configuration guard derives
+its expected major from the declared engine range rather than hard-coding 24.
+
+Replit's managed module catalog currently offers Node through major 24.
+An installation attempt for the documented `nodejs_26` system dependency failed:
+the package is absent from the managed index. Independently, Nix evaluation
+reported that the configured `stable-26_05` channel path is missing and the
+fallback package set has no `nodejs_26` attribute. Consequently, the documented
+Nix suggestion has **not** been demonstrated to work in this environment.
+
+**Those failures established limitations of those installation routes, not
+unavailability of Node 26.** Following the owner's correction, upstream nvm
+installed the official Node 26.13.1 Linux binary and verified its archive
+checksum against nodejs.org. The MIT-licensed version manager and downloaded
+runtime remain outside Git and deployment assets in the ignored toolchain
+directory. No application dependency or lockfile was added or replaced.
+
+All four managed development services now run under Node 26.13.1, verified
+from their actual running executables. The validation workflows also select
+the agreed runtime. The platform's base Node-24 module remains for its tools;
+new ordinary interactive shells now activate Node 26 automatically through the
+project startup hook. A fresh shell verified both Node and pnpm under Node 26.
+Agent/noninteractive entrypoints retain the explicit launcher.
+The launcher runs pnpm itself under Node 26, including nested pnpm calls.
+
+Fresh verification on Node 26 passed the full `pnpm run ci` sequence:
+type checks, lint/security lint, application and tooling tests, both site
+builds and the API build. Focused runtime/allow-list tests and security lint
+also passed after the final development-loader adjustment. Real Node 24 was
+confirmed to fail the Node-26 preflight; the guard was not bypassed.
+Both website previews rendered successfully after restart, and the API's
+private local Pages runtime reported its health endpoint ready.
+
+The native-library path needed by the alternative runtime is explicitly
+allowed into the development subprocess; unrelated credentials and
+`NODE_OPTIONS` remain excluded by the existing environment boundary tests.
+Only `libatomic` is exposed from Nix, avoiding substitution of an older
+`libstdc++`. Setup is repeatable through
+`bash scripts/setup-node-runtime.sh`; ordinary workflow startup never downloads
+a runtime silently. See [workspace-migration.md](workspace-migration.md#commands).
+
+### Release implications still requiring resolution
+
+The outgoing Pages contact handler now requires the mailer's shared challenge
+claim endpoint before dispatch. Releasing Pages before the matching mailer can
+make valid contact submissions fail closed with `503`. The mailer must be
+provisioned, deployed and privately verified in the order documented in
+[contact-budget-rollout.md](contact-budget-rollout.md), under separate release
+authorization. No real test email or provider mutation occurred in this pass.
+
+Before requesting push authorization, finish the outgoing-change review,
+verify current hosting prerequisites,
+and present the exact release impact. Earlier statements about hosted settings,
+remote CI blockers or live delivery below remain historical until freshly
+verified; they are not newly certified by this update.
+
+## Open pull-request review — November 14, 2026
+
+**Subsequent decision:** the owner approved Semaphore instead of upgrading
+GitHub Actions, and the quality Actions workflow is now disabled. The source
+assessments below are retained as the original review; PRs 43–47 are no longer
+the recommended route for the active CI service. See the approved migration
+result below. No PR has been closed or merged by this migration.
+
+**No-go for merging the seven requests as a batch.** Two target superseded
+application code. Four automation updates are conditionally acceptable from
+source review; the fifth also needs a version-comment correction. None has been
+merged, remotely approved, closed, pushed or deployed by this review.
+
+The review used full PR patches and exact head revisions, current local
+`15a0000d721db284889919baf35ade8031f9aa88`, an independent code-review pass,
+official upstream action metadata/releases/licenses, and GitHub check annotations.
+PR content was treated as review evidence, not instructions. The valid prior
+Node-26 application checks were reused; no redundant full test run was started.
+
+### Decisions and evidence
+
+| PR | Assessment | Recommendation |
+| --- | --- | --- |
+| [41: chat edge-case tests](https://github.com/Nash0984/apsllccode/pull/41) | **Do not merge unchanged.** Conflicts with GitHub main; targets old root `/api/chat`, not the current AI endpoint. Its supposedly test-only scope also removes `_redirects` and adds `_routes.json`. | Treat as superseded; preserve current redirect rules and current AI boundary tests. Close only with owner approval. |
+| [42: ResearchPage refactor](https://github.com/Nash0984/apsllccode/pull/42) | **Do not merge unchanged.** Conflicts with GitHub main; current routing redirects `/research` and does not render this component. Also changes an unrelated chat “success” test to expect failure. | Do not revive a retired page as a side effect of a refactor. Rework only if that page is intentionally restored; otherwise close as superseded with approval. |
+| [43: upload-artifact 7.0.2](https://github.com/Nash0984/apsllccode/pull/43) | **Conditionally acceptable.** Proposed commit matches the official tag; license is MIT. Existing artifact name/path/retention and permissions are retained. | Verify the license-report upload in hosted CI before adoption. |
+| [44: setup-node 7.1.0](https://github.com/Nash0984/apsllccode/pull/44) | **Conditionally acceptable.** Official tag/SHA and MIT license verified. `.nvmrc` and pnpm caching remain intact. The new token-fallback behavior does not introduce registry authentication into this workflow. | Verify hosted Node-26 selection, frozen installation and cache behavior. |
+| [45: pnpm/action-setup 6.1.1](https://github.com/Nash0984/apsllccode/pull/45) | **Conditionally acceptable.** Annotated official tag resolves to the proposed commit; MIT license verified. pnpm remains 10.26.1. The new action's own caching defaults to false, so it does not duplicate setup-node caching here. | Verify installation and cleanup on the hosted runner. |
+| [46: trivy-action 0.36.0](https://github.com/Nash0984/apsllccode/pull/46) | **Small correction required, then conditional acceptance.** Official annotated tag/SHA and Apache-2.0 license verified; existing scanner settings remain. Its inline comment still says 0.35.0. | Correct the comment to 0.36.0 and verify actual vulnerability/secret/configuration scanning. |
+| [47: checkout 7.0.1](https://github.com/Nash0984/apsllccode/pull/47) | **Conditionally acceptable.** Official tag/SHA and MIT license verified. All three jobs retain `persist-credentials: false` and existing permissions. | Verify checkout on the hosted runner. |
+
+GitHub reports 41–42 as `CONFLICTING`; 43–47 are `MERGEABLE` but `UNSTABLE`.
+These are GitHub's findings against its current main, not proof that changes
+have been integrated with the unpublished local main. Any accepted updates must
+preserve the local runtime guard and other newer workflow changes.
+
+PR 41's test expects exception details in an error response. The current
+`artifacts/applied-policy-systems/functions/api/ai/chat-detailed.ts` deliberately
+returns a fixed `502` error instead; missing AI configuration returns `503`.
+Do not transplant stale expectations that would require weakening that boundary.
+This is a defect in the proposed test contract, not a claim that the PR itself
+changes production code to leak errors.
+
+Cloudflare's [Functions routing documentation](https://developers.cloudflare.com/pages/functions/routing/)
+defines `_routes.json` as an invocation selector; its
+[redirect documentation](https://developers.cloudflare.com/pages/configuration/redirects/)
+defines `_redirects` separately. They are not interchangeable. Current
+`artifacts/applied-policy-systems/public/_redirects` includes legacy 301s and
+an explicit SPA fallback. Do not discard these on the assumption that a
+Functions invocation file preserves their behavior.
+
+### Why the automation checks are red
+
+Direct check-run annotations for each of PRs 43–47 say the job **was not
+started** because recent account payments failed or the spending limit needs
+to be increased. This is a GitHub account restriction, not evidence that the
+proposed changes failed application tests. The earlier job-log endpoint's 404
+did not prevent reading these annotations through the check-runs API.
+
+The account owner must resolve that restriction before hosted checks can
+establish readiness. No billing setting was changed, paid run initiated or
+workflow dispatched. The actions' own Node-24 bootstrap metadata is distinct
+from the repository's Node-26 application runtime.
+
+### Shipping gate for these PRs
+
+- **Pass, bounded to the proposed diffs:** no new real credential or personal
+  data; official action repositories/tag identities and permissive licenses
+  checked; no new user-owned resources, database or production data migration.
+- **Blocked:** obsolete/conflicting application proposals, the stale Trivy
+  comment, and unexecuted hosted verification. Source review is not a full audit
+  of every upstream action's bundled dependencies.
+- **Held:** merging, closing PRs, publishing reviews and deployment-linked
+  synchronization require the appropriate owner authorization. Existing contact
+  release prerequisites are unchanged.
+
+Official release records:
+[uploader](https://github.com/actions/upload-artifact/releases/tag/v7.0.2),
+[Node setup](https://github.com/actions/setup-node/releases/tag/v7.1.0),
+[pnpm setup](https://github.com/pnpm/action-setup/releases/tag/v6.1.1),
+[Trivy](https://github.com/aquasecurity/trivy-action/releases/tag/v0.36.0),
+[checkout](https://github.com/actions/checkout/releases/tag/v7.0.1).
+Exact reviewed PR heads, in number order:
+`467d77e88cc954ebce13a248e4812a9a2fbfdd77`,
+`0783bf63799560dab185b01a33e7a244dd2a9dee`,
+`a3f383b122565c4c52a99aa466f4bb892f456b00`,
+`85f0a7436f379ffee91262a66bc0d9aabf418a30`,
+`dafaa1f5b1ab1a0d7eba9ab1872b081fbc8d06dd`,
+`63d88e9ee0c86c655b1a2d21921f3a6b3b07a8c6`,
+`0736ae0292051305e35a66eaa04b7ac546a6b749`.
+
+### Approved Semaphore migration — November 14, 2026
+
+The owner approved replacing GitHub Actions with Semaphore and then explicitly
+authorized disabling Actions even before the replacement passed. The repository
+`Engineering quality` workflow (`416865712`) is now `disabled_manually`;
+configuration and historical runs are preserved. Dynamic Copilot and Dependabot
+workflows were not disabled.
+
+Completed service changes:
+
+- Created the private Semaphore project `apsllccode`
+  (`ceb0089b-6c3a-445a-802c-0c24af7a3333`) through the existing API connection,
+  using its GitHub App integration. Enabled branch, PR and forked-PR triggers,
+  with no application secrets or fork secret allow-list.
+- Enabled native block-level status reporting and a two-week job-artifact
+  retention rule. Semaphore accepted the pipeline YAML through its validator.
+- Changed only preview branch filtering on Cloudflare projects `apsllccode` and
+  `grahamoneill`: allow all other branches, exclude `ci/semaphore-quality`.
+  Both retain production branch `main` and production deployments enabled.
+- Committed the pipeline, isolated CI tool bootstraps and current quality
+  documentation locally, and pushed only `ci/semaphore-quality`. This branch
+  includes the current unpublished local application work so the hosted checks
+  assess the actual current code. Production `main` was not pushed or merged
+  during this initial test-branch phase; the later CI-only merge is below.
+
+**Verified result: all three blocks passed**, with native GitHub success statuses
+on tested commit `2b820a012d7b62ef4df9b61ece17c798011a447d`:
+
+| Block | Actual result |
+| --- | --- |
+| Typecheck, tests and builds | Passed the full workspace command, including browser/PDF tests and application builds. No tests were disabled. |
+| Dependency audit and license inventory | No known vulnerabilities; 621 inventoried packages, eight explicitly reviewed, zero requiring additional license review. |
+| Vulnerabilities, secrets and configuration | Zero high/critical findings; raw secret matches were not uploaded. |
+
+[Successful Semaphore workflow](https://jawn.semaphoreci.com/workflows/2f48bbd9-e2ec-43cc-a331-8c9f72d8dd18?pipeline_id=b27c04a0-cfc4-4ade-9eab-75da9c215633)
+and [tested GitHub commit](https://github.com/Nash0984/apsllccode/commit/2b820a012d7b62ef4df9b61ece17c798011a447d).
+The hosted bootstrap used Node `26.13.1` and pnpm `10.26.1`.
+Native license artifact upload was also verified through the artifact API.
+
+The first workflow proved webhook delivery and status reporting but could not
+start jobs on legacy E1 machines. The current
+[machine documentation](https://docs.semaphore.io/reference/machine-types)
+recommends F1/R1; the pipeline uses `f1-standard-2` with Ubuntu 24.04. The next
+run exposed missing `pdftotext`, not a reason to weaken PDF tests. The final
+successful run explicitly installed the existing external PDF/archive test
+tools on the ephemeral runner; they are not bundled into either website.
+
+### Authorized CI-only main integration
+
+The owner subsequently authorized merging the CI files. A separate branch was
+constructed directly from GitHub main, rather than merging the development
+branch containing unpublished website work. The comparison was restricted to
+exactly six added files:
+
+- `.semaphore/semaphore.yml`
+- `scripts/ci/setup-node.sh`
+- `scripts/ci/run.sh`
+- `scripts/ci/scan.sh`
+- `scripts/check-node-runtime.mjs`
+- `docs/semaphore-ci.md`
+
+The bootstrap invokes the Node validator directly, so no package-manifest
+change or unpublished npm script is required. The isolated candidate
+`e3cbdb14004cf63dc7c767f59fa19c6cb5761e5b` passed all six native Semaphore
+push/PR statuses before [the CI-only pull request](https://github.com/Nash0984/apsllccode/pull/48)
+was merged as `eb92addbfad0f8f088af2def8f746ac3e6483e8d`.
+No application, package, lockfile or website-content change was included.
+
+The optional Copilot Actions review could not start because of the same GitHub
+account restriction; its annotation does not report a code-review defect.
+It remains separate from the successful replacement engineering checks.
+
+Cloudflare recorded the merge for both Pages projects with `is_skipped: true`,
+all build/deploy stages idle, and their canonical production deployments still
+pointing to the previous commits. These are skipped records, not publications.
+The Cloudflare-specific `[CF-Pages-Skip]` marker was retained; Semaphore received
+the main push and started its own workflow normally.
+
+The first main workflow is
+[available here](https://jawn.semaphoreci.com/workflows/b173c98f-39d3-4316-a2c7-06fa9e8bbd5b?pipeline_id=f305a2f6-52a5-40f6-9488-e28991519195).
+Dependencies and scanning passed, but workspace quality correctly failed on a
+mobile-menu assertion. The test read `aria-expanded` after the new route heading
+rendered but before React's route effect closed the menu and transferred focus.
+This was not ignored or resolved by rerunning an unchanged failing test.
+
+[The corrective test-only pull request](https://github.com/Nash0984/apsllccode/pull/49)
+retained every assertion and added a bounded wait for the actual menu/focus
+outcome, not a sleep or whole-test retry. It also removed the hardcoded Replit
+Chromium path. Tests use Playwright's managed browser or standard explicit
+browser environment overrides. No Replit package, SDK, runtime API, application
+code, package manifest or lockfile was introduced or changed.
+
+All eight focused browser tests passed locally, and all six native Semaphore
+push/PR statuses passed for candidate
+`6b312c1e97e36d40436f63648276291a55f44a3a` before it was merged as
+`64913f35047bede1c26b4a4409d8a24d564df33e`. Its automatic main run is
+[available here](https://jawn.semaphoreci.com/workflows/5cb2f229-f8c3-49e9-8681-45f36c730131?pipeline_id=d3e15dc2-f77c-42e6-aad9-761cdf0807f9).
+All three main-branch native statuses passed: workspace quality,
+dependency/license checks, and vulnerability/secret/configuration scanning.
+Cloudflare also marked this corrective merge `is_skipped: true` for both sites;
+both canonical live deployments remained unchanged.
+
+After that successful main run, the existing weekly task was enabled for
+Mondays at 09:23 UTC. A fresh provider read confirmed `scheduled: true`,
+`status: ACTIVE`, branch `main` and pipeline `.semaphore/semaphore.yml`.
+This establishes the schedule configuration, not a claim that a future
+scheduled run has already executed. GitHub's protection
+and ruleset APIs return a plan restriction
+for this private repository, despite administrator access. No merge enforcement,
+billing change, repository-visibility change or production release is claimed.
+
+Service rollback, if directed: re-enable Actions workflow `416865712`; restore
+the two Pages projects' preview setting to `all` and remove the added branch
+exclusion; disable Semaphore triggers. Do not delete unrelated projects, history
+or artifacts.
+
+### CI replacement access check — before approval, November 14, 2026
+
+The five action-update proposals above would update GitHub Actions, not replace
+it. If replacing the blocked hosted CI service is approved, **Semaphore is the
+recommended candidate**, using the existing connection rather than adding
+another provider.
+
+- GitHub's repository API confirms this access route has `admin`, `maintain`,
+  `push`, `pull` and `triage` permission on `Nash0984/apsllccode`. The separately
+  authorized GitHub integration was also attached to this environment.
+- Semaphore's connected API now answers project listing with HTTP 200. The
+  complete single-page response lists `income-verification-screens`,
+  `qc_platform` and `jawnarch`, but no `apsllccode` project. This supersedes the
+  earlier observation that Semaphore project reads were disabled; it does not
+  prove project-creation permission or available execution credits.
+- Official [connection](https://docs.semaphore.io/using-semaphore/connect-github)
+  and [project](https://docs.semaphore.io/using-semaphore/projects) documentation
+  confirms GitHub repository integration, pull-request/push triggers and reported
+  status checks. The Semaphore GitHub App must have access to this repository;
+  any missing installation grant remains to be verified during setup.
+- A replacement must preserve Node 26, the existing tests/lint/builds,
+  dependency audit, license inventory and security scanning. Verify its results
+  on the exact reviewed commit before changing required checks or retiring the
+  old workflow. Merely posting a successful status would not establish this.
+- No Semaphore project, pipeline, paid capacity, GitHub branch rule or release
+  configuration was changed. Provider migration remains a separate approval
+  from the previous proposal to update five GitHub Actions.
+
+## Bottom line — historical inspection below
 
 **The merged local workspace is healthy; publishing remains no-go until the
 external blockers below are resolved.** All seven recently reported merge commits

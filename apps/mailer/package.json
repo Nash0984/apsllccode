@@ -4,8 +4,8 @@
   "type": "module",
   "description": "Worker that emails the site owner. Only reachable through a service binding.",
   "scripts": {
-    "deploy": "node ../../scripts/check-node-runtime.mjs --preflight && wrangler deploy",
-    "lint": "node ../../scripts/check-node-runtime.mjs --preflight && tsc --noEmit",
+    "deploy": "wrangler deploy",
+    "lint": "tsc --noEmit",
     "test": "node ../../scripts/check-node-runtime.mjs --preflight && node --test --experimental-strip-types \"tests/**/*.test.ts\""
   },
   "devDependencies": {

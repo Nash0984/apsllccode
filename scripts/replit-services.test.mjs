@@ -2,6 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createGmailMailer, MAILBOX, pagesEnvironment } from "./replit-services.mjs";
 
+test("mail transport must be injected and never falls back to a platform identity", () => {
+  assert.throws(() => createGmailMailer(), /explicit mail transport/);
+});
+
 const message = { subject: "Development test", text: "No customer data.", html: "<p>No customer data.</p>", replyTo: "test@example.org" };
 const send = (mailer, body = message) => mailer.fetch("https://aps-mailer/send", { body: JSON.stringify(body) });
 
@@ -9,9 +13,11 @@ test("Pages receives only the Gemini secret, never unrelated secrets or connecto
   const env = pagesEnvironment({
     PATH: "/bin", HOME: "/home/example", GEMINI_API_KEY: "test-only", SESSION_SECRET: "private",
     REPL_IDENTITY: "private", CLOUDFLARE_API_TOKEN: "private", NODE_OPTIONS: "--inspect",
+    LD_LIBRARY_PATH: "/example/toolchain/lib",
   });
   assert.equal(env.GEMINI_API_KEY, "test-only");
   assert.equal(env.CLOUDFLARE_INCLUDE_PROCESS_ENV, "true");
+  assert.equal(env.LD_LIBRARY_PATH, "/example/toolchain/lib");
   for (const name of ["SESSION_SECRET", "REPL_IDENTITY", "CLOUDFLARE_API_TOKEN", "NODE_OPTIONS"]) {
     assert.equal(env[name], undefined);
   }

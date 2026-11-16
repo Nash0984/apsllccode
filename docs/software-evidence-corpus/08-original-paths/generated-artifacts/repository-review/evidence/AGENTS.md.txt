@@ -1,2 +1,0 @@
-FILE AGENTS.md [documentation, 6 lines]
-L1: # Agent guidance

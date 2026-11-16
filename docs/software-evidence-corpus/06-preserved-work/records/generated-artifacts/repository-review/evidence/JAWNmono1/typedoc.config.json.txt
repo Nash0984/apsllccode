@@ -1,1 +1,0 @@
-FILE typedoc.config.json [config, ? lines]

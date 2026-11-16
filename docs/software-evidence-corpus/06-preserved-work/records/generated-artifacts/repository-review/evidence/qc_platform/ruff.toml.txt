@@ -1,1 +1,0 @@
-FILE ruff.toml [config, ? lines]

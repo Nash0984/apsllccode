@@ -4,7 +4,7 @@ import { html, json, parseBody } from "@aps/shared/http";
 import type { PagesContext } from "../../server/env.ts";
 import { CONTACT_LIMITS } from "../../server/contactLimits.ts";
 import { contactThrottled, createContactBudget } from "../../server/contactAbuse.ts";
-import { verifyContact, type ContactVerifier } from "../../server/contactVerification.ts";
+import { claimContactToken, verifyContact, type ContactVerifier } from "../../server/contactVerification.ts";
 
 const RequestSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(CONTACT_LIMITS.name),
@@ -33,6 +33,15 @@ export function createContactHandler(now: () => number = Date.now, verify: Conta
     // A rejected or unavailable challenge must never reach MAILER or its worldwide budget.
     const verification = await verify(env, parsed.data.turnstileToken);
     if (verification.ok === false) return json({ success: false, message: verification.message }, verification.status);
+
+    // The mailer's shared Durable Object is the atomic replay barrier across Pages isolates.
+    const challengeClaim = await claimContactToken(env.MAILER, verification.tokenHash);
+    if (challengeClaim === "duplicate") {
+      return json({ success: false, message: "Please complete a fresh bot verification and try again. Please email graham@appliedpolicysystems.com directly." }, 400);
+    }
+    if (challengeClaim !== "claimed") {
+      return json({ success: false, message: "Bot verification is unavailable. Please email graham@appliedpolicysystems.com directly." }, 503);
+    }
 
     const result = await sendSiteEmail(env, {
       replyTo: email,

@@ -12,7 +12,7 @@ paths = [ "/" ]
 localPort = 21102
 
 [services.development]
-run = "pnpm --filter @workspace/applied-policy-systems run dev"
+run = "bash ../../scripts/with-node-runtime.sh pnpm --filter @workspace/applied-policy-systems run dev"
 
 [services.production]
 build = [ "pnpm", "--filter", "@workspace/applied-policy-systems", "run", "build" ]

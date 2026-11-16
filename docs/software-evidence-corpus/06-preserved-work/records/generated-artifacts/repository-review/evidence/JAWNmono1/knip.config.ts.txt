@@ -1,2 +1,0 @@
-FILE knip.config.ts [source, 180 lines]
-LIMIT L80: 'server/domain/policyAndRules/engine/amiMicrosimulation.service.ts',

@@ -1,4 +1,0 @@
-FILE dev/keycloak/compose.yml [config, ? lines]
-
-
-FILE dev/keycloak/qc-demo-realm.json [config, ? lines]

@@ -28,11 +28,36 @@ Pages projects select major 26, accepting later Node 26 patch releases. Full CI
 has passed on the official Node 26.13.1 runtime; a subsequent hosted Pages build
 has not been verified.
 
-**Deferred Replit runtime setup:** the Replit module still provides Node 24,
-despite the Node 26 application requirement. Its managed package index rejected
-the Node 26 package. At the owner's request, finish and verify the runtime setup
-after migrating away from Replit, or have another coding agent (Gemini or Claude)
-apply it. Do not treat the current Replit runtime as aligned with CI and Pages.
+**Replit runtime setup:** the base module still provides Node 24, but the
+managed development and validation workflows now select official Node 26
+through `scripts/with-node-runtime.sh`. The earlier deferral has been superseded.
+The module catalog and configured Nix channel could not supply 26; that was
+not evidence that Node 26 itself was unavailable.
+
+On a fresh environment, run `bash scripts/setup-node-runtime.sh`. It uses the
+upstream MIT-licensed nvm version manager recommended by Node.js, installs the
+latest binary patch of the major in `.nvmrc`, and verifies the archive's SHA-256
+against nodejs.org. Run it again deliberately to take later patch updates.
+Toolchain downloads remain in ignored `generated-artifacts/toolchains/`, not
+Git or deployed website assets. Installation requires upstream HTTPS access.
+
+New ordinary Replit Shells automatically activate Node 26 through the project's
+`.config/bashrc`; bare `node` and `pnpm` commands use it without a manual prefix.
+Reopen an existing shell to pick up the startup change. A fresh interactive
+shell was verified to select Node 26.13.1 and run pnpm itself under that runtime.
+
+Replit skips this interactive startup hook for agent/workflow contexts. Those
+entrypoints retain the launcher, for example
+`bash scripts/with-node-runtime.sh pnpm run ci`. Both paths source the same
+activation logic. On CI or another machine already running Node 26 the launcher
+uses that native runtime without downloading anything.
+
+The launcher exposes only the installed Nix `libatomic` library when required,
+not an entire older GCC library directory. It also runs the existing pnpm
+JavaScript entrypoint under the selected Node, avoiding its Nix Node-24 shebang.
+It never silently downgrades, downloads on workflow startup, changes credentials
+or weakens the package preflight guard. If a required runtime/library is missing,
+it stops with an error rather than using an unverified fallback.
 
 - `pnpm run lint`: LLC/mailer checks, portfolio type checks and security lint.
 - `pnpm test`: application, browser, gateway and repository-tooling regressions.
@@ -52,9 +77,12 @@ The API artifact runs the original development gateway and a private Wrangler
 Pages runtime, not the scaffold Express server. Functions stay beside the LLC
 source because Cloudflare discovers them there and they share policy config.
 
-The gateway preserves the approved `--email=gmail` development mode, fixed
-sender/recipient, startup account check, no retries, and safe error responses.
-Without that flag contact submissions explicitly report an unavailable service.
+The original migration preserved the then-approved `--email=gmail` development
+mode. The subsequent portability closeout replaced its platform CLI/identity
+dependency with `--email=cloudflare`, using the existing private mailer.
+It requires valid Cloudflare remote-worker authentication; if unavailable,
+the API remains available and submissions report an honest unavailable response.
+Production mailer bindings are unchanged.
 No migration verification sends real email. Gemini secrets are forwarded using
 the existing environment allow-list, never logged or written into files.
 
@@ -77,6 +105,11 @@ redirects, secrets, domains and DNS remain unchanged. The owner updated
 the `apsllccode` Pages build command to use the pnpm workspace and added the
 current application directory and pnpm lockfile to its build watch paths. This
 settings-only change did not start a build or publish a new release.
+
+After a production Pages release, run `pnpm run smoke:aps-domains`. The check
+requests both `appliedpolicysystems.com` and `www.appliedpolicysystems.com`,
+confirms successful responses contain the Applied Policy Systems LLC page
+identity, and reports failures against the affected domain.
 
 The `apsllccode` Pages build runs from `apps/llc` with
 `cd ../.. && pnpm install --frozen-lockfile && pnpm run build:llc`; the output

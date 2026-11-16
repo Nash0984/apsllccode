@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "test": "node ../../scripts/check-node-runtime.mjs --preflight && node ./build.mjs && node --test tests/*.test.mjs",
-    "dev": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types ./dev.mjs --email=gmail",
+    "dev": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types ./dev.mjs --email=cloudflare",
     "build": "node ../../scripts/check-node-runtime.mjs --preflight && node ./build.mjs",
-    "start": "node ../../scripts/check-node-runtime.mjs --preflight && node --enable-source-maps ./dist/index.mjs",
-    "typecheck": "node ../../scripts/check-node-runtime.mjs --preflight && tsc -p tsconfig.json --noEmit"
+    "start": "node --enable-source-maps ./dist/index.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@workspace/api-zod": "workspace:*",

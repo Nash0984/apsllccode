@@ -26,8 +26,10 @@ Cloudflare deployments are enabled: pushing a watched branch can publish.
 **Runtime alignment:** the repository now targets Node `>=26 <27`, and both
 Pages projects select `NODE_VERSION=26` in production and preview. Full CI
 passed on official Node 26.13.1. No subsequent hosted Pages build was triggered
-or verified. The Replit editor runtime remains Node 24; its upgrade is explicitly
-deferred by the owner, as documented in [workspace migration](workspace-migration.md#commands).
+or verified. Replit's base editor module remains Node 24, but the managed
+workflows select official Node 26 through a launcher, as documented in
+[workspace migration](workspace-migration.md#commands). The ignored local
+toolchain is not shipped to Cloudflare; hosted builds use their selected runtime.
 
 The watch list above is observed configuration, not a completeness guarantee.
 Shared inputs such as `pnpm-workspace.yaml` and `lib/website-claims/**` also
@@ -111,8 +113,10 @@ architecture or verify a subsequent hosted build.
 2. Resolve remote CI/account restrictions and verify the exact release commit.
 3. Review runtime versions, build triggers and required deployed bindings.
 4. Obtain the owner's release decision; a Git push can publish.
-5. Verify both website routes and assets after the approved release. Test
-   delivery or paid AI calls only within an explicitly approved scope.
+5. After an approved Pages release, run
+   `pnpm run smoke:aps-domains` to request both APS production domains and
+   confirm each serves the expected LLC page title and site identity. The check
+   reports failures by domain; it does not test contact delivery or paid AI.
 
 Cloudflare references:
 [build tools and version overrides](https://developers.cloudflare.com/pages/configuration/build-image/),

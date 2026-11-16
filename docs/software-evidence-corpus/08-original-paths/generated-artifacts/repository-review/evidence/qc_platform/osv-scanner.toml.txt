@@ -1,1 +1,0 @@
-FILE osv-scanner.toml [config, ? lines]

@@ -1,1 +1,0 @@
-FILE redocly.yaml [config, ? lines]

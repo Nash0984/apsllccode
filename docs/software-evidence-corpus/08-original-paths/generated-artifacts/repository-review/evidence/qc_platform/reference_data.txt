@@ -1,1 +1,0 @@
-FILE reference_data/jurisdictions.json [config, ? lines]
