@@ -25,11 +25,11 @@ The Cloudflare connector is attached and has successfully performed account, zon
 
 **How to apply:** Read `.local/integration_skills/cloudflare_e1e86d27_mcp/SKILL.md` and use its registered Cloudflare callbacks for account/API operations. Check the integration before requesting credentials or treating Wrangler authentication as the only route. Never display API or Turnstile secret values.
 
-Cloudflare account/project read access does not prove deploy permission. The connected API and MCP routes can verify the Pages project while refusing Pages asset uploads; Wrangler can independently fail when its saved API token is invalid. For a Git-integrated Pages project, use its configured Git deployment path when authorized, and inspect the Functions build logs plus the live API response: static assets can be active even when a required service binding prevents Functions from publishing.
+Cloudflare Pages can serve updated static assets while its Functions deployment fails because of configuration or service-binding errors. For Git-integrated projects, inspect the Functions build logs and live API route after an approved release instead of relying only on a deployment marked active.
 
-**Why:** A production Pages deployment marked active after a Git push, but its build log reported that the configured `aps-contact-monitor` service was missing. The live contact route consequently returned the SPA HTML instead of its JSON configuration. Both Cloudflare connectors could inspect project state, but the asset upload request was denied.
+**Why:** An earlier production Pages build updated static assets but did not publish its Functions; the live API route returned the site's HTML instead of JSON. This showed that the static deployment status alone did not confirm the backend route was live.
 
-**How to apply:** Before calling a Cloudflare Pages release complete, verify the relevant Function route returns its expected response, not just that the Pages deployment is active. Resolve missing service bindings through their separately authorized activation path; do not treat read-only integration access as a substitute for deploy credentials.
+**How to apply:** Before calling a Cloudflare Pages release complete, check the Functions build result and verify the relevant live route returns its expected response. Use the owner's approved deployment path and do not infer successful Functions publication from static asset availability.
 
 ## GitHub source access
 

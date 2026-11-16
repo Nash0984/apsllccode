@@ -66,15 +66,6 @@ is unavailable. Its production activation has not been performed or verified.
 Local fake-email tests and a Wrangler dry-run neither activate edge limits nor
 verify a live deployment.
 
-Contact operational monitoring has a separate
-[activation checklist and incident runbook](../ops/contact-monitoring/README.md).
-The declared `CONTACT_MONITOR` bindings require the private
-`aps-contact-monitor` Worker to be released first, with an independent owner
-notification webhook stored as a secret. Alert counters never include contact
-content or provider responses. These changes do not activate monitoring or
-address Pages build failures; an approved release and notification destination
-are still required.
-
 The Worker reference command is:
 
 ```sh
@@ -82,7 +73,7 @@ pnpm --filter @aps/mailer run deploy
 ```
 
 This is a reference, **not approval to run a release**. Verify the deployed
-bindings and monitoring under an owner-approved release process first.
+bindings under an owner-approved release process first.
 
 {% hint style="danger" %}
 Do not enable inbound Email Routing on `appliedpolicysystems.com`. It replaces

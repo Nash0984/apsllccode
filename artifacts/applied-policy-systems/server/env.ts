@@ -19,8 +19,6 @@ export interface Env {
   GEMINI_MODEL?: string;
   /** Service binding to the aps-mailer Worker, set in wrangler.toml. */
   MAILER?: Fetcher;
-  /** Independent, service-binding-only contact operational counters. */
-  CONTACT_MONITOR?: Fetcher;
   /** Shared edge rate limit across all anonymous AI routes. */
   AI_RATE_LIMITER?: RateLimiter;
   /** Additional edge budget for low-cost rule routing requests. */
