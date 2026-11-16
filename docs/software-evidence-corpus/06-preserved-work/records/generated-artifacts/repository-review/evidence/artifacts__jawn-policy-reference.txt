@@ -1,0 +1,556 @@
+FILE artifacts/jawn-policy-reference/.replit-artifact/artifact.toml [config, 52 lines]
+L1: kind = "web"
+L2: previewPath = "/jawn-policy-reference/"
+L3: title = "jawn_policy_reference"
+L4: description = "An independently runnable policy-parameter reference service that provides authoritative, versioned policy values to JAWN products when enabled."
+L5: version = "1.0.0"
+L6: id = "artifacts/policy-param-reference"
+L7: router = "path"
+L8: 
+L9: [[services]]
+L10: name = "web"
+L11: paths = [ "/jawn-policy-reference/" ]
+L12: localPort = 22052
+L13: 
+L14: [services.development]
+L15: run = "pnpm --filter @workspace/jawn_policy_reference run dev"
+L16: 
+L17: [services.production]
+L18: build = [ "pnpm", "--filter", "@workspace/jawn_policy_reference", "run", "build" ]
+L19: serve = "static"
+L20: publicDir = "artifacts/jawn-policy-reference/dist/public"
+L21: 
+L22: [[services.production.rewrites]]
+L23: from = "/*"
+L24: to = "/index.html"
+L25: 
+L26: [services.env]
+L27: jawn_policy_reference_database_role = "jawn_policy_reference_runtime"
+L28: PORT = "22052"
+L29: BASE_PATH = "/jawn-policy-reference/"
+L30: 
+L31: [[services]]
+L32: name = "publication-api"
+L33: paths = [ "/jawn-policy-reference-api" ]
+L34: localPort = 22053
+L35: ensurePreviewReachable = "/live"
+L36: 
+L37: [services.development]
+L38: run = "python -m uvicorn service.main:app --app-dir artifacts/jawn-policy-reference/service --host 0.0.0.0 --port 22053"
+L39: 
+L40: [services.production.build]
+L41: args = [ "python", "-m", "pip", "install", "--user", "-r", "artifacts/jawn-policy-reference/service/requirements.txt" ]
+L42: 
+L43: [services.production.run]
+L44: args = [ "python", "-m", "uvicorn", "service.main:app", "--app-dir", "artifacts/jawn-policy-reference/service", "--host", "0.0.0.0", "--port", "22053" ]
+L45: 
+L46: [services.production.health.startup]
+L47: path = "/startup"
+L48: 
+L49: [services.env]
+L50: jawn_policy_reference_database_role = "jawn_policy_reference_runtime"
+L51: PORT = "22053"
+L52: BASE_PATH = "/jawn-policy-reference-api"
+
+FILE artifacts/jawn-policy-reference/DEVELOPMENT-DATABASE.md [documentation, 11 lines]
+L1: # jawn_policy_reference database connection
+
+FILE artifacts/jawn-policy-reference/components.json [config, ? lines]
+
+
+FILE artifacts/jawn-policy-reference/index.html [source, 39 lines]
+
+
+FILE artifacts/jawn-policy-reference/package.json [config, 69 lines]
+{"name": "@workspace/jawn_policy_reference", "scripts": {"dev": "exec vite --config vite.config.ts --host 0.0.0.0", "api:dev": "python scripts/dev_server.py", "build": "vite build --config vite.config.ts", "serve": "vite preview --config vite.config.ts --host 0.0.0.0", "typecheck": "tsc -p tsconfig.json --noEmit", "test:readiness": "python -m pytest service/test_main.py service/test_route_authorization.py -q"}}
+
+FILE artifacts/jawn-policy-reference/product-boundary.json [config, 26 lines]
+L1: {
+L2:   "productId": "jawn_policy_reference",
+L3:   "databaseOwnership": "dedicated_required",
+L4:   "databaseBoundary": {
+L5:     "databaseId": "jawn_policy_reference",
+L6:     "schema": "jawn_policy_reference",
+L7:     "runtimeRole": "jawn_policy_reference_runtime",
+L8:     "migrationOwner": "jawn_policy_reference_migrations",
+L9:     "backupRestoreContract": "jawn_policy_reference_backup_restore",
+L10:     "retentionPolicy": "jawn_policy_reference_retention",
+L11:     "auditStream": "jawn_policy_reference.audit_event"
+L12:   },
+L13:   "authoritativeRecords": [
+L14:     "publication",
+L15:     "publication_revision",
+L16:     "source_locator",
+L17:     "source_snapshot",
+L18:     "citation",
+L19:     "content_fragment",
+L20:     "comparison_snapshot",
+L21:     "publication_limit"
+L22:   ],
+L23:   "serverSideAccessRequired": true,
+L24:   "directClientDatabaseAccessAllowed": false,
+L25:   "implementationStatus": "partial"
+L26: }
+
+FILE artifacts/jawn-policy-reference/public/favicon.svg [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-policy-reference/public/robots.txt [documentation, 2 lines]
+L1: User-agent: *
+L2: Allow: /
+
+FILE artifacts/jawn-policy-reference/scripts/dev_server.py [source, 33 lines]
+L12: def main() -> None:
+
+FILE artifacts/jawn-policy-reference/scripts/migrate.py [source, 117 lines]
+L18: def _authority_url() -> str:
+L51: def _verify_database_identity(cursor) -> None:
+L67: def main() -> None:
+
+FILE artifacts/jawn-policy-reference/service/Dockerfile [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-policy-reference/service/docker-compose.yml [config, ? lines]
+
+
+FILE artifacts/jawn-policy-reference/service/errors.py [source, 26 lines]
+L8: class DatabaseSecurityError(RuntimeError):
+L15: class TransientDependencyError(RuntimeError):
+L22: class PublicationIntegrityError(RuntimeError):
+LIMIT L4: readiness probes, and repository code can share the same fail-closed contract.
+LIMIT L18: code = "dependency_unavailable"
+
+FILE artifacts/jawn-policy-reference/service/fixtures/approved_snap_fy2026.sql [source, 205 lines]
+
+
+FILE artifacts/jawn-policy-reference/service/fixtures/rehearsal_publication_limit.sql [source, 93 lines]
+
+
+FILE artifacts/jawn-policy-reference/service/main.py [source, 1792 lines]
+L118: def _load_expiry_warning_windows() -> tuple[int, ...]:
+L142: def _verify_release_snapshot(revisions: dict[str, dict[str, Any]]) -> None:
+L177: async def _lifespan(_app: FastAPI):
+L212: async def persistence_pause_boundary(request: Request, call_next: Any) -> Any:
+L255: def _authority_connection() -> Any:
+L268: def _iee_session_identity(request: Request) -> tuple[str, str]:
+L296: def _require_role(
+L332: @app.get("/authority/me")
+L333: def authority_me(
+L353: @app.post("/authority/operator/appointments", status_code=201)
+L354: def create_authority_appointment(
+L425: @app.post("/authority/roles", status_code=201)
+L426: def assign_authority_role(
+L473: @app.get("/authority/members")
+L474: def list_authority_members(request: Request) -> dict[str, Any]:
+L505: @app.post("/authority/appointments/{principal_id}/activate")
+L506: def activate_authority_appointment(
+L572: @app.post("/authority/roles/revoke")
+L573: def revoke_authority_role(
+L624: @app.post("/authority/drafts", status_code=201)
+L625: def create_reference_draft(
+L701: @app.post("/authority/publications/{revision_id}/publish")
+L702: def publish_reference_revision(
+L772: def _is_non_retryable_database_error(exc: BaseException) -> bool:
+L788: def _policy_ref_database_config() -> tuple[str, str, int]:
+L902: def _verify_policy_ref_db_identity(cur: Any, expected_role: str) -> None:
+L939: def _verify_policy_ref_database_preflight(cur: Any, expected_role: str) -> None:
+L1049: def _database_preflight() -> None:
+L1089: def _canonical_code(value: Any, *, field: str) -> str:
+L1097: def _canonical_limit_key(value: Any) -> str:
+L1105: def _load_publication_limits() -> tuple[
+L1381: async def _warmup_once() -> tuple[
+L1389: async def run_phase(name: str, function: Any, *, timeout: float) -> Any:
+L1410: def _record_initialization_failure(exc: BaseException) -> None:
+L1418: async def _warmup() -> None:
+LIMIT L258: raise HTTPException(status_code=503, detail="authority database unavailable")
+LIMIT L261: raise HTTPException(status_code=503, detail="authority provisioning is not configured")
+LIMIT L265: raise HTTPException(status_code=503, detail="authority database unavailable") from exc
+LIMIT L290: raise HTTPException(status_code=401, detail="organization assurance is unavailable") from exc
+
+FILE artifacts/jawn-policy-reference/service/migrations/001_jawn_policy_reference.sql [source, 359 lines]
+
+
+FILE artifacts/jawn-policy-reference/service/migrations/002_policy_publication_provenance.sql [source, 227 lines]
+
+
+FILE artifacts/jawn-policy-reference/service/requirements-dev.txt [documentation, 5 lines]
+L3: # starlette.testclient (used by the tests) requires httpx2 from starlette 1.x.
+
+FILE artifacts/jawn-policy-reference/service/requirements.txt [documentation, 6 lines]
+L1: fastapi==0.141.1
+L2: starlette==1.6.0
+L3: uvicorn[standard]==0.29.0
+
+FILE artifacts/jawn-policy-reference/service/route_authorization.py [source, 48 lines]
+L25: def route_binding_matches(
+L42: def permission_for_route(method: str, path: str) -> str | None:
+
+FILE artifacts/jawn-policy-reference/service/test_main.py [source, 937 lines]
+L43: def reset_state(monkeypatch):
+L59: def test_public_contract_is_read_only_and_has_database_coverage_route():
+L75: def test_persistence_pause_blocks_data_routes_without_startup_connections(monkeypatch):
+L91: def test_policy_reference_requires_a_product_local_role_assignment(monkeypatch):
+L94: class Cursor:
+L95: def __enter__(self):
+L98: def __exit__(self, *_args):
+L101: def execute(self, _statement, _params):
+L104: def fetchone(self):
+L107: class Connection:
+L108: def cursor(self):
+L111: def close(self):
+L128: def test_operator_appointment_requires_key_and_matching_evidence_and_audits_shared_actor(monkeypatch):
+L142: def unexpected_connection():
+L154: class Cursor:
+L155: def __init__(self):
+L158: def __enter__(self):
+L161: def __exit__(self, *_args):
+L164: def execute(self, statement, params=None):
+L167: def fetchone(self):
+L170: def fetchall(self):
+L173: class Connection:
+L174: def __init__(self):
+L178: def __enter__(self):
+L181: def __exit__(self, *_args):
+L184: def cursor(self):
+L187: def close(self):
+L213: def test_validate_as_of_rejects_invalid_future_and_wrong_year():
+L227: def test_terminal_credential_failure_is_not_retryable(monkeypatch):
+L247: def test_policy_reference_url_accepts_encoded_components_and_uses_url_login(monkeypatch):
+L269: def test_policy_reference_url_pins_default_port_instead_of_inheriting_pgport(
+L305: def test_policy_reference_url_rejects_raw_whitespace_and_empty_fragments(
+L314: def test_policy_reference_url_rejects_invalid_ports(monkeypatch, port):
+L339: def test_policy_reference_url_rejects_connection_identity_overrides(
+L354: def test_policy_reference_url_rejects_malformed_percent_encoding(monkeypatch):
+LIMIT L12: from unittest.mock import MagicMock
+
+FILE artifacts/jawn-policy-reference/service/test_proxy_routes.py [source, 17 lines]
+L6: def test_prefixed_and_direct_liveness_and_protected_routes(monkeypatch):
+
+FILE artifacts/jawn-policy-reference/service/test_publication_fixture.py [source, 55 lines]
+L21: def test_approved_snapshot_bytes_match_the_release_manifest() -> None:
+L38: def test_fy2026_household_four_limits_match_usda_reference() -> None:
+
+FILE artifacts/jawn-policy-reference/service/test_publication_review_gates.py [source, 102 lines]
+L13: def publication_context(monkeypatch, *, actor="publisher", owner="author", active=True):
+L28: def test_distinct_assigned_reviewer_allows_publication_and_retains_evidence(monkeypatch):
+L50: def test_publication_requires_independent_reviewer_and_evidence(monkeypatch, payload):
+L62: def test_publication_separates_authorship_from_review_and_release(
+L79: def test_unassigned_reviewer_cannot_approve_publication(monkeypatch):
+L94: def test_anonymous_user_cannot_publish(monkeypatch):
+LIMIT L4: from unittest.mock import MagicMock
+LIMIT L14: permission_check = MagicMock(
+LIMIT L17: connection = MagicMock()
+LIMIT L33: MagicMock(),
+
+FILE artifacts/jawn-policy-reference/service/test_route_authorization.py [source, 40 lines]
+L4: def test_curator_routes_are_bound_to_curate_permission_and_aal2():
+L12: def test_each_curator_endpoint_has_its_explicit_method_permission_role_and_aal():
+L24: def test_publication_binding_requires_publisher_aal3():
+L32: def test_unknown_and_wrong_method_routes_fail_closed():
+LIMIT L32: def test_unknown_and_wrong_method_routes_fail_closed():
+
+FILE artifacts/jawn-policy-reference/source/App.tsx [source, 135 lines]
+L4: type RulesSurface = (typeof rulesSurfaceRegistry.surfaces)[number];
+L5: type AccessClass = RulesSurface['accessClass'];
+L6: type LifecycleStage = RulesSurface['lifecycleStage'];
+L33: export default function App() {
+
+FILE artifacts/jawn-policy-reference/source/components/AuthorityWorkspace.tsx [source, 380 lines]
+L3: type AuthorityIdentity = {
+L9: type AuthorityMember = {
+L20: export function AuthorityWorkspace() {
+L26: title: '',
+L74: async function post(path: string, body: Record<string, string>) {
+
+FILE artifacts/jawn-policy-reference/source/components/error-boundary.tsx [source, 106 lines]
+L3: type ComponentType,
+L4: type ErrorInfo,
+L5: type ReactNode,
+L8: export interface ErrorFallbackProps {
+L13: interface ErrorBoundaryProps {
+L20: interface ErrorBoundaryState {
+L24: function toError(value: unknown): Error {
+L38: function DefaultFallback({ error, resetError }: ErrorFallbackProps) {
+L67: export class ErrorBoundary extends Component<
+
+FILE artifacts/jawn-policy-reference/source/components/ui/accordion.tsx [source, 54 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/alert-dialog.tsx [source, 138 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/alert.tsx [source, 58 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/aspect-ratio.tsx [source, 5 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/avatar.tsx [source, 49 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/badge.tsx [source, 43 lines]
+L32: export interface BadgeProps
+L37: function Badge({ className, variant, ...props }: BadgeProps) {
+
+FILE artifacts/jawn-policy-reference/source/components/ui/breadcrumb.tsx [source, 114 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/button-group.tsx [source, 82 lines]
+L23: function ButtonGroup({
+L39: function ButtonGroupText({
+L59: function ButtonGroupSeparator({
+
+FILE artifacts/jawn-policy-reference/source/components/ui/button.tsx [source, 65 lines]
+L44: export interface ButtonProps
+
+FILE artifacts/jawn-policy-reference/source/components/ui/calendar.tsx [source, 212 lines]
+L13: function Calendar({
+L174: function CalendarDayButton({
+
+FILE artifacts/jawn-policy-reference/source/components/ui/card.tsx [source, 82 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/carousel.tsx [source, 259 lines]
+L5: type UseEmblaCarouselType,
+L9: type CarouselApi = UseEmblaCarouselType[1];
+L10: type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
+L11: type CarouselOptions = UseCarouselParameters[0];
+L12: type CarouselPlugin = UseCarouselParameters[1];
+L14: type CarouselProps = {
+L21: type CarouselContextProps = {
+L32: function useCarousel() {
+L253: type CarouselApi,
+
+FILE artifacts/jawn-policy-reference/source/components/ui/chart.tsx [source, 369 lines]
+L8: export type ChartConfig = {
+L18: type ChartContextProps = {
+L24: function useChart() {
+L102: type ChartTooltipContentProps = React.ComponentProps<'div'> &
+L324: function getPayloadConfigFromPayload(
+
+FILE artifacts/jawn-policy-reference/source/components/ui/checkbox.tsx [source, 27 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/collapsible.tsx [source, 11 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/command.tsx [source, 152 lines]
+LIMIT L46: 'flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
+
+FILE artifacts/jawn-policy-reference/source/components/ui/context-menu.tsx [source, 197 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/dialog.tsx [source, 119 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/drawer.tsx [source, 115 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/dropdown-menu.tsx [source, 200 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/empty.tsx [source, 103 lines]
+L4: function Empty({ className, ...props }: React.ComponentProps<'div'>) {
+L17: function EmptyHeader({ className, ...props }: React.ComponentProps<'div'>) {
+L45: function EmptyMedia({
+L60: function EmptyTitle({ className, ...props }: React.ComponentProps<'div'>) {
+L70: function EmptyDescription({ className, ...props }: React.ComponentProps<'p'>) {
+L83: function EmptyContent({ className, ...props }: React.ComponentProps<'div'>) {
+
+FILE artifacts/jawn-policy-reference/source/components/ui/field.tsx [source, 243 lines]
+L9: function FieldSet({ className, ...props }: React.ComponentProps<'fieldset'>) {
+L23: function FieldLegend({
+L43: function FieldGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L80: function Field({
+L96: function FieldContent({ className, ...props }: React.ComponentProps<'div'>) {
+L109: function FieldLabel({
+L127: function FieldTitle({ className, ...props }: React.ComponentProps<'div'>) {
+L140: function FieldDescription({ className, ...props }: React.ComponentProps<'p'>) {
+L155: function FieldSeparator({
+L185: function FieldError({
+
+FILE artifacts/jawn-policy-reference/source/components/ui/form.tsx [source, 178 lines]
+L8: type ControllerProps,
+L9: type FieldPath,
+L10: type FieldValues,
+L17: type FormFieldContextValue<
+L68: type FormItemContextValue = {
+
+FILE artifacts/jawn-policy-reference/source/components/ui/hover-card.tsx [source, 26 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/input-group.tsx [source, 167 lines]
+L8: function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L57: function InputGroupAddon({
+L97: function InputGroupButton({
+L116: function InputGroupText({ className, ...props }: React.ComponentProps<'span'>) {
+L128: function InputGroupInput({
+L144: function InputGroupTextarea({
+
+FILE artifacts/jawn-policy-reference/source/components/ui/input-otp.tsx [source, 68 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/input.tsx [source, 21 lines]
+LIMIT L10: 'flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground plac
+
+FILE artifacts/jawn-policy-reference/source/components/ui/item.tsx [source, 192 lines]
+L7: function ItemGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L18: function ItemSeparator({
+L53: function Item({
+L90: function ItemMedia({
+L105: function ItemContent({ className, ...props }: React.ComponentProps<'div'>) {
+L118: function ItemTitle({ className, ...props }: React.ComponentProps<'div'>) {
+L131: function ItemDescription({ className, ...props }: React.ComponentProps<'p'>) {
+L145: function ItemActions({ className, ...props }: React.ComponentProps<'div'>) {
+L155: function ItemHeader({ className, ...props }: React.ComponentProps<'div'>) {
+L168: function ItemFooter({ className, ...props }: React.ComponentProps<'div'>) {
+
+FILE artifacts/jawn-policy-reference/source/components/ui/kbd.tsx [source, 28 lines]
+L3: function Kbd({ className, ...props }: React.ComponentProps<'kbd'>) {
+L18: function KbdGroup({ className, ...props }: React.ComponentProps<'div'>) {
+
+FILE artifacts/jawn-policy-reference/source/components/ui/label.tsx [source, 25 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/menubar.tsx [source, 253 lines]
+L6: function MenubarMenu({
+L12: function MenubarGroup({
+L18: function MenubarPortal({
+L24: function MenubarRadioGroup({
+L30: function MenubarSub({
+
+FILE artifacts/jawn-policy-reference/source/components/ui/navigation-menu.tsx [source, 127 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/pagination.tsx [source, 116 lines]
+L36: type PaginationLinkProps = {
+
+FILE artifacts/jawn-policy-reference/source/components/ui/popover.tsx [source, 30 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/progress.tsx [source, 27 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/radio-group.tsx [source, 41 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/resizable.tsx [source, 44 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/scroll-area.tsx [source, 45 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/select.tsx [source, 158 lines]
+LIMIT L21: 'flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background data-[placeholder]:text-muted-foregroun
+
+FILE artifacts/jawn-policy-reference/source/components/ui/separator.tsx [source, 28 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/sheet.tsx [source, 140 lines]
+L51: interface SheetContentProps
+
+FILE artifacts/jawn-policy-reference/source/components/ui/sidebar.tsx [source, 726 lines]
+L34: type SidebarContextProps = {
+L46: function useSidebar() {
+L55: function SidebarProvider({
+L153: function Sidebar({
+L255: function SidebarTrigger({
+L281: function SidebarRail({ className, ...props }: React.ComponentProps<'button'>) {
+L307: function SidebarInset({ className, ...props }: React.ComponentProps<'main'>) {
+L321: function SidebarInput({
+L335: function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
+L346: function SidebarFooter({ className, ...props }: React.ComponentProps<'div'>) {
+L357: function SidebarSeparator({
+L371: function SidebarContent({ className, ...props }: React.ComponentProps<'div'>) {
+L385: function SidebarGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L396: function SidebarGroupLabel({
+L417: function SidebarGroupAction({
+L440: function SidebarGroupContent({
+L454: function SidebarMenu({ className, ...props }: React.ComponentProps<'ul'>) {
+L465: function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>) {
+L498: function SidebarMenuButton({
+L548: function SidebarMenuAction({
+L580: function SidebarMenuBadge({
+L602: function SidebarMenuSkeleton({
+L640: function SidebarMenuSub({ className, ...props }: React.ComponentProps<'ul'>) {
+L655: function SidebarMenuSubItem({
+L669: function SidebarMenuSubButton({
+
+FILE artifacts/jawn-policy-reference/source/components/ui/skeleton.tsx [source, 15 lines]
+L3: function Skeleton({
+
+FILE artifacts/jawn-policy-reference/source/components/ui/slider.tsx [source, 25 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/sonner.tsx [source, 31 lines]
+L6: type ToasterProps = React.ComponentProps<typeof Sonner>;
+L19: description: 'group-[.toast]:text-muted-foreground',
+
+FILE artifacts/jawn-policy-reference/source/components/ui/spinner.tsx [source, 15 lines]
+L4: function Spinner({ className, ...props }: React.ComponentProps<'svg'>) {
+
+FILE artifacts/jawn-policy-reference/source/components/ui/switch.tsx [source, 26 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/table.tsx [source, 119 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/tabs.tsx [source, 52 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/textarea.tsx [source, 21 lines]
+LIMIT L11: 'flex min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ri
+
+FILE artifacts/jawn-policy-reference/source/components/ui/toast.tsx [source, 126 lines]
+L112: type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>;
+L114: type ToastActionElement = React.ReactElement<typeof ToastAction>;
+L117: type ToastProps,
+L118: type ToastActionElement,
+
+FILE artifacts/jawn-policy-reference/source/components/ui/toaster.tsx [source, 33 lines]
+L11: export function Toaster() {
+
+FILE artifacts/jawn-policy-reference/source/components/ui/toggle-group.tsx [source, 60 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/toggle.tsx [source, 42 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/components/ui/tooltip.tsx [source, 31 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/hooks/use-mobile.tsx [source, 21 lines]
+L5: export function useIsMobile() {
+
+FILE artifacts/jawn-policy-reference/source/hooks/use-toast.ts [source, 187 lines]
+L7: type ToasterToast = ToastProps & {
+L23: function genId() {
+L28: type ActionType = typeof actionTypes;
+L30: type Action =
+L48: interface State {
+L70: export const reducer = (state: State, action: Action): State => {
+L129: function dispatch(action: Action) {
+L136: type Toast = Omit<ToasterToast, 'id'>;
+L138: function toast({ ...props }: Toast) {
+L167: function useToast() {
+
+FILE artifacts/jawn-policy-reference/source/index.css [source, 422 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/lib/utils.ts [source, 7 lines]
+L5: export function cn(...inputs: ClassValue[]) {
+
+FILE artifacts/jawn-policy-reference/source/main.tsx [source, 17 lines]
+
+
+FILE artifacts/jawn-policy-reference/source/pages/not-found.tsx [source, 23 lines]
+L4: export default function NotFound() {
+
+FILE artifacts/jawn-policy-reference/source/rules-surface-registry.json [config, ? lines]
+
+
+FILE artifacts/jawn-policy-reference/tsconfig.json [config, ? lines]
+
+
+FILE artifacts/jawn-policy-reference/vite.config.ts [source, 106 lines]
+LIMIT L39: 'Data operations are paused in this development workspace while the persistence layer is being replaced. Reads and writes are unavailable; no data is being changed.',

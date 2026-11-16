@@ -1,0 +1,9 @@
+FILE replit.md [documentation, 132 lines]
+L1: # Running on Replit
+L7: ## Required engineering practice for agents
+L23: ## Pages
+L39: ## First owner account
+L89: ## Agency routing, storage and safety
+L101: ## Post-merge setup
+L107: ## Synthetic applicant code delivery
+L120: ## Checks

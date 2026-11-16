@@ -4,20 +4,7 @@ import { onRequest } from "../apps/llc/functions/_middleware.ts";
 /** Reuse the Pages middleware as well as the handler on the development-only route. */
 export function createDevelopmentContactHandler(mailer) {
   // Only this development adapter omits Cloudflare verification. Never an env/header flag.
-  const onRequestPost = createContactHandler(Date.now, async () => ({
-    ok: true,
-    // Development has no shared Durable Object; this fingerprint is accepted only
-    // by the no-op preflight wrapper below and is never persisted or sent to Gmail.
-    tokenHash: "0".repeat(64),
-  }));
-  const developmentMailer = mailer ? {
-    fetch(input, init) {
-      if (new URL(input).pathname === "/_contact/challenge/claim") {
-        return Promise.resolve(new Response(null, { status: 204 }));
-      }
-      return mailer.fetch(input, init);
-    },
-  } : undefined;
+  const onRequestPost = createContactHandler(Date.now, async () => ({ ok: true }));
   return async (req, res) => {
     if (req.method === "GET") {
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
@@ -49,7 +36,7 @@ export function createDevelopmentContactHandler(mailer) {
           }
           return await onRequestPost({
             request: new Request(url, { method: "POST", headers, body: Buffer.concat(chunks) }),
-            env: { MAILER: developmentMailer },
+            env: { MAILER: mailer },
           });
         } catch {
           // Do not expose provider errors or submitted personal data.

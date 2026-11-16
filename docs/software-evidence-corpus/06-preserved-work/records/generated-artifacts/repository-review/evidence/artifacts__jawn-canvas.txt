@@ -1,0 +1,459 @@
+FILE artifacts/jawn-canvas/.replit-artifact/artifact.toml [config, 6 lines]
+L1: kind = "design"
+L2: previewPath = "/jawn-canvas/"
+L3: title = "jawn_canvas (retired)"
+L4: description = "Retired by the owner. No active services or database."
+L5: version = "1.0.0"
+L6: id = "XegfDyZt7HqfW2Bb8Ghoy"
+
+FILE artifacts/jawn-canvas/DEVELOPMENT-DATABASE.md [documentation, 13 lines]
+L1: # jawn_canvas database connection
+
+FILE artifacts/jawn-canvas/components.json [config, ? lines]
+
+
+FILE artifacts/jawn-canvas/index.html [source, 51 lines]
+LIMIT L14: <meta property="og:title" content="Mockup Canvas" />
+LIMIT L21: <meta name="twitter:title" content="Mockup Canvas" />
+LIMIT L27: <title>Mockup Canvas</title>
+
+FILE artifacts/jawn-canvas/migrations/V0__jawn_canvas_boundary.sql [source, 244 lines]
+
+
+FILE artifacts/jawn-canvas/mockupPreviewPlugin.ts [source, 180 lines]
+L11: interface DiscoveredComponent {
+L16: export function mockupPreviewPlugin(): Plugin {
+L21: function getMockupsAbsDir(): string {
+L25: function getGeneratedModuleAbsPath(): string {
+L29: function isMockupFile(absolutePath: string): boolean {
+L36: function isPreviewTarget(relativeToMockups: string): boolean {
+L42: async function discoverComponents(): Promise<Array<DiscoveredComponent>> {
+L54: function generateSource(components: Array<DiscoveredComponent>): string {
+L72: function shouldAutoRescan(pathname: string): boolean {
+L82: async function refresh(): Promise<boolean> {
+L113: async function onFileAddedOrRemoved(): Promise<void> {
+LIMIT L8: const MOCKUPS_DIR = 'source/components/mockups';
+LIMIT L9: const GENERATED_MODULE = 'source/.generated/mockup-components.ts';
+LIMIT L16: export function mockupPreviewPlugin(): Plugin {
+LIMIT L21: function getMockupsAbsDir(): string {
+
+FILE artifacts/jawn-canvas/package.json [config, 83 lines]
+{"name": "@workspace/jawn_canvas", "scripts": {"dev": "exec vite dev", "api:dev": "exec tsx server/dev.ts", "db:migrate": "mvn --batch-mode --no-transfer-progress flyway:migrate", "db:baseline": "mvn --batch-mode --no-transfer-progress flyway:baseline", "build": "vite build", "preview": "vite preview", "test": "tsx --test server/databaseUrl.test.ts server/startupBoundary.test.ts server/webauthnConfig.test.ts server/routeAuthorization.test.ts server/httpAuthorization.test.ts && vitest run --config vitest.config.ts", "test:e2e:webauthn": "node server/webauthn.browser.e2e.mjs", "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p server/tsconfig.json --noEmit"}, "dependencies": {"@simplewebauthn/browser": "^13.3.0", "@simplewebauthn/server": "^13.3.2", "pg": "^8.22.0"}}
+
+FILE artifacts/jawn-canvas/pom.xml [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-canvas/server/databaseUrl.test.ts [test, 139 lines]
+L6: test('uses and validates an explicit product-scoped database URL', () => {
+L15: test('pins the PostgreSQL default port instead of inheriting PGPORT', () => {
+L30: test('accepts encoded credentials and an encoded product database name', () => {
+L43: test('rejects a password-only secret even when a shared URL exists', () => {
+L53: test('fails closed when the product database binding is unavailable', () => {
+L60: test('rejects URLs scoped to another database or role', () => {
+L75: test('rejects invalid PostgreSQL ports with a configuration error', () => {
+L88: test('rejects raw whitespace and URL fragments instead of normalizing them', () => {
+L102: test('rejects connection-identity query overrides', () => {
+L121: test('rejects libpq-only target selection instead of silently ignoring it', () => {
+L130: test('rejects malformed percent encoding in query parameters', () => {
+LIMIT L53: test('fails closed when the product database binding is unavailable', () => {
+
+FILE artifacts/jawn-canvas/server/databaseUrl.ts [source, 165 lines]
+L3: type DatabaseEnvironment = Readonly<Record<string, string | undefined>>;
+L24: function configurationError(detail: string): Error {
+L28: function explicitPort(value: string): string | undefined {
+L46: function assertPort(value: string): void {
+L56: function decode(value: string): string {
+L64: function assertNoIdentityOverrides(url: URL): void {
+L80: function assertNodePostgresParsesTarget(
+L109: function validateCanvasDatabaseUrl(value: string): string {
+L161: export function resolveCanvasDatabaseUrl(
+
+FILE artifacts/jawn-canvas/server/dev.ts [source, 17 lines]
+
+
+FILE artifacts/jawn-canvas/server/httpAuthorization.test.ts [test, 178 lines]
+L29: test('live Canvas HTTP handler denies anonymous protected routes', async () => {
+L83: test('Canvas runs normally when the bootstrap secret is revoked', async () => {
+L110: test('Canvas owner appointment uses a one-tenant HMAC approval and cannot be replayed', async () => {
+
+FILE artifacts/jawn-canvas/server/index.ts [source, 415 lines]
+L16: type CanvasStartupEvidence,
+L22: type Identity = { id: string; email: string; display_name: string; mfa_enrolled: boolean };
+L23: type Auth = { identity: Identity; sessionId: string; aal: string; tenantId: string | null; roles: string[] };
+L25: function json(res: import('node:http').ServerResponse, status: number, value: unknown) {
+L29: function cookies(req: import('node:http').IncomingMessage) {
+L35: async function body(req: import('node:http').IncomingMessage): Promise<Record<string, unknown>> {
+L53: async function auth(pool: pg.Pool, req: import('node:http').IncomingMessage): Promise<Auth | null> {
+L72: async function withContext<T>(pool: pg.Pool, a: Auth | null, fn: (client: pg.PoolClient) => Promise<T>) {
+L86: function has(a: Auth | null, role: string) { return Boolean(a?.roles.includes(role)); }
+L87: function approvalDigest(payload: string, operatorSecret: string) {
+L90: function hasValidApproval(provided: string, expected: string) {
+L96: async function audit(client: pg.PoolClient, eventType: string, actor: string, tenant: string, session: string, payload: unknown) {
+L104: export function createCanvasServer(
+LIMIT L407: if (!evidence) throw new Error('jawn_canvas schema is unavailable');
+
+FILE artifacts/jawn-canvas/server/routeAuthorization.test.ts [test, 83 lines]
+L5: test('Canvas routes require their declared product permission and assurance', () => {
+L29: test('unmapped owner administration and unknown routes fail closed', () => {
+L49: test('an inherited Canvas curator permission is limited to component editing', () => {
+L61: test('component editing rejects unsupported assurance and unrelated roles', () => {
+LIMIT L29: test('unmapped owner administration and unknown routes fail closed', () => {
+
+FILE artifacts/jawn-canvas/server/routeAuthorization.ts [source, 87 lines]
+L8: export type CanvasRouteAuth = {
+L13: type RouteBinding = {
+L24: path: '/api/authority/members',
+L31: path: '/api/authority/audit',
+L38: path: '/api/authority/assign',
+L45: path: '/api/authority/revoke',
+L52: path: '/api/components',
+L59: path: '/api/previews/publish',
+L66: function aalNumber(aal: string): number {
+L75: export function authorizeCanvasRoute(
+LIMIT L6: * owner-only administration routes deliberately fail closed here.
+
+FILE artifacts/jawn-canvas/server/startupBoundary.ts [source, 59 lines]
+L1: export interface CanvasStartupEvidence {
+L17: export function assertCanvasRuntimeEvidence(evidence: CanvasStartupEvidence): void {
+
+FILE artifacts/jawn-canvas/server/tsconfig.json [config, ? lines]
+
+
+FILE artifacts/jawn-canvas/server/webauthn.browser.e2e.mjs [source, 77 lines]
+L22: async function api(path, options = {}) {
+
+FILE artifacts/jawn-canvas/server/webauthn.security.test.ts [test, 40 lines]
+L11: describe('canvas WebAuthn security contract', () => {
+L12: it('has no boolean MFA elevation endpoint', () => {
+L18: it('binds verification to configured origin and RP ID', () => {
+L26: it('prevents challenge replay and cross-tenant credential use transactionally', () => {
+L35: it('rejects assertions from an unexpected origin before elevation', () => {
+
+FILE artifacts/jawn-canvas/server/webauthnConfig.test.ts [test, 36 lines]
+L5: test('uses explicit portable WebAuthn configuration', () => {
+L19: test('adapts the Replit development domain when explicit values are absent', () => {
+L31: test('fails closed when no WebAuthn relying-party boundary is available', () => {
+
+FILE artifacts/jawn-canvas/server/webauthnConfig.ts [source, 24 lines]
+L1: type WebAuthnEnvironment = Record<string, string | undefined>;
+L3: export type CanvasWebAuthnConfig = {
+L8: export function resolveCanvasWebAuthnConfig(
+
+FILE artifacts/jawn-canvas/source/.generated/mockup-components.ts [source, 5 lines]
+L2: type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
+L3: export const modules: ModuleMap = {
+LIMIT L1: // This file is auto-generated by mockupPreviewPlugin.ts.
+LIMIT L4: "./components/mockups/brand-color-type/ColorTypographyAlt.tsx": () => import("../components/mockups/brand-color-type/ColorTypographyAlt.tsx")
+
+FILE artifacts/jawn-canvas/source/App.tsx [source, 120 lines]
+L19: type Session = { authenticated: boolean; identity?: { email: string; display_name: string }; aal?: string; roles?: string[]; tenantId?: string };
+L21: function Workspace() {
+L37: async function signIn(event: FormEvent) {
+L45: async function enrollAndAuthenticatePasskey() {
+L57: async function authenticatePasskey() {
+L71: async function logout() {
+L113: export default function App() {
+LIMIT L1: import { modules as discoveredModules } from './.generated/mockup-components';
+LIMIT L48: if (!optionsResponse.ok) throw new Error((await optionsResponse.json()).error ?? 'Passkey registration is unavailable.');
+LIMIT L60: if (!optionsResponse.ok) throw new Error((await optionsResponse.json()).error ?? 'Passkey authentication is unavailable.');
+
+FILE artifacts/jawn-canvas/source/Gallery.tsx [source, 46 lines]
+L1: function getBasePath(): string {
+L5: export function Gallery() {
+L37: export function getPreviewPath(): string | null {
+
+FILE artifacts/jawn-canvas/source/PreviewRenderer.tsx [source, 95 lines]
+L8: export function PreviewRenderer({
+LIMIT L67: <h1 id="preview-error-title">Preview unavailable</h1>
+
+FILE artifacts/jawn-canvas/source/components/mockups/brand-color-type/ColorTypographyAlt.tsx [source, 337 lines]
+L4: type ColorToken = {
+L43: function ColorTypographyAlt() {
+
+FILE artifacts/jawn-canvas/source/components/ui/accordion.tsx [source, 55 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/alert-dialog.tsx [source, 139 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/alert.tsx [source, 59 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/aspect-ratio.tsx [source, 5 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/avatar.tsx [source, 50 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/badge.tsx [source, 37 lines]
+L26: export interface BadgeProps
+L31: function Badge({ className, variant, ...props }: BadgeProps) {
+
+FILE artifacts/jawn-canvas/source/components/ui/breadcrumb.tsx [source, 115 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/button-group.tsx [source, 83 lines]
+L24: function ButtonGroup({
+L40: function ButtonGroupText({
+L60: function ButtonGroupSeparator({
+
+FILE artifacts/jawn-canvas/source/components/ui/button.tsx [source, 59 lines]
+L38: export interface ButtonProps
+
+FILE artifacts/jawn-canvas/source/components/ui/calendar.tsx [source, 213 lines]
+L14: function Calendar({
+L175: function CalendarDayButton({
+
+FILE artifacts/jawn-canvas/source/components/ui/card.tsx [source, 83 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/carousel.tsx [source, 260 lines]
+L3: type UseEmblaCarouselType,
+L10: type CarouselApi = UseEmblaCarouselType[1];
+L11: type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
+L12: type CarouselOptions = UseCarouselParameters[0];
+L13: type CarouselPlugin = UseCarouselParameters[1];
+L15: type CarouselProps = {
+L22: type CarouselContextProps = {
+L33: function useCarousel() {
+L254: type CarouselApi,
+
+FILE artifacts/jawn-canvas/source/components/ui/chart.tsx [source, 368 lines]
+L8: export type ChartConfig = {
+L18: type ChartContextProps = {
+L24: function useChart() {
+L102: type ChartTooltipContentProps = React.ComponentProps<'div'> &
+L323: function getPayloadConfigFromPayload(
+
+FILE artifacts/jawn-canvas/source/components/ui/checkbox.tsx [source, 28 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/collapsible.tsx [source, 11 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/command.tsx [source, 153 lines]
+LIMIT L47: 'flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
+
+FILE artifacts/jawn-canvas/source/components/ui/context-menu.tsx [source, 198 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/dialog.tsx [source, 120 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/drawer.tsx [source, 116 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/dropdown-menu.tsx [source, 201 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/empty.tsx [source, 104 lines]
+L5: function Empty({ className, ...props }: React.ComponentProps<'div'>) {
+L18: function EmptyHeader({ className, ...props }: React.ComponentProps<'div'>) {
+L46: function EmptyMedia({
+L61: function EmptyTitle({ className, ...props }: React.ComponentProps<'div'>) {
+L71: function EmptyDescription({ className, ...props }: React.ComponentProps<'p'>) {
+L84: function EmptyContent({ className, ...props }: React.ComponentProps<'div'>) {
+
+FILE artifacts/jawn-canvas/source/components/ui/field.tsx [source, 244 lines]
+L10: function FieldSet({ className, ...props }: React.ComponentProps<'fieldset'>) {
+L24: function FieldLegend({
+L44: function FieldGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L81: function Field({
+L97: function FieldContent({ className, ...props }: React.ComponentProps<'div'>) {
+L110: function FieldLabel({
+L128: function FieldTitle({ className, ...props }: React.ComponentProps<'div'>) {
+L141: function FieldDescription({ className, ...props }: React.ComponentProps<'p'>) {
+L156: function FieldSeparator({
+L186: function FieldError({
+
+FILE artifacts/jawn-canvas/source/components/ui/form.tsx [source, 179 lines]
+L8: type ControllerProps,
+L9: type FieldPath,
+L10: type FieldValues,
+L18: type FormFieldContextValue<
+L69: type FormItemContextValue = {
+
+FILE artifacts/jawn-canvas/source/components/ui/hover-card.tsx [source, 27 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/input-group.tsx [source, 165 lines]
+L9: function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L55: function InputGroupAddon({
+L95: function InputGroupButton({
+L114: function InputGroupText({ className, ...props }: React.ComponentProps<'span'>) {
+L126: function InputGroupInput({
+L142: function InputGroupTextarea({
+
+FILE artifacts/jawn-canvas/source/components/ui/input-otp.tsx [source, 69 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/input.tsx [source, 22 lines]
+LIMIT L11: 'flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground plac
+
+FILE artifacts/jawn-canvas/source/components/ui/item.tsx [source, 193 lines]
+L8: function ItemGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L19: function ItemSeparator({
+L54: function Item({
+L91: function ItemMedia({
+L106: function ItemContent({ className, ...props }: React.ComponentProps<'div'>) {
+L119: function ItemTitle({ className, ...props }: React.ComponentProps<'div'>) {
+L132: function ItemDescription({ className, ...props }: React.ComponentProps<'p'>) {
+L146: function ItemActions({ className, ...props }: React.ComponentProps<'div'>) {
+L156: function ItemHeader({ className, ...props }: React.ComponentProps<'div'>) {
+L169: function ItemFooter({ className, ...props }: React.ComponentProps<'div'>) {
+
+FILE artifacts/jawn-canvas/source/components/ui/kbd.tsx [source, 28 lines]
+L3: function Kbd({ className, ...props }: React.ComponentProps<'kbd'>) {
+L18: function KbdGroup({ className, ...props }: React.ComponentProps<'div'>) {
+
+FILE artifacts/jawn-canvas/source/components/ui/label.tsx [source, 26 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/menubar.tsx [source, 254 lines]
+L7: function MenubarMenu({
+L13: function MenubarGroup({
+L19: function MenubarPortal({
+L25: function MenubarRadioGroup({
+L31: function MenubarSub({
+
+FILE artifacts/jawn-canvas/source/components/ui/navigation-menu.tsx [source, 128 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/pagination.tsx [source, 117 lines]
+L37: type PaginationLinkProps = {
+
+FILE artifacts/jawn-canvas/source/components/ui/popover.tsx [source, 31 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/progress.tsx [source, 28 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/radio-group.tsx [source, 42 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/resizable.tsx [source, 45 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/scroll-area.tsx [source, 46 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/select.tsx [source, 159 lines]
+LIMIT L22: 'flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background data-[placeholder]:text-muted-foregroun
+
+FILE artifacts/jawn-canvas/source/components/ui/separator.tsx [source, 29 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/sheet.tsx [source, 141 lines]
+L52: interface SheetContentProps
+
+FILE artifacts/jawn-canvas/source/components/ui/sidebar.tsx [source, 714 lines]
+L35: type SidebarContextProps = {
+L47: function useSidebar() {
+L56: function SidebarProvider({
+L147: function Sidebar({
+L247: function SidebarTrigger({
+L273: function SidebarRail({ className, ...props }: React.ComponentProps<'button'>) {
+L298: function SidebarInset({ className, ...props }: React.ComponentProps<'main'>) {
+L312: function SidebarInput({
+L326: function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
+L337: function SidebarFooter({ className, ...props }: React.ComponentProps<'div'>) {
+L348: function SidebarSeparator({
+L362: function SidebarContent({ className, ...props }: React.ComponentProps<'div'>) {
+L376: function SidebarGroup({ className, ...props }: React.ComponentProps<'div'>) {
+L387: function SidebarGroupLabel({
+L408: function SidebarGroupAction({
+L430: function SidebarGroupContent({
+L444: function SidebarMenu({ className, ...props }: React.ComponentProps<'ul'>) {
+L455: function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>) {
+L488: function SidebarMenuButton({
+L538: function SidebarMenuAction({
+L569: function SidebarMenuBadge({
+L591: function SidebarMenuSkeleton({
+L628: function SidebarMenuSub({ className, ...props }: React.ComponentProps<'ul'>) {
+L643: function SidebarMenuSubItem({
+L657: function SidebarMenuSubButton({
+
+FILE artifacts/jawn-canvas/source/components/ui/skeleton.tsx [source, 15 lines]
+L3: function Skeleton({
+
+FILE artifacts/jawn-canvas/source/components/ui/slider.tsx [source, 26 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/sonner.tsx [source, 31 lines]
+L6: type ToasterProps = React.ComponentProps<typeof Sonner>;
+L19: description: 'group-[.toast]:text-muted-foreground',
+
+FILE artifacts/jawn-canvas/source/components/ui/spinner.tsx [source, 16 lines]
+L5: function Spinner({ className, ...props }: React.ComponentProps<'svg'>) {
+
+FILE artifacts/jawn-canvas/source/components/ui/switch.tsx [source, 27 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/table.tsx [source, 120 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/tabs.tsx [source, 53 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/textarea.tsx [source, 22 lines]
+LIMIT L12: 'flex min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ri
+
+FILE artifacts/jawn-canvas/source/components/ui/toast.tsx [source, 127 lines]
+L113: type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>;
+L115: type ToastActionElement = React.ReactElement<typeof ToastAction>;
+L118: type ToastProps,
+L119: type ToastActionElement,
+
+FILE artifacts/jawn-canvas/source/components/ui/toaster.tsx [source, 33 lines]
+L11: export function Toaster() {
+
+FILE artifacts/jawn-canvas/source/components/ui/toggle-group.tsx [source, 61 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/toggle.tsx [source, 43 lines]
+
+
+FILE artifacts/jawn-canvas/source/components/ui/tooltip.tsx [source, 32 lines]
+
+
+FILE artifacts/jawn-canvas/source/hooks/use-mobile.tsx [source, 21 lines]
+L5: export function useIsMobile() {
+
+FILE artifacts/jawn-canvas/source/hooks/use-toast.ts [source, 186 lines]
+L8: type ToasterToast = ToastProps & {
+L24: function genId() {
+L29: type ActionType = typeof actionTypes;
+L31: type Action =
+L49: interface State {
+L71: export const reducer = (state: State, action: Action): State => {
+L128: function dispatch(action: Action) {
+L135: type Toast = Omit<ToasterToast, 'id'>;
+L137: function toast({ ...props }: Toast) {
+L166: function useToast() {
+
+FILE artifacts/jawn-canvas/source/index.css [source, 185 lines]
+LIMIT L72: /* LIGHT MODE - Default theme with placeholder values */
+LIMIT L179: /* Placeholder styling for contentEditable div */
+LIMIT L180: [contenteditable][data-placeholder]:empty::before {
+LIMIT L181: content: attr(data-placeholder);
+
+FILE artifacts/jawn-canvas/source/lib/utils.ts [source, 6 lines]
+L4: export function cn(...inputs: ClassValue[]) {
+
+FILE artifacts/jawn-canvas/source/main.tsx [source, 5 lines]
+
+
+FILE artifacts/jawn-canvas/source/preview-loader.ts [source, 22 lines]
+L3: export type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
+L5: export function resolvePreviewComponent(
+L20: export function previewModuleKey(componentPath: string): string {
+LIMIT L21: return `./components/mockups/${componentPath}.tsx`;
+
+FILE artifacts/jawn-canvas/tsconfig.json [config, ? lines]
+
+
+FILE artifacts/jawn-canvas/vite.config.ts [source, 66 lines]
+LIMIT L6: import { mockupPreviewPlugin } from './mockupPreviewPlugin';
+LIMIT L25: mockupPreviewPlugin(),
+
+FILE artifacts/jawn-canvas/vitest.config.ts [source, 9 lines]

@@ -1,0 +1,1 @@
+FILE stryker.base-repository.config.ts [source, 58 lines]

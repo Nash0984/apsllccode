@@ -1,0 +1,40 @@
+FILE server/api.ts [source, 311 lines]
+L15: type Request,
+L16: type Response,
+L17: type NextFunction,
+L18: type Router,
+L26: type CaseRiskData,
+L38: interface RiskAssessRequestBody {
+L43: interface PerAuditorScanRequestBody {
+L53: function mountCriticalRoutes(router: Router) {
+L59: router.post("/risk/assess", async (req: Request, res: Response, next: NextFunction) => {
+L97: router.post("/per-auditor/scan", async (req: Request, res: Response, next: NextFunction) => {
+L192: function mountMockRoutes(router: Router) {
+L193: router.get("/ada-compliance", (_req, res) => {
+L203: router.get("/qc/reviews", (_req, res) => res.json({ success: true, reviews: [] }));
+L204: router.get("/qc/questions", (_req, res) => res.json({ success: true, questions: [] }));
+L205: router.get("/qc/fpl-limits/:year", (_req, res) => {
+L221: router.get("/qc/thrifty-food-plan/:year", (_req, res) => {
+L227: router.get("/qc/audit-log/:reviewId", (_req, res) => res.json({ entries: [] }));
+L228: router.post("/qc/review", (req, res) =>
+L235: router.get("/per/queue-stats", okEmptyObj);
+L236: router.get("/per/risk-queue", okEmpty);
+L237: router.get("/per/supervisor-dashboard", okEmptyObj);
+L238: router.get("/per/ffy-compliance", okEmptyObj);
+L239: router.get("/per/perm-compliance", okEmptyObj);
+L240: router.get("/per/solutions-hub", okEmpty);
+L241: router.get("/per/executive-summary", okEmptyObj);
+L242: router.get("/per/ldss-comparison", okEmptyObj);
+L243: router.get("/per/ldss-league", okEmpty);
+L244: router.get("/per/auto-adjudication/metrics", okEmptyObj);
+L245: router.get("/per/auto-adjudication/queue", okEmpty);
+L246: router.get("/per/nudges", okEmpty);
+L247: router.get("/per/error-breakdown", okEmptyObj);
+L248: router.get("/per/drill-down/:category", okEmpty);
+L251: router.get("/training/modules", okEmpty);
+L252: router.get("/training/impact", okEmptyObj);
+L253: router.post("/training/assign", (_req, res) => res.json({ success: true }));
+LIMIT L6: * lightweight static / 200-OK mock responses for every other endpoint
+LIMIT L189: // MOCKED — non-critical endpoints (return 200 + static payloads)
+LIMIT L192: function mountMockRoutes(router: Router) {
+LIMIT L278: mountMockRoutes(router);

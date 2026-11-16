@@ -1,0 +1,182 @@
+FILE services/mobile/.env.example [asset-or-data, ? lines]
+
+
+FILE services/mobile/.expo/README.md [documentation, 8 lines]
+L1: > Why do I have a folder named ".expo" in my project?
+L2: The ".expo" folder is created when an Expo project is started using "expo start" command.
+L3: > What do the files contain?
+
+FILE services/mobile/.expo/devices.json [config, ? lines]
+
+
+FILE services/mobile/.expo/types/router.d.ts [source, 14 lines]
+L8: export interface __routes<T extends string | object = string> {
+
+FILE services/mobile/.gitignore [asset-or-data, ? lines]
+
+
+FILE services/mobile/README.md [documentation, 1 lines]
+L1: This document has moved. See [docs/guides/MOBILE.md](../../docs/guides/MOBILE.md) for the canonical version.
+
+FILE services/mobile/app.json [config, ? lines]
+
+
+FILE services/mobile/app/(applicant)/_layout.tsx [source, 86 lines]
+L11: function TabBarBackground() {
+L25: export default function ApplicantLayout() {
+L50: title: 'Dashboard',
+L58: title: 'Upload',
+L68: title: 'Notifications',
+L78: title: 'Profile',
+
+FILE services/mobile/app/(applicant)/index.tsx [source, 279 lines]
+L14: interface Case {
+L23: export default function DashboardScreen() {
+
+FILE services/mobile/app/(applicant)/notifications.tsx [source, 174 lines]
+L13: export default function NotificationsScreen() {
+
+FILE services/mobile/app/(applicant)/profile.tsx [source, 243 lines]
+L28: export default function ProfileScreen() {
+
+FILE services/mobile/app/(applicant)/profileConstants.ts [source, 21 lines]
+L1: export const ROLE_DISPLAY_NAMES: Record<string, string> = {
+
+FILE services/mobile/app/(applicant)/upload.tsx [source, 452 lines]
+L37: type UploadStatus = 'idle' | 'uploading' | 'success' | 'error';
+L39: interface UploadResult {
+L45: export default function UploadScreen() {
+LIMIT L60: Alert.alert('Camera unavailable', 'Camera module is not available.');
+LIMIT L84: Alert.alert('File picker unavailable');
+
+FILE services/mobile/app/(auth)/_layout.tsx [source, 10 lines]
+L3: export default function AuthLayout() {
+
+FILE services/mobile/app/(auth)/login.tsx [source, 282 lines]
+L20: export default function LoginScreen() {
+LIMIT L112: placeholder="Username or email"
+LIMIT L113: placeholderTextColor={colors.textMuted}
+LIMIT L143: placeholder="Password"
+LIMIT L144: placeholderTextColor={colors.textMuted}
+
+FILE services/mobile/app/(auth)/mfa.tsx [source, 227 lines]
+L19: export default function MfaScreen() {
+LIMIT L105: placeholder="000000"
+LIMIT L106: placeholderTextColor={colors.textMuted}
+
+FILE services/mobile/app/(staff)/_layout.tsx [source, 30 lines]
+L7: export default function StaffLayout() {
+
+FILE services/mobile/app/(staff)/cases/[id].tsx [source, 416 lines]
+L21: interface CaseDetail {
+L39: interface TransitionAction {
+L47: export default function CaseDetailScreen() {
+L96: label: 'Approve',
+L103: label: 'Deny',
+L110: label: 'Request Docs',
+L117: label: 'Schedule Interview',
+
+FILE services/mobile/app/(staff)/cases/index.tsx [source, 236 lines]
+L39: export default function CaseQueueScreen() {
+
+FILE services/mobile/app/(staff)/documents/index.tsx [source, 268 lines]
+L20: interface DocumentReviewItem {
+L30: function DocReviewCard({
+L114: export default function DocumentReviewScreen() {
+
+FILE services/mobile/app/+not-found.tsx [source, 41 lines]
+L7: export default function NotFound() {
+
+FILE services/mobile/app/_layout.tsx [source, 63 lines]
+L23: export default function RootLayout() {
+
+FILE services/mobile/app/index.tsx [source, 38 lines]
+L8: export default function Index() {
+
+FILE services/mobile/babel.config.js [source, 18 lines]
+
+
+FILE services/mobile/package-lock.json [config, ? lines]
+
+
+FILE services/mobile/package.json [config, 48 lines]
+{"name": "jawn-mobile", "scripts": {"start": "expo start", "android": "expo start --android", "ios": "expo start --ios", "web": "expo start --web"}, "dependencies": {"@expo-google-fonts/inter": "^0.2.3", "@expo/vector-icons": "^14.0.4", "@react-native-async-storage/async-storage": "1.23.1", "@react-native-community/netinfo": "11.3.1", "@shopify/flash-list": "1.6.4", "@tanstack/react-query": "^5.60.5", "expo": "~52.0.36", "expo-blur": "~14.0.1", "expo-camera": "~15.0.16", "expo-crypto": "~13.0.2", "expo-document-picker": "~12.0.2", "expo-font": "~12.0.10", "expo-haptics": "~13.0.1", "expo-image": "~1.13.0", "expo-linear-gradient": "~14.0.1", "expo-linking": "~6.3.1", "expo-local-authentication": "~14.0.1", "expo-notifications": "~0.29.11", "expo-router": "~4.0.18", "expo-splash-screen": "~0.29.18", "expo-status-bar": "~2.0.1", "react": "18.3.1", "react-native": "0.76.7", "react-native-gesture-handler": "~2.20.2", "react-native-keyboard-controller": "^1.14.4", "react-native-reanimated": "~3.16.1", "react-native-safe-area-context": "4.12.0", "react-native-screens": "~4.4.0", "react-native-web": "^0.19.13"}}
+
+FILE services/mobile/src/components/CaseListItem.tsx [source, 149 lines]
+L6: export interface CaseListEntry {
+L17: interface CaseListItemProps {
+L47: export const CaseListItem = React.memo(function CaseListItem({ item, onPress }: CaseListItemProps) {
+
+FILE services/mobile/src/components/CaseStatusCard.tsx [source, 170 lines]
+L6: interface Case {
+L15: interface CaseStatusCardProps {
+L33: label: 'Docs Needed',
+L50: export function CaseStatusCard({ caseData, onPress }: CaseStatusCardProps) {
+
+FILE services/mobile/src/components/EBTBalanceWidget.tsx [source, 131 lines]
+L7: interface EBTBalance {
+L13: export function EBTBalanceWidget() {
+LIMIT L54: <Text style={styles.unavailable}>Balance unavailable</Text>
+LIMIT L119: unavailable: {
+
+FILE services/mobile/src/components/ErrorBoundary.tsx [source, 109 lines]
+L8: interface ErrorBoundaryProps {
+L12: interface ErrorBoundaryState {
+L18: function ErrorFallback({ error }: { error: Error | null }) {
+L52: export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+
+FILE services/mobile/src/components/FilterChips.tsx [source, 101 lines]
+L5: export interface FilterChip {
+L10: interface FilterChipsProps {
+L16: export function FilterChips({ chips, selected, onSelect }: FilterChipsProps) {
+
+FILE services/mobile/src/components/NotificationItem.tsx [source, 136 lines]
+L6: export interface Notification {
+L18: interface NotificationItemProps {
+L32: export function NotificationItem({ notification, onPress, onMarkRead }: NotificationItemProps) {
+
+FILE services/mobile/src/components/OfflineBanner.tsx [source, 37 lines]
+L7: export function OfflineBanner() {
+
+FILE services/mobile/src/components/SkeletonLoader.tsx [source, 94 lines]
+L13: interface SkeletonProps {
+L20: export function SkeletonBox({
+L50: export function CaseCardSkeleton() {
+L61: export function NotificationSkeleton() {
+
+FILE services/mobile/src/constants/colors.ts [source, 128 lines]
+L11: export const Colors = {
+L127: export type ColorScheme = keyof typeof Colors;
+L128: export type ThemeColors = typeof Colors.light;
+
+FILE services/mobile/src/contexts/AuthContext.tsx [source, 180 lines]
+L8: export interface AuthUser {
+L24: export interface LoginResult {
+L30: interface AuthContextValue {
+L44: export function AuthProvider({ children }: { children: ReactNode }) {
+L153: export function useAuth(): AuthContextValue {
+L160: export function isStaffRole(role: string): boolean {
+
+FILE services/mobile/src/hooks/useBiometricLock.ts [source, 94 lines]
+L9: type LocalAuth = typeof import('expo-local-authentication');
+L11: function loadLocalAuth(): LocalAuth | null {
+L23: export function useBiometricLock() {
+
+FILE services/mobile/src/hooks/useColors.ts [source, 8 lines]
+L5: export function useColors(): ThemeColors {
+
+FILE services/mobile/src/hooks/useOffline.ts [source, 31 lines]
+L5: export function useOffline(): { isOffline: boolean; isConnected: boolean | null } {
+
+FILE services/mobile/src/hooks/usePushNotifications.ts [source, 104 lines]
+L6: type ExpoNotifications = typeof import('expo-notifications');
+L8: function loadNotifications(): ExpoNotifications | null {
+L30: function getDeepLinkPath(data?: Record<string, string> | null): string | null {
+L38: export function usePushNotifications(isAuthenticated: boolean) {
+
+FILE services/mobile/src/lib/query-client.ts [source, 56 lines]
+L3: export function getApiUrl(path: string = ''): string {
+L23: export const queryClient = new QueryClient({
+L37: export async function apiRequest(
+
+FILE services/mobile/tsconfig.json [config, ? lines]

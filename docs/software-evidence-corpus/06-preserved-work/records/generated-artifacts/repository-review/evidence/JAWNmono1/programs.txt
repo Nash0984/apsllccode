@@ -1,0 +1,877 @@
+FILE programs/INDEX.md [documentation, 182 lines]
+L1: # `programs/` — Benefit Program Rules Directory
+L7: ## Subdirectories
+L22: ## `aca/`
+L33: ### `aca/sbm/` — State-Based Marketplace Adapters
+L59: ## `lifeline/`
+L67: ## `liheap/`
+L76: ### `liheap/schema/`
+L84: ## `medicaid/`
+L104: ### `medicaid/chip/`
+L110: ### `medicaid/mco/`
+L118: ## `snap/`
+L129: ### `snap/schema/`
+
+FILE programs/README.md [documentation, 1 lines]
+L1: This document has moved. See [docs/reference/BENEFITS_CALCULATION.md](../../../docs/reference/BENEFITS_CALCULATION.md) for the canonical version.
+
+FILE programs/aca/README.md [documentation, 10 lines]
+L1: # ACA Marketplace — Affordable Care Act Health Insurance
+
+FILE programs/aca/acaMarketplacePlans.service.ts [source, 412 lines]
+L33: export type MetalLevel = 'Bronze' | 'Silver' | 'Gold' | 'Platinum' | 'Catastrophic';
+L35: export interface AcaMarketplacePlan {
+L48: export interface AcaPlansSearchParams {
+L60: export interface AcaPlansSearchResult {
+L73: function jitter(): number {
+L77: function delay(ms: number): Promise<void> {
+L81: async function resolveCountyFips(
+L100: interface CmsMarketplacePlan {
+L111: interface PlanSearchResponse {
+L116: function mapMetalLevel(raw: string | undefined): MetalLevel {
+L125: async function fetchPlansFromApi(
+L330: function buildStubResult(
+L372: export async function searchAcaMarketplacePlans(
+LIMIT L15: *   • Stub-honest pattern when SLCSP_API_URL is not configured
+LIMIT L369: * Stub-honest: when SLCSP_API_URL is not configured, both the SLCSP lookup and
+LIMIT L403: logger.warn(`${LOG_TAG} SLCSP_API_URL not configured — returning stub plan list`, {
+
+FILE programs/aca/acaReferralSweep.service.ts [source, 258 lines]
+L39: function resolveExchangeInfo(stateCode: string): {
+L56: export interface AptcEstimatePayload {
+L65: export interface AptcEstimateResult {
+L88: export async function computeAptcEstimateForReferral(
+L227: export async function computeAptcEstimateForCase(
+LIMIT L110: log.warn('APTC estimate skipped — SLCSP benchmark unavailable', {
+LIMIT L126: 'SLCSP benchmark premium unavailable — configure SLCSP_API_URL or SBM adapter credentials (42 CFR § 155.310(b))',
+
+FILE programs/aca/aptcCalculator.service.ts [source, 148 lines]
+L27: export interface AptcInput {
+L35: export interface AptcResult {
+L75: export function resolveApplicablePct(percentFpl: number): number {
+L94: export function calculateAptc(input: AptcInput, slscpStubMode = false): AptcResult {
+
+FILE programs/aca/sbm/accessHealthCt.adapter.ts [source, 226 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface AHCTPlan {
+L49: interface AHCTPlanSearchResponse {
+L54: class AccessHealthCtAdapter implements SBMAdapter {
+L226: export const accessHealthCtAdapter = new AccessHealthCtAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.accesshealthct.com (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} CT_AHC_API_URL / CT_AHC_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/beWellnm.adapter.ts [source, 224 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface BeWellnmPlan {
+L49: interface BeWellnmPlanSearchResponse {
+L54: class BeWellnmAdapter implements SBMAdapter {
+L224: export const beWellnmAdapter = new BeWellnmAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.bewellnm.com (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} NM_BEWELLNM_API_URL / NM_BEWELLNM_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/connectForHealthColorado.adapter.ts [source, 226 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface C4HCOPlan {
+L49: interface C4HCOPlanSearchResponse {
+L54: class ConnectForHealthColoradoAdapter implements SBMAdapter {
+L226: export const connectForHealthColoradoAdapter = new ConnectForHealthColoradoAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.connectforhealthco.com (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} CO_C4H_API_URL / CO_C4H_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/coverMe.adapter.ts [source, 224 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface CoverMEPlan {
+L49: interface CoverMEPlanSearchResponse {
+L54: class CoverMeAdapter implements SBMAdapter {
+L224: export const coverMeAdapter = new CoverMeAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.coverme.gov (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} ME_COVERME_API_URL / ME_COVERME_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/coveredCalifornia.adapter.ts [source, 226 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface CoveredCAPlan {
+L48: interface CoveredCAPlanSearchResponse {
+L53: class CoveredCaliforniaAdapter implements SBMAdapter {
+L226: export const coveredCaliforniaAdapter = new CoveredCaliforniaAdapter();
+LIMIT L73: endpoint: this.apiUrl || 'https://api.coveredca.com (not configured)',
+LIMIT L101: logger.warn(`${LOG_TAG} COVERED_CA_API_URL / COVERED_CA_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/dcHealthLink.adapter.ts [source, 224 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface DHLPlan {
+L49: interface DHLPlanSearchResponse {
+L54: class DcHealthLinkAdapter implements SBMAdapter {
+L224: export const dcHealthLinkAdapter = new DcHealthLinkAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.dchealthlink.com (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} DC_DHL_API_URL / DC_DHL_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/getCoveredNj.adapter.ts [source, 224 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface GCNJPlan {
+L49: interface GCNJPlanSearchResponse {
+L54: class GetCoveredNjAdapter implements SBMAdapter {
+L224: export const getCoveredNjAdapter = new GetCoveredNjAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.getcoverednj.com (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} NJ_GCN_API_URL / NJ_GCN_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/healthSourceRi.adapter.ts [source, 226 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface HSRIPlan {
+L49: interface HSRIPlanSearchResponse {
+L54: class HealthSourceRiAdapter implements SBMAdapter {
+L226: export const healthSourceRiAdapter = new HealthSourceRiAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.healthsourceri.com (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} RI_HSRI_API_URL / RI_HSRI_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/kynect.adapter.ts [source, 224 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface KynectPlan {
+L49: interface KynectPlanSearchResponse {
+L54: class KynectAdapter implements SBMAdapter {
+L224: export const kynectAdapter = new KynectAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.kynect.ky.gov (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} KY_KYNECT_API_URL / KY_KYNECT_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/marylandHealthConnection.adapter.ts [source, 226 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface MHCPlan {
+L49: interface MHCPlanSearchResponse {
+L54: class MarylandHealthConnectionAdapter implements SBMAdapter {
+L226: export const marylandHealthConnectionAdapter = new MarylandHealthConnectionAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.marylandhealthconnection.gov (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} MD_MHC_API_URL / MD_MHC_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/massHealthConnector.adapter.ts [source, 227 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface MAHCPlan {
+L49: interface MAHCPlanSearchResponse {
+L54: class MassHealthConnectorAdapter implements SBMAdapter {
+L227: export const massHealthConnectorAdapter = new MassHealthConnectorAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.mahealthconnector.org (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} MA_HC_API_URL / MA_HC_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/mnsure.adapter.ts [source, 224 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface MNsurePlan {
+L49: interface MNsurePlanSearchResponse {
+L54: class MNsureAdapter implements SBMAdapter {
+L224: export const mnsureAdapter = new MNsureAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.mnsure.org (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} MN_MNSURE_API_URL / MN_MNSURE_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/nyStateOfHealth.adapter.ts [source, 229 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface NYSOHPlan {
+L49: interface NYSOHPlanSearchResponse {
+L54: class NyStateOfHealthAdapter implements SBMAdapter {
+L229: export const nyStateOfHealthAdapter = new NyStateOfHealthAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.nystateofhealth.ny.gov (not configured)',
+LIMIT L102: logger.warn(`${LOG_TAG} NY_SOH_API_URL / NY_SOH_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/pennie.adapter.ts [source, 224 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface PenniePlan {
+L49: interface PenniePlanSearchResponse {
+L54: class PennieAdapter implements SBMAdapter {
+L224: export const pennieAdapter = new PennieAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.pennie.com (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} PA_PENNIE_API_URL / PA_PENNIE_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/sbmAdapter.interface.ts [source, 44 lines]
+L27: export interface SBMConnectionStatus {
+L35: export interface SBMAdapter {
+
+FILE programs/aca/sbm/sbmRegistry.ts [source, 161 lines]
+L62: export const SBM_STATES = new Set([
+L82: class SBMRegistry {
+L123: export const sbmRegistry = new SBMRegistry();
+
+FILE programs/aca/sbm/vermontHealthConnect.adapter.ts [source, 226 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface VHCPlan {
+L49: interface VHCPlanSearchResponse {
+L54: class VermontHealthConnectAdapter implements SBMAdapter {
+L226: export const vermontHealthConnectAdapter = new VermontHealthConnectAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.healthconnect.vermont.gov (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} VT_VHC_API_URL / VT_VHC_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/washingtonHealthplanfinder.adapter.ts [source, 229 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface WAHPFPlan {
+L49: interface WAHPFPlanSearchResponse {
+L54: class WaHealthplanfinderAdapter implements SBMAdapter {
+L229: export const waHealthplanfinderAdapter = new WaHealthplanfinderAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.wahealthplanfinder.org (not configured)',
+LIMIT L102: logger.warn(`${LOG_TAG} WA_HPF_API_URL / WA_HPF_API_KEY not configured — stub`, {
+
+FILE programs/aca/sbm/yourHealthIdaho.adapter.ts [source, 226 lines]
+L34: function jitter(): number {
+L37: function delay(ms: number): Promise<void> {
+L41: interface YHIPlan {
+L49: interface YHIPlanSearchResponse {
+L54: class YourHealthIdahoAdapter implements SBMAdapter {
+L226: export const yourHealthIdahoAdapter = new YourHealthIdahoAdapter();
+LIMIT L74: endpoint: this.apiUrl || 'https://api.yourhealthidaho.org (not configured)',
+LIMIT L99: logger.warn(`${LOG_TAG} ID_YHI_API_URL / ID_YHI_API_KEY not configured — stub`, {
+
+FILE programs/aca/slscpBenchmark.service.ts [source, 426 lines]
+L38: type CircuitBreakerState,
+L39: type ResilienceConfig,
+L78: export interface SlscpLookupParams {
+L86: export interface NearbyPlan {
+L92: export interface SlscpBenchmarkResult {
+L122: async function resolveCountyFips(
+L141: interface CmsMarketplacePlan {
+L148: interface PlanSearchResponse {
+L153: async function fetchSlscpFromApi(
+L294: export async function lookupSlscpBenchmark(
+L422: export async function flushSlscpCache(): Promise<void> {
+LIMIT L98: * null when the benchmark premium is unavailable (stub mode with no live data).
+LIMIT L104: * null when the benchmark premium is unavailable (stub mode with no live data).
+LIMIT L342: logger.warn(`${LOG_TAG} SLCSP_API_URL not configured — returning stub SLCSP benchmark`, {
+
+FILE programs/lifeline/README.md [documentation, 9 lines]
+L1: # Lifeline — FCC Broadband/Phone Subsidy Program
+
+FILE programs/lifeline/lifelineApplication.service.ts [source, 215 lines]
+L35: function extractStateCode(address: unknown): string | null {
+L42: async function writeNladQueueStub(
+L52: export interface LifelineApplicationPayload {
+L70: export interface LifelineApplicationStatus {
+L80: class LifelineApplicationService {
+L215: export const lifelineApplicationService = new LifelineApplicationService();
+
+FILE programs/liheap/README.md [documentation, 9 lines]
+L1: # LIHEAP — Low Income Home Energy Assistance Program
+
+FILE programs/liheap/energyRulesEngine.service.ts [source, 542 lines]
+L15: type EnergyIncomeLimit,
+L16: type EnergyBenefitTier,
+L17: type EnergySeasonalFactor,
+L31: async function loadEnergyCitationsFromDB(stateCode: string): Promise<string[]> {
+L66: export interface EnergyHouseholdInput {
+L79: export interface EnergyHybridVerificationContext {
+L90: export interface EnergyEligibilityResult {
+L119: class EnergyRulesEngine {
+L542: export const energyRulesEngine = new EnergyRulesEngine();
+
+FILE programs/liheap/etPrograms.service.ts [source, 283 lines]
+L7: type IdRow = { id: string };
+L9: interface EtRecommendationRow {
+L23: export async function listEtPrograms(filters: {
+L57: export async function markStaleProgramsById(ids: string[]): Promise<void> {
+L67: export async function listEtProgramRecommendations(statusFilter?: string) {
+L76: export async function getEtProgramById(id: string) {
+L87: export async function createEtProgram(b: Record<string, unknown>): Promise<string> {
+L114: export async function updateEtProgram(id: string, b: Record<string, unknown>): Promise<void> {
+L143: export async function verifyEtProgram(id: string, userId: string): Promise<string> {
+L156: export async function logNavigatorEnrollment(data: {
+L200: export async function submitEtProgramRecommendation(data: {
+L224: export async function approveEtRecommendation(
+L268: export async function rejectOrDeferEtRecommendation(
+
+FILE programs/liheap/schema/etPrograms.schema.ts [source, 86 lines]
+L8: export const etOpportunityPrograms = pgTable('et_opportunity_programs', {
+L50: export const etProgramRecommendations = pgTable('et_program_recommendations', {
+L78: export const insertEtOpportunityProgramSchema = createInsertSchema(etOpportunityPrograms);
+L79: export const selectEtOpportunityProgramSchema = createSelectSchema(etOpportunityPrograms);
+L80: export const insertEtProgramRecommendationSchema = createInsertSchema(etProgramRecommendations);
+L81: export const selectEtProgramRecommendationSchema = createSelectSchema(etProgramRecommendations);
+L83: export type EtOpportunityProgram = typeof etOpportunityPrograms.$inferSelect;
+L84: export type InsertEtOpportunityProgram = typeof etOpportunityPrograms.$inferInsert;
+L85: export type EtProgramRecommendation = typeof etProgramRecommendations.$inferSelect;
+L86: export type InsertEtProgramRecommendation = typeof etProgramRecommendations.$inferInsert;
+
+FILE programs/medicaid/NonSNAPEligibilityModel.ts [source, 180 lines]
+L1: export interface NonSNAPHouseholdFacts {
+L30: export interface NonSNAPRule {
+L38: export interface RuleEvaluationResult {
+L44: export interface PolicyCitationEntry {
+L51: export interface NonSNAPDetermination {
+L84: export function evaluateRules(
+L112: export interface NonSNAPDeterminationOptions {
+L119: export function buildNonSNAPDetermination(
+
+FILE programs/medicaid/README.md [documentation, 10 lines]
+L1: # Medicaid
+
+FILE programs/medicaid/calculateMagi.ts [source, 313 lines]
+L28: export const MAGI_CITATION =
+L56: export const FREQUENCY_MULTIPLIERS: Record<IncomeFrequency, number> = {
+L74: export interface MAGIIncomeComponents {
+L109: export interface MAGIAuditTrail {
+L147: export interface MAGIResult {
+L205: export function getAnnualFPLCents(householdSize: number, stateCode: string = 'US'): number {
+L226: export function calculateMagi(
+
+FILE programs/medicaid/chip/chipPlanChoice.service.ts [source, 249 lines]
+L31: export interface ChipPlanCoveredServices {
+L46: export interface ChipPlan {
+L66: export interface ChipPlanChoiceResult {
+L94: function buildStubChipPlans(stateCode: string): ChipPlan[] {
+L137: async function fetchChipPlansFromApi(
+L173: export async function getChipPlanChoices(
+LIMIT L15: * Stub-honest: when CHIP_MCO_API_URL is not configured, returns representative
+LIMIT L182: logger.warn(`${LOG_TAG} CHIP_MCO_API_URL not configured — returning stub CHIP plan data`, {
+
+FILE programs/medicaid/databaseDrivenLimits.service.ts [source, 651 lines]
+L94: export interface FPLResult {
+L102: export interface SNAPIncomeLimitResult {
+L110: export interface MedicaidIncomeLimitResult {
+L118: export interface SMIThresholdResult {
+L127: class DatabaseDrivenLimitsService {
+L651: export const databaseDrivenLimitsService = new DatabaseDrivenLimitsService();
+
+FILE programs/medicaid/fosterCareChipTrigger.service.ts [source, 225 lines]
+L38: export const FOSTER_CONNECTIONS_CITATION =
+L42: export interface FosterCareChipResult {
+L63: export async function triggerFosterCareChip(
+L176: title: 'CHIP Auto-Trigger Failed — Manual Action Required',
+
+FILE programs/medicaid/immigrationEligibility.service.ts [source, 626 lines]
+L28: export interface ImmigrationStatus {
+L41: export interface CHIPRAOptions {
+L50: export interface ImmigrationEligibilityResult {
+L68: export interface ImmigrationNotice {
+L79: class ImmigrationEligibilityService {
+L626: export const immigrationEligibilityService = new ImmigrationEligibilityService();
+
+FILE programs/medicaid/magiHouseholdParser.service.ts [source, 276 lines]
+L27: export interface MAGIHouseholdMember {
+L73: export interface MAGIHouseholdComposition {
+L100: export interface MAGIHouseholdParseResult {
+L125: function unbornCountForMember(member: MAGIHouseholdMember): number {
+L140: export function parseMagiHousehold(
+
+FILE programs/medicaid/managedCareEncounterIngestion.service.ts [source, 336 lines]
+L26: type CircuitBreakerState,
+L71: export interface IngestionOptions {
+L78: export interface IngestionResult {
+L91: async function routeToTmsis(
+L149: async function emitAuditEntry(
+L173: export async function ingestMcoEncounterFile(
+LIMIT L7: * TMSIS_API_URL is not configured — 42 CFR § 438.818(d) compliance note.
+LIMIT L99: '[MCO] TMSIS_API_URL not configured — T-MSIS routing deferred (pending_tmsis). ' +
+
+FILE programs/medicaid/managedCareEncounterParser.service.ts [source, 388 lines]
+L27: export interface EncounterEnvelope {
+L37: export interface EncounterRecord {
+L60: export interface ParseResult {
+L70: interface X12Segment {
+L77: function dollarsToCents(raw: string | undefined): number {
+L86: function parseServiceDate(raw: string | undefined): string {
+L96: function transactionTypeFromGs08(gs08: string): '837P' | '837I' | 'unknown' {
+L105: function collectSegments(buffer: Buffer): Promise<X12Segment[]> {
+L123: export async function parseMcoEncounterFile(buffer: Buffer): Promise<ParseResult> {
+
+FILE programs/medicaid/managedCareEncounterValidation.service.ts [source, 217 lines]
+L29: export const HipaaRejectCode = {
+L39: export type HipaaRejectCodeValue = (typeof HipaaRejectCode)[keyof typeof HipaaRejectCode];
+L41: export interface ValidationResult {
+L50: function validateHipaaSegments(record: EncounterRecord): ValidationResult {
+L99: interface EnrollmentRow {
+L107: async function validateEligibility(
+L191: export async function validateEncounterRecord(
+L212: export async function validateEncounterBatch(
+
+FILE programs/medicaid/mco/mcoPlanComparison.service.ts [source, 262 lines]
+L36: export interface McoPlanCostSharing {
+L44: export interface McoPlanNetworkSummary {
+L52: export interface McoPlan {
+L72: export interface McoPlanComparisonResult {
+L84: function buildStubPlans(stateCode: string): McoPlan[] {
+L161: async function fetchMcoPlansFromApi(
+L196: export async function getMcoPlanComparison(
+LIMIT L20: * Stub-honest pattern: when MCO_DIRECTORY_API_URL is not configured, returns
+LIMIT L204: logger.warn(`${LOG_TAG} MCO_DIRECTORY_API_URL not configured — returning stub plan data`, {
+
+FILE programs/medicaid/medicaidEnterpriseSystemCertification.service.ts [source, 656 lines]
+L8: export const VALID_CHECKLIST_CATEGORIES = [
+L49: interface APDDocument {
+L70: interface RFPChecklistItem {
+L83: interface TMSISStatus {
+L100: interface SMCModule {
+L118: interface CertificationSummary {
+L152: class MESCertificationService {
+L656: export const mesCertificationService = new MESCertificationService();
+
+FILE programs/medicaid/medicaidExParteIndividualSweep.service.ts [source, 745 lines]
+L64: export type MemberRenewalOutcome = 'auto_renewed' | 'manual_review_required' | 'ineligible';
+L66: export interface MemberSweepResult {
+L77: export interface CaseSweepResult {
+L87: export interface IndividualExParteSweepResult {
+L110: function daysFromNow(n: number): string {
+L116: function todayStr(): string {
+L120: function getMemberAge(dateOfBirth: string | null | undefined): number | null {
+L136: function getApplicableFplPct(
+L150: async function processMember(
+L230: path: 'fdsh_failure_manual_review',
+L440: export async function runMedicaidIndividualExParteSweep(
+L655: export interface MemberRenewalStatus {
+L669: export async function getMemberRenewalStatuses(caseId: number): Promise<MemberRenewalStatus[]> {
+LIMIT L34: * regardless of income — auto-renewing on unverified synthetic data is prohibited per
+LIMIT L322: // manual_review_required — auto-renewing on unverified synthetic data is prohibited
+
+FILE programs/medicaid/medicaidRulesEngine.service.ts [source, 1100 lines]
+L11: type WaiverEligibilityResult,
+L44: export interface MedicaidEligibilityInput {
+L124: export interface MedicaidHybridVerificationContext {
+L135: export interface MedicaidEligibilityResult {
+L190: interface IncomeLimitData {
+L199: class MedicaidRulesEngine {
+L1100: export const medicaidRulesEngine = new MedicaidRulesEngine();
+LIMIT L201: * Load income limit from database — fail-closed if DB unavailable.
+LIMIT L252: `DATABASE_UNAVAILABLE: Medicaid income limit DB query failed for category=${categoryCode} ` +
+LIMIT L261: * Build a fail-closed income limit error when database is unavailable.
+LIMIT L273: * Load asset limit from database — fail-closed if DB unavailable.
+
+FILE programs/medicaid/medicaidWorkHours.service.ts [source, 339 lines]
+L27: export interface RecordMedicaidWorkHoursParams {
+L39: export interface MedicaidWorkHoursFactsForZ3 {
+L49: function currentYearMonth(): string {
+L56: class MedicaidWorkHoursService {
+L339: export const medicaidWorkHoursService = new MedicaidWorkHoursService();
+
+FILE programs/snap/README.md [documentation, 9 lines]
+L1: # SNAP — Supplemental Nutrition Assistance Program
+
+FILE programs/snap/SNAPCalculationModel.ts [source, 433 lines]
+L1: export interface SNAPHouseholdInput {
+L37: export interface SNAPDeductionConfig {
+L44: export interface CategoricalRule {
+L52: export interface SNAPConfig {
+L63: export interface DeductionBreakdown {
+L72: export interface PolicyCitationEntry {
+L79: export interface SNAPDetermination {
+L108: export function applyDeductions(
+L166: export interface CategoricalEligibilityResult {
+L173: export function evaluateCategoricalEligibility(
+L192: export function evaluateGrossIncomeTest(
+L210: export function evaluateNetIncomeTest(
+L220: export function evaluateAssetTest(
+L241: export function calculateMonthlyBenefit(
+L257: export function determineSNAPEligibility(
+L342: description: 'Gross and net income limits at 130%/100% FPL',
+L348: description: 'Standard, earned income, shelter, dependent care, medical deductions',
+L354: description: 'Monthly allotment = max allotment minus 30% net income',
+
+FILE programs/snap/abawdVerification.service.ts [source, 504 lines]
+L24: export const ABAWD_MIN_HOURS_PER_QUARTER = 240;
+L26: export class AbawdComplianceError extends Error {
+L55: export async function listAbawdVerifications() {
+L59: export async function createAbawdVerification(data: typeof eeSyntheticAbawd.$inferInsert) {
+L64: export type AbawdVerificationUpdate = {
+L75: export async function updateAbawdVerification(id: number, updates: AbawdVerificationUpdate) {
+L129: export interface SwicaWageCrossmatchResult {
+L159: export interface SwicaZ3WageAssertion {
+L187: export interface SwicaCrossmatchParams {
+L201: export function buildDefaultQuarterRange(referenceDate: Date = new Date()): QuarterRange {
+L243: function buildSwicaZ3Assertions(
+L294: async function persistSwicaCrossmatchAudit(
+L382: export async function performSwicaWageCrossmatch(
+LIMIT L5: import { eeSyntheticAbawd } from '../../shared/schema';
+LIMIT L56: return db.select().from(eeSyntheticAbawd).orderBy(desc(eeSyntheticAbawd.id)).limit(500);
+LIMIT L59: export async function createAbawdVerification(data: typeof eeSyntheticAbawd.$inferInsert) {
+LIMIT L60: const [inserted] = await db.insert(eeSyntheticAbawd).values(data).returning();
+
+FILE programs/snap/schema/benefits.schema.ts [source, 202 lines]
+L18: export const benefitPrograms = pgTable(
+L49: export const incomeLimits = pgTable(
+L75: export const federalPovertyLevels = pgTable(
+L102: export const snapAssetLimits = pgTable(
+L130: export const ssiProgramLimits = pgTable(
+L159: export const incomeRecords = pgTable(
+L186: export type BenefitProgram = typeof benefitPrograms.$inferSelect;
+L187: export type InsertBenefitProgram = typeof benefitPrograms.$inferInsert;
+L189: export type IncomeLimit = typeof incomeLimits.$inferSelect;
+L190: export type InsertIncomeLimit = typeof incomeLimits.$inferInsert;
+L192: export type FederalPovertyLevel = typeof federalPovertyLevels.$inferSelect;
+L193: export type InsertFederalPovertyLevel = typeof federalPovertyLevels.$inferInsert;
+L195: export type SnapAssetLimit = typeof snapAssetLimits.$inferSelect;
+L196: export type InsertSnapAssetLimit = typeof snapAssetLimits.$inferInsert;
+L198: export type SSIProgramLimit = typeof ssiProgramLimits.$inferSelect;
+L199: export type InsertSSIProgramLimit = typeof ssiProgramLimits.$inferInsert;
+L201: export type IncomeRecord = typeof incomeRecords.$inferSelect;
+L202: export type InsertIncomeRecord = typeof incomeRecords.$inferInsert;
+
+FILE programs/snap/schema/programRules.schema.ts [source, 1444 lines]
+L21: export const tanfIncomeLimits = pgTable(
+L57: export const tanfAssetLimits = pgTable('tanf_asset_limits', {
+L83: export const tanfWorkRequirements = pgTable('tanf_work_requirements', {
+L109: export const tanfTimeLimits = pgTable('tanf_time_limits', {
+L134: export const energyIncomeLimits = pgTable(
+L163: export const energyBenefitTiers = pgTable('energy_benefit_tiers', {
+L186: export const energySeasonalFactors = pgTable('energy_seasonal_factors', {
+L224: export const povertyLevels = pgTable(
+L253: export const snapIncomeLimits = pgTable(
+L293: export const snapDeductions = pgTable(
+L331: export const snapAllotments = pgTable(
+L364: export const categoricalEligibilityRules = pgTable(
+L396: export const eligibilityCalculations = pgTable('eligibility_calculations', {
+L424: export type SnapIncomeLimit = typeof snapIncomeLimits.$inferSelect;
+L426: export type InsertSnapIncomeLimit = typeof snapIncomeLimits.$inferInsert;
+L428: export type SnapDeduction = typeof snapDeductions.$inferSelect;
+L430: export type InsertSnapDeduction = typeof snapDeductions.$inferInsert;
+L432: export type SnapAllotment = typeof snapAllotments.$inferSelect;
+L434: export type InsertSnapAllotment = typeof snapAllotments.$inferInsert;
+L436: export type CategoricalEligibilityRule = typeof categoricalEligibilityRules.$inferSelect;
+L438: export type InsertCategoricalEligibilityRule = typeof categoricalEligibilityRules.$inferInsert;
+L440: export type EligibilityCalculation = typeof eligibilityCalculations.$inferSelect;
+L442: export type InsertEligibilityCalculation = typeof eligibilityCalculations.$inferInsert;
+L444: export const riskAssessments = pgTable(
+L461: export type RiskAssessment = typeof riskAssessments.$inferSelect;
+L462: export type InsertRiskAssessment = typeof riskAssessments.$inferInsert;
+L464: export const medicaidIncomeLimits = pgTable(
+L499: export const medicaidCategories = pgTable('medicaid_categories', {
+L519: export const medicaidMAGIRules = pgTable('medicaid_magi_rules', {
+L542: export const medicaidNonMAGIRules = pgTable('medicaid_non_magi_rules', {
+L566: export type TanfIncomeLimit = typeof tanfIncomeLimits.$inferSelect;
+L568: export type InsertTanfIncomeLimit = typeof tanfIncomeLimits.$inferInsert;
+L570: export type TanfAssetLimit = typeof tanfAssetLimits.$inferSelect;
+L572: export type InsertTanfAssetLimit = typeof tanfAssetLimits.$inferInsert;
+L574: export type TanfWorkRequirement = typeof tanfWorkRequirements.$inferSelect;
+
+FILE programs/snap/snapAdapterConformance.service.ts [source, 324 lines]
+L6: export interface SnapTestResult {
+L22: export interface TestSuiteResult {
+L58: class SnapAdapterConformanceService {
+L324: export const snapAdapterConformanceService = new SnapAdapterConformanceService();
+
+FILE programs/snap/snapBenefitConfig.service.ts [source, 1247 lines]
+L28: function configError(param: string): Error {
+L43: interface CacheEntry<T> {
+L48: function cacheGet<T>(cache: Map<string, CacheEntry<T>>, key: string): T | undefined {
+L59: function cacheSet<T>(cache: Map<string, CacheEntry<T>>, key: string, value: T): void {
+L87: export async function getSnapMaxAllotment(householdSize: number): Promise<number> {
+L149: export async function getSnapShelterCap(): Promise<number> {
+L195: export async function getSnapEarnedIncomeRate(): Promise<number> {
+L241: export async function getSnapAdditionalPersonAllotment(): Promise<number> {
+L283: export async function getSnapMedicalThreshold(): Promise<number> {
+L328: export async function getSnapMinimumBenefit(): Promise<number> {
+L373: export async function getSnapStandardDeductions(): Promise<
+L464: export async function getSUAAmountCents(stateCode: string): Promise<number> {
+L513: export async function getSnapGrossIncomeLimit(): Promise<number> {
+L562: export async function getSnapNetIncomeLimit(): Promise<number> {
+L611: export async function getSnapAssetLimitStandard(): Promise<number> {
+L660: export async function getSnapAssetLimitElderlyDisabled(): Promise<number> {
+L709: export async function getSnapMaxAllotmentsAll(): Promise<number[]> {
+L758: export async function getMedicaidExpansionFPLPercent(): Promise<number> {
+L813: export async function getTanfFPLIncomePercent(): Promise<number> {
+L861: export async function getSSIIncomeMultiplier(): Promise<number> {
+L910: async function fetchSSILimitsFromDB(): Promise<FiscalYearConfig['ssi']> {
+L970: async function fetchTanfMaxBenefitsFromDB(): Promise<Record<number, number>> {
+L1018: async function getFPLBaseAmountsFromDB(): Promise<{
+L1067: async function checkBenefitParamStaleness(): Promise<void> {
+L1106: export async function fetchBenefitParams(stateCode: string = 'US'): Promise<FiscalYearConfig> {
+L1189: export function clearSnapBenefitConfigCache(): void {
+L1212: export async function getSnapBenefitConfig() {
+LIMIT L128: logger.warn('snap_allotments DB unavailable — using FY2025 emergency fallback', {
+LIMIT L180: logger.warn('snap_deductions shelter DB unavailable — using FY2025 emergency fallback', {
+LIMIT L225: logger.warn('snap_deductions earned_income DB unavailable — using FY2025 emergency fallback', {
+LIMIT L268: 'snap_deductions additional_person_allotment DB unavailable — using FY2025 fallback',
+
+FILE programs/ssi/README.md [documentation, 9 lines]
+L1: # SSI — Supplemental Security Income
+
+FILE programs/ssi/ssiRulesEngine.service.ts [source, 506 lines]
+L50: export interface SSIHouseholdInput {
+L73: export interface SSIHybridVerificationContext {
+L84: export interface SSIEligibilityResult {
+L124: interface SSILimitsConfig {
+L145: class SSIRulesEngine {
+L506: export const ssiRulesEngine = new SSIRulesEngine();
+LIMIT L4: * have been converted to fail-closed DB-driven config. System throws DATABASE_CONFIG_ERROR /
+LIMIT L5: * DATABASE_UNAVAILABLE on DB failure — no silent stale-policy computation.
+LIMIT L215: `DATABASE_UNAVAILABLE: SSI limits DB query failed for state=${stateCode} — manualReviewRequired. ` +
+
+FILE programs/tanf/README.md [documentation, 9 lines]
+L1: # TANF — Temporary Assistance for Needy Families
+
+FILE programs/tanf/tanfRulesEngine.service.ts [source, 664 lines]
+L15: type TanfIncomeLimit,
+L16: type TanfAssetLimit,
+L17: type TanfWorkRequirement,
+L18: type TanfTimeLimit,
+L33: async function loadTanfCitationsFromDB(stateCode: string): Promise<string[]> {
+L67: export interface TANFHouseholdInput {
+L88: export interface TANFHybridVerificationContext {
+L99: export interface TANFEligibilityResult {
+L145: class TANFRulesEngine {
+L664: export const tanfRulesEngine = new TANFRulesEngine();
+
+FILE programs/vita/README.md [documentation, 10 lines]
+L1: # VITA — Volunteer Income Tax Assistance
+
+FILE programs/vita/eFileQueue.service.ts [source, 2334 lines]
+L47: interface DbQueryResult<T = Record<string, unknown>> {
+L51: interface VitaCertificationRow {
+L57: interface VitaSiteRow {
+L62: interface FederalReturnVitaFields {
+L75: interface Form1040FormData {
+L135: interface Form502FormData {
+L174: interface ValidationResult {
+L179: interface SubmissionResult {
+L188: interface StatusUpdateData {
+L195: export class EFileQueueService {
+L2334: export const eFileQueueService = new EFileQueueService();
+LIMIT L162: * - Integration points for IRS/Maryland APIs (placeholder)
+LIMIT L269: // 2. IRS VITA PWS Requirement: Enforce tenant_id presence for e-file (fail-closed)
+LIMIT L380: // FAIL-CLOSED: block e-file until the full ceremony is recorded in vita_ero_attestations.
+LIMIT L436: // FAIL-CLOSED: if both preparer AND reviewer are known and they are the same user,
+
+FILE programs/vita/form1040Generator.service.ts [source, 635 lines]
+L20: export interface Form1040PersonalInfo {
+L56: export interface Form1040Options {
+L64: export class Form1040Generator {
+
+FILE programs/vita/form1040PdfBuilder.ts [source, 249 lines]
+L6: export interface BuildForm1040PdfOptions {
+L12: interface Form1040FormData {
+L76: function asNumber(v: unknown, fallback = 0): number {
+L80: function mapDependents(
+L94: function mapW2Income(income: Form1040FormData['income']): TaxHouseholdInput['w2Income'] {
+L116: function mapIraDistributions(raw: unknown): { total: number; taxable: number } | undefined {
+L127: function mapSelfEmploymentIncome(raw: unknown): { gross: number; expenses: number } | undefined {
+L138: export async function buildForm1040Pdf(
+
+FILE programs/vita/form1040XmlGenerator.service.ts [source, 781 lines]
+L37: export interface Form8879AuthorizationRecord {
+L44: export interface Form1040XmlOptions {
+L57: export interface Form1040XmlHeader extends Record<string, unknown> {
+L103: export interface Form1040XmlData extends Record<string, unknown> {
+L173: export class Form1040XmlGenerator {
+LIMIT L579: // Direct deposit information (placeholder - would be collected separately)
+
+FILE programs/vita/form502Generator.service.ts [source, 791 lines]
+L29: export interface Form502PersonalInfo {
+L61: export interface MarylandSpecificInput {
+L79: export interface Form502Options {
+L87: export interface MarylandTaxResult {
+L150: export class Form502Generator {
+
+FILE programs/vita/form502XmlGenerator.service.ts [source, 673 lines]
+L15: export const MD_IFILE_XSD_FILENAME = 'md-ifile-502.xsd';
+L16: export const MD_IFILE_XSD_PATH = `server/domain/externalIntegration/schema/xsd/${MD_IFILE_XSD_FILENAME}`;
+L54: export interface Form502XmlOptions {
+L63: export interface Form502XmlHeader extends Record<string, unknown> {
+L110: export interface Form502XmlData extends Record<string, unknown> {
+L160: export class Form502XmlGenerator {
+
+FILE programs/vita/form8879.service.ts [source, 456 lines]
+L41: export const IRS_FORM_8879_TAXPAYER_CONSENT =
+L66: export interface Form8879Status {
+L78: export interface CreateTaxpayerSignatureResult {
+L86: export interface EroAttestInput {
+L95: export interface EroAttestResult {
+L101: class Form8879Service {
+L456: export const form8879Service = new Form8879Service();
+
+FILE programs/vita/formPA40Generator.service.ts [source, 845 lines]
+L38: export const PA_TAX_RATE = 0.0307;
+L41: export const PHILLY_WAGE_TAX_RESIDENT_RATE = 0.0374;
+L42: export const PHILLY_WAGE_TAX_NONRESIDENT_RATE = 0.0343;
+L61: export interface FormPA40PersonalInfo {
+L89: export interface PennsylvaniaSpecificInput {
+L133: export interface FormPA40Options {
+L142: export interface PAIncomeBreakdown {
+L154: export interface PACredits {
+L161: export interface PhillyWageTaxResult {
+L170: export interface PATaxResult {
+L184: export class FormPA40Generator {
+
+FILE programs/vita/formPA40XmlGenerator.service.ts [source, 493 lines]
+L15: export const PA_EFILE_XSD_FILENAME = 'pa-efile-pa40.xsd';
+L16: export const PA_EFILE_XSD_PATH = `server/domain/externalIntegration/schema/xsd/${PA_EFILE_XSD_FILENAME}`;
+L54: export interface FormPA40XmlOptions {
+L63: export interface FormPA40XmlHeader extends Record<string, unknown> {
+L108: export interface FormPA40XmlData extends Record<string, unknown> {
+L155: export class FormPA40XmlGenerator {
+
+FILE programs/vita/mefConstants.ts [source, 18 lines]
+L12: export const MEF_SCHEMA_VERSION = '2024v1.0';
+L14: export const MEF_SCHEMA_YEAR = MEF_SCHEMA_VERSION.split('v')[0];
+L16: export const MEF_XSD_FILENAME = `efile-return-${MEF_SCHEMA_YEAR}.xsd`;
+L18: export const MEF_XSD_PATH = `server/domain/externalIntegration/schema/xsd/${MEF_XSD_FILENAME}`;
+
+FILE programs/vita/modernizedEFileResiliency.state.ts [source, 97 lines]
+L29: export function computeRetryAfterMs(consecutiveFailures: number): number {
+L37: export interface MefStatus {
+L57: export function getMefStatus(): Readonly<MefStatus> {
+L67: export function recordHeartbeatResult(success: boolean, queuedCount = 0): void {
+L95: export function resetMefStatus(): void {
+
+FILE programs/vita/modernizedEFileSessionPool.service.ts [source, 593 lines]
+L48: interface CircuitBreakerState {
+L54: interface MefLoginResult {
+L59: function redactEfin(efin: string): string {
+L64: class MefSessionPoolService {
+L593: export const mefSessionPoolService = new MefSessionPoolService();
+LIMIT L455: '[MEFSessionPool] GAP-TAX-005: IRS MeF credentials not configured in production — ' +
+
+FILE programs/vita/modernizedEFileTransmission.service.ts [source, 502 lines]
+L52: export const _mefResiliencePolicy = createResiliencePolicy(_mefConfig, {
+L56: function isRetryableMefError(err: unknown): boolean {
+L78: export const MEF_IRS_KNOWN_ERROR_CODES: Readonly<
+L103: export type MefAckStatus = 'A' | 'R' | 'P';
+L105: export interface MefTransmissionResult {
+L115: export interface MefAcknowledgementPollResult {
+L123: export class MefNotConfiguredError extends Error {
+L138: export class MefCredentialExpiredError extends Error {
+L152: function redactEfin(efin: string): string {
+L157: class MefTransmissionService {
+L502: export const mefTransmissionService = new MefTransmissionService();
+LIMIT L98: irsDescription: 'Service temporarily unavailable',
+LIMIT L126: super(`[MefTransmissionService] IRS MeF not configured. Missing: ${missingVars.join(', ')}`);
+LIMIT L175: // credentials are present but expired, and also enables clean mocking in integration tests
+LIMIT L176: // (a mock returning 'expired' will throw before EFIN/ETIN validation runs).
+
+FILE programs/vita/phillyWageTaxSubmission.service.ts [source, 475 lines]
+L77: export const PHILLY_DOR_API_URL = 'https://revenue.phila.gov/api/v1/wage-tax';
+L78: export const PHILLY_DOR_ARET_FORM_CODE = 'ARET';
+L84: export const PHILLY_WAGE_TAX_INDIVIDUAL_DUE_MONTH = 4;
+L85: export const PHILLY_WAGE_TAX_INDIVIDUAL_DUE_DAY = 15;
+L86: export const PHILLY_WAGE_TAX_EMPLOYER_DUE_MONTH = 2;
+L87: export const PHILLY_WAGE_TAX_EMPLOYER_DUE_DAY = 28;
+L89: export interface PhillyWageTaxSubmissionInput {
+L103: export interface PhillyWageTaxXmlDocument {
+L117: export interface PhillyWageTaxSubmissionResult {
+L130: function buildDueDate(taxYear: number): string {
+L137: function formatAmount(amount: number): string {
+L144: function formatSSNForXml(ssn: string): string {
+L148: export class PhillyWageTaxSubmissionService {
+L475: export const phillyWageTaxSubmissionService = new PhillyWageTaxSubmissionService();
+LIMIT L322: '[PhillyWageTaxSubmission] PHILA_REVENUE_API_KEY not configured — returning stub (queued locally)',
+
+FILE programs/vita/tax.repository.ts [source, 389 lines]
+L6: type FederalTaxReturn,
+L7: type InsertFederalTaxReturn,
+L8: type MarylandTaxReturn,
+L9: type InsertMarylandTaxReturn,
+L10: type CountyTaxRate,
+L11: type InsertCountyTaxRate,
+L19: export async function getFederalTaxReturn(id: string): Promise<FederalTaxReturn | null> {
+L28: export async function getFederalTaxReturns(filters?: {
+L42: export async function updateFederalTaxReturn(
+L58: export async function getMarylandTaxReturn(id: string): Promise<MarylandTaxReturn | null> {
+L67: export async function getMarylandTaxReturnByFederalId(
+L78: export async function updateMarylandTaxReturn(
+L94: export async function getCountyTaxRates(
+L109: export async function getCountyTaxRateByName(
+L128: export async function createCountyTaxRate(data: InsertCountyTaxRate): Promise<CountyTaxRate> {
+L133: export async function updateCountyTaxRate(
+L145: export async function upsertCountyTaxRates(rates: InsertCountyTaxRate[]): Promise<CountyTaxRate[]> {
+L160: export async function seedDefaultLocalTaxRates(
+
+FILE programs/vita/taxCalculation.service.ts [source, 20 lines]
+
+
+FILE programs/vita/taxCreditCalculator.service.ts [source, 646 lines]
+L30: type CreditResult = {
+L39: class TaxCreditCalculatorService {
+L646: export const taxCreditCalculatorService = new TaxCreditCalculatorService();
+LIMIT L125: `DATABASE_UNAVAILABLE: Credit screener params lookup failed — manualReviewRequired. ` +
+LIMIT L300: `DATABASE_UNAVAILABLE: EITC credit config lookup failed — manualReviewRequired. ` +
+LIMIT L441: `DATABASE_UNAVAILABLE: CTC credit config lookup failed — manualReviewRequired. ` +
+LIMIT L570: `DATABASE_UNAVAILABLE: AOC credit config lookup failed — manualReviewRequired. ` +
+
+FILE programs/vita/taxCrossEnrollmentCalculator.ts [source, 291 lines]
+L25: export interface CrossEnrollmentInput {
+L35: export type ConfidenceLabel = 'likely' | 'borderline' | 'unlikely';
+L37: export interface CrossEnrollmentOpportunity {
+L47: export interface CrossEnrollmentResult {
+L56: export interface CliffPoint {
+L73: export function calculateCrossEnrollment(
+L262: export function generateCliffData(
+
+FILE programs/vita/taxFormTypes.ts [source, 103 lines]
+L12: export interface TaxHouseholdInput {
+L74: export interface TaxCalculationResult {
+
+FILE programs/vita/taxReturn.service.ts [source, 1082 lines]
+L19: type EncryptedBlob = { ciphertext: string; iv: string; authTag: string; keyVersion: number };
+L28: function encryptFederalReturnSsn(
+L41: function decryptSsnBlob(blob: unknown): string | null {
+L54: function ssnLast4FromBlob(blob: unknown): string | null {
+L59: class TaxReturnService {
+L1082: export const taxReturnService = new TaxReturnService();
+LIMIT L490: // When no DOB is supplied by the caller, fall back to a sentinel placeholder so the
+
+FILE programs/vita/taxXmlTypes.ts [source, 12 lines]
+L9: export interface ValidationError {
+
+FILE programs/vita/taxYearConfig.service.ts [source, 725 lines]
+L24: export interface FederalTaxBracket {
+L29: export interface StandardDeductions {
+L37: export interface ChildTaxCreditConfig {
+L53: export interface EITCConfig {
+L68: export interface MarylandTaxBracket {
+L73: export interface TaxYearConfig {
+L618: export const TAX_YEAR_CONFIGS: Record<number, TaxYearConfig> = {
+L714: export function getTaxYearConfig(year: number): TaxYearConfig {
+L721: export function getSupportedTaxYears(): number[] {
+
+FILE programs/vita/vitaCertGate.service.ts [source, 331 lines]
+L44: export type VitaCertTier =
+L63: export interface CertCheckResult {
+L71: interface CertRow {
+L83: export async function checkPreparerCert(
+L178: export async function getCertExpiryReport(
+L240: export async function getPreparerCertStatus(
+L300: *   router.post('/intake', requireVitaCert('basic'), asyncHandler(handler));
+L301: *   router.post('/qr-assign', requireVitaCert('advanced'), asyncHandler(handler));
+L303: export function requireVitaCert(minTier: VitaCertTier) {
+LIMIT L17: * Fail-closed on DB errors (returns blocked, not allowed).
+LIMIT L81: * Fail-closed: any DB error returns { allowed: false }.
+
+FILE programs/vita/vitaSites.service.ts [source, 31 lines]
+L5: export async function getVitaSitesByContext() {
+
+FILE programs/vita/vitaTaxRulesEngine.service.ts [source, 1703 lines]
+L19: type TaxCreditFactsInput,
+L66: export interface VITATaxInput {
+L91: export interface VITATaxResult {
+L149: class VITATaxRulesEngine {
+L1670: export interface TaxCreditsInput {
+L1688: export interface TaxCreditsResult {
+L1703: export const vitaTaxRulesEngine = new VITATaxRulesEngine();
+LIMIT L537: `DATABASE_UNAVAILABLE: State tax credit DB query failed for jurisdiction=${jurisdictionCode} credit=${creditCode} taxYear=${taxYear} — manualReviewRequired. ` +
+LIMIT L586: `DATABASE_UNAVAILABLE: Standard deduction DB lookup failed — manualReviewRequired. (26 CFR 1.63-1). Cause: ${error instanceof Error ? error.message : String(error)}`,
+LIMIT L636: `DATABASE_UNAVAILABLE: Federal tax brackets DB lookup failed — manualReviewRequired. (26 CFR 1.1-1). Cause: ${error instanceof Error ? error.message : String(error)}`,
+LIMIT L744: `DATABASE_UNAVAILABLE: EITC config DB lookup failed — manualReviewRequired. (26 CFR 1.32-2). ` +
+
+FILE programs/vita/x12Transaction.service.ts [source, 955 lines]
+L11: export class IntegrationNotConfiguredError extends Error {
+L20: export interface X12Address {
+L28: export interface EnrollmentMember {
+L50: export interface EnrollmentRecord {
+L61: export interface X12TransactionSet {
+L70: export interface X12ParseResult {
+L77: export interface EligibilityInquiry {
+L90: export interface EligibilityBenefit {
+L107: export interface EligibilityResponse {
+L123: export interface EligibilityTransactionSet {
+L131: function padRight(val: string, len: number, char = ' '): string {
+L135: function padLeft(val: string | number, len: number, char = '0'): string {
+L139: function formatDate(date: Date): string {
+L146: function formatTime(date: Date): string {
+L152: function requireX12Config(): { senderId: string; receiverId: string } {
+L164: function randomControlNumber(digits: number = 9): string {
+L170: class X12TransactionService {
+L955: export const x12TransactionService = new X12TransactionService();
+LIMIT L14: super(`${integration} integration not configured. Missing env vars: ${missingVars.join(', ')}`);

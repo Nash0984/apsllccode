@@ -1,0 +1,11 @@
+FILE replit.md [documentation, 253 lines]
+L1: # Engineering Standards
+L3: ## Correction-first engineering
+L11: ## Software-owner direction
+L30: ## Hosting and database boundary
+L51: ## Requirements and design
+L170: ## Product architecture naming
+L195: ## Correctness, security, and reliability
+L214: ## Testing and verification
+L233: ## Maintainability and operations
+L246: ## Change discipline

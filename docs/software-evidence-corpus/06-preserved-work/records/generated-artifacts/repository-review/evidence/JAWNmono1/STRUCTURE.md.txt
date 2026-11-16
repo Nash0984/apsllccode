@@ -1,0 +1,13 @@
+FILE STRUCTURE.md [documentation, 296 lines]
+L1: # JAWN Repository Structure
+L7: ## Top-Level Directories
+L9: ### Source Code (canonical)
+L33: ### Tooling, Data & Build Artifacts (also at root)
+L55: ## engine/ — Neuro-Symbolic Core
+L75: ## programs/ — Per-Program Benefit Rules
+L91: ## cases/ — Case Lifecycle
+L103: ## documents/ — Document Intelligence
+L116: ## quality-control/ — QC Pipeline
+L133: ## compliance/ — Audit & Regulatory
+L157: ## integrations/ — External Adapters
+L166: ## communications/ — Outbound Messaging

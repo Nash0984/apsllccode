@@ -1,0 +1,330 @@
+FILE artifacts/jawn-benefits-mobile/.env.example [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-benefits-mobile/.gitignore [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-benefits-mobile/.replit-artifact/artifact.toml [config, 23 lines]
+L1: kind = "mobile"
+L2: previewPath = "/jawn-benefits-mobile/"
+L3: title = "jawn_mobile"
+L4: description = "The mobile JAWN Benefits experience for applicants and staff to securely manage cases, notifications, documents, and benefit information on the go."
+L5: version = "1.0.0"
+L6: id = "artifacts/jawn-mobile"
+L7: 
+L8: [[services]]
+L9: name = "expo"
+L10: ensurePreviewReachable = "/status"
+L11: paths = [ "/jawn-benefits-mobile/" ]
+L12: localPort = 20977
+L13: 
+L14: [services.development]
+L15: run = "exec pnpm --filter @workspace/jawn_mobile run dev"
+L16: 
+L17: [services.production]
+L18: build = [ "pnpm", "--filter", "@workspace/jawn_mobile", "run", "build" ]
+L19: run = [ "pnpm", "--filter", "@workspace/jawn_mobile", "run", "serve" ]
+L20: 
+L21: [services.env]
+L22: PORT = "20977"
+L23: BASE_PATH = "/jawn-benefits-mobile/"
+
+FILE artifacts/jawn-benefits-mobile/README.md [documentation, 38 lines]
+L1: # jawn_mobile
+L5: ## Commands
+L18: ## Authority boundary
+
+FILE artifacts/jawn-benefits-mobile/__tests__/auth-redirect.test.tsx [test, 143 lines]
+L56: describe('Index route redirect logic', () => {
+L57: it('shows a spinner while auth is loading', () => {
+L68: it('redirects unauthenticated users to /(auth)/login', () => {
+L81: it('blocks protected access when session verification is temporarily unavailable', () => {
+L94: it('redirects authenticated staff to /(staff)/cases', () => {
+L113: it('keeps staff with an insufficient assurance projection out of staff routes', () => {
+L131: it('redirects authenticated applicant to /(applicant)', () => {
+LIMIT L6: const mockedUseAuth = useAuth as jest.Mock;
+LIMIT L8: jest.mock('@/contexts/AuthContext', () => ({
+LIMIT L26: jest.mock('@/hooks/usePushNotifications', () => ({
+LIMIT L30: jest.mock('@/hooks/useColors', () => ({
+
+FILE artifacts/jawn-benefits-mobile/__tests__/capabilities.test.ts [test, 29 lines]
+L11: describe('fresh mobile staff capability projection', () => {
+L12: it('allows current, assigned staff capability at AAL2', () => {
+
+FILE artifacts/jawn-benefits-mobile/__tests__/console-guard.test.ts [test, 13 lines]
+L1: describe('console warning guard', () => {
+L2: it('allows an explicitly asserted error', () => {
+L8: it('allows an explicitly asserted warning', () => {
+
+FILE artifacts/jawn-benefits-mobile/__tests__/route-registration.test.ts [test, 110 lines]
+L9: function routeContextKeys(directory = appDirectory, prefix = ''): string[] {
+L19: function collectRuntimeRouteNodes(node: RouteNode): RouteNode[] {
+L48: describe('Expo Router route registration', () => {
+L49: it('builds a non-empty route tree from the app filesystem', () => {
+L66: it('classifies public, applicant, and staff route groups from runtime nodes', () => {
+L90: it('documents both executable candidates for the public root URL', () => {
+
+FILE artifacts/jawn-benefits-mobile/__tests__/server-authorization.test.ts [test, 182 lines]
+L4: type IeeAssignmentProjection,
+L16: function assignment(
+L33: describe('server-authoritative mobile assignment projection', () => {
+L34: it('allows a fresh capability for the bound subject and session', () => {
+L65: it('does not grant an undeclared capability', () => {
+L75: it('does not let a user exercise a capability absent from their product assignment', () => {
+L85: it('requires the assignment version from a fresh IEE check to match', () => {
+L95: it('fails closed when the authorization clock is invalid', () => {
+L105: it('requires AAL2 for the staff capability even when it is present', () => {
+L123: describe('bounded mobile sync workload identity', () => {
+L124: it('requires service principal, sync capability, and AAL2', () => {
+
+FILE artifacts/jawn-benefits-mobile/app.json [config, ? lines]
+
+
+FILE artifacts/jawn-benefits-mobile/app/(applicant)/_layout.tsx [source, 103 lines]
+L17: function TabBarBackground() {
+L31: export default function ApplicantLayout() {
+L63: title: 'Dashboard',
+L73: title: 'Upload',
+L83: title: 'Notifications',
+L93: title: 'Profile',
+LIMIT L11: import { SessionUnavailableScreen } from '@/components/SessionUnavailableScreen';
+LIMIT L33: const { isLoading, isAuthenticated, sessionCheckUnavailable } = useAuth();
+LIMIT L36: if (sessionCheckUnavailable) return <SessionUnavailableScreen />;
+
+FILE artifacts/jawn-benefits-mobile/app/(applicant)/index.tsx [source, 312 lines]
+L21: interface Case {
+L30: export default function DashboardScreen() {
+
+FILE artifacts/jawn-benefits-mobile/app/(applicant)/notifications.tsx [source, 203 lines]
+L23: export default function NotificationsScreen() {
+
+FILE artifacts/jawn-benefits-mobile/app/(applicant)/profile.tsx [source, 314 lines]
+L28: export default function ProfileScreen() {
+
+FILE artifacts/jawn-benefits-mobile/app/(applicant)/upload.tsx [source, 551 lines]
+L42: type UploadStatus = 'idle' | 'uploading' | 'success' | 'error';
+L44: interface UploadResult {
+L54: export default function UploadScreen() {
+LIMIT L74: Alert.alert('Camera unavailable', 'Camera module is not available.');
+LIMIT L104: Alert.alert('File picker unavailable');
+
+FILE artifacts/jawn-benefits-mobile/app/(auth)/_layout.tsx [source, 10 lines]
+L3: export default function AuthLayout() {
+
+FILE artifacts/jawn-benefits-mobile/app/(auth)/login.tsx [source, 410 lines]
+L22: type TurnstileApi = {
+L28: function turnstileApi(): TurnstileApi | undefined {
+L35: function TurnstileCheck({
+L96: export default function LoginScreen() {
+LIMIT L221: placeholder="Username or email"
+LIMIT L222: placeholderTextColor={colors.textMuted}
+LIMIT L255: placeholder="Password"
+LIMIT L256: placeholderTextColor={colors.textMuted}
+
+FILE artifacts/jawn-benefits-mobile/app/(auth)/mfa.tsx [source, 243 lines]
+L18: export default function MfaScreen() {
+LIMIT L117: placeholder="000000"
+LIMIT L118: placeholderTextColor={colors.textMuted}
+
+FILE artifacts/jawn-benefits-mobile/app/(staff)/_layout.tsx [source, 44 lines]
+L9: export default function StaffLayout() {
+LIMIT L7: import { SessionUnavailableScreen } from '@/components/SessionUnavailableScreen';
+LIMIT L11: const { isLoading, isAuthenticated, sessionCheckUnavailable, user } = useAuth();
+LIMIT L14: if (sessionCheckUnavailable) return <SessionUnavailableScreen />;
+
+FILE artifacts/jawn-benefits-mobile/app/(staff)/cases/[id].tsx [source, 523 lines]
+L21: interface CaseDetail {
+L43: interface TransitionAction {
+L51: export default function CaseDetailScreen() {
+L109: label: 'Approve',
+L116: label: 'Deny',
+L124: label: 'Request Docs',
+L131: label: 'Schedule Interview',
+
+FILE artifacts/jawn-benefits-mobile/app/(staff)/cases/index.tsx [source, 273 lines]
+L43: export default function CaseQueueScreen() {
+
+FILE artifacts/jawn-benefits-mobile/app/(staff)/documents/index.tsx [source, 354 lines]
+L24: interface DocumentReviewItem {
+L34: function DocReviewCard({
+L136: export default function DocumentReviewScreen() {
+
+FILE artifacts/jawn-benefits-mobile/app/+not-found.tsx [source, 50 lines]
+L7: export default function NotFound() {
+
+FILE artifacts/jawn-benefits-mobile/app/_layout.tsx [source, 89 lines]
+L28: export default function RootLayout() {
+LIMIT L72: Reads and writes are unavailable; no data is being changed.
+
+FILE artifacts/jawn-benefits-mobile/app/index.tsx [source, 48 lines]
+L9: export default function Index() {
+LIMIT L7: import { SessionUnavailableScreen } from '@/components/SessionUnavailableScreen';
+LIMIT L10: const { isLoading, isAuthenticated, sessionCheckUnavailable, user } =
+LIMIT L27: if (sessionCheckUnavailable) {
+LIMIT L28: return <SessionUnavailableScreen />;
+
+FILE artifacts/jawn-benefits-mobile/assets/images/adaptive-icon.png [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-benefits-mobile/assets/images/icon.png [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-benefits-mobile/assets/images/splash-icon.png [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-benefits-mobile/babel.config.js [source, 7 lines]
+
+
+FILE artifacts/jawn-benefits-mobile/eas.json [config, ? lines]
+
+
+FILE artifacts/jawn-benefits-mobile/jest.setup.ts [source, 57 lines]
+L1: type ConsoleMethod = 'error' | 'warn';
+L2: type ConsoleArguments = Parameters<typeof console.error>;
+L16: function expectConsoleCall(
+LIMIT L36: error: jest.spyOn(console, 'error').mockImplementation(() => undefined),
+LIMIT L37: warn: jest.spyOn(console, 'warn').mockImplementation(() => undefined),
+LIMIT L52: consoleSpies.error.mockRestore();
+LIMIT L53: consoleSpies.warn.mockRestore();
+
+FILE artifacts/jawn-benefits-mobile/package.json [config, 91 lines]
+{"name": "@workspace/jawn_mobile", "scripts": {"dev": "exec env EXPO_PUBLIC_API_BASE_URL=\"${EXPO_PUBLIC_API_BASE_URL:-https://${REPLIT_DEV_DOMAIN:?Set EXPO_PUBLIC_API_BASE_URL outside Replit}}\" CI=1 expo start --web --host lan --port ${PORT:-20977}", "start": "expo start", "android": "expo start --android", "ios": "expo start --ios", "web": "expo start --web", "build": "expo export --platform web --output-dir dist --clear", "serve": "node server/serve.js", "test": "jest", "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.tests.json --noEmit && tsc -p server/tsconfig.json --noEmit"}}
+
+FILE artifacts/jawn-benefits-mobile/product-boundary.json [config, 9 lines]
+L1: {
+L2:   "productId": "jawn_mobile",
+L3:   "databaseOwnership": "not_applicable",
+L4:   "backendProductId": "jawn_iee",
+L5:   "authoritativeRecords": [],
+L6:   "serverSideAccessRequired": true,
+L7:   "directClientDatabaseAccessAllowed": false,
+L8:   "implementationStatus": "implemented"
+L9: }
+
+FILE artifacts/jawn-benefits-mobile/server/authorization.ts [source, 102 lines]
+L9: export interface IeeAssignmentProjection {
+L22: export interface MobileRequestContext {
+L34: export type MobileCapability =
+L39: export function authorizeMobileCapability(
+L79: export function authorizeSyncService(
+
+FILE artifacts/jawn-benefits-mobile/server/package.json [config, 3 lines]
+{}
+
+FILE artifacts/jawn-benefits-mobile/server/serve.js [source, 64 lines]
+L15: function safePath(urlPath) {
+
+FILE artifacts/jawn-benefits-mobile/server/tsconfig.json [config, ? lines]
+
+
+FILE artifacts/jawn-benefits-mobile/source/auth/capabilities.ts [source, 56 lines]
+L7: export const MOBILE_CAPABILITIES = {
+L14: export type MobileCapability =
+L17: export interface FreshStaffCapabilityProjection {
+L24: export function hasCapability(
+L36: export function hasFreshStaffCapability(
+
+FILE artifacts/jawn-benefits-mobile/source/components/CaseListItem.tsx [source, 165 lines]
+L6: export interface CaseListEntry {
+L17: interface CaseListItemProps {
+L51: export const CaseListItem = React.memo(function CaseListItem({
+
+FILE artifacts/jawn-benefits-mobile/source/components/CaseStatusCard.tsx [source, 218 lines]
+L6: interface Case {
+L15: interface CaseStatusCardProps {
+L34: label: 'Approved',
+L41: label: 'Under Review',
+L46: label: 'Docs Needed',
+L51: label: 'Interview Needed',
+L67: export function CaseStatusCard({ caseData, onPress }: CaseStatusCardProps) {
+
+FILE artifacts/jawn-benefits-mobile/source/components/EBTBalanceWidget.tsx [source, 137 lines]
+L7: interface EBTBalance {
+L13: export function EBTBalanceWidget() {
+LIMIT L58: <Text style={styles.unavailable}>Balance unavailable</Text>
+LIMIT L125: unavailable: {
+
+FILE artifacts/jawn-benefits-mobile/source/components/ErrorBoundary.tsx [source, 115 lines]
+L8: interface ErrorBoundaryProps {
+L12: interface ErrorBoundaryState {
+L18: function ErrorFallback({ error }: { error: Error | null }) {
+L55: export class ErrorBoundary extends Component<
+
+FILE artifacts/jawn-benefits-mobile/source/components/FilterChips.tsx [source, 109 lines]
+L5: export interface FilterChip {
+L10: interface FilterChipsProps {
+L16: export function FilterChips({ chips, selected, onSelect }: FilterChipsProps) {
+
+FILE artifacts/jawn-benefits-mobile/source/components/KeyboardAwareScrollViewCompat.tsx [source, 10 lines]
+L5: export function KeyboardAwareScrollViewCompat(
+
+FILE artifacts/jawn-benefits-mobile/source/components/NotificationItem.tsx [source, 156 lines]
+L6: export interface Notification {
+L18: interface NotificationItemProps {
+L32: export function NotificationItem({
+
+FILE artifacts/jawn-benefits-mobile/source/components/OfflineBanner.tsx [source, 37 lines]
+L7: export function OfflineBanner() {
+
+FILE artifacts/jawn-benefits-mobile/source/components/SessionUnavailableScreen.tsx [source, 75 lines]
+L7: export function SessionUnavailableScreen() {
+LIMIT L7: export function SessionUnavailableScreen() {
+
+FILE artifacts/jawn-benefits-mobile/source/components/SkeletonLoader.tsx [source, 122 lines]
+L13: interface SkeletonProps {
+L20: export function SkeletonBox({
+L58: export function CaseCardSkeleton() {
+L84: export function NotificationSkeleton() {
+
+FILE artifacts/jawn-benefits-mobile/source/constants/colors.ts [source, 128 lines]
+L11: export const Colors = {
+L127: export type ColorScheme = keyof typeof Colors;
+L128: export type ThemeColors = typeof Colors.light;
+
+FILE artifacts/jawn-benefits-mobile/source/constants/profile.ts [source, 21 lines]
+L1: export const ROLE_DISPLAY_NAMES: Record<string, string> = {
+
+FILE artifacts/jawn-benefits-mobile/source/contexts/AuthContext.tsx [source, 203 lines]
+L17: export interface AuthUser {
+L39: export interface LoginResult {
+L45: interface AuthContextValue {
+L65: export function AuthProvider({ children }: { children: ReactNode }) {
+L181: export function useAuth(): AuthContextValue {
+L188: export function isStaffRole(role: string): boolean {
+L196: export function hasStaffCapability(
+LIMIT L49: sessionCheckUnavailable: boolean;
+LIMIT L68: const [sessionCheckUnavailable, setSessionCheckUnavailable] = useState(false);
+LIMIT L83: setSessionCheckUnavailable(false);
+LIMIT L86: setSessionCheckUnavailable(false);
+
+FILE artifacts/jawn-benefits-mobile/source/hooks/useBiometricLock.ts [source, 105 lines]
+L9: type LocalAuth = typeof import('expo-local-authentication');
+L11: function loadLocalAuth(): LocalAuth | null {
+L23: export function useBiometricLock() {
+
+FILE artifacts/jawn-benefits-mobile/source/hooks/useColors.ts [source, 8 lines]
+L5: export function useColors(): ThemeColors {
+
+FILE artifacts/jawn-benefits-mobile/source/hooks/useOffline.ts [source, 37 lines]
+L5: export function useOffline(): {
+
+FILE artifacts/jawn-benefits-mobile/source/hooks/usePushNotifications.ts [source, 116 lines]
+L6: type ExpoNotifications = typeof import('expo-notifications');
+L8: function loadNotifications(): ExpoNotifications | null {
+L32: function getDeepLinkPath(data?: Record<string, string> | null): string | null {
+L41: export function usePushNotifications(isAuthenticated: boolean) {
+
+FILE artifacts/jawn-benefits-mobile/source/lib/query-client.ts [source, 98 lines]
+L5: function createRequestId(): string {
+L9: export async function getCsrfToken(): Promise<string> {
+L25: export function clearCsrfToken(): void {
+L29: export function getApiUrl(path: string = ''): string {
+L54: export const queryClient = new QueryClient({
+L71: export async function apiRequest(
+LIMIT L17: throw new Error(`CSRF token unavailable: ${response.status}`);
+LIMIT L20: throw new Error('CSRF token unavailable: malformed response');
+
+FILE artifacts/jawn-benefits-mobile/tsconfig.json [config, ? lines]
+
+
+FILE artifacts/jawn-benefits-mobile/tsconfig.tests.json [config, ? lines]

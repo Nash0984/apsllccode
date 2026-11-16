@@ -1,0 +1,381 @@
+FILE artifacts/jawn-iee/source/communications/channels/callIntelligence.service.ts [source, 553 lines]
+L34: export interface CallerIdentification {
+L49: export interface IntentSignal {
+L72: export interface EligibilityWorkerBrief {
+L89: export interface EnrichedCallContext {
+L106: export async function identifyCallerByAni(
+L253: export function predictCallerIntent(
+L345: export async function generateEligibilityWorkerBrief(
+L438: export async function buildCallContext(
+L457: function _computeUrgency(
+L474: function _computePriorityScore(
+L487: function _extractActionItems(
+L515: function _buildRuleBrief(
+LIMIT L18: *   When Z3 is unavailable: eligibility posture omitted from brief.
+
+FILE artifacts/jawn-iee/source/communications/channels/ivrCallFlow.service.ts [source, 709 lines]
+L34: function buildVoiceResponse(): VoiceResponse {
+L43: export interface InboundCallPayload {
+L49: export interface GatherPayload {
+L56: export interface EnqueueEventPayload {
+L79: interface CallContextEntry {
+L93: function _storeCallContext(callSid: string, entry: CallContextEntry): void {
+L102: export function getCallContext(callSid: string): CallContextEntry | undefined {
+L106: export function deleteCallContext(callSid: string): void {
+L115: export function setCallWorker(callSid: string, workerId: string): boolean {
+L128: async function _resolveOfficeName(tenantId: string): Promise<string> {
+L143: export async function handleInboundCall(
+L239: export function handleLanguageSelect(
+L262: export async function handleGatherResult(
+L558: export function handleEnqueueEvent(
+L623: async function _recordCallbackRequest(
+LIMIT L9: * Fail-open: when TWILIO_ACCOUNT_SID is absent returns a service-unavailable TwiML
+LIMIT L153: '[IVR] Twilio not configured — returning service-unavailable TwiML',
+LIMIT L159: 'We are sorry, this telephony service is temporarily unavailable. Please try again later.',
+LIMIT L414: // intelligence generation throws (e.g. Gemini unavailable, HMAC key absent).
+
+FILE artifacts/jawn-iee/source/communications/channels/ncoaVerification.service.ts [source, 159 lines]
+L31: export interface NcoaAddress {
+L39: export type NcoaStatus = 'match' | 'undeliverable' | 'no-match';
+L41: export interface NcoaResult {
+L60: export async function verifyAddressWithNcoa(
+LIMIT L17: * Fail-closed behavior:
+LIMIT L18: *   If the API is unavailable or unconfigured, the service logs WARN and returns
+LIMIT L69: 'NCOA API not configured (USPS_NCOA_API_URL / USPS_NCOA_API_KEY absent) — ' +
+
+FILE artifacts/jawn-iee/source/communications/channels/outreachContact.service.ts [source, 83 lines]
+L13: class OutreachContactService {
+L83: export const outreachContactService = new OutreachContactService();
+
+FILE artifacts/jawn-iee/source/communications/channels/phoneSystemAdapter.service.ts [source, 366 lines]
+L18: export function setPhoneSystemBroadcastFn(
+L28: export interface CallInitiateOptions {
+L38: export interface CallTransferOptions {
+L45: export interface CallStatus {
+L62: export interface RecordingOptions {
+L70: export interface PhoneSystemAdapter {
+L202: type InsertRow = typeof phoneCallRecords.$inferInsert;
+LIMIT L227: logger.warn('WebSocket broadcast unavailable', {
+LIMIT L233: logger.warn('WebSocket broadcast unavailable', {
+LIMIT L276: logger.warn('WebSocket broadcast unavailable', {
+LIMIT L282: logger.warn('WebSocket broadcast unavailable', {
+
+FILE artifacts/jawn-iee/source/communications/channels/screenPop.service.ts [source, 274 lines]
+L29: export interface ScreenPopEvent {
+L76: export interface QueueDepthEvent {
+L83: export type SseEvent = ScreenPopEvent | QueueDepthEvent;
+L93: function _registryKey(tenantId: string, workerId: string): string {
+L101: function _maskClientName(name: string | null | undefined): string | null {
+L114: export function addScreenPopClient(
+L134: export function removeScreenPopClient(
+L152: export interface ScreenPopIntelligence {
+L175: export function emitEnrichedScreenPop(
+L200: export function emitQueueDepth(
+L216: export function screenPopClientCount(): number {
+L233: function _broadcastToTenant(
+
+FILE artifacts/jawn-iee/source/communications/channels/twilioConfig.service.ts [source, 143 lines]
+L11: interface TwilioConfig {
+L25: interface TwilioNotConfigured {
+L30: type TwilioConfigResult = TwilioConfig | TwilioNotConfigured;
+L36: export function getTwilioConfig(): TwilioConfigResult {
+L72: export function getTwilioClient() {
+L107: export function validateTwilioSignature(
+LIMIT L34: * Returns null if Twilio is not configured
+LIMIT L76: logger.warn('Twilio not configured', { reason: config.reason });
+LIMIT L105: * @returns true if the signature is valid, false otherwise (including when Twilio is not configured).
+LIMIT L138: logger.warn('Twilio SMS not configured', {
+
+FILE artifacts/jawn-iee/source/communications/channels/twilioVoiceAdapter.service.ts [source, 919 lines]
+L39: function isRetryableTwilioError(err: unknown): boolean {
+L52: interface TwilioCallResource {
+L65: type TwilioCalls = {
+L69: interface TwilioClientLike {
+L79: export class TwilioVoiceAdapter extends BasePhoneSystemAdapter {
+
+FILE artifacts/jawn-iee/source/communications/interpreter/interpreterBooking.service.ts [source, 314 lines]
+L49: function isRetryableLLError(err: unknown): boolean {
+L79: export interface CreateBookingParams {
+L90: export interface BookingResult {
+L100: function makeStubResult(language: string): {
+L110: async function callLanguageLineApi(params: {
+L195: export async function createInterpreterBooking(
+L270: export async function getCaseBookings(
+L280: export async function updateBookingLanguageOnCase(
+
+FILE artifacts/jawn-iee/source/communications/notices/abawdTerminationSweep.service.ts [source, 280 lines]
+L41: export interface AbawdTerminationSweepResult extends Record<string, unknown> {
+L64: export async function runAbawdTerminationSweep(): Promise<AbawdTerminationSweepResult> {
+L234: export async function insertAbawdTerminationNoticeForCase(
+
+FILE artifacts/jawn-iee/source/communications/notices/acaReferralNotices.service.ts [source, 364 lines]
+L31: export type AcaReferralEvent =
+L45: export interface AcaAtContext {
+L70: export function denialCodeToReason(
+L85: function buildAtQueuedBody(ctx?: AcaAtContext): string[] {
+L116: function buildAtTransmittedBody(ctx?: AcaAtContext): string[] {
+L187: function formatAptcDollars(cents: number): string {
+L199: function resolveEventBody(
+L230: async function resolveHouseholdEmail(
+L270: export async function generateAcaReferralNotice(
+
+FILE artifacts/jawn-iee/source/communications/notices/fairHearing.service.ts [source, 364 lines]
+L13: export interface AdverseActionNotice {
+L27: export interface FairHearingLetter {
+L38: export class AidPaidPendingError extends Error {
+L54: class FairHearingService {
+L364: export const fairHearingService = new FairHearingService();
+
+FILE artifacts/jawn-iee/source/communications/notices/lepTagline.service.ts [source, 378 lines]
+L18: export interface LanguageEntry {
+L24: export const NATIONAL_TAGLINES: LanguageEntry[] = [
+L330: export const PDF_SAFE_TAGLINES: Record<string, string> = {
+L353: export function getJurisdictionLanguages(
+L371: export function generateTaglineBlock(jurisdictionId: string): string {
+
+FILE artifacts/jawn-iee/source/communications/notices/noticeDeliveryAuthorization.test.ts [test, 29 lines]
+L8: test('notice delivery requires approval', () => {
+L14: test('unknown or missing notice status fails closed', () => {
+L20: test('rejects applicant-facing English fallback for non-English request', () => {
+L27: test('accepts a reviewed translation', () => {
+
+FILE artifacts/jawn-iee/source/communications/notices/noticeDeliveryAuthorization.ts [source, 35 lines]
+L1: export type NoticeApprovalStatus =
+L13: export function canDeliverNotice(
+L24: export function assertTranslationReviewReady(
+LIMIT L32: `NOTICE_TRANSLATION_REVIEW_REQUIRED: approved ${requested} translation is unavailable`,
+
+FILE artifacts/jawn-iee/source/communications/notices/noticeGeneration.service.ts [source, 3317 lines]
+L65: export const SUPPORTED_BACKEND_LOCALES = [
+L73: export type SupportedBackendLocale = (typeof SUPPORTED_BACKEND_LOCALES)[number];
+L75: export type NoticeType =
+L116: export interface NoticeContent {
+L191: export interface NoticeRecord {
+L224: interface NoticeTemplate {
+L267: async function applyDictionarySubstitution(
+L327: export const ABAWD_NOTICE_BODY_PARAGRAPHS: readonly string[] = [
+L332: export const ABAWD_NOTICE_PLAIN_LANGUAGE_FALLBACK =
+L335: export const SNAP_GENERAL_WORK_REQUIREMENTS_BODY_PARAGRAPHS: readonly string[] =
+L355: export async function resolveNoticeLanguage(
+L426: interface DbTemplateResult {
+L437: async function loadTemplatesFromDb(
+L544: title: 'Notice — Your Papers Are Missing',
+L550: title: 'Notice of Action — Your Case Is Denied',
+L556: title: 'Notice of Action — Your Case Is Approved',
+L562: title: 'Notice — It Is Time to Renew Your Case',
+L568: title: 'Notice of Action — Case Closure',
+L574: title: 'Notice of Action — Your Benefits Were Cut',
+L580: title: 'Notice — We Paid You Too Much',
+L586: title: 'Your Right to a Fair Hearing',
+L592: title: 'Notice — We Need More from You',
+L598: title: 'Notice — SNAP Help Right Away',
+L604: title: 'Notice — SNAP Work Rules Warning',
+L610: title: 'Notice — Your SNAP Was Approved',
+L616: title: 'Notice — Your SNAP Was Denied',
+L622: title: 'Notice — Your TANF Cash Was Approved',
+L628: title: 'Notice — Your TANF Cash Was Denied',
+L634: title: 'Notice — Your Medicaid Plan Was Approved',
+L640: title: 'Notice — Your Medicaid Plan Was Denied',
+L646: title: 'Notice — Your LIHEAP Help Was Approved',
+L652: title: 'Notice — Your LIHEAP Help Was Denied',
+L658: title: 'Notice — We Paid You Too Much in SNAP',
+L664: title: 'VITA Tax Help — Your Taxes Were Filed',
+L671: title: 'Notice — Set Up Your SNAP Talk',
+LIMIT L498: //   'pending'     — Placeholder text present (marked "TRANSLATION PENDING") —
+LIMIT L510: //                 no placeholder marker present, treat as approved.
+LIMIT L513: //   'pending'   — body contains "TRANSLATION PENDING" placeholder; fall back to English.
+LIMIT L1216: warnings: ['Consistency verification unavailable'],
+
+FILE artifacts/jawn-iee/source/communications/notices/noticeIssuedHandler.ts [source, 121 lines]
+L43: async function handleNoticeIssued(event: NoticeIssuedEvent): Promise<void> {
+L110: export function registerNoticeIssuedHandler(): void {
+
+FILE artifacts/jawn-iee/source/communications/notices/noticeStorage.ts [source, 59 lines]
+L18: export interface NoticeStorage {
+L36: export class DiskNoticeStorage implements NoticeStorage {
+L59: export const diskNoticeStorage = new DiskNoticeStorage();
+
+FILE artifacts/jawn-iee/source/communications/notices/printDispatch.service.ts [source, 405 lines]
+L28: export class PrintNotConfiguredError extends Error {
+L47: export class NcoaUndeliverableError extends Error {
+L60: export interface NcoaVerificationSummary {
+L65: export interface PrintRecipientAddress {
+L73: export interface PrintJob {
+L89: export interface PrintJobStatus {
+L97: function getSpoolDir(): string {
+L102: function isVendorMode(): boolean {
+L106: function isSpoolMode(): boolean {
+L110: class PrintDispatchService {
+L405: export const printDispatchService = new PrintDispatchService();
+LIMIT L13: * Fail-closed: missing config throws PrintNotConfiguredError so callers surface
+LIMIT L31: 'Print dispatch is not configured. Set PRINT_VENDOR_API_URL + PRINT_VENDOR_API_KEY ' +
+LIMIT L127: *   • NCOA unavailable — WARN logged; original address used (dispatch never blocked).
+
+FILE artifacts/jawn-iee/source/communications/notices/renewalReminder.service.test.ts [test, 212 lines]
+L49: function selectFrom(table: unknown) {
+L138: test('renewal text links to the agency address in APP_URL', async () => {
+L150: test('Spanish renewal email links to APP_URL for the renewal and appointment pages', async () => {
+L170: test('renewal reminder is refused and logged before any channel when APP_URL is unset', async (t) => {
+L184: test('the certification expiry sweep counts a reminder refused for APP_URL as skipped', async () => {
+L205: test('the certification expiry sweep counts a reminder sent when APP_URL is set', async () => {
+LIMIT L2: import { afterEach, beforeEach, mock, test } from 'node:test';
+LIMIT L63: mock.module('../../api/db', {
+LIMIT L87: mock.module('../channels/twilioConfig.service', {
+LIMIT L104: mock.module('../notifications/email.service', {
+
+FILE artifacts/jawn-iee/source/communications/notices/renewalReminder.service.ts [source, 427 lines]
+L36: export interface RenewalReminderParams {
+L45: export interface RenewalReminderResult {
+L56: function resolveLinkBaseUrl(caseId: number, userId: string): string | null {
+L78: export function closestMilestone(days: number): 60 | 30 | 14 | 7 | 3 {
+L86: export async function sendRenewalReminder(
+L235: title: 'Benefits Renewal Reminder',
+L317: async function resolveRenewalTemplate(
+L345: interface MessageParams {
+L360: function buildRenewalMessage(p: MessageParams): {
+
+FILE artifacts/jawn-iee/source/communications/notices/schema/callbackRequests.schema.ts [source, 97 lines]
+L34: export const callbackRequests = pgTable(
+L96: export type CallbackRequest = typeof callbackRequests.$inferSelect;
+L97: export type InsertCallbackRequest = typeof callbackRequests.$inferInsert;
+
+FILE artifacts/jawn-iee/source/communications/notices/schema/generatedNotices.schema.ts [source, 35 lines]
+L23: export const generatedNotices = pgTable('generated_notices', {
+L34: export type GeneratedNotice = typeof generatedNotices.$inferSelect;
+L35: export type NewGeneratedNotice = typeof generatedNotices.$inferInsert;
+
+FILE artifacts/jawn-iee/source/communications/notices/schema/interpreterBookings.schema.ts [source, 71 lines]
+L24: export const interpreterBookings = pgTable(
+L60: export const interpreterBookingsRelations = relations(
+L70: export type InterpreterBooking = typeof interpreterBookings.$inferSelect;
+L71: export type InsertInterpreterBooking = typeof interpreterBookings.$inferInsert;
+
+FILE artifacts/jawn-iee/source/communications/notices/schema/outreach.schema.ts [source, 1001 lines]
+L22: export const noticeLogs = pgTable(
+L78: export type NoticeLog = typeof noticeLogs.$inferSelect;
+L80: export type InsertNoticeLog = typeof noticeLogs.$inferInsert;
+L82: export const alertRules = pgTable('alert_rules', {
+L112: export const alertHistory = pgTable('alert_history', {
+L136: export const alertRulesRelations = relations(alertRules, ({ one, many }) => ({
+L144: export const alertHistoryRelations = relations(alertHistory, ({ one }) => ({
+L155: export type AlertRule = typeof alertRules.$inferSelect;
+L157: export type InsertAlertRule = typeof alertRules.$inferInsert;
+L159: export type AlertHistory = typeof alertHistory.$inferSelect;
+L161: export type InsertAlertHistory = typeof alertHistory.$inferInsert;
+L166: export const notifications = pgTable(
+L219: export type Notification = typeof notifications.$inferSelect;
+L221: export type InsertNotification = typeof notifications.$inferInsert;
+L226: export const notificationPreferences = pgTable(
+L282: export type NotificationPreference =
+L285: export type InsertNotificationPreference =
+L294: export const notificationTypePreferences = pgTable(
+L318: export type NotificationTypePreference =
+L321: export type InsertNotificationTypePreference =
+L327: export const notificationTemplates = pgTable(
+L355: export type NotificationTemplate = typeof notificationTemplates.$inferSelect;
+L357: export type InsertNotificationTemplate =
+L364: export const phoneSystemConfigs = pgTable(
+L394: export type PhoneSystemConfig = typeof phoneSystemConfigs.$inferSelect;
+L396: export type InsertPhoneSystemConfig = typeof phoneSystemConfigs.$inferInsert;
+L398: export const phoneCallRecords = pgTable(
+L452: export type PhoneCallRecord = typeof phoneCallRecords.$inferSelect;
+L454: export type InsertPhoneCallRecord = typeof phoneCallRecords.$inferInsert;
+L456: export const agentCallStatus = pgTable(
+L482: export type AgentCallStatus = typeof agentCallStatus.$inferSelect;
+L484: export type InsertAgentCallStatus = typeof agentCallStatus.$inferInsert;
+L486: export const callQueues = pgTable(
+L523: export type CallQueue = typeof callQueues.$inferSelect;
+L525: export type InsertCallQueue = typeof callQueues.$inferInsert;
+LIMIT L797: whatToDoNext: text('what_to_do_next'),
+LIMIT L948: whatToDoNext: text('what_to_do_next'),
+
+FILE artifacts/jawn-iee/source/communications/notices/workRequirementNotices.service.ts [source, 740 lines]
+L24: type NoticeContent,
+L25: type NoticeType,
+L30: export interface NoticeTemplate {
+L44: export interface NoticeSection {
+L54: export interface NoticeTypeConfig {
+L70: export interface GoodCauseException {
+L81: export interface FairHearingSection {
+L92: export interface NoticeContentConfig {
+L96: class WorkRequirementNoticesService {
+L725: export const workRequirementNoticesService =
+L734: export const ABAWD_WORK_NOTICE_LABELS: readonly string[] = [
+LIMIT L465: const defaultDatePlaceholder =
+LIMIT L466: data.config['default_date_placeholder'] || '[Date]';
+LIMIT L485: data.periodEndDate || defaultDatePlaceholder,
+
+FILE artifacts/jawn-iee/source/communications/notifications/alert.service.ts [source, 567 lines]
+L20: type ServiceMetrics = MonitoringDashboardMetrics;
+L22: export class AlertService {
+L565: export const alertService = new AlertService();
+
+FILE artifacts/jawn-iee/source/communications/notifications/barNotification.service.ts [source, 711 lines]
+L33: interface NotificationResult {
+L39: interface CheckpointData {
+L46: interface OverdueCheckpointData extends CheckpointData {
+L56: export class BARNotificationService {
+L711: export const barNotificationService = new BARNotificationService();
+LIMIT L12: * - Gracefully degrades when email service unavailable
+
+FILE artifacts/jawn-iee/source/communications/notifications/eligibilityReviewMessaging.service.ts [source, 887 lines]
+L31: export interface ProactiveMessage {
+L146: export function buildCaseUrl(caseNumber: string): string {
+L150: class EligibilityReviewMessagingService {
+L883: export const eligibilityReviewMessagingService =
+L887: export const perProactiveMessagingService = eligibilityReviewMessagingService;
+LIMIT L720: logger.debug('SMS not sent - Twilio not configured', {
+LIMIT L724: return { success: false, error: 'Twilio not configured' };
+
+FILE artifacts/jawn-iee/source/communications/notifications/email.service.ts [source, 329 lines]
+L23: export class EmailNotConfiguredError extends Error {
+L33: export interface EmailAttachment {
+L39: export interface EmailParams {
+L47: export interface EmailBranding {
+L53: export interface EmailTestResult {
+L58: export interface EmailServiceInterface {
+L79: export class EmailService implements EmailServiceInterface {
+L329: export const emailService = new EmailService();
+LIMIT L9: * Fail-closed design: when SMTP is not configured, sendEmail() throws
+LIMIT L26: 'Email transport is not configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, ' +
+LIMIT L93: 'Email service not configured — outbound email is disabled.',
+LIMIT L112: return { connected: false, message: 'SMTP not configured' };
+
+FILE artifacts/jawn-iee/source/communications/notifications/notification.service.ts [source, 648 lines]
+L11: export interface CreateNotificationParams {
+L23: export interface NotificationServiceInterface {
+L80: class NotificationService implements NotificationServiceInterface {
+L339: title: 'New Feedback Submission',
+L365: title: 'Rule Extraction Complete',
+L383: title: 'New Client Assignment',
+L399: title: 'Policy Update',
+L434: title: 'Evaluation Engine Concurrency Cap Saturated',
+L618: title: 'Secure your account with two-factor authentication',
+L648: export const notificationService = new NotificationService();
+
+FILE artifacts/jawn-iee/source/communications/notifications/webPush.service.ts [source, 97 lines]
+L21: export interface PushSubscriptionPayload {
+L29: export interface PushNotificationPayload {
+L39: function ensureVapid(): boolean {
+L56: export function getVapidPublicKey(): string | null {
+L65: export async function sendWebPushNotification(
+LIMIT L8: * Degrades gracefully: if VAPID keys are not configured, all push
+
+FILE artifacts/jawn-iee/source/communications/notifications/websocket.service.ts [source, 491 lines]
+L21: interface AuthenticatedWebSocket extends WebSocket {
+L36: async function getUserById(userId: string) {
+L44: export class WebSocketService {
+L60: path: '/ws/notifications',
+L489: export function getWebSocketService(): WebSocketService | null {
+
+FILE artifacts/jawn-iee/source/communications/templates/bar/eligibilityWorkerReminder.ts [source, 24 lines]
+L1: interface EligibilityWorkerReminderParams {
+L9: export function eligibilityWorkerReminderTemplate(
+
+FILE artifacts/jawn-iee/source/communications/templates/bar/overdueAlert.ts [source, 22 lines]
+L1: interface OverdueAlertParams {
+L9: export function overdueAlertTemplate(params: OverdueAlertParams) {
+
+FILE artifacts/jawn-iee/source/communications/templates/bar/supervisorReviewPrompt.ts [source, 26 lines]
+L1: interface SupervisorReviewPromptParams {
+L8: export function supervisorReviewPromptTemplate(

@@ -1,0 +1,4 @@
+FILE .claude/hooks/session-start.sh [source, 99 lines]
+
+
+FILE .claude/settings.json [config, ? lines]

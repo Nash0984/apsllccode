@@ -1,0 +1,458 @@
+FILE tests/abawdRules.test.js [test, 57 lines]
+L8: test('the ABAWD rule file passes its own validator', () => {
+L12: test('every exemption, activity and removed exemption names a law section', () => {
+L22: test('a rule marked verified names a primary source and open items stay listed', () => {
+L31: test('the effective date is the enactment date, not a state implementation date', () => {
+L35: test('every state implementation row names its source, a quote and a real date or null', () => {
+L52: test('the Indian exemption is verified and states all three definitions', () => {
+
+FILE tests/agencyIsolation.test.js [test, 298 lines]
+L32: function tenant({ agencyId, hostname, displayName, householdName, primaryColor }) {
+L79: function startRouter(agencies) {
+L84: function requester(port) {
+L123: test('agency routing isolates staff, applicant, case, file, partner, consent, audit, and rule data', async (t) => {
+L284: test('agency storage roots keep legacy data in place and reject path-like IDs', () => {
+L291: test('host parsing accepts exact hostnames and rejects malformed or URL-like values', () => {
+LIMIT L129: householdName: 'Alpha Synthetic Household',
+LIMIT L136: householdName: 'Beta Synthetic Household',
+LIMIT L181: assert.deepEqual(alphaCases.json.cases.map((item) => item.householdName), ['Alpha Synthetic Household']);
+LIMIT L182: assert.deepEqual(betaCases.json.cases.map((item) => item.householdName), ['Beta Synthetic Household']);
+
+FILE tests/agencyRecovery.test.js [test, 126 lines]
+L18: function createAgency(dataDirectory, agencyId, householdName, uploadName, uploadText) {
+L34: function caseNames(databasePath) {
+L43: function sha256(path) {
+L47: test('agency recovery restores one agency database and uploads without changing another', (t) => {
+L94: test('agency recovery rejects another agency backup and detects tampering before replacement', (t) => {
+
+FILE tests/agencyRuntime.test.js [test, 32 lines]
+L9: test('runtime binds only validated synthetic profiles to exact unique hostnames', () => {
+L17: test('runtime refuses unconfigured agencies, duplicate hostnames, and live profiles', () => {
+LIMIT L9: test('runtime binds only validated synthetic profiles to exact unique hostnames', () => {
+LIMIT L11: assert.equal(configured.defaultAgencyId, 'synthetic-demo');
+LIMIT L12: assert.deepEqual(configured.agencies.map((agency) => agency.agencyId), ['synthetic-demo', 'synthetic-alt']);
+
+FILE tests/aiProviderSettings.test.js [test, 211 lines]
+L29: test('provider registry rejects unsafe or incomplete adapters and advertises only registered server code', () => {
+L49: test('provider settings page is a gated agency admin screen with no browser credentials', async (t) => {
+L62: test('owner can configure agency task routes and still sign in if provider settings are damaged', async (t) => {
+L116: test('Clerk-linked owner retains agency provider controls without changing authentication', async (t) => {
+L143: test('provider settings reject unregistered providers, credential fields, unsupported tasks, and stale writes', async (t) => {
+L186: test('agency provider settings remain isolated in separate agency databases', async (t) => {
+LIMIT L6: const syntheticAdapter = {
+LIMIT L7: id: 'synthetic-text',
+LIMIT L8: displayName: 'Synthetic Test Adapter',
+LIMIT L11: validateModelId: (modelId) => modelId === 'synthetic-model-v1',
+
+FILE tests/api.test.js [test, 355 lines]
+L10: function rawRequest(port, { method = 'GET', path, headers = {} }) {
+L22: describe('caseworker API', () => {
+L31: test('lists the sample queue by due date with statuses', async () => {
+L46: test('publishes a source-linked cross-level program directory without requiring sign-in', async () => {
+L57: test('serves the public directory page without staff authentication', async () => {
+L67: test('simulates only a no-data local routing check, never an authority submission', async () => {
+L88: test('a ready case comes with a server-side calculation and the rule set it used', async () => {
+L96: test('an amount that does not match the calculation is refused and nothing is saved', async () => {
+L111: test('approving the calculated amount saves the decision, and a retry with the same key does not duplicate it', async () => {
+L133: test('a decided case cannot be decided again or have its household changed', async () => {
+L147: test('reopening needs a reason, then the case can be decided again', async () => {
+L163: test('a household over the gross limit cannot be approved but can be denied', async () => {
+L176: test('an eligible household cannot be denied', async () => {
+L183: test('a pay statement case needs the caseworker to confirm the amount before a decision', async () => {
+L200: test('household facts change the calculation and are written to the history', async () => {
+L215: test('sending a case to a supervisor locks it until it is returned', async () => {
+L227: test('a case filed outside every loaded rule date reports the problem instead of a number', async () => {
+L235: test('the audit log stays intact through all of the above, and tampering is caught', async () => {
+L246: describe('applicant API', () => {
+L258: test('a session cannot enumerate other application numbers', async () => {
+L265: test('the instant check finds a record for 4826 and nothing for an application without one', async () => {
+L273: test('pay stubs: only real photos and PDFs are accepted, and at least one is needed', async () => {
+L293: test('sending pay stubs moves the case to the caseworker, who can open the file', async () => {
+L311: describe('request safety', () => {
+L320: test('requests that name another host are refused', async () => {
+L325: test('changes that come from another website are refused', async () => {
+L331: test('changes must be sent as JSON', async () => {
+L336: test('pages are served with a strict content policy and cannot read outside the public folder', async () => {
+L349: test('errors from the server never include internal details', async () => {
+LIMIT L51: assert.ok(json.programs.some((program) => program.shortName === 'SNAP' && program.workflowStatus === 'synthetic-review'));
+LIMIT L62: assert.match(page.text, /simulation-form/);
+LIMIT L63: assert.match(page.text, /Open synthetic SNAP demo/);
+LIMIT L71: body: { programId: 'phl-homestead', fixtureId: 'synthetic-route-test-v1' },
+
+FILE tests/applicantAuth.test.js [test, 118 lines]
+L12: test('all applicant routes reject application numbers alone, staff cookies, and consent cookies', async (t) => {
+L30: test('codes are single-use, hashed, case-scoped, and absent from audit data', async (t) => {
+L53: test('replacing or revoking a code ends sessions and old codes immediately', async (t) => {
+L73: test('code expiry, failure lockout, and generic errors do not reveal application existence', async (t) => {
+L93: test('sessions end on sign-out, inactivity, and absolute timeout', async (t) => {
+L111: test('applicant sign-in is rate limited independently of application existence', async (t) => {
+
+FILE tests/audit.test.js [test, 48 lines]
+L6: function databaseWithEntries(count) {
+L14: test('an empty audit log is intact', () => {
+L19: test('an untouched audit log is intact and reports its head hash', () => {
+L27: test('changing a row is detected at that row', () => {
+L36: test('deleting a middle row is detected', () => {
+L44: test('rewriting a row and its hash still breaks the next row', () => {
+
+FILE tests/calculation.test.js [test, 145 lines]
+L58: test(`calculation: ${row.name}`, () => {
+L68: test('every step names a regulation', () => {
+L78: test('the same facts always give the same answer', () => {
+L83: test('facts that are not whole numbers in range are refused', () => {
+L91: test('rule sets are chosen by effective date', () => {
+L100: test('rule sets do not overlap', () => {
+L107: test('fiscal year 2027 gives a different answer for the same facts', () => {
+L121: test('an incomplete rule set is reported', () => {
+L127: test('fiscal year 2026 table values match the FNS memo', () => {
+L137: test('rounds the earned income deduction and half of income to whole dollars at each step (7 CFR 273.10(e)(1)(ii)(A))', () => {
+
+FILE tests/clerkStaff.test.js [test, 118 lines]
+L8: function fixture(t, clock) {
+L16: test('Clerk signup alone grants no agency access; first owner requires private proof', (t) => {
+L32: test('linking an existing owner preserves its identity, password hash, role, and audit history', (t) => {
+L52: test('link codes expire, can be replaced, cannot change roles, and cannot rebind an identity', (t) => {
+L71: test('a Clerk identity needs a separate grant in each agency; codes do not cross stores', (t) => {
+L85: test('Clerk-mode APIs reject legacy staff cookies and forged identity headers', async (t) => {
+L96: test('verified Clerk requests stay forbidden until linked; authorization remains server-side', async (t) => {
+LIMIT L19: assert.throws(() => auth.completeClerkOwnerSetup({ code: 'wrong', username: 'ownername', displayName: 'Synthetic Owner' }, 'user_NewSignup'), { code: 'invalid_owner_setup' });
+LIMIT L22: assert.throws(() => auth.completeClerkOwnerSetup({ code, username: 'ownername', displayName: 'Synthetic Owner' }, null), { code: 'sign_in_required' });
+LIMIT L23: const { user } = auth.completeClerkOwnerSetup({ code, username: 'ownername', displayName: 'Synthetic Owner' }, 'user_NewSignup');
+
+FILE tests/codeDelivery.test.js [test, 319 lines]
+L18: function fixture(t, provider) {
+L40: test('synthetic destinations reject real contacts, extra fields, invalid types, and missing confirmations', (t) => {
+L55: test('verified and consented send is single-use, minimal, hashed, idempotent, and safely audited', async (t) => {
+L100: test('failures, unknown outcomes, explicit replacements, cooldown, and revocation do not silently resend', async (t) => {
+L126: test('limits apply to the case, destination, actor and agency across service restarts', async (t) => {
+L151: test('code expiry and synthetic contact retention are enforced; configuration cannot enable live mode', async (t) => {
+L171: test('policy changes, role restrictions, and disabled channels block new sends but allow safety withdrawal', async (t) => {
+L187: test('in-flight revocation, consent withdrawal, expiry and policy changes cannot restore credentials', async (t) => {
+L205: test('a provider exception is sanitized and pending operations become unknown after restart', async (t) => {
+L222: test('concurrent same-key sends reserve only one code and never dispatch twice', async (t) => {
+L247: test('issuing delivery and manual replacement codes does not reset sign-in failure counters', async (t) => {
+L258: test('HTTP delivery endpoints preserve authentication, admin permissions, input validation and origin checks', async (t) => {
+L285: test('agency-scoped contacts, policy, operations and staff cannot cross exact-host boundaries', async (t) => {
+LIMIT L16: const confirmation = { identityVerified: true, destinationVerified: true, consentGranted: true, consentVersion: 'synthetic-v1' };
+LIMIT L25: const args = { db, applicantAuth: auth, agencyId: 'synthetic-demo', displayName: 'Synthetic White Label', clock, ...(provider ? { provider } : {}) };
+LIMIT L28: const add = (channel = 'email', destination = '[email redacted]') => service.addDestination(caseId, { channel, destination, syntheticConfirmed: true }, admin);
+LIMIT L40: test('synthetic destinations reject real contacts, extra fields, invalid types, and missing confirmations', (t) => {
+
+FILE tests/consentAndLimits.test.js [test, 181 lines]
+L18: function hours(recordId, personId, month = '2026-05', amount = 80) {
+L23: describe('rate limiter', () => {
+L24: test('allows the limit, refuses the next hit, and starts a new window', () => {
+L38: test('keys from old windows are dropped, so memory stays bounded', () => {
+L48: describe('consent expiry', () => {
+L62: test('with no date, consent lasts one year and the answer says when it ends', async () => {
+L69: test('a person can choose a shorter end date, never longer than a year, never in the past', async () => {
+L79: test('after the end date the partner is refused with the date, and the person can give it again', async () => {
+L89: test('a record received while consent was valid keeps its place in the ledger after consent ends', async () => {
+L97: test('granting again with a new date changes the active consent, and with no date changes nothing', async () => {
+L107: test('staff see consents ending within 30 days, and the ledger lists each partner once', async () => {
+L118: test('a revoked consent still reads as revoked, not expired', async () => {
+L126: test('a database made before consent expiry gives each old consent one year from its grant date', () => {
+L144: describe('partner rate limits', () => {
+L153: test('refusals fill the audit log only up to the cap, then one summary line, and the sender gets a 429 with Retry-After', async () => {
+L171: test('one partner running out does not stop another, and accepted records still count as attempts', async () => {
+L176: test('sign-ins are limited by address, and a wrong guess does not reach the account after that', async () => {
+
+FILE tests/health.test.js [test, 14 lines]
+L5: test('health endpoint checks the agency database without exposing internals or requiring staff sign-in', async (t) => {
+
+FILE tests/helpContact.test.js [test, 15 lines]
+L5: test('missing and placeholder support numbers do not produce a fake call instruction', () => {
+L12: test('configured support numbers retain their agency-specific formatting', () => {
+LIMIT L5: test('missing and placeholder support numbers do not produce a fake call instruction', () => {
+LIMIT L6: for (const phone of [undefined, null, '', '  ', '[PHONE NUMBER]', 'not configured', '123']) {
+
+FILE tests/helpers/startTestServer.js [test, 180 lines]
+L21: export async function startTestServer({ signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false, staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifi
+L92: async function httpCall(path, { method = 'GET', headers = {}, body } = {}) {
+L113: async function call(path, { method = 'GET', body, headers = {}, rawBody, anonymous = false, as } = {}) {
+L141: async function personSignIn(personId, code, host = '127.0.0.1') {
+L147: async function personSession(personId, host = '127.0.0.1') {
+L151: async function applicantSession(applicationNumber) {
+LIMIT L24: const agencyDbs = new Map([['synthetic-demo', db]]);
+LIMIT L25: const agencyUploads = new Map([['synthetic-demo', uploads]]);
+LIMIT L48: if (agency.agencyId !== 'synthetic-demo') {
+
+FILE tests/ieeAdapters.test.js [test, 323 lines]
+L16: function registryFor(profiles = [profile], adapters = [createSyntheticSnapAdapter()]) {
+L20: test('agency profiles validate and freeze tenant branding and independent program bindings', () => {
+L29: test('agency profiles reject unsafe IDs, CSS values, live profiles without a state, and unknown fields', () => {
+L44: test('the registry keeps white-label profiles and their synthetic cases separate by agency', async () => {
+L68: test('income verification submissions are synthetic, minimal, and idempotent per agency', async () => {
+L86: test('Medicaid is explicitly disabled rather than falling back to a SNAP adapter', async () => {
+L94: test('the registry fails closed for unknown agencies, programs, and cross-program bindings', async () => {
+L124: test('adapter responses are validated and unexpected external fields are rejected', async () => {
+L143: test('provider requests contain only validated fields and malformed request objects are rejected', async () => {
+L190: test('malformed submission responses and unbound or wrong-environment adapters fail closed', async () => {
+L237: test('duplicate agency and adapter IDs are rejected', () => {
+L245: test('enabled program bindings must name a rule set for that program', () => {
+L272: test('malformed IDs, statuses, and idempotency keys are rejected', async () => {
+L306: test('a reused idempotency key cannot silently replay a different synthetic decision', async () => {
+LIMIT L6: import { createSyntheticSnapAdapter } from '../src/iee/syntheticSnapAdapter.js';
+LIMIT L16: function registryFor(profiles = [profile], adapters = [createSyntheticSnapAdapter()]) {
+LIMIT L22: assert.equal(validated.agencyId, 'synthetic-demo');
+LIMIT L44: test('the registry keeps white-label profiles and their synthetic cases separate by agency', async () => {
+
+FILE tests/mcp.test.js [test, 307 lines]
+L14: test('initialize returns the protocol version, tools capability and server info', () => {
+L21: test('notifications/initialized gets no reply', () => {
+L26: test('ping returns an empty result', () => {
+L30: test('tools/list names the five tools with input schemas', () => {
+L39: test('snap_limits: size 1 on a fiscal year 2026 date matches the rule file', () => {
+L52: test('snap_limits: fiscal year 2027 date and size 9 use the right table and increments', () => {
+L62: test('snap_limits: date defaults to today from the injected clock', () => {
+L71: test('snap_limits: a date outside every rule set is refused', () => {
+L80: test('snap_limits: bad household size and bad date are refused', () => {
+L92: test('snap_benefit: matches the calculation tests (one person, wages $1,200, first month)', () => {
+L106: test('snap_benefit: fiscal year 2027 and elderly or disabled cases match the calculation tests', () => {
+L116: test('snap_benefit: bad facts and uncovered dates are refused', () => {
+L131: test('abawd_rules: every exemption now carries a verified citation', () => {
+L142: test('abawd_rules: dependent child, hours and removed exemptions', () => {
+L155: test('abawd_rules: the age band is answered with its open conflict, and unknown topics are refused', () => {
+L164: test('list_rule_sets returns ids, dates and sources', () => {
+L171: test('every tool result carries citations and ruleSetId, including refusals', () => {
+L191: test('unknown tool is a JSON-RPC error', () => {
+L198: test('unknown method is a JSON-RPC error, and an unknown notification is silent', () => {
+L204: test('malformed JSON, batches and non-objects get JSON-RPC errors', () => {
+L214: test('a line over 64 KiB is refused, and the splitter recovers on the next line', () => {
+L230: function runSession(inputLines, { close = true } = {}) {
+L244: test('stdio process: initialize, tools/list and tools/call over newline-delimited JSON', async () => {
+L266: test('stdio process: an oversize line gets an error and the session continues', async () => {
+L273: test('abawd_status: meets, falls short, exempt, and ignores a removed exemption', () => {
+L292: test('abawd_status: age outside the band means not subject, and age 65 raises the open question', () => {
+L301: test('abawd_status: refuses bad input without guessing', () => {
+
+FILE tests/ownerSetup.test.js [test, 150 lines]
+L14: function fixture(t, options = {}) {
+L20: test('the owner is an exclusive protected administrator, with a single-use hashed setup code', (t) => {
+L42: test('codes cannot be guessed, reused after replacement, or used after expiry', (t) => {
+L54: test('invalid account details roll back without consuming the setup code', (t) => {
+L64: test('private assignment preserves an existing admin account and rejects non-admin or disabled accounts', (t) => {
+L82: test('one agency cannot claim ownership with another agency setup code', (t) => {
+L92: test('public setup requires private proof and creates one signed-in owner without changing existing staff', async (t) => {
+L119: test('setup attempts are rate limited', async (t) => {
+L128: test('legacy staff are preserved without silently assigning ownership, and initialization can repeat', (t) => {
+LIMIT L139: old.prepare("INSERT INTO staff_users(username, display_name, role, password_hash, created_at) VALUES ('existing', 'Synthetic Admin', 'admin', ?, ?)").run(hash, new Date().toISOString());
+
+FILE tests/partnerPortal.test.js [test, 156 lines]
+L11: test('browser and server canonical JSON write the same bytes', () => {
+L17: describe('sign-in sheet reading', () => {
+L18: test('reads quotes, doubled quotes, CRLF, a byte order mark and blank lines', () => {
+L23: test('finds columns by name in any order and any letter case', () => {
+L28: test('names the missing columns', () => {
+L34: describe('row checks', () => {
+L36: test('a good row has no problems', () => assert.deepEqual(rowProblems(good, limits), []));
+L37: test('each bad field is named', () => {
+L43: test('exemption rows need a real date range and a known code', () => {
+L53: test('batch ids and record ids match the server ID pattern', () => {
+L59: test('a private key file that is not a private key is refused in plain words', async () => {
+L63: describe('portal against the real server', () => {
+L86: test('a row signed in the browser module is accepted, and a repeat is a duplicate', async () => {
+L102: test('a record changed after signing is refused', async () => {
+L110: test('the server still refuses a row the partner type may not send', async () => {
+L116: test('the portal reads its choices from /api/partner/rules', async () => {
+L124: test('the pages and scripts are served', async () => {
+L132: describe('rules over HTTP', () => {
+L137: test('lists the five tools', async () => {
+L142: test('snap_limits answers with citations', async () => {
+L149: test('a refusal is a 422 with a message, and an unknown tool is a 404', async () => {
+
+FILE tests/partnerReview.test.js [test, 134 lines]
+L17: function hours(recordId, month, amount, extra = {}) {
+L23: describe('staff review queue and case ledger', () => {
+L35: test('a received record waits as pending, oldest first, and does not count', async () => {
+L48: test('approving makes the record count and is written to the audit log', async () => {
+L58: test('a decline needs a reason and the record never counts', async () => {
+L66: test('a record is reviewed once, and bad requests are named', async () => {
+L73: test('a correction replaces the old record only when staff approve it', async () => {
+L82: test('the ledger lists every record with its source, reviewer and flags', async () => {
+L95: test('a suspended partner or revoked consent flags approved records for another look', async () => {
+L104: test('a person with no records has an empty ledger', async () => {
+L111: test('a database made before review existed keeps counting its old records', () => {
+
+FILE tests/partners.test.js [test, 201 lines]
+L7: function makePartnerKeys() {
+L12: function signed(record, privateKey) {
+L19: async function approveAllPending(app) {
+L26: function hoursRecord(partnerId, personId, month, hours, activity, extra = {}) {
+L40: function exemptionRecord(partnerId, personId, code, startsOn, endsOn) {
+L53: test('canonical JSON sorts keys at every level', () => {
+L57: describe('ABAWD partner records API', () => {
+L86: test('the open spec is served', async () => {
+L92: test('a signed volunteer hours record from an approved partner with consent is accepted', async () => {
+L99: test('a record signed with the wrong key is refused', async () => {
+L105: test('changing a signed record after signing is refused', async () => {
+L113: test('a partner cannot send a record type its partner type does not allow', async () => {
+L119: test('a record for a person who gave no consent is refused', async () => {
+L125: test('an exemption removed by Public Law 119-21 is refused with the reason', async () => {
+L131: test('the same recordId cannot be sent twice', async () => {
+L139: test('a correction replaces the earlier record in the monthly status', async () => {
+L150: test('monthly status combines hours from several partners and applies exemptions', async () => {
+L169: test('revoked consent stops new records', async () => {
+L176: test('a suspended partner cannot send records', async () => {
+L184: test('only Ed25519 partner keys are accepted', async () => {
+L194: test('every accepted and refused record is in the audit chain, and the chain is intact', async () => {
+
+FILE tests/personConsent.test.js [test, 177 lines]
+L10: test('access codes are 12 characters with no look-alikes and survive how people type them', () => {
+L17: describe('person sign-in and consent', () => {
+L31: test('only signed-in staff can issue a code, and it is shown once and stored only as a hash', async () => {
+L43: test('the person signs in once with the code, with any spacing and case', async () => {
+L55: test('a wrong code, the wrong person and an unknown person all get the same answer', async () => {
+L66: test('a newer code replaces an older unused one, and a code ends after 24 hours', async () => {
+L76: test('five wrong codes lock that person for 15 minutes, even for the right code', async () => {
+L85: test('person routes need a person session; a staff cookie does not open them and a person cookie does not open staff routes', async () => {
+L95: test('a person sees only approved partners and chooses how long to share', async () => {
+L110: test('the person ID comes from the session, so a person cannot act for someone else', async () => {
+L121: test('revoking stops new records at once, and the audit log names the person and how it was done', async () => {
+L133: test('the old open consent routes are now staff only, and staff entries are marked as staff', async () => {
+L143: test('a person session ends after 15 idle minutes or one hour in all, and at sign-out', async () => {
+L164: test('the session route says whether a person is signed in', async () => {
+L170: test('sign-ins and failures reach the audit log without the code', async () => {
+
+FILE tests/platformOwner.test.js [test, 235 lines]
+L13: test('platform ownership persists in its private store without copying agency memberships', () => {
+L38: async function fixture(t) {
+L61: test('platform bootstrap requires a private, expiring, replaced, once-only code plus Clerk identity', async (t) => {
+L84: test('only platform owner may list agencies, inspect history, or request reason-required access', async (t) => {
+L111: test('audited owner access selects only its approved agency; ordinary users and other hosts cannot reuse it', async (t) => {
+L143: test('absolute access expiry, agency switching, and explicit exit revoke elevation but preserve platform ownership', async (t) => {
+L160: test('agency administrators cannot disable, demote, relink, reset, or claim the internal platform membership', async (t) => {
+L185: test('global ownership remains usable when the same identity has disabled agency access', async (t) => {
+L196: test('entry and protected requests are audited centrally and in the selected store without tokens or raw identities', async (t) => {
+L223: test('broken audit trails deny elevated operations without disabling Clerk platform ownership', async (t) => {
+LIMIT L53: async enter(agencyId = 'synthetic-alt', reasonCode = 'configuration', cookie) {
+LIMIT L95: assert.equal((await app.call('/api/platform/access', { method: 'POST', body: { agencyId: 'synthetic-alt', reasonCode: 'configuration' } })).status, expected);
+LIMIT L101: { agencyId: 'synthetic-alt' },
+LIMIT L103: { agencyId: 'synthetic-alt', reasonCode: 'free-form private case details' },
+
+FILE tests/platformRecovery.test.js [test, 249 lines]
+L20: function target(workspace, environment = 'development') {
+L40: function createAgencyMarkers(workspace) {
+L51: function agencyMarkerHashes(workspace) {
+L59: function prepareRecovery(workspace, environment = 'development') {
+L76: test('encrypted platform backup restores the pinned owner and audit then revokes access and setup proofs', (t) => {
+L129: test('tampered and cross-environment backups are rejected before replacing the platform store', (t) => {
+L174: test('a damaged store needs explicit repair approval while a readable different owner is never overwritten', (t) => {
+L211: test('source audit tampering blocks backup before it creates a recovery package', (t) => {
+L224: test('a lost platform data directory can be recreated from its separately retained target profile', (t) => {
+LIMIT L16: const ownerClerkId = 'user_SyntheticRecoveryOwner';
+LIMIT L17: const recoveryPassphrase = 'Synthetic-test-only-recovery-passphrase';
+LIMIT L29: .run('a'.repeat(64), 'synthetic-access', owner.id, 'synthetic-demo', 'test.example', 'audit_review',
+LIMIT L33: db.prepare('CREATE TABLE synthetic_marker (value TEXT NOT NULL)').run();
+
+FILE tests/programDirectory.test.js [test, 81 lines]
+L6: test('program directory has unique records, safe links, and a reviewed source date', () => {
+L33: test('the 13 Philadelphia codes found in JAWN remain explicitly inventoried', () => {
+L52: test('synthetic submission simulation is only a routing check and never claims a completed application', () => {
+L70: test('synthetic route simulation rejects arbitrary payloads and unverified source candidates', () => {
+LIMIT L4: import { createSyntheticSubmissionSimulator, SYNTHETIC_ROUTE_FIXTURE_ID } from '../src/programs/syntheticSubmissionSimulator.js';
+LIMIT L23: assert.ok(['synthetic-review', 'official-handoff', 'cycle-information', 'partner-handoff', 'source-review'].includes(program.workflowStatus));
+LIMIT L52: test('synthetic submission simulation is only a routing check and never claims a completed application', () => {
+LIMIT L53: const simulator = createSyntheticSubmissionSimulator({
+
+FILE tests/replitPreview.test.js [test, 47 lines]
+L6: function callHost(port, host, origin, method = 'GET') {
+L20: test('preview allows only the configured host and still rejects cross-site writes', async () => {
+L37: test('local mode keeps remote hosts and iframe embedding blocked', async () => {
+
+FILE tests/resendStaffInvite.test.js [test, 72 lines]
+L14: test('staff invite validation normalizes addresses and rejects malformed recipients', () => {
+L21: test('Resend invitations send only a one-time code and never log or return provider credentials', async () => {
+L47: test('email delivery errors stay generic and missing sender configuration fails closed', async () => {
+L64: test('email links use only the configured public agency host', () => {
+LIMIT L36: assert.equal(call[1].headers.authorization, 'Bearer synthetic-test-key');
+LIMIT L51: fetchImpl: async () => ({ ok: false, text: async () => 'synthetic private provider response' }),
+
+FILE tests/specSync.test.js [test, 108 lines]
+L22: function refsIn(value, found = []) {
+L33: test('every $ref in the spec points at something that exists', () => {
+L40: test('the activity, exemption and hours limits in the spec match the rule file', () => {
+L46: test('every error code a partner can get is documented, and every documented code exists in the code', () => {
+L59: test('the spec lists the statuses and headers the endpoint really uses', () => {
+L66: describe('the spec against a live server', () => {
+L79: test('an accepted record answers with exactly the documented fields, and it is pending', async () => {
+L88: test('a refusal carries a documented code and a message', async () => {
+L104: test('the served spec is the file in the repo', async () => {
+
+FILE tests/staffAdminCli.test.js [test, 36 lines]
+L10: test('staff admin CLI refuses to print identifiers or create one-time credentials without a terminal', (t) => {
+LIMIT L15: ['setup-owner', '--agency', 'synthetic-demo'],
+LIMIT L16: ['add', 'synthetic_user', 'Synthetic User', 'caseworker', '--agency', 'synthetic-demo'],
+LIMIT L17: ['list', '--agency', 'synthetic-demo'],
+LIMIT L27: assert.doesNotMatch(result.stdout, /Setup code|Temporary password|synthetic_user/);
+
+FILE tests/staffAuth.test.js [test, 193 lines]
+L7: test('passwords are salted scrypt hashes that check correctly', () => {
+L18: describe('who can reach what', () => {
+L23: test('staff routes are closed to a visitor who has not signed in', async () => {
+L32: test('applicant, partner, consent and rules routes stay open', async () => {
+L41: test('the session route says who is signed in and never shows a password hash', async () => {
+L51: test('the cookie is HttpOnly and SameSite=Strict, and the database stores only its hash', async () => {
+L61: test('a caseworker reviews records but cannot register partners or add staff', async () => {
+L70: test('the name on a decision is the signed-in person, not a setting', async () => {
+L81: test('sign-out ends the session at once', async () => {
+L88: test('a made-up cookie is refused', async () => {
+L92: test('the audit log still verifies after sign-ins and failures', async () => {
+L102: describe('sign-in limits and timeouts', () => {
+L108: test('a wrong password and an unknown user get the same answer', async () => {
+L116: test('five failures lock the account for 15 minutes, even for the right password', async () => {
+L123: test('a session ends after 30 idle minutes, and activity keeps it alive', async () => {
+L133: test('a session ends after 8 hours even when it is used all the time', async () => {
+L145: describe('accounts, temporary passwords and disabling', () => {
+L150: test('an admin adds a person with a temporary password that must be changed before anything else', async () => {
+L169: test('bad accounts are refused with a reason', async () => {
+L177: test('disabling an account ends its sessions, and the last admin cannot be disabled', async () => {
+L188: test('a reset gives a new temporary password and ends the sessions', () => {
+
+FILE tests/staffManagement.test.js [test, 535 lines]
+L12: async function clerkApp(t, options = {}) {
+L26: function link(auth, username, id) {
+L34: test('every staff management API rejects anonymous, unapproved, caseworker and disabled administrator requests', async (t) => {
+L57: test('administrators email one-time, email-bound staff invitations without exposing codes or retaining addresses', async (t) => {
+L119: test('owner protection, exact status validation, immediate revocation and pending-code invalidation are server enforced', async (t) => {
+L151: test('management-issued link codes expire at the exact deadline and never appear in listings again', async (t) => {
+L166: test('a failed email delivery never exposes or leaves a usable staff link code', async (t) => {
+L191: test('staff invitations fail closed when the email sender is not configured', async (t) => {
+L203: test('rate limits block repeat invitation attempts without invalidating the existing invitation', async (t) => {
+L217: test('staff management stays within the exact-host agency, even with forged scope and forwarding headers', async (t) => {
+L246: test('owners and administrators review only safe staff access fields without changing the audit chain', async (t) => {
+L301: test('staff history uses bounded stable newest-first pages and rejects invalid cursors', async (t) => {
+L328: test('history resolves legacy actors without guessing between duplicate display names', async (t) => {
+L342: test('staff history follows exact-host agency permissions and ignores forged scope', async (t) => {
+L371: test('editing a linked grant preserves IDs, credentials, case history and audit attribution while permissions change next request', async (t) => {
+L413: test('detail edits reject invalid and extra fields atomically, including ownership, status and identity changes', async (t) => {
+L435: test('self-demotion protects the last active admin and otherwise ends admin access on the next request', async (t) => {
+L454: test('owners can correct names but nobody can demote, transfer or remove ownership through edits', async (t) => {
+L470: test('disabled and unlinked grant edits preserve status and pending codes; no-op edits create no audit event', async (t) => {
+L494: test('edits authorize and mutate only the exact-host agency, ignoring forged scope and metadata', async (t) => {
+L521: test('legacy local sessions also pick up corrected names and permissions without replacement sessions', async (t) => {
+LIMIT L8: username, displayName: 'Synthetic Staff', role, inviteEmail: `${username}@example.invalid`, identityVerified: true,
+LIMIT L27: auth.linkClerkAccount({ code: auth.issueClerkLink(username, 'synthetic operator').code }, id);
+LIMIT L170: if (failDelivery) throw new Error('synthetic provider failure');
+LIMIT L177: assert.equal(response.text.includes('synthetic provider failure'), false);
+
+FILE tests/startup.test.js [test, 69 lines]
+L10: test('the actual startup accepts the Replit preview hostname exactly once', { timeout: 20000 }, async (t) => {
+L52: function get(hostname, path) {
+LIMIT L18: const previewHostname = 'synthetic-preview.example.test';
+LIMIT L22: CLERK_PUBLISHABLE_KEY: `pk_test_${Buffer.from('synthetic.clerk.accounts.dev$').toString('base64')}`,
+LIMIT L23: CLERK_SECRET_KEY: 'sk_test_synthetic_fixture_not_a_real_key' },
+LIMIT L67: assert.equal(await get('synthetic-alt.localhost', '/healthz'), 200);
+
+FILE tests/startupPreview.test.js [test, 43 lines]
+L10: test('startup assigns the Replit development alias once and serves its exact-host health check', async (t) => {
+
+FILE tests/supportWorkspace.test.js [test, 165 lines]
+L10: function fixture(agencyId) {
+L19: test('support work is synthetic, persists history and gates sensitive details on staff-specific verification', (t) => {
+L59: test('permissions, queues, handoff, escalation, notice gates and response hours are enforced', (t) => {
+L107: test('separate agency stores cannot read, assign, or update another agency interaction', (t) => {
+L123: test('authenticated HTTP routes persist support work and keep it on the agency host', async (t) => {
+LIMIT L19: test('support work is synthetic, persists history and gates sensitive details on staff-specific verification', (t) => {
+LIMIT L157: const beta = await app.signIn('tester', TEST_PASSWORD, 'synthetic-alt.localhost');
+LIMIT L159: as: beta.cookie, headers: { host: 'synthetic-alt.localhost' },

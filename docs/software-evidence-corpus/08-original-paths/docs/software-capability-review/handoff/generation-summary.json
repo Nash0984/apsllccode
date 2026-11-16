@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-11-13T16:39:11.224634+00:00",
+  "parent_records": 1696,
+  "exact_text_fragments": 3703,
+  "remaining_file_and_archive_records": 11995,
+  "reachable_research_commits": 16,
+  "historical_path_versions": 233,
+  "historical_unique_blobs": 232,
+  "retained_cache_outputs": 111,
+  "previous_parent_records_preserved": 1638,
+  "input_mode": "reuse_previously_recovered_indices_and_payloads_no_recovery_search",
+  "new_history_or_cache_search_performed": false,
+  "source_research_extended": false
+}

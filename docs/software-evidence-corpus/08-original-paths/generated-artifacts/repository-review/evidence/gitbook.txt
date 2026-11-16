@@ -1,0 +1,10 @@
+FILE gitbook/README.md [documentation, 24 lines]
+L1: # GitBook sites
+
+FILE gitbook/content-classification.json [config, ? lines]
+
+
+FILE gitbook/internal/gitbook-docs.yaml [config, ? lines]
+
+
+FILE gitbook/public/gitbook-docs.yaml [config, ? lines]

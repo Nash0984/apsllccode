@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-13",
+  "status": "missing_prior_source; user_approved_record_limitation_and_continue",
+  "repository": "Nash0984/jawnarch",
+  "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+  "expected_path": ".pythonlibs/lib/python3.13/site-packages/policyengine_us",
+  "expected_version_from_prior_report": "1.824.7",
+  "expectation_source": "outputs/jawn-rule-source-inventory-2026-10-16/findings.json",
+  "expectation_lines": "105-112",
+  "expectation_source_evidence_id": "R04",
+  "prior_report_counts_only": {
+    "variable_python_files": 5984,
+    "parameter_yaml_files": 5964,
+    "reform_python_files": 276
+  },
+  "checks": [
+    {"location": "exact Git object at the pinned revision", "exists": false},
+    {"location": "same exact path within the restored pinned source snapshot", "exists": false},
+    {"location": "same exact path within the current Replit workspace", "exists": false}
+  ],
+  "classification": "The report identifies an installed third-party PolicyEngine corpus, not user-authored JAWN source. Its original contents cannot currently be inspected or identity-matched.",
+  "what_was_not_done": [
+    "No replacement package was installed or downloaded.",
+    "No source code was executed.",
+    "No workbook or archive was substituted for the missing original source.",
+    "No further source search was performed after this first confirmed gap."
+  ],
+  "completed_work_preserved": "J01-J10 and R01-R04 are synchronized into source-evidence.json and source-files.jsonl with exact hashes and source ranges. The four historical reports are assessed as report contents only; their referenced implementation bodies remain separately pending.",
+  "user_direction_needed": false,
+  "user_direction": "Record limitation and continue (recommended)",
+  "accepted_boundary": "Original PolicyEngine source is unavailable. Preserve the historical corpus report and inspect retained exports as separate sources, not substitutes for the missing original. The paired distribution metadata was not checked and remains unverified within this accepted external-package limitation.",
+  "resume_point": "Continue with the saved rule JSON/workbook bodies and their implementation provenance. Retain third-party/authored and historical/current boundaries; do not install a replacement or infer missing source contents."
+}

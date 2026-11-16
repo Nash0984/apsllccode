@@ -1,0 +1,58 @@
+FILE artifacts/jawn-iee/source/governance/integrationReadiness/schema.ts [source, 108 lines]
+L12: export const INTEGRATION_READINESS_CLASSIFICATIONS = [
+L22: export type IntegrationReadinessClassification =
+L25: export const INTEGRATION_READINESS_LIFECYCLE_STATES = [
+L32: export type IntegrationReadinessLifecycle =
+L35: export const externalIntegrationReadiness = pgTable(
+L82: export const externalIntegrationReadinessRevisions = pgTable(
+L103: export type ExternalIntegrationReadiness =
+L105: export type InsertExternalIntegrationReadiness =
+L107: export type ExternalIntegrationReadinessRevision =
+LIMIT L15: 'intentionally_unavailable',
+LIMIT L61: failClosedBehavior: text('fail_closed_behavior').notNull(),
+
+FILE artifacts/jawn-iee/source/governance/integrationReadiness/service.test.ts [test, 142 lines]
+L5: type IntegrationGateRequest,
+L16: function makeRecord(
+L72: test('a source-only evaluation cannot authorize a pilot call', () => {
+L83: test('ongoing authority can authorize a current pilot without an artificial expiry', () => {
+L98: test('an expiring authority blocks after its explicit expiry', () => {
+L127: test('stale validation blocks use even when credentials and authority are current', () => {
+
+FILE artifacts/jawn-iee/source/governance/integrationReadiness/service.ts [source, 447 lines]
+L6: type IntegrationProductBinding,
+L7: type IntegrationReadinessDecision,
+L8: type OperationalProduct,
+L13: type ExternalIntegrationReadiness,
+L14: type IntegrationReadinessClassification,
+L17: export const GOVERNED_EXTERNAL_SOURCE_IDS = [
+L27: export type GovernedExternalSourceId =
+L30: export function isGovernedExternalSourceId(
+L36: export type IntegrationReadinessOperatorStatus =
+L39: export interface IntegrationGateRequest {
+L45: export interface SerializedIntegrationReadiness {
+L77: export interface IntegrationReadinessReport {
+L97: function isMissingReadinessTable(error: unknown): boolean {
+L111: function asDate(value: Date | null): string | null {
+L115: function asClassification(value: string): IntegrationReadinessClassification {
+L131: function readObject(
+L142: function readStringArray(value: unknown): string[] {
+L148: function buildTargetBinding(
+L245: function evaluateTargetBinding(
+L260: export function evaluateIntegrationReadinessRecord(
+L285: export function serializeIntegrationReadiness(
+L322: export async function loadIntegrationReadiness(): Promise<IntegrationReadinessReport> {
+L393: export async function isIntegrationProductionReady(
+L405: export async function getIntegrationProductionGate(
+L442: export async function getIntegrationReadinessRecord(sourceId: string) {
+LIMIT L94: unavailableReason?: string;
+LIMIT L120: 'intentionally_unavailable',
+LIMIT L277: decision?.decision === 'intentionally_unavailable'
+LIMIT L387: unavailableReason:
+
+FILE artifacts/jawn-iee/source/governance/operationalAuthority/schema.ts [source, 73 lines]
+L20: export const operationalAuthorityRecords = pgTable(
+L47: export const operationalAuthorityRevisions = pgTable(
+L68: export type OperationalAuthorityRecord =
+L70: export type InsertOperationalAuthorityRecord =
+L72: export type OperationalAuthorityRevision =

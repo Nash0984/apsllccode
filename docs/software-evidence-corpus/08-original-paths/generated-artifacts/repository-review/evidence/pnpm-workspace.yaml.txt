@@ -1,0 +1,71 @@
+FILE pnpm-workspace.yaml [config, 70 lines]
+L1: packages:
+L2:   - artifacts/jawn-architecture-review
+L3:   - artifacts/jawn-benefits-portal
+L4:   - artifacts/jawn-benefits-mobile
+L5:   - artifacts/jawn-canvas
+L6:   - artifacts/jawn-iee
+L7:   - artifacts/jawn-policy-reference
+L8:   - artifacts/jawn-north-star
+L9:   - artifacts/jawn-quality-control
+L10:   - artifacts/jawn-vita-efile-diy
+L11:   - lib/*
+L12:   - lib/integrations/*
+L13:   - scripts
+L14: 
+L15: catalog:
+L16:   '@playwright/test': ^1.64.1
+L17:   '@replit/vite-plugin-cartographer': ^0.5.21
+L18:   '@replit/vite-plugin-dev-banner': ^0.1.2
+L19:   '@replit/vite-plugin-runtime-error-modal': ^0.0.6
+L20:   '@tailwindcss/vite': ^4.3.3
+L21:   '@tanstack/react-query': ^5.104.5
+L22:   '@types/node': ^25.9.9
+L23:   '@types/react': ~19.2.18
+L24:   '@types/react-dom': ~19.2.7
+L25:   '@vitejs/plugin-react': ^5.2.0
+L26:   class-variance-authority: ^0.7.1
+L27:   clsx: ^2.1.1
+L28:   drizzle-orm: ^0.45.4
+L29:   framer-motion: ^12.43.0
+L30:   lucide-react: ^0.545.0
+L31:   react: ^19.3.1
+L32:   react-dom: ^19.3.1
+L33:   tailwind-merge: ^3.7.0
+L34:   tailwindcss: ^4.3.3
+L35:   tsx: ^4.23.15
+L36:   typescript: ~5.9.3
+L37:   vite: ^7.3.7
+L38:   wouter: ^3.3.5
+L39:   zod: ^3.25.76
+L40: 
+L41: onlyBuiltDependencies:
+L42:   - '@swc/core'
+L43:   - esbuild
+L44:   - msw
+L45:   - unrs-resolver
+L46: 
+L47: overrides:
+L48:   '@grpc/grpc-js@1': ^1.14.5
+L49:   ajv@8: ^8.18.0
+L50:   body-parser@1: ^1.20.9
+L51:   brace-expansion@1: ^1.1.21
+L52:   brace-expansion@5: ^5.0.12
+L53:   fast-copy@4: ^4.1.0
+L54:   fast-uri@3: ^3.1.9
+L55:   ip-address@10: ^10.7.4
+L56:   js-yaml@4: ^4.3.2
+L57:   markdown-it@14: ^14.3.3
+L58:   node-forge@1: ^1.4.1
+L59:   postcss-selector-parser@6: ^6.1.5
+L60:   qs@6: ^6.16.1
+L61:   smol-toml@1: ^1.9.1
+L62:   source-map-js@1: ^1.2.2
+L63:   vite@7: ^7.3.7
+L64: 
+L65: # gts 7.0.0 requires 'globals' in build/src/index.js but does not declare it,
+L66: # so the repository's eslint.config.js fails to load under pnpm.
+L67: packageExtensions:
+L68:   gts@7.0.0:
+L69:     dependencies:
+L70:       globals: ^15.15.0

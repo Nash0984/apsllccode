@@ -3,41 +3,11 @@ name: Source access routes
 description: Native discovery, Admin API and source-control access; distinguishes authorization, attachment, callable runtime access and output restrictions.
 ---
 
-## Branding work: creation and preservation
-
-For brand-direction work, use integrations to enhance creation and preserve the finished state, not to search connected accounts for existing material unless the owner specifically requests that search.
-
-**Why:** The owner explicitly corrected a branding exploration that used connected accounts as a recovery search instead of supporting the requested creative work and saving its output.
-
-**How to apply:** Use the local approved voice, verified assets and current theme sources as the starting point. Keep source code, design boards and exported records linked, distinguish proposed designs from live applications, and save finished outputs through the requested connected services. Obtain any separately required confirmation before creating a new external board.
-
 For Replit project discovery, check the native past-work skill before treating the Enterprise Admin API as the only route. A locally installed skill may document a callback that is not exposed in the current execution context.
 
 **Why:** The native project-discovery skill was present despite not appearing in skill-search results, but its documented callback failed as undefined in this project session. The Admin API's separate authentication failure did not explain that missing callback.
 
 **How to apply:** Locate the relevant skill by targeted filename search when necessary, follow its documented interface, and distinguish an unavailable runtime callback from an authentication or connection problem. Do not request another key or reconnect an account to fix an absent callback, and do not claim account-wide access from a workspace artifact list.
-
-## Admin API capability boundaries
-
-Consult the live Admin API OpenAPI contract, not only the skill's endpoint
-summary. Its directory and administrative permissions do not establish
-cross-project filesystem, shell or source-export access. The project listing
-explicitly excludes personal-workspace projects.
-
-**Why:** The owner asked whether the Admin API could provide complete source
-context across projects and explicitly requested checking write capabilities
-too. The live contract included membership, publishing and budget approval
-operations absent from the skill's shorter endpoint table, but no source-file
-operations. Broad administrative write authority is not code access.
-
-**How to apply:** Distinguish supported operations, credentials present,
-successful authenticated requests and verified permissions. Being inside the
-editor does not establish authentication to this separate documented API.
-Use existing credentials without displaying them; do not request replacements
-when the API cannot supply the source material needed anyway. Agent-side
-diagnostics do not require adding an Admin API client or Replit dependencies
-to either website. Never test write permissions by changing budgets, granting
-membership or publishing a project without the corresponding intended action.
 
 ## Required readiness checks
 
@@ -63,14 +33,6 @@ GitHub authorization and attachment can succeed while the API integration remain
 
 **How to apply:** Confirm the current API integration status without repeatedly attaching or requesting reconnection. If an alternative route is authorized, verify current CLI authentication without inspecting credentials before relying on it. If neither route is callable, record the precise limitation rather than assuming historic access persists. For source access, inspect the workspace's Git remote and use its authenticated Git proxy with read-only Git commands. Named-repository access is not account-wide enumeration; record actual listing scope and pagination.
 
-Once an authorized route has successfully read the needed private repositories,
-use it for the remaining source work instead of repeating access checks or
-treating a different connector's limitation as a prerequisite.
-
-**Why:** The owner explicitly states that GitHub is already fully connected
-and no additional access remains to grant. Working CLI/API and Git-proxy reads
-must advance the website task, not lead back to permission requests.
-
 For substantial repository review, prefer a shallow snapshot fetched as a batch over lazily checking out a blobless clone through this proxy. Keep large review snapshots in an ignored directory within the workspace rather than relying on temporary directories for persistence.
 
 **Why:** Lazy checkout incurred a separate remote round trip for individual blobs and stalled, whereas full shallow snapshots transferred efficiently. Temporary-directory review copies were unavailable in a later session.
@@ -82,9 +44,3 @@ Do not generalize the GitHub runtime limitation to all connected services. Autho
 **Why:** Alternate connected services successfully exposed project records and a named product description even while GitHub repository access remained unavailable.
 
 **How to apply:** Use narrowly scoped, read-only inventory and documentation calls to identify candidate applications. A database name or deployment record is a lead, not proof of application behavior, authorship, completion or a public live URL; verify those separately before publishing portfolio claims.
-
-Identify software sources to the owner using the GitHub owner/repository **and the exact corresponding Replit project name** together.
-
-**Why:** The owner requested this pairing so project references and source-selection questions are unambiguous.
-
-**How to apply:** Verify the mapping from actual project metadata or owner confirmation. Do not assume a repository name, product title, artifact title or local cache directory is the Replit project name. Explicitly mark an unverified half of the pairing instead of inventing it.

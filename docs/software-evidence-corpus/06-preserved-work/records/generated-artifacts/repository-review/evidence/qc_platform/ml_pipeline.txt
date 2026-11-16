@@ -1,0 +1,86 @@
+FILE ml_pipeline/PIPELINE.md [documentation, 77 lines]
+L1: # ML pipeline register for qc-platform
+L5: ## Models in the platform
+L17: ## Step status (all models)
+L31: ## Gate A contracts (draft, not approved)
+L43: ## Gates
+L50: ## D2. Real data: USDA SNAP Quality Control Database, public-use files (added 2026-10-16)
+L71: ## Where the data and model records live on Hugging Face (private, account grahamoneill1984)
+
+FILE ml_pipeline/build_public_qc.py [source, 60 lines]
+
+
+FILE ml_pipeline/data_profile.json [config, ? lines]
+
+
+FILE ml_pipeline/figures/01_missingness.png [asset-or-data, ? lines]
+
+
+FILE ml_pipeline/figures/02_correlations.png [asset-or-data, ? lines]
+
+
+FILE ml_pipeline/figures/02_distributions.png [asset-or-data, ? lines]
+
+
+FILE ml_pipeline/figures/02_target_balance.png [asset-or-data, ? lines]
+
+
+FILE ml_pipeline/figures/02_temporal_coverage.png [asset-or-data, ? lines]
+
+
+FILE ml_pipeline/guard.py [source, 768 lines]
+L32: class LeakageError(RuntimeError):
+L36: class TemporalSplitRequired(LeakageError):
+L40: class OverlapLeakage(LeakageError):
+L44: def _row_hashes(df: pd.DataFrame) -> np.ndarray:
+L48: def _fingerprint(df: pd.DataFrame) -> str:
+L55: def check_no_overlap(*frames: pd.DataFrame) -> None:
+L67: def _datetime_columns(df: pd.DataFrame) -> list[str]:
+L73: def _tie_safe_cut(sorted_values, position):
+L89: def _time_indices(df, time_col, n_train, n_val):
+L116: def _group_indices(df, group_col, n_test, n_val, rng):
+L140: def _stratified_indices(df, target, test_size, val_size, rng):
+L156: def split(
+L236: class TestSetAlreadyUsed(LeakageError):
+L240: class TestSetTampered(LeakageError):
+L247: def _override_allows(pipeline_md: Path, what: str) -> bool:
+L259: def final_test(
+L323: def _num(x):
+L331: def _integer_like(values: pd.Series) -> bool:
+L342: def _column_kind(series: pd.Series) -> str:
+L361: def _column_stats(full: pd.Series, sample: pd.Series, kind: str) -> dict:
+L401: def _target_info(y: pd.Series) -> dict:
+L426: def _leakage_suspects(
+L483: def _entity_candidates(df: pd.DataFrame, kinds: dict) -> list[str]:
+L497: def profile(
+L585: def _plt():
+L598: def _ledger(pipeline_md: Path, filename: str, explanation: str) -> None:
+L610: def fig(
+L635: def eda_figures(
+LIMIT L244: _NEGATED = re.compile(r"\b(?:no|none|not|never|pending|awaiting|todo)\b", re.I)
+
+FILE ml_pipeline/public_qc_sha256.txt [documentation, 8 lines]
+L1: 4171c79b2b08a219515036c8140d5cb2440e3bd844492313c2ae2c9a653cd45b  FY2020TechDoc.pdf
+L2: 71089b96e12afa50ae5583c7927f37be5e78852eb02ccf94712ce323e75757cc  FY2021TechDoc.pdf
+L3: f32e4627a5ec3d10c2ea672e5e3fce17f5950401458b404dd46ffbf2e64219a8  FY2022TechDoc.pdf
+
+FILE ml_pipeline/seeded_cases.csv [asset-or-data, ? lines]
+
+
+FILE ml_pipeline/test_guard.py [source, 187 lines]
+L18: def _monthly_frame(rows_per_month):
+L32: def _accuracy(y_true, y_pred):
+L37: def test_override_line_saying_no_is_refused(tmp_path):
+L44: def test_override_line_saying_none_or_never_is_refused(tmp_path):
+L53: def test_agreed_override_line_is_accepted(tmp_path):
+L62: def test_second_final_test_is_blocked_by_no_override_line(tmp_path):
+L71: def predict(features):
+L95: def test_time_split_never_puts_one_timestamp_in_two_splits(tmp_path):
+L108: def test_time_split_is_chronological(tmp_path):
+L118: def test_time_split_refuses_missing_timestamps(tmp_path):
+L126: def test_time_split_refuses_group_column(tmp_path):
+L140: def test_tie_safe_cut_moves_to_nearest_change():
+L147: def test_tie_safe_cut_refuses_one_distinct_value():
+L153: def test_group_split_accepts_missing_group_values(tmp_path):
+L174: def test_group_split_keeps_each_group_in_one_split(tmp_path):
+LIMIT L7: # Data handled: none - synthetic frames built in the test, written to a temporary folder.

@@ -1,0 +1,331 @@
+FILE public/ai-provider-settings.html [source, 99 lines]
+LIMIT L36: <p>Provider settings do not change staff sign-in, owner status, agency roles, benefit rules, or application submission. The owner can return here and disable routing even if a provider is unavailable.
+
+FILE public/aiProviderSettings.css [source, 46 lines]
+
+
+FILE public/aiProviderSettings.js [source, 223 lines]
+L18: function showNotice(kind, title, message, retry = null) {
+L25: function profileFor(id) {
+L29: function providerFor(id) {
+L33: function renderCatalog() {
+L49: function renderProfiles() {
+L89: function renderRoutes() {
+L123: function render() {
+L139: async function loadSettings() {
+LIMIT L59: h('p', {}, 'Provider: ', provider?.displayName ?? `Unavailable adapter (${profile.providerId})`),
+LIMIT L72: h('span', {}, `Profile enabled${!profile.adapterAvailable ? '; adapter unavailable' : ''}`)),
+LIMIT L103: `${currentProfile.profileId} · unavailable; remove or replace`));
+
+FILE public/apply.html [source, 28 lines]
+
+
+FILE public/apply.js [source, 333 lines]
+L19: function clearApplicant(message = '') {
+L46: function go(step) {
+L52: function fail(error) {
+L64: function progress() {
+L79: function findStep() {
+L118: function chooseStep() {
+L174: function reviewAutoStep() {
+L205: function docsStep() {
+L261: function sendStep() {
+L287: function doneStep() {
+L299: function render() {
+LIMIT L291: h('div', { class: 'message message-success' }, h('h1', {}, 'Income recorded in the demo'), h('p', {}, `Synthetic application ${state.applicationNumber}`)),
+LIMIT L294: h('p', {}, 'To correct the test record, ask the person who supplied your access code and give your synthetic application number.'),
+LIMIT L303: h('strong', {}, 'Development demo — synthetic data only'),
+
+FILE public/canonicalJson.js [source, 14 lines]
+L5: export function canonicalJson(value) {
+
+FILE public/caseworker.html [source, 39 lines]
+
+
+FILE public/caseworker.js [source, 501 lines]
+L23: function newDecisionKey() {
+L27: function showNotice(kind, title, text) {
+L31: async function run(action) {
+L45: async function refresh({ keepNotice = false } = {}) {
+L57: async function select(id) {
+L67: function renderQueue() {
+L94: function compareBox(detail) {
+L109: function incomeSection(detail) {
+L190: function householdSection(detail) {
+L254: function calculationSection(detail) {
+L280: function historySection(detail) {
+L293: function disclosureForm(summaryText, label, buttonText, onSubmit) {
+L313: function decisionBar(detail) {
+L388: function submitDecision(event) {
+L405: function applicantAccessSection(detail) {
+L446: function renderDetail() {
+L470: function renderAll() {
+
+FILE public/codeDelivery.js [source, 513 lines]
+L50: function pathFor(caseId, suffix = '') {
+L54: function statusChip(label, tone = '') {
+L58: function buildSectionContents(section, caseId, data, load) {
+L166: function destinationCard(item) {
+L210: function verifyForm(destinationId) {
+L246: function buildSendCard(data, caseId, load) {
+L388: function deliveryCard(item) {
+L403: function policyEditor(policy, load, caseId) {
+L475: function apiMessage(error) {
+L480: function uncertainError(error) {
+L484: export function codeDeliverySection(caseId) {
+L495: async function load() {
+LIMIT L3: const CONSENT_VERSION = 'synthetic-v1';
+LIMIT L30: simulation_complete: 'The synthetic provider completed the simulation. No real message was sent.',
+LIMIT L31: simulated_rejection: 'The synthetic provider rejected this attempt. The code was revoked.',
+LIMIT L32: simulated_timeout: 'The synthetic provider timed out. The result is unknown; no automatic retry occurred.',
+
+FILE public/consent.html [source, 25 lines]
+
+
+FILE public/consent.js [source, 113 lines]
+L14: function endDateFor(months) {
+L21: function signInView() {
+L44: function consentRow(consent, refresh) {
+L63: function shareForm(partners, consents, refresh) {
+L84: async function showConsents() {
+LIMIT L25: const code = h('input', { class: 'input input-wide', id: 'code', type: 'text', autocomplete: 'one-time-code', autocapitalize: 'characters', required: true, placeholder: 'ABCD-EFGH-JKLM' });
+
+FILE public/logo.svg [asset-or-data, ? lines]
+
+
+FILE public/partner.html [source, 39 lines]
+LIMIT L24: <strong>Development demo — synthetic records only</strong>
+LIMIT L27: <p class="section-note">Upload a synthetic sign-in sheet, check each row, then submit to the demo. Your staff approve every row. The portal signs it in this browser, so your private key never leaves y
+
+FILE public/partner.js [source, 181 lines]
+L13: function field(id, label, input, hint) {
+L18: function problemsFor(row) {
+L24: function addRow(row) {
+L31: function identitySection() {
+L56: function sheetSection() {
+L91: function exemptionSection() {
+L110: function describe(row) {
+L115: function reviewSection() {
+L167: function render() {
+LIMIT L33: const partnerId = h('input', { class: 'input', id: 'partner-id', name: 'partnerId', type: 'text', autocomplete: 'off', placeholder: 'food-bank-12' });
+LIMIT L50: field('partner-id', 'Partner ID', partnerId, 'The ID registered for your synthetic test organization.'),
+
+FILE public/partnerImport.js [source, 143 lines]
+L5: export const SHEET_COLUMNS = ['personId', 'month', 'activity', 'hours'];
+L10: export function parseCsv(text) {
+L47: export function readSheet(text) {
+L61: export function rowProblems(row, { activities, maximumHours }) {
+L75: export function exemptionProblems(row, { codes }) {
+L84: export function buildRecord({ partnerId, row, recordId, issuedAt }) {
+L108: export function newBatchId(now = new Date(), randomHex = () => crypto.getRandomValues(new Uint8Array(3)).reduce((text, byte) => text + byte.toString(16).padStart(2, '0'), '')) {
+L113: export const recordIdFor = (batchId, line) => `${batchId}-r${line}`;
+L121: export async function importPrivateKey(pem) {
+L140: export async function signRecord(privateKey, record) {
+
+FILE public/platform-owner.html [source, 30 lines]
+
+
+FILE public/platformOwner.css [source, 401 lines]
+
+
+FILE public/platformOwner.js [source, 394 lines]
+L6: function text(value, fallback = '—') {
+L10: function dateTime(value) {
+L19: function setHeader({ signOut = false, signedInLabel = '' } = {}) {
+L29: function notice(message, kind = 'error') {
+L38: function pageIntro(kicker, title, description, number) {
+L47: function showFatal(message) {
+L55: function renderSignedOut() {
+L69: function renderSetup() {
+L132: function renderDenied() {
+L145: function agencyRecord(agency) {
+L157: function renderActiveAccess(active) {
+L175: function historyField(label, value, className = '') {
+L181: function renderHistoryEvents(events) {
+L201: async function loadHistory(container, button) {
+L234: function renderOwner(session) {
+L358: async function load() {
+LIMIT L12: if (!value || Number.isNaN(date.getTime())) return 'Time unavailable';
+LIMIT L49: pageIntro('Platform operations', 'Console unavailable', 'The platform access check did not complete.', '—'),
+
+FILE public/programs/index.html [source, 89 lines]
+LIMIT L16: <a href="/apply.html">Open synthetic SNAP demo</a>
+LIMIT L46: <input class="filter-input" id="program-search" type="search" autocomplete="off" placeholder="Try “food” or “water”">
+LIMIT L66: <section class="simulation-panel" aria-labelledby="simulation-heading">
+LIMIT L68: <h2 id="simulation-heading">Check the local handoff wiring</h2>
+
+FILE public/programs/programs.css [source, 161 lines]
+LIMIT L133: .simulation-panel { margin-top: 30px; padding: 20px; border: 1px dashed #79958b; background: #edf4ef; }
+LIMIT L134: .simulation-panel h2 { margin: 4px 0 7px; font: 500 26px/1.2 Georgia, "Times New Roman", serif; }
+LIMIT L135: .simulation-panel > p:not(.eyebrow) { max-width: 820px; color: var(--directory-muted); }
+LIMIT L136: .simulation-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-top: 14px; }
+
+FILE public/programs/programs.js [source, 200 lines]
+L18: function approvedSourceUrl(value) {
+L29: function safeExternalLink(url, label, className = 'source-link') {
+L36: function formatDate(value) {
+L43: function createCard(program) {
+L80: function filteredPrograms() {
+L93: function showEmpty(title, message, withReset) {
+L102: function render() {
+L111: function resetFilters() {
+L119: function populateFilter(select, values, firstLabel) {
+L126: function populateSimulationPrograms() {
+L131: async function runSimulation(event) {
+L171: async function loadDirectory() {
+LIMIT L11: const simulationForm = document.getElementById('simulation-form');
+LIMIT L12: const simulationProgram = document.getElementById('simulation-program');
+LIMIT L13: const simulationButton = document.getElementById('simulation-button');
+LIMIT L14: const simulationResult = document.getElementById('simulation-result');
+
+FILE public/review.html [source, 44 lines]
+
+
+FILE public/review.js [source, 192 lines]
+L16: function describe(record) {
+L24: function renderQueue() {
+L37: function messageBox(kind, title, text) {
+L44: function consentBox(consents) {
+L53: function ledgerSection(ledger) {
+L75: function accessCodeBox(personId) {
+L89: function decisionForm(record) {
+L114: async function select(record) {
+L128: function render() {
+L153: async function load(keepKey) {
+L173: async function loadEndingSoon() {
+
+FILE public/rules.html [source, 31 lines]
+
+
+FILE public/rules.js [source, 185 lines]
+L7: function chipFor(verified) {
+L11: function citationList(citations) {
+L19: function field(id, label, input, hint) {
+L25: function panel(title, note, form, resultBox) {
+L29: function showError(box, error) {
+L33: function wire(form, box, build) {
+L53: function limitsPanel() {
+L74: function benefitPanel() {
+L108: function abawdStatusPanel() {
+L112: function addRow(month = '', hours = '', exemptions = '') {
+L159: function rulesInForcePanel() {
+LIMIT L118: field(`e-${n}`, 'Exemption codes', h('input', { class: 'input', id: `e-${n}`, name: 'exemptions', type: 'text', value: exemptions, placeholder: 'pregnant, indian' }), 'Comma separated.'),
+
+FILE public/setup.html [source, 18 lines]
+LIMIT L14: <footer class="footer"><div class="footer-inner">Owner access applies only to this agency. Use synthetic data during development.</div></footer>
+
+FILE public/setup.js [source, 66 lines]
+LIMIT L65: app.replaceChildren(h('h1', {}, 'Owner setup unavailable'), h('p', { role: 'alert' }, 'Could not load the agency setup status. Refresh the page to try again.'));
+
+FILE public/shared.js [source, 194 lines]
+L3: export function helpContactText(phone) {
+L11: export function h(tag, props = {}, ...children) {
+L27: export class ApiError extends Error {
+L36: export async function api(path, { method = 'GET', body, headers = {}, rawBody } = {}) {
+L68: export function redirectToSignIn() {
+L72: function darkenHex(color, factor = 0.78) {
+L78: export function applyAgencyBranding(session) {
+L100: export async function requireStaff() {
+L151: export function wireSignOut(button) {
+L172: export const dollars = (amount) => `$${Number(amount).toLocaleString('en-US')}`;
+L174: export function formatDate(isoDate) {
+L178: export function formatDateTime(isoTimestamp) {
+L182: export function chevron() {
+LIMIT L107: document.body.replaceChildren(h('main', { class: 'applicant' }, h('h1', {}, 'Staff sign-in unavailable'),
+
+FILE public/signin.html [source, 25 lines]
+
+
+FILE public/signin.js [source, 66 lines]
+L12: function signInForm() {
+L31: function showChange(knownPassword) {
+
+FILE public/staff-auth.html [source, 15 lines]
+
+
+FILE public/staff-management.html [source, 109 lines]
+
+
+FILE public/staffAccessHistory.js [source, 177 lines]
+L3: function timezoneFromIso(timestamp) {
+L9: function historyRow(entry) {
+L32: function validEntry(entry) {
+L40: export function createStaffAccessHistory(root) {
+L44: function setBusy() {
+L49: function render() {
+L108: async function requestPage(before) {
+L159: function refresh() {
+L166: function loadOlder() {
+
+FILE public/staffManagement.css [source, 206 lines]
+
+
+FILE public/staffManagement.js [source, 508 lines]
+L18: function clearNotice() {
+L22: function showNotice(kind, title, message, retry) {
+L29: function roleLabel(staff) {
+L33: function statusPill(text, className = '') {
+L37: function makeDisableConfirmation(staff) {
+L61: function beginEdit(staff) {
+L68: function closeEdit(username) {
+L74: function makeEditForm(staff) {
+L138: function makeInvitationForm(staff) {
+L176: function renderStaffRow(staff) {
+L252: function renderList() {
+L275: function setBusy(busy) {
+L282: async function loadStaff() {
+L305: async function refreshHistorySafely() {
+L313: async function issueStaffInvite(username, email) {
+L339: async function updateStatus(username, disabled) {
+L359: async function saveDetails(staff, details) {
+L387: function showRestrictedAccess(message) {
+L474: async function start() {
+LIMIT L296: h('strong', {}, 'Staff list unavailable'),
+LIMIT L482: showNotice('error', 'Staff session unavailable', error.message || 'Refresh the page and try again.');
+
+FILE public/styles.css [source, 262 lines]
+LIMIT L215: /* Synthetic code delivery — scoped to the case detail section */
+
+FILE public/support.css [source, 123 lines]
+
+
+FILE public/support.html [source, 35 lines]
+
+
+FILE public/support.js [source, 434 lines]
+L26: function showNotice(kind, title, message, retry) {
+L32: function clearNotice() { notice.replaceChildren(); }
+L33: function setBusy(value) { state.busy = value; render(); }
+L34: function dateTime(value) {
+L39: function safeName(staffId) {
+L42: function pushInteraction(id) {
+L55: async function loadWorkspace() {
+L76: async function loadDetail(id) {
+L98: function banner() {
+L115: function navButton(title, view) {
+L118: function shortDays(days = []) { return weekdayNames.filter((day) => days.includes(day.value)).map((day) => day.label.slice(0, 3)).join(', ') || 'No days set'; }
+L119: function topHead(title, subtitle, actions = []) {
+L124: function counts() {
+L130: function metric(label, value) { return h('div', { class: 'support-metric' }, h('span', {}, label), h('strong', {}, String(value))); }
+L131: function createForm() {
+L168: function queuePanel() {
+L191: function recordRow(item) {
+L200: function overview() {
+L209: function detailView(item) {
+L231: function fact(label, value) { return h('div', { class: 'support-fact' }, h('span', {}, label), h('strong', {}, value || '—')); }
+L232: function verificationPanel(item, adminLegal) {
+L256: function messagePanel(item) {
+L268: function updateDirection() {
+L307: function assignmentPanel(item) {
+L321: function preferencesPanel(item) {
+L329: function workflowPanel(item) {
+L338: async function patchInteraction(item, body) {
+L346: async function loadWorkspaceKeepDetail(id) {
+L358: function historyPanel(item) {
+L368: function policyView() {
+L403: function render() {
+L413: async function start() {
+LIMIT L16: event: { created: 'Interaction created', verified: 'Verification attested', message: 'Template interaction recorded', inbound: 'Inbound simulation recorded', outbound: 'Outbound simulation recorded', 
+LIMIT L69: h('span', { class: 'support-eyebrow' }, 'Workspace unavailable'),
+LIMIT L89: h('span', { class: 'support-eyebrow' }, 'Interaction unavailable'),
+LIMIT L100: const mode = state.data?.mode === 'synthetic';

@@ -1,0 +1,2879 @@
+FILE research/RESEARCH-MATERIALS-CATALOG.html [source, 1 lines]
+LIMIT L1: <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JAWN Research Materials Catalog</title><style>:root{color-scheme:l
+
+FILE research/RESEARCH-MATERIALS-MANIFEST.csv [asset-or-data, ? lines]
+
+
+FILE research/REVIEW-LEDGER.md [documentation, 802 lines]
+L1: # Research corpus review ledger
+L3: ## Purpose and authority boundary
+L16: ## Review rules
+L34: ## Fixed review baseline
+L51: ## Completed batch: `research/sources/jawn-novelty`
+L60: ### Durable findings
+L79: ### Organization changes
+L91: ## Completed batch: remaining `research/sources`
+L111: ### Durable findings
+L142: ### Product implications to verify
+L164: ### Confirmed source-integrity defects
+L177: ### Organization changes
+
+FILE research/agent-reports/AUTOMATIC-DATA-WRITER-REVIEW-20260901.md [documentation, 394 lines]
+L1: # Automatic Data Writer Review
+L8: ## Executive conclusion
+L48: ## 1. Evidence boundary
+L50: ### 1.1 Historical inputs
+L79: ### 1.2 Current-source tests
+L96: ## 2. Generator-census crosswalk
+L98: ### 2.1 Current source capabilities
+L119: ### 2.2 Generated outputs
+L135: ### 2.3 The 406 heuristic candidates
+L153: ## 3. Database writer classification
+L155: ### 3.1 Explicit provisioning
+L170: ### 3.2 Production/reference seed
+
+FILE research/agent-reports/CURRENT-CHECKOUT-RECONCILIATION.md [documentation, 88 lines]
+L13: # Current Checkout Repository Census Reconciliation
+L15: ## Result
+L19: ## Pinned baseline metadata
+L25: ## Commits after the pinned baseline
+L34: ## Tracked paths changed after the pinned baseline
+L48: ## Current untracked paths
+L66: ## Current report corpus
+L86: ## Evidence boundary
+
+FILE research/agent-reports/INDEX.md [documentation, 54 lines]
+L11: # Sub-agent Research Report Index
+L15: ## Captured reports
+L40: ## Capture boundary
+
+FILE research/agent-reports/PRIOR-SUBAGENT-RECOVERY-CAPABILITY.md [documentation, 33 lines]
+L11: # Prior Sub-agent Work Recovery Capability
+L13: ## Direct platform answer
+L17: ## Practical recovery sources
+L24: ## Documentation references
+L31: ## Boundary
+
+FILE research/agent-reports/REPOSITORY-SIZE-TRUTH-20260831.md [documentation, 234 lines]
+L10: # Repository Size Truth Baseline
+L12: ## Plain-language conclusion
+L16: ## Current measurements
+L47: ## File counts and Git facts
+L73: ## Census status at baseline capture
+L84: ## Corrected census verification
+L135: ## Historical cleanup signal
+L222: ## Required proof for real size reduction
+L232: ## Current disposition
+
+FILE research/agent-reports/SUBAGENT-FAILURE-ANALYSIS.md [documentation, 32 lines]
+L11: # Sub-agent Execution Failure Analysis
+L13: ## Findings
+L21: ## Corrective controls
+L30: ## Capture boundary
+
+FILE research/agent-reports/admin-burden-current-state-20260831-r2.md [documentation, 71 lines]
+L13: # Administrative burden current state
+L15: ## Administrative burden capability — current-code evidence review
+L17: ### Overall finding
+L20: ### API routes and registration (observed)
+L27: ### Service/API behavior (observed)
+L34: ### Schema, migration, RLS (observed; drift)
+L42: ### Seed/data state (observed, attempted, verified, unknown)
+L49: ### Portal UI, route/navigation (observed)
+L58: ### Documentation/claims and plain-language comparison
+L65: ### Tests and verification status
+
+FILE research/agent-reports/architecture-review-product-map-20260831.md [documentation, 135 lines]
+L12: # architecture review product map
+L14: ## Classification / boundary
+L21: ## Users and jobs
+L27: ## Routes/screens/modules
+L32: ## Services/data inputs/dependencies
+L39: ## Write behavior / authority claims
+L46: ## Program/jurisdiction coverage
+L49: ## Independent install/deploy/use/test/support assessment
+L56: ## Current capability-first tree (logical, source-grounded)
+L81: ## Candidate standalone product tree
+L116: ## Exact candidate rename/move mappings (no edits made)
+
+FILE research/agent-reports/attached-markdown-relevance-review-4401.md [documentation, 52 lines]
+L13: # Attached Markdown relevance review
+L14: ## Strongest JAWN/QC/evidence candidates
+L23: ## Strategy/product/planning material
+L37: ## Architecture conflicts and limits
+L43: ## Dates, stale/volatile claims, identifiers, and duplicates
+L50: ## What to compare now (without treating census categories as authority)
+
+FILE research/agent-reports/bounded-release-evidence-review-20260901.md [documentation, 205 lines]
+L12: # Bounded release evidence review
+L14: ## Evidence disposition
+L28: ## Decision
+L39: ## 1. Boundary
+L52: ## 2. Artifact manifest and entrypoints
+L71: ## 3. Claim challenge
+L101: ## 4. Database, migration, seed, and data boundary
+L129: ## 5. Focused behavior results
+L131: ### Passed boundary checks
+L147: ### Contradictory runtime evidence
+L161: ## 6. Blockers and limitations
+L163: ### Release blockers
+
+FILE research/agent-reports/current-evidence-baseline-4406.md [documentation, 47 lines]
+L13: # Current evidence baseline (collision run)
+
+FILE research/agent-reports/current-evidence-baseline-4407.md [documentation, 44 lines]
+L13: # Current evidence baseline
+
+FILE research/agent-reports/flagship-portal-api-product-map-20260831.md [documentation, 66 lines]
+L12: # flagship portal api product map
+
+FILE research/agent-reports/jawn-north-star-usability-evaluation-2026-10-25.md [documentation, 224 lines]
+L1: # JAWN North Star — browser usability evaluation
+L8: ## Decision summary
+L16: ## Stage results
+L18: ### J1 — Product surface and search
+L24: ### J2 — User-task narratives
+L29: ### J3–J5 — Historical capability to current-source trace
+L37: ### J6 — Six product journeys
+L42: ### J7 — Analogues and external reference
+L57: ### J8 — Unverified findings and evidence register
+L70: ### J9 — Phone, keyboard, path wrapping, and reload/share
+L77: ## Next checks and limits of this evaluation
+L87: ## Addendum — requested task-level answers (2026-10-25)
+
+FILE research/agent-reports/mobile-product-map-20260831.md [documentation, 154 lines]
+L12: # mobile product map
+L14: ## Bottom line / product posture
+L17: ## Users and journeys evidenced
+L22: ## Current capability-first directory tree (actual)
+L66: ## Services/API and data dependencies
+L79: ## Offline/loading/error/recovery
+L85: ## Authentication/session dependency
+L88: ## Device capabilities/accessibility/localization
+L94: ## Programs and jurisdictions
+L100: ## Candidate standalone capability-first tree (proposed organization only; no edits made)
+L122: ## Exact rename/move candidates (proposal, not performed)
+L139: ## Standalone-readiness assessment
+
+FILE research/agent-reports/neuro-symbolic-case-traceability-validation-20260901.md [documentation, 926 lines]
+L1: # Neuro-Symbolic Case Traceability Validation
+L10: ## Executive conclusion
+L50: ## 1. Evidence boundary and work carried forward
+L60: ### Established or supported baseline
+L94: ### Existing code evidence versus proof
+L120: ## 2. What the hybrid means for eligibility technology
+L122: ### Neural work
+L139: ### Symbolic work
+L159: ### The hybrid contract
+L179: ## 3. Academic comparison, paper by paper
+L187: ### 3.1 Direct public-benefits and legal-accountability work
+L189: #### Sunny and Sivan-Sevilla — “A Neuro-Symbolic Framework for Legal Accountability in Public-Sector AI”
+
+FILE research/agent-reports/plain-language-current-state-4404.md [documentation, 80 lines]
+L13: # Plain-language current state (collision run)
+L14: ### Product/UI surfaces and routes
+L22: ### API routes/endpoints
+L45: ### Analysis/engine behavior
+L51: ### Schemas, tables, seeds, migrations
+L60: ### Generated evidence/reports
+L66: ### Seeds/CI/tests
+L71: ## Unverified claims / limits
+
+FILE research/agent-reports/plain-language-current-state-4405.md [documentation, 60 lines]
+L13: # Plain-language current state
+L14: ### Core analyzer/compliance
+L20: ### API routes/endpoints
+L28: ### UI/pages/runtime consumers
+L38: ### Schemas, tables, RLS, seeds, evidence
+L45: ## Exact contradictions/gaps (observed)
+L55: ## Unverified claims (not proven by static inspection)
+
+FILE research/agent-reports/policy-product-map-20260831.md [documentation, 91 lines]
+L12: # policy product map
+L14: ## Bottom line
+L17: ## Current capability-first tree (evidence)
+L32: ## Users and jobs
+L39: ## Programs, jurisdictions, parameters
+L44: ## Source data, authority and dates
+L49: ## Database ownership and write paths
+L54: ## Candidate standalone product assessment
+L59: ## Risks of presenting read model as authority
+L69: ## Candidate capability-first tree and exact rename/move candidates (no edits performed)
+L81: ## Unresolved decisions
+
+FILE research/agent-reports/portfolio-jurisdiction-module-map-20260831.md [documentation, 73 lines]
+L12: # portfolio jurisdiction module map
+
+FILE research/agent-reports/product-boundary-current-state-4405.md [documentation, 51 lines]
+L13: # Product boundary current state (collision run)
+
+FILE research/agent-reports/product-boundary-current-state-4406.md [documentation, 78 lines]
+L13: # Product boundary current state
+
+FILE research/agent-reports/product-map-jobs-20260831.json [config, ? lines]
+
+
+FILE research/agent-reports/qc-product-map-20260831.md [documentation, 128 lines]
+L12: # qc product map
+L14: ## Evidence-backed product map (read-only)
+L16: ### Identity / installability
+L21: ### Users and journeys
+L29: ### UI route tree (current)
+L53: ### HTTP capability/service tree (current)
+L72: ### Capability-first implementation tree (current)
+L89: ### Programs and jurisdictions
+L95: ### Authentication / data ownership / integrations
+L100: ## Candidate capability-first tree and exact rename/move mappings
+L119: ## Unresolved status questions
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/api-focused-tests-final-20260901.txt [documentation, 77 lines]
+L2: > @workspace/api-server@0.0.0 test:product-storage /home/runner/workspace/artifacts/api-server
+L3: > tsx --test src/api/infrastructure/productStorage.service.test.ts
+L5: ✔ product storage keeps every product area outside the application checkout (362.632133ms)
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/artifact-builds.txt [documentation, 296 lines]
+L1: ===== api-server build =====
+L3: > @workspace/api-server@0.0.0 build /home/runner/workspace/artifacts/api-server
+L4: > node ./build.mjs
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/browser-console.log [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/database-deployment.txt [documentation, 13 lines]
+L1: captured_at_utc=2026-09-01T15:27:51Z
+L2: database_status=ready
+L3: database_name=heliumdb
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/dependency-audit-authoritative-20260901.json [config, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/dependency-audit-detailed-20260901.json [config, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/dependency-audit-final-20260901.json [config, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/dependency-audit-final-detailed-20260901.json [config, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/environment.txt [documentation, 4 lines]
+L1: captured_at_utc=2026-09-01T15:23:51Z
+L2: revision=48d55e37e8d251c7a27e7d4cd3655b6a4108de8c
+L3: node=v24.13.0
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/frozen-install-final-20260901.txt [documentation, 16 lines]
+L1: Scope: all 14 workspace projects
+L2: Lockfile is up to date, resolution step is skipped
+L3: Already up to date
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/mobile-tests-final-20260901.txt [documentation, 17 lines]
+L2: > @workspace/jawn-mobile@0.0.0 test /home/runner/workspace/artifacts/jawn-mobile
+L3: > jest --runInBand
+L5: PASS __tests__/auth-redirect.test.tsx
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/pnpm-audit-final-20260901.json [config, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/pnpm-audit-final-20260901.stderr [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/policy-service-tests-final-20260901.txt [documentation, 37 lines]
+L1: ....................................                                     [100%]
+L2: =============================== warnings summary ===============================
+L3: main.py:195
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/provenance.txt [documentation, 28 lines]
+L1: captured_at_utc=2026-09-01T15:27:52Z
+L2: revision=48d55e37e8d251c7a27e7d4cd3655b6a4108de8c
+L3: status_before_report=
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/qc-tests-final-20260901.txt [documentation, 45 lines]
+L2: > @workspace/jawn-qc@1.0.0 test /home/runner/workspace/artifacts/jawn-qc
+L3: > npm run test:server && npm run test:ui
+L5: npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm.
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/release-evidence-manifest.json [config, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/root-typecheck.txt [documentation, 49 lines]
+L2: > workspace@0.0.0 typecheck /home/runner/workspace
+L3: > pnpm run typecheck:libs && pnpm -r --filter "./artifacts/**" --filter "./scripts" --if-present run typecheck
+L6: > workspace@0.0.0 typecheck:libs /home/runner/workspace
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/runtime-http.txt [documentation, 107 lines]
+L1: ===== portal-root =====
+L2: URL=https://3855e926-7544-4cae-93b9-5aa23f10343f-00-1xmaiqz0e33vb-w4ni6tmr.janeway.replit.dev/
+L3: CURL_EXIT=0 HTTP_STATUS=200
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/security-dependency-final-20260901.json [config, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/security-scan.txt [documentation, 22 lines]
+L1: captured_at_utc=2026-09-01T16:22:11Z
+L2: revision=c1f163f21
+L3: scope=14 dependency-bearing pnpm workspace members plus the policy service requirements descriptor
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/targeted-tests.txt [documentation, 125 lines]
+L1: ===== pnpm --filter @workspace/api-server run test:product-storage =====
+L3: > @workspace/api-server@0.0.0 test:product-storage /home/runner/workspace/artifacts/api-server
+L4: > tsx --test src/api/infrastructure/productStorage.service.test.ts
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/vita-tests-final-20260901.txt [documentation, 14 lines]
+L2: > @workspace/vita-efile@1.0.0 test /home/runner/workspace/artifacts/vita-efile
+L3: > vitest run -- --run
+L6:  RUN  v4.1.10 /home/runner/workspace/artifacts/vita-efile
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/workflow-logs/api-server.log [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/workflow-logs/architecture-review.log [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/workflow-logs/jawn-mobile.log [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/workflow-logs/jawn-qc.log [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/workflow-logs/mockup-sandbox.log [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/workflow-logs/policy-reference.log [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/workflow-logs/portal.log [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/workflow-logs/vita-efile.log [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/bounded-release-evidence-review-20260901/workspace-build-final-20260901.txt [documentation, 311 lines]
+L2: > workspace@0.0.0 build /home/runner/workspace
+L3: > pnpm run typecheck && pnpm -r --if-present run build
+L6: > workspace@0.0.0 typecheck /home/runner/workspace
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/README.md [documentation, 29 lines]
+L1: # Database migration reconciliation evidence
+L7: ## Findings
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/clean-replay.txt [documentation, 392 lines]
+L1: The files belonging to this database system will be owned by user "runner".
+L2: This user must also own the server process.
+L4: The database cluster will be initialized with locale "en_US.UTF-8".
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/database-history.tsv [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/database-spec.txt [documentation, 9 lines]
+L1: captured_at_utc=2026-09-01T16:00:00Z
+L2: database_name=heliumdb
+L3: current_user=postgres
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-manifest.json [config, ? lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source.sha256 [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0053_referral_partners.sql [source, 53 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0054_tenant_ai_configs.sql [source, 37 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0055_jurisdiction_enum_add_values.sql [source, 32 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0056_rename_state_code_to_jurisdiction_code.sql [source, 21 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0057_pg_monitor_grant.sql [source, 26 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0058_remove_ops_settings_from_admin_config.sql [source, 45 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0059_improper_payment_rates.sql [source, 92 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0060_remand_evidence_description.sql [source, 9 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0061_program_enum_section_8_nslp.sql [source, 16 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0062_lifeline_nlad_queue.sql [source, 27 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0063_direct_submission_queue.sql [source, 41 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0064_solver_jurisdiction_enum.sql [source, 91 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0065_engine_runs_solver_result_enum.sql [source, 21 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0066_jurisdiction_profiles.sql [source, 13 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0069_add_gu_mp_vi_as_solver_jurisdiction.sql [source, 25 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0070_add_chi_cook_solver_jurisdiction.sql [source, 32 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0071_jurisdiction_profiles_extended_columns.sql [source, 19 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0072_jurisdiction_profiles_tx_fl_oh_il.sql [source, 159 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0073_jurisdiction_profiles_ny_nyc.sql [source, 83 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0074_jurisdiction_profiles_22_states.sql [source, 844 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0075_jurisdiction_profiles_17_grandfathered.sql [source, 656 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0076_wic_adjunct_programs_seed.sql [source, 218 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0077_rename_state_code_to_jurisdiction_code.sql [source, 93 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0078_case_state_transitions_provenance.sql [source, 7 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0079_lifecycle_authority_boundary.sql [source, 580 lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/legacy-source/0080_operational_authority_registry.sql [source, 154 lines]
+LIMIT L71: '{"state":"in_progress","target":"typed policy tables","checkpoint":"Retire config-module fallbacks after explicit unavailable handling reaches each consumer."}',
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/managed-clean-replay-schema.sha256 [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/managed-clean-replay-schema.sql [source, 35445 lines]
+L9937: type character varying(50) DEFAULT 'state'::character varying NOT NULL,
+L11100: type character varying(50) NOT NULL,
+L11719: type character varying(100) NOT NULL,
+L11759: type character varying(100) NOT NULL,
+L12226: type public.organization_type NOT NULL,
+L16658: type public.tenant_type,
+LIMIT L222: 'db_unavailable_unverified',
+LIMIT L1236: -- missing case tenancy, and caller/case mismatches all fail closed.
+LIMIT L5939: -- Name: ee_synthetic_abawd; Type: TABLE; Schema: public; Owner: -
+LIMIT L5942: CREATE TABLE public.ee_synthetic_abawd (
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/managed-clean-replay.txt [documentation, 2186 lines]
+L1: NOTICE:  database "jawn_clean_replay_13198" does not exist, skipping
+L2: CREATE DATABASE
+L3: database=isolated-temporary-development-database
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/prerequisites.json [config, ? lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/rollback.md [documentation, 18 lines]
+L1: # Rollback and evidence boundary
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/schema-diff.txt [documentation, 4 lines]
+L1: clean_table_count=477
+L2: live_table_count=479
+L3: only_live=__drizzle_migrations,demo_sessions
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/source-hashes.tsv [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/standard-drizzle-replay-history.tsv [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/standard-drizzle-replay-schema.sha256 [asset-or-data, ? lines]
+
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/standard-drizzle-replay-schema.sql [source, 35491 lines]
+L9968: type character varying(50) DEFAULT 'state'::character varying NOT NULL,
+L11131: type character varying(50) NOT NULL,
+L11750: type character varying(100) NOT NULL,
+L11790: type character varying(100) NOT NULL,
+L12257: type public.organization_type NOT NULL,
+L16689: type public.tenant_type,
+LIMIT L222: 'db_unavailable_unverified',
+LIMIT L1236: -- missing case tenancy, and caller/case mismatches all fail closed.
+LIMIT L5970: -- Name: ee_synthetic_abawd; Type: TABLE; Schema: public; Owner: -
+LIMIT L5973: CREATE TABLE public.ee_synthetic_abawd (
+
+FILE research/agent-reports/raw/database-migration-reconciliation-20260901/standard-drizzle-replay.txt [documentation, 9 lines]
+L1: CREATE DATABASE
+L2: CREATE EXTENSION
+L4: > @workspace/api-server@0.0.0 db:migrate /home/runner/workspace/artifacts/api-server
+
+FILE research/agent-reports/re-derived-boundary-assessment-20260901.md [documentation, 142 lines]
+L9: # Re-derived workspace and package boundary assessment
+L11: ## Decision
+L41: ## Boundary test
+L58: ## Re-derived disposition matrix
+L74: ## Replacement assessment
+L76: ### No wholesale replacement is justified
+L84: ### Battle-tested replacements or standard services are justified selectively
+L108: ### Explicitly not replacements
+L119: ## Blocking evidence gaps
+L134: ## Result
+
+FILE research/agent-reports/recommendation-dispositions-20260901.md [documentation, 343 lines]
+L1: # Recommendation Dispositions
+L8: ## Disposition rule
+L14: ## Reviewed dispositions
+L16: ### #13147 — Keep one trusted task system
+L34: ### #13151 — Adopt OpenTelemetry and stop unbounded logging
+L53: ### #13146 — Preserve research search and source trail
+L70: ### #13188 — Let a household complete one verified benefits journey from a portable install
+L82: ### #13135 — Map what the code already does and how parts fit
+L102: ### #13136 — Show how close each part is to being usable
+L120: ## #13131–#13134 — Design-thinking task series
+L127: ### #13131 — Understand every feature, user, and situation
+L141: ### #13132 — State the real problem and what people need
+
+FILE research/agent-reports/research-governance-implementation-reconciliation-20260923.md [documentation, 393 lines]
+L11: # Research and Governance Requirements Reconciled With Tracked Implementation
+L13: ## Decision boundary
+L36: ## Reproduction boundary
+L55: ## Executive result
+L74: ## Atomic requirement traceability
+L98: ## Product inventory
+L100: ### jawn_architecture_review
+L111: ### jawn_mobile
+L122: ### jawn_portal
+L133: ### jawn_canvas
+L144: ### jawn_iee
+L157: ### jawn_policy_reference
+
+FILE research/agent-reports/rule-source-and-portfolio-reconciliation-20260923.md [documentation, 62 lines]
+L9: # Current rule-source and portfolio reconciliation
+L13: ## Owner decisions for rule-source presentation
+L22: ## Atomic rule-source trace
+L32: ## Product and shared-surface trace
+L48: ## Remaining proof and safe boundary
+L54: ## Implementation and verification at the current working tree
+
+FILE research/agent-reports/runtime-portability-current-state-4407.md [documentation, 45 lines]
+L13: # Runtime portability current state (collision run)
+
+FILE research/agent-reports/runtime-portability-current-state-4408.md [documentation, 47 lines]
+L13: # Runtime portability current state
+
+FILE research/agent-reports/screaming-architecture-decision-record-20260901.md [documentation, 183 lines]
+L1: # Screaming Architecture Decision Record
+L12: ## Scoped source-of-truth rule for this review
+L27: ## Why the source plan is not being executed as written
+L41: ## Preserved architecture decisions
+L43: ### 1. Capabilities and user journeys come before folders
+L55: ### 2. “One source of truth” is scoped, not global
+L68: ### 3. Cross-layer behavior must be traceable
+L79: ### 4. Trust-sensitive capabilities need explicit human authority
+L93: ### 5. Portability is a product requirement
+L111: ### 6. Research changes decisions; it does not become authority
+L122: ### 7. Remediation is focused and reversible
+L139: ## What the product map now carries forward
+
+FILE research/agent-reports/screaming-architecture-plan-review-20260831.md [documentation, 28 lines]
+L12: # Independent Screaming-Architecture Plan Review
+
+FILE research/agent-reports/tax-vita-product-map-20260831.md [documentation, 90 lines]
+L12: # tax vita product map
+L14: ## Evidence-based product split (read-only; no edits)
+L16: ### 1) Candidate products and independence
+L21: ### 2) Current-to-proposed capability tree
+L45: ### 3) Journey classification
+L50: ### 4) Jurisdiction evidence and capability status
+L60: ### 5) Forms, schedules, credits, intake and review
+L65: ### 6) E-file transport, acknowledgements, amendments
+L70: ### 7) Site operations, certification and quality
+L73: ### 8) Exact candidate move/rename map (proposal only; no edits)
+L86: ### 9) Standalone assessment
+
+FILE research/agent-reports/tooling-artifact-map-20260831.md [documentation, 40 lines]
+L12: # tooling artifact map
+
+FILE research/corpus-inventory/2026-09-26/README.md [documentation, 49 lines]
+L1: # JAWN workspace corpus inventory
+L7: ## Provenance and scope
+L22: ## Lossless records
+L39: ## Interpretation
+
+FILE research/corpus-inventory/2026-09-26/analog-path-candidates.jsonl.gz [asset-or-data, ? lines]
+
+
+FILE research/corpus-inventory/2026-09-26/candidate-formats.jsonl.gz [asset-or-data, ? lines]
+
+
+FILE research/corpus-inventory/2026-09-26/government-sources-text-matches.jsonl.gz [asset-or-data, ? lines]
+
+
+FILE research/corpus-inventory/2026-09-26/integrity.json [config, ? lines]
+
+
+FILE research/corpus-inventory/2026-09-26/paths.jsonl.gz [asset-or-data, ? lines]
+
+
+FILE research/corpus-inventory/2026-09-26/software-analogs-text-matches.jsonl.gz [asset-or-data, ? lines]
+
+
+FILE research/corpus-inventory/2026-09-26/summary.json [config, ? lines]
+
+
+FILE research/corpus-inventory/2026-09-26/text-search-integrity.json [config, ? lines]
+
+
+FILE research/current-state-portfolio-evidence-map-20260904.md [documentation, 273 lines]
+L1: # JAWN current-state portfolio evidence map
+L10: ## Purpose and authority boundary
+L32: ## Current product inventory and operating state
+L60: ## Product-boundary contract evidence
+L92: ## Requirement-level evidence map
+L119: ## Product evidence details
+L121: ### `jawn_api`
+L138: ### `jawn_vita`
+L151: ### `jawn_qc`
+L164: ### `jawn_portal` and `jawn_mobile`
+L178: ### `jawn_policy_reference`
+L193: ### `jawn_architecture_review`
+
+FILE research/database-installation-and-case-management-patterns.md [documentation, 116 lines]
+L1: # Database installation and case-management pattern working notes
+L3: ## Purpose and owner direction
+L15: ## Installation and update observations
+L17: ### vita-min
+L30: ### PolicyEngine operational API
+L43: ### Other previously researched references
+L51: ## Primero: a case-management system with auditability
+L67: ### What the source establishes
+L76: ### Relevant observations and limits
+L88: ## Mechanical JAWN case-path inventory
+
+FILE research/decision-audit-trace-2026-10-25/ai-contribution-records.md [documentation, 54 lines]
+L1: # AI contribution records for high-impact benefit determinations
+L6: ## Bottom line
+L12: ## Facts worth retaining, when AI materially informs the decision
+L23: ## Do not represent as proof or retain by default
+L32: ## Privacy and security limits
+L40: ## Human review, notice, and appeal
+L44: ## Source register
+L48: ### Evidence tiers used
+
+FILE research/decision-audit-trace-2026-10-25/deterministic-reproduction-findings.md [documentation, 90 lines]
+L1: # Reproducible policy decisions and calculation traces
+L6: ## Bottom line
+L12: ## What the sources establish
+L14: ### OpenFisca: date both parameter and formula changes
+L24: ### Georgia Canopy: policy data, execution path, and content identity
+L33: ### NIST: documentation and traceability support accountability and repeatability
+L42: ### SMT solvers: the result is about the encoded formula
+L56: ## Minimum independent-replay evidence
+L72: ## Solver-output distinctions
+L83: ## Limitations
+
+FILE research/decision-audit-trace-2026-10-25/notes.md [documentation, 53 lines]
+L1: # Research Notes: Case-Level Eligibility Decision Audit
+L6: ## Plan
+L13: ## Focus Areas
+L21: ## Coverage Checklist
+L30: ## Findings Log
+L34: ### Case-file history, notice, and review evidence
+L38: ### Deterministic rule and calculation replay
+L42: ### AI contribution, privacy, and security evidence
+L46: ## Conflicts & Open Questions
+L51: ## Gaps
+
+FILE research/decision-audit-trace-2026-10-25/sources/ai-01-nist-ai-rmf.md [documentation, 1521 lines]
+L9: ## Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+L17: # Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+L53: ### Table of Contents
+L117: ### List of Figures
+L153: ### Executive Summary
+L249: ### Part 1: Foundational Information
+L251: #### 1\. Framing Risk
+L465: #### 2\. Audience
+L546: #### 3\. AI Risks and Trustworthiness
+L793: #### 4\. Effectiveness of the AI RMF
+L827: ### Part 2: Core and Profiles
+L829: #### 5\. AI RMF Core
+
+FILE research/decision-audit-trace-2026-10-25/sources/ai-02-nist-generative-ai-profile.md [documentation, 1951 lines]
+L7: # Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile
+L14: # NIST Trustworthy and Responsible AI NIST AI 600-1
+L16: # Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile
+L44: ### NIST Technical Series Policies
+L48: ### Publication History
+L52: ### Contact Information
+L60: ### Additional Information
+L74: ### Table of Contents
+L93: ### 1\. Introduction
+L138: ### 2\. Overview of Risks Unique to or Exacerbated by GAI
+L291: #### 2.1. CBRN Information or Capabilities
+L321: #### 2.2. Confabulation
+
+FILE research/decision-audit-trace-2026-10-25/sources/ai-03-nara-federal-records-ai-guidance.md [documentation, 342 lines]
+L5: ## MEMORANDUM
+L43: ## I. APPLYING THE FEDERAL RECORDS ACT TO AI
+L64: ## A. Defining a Federal Record
+L139: ## AI materials that would likely be federal records include:
+L160: ## B. Defining a Non-Record
+L181: ## Audit trails
+L214: ## C. Applying the Definitions
+L236: ## D. Additional Guidance
+L251: ## II. IDENTIFYING DISPOSITION AUTHORITIES
+L256: ## A. Identifying Transitory and Intermediary Records
+L270: ## B. Identifying other Record Schedules
+
+FILE research/decision-audit-trace-2026-10-25/sources/ai-04-hhs-public-benefits-ai.md [documentation, 1441 lines]
+L36: ## United States Department of Health & Human Services
+L41: ## Introduction
+L103: ## Objectives
+L116: ## Scope
+L164: ## AI used in benefits administration
+L184: ### Key areas of opportunity
+L221: ### Key areas of risk
+L236: ### Uses of AI Presumed to Impact Rights or Safety
+L319: ### Uses of AI that may impact rights or safety
+L325: #### Examples include, but are not limited to:
+L339: ### Uses of AI that are unlikely to impact rights or safety
+L392: ### Other risks, applicable across risk tiers
+
+FILE research/decision-audit-trace-2026-10-25/sources/ai-05-omb-m-25-21.md [documentation, 509 lines]
+L1: Source: https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf
+L2: Title: 
+L3: Fetched: 2026-10-25T03:25:12.320Z
+
+FILE research/decision-audit-trace-2026-10-25/sources/ai-snippets.md [documentation, 48 lines]
+L1: # Official-source snippets: AI contribution evidence, privacy, and benefits review
+L6: ## AI-01 — NIST AI RMF 1.0
+L14: ## AI-02 — NIST Generative AI Profile (NIST AI 600-1)
+L22: ## AI-03 — NARA, Guidance on Applying the Federal Records Act to Artificial Intelligence Materials
+L30: ## AI-04 — HHS, Plan for Promoting Responsible Use of AI in Automated and Algorithmic Systems by STLT Governments in Public Benefit Administration
+L38: ## AI-05 — OMB Memorandum M-25-21, Accelerating Federal Use of AI through Innovation, Governance, and Public Trust
+L46: ## Scope / caveats
+
+FILE research/decision-audit-trace-2026-10-25/sources/case-file-01-ecfr-snap-fair-hearings.md [documentation, 677 lines]
+L11: # Website Feedback
+L57: # [eCFR](https://www.ecfr.gov/ "eCFR Home")
+L59: ## The Electronic Code of Federal Regulations
+L61: # Title 7
+L160: #### Authority:
+L505: #### Editorial Note:
+L511: #### Editorial Notes:
+L517: #### § 273.15 Fair hearings.
+
+FILE research/decision-audit-trace-2026-10-25/sources/case-file-03-fns-automation-guidance.md [documentation, 57 lines]
+L22: # Use of Advanced Automation in SNAP - Revised
+
+FILE research/decision-audit-trace-2026-10-25/sources/case-file-04-arizona-eligibility-architecture.md [documentation, 55 lines]
+L5: ## Eligibility System
+L20: ## Project Introduction
+L22: ## Description of Project
+L33: ## Why We Are Returning
+L43: ## IV&V Update
+L45: ## IV&V Condition: Update
+
+FILE research/decision-audit-trace-2026-10-25/sources/case-file-05-fns-automation-memo-2025.md [documentation, 97 lines]
+L1: Source: https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-automation-revised-022425.pdf
+L2: Title: 2025-02-25 Revised Use of Advanced Automation in SNAP Memo
+L3: Fetched: 2026-10-25T03:24:46.904Z
+
+FILE research/decision-audit-trace-2026-10-25/sources/case-file-06-fns-handbook-310-2018.md [documentation, 6075 lines]
+L18: ## Table of Contents
+L1127: ## Chapter 1 **INTRODUCTION**
+L1193: ## 130 DEFINITIONS.
+L1590: ## **Review Date** -
+L1822: ## Involvement of the State Agency Local Office:
+L2092: ## **180 FORMS AND REPORTING.** Refer to Chapter 12 and Appendices B, C, and D.
+L2205: ## Chapter 2 **BASIC REVIEW PROCESS**
+L2401: ## 223.1 Change Reporting/Prospectively Budgeted (Certified Change Reporting with the $100 Change in Earned Income Reporting Option).
+L2453: ## 223.2 Change Reporting/Prospectively Budgeted (Certified Change
+L2600: ## Example of voluntarily returned benefits:
+L2658: ## Example of an applied
+L2808: ## Another example of a supplement
+
+FILE research/decision-audit-trace-2026-10-25/sources/case-file-07-ecfr-application-processing.md [documentation, 1265 lines]
+L11: # Website Feedback
+L57: # [eCFR](https://www.ecfr.gov/ "eCFR Home")
+L59: ## The Electronic Code of Federal Regulations
+L61: # Title 7
+L160: #### Authority:
+L521: #### Editorial Note:
+L527: #### Editorial Notes:
+L533: #### § 273.2 Office operations and application processing.
+L1261: #### Editorial Note:
+
+FILE research/decision-audit-trace-2026-10-25/sources/case-file-08-texas-tiers-audit.md [documentation, 895 lines]
+L9: # Texas Medicaid and CHIP Eligibility Determinations in the Texas Integrated Eligibility Redesign System (TIERS)
+L23: ## Table of Contents
+L47: # Report Highlights
+L49: #### What Prompted This Audit
+L60: #### What the OIG Found
+L71: #### What the OIG Recommends
+L86: # Introduction
+L88: ## Objec tiv e and Scop e
+L174: # Results
+L219: #### Chapter 1: TIERS Did Not Have Sufficient Application Controls
+L363: #### Chapter 2: TIERS Did Not Retain Some Elements It Used for Determining Eligibility
+L467: #### Chapter 3: Some Pregnant and Postpartum Individuals Did Not Receive Required Coverage
+
+FILE research/decision-audit-trace-2026-10-25/sources/case-file-09-washington-aces-architecture.md [documentation, 3881 lines]
+L6: ## COMPETITIVE SOLICITATION #2223-808 REQUEST FOR PROPOSAL
+L53: ### TABLE OF CONTENTS
+L87: ## TABLE OF CONTENTS.........................................................................................................................2
+L110: # SECTION A – CONTRACT REQUIREMENTS
+L112: ### 1 Purpose
+L134: ### 2 Background
+L196: ### 3 Location
+L248: ### 4 Proposal Scope
+L358: #### 4.1 Period of Performance
+L367: #### 4.2 Funding
+L371: ### 5 Statement of Work
+L402: #### 5.1 ACES Maintenance and Operations (Fixed Price M&O)
+
+FILE research/decision-audit-trace-2026-10-25/sources/case-file-10-snippet-only-search-evidence.md [documentation, 21 lines]
+L1: # Snippet-only search evidence
+L5: ## FNS Handbook 310 current edition (fetch failed: HTTP 429)
+L11: ## FNS advanced automation landing page (metadata-only fetch)
+L17: ## Arizona eligibility system project presentation (official state source; fetched separately)
+
+FILE research/decision-audit-trace-2026-10-25/sources/deterministic-canopy-evaluator-guide.md [documentation, 156 lines]
+L14: # Canopy for State Agency Evaluators
+L46: ## [Link to section: What is Canopy?](https://canopy-c1fab5.gitlab.io/canopy/evaluator-guide.html\#_what_is_canopy) What is Canopy?
+L52: ## [Link to section: Program Readiness](https://canopy-c1fab5.gitlab.io/canopy/evaluator-guide.html\#_program_readiness) Program Readiness
+L64: ## [Link to section: Why Canopy?](https://canopy-c1fab5.gitlab.io/canopy/evaluator-guide.html\#_why_canopy) Why Canopy?
+L66: ### [Link to section: Open Source Advantage](https://canopy-c1fab5.gitlab.io/canopy/evaluator-guide.html\#_open_source_advantage) Open Source Advantage
+L77: ### [Link to section: Technical Architecture](https://canopy-c1fab5.gitlab.io/canopy/evaluator-guide.html\#_technical_architecture) Technical Architecture
+L88: ### [Link to section: Jurisdiction Customization](https://canopy-c1fab5.gitlab.io/canopy/evaluator-guide.html\#_jurisdiction_customization) Jurisdiction Customization
+L103: ## [Link to section: Deployment Options](https://canopy-c1fab5.gitlab.io/canopy/evaluator-guide.html\#_deployment_options) Deployment Options
+L105: ### [Link to section: State-Operated](https://canopy-c1fab5.gitlab.io/canopy/evaluator-guide.html\#_state_operated) State-Operated
+L117: ### [Link to section: Integrator-Managed](https://canopy-c1fab5.gitlab.io/canopy/evaluator-guide.html\#_integrator_managed) Integrator-Managed
+L128: ## [Link to section: Risk Factors](https://canopy-c1fab5.gitlab.io/canopy/evaluator-guide.html\#_risk_factors) Risk Factors
+L137: ## [Link to section: Getting Started](https://canopy-c1fab5.gitlab.io/canopy/evaluator-guide.html\#_getting_started) Getting Started
+
+FILE research/decision-audit-trace-2026-10-25/sources/deterministic-canopy-rulesets.md [documentation, 622 lines]
+L14: # Rulesets: JDM Format, Jurisdiction Config, and Authoring
+L62: ## [Link to section: Directory structure](https://canopy-c1fab5.gitlab.io/canopy/rulesets.html\#_directory_structure) Directory structure
+L100: ## [Link to section: JDM format](https://canopy-c1fab5.gitlab.io/canopy/rulesets.html\#_jdm_format) JDM format
+L104: ### [Link to section: Node types](https://canopy-c1fab5.gitlab.io/canopy/rulesets.html\#_node_types) Node types
+L117: ### [Link to section: Hit policies](https://canopy-c1fab5.gitlab.io/canopy/rulesets.html\#_hit_policies) Hit policies
+L124: ### [Link to section: Decision table structure](https://canopy-c1fab5.gitlab.io/canopy/rulesets.html\#_decision_table_structure) Decision table structure
+L153: ## [Link to section: jurisdiction.toml](https://canopy-c1fab5.gitlab.io/canopy/rulesets.html\#_jurisdiction_toml) jurisdiction.toml
+L168: # #1158: OBSERVED working-day holidays per covered year — consumed by the
+L169: # shared canopy-common workday calendar (Chart B2 "5 working days",
+L170: # Chart 3730.1 month-end closure + reopen SOP). Weekend-date entries are
+L171: # refused at boot (the list is observed dates by definition); beyond
+L172: # coverage_years the arithmetic degrades to the weekend-only floor
+
+FILE research/decision-audit-trace-2026-10-25/sources/deterministic-cvc5-understanding-outputs.md [documentation, 562 lines]
+L7: # Interfaces for Understanding cvc5
+L14: ## The Information Gap between SMT solvers and their Users
+L46: ## Interfaces for when things go right
+L48: ### Unsat cores
+L84: #### Unsat core of lemmas
+L118: #### Unsat core of instantiations
+L144: ### Proofs
+L169: ### Models
+L176: #### Model cores
+L202: ## Interfaces for when things go wrong
+L209: ### Timeout cores
+L255: ### Difficulty
+
+FILE research/decision-audit-trace-2026-10-25/sources/deterministic-nist-ai-rmf-playbook.md [documentation, 5568 lines]
+L8: ## AAII RRMMFF PPLLAAYYBBOOOOKK
+L12: #### Table of Contents
+L96: ### FORWARD About the Playbook
+L119: ## GOVERN
+L125: #### Govern
+L1872: ## MANAGE
+L1878: #### Manage
+L3142: ## MAP
+L3150: #### Map
+L5081: ## MEASURE
+L5087: #### Measure
+
+FILE research/decision-audit-trace-2026-10-25/sources/deterministic-openfisca-legislation-evolutions.md [documentation, 323 lines]
+L5: ### Navigation
+L45: # Legislation evolutions [¶](https://openfisca.org/doc/coding-the-legislation/40_legislation_evolutions.html\#legislation-evolutions "Link to this heading")
+L49: ## Parameter evolution [¶](https://openfisca.org/doc/coding-the-legislation/40_legislation_evolutions.html\#parameter-evolution "Link to this heading")
+L57: ### How to update a parameter [¶](https://openfisca.org/doc/coding-the-legislation/40_legislation_evolutions.html\#how-to-update-a-parameter "Link to this heading")
+L59: #### Open the file where the parameter is described [¶](https://openfisca.org/doc/coding-the-legislation/40_legislation_evolutions.html\#open-the-file-where-the-parameter-is-described "Link to this he
+L75: #### Add a new value to this parameter [¶](https://openfisca.org/doc/coding-the-legislation/40_legislation_evolutions.html\#add-a-new-value-to-this-parameter "Link to this heading")
+L105: ## Formula evolution [¶](https://openfisca.org/doc/coding-the-legislation/40_legislation_evolutions.html\#formula-evolution "Link to this heading")
+L152: ## Formula introduction [¶](https://openfisca.org/doc/coding-the-legislation/40_legislation_evolutions.html\#formula-introduction "Link to this heading")
+L182: ## Ending a variable at a specific date [¶](https://openfisca.org/doc/coding-the-legislation/40_legislation_evolutions.html\#ending-a-variable-at-a-specific-date "Link to this heading")
+L216: ## Ending a parameter at a specific date [¶](https://openfisca.org/doc/coding-the-legislation/40_legislation_evolutions.html\#ending-a-parameter-at-a-specific-date "Link to this heading")
+L226: # in parameters/housing_allowance.yaml
+L253: ### Ending a scale at a specific date [¶](https://openfisca.org/doc/coding-the-legislation/40_legislation_evolutions.html\#ending-a-scale-at-a-specific-date "Link to this heading")
+
+FILE research/decision-audit-trace-2026-10-25/sources/deterministic-openfisca-parameters.md [documentation, 74 lines]
+L5: ### Navigation
+L41: # Parameters [¶](https://openfisca.org/doc/key-concepts/parameters.html\#parameters "Link to this heading")
+L66: ### Navigation
+
+FILE research/decision-audit-trace-2026-10-25/sources/deterministic-smt-lib-standard.md [documentation, 4739 lines]
+L5: # The SMT-LIB Standard Version 2.0
+L26: ## Preface
+L37: ## Acknowledgments
+L54: ## Contents
+L137: ## List of Figures
+L161: ### Chapter 1
+L163: # General Information
+L165: #### 1.1 About This Document
+L303: #### 1.2 Overview of SMT-LIB
+L368: ### Chapter 2
+L370: # Basic Assumptions and Structure
+L374: #### 2.1 Satisfiability Modulo Theories
+
+FILE research/decision-audit-trace-2026-10-25/sources/deterministic-snippets.md [documentation, 32 lines]
+L1: # Snippet-only evidence citations
+L5: ## OpenFisca
+L11: ## Georgia Canopy implementation docs
+L18: ## NIST
+L25: ## SMT-LIB / cvc5
+
+FILE research/decision-audit-trace-2026-10-25/sources/deterministic-z3-solver-reference.md [documentation, 2390 lines]
+L146: ## Detailed Description
+L155: ## Constructor & Destructor Documentation
+L157: ## [◆](https://z3prover.github.io/api/html/classz3py_1_1_solver.html\#a08f0ab12d18361ec187598fb1a22415d)\_\_init\_\_()
+L207: ## [◆](https://z3prover.github.io/api/html/classz3py_1_1_solver.html\#ab3c211d2b7f3c35d46e368b2202f9477)\_\_del\_\_()
+L229: ## Member Function Documentation
+L231: ## [◆](https://z3prover.github.io/api/html/classz3py_1_1_solver.html\#adbb35d0bacd7d223d9ce7fb2dbd9fb51)\_\_copy\_\_()
+L245: ## [◆](https://z3prover.github.io/api/html/classz3py_1_1_solver.html\#a039d6d86aaf0f0b0cfc84b95d58fb4bf)\_\_deepcopy\_\_()
+L261: ## [◆](https://z3prover.github.io/api/html/classz3py_1_1_solver.html\#a8987aa5431ff32ea9a412315c2440b88)\_\_enter\_\_()
+L277: ## [◆](https://z3prover.github.io/api/html/classz3py_1_1_solver.html\#ae8553ed67dd6e849ae6438149dde716a)\_\_exit\_\_()
+L293: ## [◆](https://z3prover.github.io/api/html/classz3py_1_1_solver.html\#a1f0b35c74b852bd0b3433de28fc74cc2)\_\_iadd\_\_()
+L311: ## [◆](https://z3prover.github.io/api/html/classz3py_1_1_solver.html\#a61a1f3a6a4df93d491cd753f617782a2)\_\_repr\_\_()
+L331: ## [◆](https://z3prover.github.io/api/html/classz3py_1_1_solver.html\#aafb3997b91a1da534dadbf9cd2fe9cb4)add()
+
+FILE research/jawn-product-universe-analogs-2026-09-17.md [documentation, 179 lines]
+L1: # JAWN Product-Universe Analog Map
+L7: ## Evidence boundary
+L15: ## Analog-backed product map
+L69: ## Broadened JAWN product universe
+L74: ### First-release operational families
+L109: ### Additional analog-backed product families
+L122: ### Internal portfolio products
+L130: ### Later evidence-gated infrastructure
+L138: ## Classification rules
+L153: ## Boundaries the analogs show must remain explicit
+L169: ## Portfolio implication
+
+FILE research/jawn-public-benefits-tenant-boundaries-2026-09-15.md [documentation, 298 lines]
+L1: # Public Benefits Tenant Boundaries
+L6: ## Executive conclusion
+L33: ## What real customers need
+L35: ### 1. One system, many operating organizations
+L52: ### 2. Program and case responsibility must be explicit
+L67: ### 3. Interoperability is a customer requirement, not a license to share
+L87: ## What comparable platforms show
+L89: ### IBM Cúram
+L107: ### Salesforce Government Case Management
+L117: ### State procurement
+L135: ## Compliance implications
+L137: ### Medicaid confidentiality
+
+FILE research/jawn-z3-validation-notes.md [documentation, 54 lines]
+L1: # Research Notes: JAWN Z3 Rules-as-Code Validation
+L6: ## Plan
+L13: ## Focus Areas
+L23: ## Coverage Checklist
+L33: ## Findings Log
+L40: ## Conflicts & Open Questions
+L46: ## Gaps
+
+FILE research/jawn_research_synthesis_2026-09-01.md [documentation, 958 lines]
+L1: # JAWN Greenfield Research Synthesis
+L11: ## Naming and release decisions
+L40: ## Evidence rule
+L65: ## Executive conclusion
+L96: ## North Star
+L141: ### Ledger and research breadth that must not be compressed
+L221: ### Governing doctrines
+L243: ### AI boundary
+L256: ### Readiness sequence
+L281: ## Claim matrix
+L302: ## Portfolio and authority synthesis
+L304: ### `jawn_portal` and `jawn_api`
+
+FILE research/jawn_source_registry_2026-09-01.md [documentation, 131 lines]
+L1: # JAWN Research Source Registry
+L8: ## Registry rules
+L17: ## Internal repository evidence
+L29: ## Academic and primary research streams
+L42: ### Closest current LLM/formal-method research
+L57: ## Tax, e-file, and benefits source families
+L66: ## Current official system-connection and AI sources
+L78: ## Competitive disclosure evidence
+L87: ## Government requirements and architecture source baseline
+L101: ## Live academic search coverage
+L119: ## Unavailable or limited evidence
+
+FILE research/ml-predictive-analytics-governance-notes.md [documentation, 55 lines]
+L1: # Research Notes: ML and Predictive Analytics Across the JAWN Product Suite
+L6: ## Plan
+L13: ## Focus Areas
+L24: ## Coverage Checklist
+L34: ## Findings Log
+L44: ## Conflicts & Open Questions
+L51: ## Gaps
+
+FILE research/notes.md [documentation, 83 lines]
+L1: # Research Notes: Public Tax Filing and Benefits Platform Patterns
+L6: ## Plan
+L13: ## Focus Areas
+L23: ## Coverage Checklist
+L34: ## Findings Log
+L38: ### IRS/SPEC
+L44: ### Direct File
+L51: ### Code for America and state filing
+L57: ### Commercial patterns
+L63: ### Benefits and Nava Labs
+L70: ## Conflicts & Open Questions
+L76: ## Gaps
+
+FILE research/open-source-tax-filing-research.md [documentation, 141 lines]
+L1: # Open-Source State Tax Filing & Code for America: Research Report
+L10: ## Key Facts
+L12: ### 1. IRS-Public/direct-file (★★★ Most Important)
+L24: ### 2. codeforamerica/vita-min (★★ Strong Reference)
+L35: ### 3. IRS-Public/fact-graph (★★ High Architectural Interest, License Unverified)
+L43: ### 4. codeforamerica/safety-net-blueprint (★ Reference Only — License Restricts Deployment)
+L52: ### 5. PolicyEngine/policyengine-us (★★ Calculation Reference, License Requires Isolation)
+L60: ### 6. State Integration Ecosystem (2024–2025)
+L69: ## Notable Claims Requiring Cross-Reference
+L85: ## Source Quality Assessment
+L112: ## Gaps & Unanswered Questions
+L127: ## Sources (Complete List)
+
+FILE research/portfolio-analog-notes.md [documentation, 61 lines]
+L1: # Research Notes: JAWN Product-Universe Analogs
+L6: ## Plan
+L13: ## Focus Areas
+L23: ## Coverage Checklist
+L32: ## Findings Log
+L45: ## Conflicts & Open Questions
+L57: ## Gaps
+
+FILE research/portfolio-domain-gap-matrix-20260904.md [documentation, 208 lines]
+L1: # JAWN portfolio domain-model gap matrix
+L11: ## 1. Portfolio boundary
+L24: ## 2. Persistence and migration observations
+L53: ## 3. Integration-readiness observations
+L81: ## 4. Synthetic and fallback behavior observations
+L110: ## 5. Product-specific evidence gaps
+L112: ### `jawn_api`
+L126: ### `jawn_vita`
+L142: ### `jawn_qc`
+L158: ### `jawn_mobile`
+L172: ### `jawn_portal`
+L178: ### `jawn_policy_reference`
+
+FILE research/product-portfolio/JAWN-FLAGSHIP-REFERENCE-JOURNEY.md [documentation, 74 lines]
+L1: # JAWN flagship reference journey
+L12: ## Journey under proof
+L33: ## Failure and recovery behavior
+L46: ## Evidence boundary
+L62: ## Portfolio roles
+
+FILE research/product-portfolio/JAWN-PRODUCT-PORTFOLIO-AND-READINESS-MAP.md [documentation, 139 lines]
+L1: # JAWN Product Portfolio and Readiness Map
+L8: ## Purpose
+L18: ## Product boundary rules
+L33: ## Current portfolio map
+L53: ## Proposed jawn_xyz concepts
+L75: ## Authority and architecture decisions
+L97: ## Product-readiness gate
+L115: ## Delivery sequence
+L133: ## Evidence basis and limitations
+
+FILE research/product-portfolio/JAWN-XYZ-PRODUCT-AND-TREE-PROPOSAL.md [documentation, 74 lines]
+L11: # JAWN and jawn_xyz Product and Candidate Tree Proposal
+L14: ### 1. Portfolio Rule: Flagship vs. Standalone Candidates
+L17: ### 2. Registered Artifact Status & Evidence
+L29: ### 3. jawn_tax vs. jawn_vita Split
+L35: ### 4. Product-by-Program/Jurisdiction Matrix
+L42: ### 5. Product-by-Module/Data Owner Matrix
+L47: ### 6. Top-Level Tree Summary
+L50: ### 7. Proposed Screaming Architecture Tree
+L57: ### 8. Candidate Rename Table (Proposal Only)
+L65: ### 9. Research Placement Map
+L70: ### 10. Owner Decisions Required
+
+FILE research/rac-candidate-mapping.json [config, ? lines]
+
+
+FILE research/rac-candidate-mapping.md [documentation, 107 lines]
+L1: # Rule candidate mapping
+L7: ## Status
+L17: ## Rules by status
+L27: ## Programs
+L74: ## Evidence to retrieve, by authority root
+
+FILE research/research-source-log-2026-11-09.md [documentation, 60 lines]
+L1: # Research source log, 2026-11-09
+L6: ## 1. This repository (merged from the Replit snapshot of 2026-11-07)
+L19: ## 2. Replit app `jawnarch` (all top-level folders checked)
+L24: ## 3. Claude artifacts (private claude.ai links; the owner can open them)
+L53: ## 4. Google Drive (from handoff #2, not re-read)
+L57: ## 5. Bears on the rac_rules provenance decision
+
+FILE research/rule-source-crosswalk.json [config, ? lines]
+
+
+FILE research/rule-source-crosswalk.md [documentation, 124 lines]
+L1: # Rule source crosswalk
+L7: ## Method
+L17: ## Notes
+L21: ## External repositories
+L28: ## Rows by source
+L42: ## Pairs by number of source groups
+L56: ## Pairs by best provenance
+L65: ## Programs
+
+FILE research/rules-as-code-attachment-digest.md [documentation, 63 lines]
+L1: # Rules as Code Attachment Digest
+L7: ## Purpose and limits
+L11: ## Attachment inventory
+L35: ## Duplicate and provenance findings
+L44: ## Evidence-supported practice candidates
+L59: ## Unresolved intake items
+
+FILE research/rules-as-code-research-notes.md [documentation, 61 lines]
+L1: # Research Notes: Rules as Code Definition and Practice
+L6: ## Plan
+L13: ## Focus Areas
+L23: ## Coverage Checklist
+L33: ## Findings Log
+L37: ### Local corpus and history
+L41: ### External sources
+L50: ## Conflicts & Open Questions
+L57: ## Gaps
+
+FILE research/script-controls/2026-09-26/temporary-executable-snapshot.md [documentation, 147 lines]
+L1: # Executable files observed in temporary locations
+L12: ## Test-created shell stand-ins — removed with owner approval
+L41: ## Third-party source checkouts — still present, not approved for deletion
+
+FILE research/script-controls/2026-09-26/temporary-storage.md [documentation, 61 lines]
+L1: # Temporary storage: purpose, residue, and executable code
+L11: ## What was left and what was done
+L29: ## Why first-party code uses temporary locations
+L49: ## Limits and remaining decisions
+
+FILE research/script-controls/2026-10-02/product-database-rehearsal-coverage.md [documentation, 209 lines]
+L1: # Product database rehearsal: coverage assessment
+L3: ## Verdict and verification boundary
+L27: ## Confirmed execution and coverage defects
+L29: ### 1. Staged IEE migration can use an inherited database target
+L46: ### 2. Current QC and VITA entrypoints require missing prerequisites
+L64: ### 3. Publication scenarios pass for unrelated integrity failures
+L85: ### 4. Actor-isolation probe changes multiple conditions
+L95: ### 5. Concurrent migration child statuses are not verified
+L105: ### 6. Catalog assertions omit ordinary object ownership and permissions
+L122: ### 7. Convergence excludes important differences
+L133: ### 8. Local connection probes do not validate stored credentials
+L149: ## Earlier findings retained
+
+FILE research/searches/7_CFR_275_payment_error_rate.txt [documentation, 18 lines]
+L1: SEARCH 1: 7 CFR 275 payment error rate
+L2:  Google Search body{background-color:#fff} window.google = window.google || {};window.google.c = window.google.c || {cap:0}; table,div,span,p{display:none} Please click here if you are not redirected 
+L3: (function(){var z=226,v=38,g=58,R=function(f){return N.call(this,22,55,8,f)},L=34,N=function(f,K,Q,B,V,M,w,e,T,X){{T=f;while(T!=K)if(T==26)X=B,T=93;else if(T==46)T=(Q-6^27)>=Q&&Q+4>>2 >1&5)==1?32:82;e
+
+FILE research/searches/README.md [documentation, 25 lines]
+L1: # Saved search captures
+
+FILE research/searches/SNAP_automation_guidance_FNS_AI_human_review.txt [documentation, 18 lines]
+L1: SEARCH 1: SNAP automation guidance FNS AI human review
+L2:  Google Search body{background-color:#fff} window.google = window.google || {};window.google.c = window.google.c || {cap:0}; table,div,span,p{display:none} Please click here if you are not redirected 
+L3: (function(){var z=226,v=38,g=58,R=function(f){return N.call(this,22,55,8,f)},L=34,N=function(f,K,Q,B,V,M,w,e,T,X){{T=f;while(T!=K)if(T==26)X=B,T=93;else if(T==46)T=(Q-6^27)>=Q&&Q+4>>2 >1&5)==1?32:82;e
+
+FILE research/searches/SNAP_civil_rights_data_matching_fair_hearing.txt [documentation, 18 lines]
+L1: SEARCH 1: SNAP civil rights data matching fair hearing
+L2:  Google Search body{background-color:#fff} window.google = window.google || {};window.google.c = window.google.c || {cap:0}; table,div,span,p{display:none} Please click here if you are not redirected 
+L3: (function(){var z=226,v=38,g=58,R=function(f){return N.call(this,22,55,8,f)},L=34,N=function(f,K,Q,B,V,M,w,e,T,X){{T=f;while(T!=K)if(T==26)X=B,T=93;else if(T==46)T=(Q-6^27)>=Q&&Q+4>>2 >1&5)==1?32:82;e
+
+FILE research/searches/snap_qc_7_CFR_275_sample_selection.txt [documentation, 18 lines]
+L1: SEARCH 1: snap qc 7 CFR 275 sample selection
+L2:  Google Search body{background-color:#fff} window.google = window.google || {};window.google.c = window.google.c || {cap:0}; table,div,span,p{display:none} Please click here if you are not redirected 
+L3: (function(){var z=226,v=38,g=58,R=function(f){return N.call(this,22,55,8,f)},L=34,N=function(f,K,Q,B,V,M,w,e,T,X){{T=f;while(T!=K)if(T==26)X=B,T=93;else if(T==46)T=(Q-6^27)>=Q&&Q+4>>2 >1&5)==1?32:82;e
+
+FILE research/snap-qc-probability-models-library.html [source, 64 lines]
+LIMIT L5: <p>The technically supportable JAWN use is therefore a <strong>human-attended source-tree advisory</strong>. The owner’s approval for that narrow SNAP use is recorded in <code>lib/snap-qc-model/govern
+LIMIT L14: <p>The source-defined feature contract matters as much as the thresholds. JAWN’s current mapping treats monetary <code>*_by_hh_size</code> inputs as monthly dollars per household member. That contract
+LIMIT L15: <p>The implemented source boundary makes this distinction explicit: the result identifies its source revision, model period, path, leaf count, and dollar target; it is labeled <code>human_attended_adv
+LIMIT L31: <p>The core technical error to avoid is confusing an estimand with a user-interface label. The present tree routes feature vectors to historical mean-dollar leaves. Probabilities answer a different qu
+
+FILE research/snap-qc-probability-models.md [documentation, 102 lines]
+L1: # SNAP QC Predictive Models: Technical and Regulatory Boundaries
+L7: ## Executive Summary
+L15: ## Background
+L23: ## Key Findings
+L25: ### 1. The pinned tree estimates a historical dollar mean, not a case probability
+L33: ### 2. Official SNAP QC measures must remain separate from advisory model output
+L39: ### 3. A probability model requires a new target, data, and validation design
+L47: ### 4. Governance and legal permission depend on the actual deployment
+L55: ### 5. Accurate current product claims
+L61: ## Analysis
+L71: ## Limitations
+L75: ## Recommendations
+
+FILE research/snap-qc-probability-models/notes.md [documentation, 60 lines]
+L1: # Research Notes: SNAP QC Predictive Models
+L6: ## Plan
+L13: ## Focus Areas
+L23: ## Coverage Checklist
+L32: ## Findings Log
+L34: ### SNAP QC regulations and FNS procedures
+L39: ### Giannella source model, data, and estimand
+L46: ### Reporting, validation, and public-benefit use
+L54: ## Conflicts & Open Questions
+L58: ## Gaps
+
+FILE research/snap-qc-probability-models/snippets.md [documentation, 18 lines]
+L1: # Snippet-only sources — SNAP QC probability model research
+
+FILE research/snap-qc-probability-models/sources.json [config, ? lines]
+
+
+FILE research/snap-qc-probability-models/sources/ecfr-7-cfr-273-15 [asset-or-data, ? lines]
+
+
+FILE research/snap-qc-probability-models/sources/ecfr-title7-part275.txt [documentation, 1756 lines]
+L11: # Website Feedback
+L57: # [eCFR](https://www.ecfr.gov/ "eCFR Home")
+L59: ## The Electronic Code of Federal Regulations
+L61: # Title 7
+L199: #### Authority:
+L544: #### Editorial Note:
+L548: # PART 275—PERFORMANCE REPORTING SYSTEM
+L550: #### Authority:
+L556: #### Editorial Note:
+L560: ## Subpart A—Administration
+L562: #### § 275.1 General scope and purpose.
+L568: #### § 275.2 State agency responsibilities.
+
+FILE research/snap-qc-probability-models/sources/fns-snap-qc-ett.txt [documentation, 53 lines]
+L22: # SNAP Quality Control - Error Tolerance Threshold
+
+FILE research/snap-qc-probability-models/sources/fns-snap-qc-process.txt [documentation, 305 lines]
+L22: # SNAP Quality Control
+L24: # SNAP Quality Control
+L32: # SNAP Quality Control
+L34: ## Payment Errors
+L40: ### Underpayments
+L46: ### Overpayments
+L52: ## SNAP Quality Control Process
+L62: ### Addressing Payment Errors
+L66: ### Assessing Liabilities
+L75: ## Frequently Asked Questions
+L124: # SNAP Quality Control
+L168: ### Success
+
+FILE research/snap-qc-probability-models/sources/giannella-features-weights-check.md [documentation, 4028 lines]
+L12: ## Collapse file tree
+L14: ## Files
+L22: # modeling\_findings\_detailed.md
+L34: ## Latest commit
+L52: ## History
+L64: # modeling\_findings\_detailed.md
+L70: ## File metadata and controls
+L95: # SNAP QC rule mining: findings: complete detailed record
+L116: ## How to read this document
+L185: ## 0\. How the work unfolded (chronology + breadcrumbs)
+L418: ## 1\. The winner's curse, diagnosed and addressed\
+L460: ## 2\. Results of dropping {pre} r package in favor of rolling our own\
+
+FILE research/snap-qc-probability-models/sources/giannella-modeling-findings-detailed.md [documentation, 4028 lines]
+L12: ## Collapse file tree
+L14: ## Files
+L22: # modeling\_findings\_detailed.md
+L34: ## Latest commit
+L52: ## History
+L64: # modeling\_findings\_detailed.md
+L70: ## File metadata and controls
+L95: # SNAP QC rule mining: findings: complete detailed record
+L116: ## How to read this document
+L185: ## 0\. How the work unfolded (chronology + breadcrumbs)
+L418: ## 1\. The winner's curse, diagnosed and addressed\
+L460: ## 2\. Results of dropping {pre} r package in favor of rolling our own\
+
+FILE research/snap-qc-probability-models/sources/giannella-modeling-methods-check.md [documentation, 4028 lines]
+L12: ## Collapse file tree
+L14: ## Files
+L22: # modeling\_findings\_detailed.md
+L34: ## Latest commit
+L52: ## History
+L64: # modeling\_findings\_detailed.md
+L70: ## File metadata and controls
+L95: # SNAP QC rule mining: findings: complete detailed record
+L116: ## How to read this document
+L185: ## 0\. How the work unfolded (chronology + breadcrumbs)
+L418: ## 1\. The winner's curse, diagnosed and addressed\
+L460: ## 2\. Results of dropping {pre} r package in favor of rolling our own\
+
+FILE research/snap-qc-probability-models/sources/giannella-pinned-source-manifest.md [documentation, 23 lines]
+L1: # Pinned SNAP QC source-tree artifact manifest
+
+FILE research/snap-qc-probability-models/sources/nist-ai-rmf-1-0.txt [documentation, 1529 lines]
+L9: ## Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+L17: # Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+L53: ### Table of Contents
+L127: ### List of Figures
+L163: ### Executive Summary
+L259: ### Part 1: Foundational Information
+L261: #### 1. Framing Risk
+L475: #### 2. Audience
+L556: #### 3. AI Risks and Trustworthiness
+L803: #### 4. Effectiveness of the AI RMF
+L837: ### Part 2: Core and Profiles
+L839: #### 5. AI RMF Core
+
+FILE research/snap-qc-probability-models/sources/omb-m-25-21-2025 [asset-or-data, ? lines]
+
+
+FILE research/snap-qc-probability-models/sources/omb-m-25-21.txt [documentation, 509 lines]
+L1: Source: https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf
+L2: Title: 
+L3: Fetched: 2026-10-30T03:48:41.423Z
+
+FILE research/snap-qc-probability-models/sources/oxford-syri-welfare-ai.txt [documentation, 38 lines]
+L1: Source: https://academic.oup.com/hrlr/article/22/2/ngac010/6568079
+L2: Title: Human Rights Implications of the Use of AI in the Digital Welfare State: Lessons Learned from the Dutch SyRI Case | Human Rights Law Review | Oxford Academic
+L3: Fetched: 2026-10-30T03:48:54.313Z
+
+FILE research/snap-qc-probability-models/sources/snap-qc-data-access.md [documentation, 77 lines]
+L7: # Quality Control Data Access
+L11: #### Frequently Asked Questions
+L15: #### Sample Code
+L22: ### Year 2024 — These versions of the SNAP QC data and Technical Documentation, posted on August 18, 2026, replace earlier versions posted in May 2026. They reflect corrections to the two weighting va
+L34: ### Year 2023
+L46: ### Year 2022 — The FY 2022 SNAP QC database incorporates a minor revision made after the completion of the FY 2022 _Characteristics of SNAP Households_ report. As such, tables generated from this dat
+L58: ### Year 2021 — Because the COVID-19 public health emergency affected SNAP QC data collection throughout most of FY 2021, the FY 2021 SNAP QC database includes data for only July 2021 through Septembe
+L70: ### Year 2020 — There are three SNAP QC databases for FY 2020. See the note on the Home page or the 2020 SNAP QC Technical Documentation for more details.
+
+FILE research/snap-qc-probability-models/sources/snap-qc-fy2022-technical-documentation.md [documentation, 4499 lines]
+L6: # Technical Documentation for the Fiscal Year 2022 Supplemental Nutrition Assistance Program Quality Control Database and the QC Minimodel
+L8: ## FINAL REPORT
+L10: #### March 2024
+L36: ### Acknowledgments
+L52: ### Contents
+L108: ### Tables
+L198: ### Figures
+L208: ### I. Introduction
+L274: #### A. Key program changes since FY 2020
+L332: #### B. Key changes to the FY 2022 SNAP QC database
+L408: ### II. Overview of the SNAP QC Database
+L420: #### A. The QC System
+
+FILE research/snap-qc-probability-models/sources/snapqc-external-validation-bmj-2025-04-19.txt [documentation, 1365 lines]
+L15: # Evaluation of clinical prediction models (part 2): how to undertake an external validation study
+L55: ### Summary points
+L76: ## What do we mean by external validation?
+L80: ## Step 1: Obtaining a suitable dataset for external validation
+L84: ### What quality issues should be considered in an external validation dataset?
+L92: ### Signalling questions within the first three domains of PROBAST (Prediction model Risk Of Bias ASsessment Tool) [19](https://www.bmj.com/content/384/bmj-2023-074820\#ref-19) [20](https://www.bmj.co
+L94: #### Domain 1: participant selection
+L101: #### Domain 2: predictors
+L110: #### Domain 3: outcome
+L127: ### What population and setting should be used for external validation of a prediction model?
+L133: ### What information needs to be recorded in the external validation dataset?
+L137: ## Step 2: Making predictions from the model
+
+FILE research/snap-qc-probability-models/sources/snapqc-probast-ai-2025-04-19.txt [documentation, 7 lines]
+L5: # Cookies must be enabled
+
+FILE research/snap-qc-probability-models/sources/snapqc-probast-ai-bmj-2025-04-19.txt [documentation, 1297 lines]
+L15: # PROBAST+AI: an updated quality, risk of bias, and applicability assessment tool for prediction models using regression or artificial intelligence methods
+L109: ### Glossary of terms\*
+L111: #### Algorithmic bias
+L115: #### Apparent performance
+L119: #### Applicability
+L123: #### Artificial intelligence
+L127: #### Calibration
+L131: #### Data leakage
+L135: #### Development or training data
+L139: #### Discrimination
+L143: #### Evaluation or test data
+L147: #### External validation
+
+FILE research/snap-qc-probability-models/sources/snapqc-tripod-ai-bmj-2025-04-19.txt [documentation, 1727 lines]
+L15: # TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods
+L34: ### This article has a correction. Please see:
+L145: ### Glossary of terms used in TRIPOD+AI
+L149: #### Artificial intelligence
+L153: #### Calibration
+L157: #### Class imbalance
+L161: #### Care pathway
+L165: #### Discrimination
+L169: #### Evaluation or test data
+L173: #### Fairness
+L177: #### Hyperparameters
+L181: #### Hyperparameter tuning
+
+FILE research/snap-qc-probability-models/sources/snippet-only-sources.txt [documentation, 11 lines]
+L1: Snippet-only sources (search results; not fetched; do not treat snippets as full-text evidence)
+L3: 1. SNAP Quality Control | Food and Nutrition Administration. URL: https://www.fns.usda.gov/snap/qc (search result URL used: https://www.fna.usda.gov/snap/qc). Date: not shown in search result. Tier 1,
+L5: 2. Algorithmic Impact Assessments. URL: https://www.nist.gov/system/files/documents/2021/10/04/aiareport2018.pdf. Date: 2018 report (posted 2021). Tier 1, NIST-hosted report. Search result snippet des
+
+FILE research/snap-qc-probability-models/sources/snippets-only-sources.md [documentation, 7 lines]
+L1: # Snippet-only source leads (not relied on for detailed claims)
+
+FILE research/snap-qc-probability-models/sources/snippets-only-sources.txt [documentation, 9 lines]
+L1: Snippet-only search sources (metadata only; not used for detailed claims)
+L3: 1. Title: 7 CFR § 275.11 Sampling.
+L4: URL: https://www.ecfr.gov/current/title-7/section-275.11
+
+FILE research/snap-qc-probability-models/sources/snippets-snapqc-survey-cluster-missing.txt [documentation, 13 lines]
+L1: Snippet-only source leads (not fetched; use search snippets only for discovery, not detailed claims)
+L3: 1. Transparent reporting of multivariable prediction models developed or validated using clustered data: TRIPOD-Cluster checklist. BMJ, 2023-02-07 (DOI date shown in search result). https://pmc.ncbi.n
+L4: Search snippet: TRIPOD statement does not fully cover specific methodological issues for clustered data; TRIPOD-Cluster checklist addresses these.
+
+FILE research/snap-qc-probability-models/sources/usda-fns-advanced-automation-2025 [asset-or-data, ? lines]
+
+
+FILE research/snap-qc-probability-models/sources/usda-fns-automation-revised-memo-2025 [asset-or-data, ? lines]
+
+
+FILE research/sources.json [config, ? lines]
+
+
+FILE research/sources/00_research_report_integrated_benefits_rules_authority.md [documentation, 214 lines]
+L1: # Research Report: Integrated Benefits Rules Authority and Caseworker-Support Patterns
+L10: ## KEY FACTS
+L12: ### 1. Human Merit Worker Requirement for Adverse Decisions (SNAP)
+L21: ### 2. State Plan / Rules Change Control (SNAP, Medicaid)
+L29: ### 3. CCDF Eligibility — 12-Month Continuous Eligibility and Lead Agency Authority
+L38: ### 4. Privacy Safeguards — Use Limitation and Data Security
+L48: ### 5. SNAP Fair Hearings — Due Process and Notice Requirements
+L57: ### 6. Audit Procedures for Automated Actions
+L65: ### 7. AI Decision Support — What Automation Must NOT Do
+L77: ### 8. VITA E-File — Human Quality Review Mandatory
+L85: ### 9. Multi-Program Screening — No Wrong Door (Federal Pattern)
+L94: ### 10. Accessibility Requirements
+
+FILE research/sources/01-github-direct-file-repo.md [documentation, 34 lines]
+L1: # IRS-Public/direct-file — GitHub Repository
+L6: ## Summary
+L14: ## Architecture (from README)
+L23: ## Legal Authorities Cited
+L32: ## Fact Graph Repo
+
+FILE research/sources/01_fns_snap_automation_guidance_2025.md [documentation, 33 lines]
+L1: # FNS SNAP Advanced Automation Guidance (Revised February 24, 2025)
+L8: ## Fetched Content Summary
+L12: ### Human Merit Worker Requirements
+L18: ### Audit and Approval Requirements
+L21: ### Merit System Compliance
+L24: ## Key Legal Anchors
+L29: ## JAWN Implications
+
+FILE research/sources/02-irs-pia-dfsys.md [documentation, 42 lines]
+L1: # IRS Direct File Privacy Impact Assessment (DFSYS-PIA)
+L8: ## System Identification
+L13: ## PII/SBU Data Categories Collected
+L29: ## Systems of Records Notices (SORNs) Used
+L34: ## Security & Privacy Controls
+
+FILE research/sources/02_nhelp_principles_automated_decision_systems_2023.md [documentation, 46 lines]
+L1: # NHeLP: Principles for Fairer, More Responsive Automated Decision-Making Systems (2023)
+L9: ## Fetched Content Summary
+L13: ### Human Review and Override
+L18: ### Audit and Accountability
+L24: ### Due Process Requirements
+L31: ### Validity and Pre-Deployment
+L36: ## Key Legal Anchors
+L41: ## JAWN Implications
+
+FILE research/sources/03-tigta-interim-direct-file.md [documentation, 17 lines]
+L1: # TIGTA — Inflation Reduction Act: Interim Results of the Direct File Pilot
+L6: ## Notes
+L14: ## Known Findings (from search snippet)
+
+FILE research/sources/03_cdt_humans_in_loop_2025.md [documentation, 56 lines]
+L1: # CDT: Rethinking the Loop — Encircling Public Benefits AI with Human Oversight (September 2025)
+L9: ## Fetched Content Summary
+L13: ### Lifecycle-Spanning Oversight
+L17: ### Meaningful Human Involvement
+L22: ### Staff Roles and Accountability
+L28: ### Avoiding Over-Reliance on AI
+L33: ### Transparency and Public Reporting
+L37: ### Fall-back Procedures
+L41: ### Necessary Resources
+L46: ## Key Legal Anchors
+L51: ## JAWN Implications
+
+FILE research/sources/04-gao-direct-file-pilot.md [documentation, 20 lines]
+L1: # GAO — Direct File: IRS Successfully Piloted Online Tax Filing
+L6: ## Key Findings
+L13: ## Four GAO Recommendations (all subsequently closed due to program suspension or implementation)
+L19: ## Status
+
+FILE research/sources/04_usda_ai_framework_benefits_2024.md [documentation, 61 lines]
+L1: # USDA: Framework for State, Local, Tribal, and Territorial Use of AI for Public Benefit Administration (April 2024)
+L8: ## Fetched Content Summary
+L12: ### Notification and Approval Requirements
+L16: ### Governance and Annual Reporting
+L21: ### Risk Management
+L25: ### Civil Rights and Equity
+L29: ### Human Oversight for Adverse Decisions — CORE RULE
+L35: ### Opt-Out Options
+L38: ### Data Minimization
+L42: ### Killswitch Requirement
+L45: ### Merit Systems Compliance
+L48: ## Key Legal Anchors
+
+FILE research/sources/05-irs-irm-25-032-001-support.md [documentation, 28 lines]
+L1: # IRS Internal Revenue Manual 25.32.1 — Direct File Pilot Customer Support
+L6: ## Support Channel Architecture
+L14: ## Limitations on Assistors
+L21: ## Escalation Procedure
+L25: ## Assistor Tools
+
+FILE research/sources/05_45cfr_205_50_safeguarding_information.md [documentation, 54 lines]
+L1: # 45 CFR § 205.50 — Safeguarding Information for the Financial Assistance Programs
+L8: ## Fetched Content Summary
+L10: ### Limited Disclosure
+L16: ### Confidentiality Standards
+L19: ### Safeguarded Information Categories
+L25: ### Prohibited Actions
+L30: ### Law Enforcement Restrictions
+L34: ### Data Security
+L38: ## Related Provisions
+L42: ## Programs Covered
+L48: ## JAWN Implications
+
+FILE research/sources/06-treasury-direct-file-2025-states.md [documentation, 10 lines]
+L1: # U.S. Treasury Press Release — Direct File as Permanent Option, All 50 States Invited (2025)
+L6: ## Key Facts
+
+FILE research/sources/06_45cfr_98_21_ccdf_eligibility_determination.md [documentation, 51 lines]
+L1: # 45 CFR § 98.21 — CCDF Eligibility Determination Processes
+L8: ## Fetched Content Summary
+L10: ### Redetermination Timing (12-Month Rule)
+L15: ### Continuous Eligibility During 12-Month Period
+L20: ### Qualifying Temporary Changes
+L28: ## Related Federal Eligibility Criteria (45 CFR § 98.20)
+L36: ### Lead Agency Discretion
+L40: ## Key Legal Anchors
+L45: ## JAWN Implications
+
+FILE research/sources/07-ap-news-direct-file-shutdown-2026.md [documentation, 11 lines]
+L1: # AP News — IRS Direct File Will Not Be Available in 2026
+L6: ## Key Facts
+
+FILE research/sources/07_medicaid_state_plan_amendments.md [documentation, 44 lines]
+L1: # Medicaid State Plan Amendments — CMS Overview
+L8: ## Fetched Content Summary
+L10: ### Core Authority
+L15: ### Change Control Process
+L22: ### MAGI Conversion (ACA Integration)
+L27: ## Effective Dating
+L32: ## Key Legal Anchors
+L38: ## JAWN Implications
+
+FILE research/sources/08_7cfr_273_15_snap_fair_hearings.md [documentation, 45 lines]
+L1: # 7 CFR § 273.15 — SNAP Fair Hearings
+L8: ## Fetched Content Summary
+L10: ### Continuation of Benefits Pending Hearing
+L13: ### Advance Notice Requirements
+L21: ### Decision Notice Requirements
+L28: ### Adverse Action Procedures
+L33: ## Key Legal Anchors
+L39: ## JAWN Implications
+
+FILE research/sources/09_7cfr_272_2_snap_state_plan.md [documentation, 44 lines]
+L1: # 7 CFR § 272.2 — SNAP Plan of Operation (State Plan)
+L8: ## Fetched Content Summary
+L10: ### Approval Process
+L16: ### Required Submission Components
+L22: ### Budget Change Control
+L30: ## Effective Dating Implications
+L35: ## Key Legal Anchors
+L40: ## JAWN Implications
+
+FILE research/sources/10_beeck_center_ies_state_practices.md [documentation, 52 lines]
+L1: # Beeck Center: Implementing Benefits Eligibility + Enrollment Systems — A Review of State Practices
+L8: ## Fetched Content Summary
+L10: ### Core Finding
+L14: ### Research Scope
+L18: ### Key State Patterns (from context)
+L26: ### Vermont VT-IES Model (cross-referenced)
+L33: ### Washington IE&E Model (cross-referenced)
+L39: ## Key Themes Across States
+L46: ## JAWN Implications
+
+FILE research/sources/11_ccdf_acf_federal_eligibility_requirements.md [documentation, 54 lines]
+L1: # ACF Child Care Technical Assistance Network: Understanding Federal CCDF Eligibility Requirements
+L8: ## Fetched Content Summary
+L10: ### Federal CCDF Eligibility Criteria (45 CFR §§ 98.20-98.21)
+L32: ### Lead Agency Discretion
+L38: ### Key Compliance Constraints
+L43: ## Key Legal Anchors
+L48: ## JAWN Implications
+
+FILE research/sources/12_medicaid_no_wrong_door_administrative_claiming.md [documentation, 48 lines]
+L1: # Medicaid No Wrong Door System and Administrative Claiming Guidance
+L8: ## Fetched Content Summary
+L10: ### What Is the No Wrong Door System
+L18: ### Core NWD Functions
+L26: ### Multi-Program Coordination Pattern
+L31: ## Key Federal Pattern for JAWN
+L38: ## Key Legal Anchors
+L43: ## JAWN Implications
+
+FILE research/sources/13_irs_pub5166_vita_quality_site_requirements.md [documentation, 57 lines]
+L1: # IRS Publication 5166 — VITA/TCE Volunteer Quality Site Requirements (Rev. 10-2025)
+L8: ## Fetched Content Summary
+L10: ### Quality Review Process — MANDATORY FOR ALL RETURNS
+L18: ### Human Review Requirements — NO SELF-REVIEW
+L29: ### E-file Authorization — TAXPAYER CONSENT REQUIRED
+L34: ### Error Correction
+L39: ### Accuracy Standard
+L42: ## Key Legal Anchors
+L49: ## JAWN Implications
+
+FILE research/sources/14-truss-accessibility.md [documentation, 14 lines]
+L1: # Truss Works — Why IRS Direct File is so Accessible
+L7: ## Accessibility Achievement
+
+FILE research/sources/14_section508_accessibility_requirements.md [documentation, 44 lines]
+L1: # Section 508 — IT Accessibility Laws and Policies
+L8: ## Fetched Content Summary
+L10: ### Core Requirement
+L15: ### Scope for Benefits Systems
+L23: ### WCAG Standards
+L31: ## Key Legal Anchors
+L38: ## JAWN Implications
+
+FILE research/sources/15-irs-pub-5917-eligibility.md [documentation, 35 lines]
+L1: # IRS Publication 5917 — Direct File User Guide and Eligibility
+L6: ## Eligibility Criteria
+L10: ## Supported Income Types
+L19: ## Supported Credits
+L28: ## Supported Deductions
+L34: ## Eligibility Checker
+
+FILE research/sources/15_acl_no_wrong_door_multi_program_coordination.md [documentation, 57 lines]
+L1: # ACL: No Wrong Door System — Multi-Program Eligibility Coordination
+L8: ## Fetched Content Summary
+L10: ### Program Purpose and Partners
+L15: ### Key NWD Structural Requirements
+L24: ### Four Core NWD Functions
+L30: ### Technology Implementation Pattern
+L35: ### Person-Centered Practices
+L40: ## Architecture Implications for Multi-Program Systems
+L46: ## Key Legal Anchors
+L51: ## JAWN Implications
+
+FILE research/sources/16-id-me-identity-verification.md [documentation, 12 lines]
+L1: # Nextgov/FCW — IRS Direct File Participants Will Use ID.me for Identity Verification
+L6: ## Key Facts
+
+FILE research/sources/7cfr272_6_civil_rights.md [documentation, 27 lines]
+L1: # 7cfr272_6_civil_rights
+
+FILE research/sources/7cfr275_10_sample_selection.md [documentation, 21 lines]
+L1: # 7cfr275_10_sample_selection
+
+FILE research/sources/7cfr275_11_review_procedures.md [documentation, 66 lines]
+L1: # 7cfr275_11_review_procedures
+
+FILE research/sources/7cfr275_12_error_rates.md [documentation, 39 lines]
+L1: # 7cfr275_12_error_rates
+
+FILE research/sources/7cfr275_23_corrective_action.md [documentation, 41 lines]
+L1: # 7cfr275_23_corrective_action
+
+FILE research/sources/INDEX.md [documentation, 27 lines]
+L1: # Research Sources Index
+L6: ## Sources
+
+FILE research/sources/README.md [documentation, 80 lines]
+L1: # Research source corpus
+L12: ## Directory map
+L26: ## Evidence classes
+L48: ## Capture convention
+L64: ## Known local capture and status conflicts
+
+FILE research/sources/S1-publication-5101-rev-10-2025-.md [documentation, 26 lines]
+L1: # Publication 5101 (Rev. 10-2025)
+L7: ## Extracted Evidence
+
+FILE research/sources/S10-nactp.md [documentation, 14 lines]
+L1: # NACTP
+L7: ## Extracted Evidence
+
+FILE research/sources/S11-state-e-file-methods-standalone-vs-piggyback.md [documentation, 14 lines]
+L1: # State e-file methods: standalone vs piggyback
+L7: ## Extracted Evidence
+
+FILE research/sources/S12-become-an-authorized-e-file-provider-internal-revenue-servic.md [documentation, 18 lines]
+L1: # Become an authorized e-file provider | Internal Revenue Service
+L7: ## Extracted Evidence
+
+FILE research/sources/S13-turbotax-identity-protection-security-fraud-protection.md [documentation, 9 lines]
+L1: # TurboTax Identity Protection | Security & Fraud Protection
+L7: ## Extracted Evidence
+
+FILE research/sources/S14-how-turbotax-safeguards-our-customers-data-turbotax-tax-tips.md [documentation, 14 lines]
+L1: # How TurboTax Safeguards Our Customers' Data - TurboTax Tax Tips & Videos
+L7: ## Extracted Evidence
+
+FILE research/sources/S15-publication-5838-rev-10-2025-.md [documentation, 11 lines]
+L1: # Publication 5838 (Rev. 10-2025)
+L7: ## Extracted Evidence
+
+FILE research/sources/S16-using-the-customer-portal.md [documentation, 11 lines]
+L1: # Using the Customer Portal
+L7: ## Extracted Evidence
+
+FILE research/sources/S17-global-privacy-statement-intuit.md [documentation, 18 lines]
+L1: # Global Privacy Statement | Intuit
+L7: ## Extracted Evidence
+
+FILE research/sources/S18-publication-1345-rev-12-2025-.md [documentation, 20 lines]
+L1: # Publication 1345 (Rev. 12-2025)
+L7: ## Extracted Evidence
+
+FILE research/sources/S2-publication-5361-rev-8-2025-.md [documentation, 9 lines]
+L1: # Publication 5361 (Rev. 8-2025)
+L7: ## Extracted Evidence
+
+FILE research/sources/S3-publication-4164-rev-12-2025-.md [documentation, 23 lines]
+L1: # Publication 4164 (Rev. 12-2025)
+L7: ## Extracted Evidence
+L11: ### Acknowledgement Status and Workflow
+L17: ### Rejection and Perfection
+
+FILE research/sources/S4-frequently-asked-questions-for-irs-efile-signature-authoriza.md [documentation, 9 lines]
+L1: # Frequently Asked Questions for IRS efile Signature Authorization | Internal Revenue Service
+L7: ## Extracted Evidence
+
+FILE research/sources/S5-what-does-my-rejected-return-code-mean-and-how-do-i-fix-it-.md [documentation, 16 lines]
+L1: # What does my rejected return code mean and how do I fix it?
+L7: ## Extracted Evidence
+
+FILE research/sources/S6b-e-file-do-your-taxes-for-free-internal-revenue-service.md [documentation, 11 lines]
+L1: # E-file: Do your taxes for free | Internal Revenue Service
+L7: ## Extracted Evidence
+
+FILE research/sources/S7-publication-3112-rev-11-2025-.md [documentation, 15 lines]
+L1: # Publication 3112 (Rev. 11-2025)
+L7: ## Extracted Evidence
+
+FILE research/sources/S8-age-name-or-ssn-rejects-errors-correction-procedures-interna.md [documentation, 18 lines]
+L1: # Age, name or SSN rejects, errors, correction procedures | Internal Revenue Service
+L7: ## Extracted Evidence
+
+FILE research/sources/S9-how-to-resolve-a-document-count-reject-support.md [documentation, 27 lines]
+L1: # How to Resolve a Document Count Reject – Support
+L7: ## Extracted Evidence
+L11: ### **Diagnosing and Fixing**
+
+FILE research/sources/acf-state-systems-interoperability.md [documentation, 1892 lines]
+L5: ## STATE SYSTEMS INTEROPERABILITY AND INTEGRATION PROJECT - FINAL REPORT
+L16: ## TABLE OF CONTENTS
+L62: ## U.S. Department of Health & Human Services Administration for Children Families
+L67: ## TABLE OF FIGURES
+L78: ## TABLE OF TABLES
+L90: ## Part A. ABSTRACT
+L92: ## A.1. Introduction
+L100: ## A.2. Project Background and Overview
+L161: ## A.3. Scope of the Interoperability Project
+L165: ## A.3.1. Technology
+L194: ## Figure 1. The "Life of the Case" Workflow Analysis Model
+L201: ## A.3.2. Data Exchange and Governance Standards
+
+FILE research/sources/angelopoulos-bates-conformal-prediction-2021.pdf [asset-or-data, ? lines]
+
+
+FILE research/sources/angelopoulos-bates-conformal-prediction-2021.txt [documentation, 2949 lines]
+L1:                                                 A Gentle Introduction to Conformal Prediction and
+L2:                                                    Distribution-Free Uncertainty Quantification
+L3:                                                                Anastasios N. Angelopoulos and Stephen Bates
+
+FILE research/sources/barber-candes-ramdas-tibshirani-2021.html [source, 1 lines]
+
+
+FILE research/sources/benefit-system-requirements.md [documentation, 3066 lines]
+L5: ## Benefit
+L7: ## System
+L9: ## Requirements
+L19: ## What is JFMIP?
+L44: ## Foreword
+L91: ## Acronyms
+L132: ## Illustrations (List)
+L145: ## Table of Contents
+L182: ## Introduction
+L235: ## Federal Financial Management Framework
+L300: # Standards/ R equirements
+L360: ## this d o c um e nt
+
+FILE research/sources/cfa-file-your-state-taxes.md [documentation, 60 lines]
+L29: #### **About Code for America**
+
+FILE research/sources/cfa-get-your-refund-2026.md [documentation, 64 lines]
+L1: Source: https://codeforamerica.org/news/code-for-america-opens-getyourrefund-for-2026-tax-filing-season/
+L2: Title: Code for America Opens GetYourRefund for 2026 Tax Filing Season — Code for America
+L3: Fetched: 2026-08-21T20:58:52.606Z
+
+FILE research/sources/cms-mes-module-compliance.md [documentation, 214 lines]
+L7: ## CMCS Informational Bulletin
+L9: ## DATE: May 24, 2023
+L31: ## CMCS Informational Bulletin – Page 2
+L46: ## CMCS Informational Bulletin – Page 3
+L52: ## CMS Periodic Review and Reapproval of State Systems
+L57: ## Operational Reporting and Metrics as Evidence of System Success
+L65: ## CMCS Informational Bulletin – Page 4
+L77: ## Corrective Action Plan Requirements for System Issues Identified in Operational Reporting
+L79: ## and/or a Reapproval Review
+L158: ## CMCS Informational Bulletin – Page 6
+L160: ## Returning to Compliance and Requesting Reapproval
+L179: ## CMCS Informational Bulletin – Page 7
+
+FILE research/sources/cms-mita-framework.md [documentation, 45 lines]
+L26: # Medicaid Information Technology Architecture Framework
+
+FILE research/sources/cms-mita.md [documentation, 32 lines]
+L26: # Medicaid Information Technology Architecture
+
+FILE research/sources/codeforamerica-safety-net-blueprint.md [documentation, 49 lines]
+L1: # codeforamerica/safety-net-blueprint — GitHub Repository Evidence
+L7: ## Repository Metadata
+L12: ## License
+L19: ## Architecture
+L28: ## What It Is
+L34: ## API Architecture
+L39: ## Reuse Assessment
+L46: ## Relevance to JAWN
+
+FILE research/sources/codeforamerica-vita-min.md [documentation, 70 lines]
+L1: # codeforamerica/vita-min — GitHub Repository Evidence
+L7: ## Repository Metadata
+L14: ## License
+L18: ## What It Is
+L24: ## Architecture
+L31: ## State Integration Model
+L36: ## Testing
+L42: ## Accessibility
+L46: ## Data Handling
+L51: ## Related Repo
+L57: ## Reuse Assessment
+L65: ## Key Design Lessons (from CfA 2024 Insights article)
+
+FILE research/sources/connected-drive/jawn-software-ecosystem-landscape.txt [documentation, 1867 lines]
+L1: ﻿HISTORICAL RESEARCH CONTEXT — This connected-drive record is not current product or operational authority. Revalidate all claims against current primary sources and implemented code.
+L3: ________________
+L8: doc_id: STR-026 title: JAWN Software Ecosystem Landscape — Full Category Analysis version: 1.0 category: strategy classification: internal data_vintage: 2026-Q2 last_reviewed: 2026-06-28 owner: APS St
+
+FILE research/sources/connected-drive/jawn-theory-verification.pdf [asset-or-data, ? lines]
+
+
+FILE research/sources/connected-drive/open-source-gap-map.txt [documentation, 352 lines]
+L1: ﻿________________
+L4: doc_id: STR-021 title: Open-Source Gap Map — Policy-to-Code, Benefits Eligibility, and Administrative Burden version: 1.0 category: strategy classification: internal standards_satisfied: [] review_cad
+L5: Open-Source Gap Map
+
+FILE research/sources/connected-drive/rules-as-code-manifest.pdf [asset-or-data, ? lines]
+
+
+FILE research/sources/current-ml-governance/ecfr-7-cfr-272-1.md [documentation, 1403 lines]
+L11: # Website Feedback
+L54: # [eCFR](https://www.ecfr.gov/ "eCFR Home")
+L56: ## The Electronic Code of Federal Regulations
+L58: # Title 7
+L156: #### Authority:
+L503: #### Editorial Note:
+L509: #### Editorial Note:
+L513: #### § 272.1 General terms and conditions.
+L1399: #### Editorial Note:
+
+FILE research/sources/current-ml-governance/ecfr-7-cfr-272-4.md [documentation, 595 lines]
+L11: # Website Feedback
+L54: # [eCFR](https://www.ecfr.gov/ "eCFR Home")
+L56: ## The Electronic Code of Federal Regulations
+L58: # Title 7
+L156: #### Authority:
+L489: #### Editorial Note:
+L495: #### Editorial Note:
+L499: #### § 272.4 Program administration and personnel requirements.
+
+FILE research/sources/current-ml-governance/fns-handbook-310.md [documentation, 4389 lines]
+L10: ### Supplemental Nutrition Assistance
+L12: ### Program
+L14: ## Quality Control Review Handbook
+L16: # October 2025
+L18: #### (Through QC PM 26-04)
+L254: # Chapter 8
+L256: ## NON-FINANCIAL ELIGIBILITY CRITERIA.....8-1
+L504: # Chapter 1 INTRODUCTION
+L506: ## 100 GENERAL. This handbook provides procedures for conducting
+L510: ## 110 PURPOSE. Each State agency is responsible for conducting QC
+L589: ## Bias – The act of treating cases differently, intentionally or unintentionally, during
+L593: ## Budget Month – The fiscal or calendar month from which a household’s income
+
+FILE research/sources/current-ml-governance/hhs-language-access.md [documentation, 102 lines]
+L29: # Limited English Proficiency (LEP)
+L42: ## Your Right to Language Assistance Services
+L59: ## LEP Resources
+L61: ### Language Access Provisions of the Final Rule Implementing Section 1557 of the Affordable Care Act
+L65: ### Know Your Rights: Language Access in Health and Human Services
+L89: ### LEP Guidance for Recipients of Federal Financial Assistance
+L95: ### Federal Government LEP Information
+
+FILE research/sources/current-ml-governance/irs-publication-4299.md [documentation, 855 lines]
+L5: ## iåÉêz|ìE
+L7: # Confidentiality, and Civil Rights
+L10: #### “...ensuring IRS volunteers and their partnering organizations=safeguard taxpayer information=and
+L12: #### understand their responsibilities ...”
+L18: # TABLE OF CONTENTS
+L20: ## PRIVACY, CONFIDENTIALITY, AND CIVIL RIGHTS – A PUBLIC TRUST
+L78: ## Penalty for Unauthorized Disclosures or Uses
+L82: ## Privacy and Confidentiality – Key Principles
+L92: # Taxpayer Information
+L96: ## Taxpayers Must Participate in Return Preparation
+L106: # Privacy During the Interview
+L110: # Requesting the Information
+
+FILE research/sources/current-ml-governance/omb-m-25-21.md [documentation, 509 lines]
+L1: Source: https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf
+L2: Title: 
+L3: Fetched: 2026-09-20T13:34:57.752Z
+
+FILE research/sources/direct-file-state-api-data-architecture.md [documentation, 63 lines]
+L1: # IRS Direct File — State API & Data Architecture Evidence
+L9: ## State API — Data Handoff Protocol
+L11: ### What Gets Transferred
+L15: ### Authentication & Authorization
+L19: ### Encryption (AES-256 GCM + RSA)
+L25: ### Response Format
+L30: ### Participating States (2024 pilot, 2025 expansion)
+L35: ## Data Import System Architecture (ADR: 2024-07-03)
+L37: ### Pattern: Spoke-Hub
+L41: ### Key Design Decisions
+L49: ## Relevance to JAWN Architecture
+L51: ### Direct Applicability
+
+FILE research/sources/ecfr-hipaa-administrative-safeguards.md [documentation, 656 lines]
+L11: # Website Feedback
+L54: # [eCFR](https://www.ecfr.gov/ "eCFR Home")
+L56: ## The Electronic Code of Federal Regulations
+L58: # Title 45
+L156: #### Authority:
+L171: #### Source:
+L194: #### Authority:
+L209: #### Source:
+L564: #### § 164.308 Administrative safeguards.
+
+FILE research/sources/ecfr-hipaa-technical-safeguards.md [documentation, 604 lines]
+L11: # Website Feedback
+L54: # [eCFR](https://www.ecfr.gov/ "eCFR Home")
+L56: ## The Electronic Code of Federal Regulations
+L58: # Title 45
+L156: #### Authority:
+L171: #### Source:
+L194: #### Authority:
+L209: #### Source:
+L564: #### § 164.312 Technical safeguards.
+
+FILE research/sources/ecfr-medicaid-confidentiality.md [documentation, 651 lines]
+L11: # Website Feedback
+L54: # [eCFR](https://www.ecfr.gov/ "eCFR Home")
+L56: ## The Electronic Code of Federal Regulations
+L58: # Title 42
+L159: #### Authority:
+L174: #### Source:
+L197: #### Source:
+L533: #### Editorial Note:
+L537: ## Subpart F—Safeguarding Information on Applicants and Beneficiaries
+L539: #### Source:
+L543: #### § 431.300 Basis and purpose.
+L559: #### § 431.301 State plan requirements.
+
+FILE research/sources/ecfr-medicaid-purpose-limitation.md [documentation, 544 lines]
+L11: # Website Feedback
+L54: # [eCFR](https://www.ecfr.gov/ "eCFR Home")
+L56: ## The Electronic Code of Federal Regulations
+L58: # Title 42
+L156: #### Authority:
+L171: #### Source:
+L194: #### Source:
+L528: #### Editorial Note:
+L532: #### § 431.302 Purposes directly related to State plan administration.
+
+FILE research/sources/economic-security-project-future-of-tax-filing.md [documentation, 39 lines]
+L1: # Economic Security Project — The Future of Tax Filing
+L9: ## Key Findings
+L11: ### State Integration Architecture Recommendations
+L17: ### FactML Proposal (Novel Civic Tech Paradigm)
+L24: ### Scope and Strategy Lessons
+L30: ## Relevance to JAWN
+L36: ## Source Quality
+
+FILE research/sources/fns-handbook-310-current.md [documentation, 27 lines]
+L7: ## Evidence extracted for JAWN tenant-boundary review
+
+FILE research/sources/formal-law/blawx-ceur-2022-search-evidence.md [documentation, 10 lines]
+L1: # Blawx: Web-based user-friendly Rules as Code — search evidence
+
+FILE research/sources/formal-law/catala-official-webfetch.md [documentation, 47 lines]
+L11: # A domain-specific language designed by researchers in Computer Science and Law, for precisely deriving algorithms producing automated legal decisions.
+L24: ## What does Catala look like?
+
+FILE research/sources/formal-law/catala-popl-2021-search-evidence.md [documentation, 10 lines]
+L1: # Catala: A Programming Language for the Law — search evidence
+
+FILE research/sources/formal-law/legalruleml-oasis-standard-search-evidence.md [documentation, 8 lines]
+L1: # LegalRuleML — standards reference
+
+FILE research/sources/formal-law/openfisca-official-webfetch.md [documentation, 142 lines]
+L5: # The most widely adopted free and open-source engine to write rules as code
+L7: ## Government departments, lawmakers and civil society finally share a common language to debate and activate social and fiscal policies: OpenFisca enables collaboratively modelling laws and regulatio
+L19: #### Policy experts and governments
+L23: #### Developers and datascientists
+L27: #### Economists and researchers
+L31: ## Some services built with OpenFisca
+L35: ### Les meves ajudes
+L47: ### Simulateur de réformes socio-fiscales — LexImpact
+L59: ### 支援みつもりヤドカリくん
+L71: ## Get started with OpenFisca
+L75: ### Choose a country package
+L129: ### Run a simulation
+
+FILE research/sources/formal-law/policyengine-us-primary-webfetch.md [documentation, 152 lines]
+L11: ### Uh oh!
+L36: ## Latest commit
+L48: ## History
+L56: ## Folders and files
+L86: ## Repository files navigation
+L88: # PolicyEngine US
+L108: ## About
+L114: ### Topics
+L118: ### Resources
+L124: ### Contributing
+L132: ### Stars
+L136: ### Watchers
+
+FILE research/sources/formal-law/research-brief.md [documentation, 60 lines]
+L1: # Formal law / rules-as-code comparison brief
+L12: ## Key facts
+L21: ## Claims requiring cross-reference
+L31: ## Defensible novelty framing
+L37: ## Source quality
+L43: ## Gaps
+L51: ## Numbered source register
+
+FILE research/sources/formal-law/rules-as-code-rule-of-law-2024-search-evidence.md [documentation, 10 lines]
+L1: # Rules as code and the rule of law: ensuring effective judicial review of administration by software
+
+FILE research/sources/formal-law/rules-computation-politics-search-evidence.md [documentation, 10 lines]
+L1: # Rules, Computation and Politics: Scrutinizing Unnoticed Programming Choices in French Housing Benefits
+
+FILE research/sources/ibm-curam-integrated-case-management.md [documentation, 3942 lines]
+L10: # Cúram Integrated Case Management Guide
+L16: ## Note
+L36: ## Table of Contents
+L235: # Introduction
+L237: ## 1.1 Purpose
+L250: ## 1.2 Audience
+L254: ## 1.3 Prerequisites
+L259: ## 1.4 Chapters in this Guide
+L265: ## Needs to Outcomes and Integrated Case Management
+L269: ## Assessing Needs - From Initial Contact to Integrated Case Creation
+L276: ## Delivering Benefits Through Product Delivery Cases
+L283: ## Delivering Services Through Service Deliveries and Referrals
+
+FILE research/sources/illinois-ies-external-partners.md [documentation, 158 lines]
+L27: # External Partners Support Center for Integrated Eligibility System (IES)
+L33: ## New Login Coming Soon!
+L37: ### **Operating System**
+L41: ## Table of Contents
+L53: ## Requirements for Agencies requesting Data-Share Access
+L63: ## Application Steps
+L83: ## Security and HIPAA Training and Attestations
+L93: ## IES Training
+L95: ### State Agencies
+L99: ### Non-State External Agencies
+L104: ## Security and Privacy Controls Questionnaire (SPCQ) Assistance
+L111: ## [Application for Benefits Eligibility (ABE) Manage My Case & Provider Portal](https://www.dhs.state.il.us/page.aspx?item=76721)
+
+FILE research/sources/irs-direct-file-github.md [documentation, 59 lines]
+L1: # IRS-Public/direct-file — GitHub Repository Evidence
+L7: ## Repository Metadata
+L14: ## License
+L20: ## Architecture (from README + ADR)
+L27: ## State API Technical Detail (StateApiController.java)
+L35: ## Privacy & Data Handling (IRS PIA DFSYS, approved 2025-02-03)
+L43: ## Accessibility
+L47: ## Tests
+L51: ## Related Spin-off Repo
+L56: ## Reuse Assessment
+
+FILE research/sources/irs-direct-file-privacy-impact-assessment.md [documentation, 46 lines]
+L1: # IRS Direct File — Privacy Impact Assessment (PIA)
+L10: ## Data Elements Collected
+L17: ## Infrastructure & Security
+L23: ## Access Control
+L29: ## State Data Sharing — CRITICAL FINDING
+L34: ## Audit Logging
+L38: ## Relevance to JAWN
+L44: ## Source Quality
+
+FILE research/sources/irs-fact-graph-spinoff.md [documentation, 44 lines]
+L1: # IRS-Public/fact-graph — Spin-off Repository Evidence
+L7: ## Repository Metadata
+L14: ## License
+L20: ## What It Is
+L27: ## Key Technical Details (from ADR doc and searches)
+L33: ## Reuse Assessment
+L41: ## ADR 3.1 Problem Statement
+
+FILE research/sources/irs-public-direct-file-repository.md [documentation, 153 lines]
+L11: ### Uh oh!
+L36: ## Latest commit
+L46: ## History
+L54: ## Folders and files
+L66: ## Repository files navigation
+L68: # Direct File
+L86: ## Where do I start?
+L92: ## Exempted Code
+L99: # Authorities
+L117: ## About
+L123: ### Resources
+L133: ### Stars
+
+FILE research/sources/irs-publication-1345-modernized-e-file.pdf [asset-or-data, ? lines]
+
+
+FILE research/sources/irs-publication-4299-vita-tce-security-privacy.pdf [asset-or-data, ? lines]
+
+
+FILE research/sources/irs-publication-5361.md [documentation, 192 lines]
+L5: #### August 2025
+L7: # TaxSlayer Procedural Updates
+L9: ## for SPEC Partners and Employees
+L11: ### Background
+L15: ### TaxSlayer Facilitated Self Assistance (FSA) Product
+L25: ### TaxSlayer FSA Fusion
+L29: ### TaxSlayer FSA Stand Alone
+L37: ### TaxSlayer FSA Remote
+L51: ### Scanned Document Program
+L55: #### Scanned Document Program Requirements
+L63: #### Scanned Document Program Benefits
+L71: ### Customer Portal
+
+FILE research/sources/irs-publication-5414.md [documentation, 24 lines]
+L5: # Minimum Returns Required for Tax Preparation Software
+L7: ## for SPEC Partners
+L9: ## Background
+L16: ## Minimum Returns Requirement Policy
+L21: ## Rationale
+
+FILE research/sources/irs-rfp-gao-b-411101.md [documentation, 204 lines]
+L22: ## Highlights
+L164: ## Full Report
+L170: ## GAO Contacts
+L188: ### Media Inquiries
+L198: ### Public Inquiries
+L202: ## Related Pages
+
+FILE research/sources/jawn-novelty/cslaw-smt-oracles.pdf [asset-or-data, ? lines]
+
+
+FILE research/sources/jawn-novelty/jawn-novelty-assessment.md [documentation, 207 lines]
+L1: # JAWN novelty / invalidation assessment
+L8: ## Evidence map and capture boundary
+L41: ## Key facts
+L68: ## Strongest defensible novelty case
+L101: ## Strongest invalidation case
+L123: ## Claims requiring cross-reference
+L135: ## Gaps and recommended evidence
+L156: ## Sources and quality
+
+FILE research/sources/jawn-novelty/lawvm-primary.md [documentation, 127 lines]
+L9: # Verify changes to the law.
+L21: ## One core, thirteen source frontends.
+L25: ### Jurisdiction frontends
+L29: ### Structured-operation frontend
+L39: ## What are you trying to establish?
+L59: ## A replay finding became a publisher correction.
+L63: ### Riigi Teataja restored an omitted phrase in Estonia’s Auditors Activities Act.
+L77: ## Compile the transitions behind the latest document.
+L83: ### Independent expressions
+L87: ### Total accounting
+L91: ### Mutation boundaries
+L95: ### Reproducible artifacts
+
+FILE research/sources/jawn-novelty/openfisca-primary.md [documentation, 142 lines]
+L5: # The most widely adopted free and open-source engine to write rules as code
+L7: ## Government departments, lawmakers and civil society finally share a common language to debate and activate social and fiscal policies: OpenFisca enables collaboratively modelling laws and regulatio
+L19: #### Policy experts and governments
+L23: #### Developers and datascientists
+L27: #### Economists and researchers
+L31: ## Some services built with OpenFisca
+L35: ### Les meves ajudes
+L47: ### Simulateur de réformes socio-fiscales — LexImpact
+L59: ### 支援みつもりヤドカリくん
+L71: ## Get started with OpenFisca
+L75: ### Choose a country package
+L129: ### Run a simulation
+
+FILE research/sources/jawn-novelty/search-snippets.md [documentation, 49 lines]
+L1: # Search-snippet evidence — JAWN novelty review
+
+FILE research/sources/legal-accountability/bennett-currie-podoletz-automated-welfare-snippets.md [documentation, 910 lines]
+L5: # Universal Credit: administrative burdens of automated welfare
+L14: ## Abstract
+L29: ## Introduction
+L125: ## Universal credit and technological reforms
+L232: ## Conceptualising ‘administrative burdens’
+L309: ## Technological shifts and systems bureaucracy
+L354: ## Data collection
+L428: ## Findings: ‘It’s very difficult to manage life’
+L438: ## A dynamic payment calculation
+L537: ## The RTI-UC data sharing pipeline
+L595: ## Discussion
+L608: ## Three burdens
+
+FILE research/sources/legal-accountability/citron-technological-due-process-snippets.md [documentation, 1629 lines]
+L5: # WWashingt ashington Univ on University Law Re ersity Law Review view
+L7: ## Volume 85 Issue 6
+L9: # TTechnological Due Pr echnological Due Process ocess
+L21: # TECHNOLOGICAL DUE PROCESS
+L23: ## DANIELLE KEATS CITRON
+L58: ## 2008] TECHNOLOGICAL DUE PROCESS 1251
+L96: ## 2008] TECHNOLOGICAL DUE PROCESS 1253
+L178: ## 2008] TECHNOLOGICAL DUE PROCESS 1255
+L212: ## 2008] TECHNOLOGICAL DUE PROCESS 1257
+L239: ## 2008] TECHNOLOGICAL DUE PROCESS 1259
+L280: ## 2008] TECHNOLOGICAL DUE PROCESS 1261
+L323: ## 2008] TECHNOLOGICAL DUE PROCESS 1263
+
+FILE research/sources/legal-accountability/nist-ai-rmf-snippets.md [documentation, 1250 lines]
+L1: Source: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
+L2: Title: Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+L3: Fetched: 2026-09-01T13:38:52.932Z
+
+FILE research/sources/new-jersey-ies-customer-questions.md [documentation, 95 lines]
+L1: Source: https://www.nj.gov/treasury/purchase/notices/pdf/IES-Product-Demonstration-Q&A.pdf
+L2: Title: 
+L3: Fetched: 2026-09-15T12:59:57.337Z
+
+FILE research/sources/nist-ai-rmf-1.0.pdf [asset-or-data, ? lines]
+
+
+FILE research/sources/nist-ai-rmf-1.0.txt [documentation, 2001 lines]
+L1:                               NIST AI 100-1
+L6: Artificial Intelligence Risk Management
+L7:                 Framework (AI RMF 1.0)
+
+FILE research/sources/nj-direct-file-integration.md [documentation, 89 lines]
+L11: # Our Work
+L15: ## Direct File
+L19: ### Challenge
+L23: ### Innovation In Action
+L27: ### Impact + Metrics
+L36: ### Status
+L42: ### Resources and Additional Information
+L50: ### Key Partners
+L65: ## Sign up for updates from    the New Jersey Innovation Authority
+
+FILE research/sources/p5414.pdf [asset-or-data, ? lines]
+
+
+FILE research/sources/policyengine-us.md [documentation, 54 lines]
+L1: # PolicyEngine/policyengine-us — GitHub Repository Evidence
+L7: ## Repository Metadata
+L14: ## License
+L21: ## What It Is
+L28: ## Key Capabilities
+L35: ## Related: PolicyEngine/policyengine-taxsim
+L41: ## Reuse Assessment
+L51: ## State Tax Coverage
+
+FILE research/sources/public-benefits-verification/01_georgia_canopy_ruleset_as_data.md [documentation, 161 lines]
+L14: # ADR-003: Ruleset-as-Data
+L29: ## [Link to section: Status](https://canopy-c1fab5.gitlab.io/canopy/adrs/adr-003-ruleset-as-data.html\#_status) Status
+L33: ## [Link to section: Context](https://canopy-c1fab5.gitlab.io/canopy/adrs/adr-003-ruleset-as-data.html\#_context) Context
+L50: ## [Link to section: Decision](https://canopy-c1fab5.gitlab.io/canopy/adrs/adr-003-ruleset-as-data.html\#_decision) Decision
+L79: ## [Link to section: Rationale](https://canopy-c1fab5.gitlab.io/canopy/adrs/adr-003-ruleset-as-data.html\#_rationale) Rationale
+L81: ### [Link to section: Policy change velocity](https://canopy-c1fab5.gitlab.io/canopy/adrs/adr-003-ruleset-as-data.html\#_policy_change_velocity) Policy change velocity
+L91: ### [Link to section: Separation of policy from code](https://canopy-c1fab5.gitlab.io/canopy/adrs/adr-003-ruleset-as-data.html\#_separation_of_policy_from_code) Separation of policy from code
+L97: ### [Link to section: No duplication](https://canopy-c1fab5.gitlab.io/canopy/adrs/adr-003-ruleset-as-data.html\#_no_duplication) No duplication
+L102: ### [Link to section: zen-engine validation](https://canopy-c1fab5.gitlab.io/canopy/adrs/adr-003-ruleset-as-data.html\#_zen_engine_validation) zen-engine validation
+L120: ### [Link to section: Alternatives considered](https://canopy-c1fab5.gitlab.io/canopy/adrs/adr-003-ruleset-as-data.html\#_alternatives_considered) Alternatives considered
+L137: ## [Link to section: Consequences](https://canopy-c1fab5.gitlab.io/canopy/adrs/adr-003-ruleset-as-data.html\#_consequences) Consequences
+
+FILE research/sources/public-benefits-verification/02_digital_government_hub_benefit_rules_as_code.md [documentation, 120 lines]
+L7: # Benefit Eligibility Rules as Code: Reducing the Gap Between Policy and Service Delivery for the Safety Net
+L27: ## Related Tags
+L31: ### Authors
+L36: ### Benefits Program
+L47: ### Intended Audience
+L59: ### Locations
+L63: ### Organizations
+L69: ### Produced By
+L73: ### Resource Formats
+L77: ### Service Delivery Areas
+L81: ### Topics
+L86: ## Related Content
+
+FILE research/sources/public-benefits-verification/03_bennett_currie_podoletz_automated_welfare.md [documentation, 910 lines]
+L5: # Universal Credit: administrative burdens of automated welfare
+L14: ## Abstract
+L29: ## Introduction
+L125: ## Universal credit and technological reforms
+L232: ## Conceptualising ‘administrative burdens’
+L309: ## Technological shifts and systems bureaucracy
+L354: ## Data collection
+L428: ## Findings: ‘It’s very difficult to manage life’
+L438: ## A dynamic payment calculation
+L537: ## The RTI-UC data sharing pipeline
+L595: ## Discussion
+L608: ## Three burdens
+
+FILE research/sources/public-benefits-verification/04_catala_law_to_code_primary.md [documentation, 47 lines]
+L11: # A domain-specific language designed by researchers in Computer Science and Law, for precisely deriving algorithms producing automated legal decisions.
+L24: ## What does Catala look like?
+
+FILE research/sources/public-benefits-verification/05_openfisca_rules_as_code_primary.md [documentation, 142 lines]
+L5: # The most widely adopted free and open-source engine to write rules as code
+L7: ## Government departments, lawmakers and civil society finally share a common language to debate and activate social and fiscal policies: OpenFisca enables collaboratively modelling laws and regulatio
+L19: #### Policy experts and governments
+L23: #### Developers and datascientists
+L27: #### Economists and researchers
+L31: ## Some services built with OpenFisca
+L35: ### Les meves ajudes
+L47: ### Simulateur de réformes socio-fiscales — LexImpact
+L59: ### 支援みつもりヤドカリくん
+L71: ## Get started with OpenFisca
+L75: ### Choose a country package
+L129: ### Run a simulation
+
+FILE research/sources/public-benefits-verification/06_z3_guide_smt_basics.md [documentation, 11 lines]
+L7: # Page Not Found
+
+FILE research/sources/public-benefits-verification/06_z3_primary_readme.md [documentation, 309 lines]
+L5: # Z3
+L22: ## Build status
+L24: ### Pull Request & Push Workflows
+L29: ### Scheduled Workflows
+L38: ### Manual & Release Workflows
+L43: ### Specialized Workflows
+L48: ### Agentic Workflows
+L64: ## Building Z3 on Windows using Visual Studio Command Prompt
+L92: ## Building Z3 using make and GCC/Clang
+L142: ## Building Z3 using CMake
+L148: ## Building Z3 using vcpkg
+L159: ## Building Z3 using Bazel
+
+FILE research/sources/public-benefits-verification/INDEX.md [documentation, 64 lines]
+L1: # Public Benefits Verification: Evidence Index and Findings
+L6: ## Key Facts
+L14: ## Defensible Claims
+L21: ## Claims Requiring Cross-Reference / Not Established
+L29: ## Source Quality
+L40: ## Sources and URLs
+L49: ## Evidence Snippets
+L58: ## Gaps / Required Before Publication
+
+FILE research/sources/rac-academic/automatic-encodability-regulation.md [documentation, 694 lines]
+L5: ## ACM is now Open Access
+L21: ## Abstract
+L23: ### Abstract
+L27: ### AI Summary
+L29: ### AI-Generated Summary (Experimental)
+L37: ## Formats available
+L43: ## References
+L341: ## Cited By
+L356: ## Index Terms
+L368: ## Recommendations
+L429: ## Comments
+L437: ## DL Comment Policy
+
+FILE research/sources/rac-academic/computational-law-study-vub.md [documentation, 879 lines]
+L3: #### Vrije Universiteit Brussel
+L5: # Research Study on Computational Law
+L7: #### McBride, Pauline; Diver, Laurence
+L39: # Research Study on Computational Law
+L41: # Pauline McBride and Laurence Diver
+L53: ## Table of contents
+L71: ### 1.4 Anticipating the impact of computational legal technologies 4
+L81: #### 2 THE IMPACT OF DATA-DRIVEN LEGAL TECHNOLOGIES 11
+L115: #### 3 THE IMPACT OF CODE-DRIVEN LEGAL TECHNOLOGIES 41
+L203: ## 1 Introduction: foundations and scope
+L207: ### 1.1 Introduction
+L218: ### 1.2 Computational transformations
+
+FILE research/sources/rac-academic/explainability-legal-coding.md [documentation, 530 lines]
+L15: # Explainability by design: an experimental analysis of the legal coding process
+L47: ## 1\. Introduction
+L102: ## 2\. Introduction to Deontic Defeasible Logic
+L312: ## 3\. Coding guidelines
+L402: ## 4\. An example of translation
+L456: ## 5\. An experiment in legal coding
+L468: ### Preparing the setting
+L489: ### The legal coding
+L521: ### Tests on the Scenarios
+L527: ## 6\. The results of the experiment: a general analysis
+
+FILE research/sources/rac-academic/huggins-encoding-legislation.md [documentation, 5 lines]
+L1: # Fetch error
+
+FILE research/sources/rac-academic/huggins-legal-coding-challenges.md [documentation, 113 lines]
+L17: # The Legal and Coding Challenges of Digitising Commonwealth Legislation: Select Senate Committee on Financial Technology and Regulatory Technology Issues Paper Submission
+L32: ## Description
+
+FILE research/sources/rac-academic/legal-coding-process-ceur.md [documentation, 1282 lines]
+L3: # An Experimental Analysis of the Legal Coding Process
+L8: ## Gabriele Buriola 1,†
+L18: #### Abstract
+L27: #### Keywords
+L31: ## 1. Introduction
+L98: ## 2. Introduction to Deontic Defeasible Logic
+L434: #### Definition 4 (Constitutive Proof Conditions). <em>Given a DDL theory (𝐹,𝑅,&#62;)</em>
+L643: #### Definition 5 (Obligation Proof Conditions). <em>Given a DDL theory (𝐹,𝑅,&#62;)</em>
+L731: ## 3. An example of translation
+L810: #### Art. 1470 Italian private law code
+L826: ## 4. Coding guidelines
+L927: ## 5. An experiment in legal coding
+
+FILE research/sources/rac-academic/legal-requirements-translation.md [documentation, 517 lines]
+L15: # Legal Requirements Translation from Law
+L32: ## I Introduction
+L153: ## II Background and Related Work
+L155: ### II-ALegal Metadata
+L172: ### II-BAutomating Legal Metadata Extraction
+L174: #### II-B1 Structural metadata
+L178: #### II-B2 Semantic metadata
+L182: #### II-B3 Limitations of Existing Work
+L202: ### II-CCode-based Representation
+L228: ## III Method and Approach
+L232: ### III-ALegal Rule Code Corpus
+L306: ### III-BCreating the Python Class Structure
+
+FILE research/sources/rac-academic/legalruleml-rules-norms.md [documentation, 630 lines]
+L3: # NRC Publications Archive Archives des publications du CNRC
+L30: # LegalRuleML: XML-Based Rules and Norms
+L48: ## Abstract.
+L54: ## 1 Rationale
+L95: ## 2 Characteristics of Legal Norms
+L99: ### 2.1 Semantic Features
+L135: ### 2.2 Logic Features
+L151: ### 2.3 Legal Process Features
+L159: ## 3 LegalRuleML
+L225: ### 3.1 Legal Meta Data
+L255: ## Identification of the Annotators
+L272: ## Sources and References for Isomorphism
+
+FILE research/sources/rac-academic/mowbray-representing-rules.md [documentation, 5 lines]
+L1: # Fetch error
+
+FILE research/sources/rac-academic/mowbray-rule-of-law.md [documentation, 19 lines]
+L1: Source URL: https://www.tandfonline.com/doi/abs/10.1080/17579961.2024.2313801
+L3: [Skip to Main Content](https://www.tandfonline.com/doi/abs/10.1080/17579961.2024.2313801#top-content-scroll "Skip to Main Content")
+L5: Copy link
+
+FILE research/sources/rac-academic/witt-encoding-legislation-pdf.md [documentation, 829 lines]
+L5: # Encoding legislation: a methodology for enhancing technical validation, legal alignment and interdisciplinarity
+L7: ### Alice Witt¹  · Anna Huggins²  · Guido Governatori³  · Joshua Buckley²
+L12: ### Abstract
+L35: ## 1 Introduction
+L152: ## 2 Experiment design and methods
+L268: ### 2.1 Defeasible Deontic Logic
+L429: ### 2.2 Turnip
+L543: ### 2.3 Limitations
+L558: ## 3 Technical coding validation
+L616: ### Participant One:
+L620: ### Participant Three:
+L713: #### Table 3 Encoded rules for s 31(1)(c) of the <em>Copyright Act</em>
+
+FILE research/sources/rac-governance/australia-ai-ethics-framework.md [documentation, 208 lines]
+L1: # Source capture
+L5: # Australia’s AI Ethics Principles
+L15: ### Share
+L24: ### Topics
+L33: ### Publisher
+L40: ## About the AI Ethics Principles
+L54: ## AI Ethics Principles at a glance
+L67: ## AI Ethics Principles in detail
+L73: ### Human, social and environmental wellbeing
+L83: ### Human-centred values
+L97: ### Fairness
+L107: ### Privacy protection and security
+
+FILE research/sources/rac-governance/eu-ai-act-overview.md [documentation, 344 lines]
+L1: # Source capture
+L17: # AI Act
+L28: ## Why do we need rules on AI?
+L36: ## A Risk-based Approach
+L42: ### Unacceptable risk
+L63: ### High risk
+L87: ### Transparency risk
+L95: ### Minimal or no risk
+L99: ## How does it all work in practice for providers of high-risk AI systems?
+L105: ## What are the rules for General-Purpose AI models?
+L109: ## Supporting compliance
+L126: ## Governance and enforcement
+
+FILE research/sources/rac-governance/nist-ai-rmf.md [documentation, 92 lines]
+L1: # Source capture
+L28: # AI Risk Management Framework
+L34: ## Quick Links [![permalink](https://www.nist.gov/libraries/nist-component-library/dist/img/link.svg)](https://www.nist.gov/itl/ai-risk-management-framework\#quick-links "Permalink to this item")
+L38: ## Overview of the AI RMF [![permalink](https://www.nist.gov/libraries/nist-component-library/dist/img/link.svg)](https://www.nist.gov/itl/ai-risk-management-framework\#overview-of-the-ai-rmf "Permali
+L56: ## Translations  [![permalink](https://www.nist.gov/libraries/nist-component-library/dist/img/link.svg)](https://www.nist.gov/itl/ai-risk-management-framework\#translations "Permalink to this item")
+L61: ## **Prior Documents** [![permalink](https://www.nist.gov/libraries/nist-component-library/dist/img/link.svg)](https://www.nist.gov/itl/ai-risk-management-framework\#prior-documents "Permalink to this
+L70: ## Contact Us [![permalink](https://www.nist.gov/libraries/nist-component-library/dist/img/link.svg)](https://www.nist.gov/itl/ai-risk-management-framework\#contact-us "Permalink to this item")
+L74: ## News & Updates [![permalink](https://www.nist.gov/libraries/nist-component-library/dist/img/link.svg)](https://www.nist.gov/itl/ai-risk-management-framework\#news-updates "Permalink to this item")
+
+FILE research/sources/rac-governance/oecd-cracking-the-code.md [documentation, 418 lines]
+L1: # Source capture
+L7: # Cracking the code
+L29: ## Abstract
+L33: ## In the same series
+L214: ## Related publications
+L413: ## Related topics
+
+FILE research/sources/rac-governance/uk-atrs-guidance.md [documentation, 460 lines]
+L1: # Source capture
+L5: ## Cookies on GOV.UK
+L41: ## 1\. Summary
+L45: ## 2\. ATRS purpose and scope
+L47: ### What is the ATRS and why does it matter?
+L63: ### What is an algorithmic tool?
+L69: ### How do I know if I should complete an ATRS record?
+L83: ## 3\. Preparing to use the ATRS
+L85: ### Assigning a lead
+L91: ### Approaching suppliers
+L95: ### Understanding what information should and should not be published
+L107: ## 4\. Completing the ATRS template
+
+FILE research/sources/rac-governance/uk-atrs-news.md [documentation, 148 lines]
+L1: # Source capture
+L5: ## Cookies on GOV.UK
+L27: # UK government publishes pioneering standard for algorithmic transparency
+L107: ## Share this page
+L119: ## Is this page useful?
+L130: ## Help us improve GOV.UK
+L142: ## Help us improve GOV.UK
+
+FILE research/sources/rac-governance/un-disability-convention.md [documentation, 243 lines]
+L1: # Source capture
+L130: # Convention on the Rights of Persons with Disabilities (CRPD)
+L136: ### [**Convention**](https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-15&chapter=4&clang=_en)
+L141: ### [**Optional Protocol**](https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-15-a&chapter=4&clang=_en)
+L150: ### 20th Anniversary of the adoption of CRPD: 2006 to 2026  _Coming soon..._
+
+FILE research/sources/rac-government/au-ato-poc.md [documentation, 45 lines]
+L1: # Source: https://softwaredevelopers.ato.gov.au/RulesasCodePoC
+L5: # Rules as Code Proof of Concept (PoC)
+L7: ## Status update
+L11: ### Next steps
+L15: ## Project overview
+L25: ### Currently in scope
+L31: ## Key Dates
+L35: ## Consultation
+L39: ## Contact information
+
+FILE research/sources/rac-government/au-ato-working-group.md [documentation, 50 lines]
+L1: # Source: https://softwaredevelopers.ato.gov.au/RulesasCodePoCworkinggroup
+L5: # Rules as Code Proof of Concept (PoC) working group
+L9: ## Overview
+L13: ### PoC objectives include:
+L18: ### Working group objectives include:
+L23: ### Working group activities include:
+L30: ## Consultation
+L34: ## Working group dates
+L42: ## Contact information
+
+FILE research/sources/rac-government/au-govcms-announcement.md [documentation, 44 lines]
+L1: # Source: https://www.govcms.gov.au/news-events/news/govcms-announces-enterprise-adoption-rules-code
+L15: # GovCMS announces enterprise adoption of Rules as Code
+L40: #### Make the move to GovCMS
+
+FILE research/sources/rac-government/eu-rac-practice.md [documentation, 202 lines]
+L1: # Source: https://interoperable-europe.ec.europa.eu/collection/eugovtech/news/rules-code-practice
+
+FILE research/sources/rac-government/nz-better-rules-resources.md [documentation, 332 lines]
+L1: # Source: https://www.betterrules.govt.nz/resource
+L7: # Resources
+L11: ## On this pageI tēnei whārangi
+L22: ## [Anchor](https://www.betterrules.govt.nz/resource\#better-rules-video) Better Rules video
+L38: ### Intro
+L50: ### Problem
+L60: ### Legislation as Code
+L80: ### Benefits and Summary
+L100: ## [Anchor](https://www.betterrules.govt.nz/resource\#case-studies) Case studies
+L104: ### Better Rules: Web Accessibility Standard
+L112: ## [Anchor](https://www.betterrules.govt.nz/resource\#better-rules-web-accessibility-standard-case-study)  Better Rules: Web Accessibility Standard Case Study
+L130: #### Narrator
+
+FILE research/sources/rac-government/nz-discovery-report.md [documentation, 1160 lines]
+L1: # Source: https://www.digital.govt.nz/dmsdocument/95-better-rules-discovery-report
+L3: # Better Rules for Government Discovery Report
+L56: ## Summary
+L58: ### Introduction
+L82: ### Approach
+L100: #### Key questions
+L127: ### Key findings
+L182: ### Recommendations
+L240: ## Problem
+L280: ## Opportunity
+L305: ### Key questions
+L332: ## Approach
+
+FILE research/sources/rac-oecd/01-oecd-cracking-the-code.html [source, 418 lines]
+
+
+FILE research/sources/rac-oecd/02-opsi-cracking-the-code.html [source, 79 lines]
+
+
+FILE research/sources/rac-oecd/03-oecd-publication-record.html [source, 418 lines]
+
+
+FILE research/sources/rac-oecd/04-cracking-the-code-report.pdf.md [documentation, 2210 lines]
+L6: ## OECD Working Papers on Public Governance No. 42
+L8: # Cracking the code:
+L10: ### James Mohun,
+L12: # Rulemaking for humans and
+L14: ### Alex Roberts
+L16: # machines
+L22: ### OECD Working Papers on Public Governance
+L24: # Cracking the Code
+L26: ## Rulemaking for humans and machines
+L34: # Forward
+L56: # Acknowledgements
+L216: # Executive Summary
+
+FILE research/sources/rac-oecd/06-about-rules-as-code-attachment.pdf.md [documentation, 55 lines]
+L5: ## Attachment 01
+L7: # About Rules-as-Code
+L11: ### Table of Contents
+L17: ### What is rules as code?
+L21: ### Why rules as code?
+L25: ### What type of legislation can be encoded?
+L31: ### Who’s using rules as code?
+L39: ### Rules as code and the Observatory of Public Sector Innovation (OPSI)
+L45: ### Case studies
+
+FILE research/sources/rac-oecd/08-oecd-digital-government-framework.html [source, 475 lines]
+
+
+FILE research/sources/rac-oecd/09-oecd-digital-government-framework.pdf.md [documentation, 1120 lines]
+L7: #### OECD (2020-10-07), “The OECD Digital Government Policy Framework: Six dimensions of a Digital Government”, OECD
+L9: #### Public Governance Policy Papers, No. 02, OECD Publishing, Paris.
+L11: #### [http://dx.doi.org/10.1787/f64fed2a-en](http://dx.doi.org/10.1787/f64fed2a-en)
+L13: ## OECD Public Governance Policy Papers No. 02
+L15: # The OECD Digital Government Policy
+L17: # Framework
+L19: ### SIX DIMENSIONS OF A DIGITAL GOVERNMENT
+L21: ## OECD
+L36: # Acknowledgements
+L154: # Building agile and adaptable government
+L184: # 2 Digital by design
+L188: ## mechanisms where “digital” is considered not only as a technical topic, but
+
+FILE research/sources/rac-oecd/10-oecd-digital-government-recommendation.html [source, 23 lines]
+
+
+FILE research/sources/rac-oecd/11-oecd-regulatory-policy-recommendation.html [source, 239 lines]
+
+
+FILE research/sources/rac-oecd/12-oecd-e-leaders-handbook.html [source, 535 lines]
+
+
+FILE research/sources/rac-oecd/13-oecd-digital-government-recommendation.pdf.md [documentation, 26 lines]
+L7: ### Sorry, this page isn't available (404).
+
+FILE research/sources/rac-oecd/14-oecd-regulatory-policy-recommendation.pdf.md [documentation, 32 lines]
+L7: # Sorry, the requested page cannot be found.
+L15: ## Fortunately, our website has lots of interesting info
+L30: ## Need more help
+
+FILE research/sources/rac-technical/01-omg-dmn-1-5.md [documentation, 189 lines]
+L5: # About the Decision Model and Notation Specification Version 1.5
+L11: ## DMN™   —   Decision Model and Notation
+L34: ## Table Of Contents
+L50: ## Companies that have contributed to the development of this Specification
+L97: ## Issues associated with this specification
+L115: ## Specification Documents
+L117: ### Normative Documents
+L123: ### Normative Machine Readable Documents
+L134: ### Informative Documents
+L140: ### Informative Machine Readable Documents
+L150: ## History
+L152: ### Formal Versions
+
+FILE research/sources/rac-technical/02-oasis-legalruleml-core-1.md [documentation, 141 lines]
+L42: ## The work of OASIS is supported by organizations from around the world. Members include:
+
+FILE research/sources/rac-technical/03-openfisca-documentation.md [documentation, 132 lines]
+L5: ### Navigation
+L32: # Before you start [¶](https://openfisca.org/doc/index.html\#before-you-start "Link to this heading")
+L34: ## What is OpenFisca [¶](https://openfisca.org/doc/index.html\#what-is-openfisca "Link to this heading")
+L40: ## Who uses OpenFisca [¶](https://openfisca.org/doc/index.html\#who-uses-openfisca "Link to this heading")
+L52: ## Way to use OpenFisca [¶](https://openfisca.org/doc/index.html\#way-to-use-openfisca "Link to this heading")
+L54: ### 1 - Use an available country package or roll your own [¶](https://openfisca.org/doc/index.html\#use-an-available-country-package-or-roll-your-own "Link to this heading")
+L76: ### 2 - Identify the input data you need [¶](https://openfisca.org/doc/index.html\#identify-the-input-data-you-need "Link to this heading")
+L86: ### 3 - Run Simulations [¶](https://openfisca.org/doc/index.html\#run-simulations "Link to this heading")
+L99: ## What OpenFisca will not do for you [¶](https://openfisca.org/doc/index.html\#what-openfisca-will-not-do-for-you "Link to this heading")
+L101: ### Behaviour-based analysis [¶](https://openfisca.org/doc/index.html\#behaviour-based-analysis "Link to this heading")
+L105: ### Human decisions [¶](https://openfisca.org/doc/index.html\#human-decisions "Link to this heading")
+L109: ### Zero effort modelling [¶](https://openfisca.org/doc/index.html\#zero-effort-modelling "Link to this heading")
+
+FILE research/sources/rac-technical/04-new-zealand-better-rules.md [documentation, 28 lines]
+L9: # Better Rules.
+L21: ## Resources
+
+FILE research/sources/rac-technical/05-australia-govcms-rac.md [documentation, 94 lines]
+L17: # Rules as Code (RaC)
+L19: ## **What is Rules as Code?**
+L25: ## **Benefits of Rules as Code**
+L57: ## **GovCMS Rules as Code Discovery Program**
+L76: ## **Enterprise-grade Rules as Code capability is now available on the GovCMS platform.**
+L86: ## **Ready to get started?**
+L90: #### Make the move to GovCMS
+
+FILE research/sources/rac-technical/06-oecd-cracking-the-code.md [documentation, 418 lines]
+L7: # Cracking the code
+L29: ## Abstract
+L33: ## In the same series
+L214: ## Related publications
+L413: ## Related topics
+
+FILE research/sources/rac-technical/07-catala-official.md [documentation, 47 lines]
+L11: # A domain-specific language designed by researchers in Computer Science and Law, for precisely deriving algorithms producing automated legal decisions.
+L24: ## What does Catala look like?
+
+FILE research/sources/rac-technical/08-blawx-documentation.md [documentation, 220 lines]
+L32: ## Latest commit
+L42: ## History
+L50: ## Folders and files
+L69: ## Repository files navigation
+L71: # Blawx
+L81: ## Demonstration Video
+L90: ## Overview
+L94: ### What is "Rules as Code"?
+L107: ## What is Blawx?
+L123: ### Why Should I Use Blawx?
+L138: ## How Can I Try It?
+L144: ## How do I Install It Myself?
+
+FILE research/sources/rac-technical/09-policyengine-documentation.md [documentation, 48 lines]
+L7: ## Install [Anchor](https://policyengine.github.io/policyengine.py/\#install)
+L15: ## Minimal example [Anchor](https://policyengine.github.io/policyengine.py/\#minimal-example)
+L31: ## Where to go next [Anchor](https://policyengine.github.io/policyengine.py/\#where-to-go-next)
+
+FILE research/sources/salesforce-government-case-management.md [documentation, 261 lines]
+L38: ### Service Cloud
+L44: ### Public Sector Solutions
+L50: ### CRM Analytics
+L56: ### Slack for Public Sector
+L99: ### The Total Economic Impact of Salesforce for Government Case Management
+L107: ### What is Government Case Management? Everything You Need to Know
+L115: ### Connected Government Report
+L123: ### The Modern Contact Center
+L131: ### Start your trial.
+L139: ### Talk to an expert.
+L145: ### What is Salesforce Case Management?
+L149: ### How do I choose the right case management solution?
+
+FILE research/sources/tibshirani-et-al-conformal-covariate-shift-2019.pdf [asset-or-data, ? lines]
+
+
+FILE research/sources/tibshirani-et-al-conformal-covariate-shift-2019.txt [documentation, 1410 lines]
+L1:                                                                  Conformal Prediction Under Covariate Shift
+L2:                                                 Ryan J. Tibshirani            Rina Foygel Barber                Emmanuel J. Candès                  Aaditya Ramdas
+L5:                                                                                                         Abstract
+
+FILE research/sources/us-access-board-section-508-ict.html [source, 5425 lines]
+LIMIT L3973: alternative text (as an error) than it is to test for overuse of placeholder or default alternative text. In
+
+FILE research/sources/usda-fns-snap-data-sharing-2025.md [documentation, 35 lines]
+L1: Source: https://www.usda.gov/sites/default/files/guidance-documents/fns.data-sharing-guidance5.6-V6-050625.pdf
+L2: Title: FNS Data Sharing Guidance
+L3: Fetched: 2026-09-15T12:55:38.573Z
+
+FILE research/sources/usda-snap-pii-safeguards.md [documentation, 42 lines]
+L22: # How States Safeguard USDA's SNAP Participants' Personally Identifiable Information
+
+FILE research/sources/vermont-ies-rfp.md [documentation, 112 lines]
+L21: # RFP - Vermont Integrated Eligibility System (VT-IES)
+L29: ## Bid Documents
+L43: ## Question and Answer Responses
+L54: ## [Bidder Library](https://bgs.vermont.gov/sites/bgs/files/files/purchasing-contracting/VT%20IES%20Documents/VT-IES%20Bidder%20Library%20Readme-2.pdf)
+
+FILE research/sources/z3-proof/benefit-eligibility-rules-snippets.md [documentation, 1667 lines]
+L5: ## Benefit
+L7: ## Eligibility
+L9: ## Rules as Code
+L19: ## Table of Contents
+L43: ## Project Credits
+L65: ## beeckcenter social impact + innovation
+L77: ## Introduction
+L150: ## These approaches in turn could:
+L184: ## The Means-Tested Safety Net
+L194: ## CORE MEANS-TESTED BENEFITS PROGRAMS
+L284: ## GEOGRAPHIC INEQUITIES IN THE MEANS-TESTED SOCIAL SAFETY NET
+L299: ## sovereignty over certain issues. 32,33
+
+FILE research/sources/z3-proof/boehme-weber-fast-proof-reconstruction-snippets.md [documentation, 1011 lines]
+L5: # Fast LCF-Style Proof Reconstruction for Z3
+L15: ## Abstract.
+L21: ## 1 Introduction
+L84: ## 2 Related Work
+L119: ## 3 LCF-Style Theorem Proving
+L166: ## 4 Z3: Language and Proof Terms
+L189: ## 5 Proof Reconstruction
+L236: ## 5.1 Reconstruction Techniques
+L300: ## 5.2 Propositional and First-Order Reasoning
+L553: ## 5.3 Theory-Specic Reasoning
+L619: ## 6 Experimental Results
+L646: ## 6.1 SMT-COMP Benchmarks
+
+FILE research/sources/z3-proof/findings.md [documentation, 157 lines]
+L1: # Z3/SMT evidence memo for JAWN
+L8: ## Key facts
+L57: ## What a Z3-backed JAWN rules system establishes
+L71: ## What it does not establish
+L90: ## Defensible claims and claims requiring cross-reference
+L117: ## Source quality and gaps
+L131: ## Sources
+
+FILE research/sources/z3-proof/programming-z3-snippets.md [documentation, 3756 lines]
+L16: ## 1. Introduction
+L65: ### 1.1. Resources
+L108: ### 1.2. Sources
+L116: ## 2. Logical Interfaces to Z3
+L233: ### 2.1. Sorts
+L254: ### 2.2. Signatures
+L264: ### 2.3. Terms and Formulas
+L308: ### 2.4. Quantifiers and Lambda binding
+L361: ## 3. Theories
+L369: ### 3.1. EUF: Equality and Uninterpreted Functions
+L492: #### 3.1.1. Congruence Closure
+L513: #### 3.1.2. EUF Models
+
+FILE research/sources/z3-proof/smt-lib-standard-v2.7-snippets.md [documentation, 7382 lines]
+L6: # The SMT-LIB Standard Version 2.7
+L29: # Acknowledgments
+L35: ## Version 2.0
+L51: ## Version 2.5
+L65: ## Version 2.6
+L72: ## Version 2.7
+L97: ## Contents
+L123: ## CONTENTS
+L167: ## CONTENTS
+L201: # List of Figures
+L231: # General Information
+L233: ## 1.1 About This Document
+
+FILE research/sources/z3-proof/z3-models-documentation-search-snippet.md [documentation, 11 lines]
+L1: Source: Z3 Theorem Prover, “Models,” official documentation
+L2: URL: https://z3prover-z3.mintlify.app/concepts/models
+L3: Date: n.d. (accessed 2026-07-24)

@@ -1,0 +1,478 @@
+FILE documents/classification/documentClassification.service.ts [source, 202 lines]
+L20: export type DocumentType =
+L40: export interface DocumentClassificationResult {
+L94: class DocumentClassificationService {
+L202: export const documentClassificationService = new DocumentClassificationService();
+
+FILE documents/classification/documentReprocessing.service.ts [source, 555 lines]
+L23: export const REPROCESS_REASONS = {
+L33: type ReprocessReason = (typeof REPROCESS_REASONS)[keyof typeof REPROCESS_REASONS];
+L35: interface ReprocessResult {
+L44: class DocumentReprocessingService {
+L463: export const documentReprocessingService = new DocumentReprocessingService();
+L465: export async function listDocumentReviews(status: string, documentKind?: string) {
+L506: export async function getDocumentReviewById(reviewId: number) {
+L514: export async function getDocumentById(docId: string) {
+L519: export async function updateDocumentReviewDecision(
+
+FILE documents/classification/documentStateMachine.service.ts [source, 169 lines]
+L5: type DocStatus = keyof typeof documentStateMachineConfig;
+L24: class DocumentStateMachineService {
+L169: export const documentStateMachineService = new DocumentStateMachineService();
+
+FILE documents/classification/documentTypeTraining.service.ts [source, 241 lines]
+L6: interface ClassificationFeedback {
+L15: interface TrainingStats {
+L57: class DocumentTypeTrainingService {
+L241: export const documentTypeTrainingService = new DocumentTypeTrainingService();
+
+FILE documents/classification/intelligentDocumentStore.service.ts [source, 148 lines]
+L15: export class IntelligentDocumentStoreService {
+L148: export const intelligentDocumentStoreService = new IntelligentDocumentStoreService();
+
+FILE documents/extraction/INDEX.md [documentation, 35 lines]
+L1: # documents/extraction/
+L5: ## Files
+L7: ### `aptReporting.service.ts`
+L13: ### `caperAptReporting.service.ts`
+L21: ### `fns310Elements.service.ts`
+L29: ### `fns380XmlService.ts`
+
+FILE documents/extraction/aptReporting.service.ts [source, 611 lines]
+L10: function isValidUUID(id: string): boolean {
+L14: function resolveContext() {
+L27: function resolveState(queryStateCode?: string): {
+L37: function buildTenantFilter(tenantUUID: string | null) {
+L44: async function getAPTThresholds(tenantId: string, stateCode: string) {
+L70: function calculateConfidenceInterval(
+L93: async function fetchReports(params: {
+L133: async function fetchSummary(params: { fiscalYear?: string; stateCode?: string }) {
+L218: async function fetchFiscalYears() {
+L237: async function fetchEscalationStatus(queryStateCode?: string) {
+L320: async function createReport(data: Record<string, unknown>, userId?: string | number) {
+L409: async function updateReport(id: string, data: Record<string, unknown>) {
+L426: async function calculateFromCases(
+L603: export const aptReportingService = {
+
+FILE documents/extraction/caperAptReporting.service.ts [source, 1398 lines]
+L38: export type QcErrorCategory =
+L49: type FNS310ErrorCode =
+L76: export interface CAPERHouseholdCharacteristics {
+L121: export interface APTRecord {
+L157: interface SampleFrameStats {
+L186: interface WeeklyBlindReviewConfig {
+L213: title: 'Household Composition',
+L214: description: 'Household member inclusion/exclusion, living arrangements, purchase & prepare',
+L219: title: 'Citizenship/Immigration',
+L220: description: 'Citizenship status, qualified alien, sponsor deeming',
+L225: title: 'Work Registration',
+L226: description: 'Work registration, exemptions, E&T participation, ABAWD time limits',
+L231: title: 'Student Eligibility',
+L232: description: 'Higher education student eligibility and exemptions',
+L237: title: 'SSN Verification',
+L238: description: 'Social Security Number provision and verification',
+L243: title: 'Residency',
+L244: description: 'State residency requirements',
+L249: title: 'Liquid Resources',
+L250: description: 'Bank accounts, cash, stocks, bonds evaluation',
+L255: title: 'Vehicle Resources',
+L256: description: 'Licensed and unlicensed vehicle value assessment',
+L261: title: 'Transfer of Resources',
+L262: description: 'Improper resource transfers within 3 months',
+L267: title: 'Categorical Eligibility',
+L268: description: 'CE/BBCE status determination',
+L273: title: 'Gross Income Error',
+L274: description: 'Incorrect gross income calculation exceeding 130% FPL test',
+L279: title: 'Earned Income',
+L280: description: 'Wages, self-employment, training allowances',
+L285: title: 'Unearned Income',
+L286: description: 'Social Security, SSI, pensions, child support, other unearned income',
+L291: title: 'Sponsor Deeming',
+L292: description: 'Non-citizen sponsor income/resources deeming',
+L297: title: 'Net Income Error',
+
+FILE documents/extraction/fns310Elements.service.ts [source, 1868 lines]
+L26: export class MissingJurisdictionError extends Error {
+L41: export const FNS_310_ELEMENT_GROUPS = {
+L53: export interface Fns380NatureCode {
+L215: function buildNatureCodes(elementCode: string): Fns380NatureCode[] {
+L233: export const FNS_380_NATURE_CODES: Record<string, Fns380NatureCode[]> = Object.fromEntries(
+L238: function naturesFor(elementCode: string): string[] {
+L256: export const NATURE_CODE_INTERVENTIONS: Record<string, string> = {
+L350: export const FNS_310_ELEMENTS_SPECIFICATION = [
+L1119: export const ERROR_TO_ELEMENT_MAPPING: Record<string, string[]> = {
+L1144: export class FNS310ElementsService {
+L1549: export class QcDynamicAnalysisService {
+L1867: export const fns310ElementsService = new FNS310ElementsService();
+L1868: export const qcDynamicAnalysisService = new QcDynamicAnalysisService();
+
+FILE documents/extraction/fns380XmlService.ts [source, 896 lines]
+L31: export class FNS380ValidationError extends Error {
+L59: export const FNS380SubmissionParamsSchema = z.object({
+L98: export const FNS380CaseReviewSchema = z.object({
+L130: export interface FNS380SubmissionParams {
+L137: export interface FNS380BatchParams {
+L147: export interface FNS380CaseReview {
+L189: export interface FNS380SubmissionResult {
+L313: export function validateXml(xml: string): string[] {
+L431: function escapeXml(value: string | null | undefined): string {
+L441: function formatDecimal(value: string | null | undefined): string {
+L447: function generateSubmissionId(): string {
+L461: function serializeCaseReview(review: FNS380CaseReview): string {
+L533: function buildFns380Xml(
+L593: class Fns380XmlService {
+L896: export const fns380XmlService = new Fns380XmlService();
+LIMIT L37: * (noData=true) or write a .error.txt placeholder (noData=false).
+LIMIT L677: // FNS-388 field-level validation failure — write a .error.txt placeholder so
+LIMIT L699: `Month ${sampleMonth} failed FNS-388 field-level validation — error placeholder written`,
+
+FILE documents/mailroom/mailroom.service.ts [source, 131 lines]
+L16: export class MailroomService {
+L131: export const mailroomService = new MailroomService();
+
+FILE documents/mailroom/pdfSplitter.ts [source, 48 lines]
+L8: export const GEMINI_PDF_INLINE_LIMIT_BYTES = 20 * 1024 * 1024; // 20 MB
+L26: export async function splitPdfIntoPages(pdfBuffer: Buffer): Promise<Buffer[]> {
+L46: export function needsSplitting(pdfBuffer: Buffer): boolean {
+
+FILE documents/output/caseNotesPdf.service.ts [source, 289 lines]
+L21: export type CaseNoteFilter = 'z3' | 'ai' | 'all';
+L23: export interface CaseNoteRow {
+L35: interface ParsedNote {
+L41: function parseNoteContent(content: string): ParsedNote {
+L57: function noteMatchesFilter(note: CaseNoteRow, filter: CaseNoteFilter): boolean {
+L71: export class CaseNotesPdfService {
+L289: export const caseNotesPdfService = new CaseNotesPdfService();
+
+FILE documents/output/crossProgramQC.service.ts [source, 404 lines]
+L21: export interface ProgramQcSummary {
+L37: export interface CascadeInteraction {
+L49: export interface PermReviewQueueItem {
+L96: export class CrossProgramQCService {
+L404: export const crossProgramQCService = new CrossProgramQCService();
+LIMIT L239: // an empty result set — fail closed rather than leak cross-tenant data.
+
+FILE documents/output/deskAid.service.ts [source, 2640 lines]
+L26: interface JurisdictionDeskAidConfig {
+L42: export type WorkflowContext = 'cbo_navigator' | 'eligibility_worker';
+L44: export interface GenerationOptions {
+L52: export interface TemplateFilters {
+L61: export interface VerificationResult {
+L70: export interface DeskAidTemplateWithSections extends DeskAidTemplate {
+L74: export interface DeskAidSuggestion {
+L112: function hexToRgb(hex: string): [number, number, number] {
+L124: function sanitizePdfText(text: string): string {
+L143: export class DeskAidService {
+L1351: title: 'Income Verification Quick Reference',
+L1356: title: 'Shelter & Utility Deductions Guide',
+L1361: title: 'Household Composition Rules',
+L1366: title: 'Employment & ABAWD Verification',
+L1371: title: 'Resource Assessment Desk Aid',
+L1376: title: 'Categorical Eligibility Decision Guide',
+L1381: title: 'SNAP Deductions Checklist',
+L1386: title: 'Net Income Calculation Reference',
+L1391: title: 'Immigration Status & Eligibility Guide',
+L1396: title: 'Overpayment Detection & Recovery',
+L1401: title: 'EITC & Tax Credit Eligibility Guide',
+L1406: title: 'Medicaid Ex Parte Renewal Checklist',
+L1853: title: 'SSI Federal Benefit Rate — FY2026 (est.)',
+L1873: title: 'EITC Income Eligibility Limits — TY2025',
+L1940: label: 'Government-issued photo ID',
+L1947: label: 'Proof of state residency (last 30 days)',
+L1954: label: 'Proof of income for all household members',
+L1961: label: 'Social Security numbers or immigration docs',
+L1973: label: 'Bank/asset statements (if over $2,750)',
+L1984: label: 'Birth certificates for all children',
+L1994: label: 'Current utility/heating bill',
+L2003: label: 'Proof of pregnancy, postpartum status, or child age',
+L2013: label: 'Proof of age (65+), blindness, or disability determination',
+L2020: label: 'Medical evidence supporting disability (if claiming disability)',
+L2027: label: 'Social Security number',
+
+FILE documents/output/deskAidContext.service.ts [source, 357 lines]
+L28: export interface QcAlert {
+L37: export interface DeskAidLiveContext {
+L69: export const CATEGORY_INTEL: Record<
+L74: label: 'Income Verification',
+L79: label: 'Shelter & Utilities',
+L84: label: 'Household Composition',
+L89: label: 'Employment & ABAWD Work',
+L94: label: 'Resource / Asset Assessment',
+L99: label: 'Categorical Eligibility',
+L104: label: 'Deduction Calculation',
+L109: label: 'Net Income Calculation',
+L114: label: 'Immigration Status',
+L119: label: 'Overpayment / Claims',
+L124: label: 'Medicaid Renewal',
+L129: label: 'EITC / Tax Credit',
+L195: export class DeskAidContextService {
+L341: export const deskAidContextService = new DeskAidContextService();
+L349: export function checklistItemIsElevated(label: string, elevatedCategories: Set<string>): boolean {
+
+FILE documents/output/hr1CostShare.ts [source, 297 lines]
+L60: export type HR1CostShareTier = 'clean' | 'standard' | 'elevated' | 'high';
+L62: export interface HR1CostShareResult {
+L84: export interface MurkowskiExemptionStatus {
+L93: export interface HR1CostShareOptions {
+L148: export function getMurkowskiExemptionStatus(
+L176: export function calculateHR1CostShare(
+
+FILE documents/output/obbbLiability.ts [source, 91 lines]
+L16: export type OBBBTier = 'standard' | 'enhanced_oversight' | 'positive_liability';
+L18: export interface OBBBLiabilityResult {
+L40: export function calculateOBBBLiability(
+
+FILE documents/output/pdf.service.ts [source, 264 lines]
+L9: interface FormMap {
+L43: export function resolveFormId(formId: string): string {
+L51: async function resolveAgencyName(tenantId?: string): Promise<string> {
+L70: export class PdfService {
+L264: export const pdfService = new PdfService();
+LIMIT L41: *   4. Fall through — return unchanged; caller will receive "Form not configured" error
+LIMIT L78: if (!formConfig) throw new Error(`Form ${formId} not configured`);
+
+FILE documents/output/qcCalcSheetPdf.service.ts [source, 486 lines]
+L14: export interface QCCalcSheetPdfData {
+L53: class QCCalcSheetPdfService {
+L325: label: 'Line 32: Thrifty Food Plan',
+L330: label: 'Line 33: 30% of Net Income',
+L335: label: 'Line 34: Benefit Amount',
+L486: export const qcCalcSheetPdfService = new QCCalcSheetPdfService();
+
+FILE documents/output/qcCaseReview.service.ts [source, 1169 lines]
+L19: type QCReview,
+L20: type InsertQCAuditLog,
+L28: type HybridVerificationResult,
+L29: type HouseholdFactsInput,
+L34: export interface QCIncomeEntry {
+L47: export interface QCDataQuestion {
+L56: export interface QCFPLComparison {
+L67: export interface QCCalcSheetData {
+L101: export type FNS310ErrorType = 'COMP_I' | 'COMP_II' | 'NO_ERROR';
+L102: export type FNS310ErrorClassification = 'agency_error' | 'client_error' | 'no_error';
+L104: export interface FNS310ElementCode {
+L122: export interface QCHybridVerification {
+L140: export interface QCReviewData {
+L159: class QCCaseReviewService {
+L965: description: 'Wages/Earned Income Verification',
+L982: description: 'Benefit Allotment Calculation',
+L1169: export const qcCaseReviewService = new QCCaseReviewService();
+
+FILE documents/per/aordFreeze.service.ts [source, 261 lines]
+L31: export interface AordFreezeRecord {
+L41: export interface AordFreezeStatus {
+L53: async function ensureTable(): Promise<void> {
+L70: function toInt(v: unknown): number {
+L74: class AordFreezeService {
+L261: export const aordFreezeService = new AordFreezeService();
+
+FILE documents/per/constants.ts [source, 73 lines]
+L3: export function getDefaultCorrectionDeadlines(): Map<string, CorrectionDeadlineConfig> {
+L11: description: 'Income changes must be acted upon within 10 days of report',
+L17: description: 'Deduction corrections within 30 days',
+L23: description: 'Household changes reported within 10 days',
+L29: description: 'Categorical eligibility verification',
+L35: description: 'Resource limit violations',
+L41: description: 'Work requirement compliance',
+L47: description: 'Citizenship/immigration status verification',
+L53: description: 'Benefit calculation errors',
+L59: description: 'Procedural compliance issues',
+L65: description: 'Missing or inadequate documentation',
+
+FILE documents/per/docReprocessing.service.ts [source, 379 lines]
+L27: export interface WorkVerificationExtraction {
+L45: export interface ImageQualityResult {
+L55: export interface WorkVerificationProcessResult {
+L108: class PerDocReprocessingService {
+L379: export const perDocReprocessingService = new PerDocReprocessingService();
+LIMIT L138: issues: ['Quality analysis unavailable'],
+
+FILE documents/per/ebtDormancy.service.ts [source, 310 lines]
+L40: export interface EbtDormancyScanResult extends PERScanResult {
+L46: export interface DormantCase {
+L55: async function addDormantCaseToQueue(dormantCase: DormantCase): Promise<PERQueueItem | null> {
+L130: class EbtDormancyService {
+L310: export const ebtDormancyService = new EbtDormancyService();
+
+FILE documents/per/helpers.ts [source, 145 lines]
+L11: export function analyzeErrorType(
+L54: export function calculatePriority(
+L64: export function mapViolationToErrorType(violation: { citation: string; ruleName: string }): {
+L114: export function mapRowToQueueItem(row: PerQueueDbRow): PERQueueItem {
+
+FILE documents/per/index.ts [source, 34 lines]
+
+
+FILE documents/per/perAnalytics.service.ts [source, 1021 lines]
+L78: export interface TrainingModuleMatch {
+L92: export interface RiskQueueItem {
+L105: export interface RiskQueueResponse {
+L112: function classifyRiskLevel(score: number, config: PERConfig): string {
+L119: class PERAnalyticsService {
+L1021: export const perAnalyticsService = new PERAnalyticsService();
+LIMIT L32: * `perAnalyticsService` (the singleton), and unit tests can mock the class.
+
+FILE documents/per/perAuditor.service.ts [source, 1780 lines]
+L61: class PERuditorService {
+L448: description: 'Default deadline',
+L1456: description: 'Categorical Eligibility',
+L1468: description: 'ABAWD Status',
+L1480: description: 'Benefit Allotment Calculation',
+L1639: export const perAuditorService = new PERuditorService();
+L1641: export async function getPerConfigDeadlines() {
+L1645: export async function insertPerConfigDeadline(
+L1655: export type PerConfigDeadlineUpdate = {
+L1666: export async function updatePerConfigDeadline(id: number, updates: PerConfigDeadlineUpdate) {
+L1677: export async function getPerPriorityThresholds() {
+L1681: export async function insertPerPriorityThreshold(
+L1691: export type PerPriorityThresholdUpdate = {
+L1700: export async function updatePerPriorityThreshold(id: number, updates: PerPriorityThresholdUpdate) {
+L1711: export async function getPerErrorTypeMappings() {
+L1715: export async function insertPerErrorTypeMapping(
+L1725: export type PerErrorTypeMappingUpdate = {
+L1735: export async function updatePerErrorTypeMapping(id: number, updates: PerErrorTypeMappingUpdate) {
+L1744: export async function getSnapAssetLimits() {
+L1752: export async function getSnapIncomeLimits(benefitProgramId?: string) {
+L1762: export async function getMedicaidIncomeLimits(benefitProgramId?: string) {
+L1773: export async function getSsiProgramLimits() {
+
+FILE documents/per/perConfig.service.ts [source, 157 lines]
+L15: interface CacheEntry<T> {
+L24: export async function getCorrectionDeadlines(): Promise<Map<string, CorrectionDeadlineConfig>> {
+L55: export async function getPriorityThresholds(): Promise<Record<string, number>> {
+L89: export async function getActiveConfig(): Promise<PERConfig> {
+L117: export async function getQCVerificationStandards(): Promise<QCStandards> {
+
+FILE documents/per/types.ts [source, 245 lines]
+L3: export const ROOT_CAUSE_TAXONOMY = {
+L6: label: 'Agency Error',
+L7: description: 'Agency failed to follow established policy or procedure',
+L19: label: 'Client Error',
+L20: description: 'Client provided incorrect, incomplete, or misleading information',
+L27: label: 'System Error',
+L28: description: 'System malfunction, data processing error, or interface failure',
+L40: label: 'Policy Error',
+L41: description: 'Policy misinterpretation, ambiguity, or outdated guidance',
+L48: label: 'Documentation Error',
+L49: description: 'Missing, incomplete, or incorrect case documentation',
+L56: export type RootCauseCategory = keyof typeof ROOT_CAUSE_TAXONOMY;
+L58: export interface PerQueueDbRow {
+L87: export interface PerStatsCountRow {
+L92: export interface PerPriorityRow {
+L97: export interface PerErrorTypeRow {
+L102: export interface PerComplianceRow {
+L107: export interface PerQcRow {
+L113: export interface PerAvgTimeRow {
+L117: export interface CorrectionDeadlineConfig {
+L124: export interface Z3Violation {
+L131: export type ProgramType = (typeof cases.program.enumValues)[number];
+L133: export type PERErrorType =
+L145: export type PERErrorCategory =
+L152: export type PERPriority = 'critical' | 'high' | 'medium' | 'low';
+L154: export type PERStatus =
+L163: export interface PERQueueItem {
+L192: export interface PERScanResult {
+L199: export interface PERCorrectionInput {
+L209: export interface QCStandards {
+L224: export interface TenantCacheEntry {
+L231: export interface PERConfig {
+
+FILE documents/verification/UnifiedDocumentService.ts [source, 194 lines]
+L33: function detectMimeType(filePath: string): string {
+L38: function detectTaxDocType(filePath: string): string | null {
+L57: class UnifiedDocumentService {
+L194: export const unifiedDocumentService = new UnifiedDocumentService();
+
+FILE documents/verification/document.repository.ts [source, 104 lines]
+L10: export async function getDocument(documentId: string): Promise<Document | null> {
+L15: export async function embedDocumentChunkById(id: number): Promise<boolean> {
+L54: export interface DocumentChunkSearchResult {
+L79: export async function searchDocumentChunksByEmbedding(
+
+FILE documents/verification/documentCompleteness.service.ts [source, 178 lines]
+L26: export interface CompletenessInput {
+L32: export interface CompletenessResult {
+L85: function getStalenessWindowDays(
+L95: function isStale(verifiedAt: Date, requirementType: ProofRequirementType, jur: string): boolean {
+L102: export class DocumentCompletenessService {
+L178: export const documentCompletenessService = new DocumentCompletenessService();
+
+FILE documents/verification/documentProofValidation.service.ts [source, 957 lines]
+L32: export type ProofRequirementType =
+L44: export type ProofValidityStatus = 'SAT' | 'UNSAT' | 'NEEDS_REVIEW' | 'ERROR';
+L53: export interface PreClassifiedResult {
+L62: export interface ProofValidationRequest {
+L88: export interface HouseholdContext {
+L95: export interface PerProgramResult {
+L100: export interface ProofValidationResult {
+L131: export interface ExtractedProofFact {
+L138: export interface ViolationTrace {
+L146: export interface LegalCitation {
+L304: class DocumentProofValidationService {
+L807: title: 'SNAP Application Processing',
+L813: title: 'Medicaid Verification Procedures',
+L957: export const documentProofValidationService = new DocumentProofValidationService();
+
+FILE documents/verification/documentVerdictEngine.service.ts [source, 499 lines]
+L31: export type VerdictOutcome = 'ACCEPTED' | 'REJECTED' | 'NEEDS_REVIEW';
+L33: export interface DocumentVerdictInput {
+L40: export interface RequirementResult {
+L48: export interface DocumentVerdict {
+L60: export const STALENESS_DAYS: Record<string, Record<ProofRequirementType, number>> = {
+L99: export const STALENESS_DAYS_FEDERAL: Record<ProofRequirementType, number> = {
+L112: function getStalenessWindowDays(
+L137: export const DOC_TYPE_TO_REQUIREMENTS: Record<string, ProofRequirementType[]> = {
+L204: function getDefaultPrograms(jurisdictionCode: string): string[] {
+L209: function isIdentityDocument(subType: string): boolean {
+L213: function computeAgeDays(createdAt: Date | null, referenceDate: Date = new Date()): number {
+L219: function isExpired(expirationDate: Date | null, referenceDate: Date = new Date()): boolean {
+L224: function checkRequirement(
+L325: async function persistVerdicts(
+L373: class DocumentVerdictEngineService {
+L499: export const documentVerdictEngine = new DocumentVerdictEngineService();
+
+FILE documents/verification/evaluation.service.ts [source, 87 lines]
+L11: class EvaluationService {
+L87: export const evaluationService = new EvaluationService();
+
+FILE documents/verification/ports/DocumentVerificationPort.ts [source, 31 lines]
+L1: export interface DocumentField {
+L8: export interface VerificationRule {
+L16: export interface DocumentVerificationResult {
+L25: export interface DocumentVerificationPort {
+
+FILE documents/verification/ports/adapters/DocumentVisionAdapter.ts [source, 80 lines]
+L12: export class DocumentVisionAdapter implements DocumentVerificationPort {
+L80: export const documentVisionAdapter = new DocumentVisionAdapter();
+
+FILE documents/verification/schema/documents.schema.ts [source, 466 lines]
+L21: export const documents = pgTable(
+L112: export const documentTypes = pgTable('document_types', {
+L124: export type DocumentType = typeof documentTypes.$inferSelect;
+L126: export type InsertDocumentType = typeof documentTypes.$inferInsert;
+L128: export const documentReviewQueue = pgTable(
+L168: export const documentVersions = pgTable(
+L199: export type Document = typeof documents.$inferSelect;
+L201: export type InsertDocument = typeof documents.$inferInsert;
+L203: export type DocumentVersion = typeof documentVersions.$inferSelect;
+L205: export type InsertDocumentVersion = typeof documentVersions.$inferInsert;
+L207: export type DocumentRequirementRule = typeof documentRequirementRules.$inferSelect;
+L209: export const documentChunks = pgTable(
+L240: export type DocumentChunk = typeof documentChunks.$inferSelect;
+L242: export type InsertDocumentChunk = typeof documentChunks.$inferInsert;
+L244: export const extractionJobs = pgTable(
+L270: export type ExtractionJob = typeof extractionJobs.$inferSelect;
+L272: export type InsertExtractionJob = typeof extractionJobs.$inferInsert;
+L274: export const ruleExtractionLogs = pgTable(
+L304: export type RuleExtractionLog = typeof ruleExtractionLogs.$inferSelect;
+L306: export type InsertRuleExtractionLog = typeof ruleExtractionLogs.$inferInsert;
+L308: export const verificationRequirementsMet = pgTable(
+L343: export const documentVerifications = pgTable('document_verifications', {
+L393: export const documentRequirementTemplates = pgTable(
+L424: export type InsertDocumentRequirementTemplate = typeof documentRequirementTemplates.$inferInsert;
+L425: export type SelectDocumentRequirementTemplate = typeof documentRequirementTemplates.$inferSelect;
+L430: export const documentClassificationFeedback = pgTable(
+L450: export type InsertDocumentClassificationFeedback =
+L452: export type SelectDocumentClassificationFeedback =
+L459: export const DOCUMENT_SOURCES = {
+L466: export type DocumentSource = (typeof DOCUMENT_SOURCES)[keyof typeof DOCUMENT_SOURCES];

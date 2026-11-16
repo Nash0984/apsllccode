@@ -1,0 +1,1 @@
+FILE .editorconfig [asset-or-data, ? lines]

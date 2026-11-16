@@ -1,0 +1,1 @@
+FILE .prettierrc.json [config, ? lines]

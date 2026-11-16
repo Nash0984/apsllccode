@@ -1,0 +1,45 @@
+FILE charts/jawn/Chart.yaml [config, ? lines]
+
+
+FILE charts/jawn/_adr-markers.ts [source, 4 lines]
+
+
+FILE charts/jawn/templates/NOTES.txt [documentation, 47 lines]
+L1: JAWN Integrated Benefits Platform — {{ .Chart.AppVersion }}
+L3: 1. Get the application URL:
+L4: {{- if .Values.ingress.enabled }}
+
+FILE charts/jawn/templates/_helpers.tpl [asset-or-data, ? lines]
+
+
+FILE charts/jawn/templates/configmap.yaml [config, ? lines]
+
+
+FILE charts/jawn/templates/deployment.yaml [config, ? lines]
+
+
+FILE charts/jawn/templates/hpa.yaml [config, ? lines]
+
+
+FILE charts/jawn/templates/ingress.yaml [config, ? lines]
+
+
+FILE charts/jawn/templates/migrate-job.yaml [config, ? lines]
+
+
+FILE charts/jawn/templates/pdb.yaml [config, ? lines]
+
+
+FILE charts/jawn/templates/redis.yaml [config, ? lines]
+
+
+FILE charts/jawn/templates/secret.yaml [config, ? lines]
+
+
+FILE charts/jawn/templates/service.yaml [config, ? lines]
+
+
+FILE charts/jawn/templates/serviceaccount.yaml [config, ? lines]
+
+
+FILE charts/jawn/values.yaml [config, ? lines]

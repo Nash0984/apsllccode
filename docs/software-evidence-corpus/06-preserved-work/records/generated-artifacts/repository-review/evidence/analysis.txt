@@ -1,0 +1,16 @@
+FILE analysis/jawnarch/ARCHITECTURE.mmd [asset-or-data, ? lines]
+
+
+FILE analysis/jawnarch/ASSESSMENT.md [documentation, 166 lines]
+L1: # JAWN suite: modernization assessment
+L5: ## Executive summary
+L15: ## System inventory
+L53: ### Technology fingerprint
+L68: ## Architecture at a glance
+L93: ## Production runtime profile
+L97: ## Technical debt (top 10, ranked by remediation value)
+L110: ## Security findings
+L135: ## Primary-source check: poverty guidelines
+L142: ## Documentation gaps (top 5)
+L150: ## Relative scale
+L156: ## Recommended modernization pattern

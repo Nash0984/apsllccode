@@ -1,0 +1,920 @@
+FILE portal/.gitignore [asset-or-data, ? lines]
+
+
+FILE portal/.oxlintrc.json [config, ? lines]
+
+
+FILE portal/app.tsx [source, 274 lines]
+L84: export default function App() {
+
+FILE portal/components.json [config, ? lines]
+
+
+FILE portal/components/app/account_notices.tsx [source, 52 lines]
+L16: interface Notice {
+L23: export function AccountNotices() {
+
+FILE portal/components/app/auth.tsx [source, 612 lines]
+L19: type Me,
+L20: type PasswordRules,
+L46: function signinMessage(): string {
+L53: type Stage = 'signin' | 'password' | 'enroll' | 'verify';
+L84: export function Auth({onDone}: {onDone: () => void}) {
+L130: async function startEnroll() {
+
+FILE portal/components/app/bits.tsx [source, 295 lines]
+L18: type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'neutral';
+L26: export const Chip = ({
+L45: export const DueChip = ({due, stage}: {due: string; stage: number}) => {
+L56: export const PageHead = ({
+L84: export const Panel = ({
+L123: export const CaseRow = ({
+L144: export const Stat = ({
+L175: export const Banner = ({
+L193: export const SummaryBox = ({
+L211: export const Disclosure = ({
+L234: export const Bar = ({
+L252: export const Loading = () => (
+L257: export const ErrorBox = ({
+L293: export const Empty = ({children}: {children: ReactNode}) => (
+
+FILE portal/components/app/case_chat_facts.tsx [source, 264 lines]
+L51: interface ChatFact {
+L62: export default function CaseChatFacts({
+
+FILE portal/components/app/case_documents.tsx [source, 621 lines]
+L18: type CaseDocument,
+L19: type Checklist,
+L59: interface Standard {
+L65: interface IncomeLine {
+L77: interface DocFlags {
+L91: function VerifyForm({
+L219: function getFlagLabel(code: string): string {
+L232: function IncomeRow({
+L305: function Income({id, docs}: {id: string; docs: CaseDocument[]}) {
+L429: function Flags({id, docs}: {id: string; docs: CaseDocument[]}) {
+L565: export function CaseDocuments({id}: {id: string}) {
+
+FILE portal/components/app/case_suggestions.tsx [source, 120 lines]
+L19: export interface CaseSuggestion {
+L26: function Suggestion({
+L108: export function CaseSuggestions({
+
+FILE portal/components/app/clerk_auth.tsx [source, 285 lines]
+L21: interface ImportMetaEnv {
+L68: function SessionLifecycle() {
+L91: function ProviderRoutes({children}: {children: ReactNode}) {
+L140: title: 'Sign in to QC Platform',
+L146: title: 'Create a sign-in identity',
+L156: <Route path="/sign-in/*?">{page(false)}</Route>
+L157: <Route path="/sign-up/*?">{page(true)}</Route>
+L158: <Route>{children}</Route>
+L164: export function ClerkRoot({children}: {children: ReactNode}) {
+L174: function SignInControl({onDone}: {onDone: () => void}) {
+L209: export function ClerkSignIn({onDone}: {onDone: () => void}) {
+L215: function IdentityControl() {
+L283: export function ClerkIdentityPanel() {
+
+FILE portal/components/app/documents/document_checklist.tsx [source, 165 lines]
+L46: export function DocumentChecklist({
+
+FILE portal/components/app/documents/document_files.tsx [source, 336 lines]
+L41: async function save(docId: string, version: number) {
+L60: function Lifecycle({d, reload}: {d: CaseDocument; reload: () => void}) {
+L172: function Disposals({reload}: {reload: () => void}) {
+L225: export function DocumentFiles({
+
+FILE portal/components/app/documents/document_upload.tsx [source, 218 lines]
+L36: interface UploadResult {
+L42: export function DocumentUpload({
+L56: title: '',
+
+FILE portal/components/app/error_boundary.tsx [source, 56 lines]
+L14: export class ErrorBoundary extends Component<
+
+FILE portal/components/app/error_rate_forecast.tsx [source, 75 lines]
+L19: interface Forecast {
+L30: export function ErrorRateForecast() {
+
+FILE portal/components/app/federal_agreement.tsx [source, 210 lines]
+L29: interface AgreementRow {
+L43: interface Agreement {
+L51: export function FederalAgreement() {
+
+FILE portal/components/app/form.tsx [source, 383 lines]
+L18: export function Field({
+L92: export function splitWidth(className?: string) {
+L101: export function ErrorSummary({
+L148: interface C {
+L156: export const TextField = ({
+L169: export const AreaField = ({
+L184: export const FileField = ({
+L226: export interface Opt {
+L231: export const PickField = ({
+L274: export function useCheck(rules: [string, unknown, string][]) {
+L309: export const Form = ({
+L333: export const Actions = ({children}: {children: ReactNode}) => (
+L338: export const CheckRow = ({
+L358: export const Group = ({
+LIMIT L230: /** Dropdown: the native select (usa-select), so it works with every keyboard, phone and screen reader. An empty value shows the placeholder first. */
+LIMIT L241: placeholder = 'Choose one',
+LIMIT L246: placeholder?: string;
+LIMIT L256: <option value="">- {placeholder} -</option>
+
+FILE portal/components/app/help_drawer.tsx [source, 187 lines]
+L23: interface Help {
+L38: export const openHelp = () => window.dispatchEvent(new Event(EVENT));
+L41: export function HelpButton({className}: {className?: string}) {
+L54: export function HelpDrawer() {
+
+FILE portal/components/app/iee_schedules.tsx [source, 251 lines]
+L32: interface Sched {
+L47: export function IeeSchedules({states}: {states: string[]}) {
+L51: label: '',
+
+FILE portal/components/app/income/employer_verification.tsx [source, 676 lines]
+L43: type Kind = 'use' | 'disclose';
+L47: label: 'To disclose: give the information to someone else',
+L58: interface EmployerRequest {
+L68: interface EmployerConsent {
+L79: interface EmployerData {
+L88: function Response({
+L172: export function EmployerVerification({
+
+FILE portal/components/app/income/wage_data.tsx [source, 205 lines]
+L46: interface WageRecord {
+L53: interface WageComparison {
+L63: export function WageData({caseId}: {caseId: string}) {
+
+FILE portal/components/app/interpreter_lists.tsx [source, 167 lines]
+L17: type InterpreterOption,
+L18: type InterpreterOptions,
+L31: function Row({
+L90: function Add({kind, reload}: {kind: string; reload: () => void}) {
+L136: export function InterpreterLists({
+
+FILE portal/components/app/jump_to.tsx [source, 119 lines]
+L29: export function JumpTo({
+LIMIT L73: placeholder="Type a page name or review number"
+
+FILE portal/components/app/manual_setup.tsx [source, 350 lines]
+L47: export default function ManualSetup() {
+L57: interface Profile {
+L62: interface Comparison {
+L75: function Profiles() {
+L174: function Load() {
+L178: title: '',
+L278: function Compare() {
+LIMIT L139: placeholder="Choose"
+
+FILE portal/components/app/month_field.tsx [source, 119 lines]
+L31: export function MonthField({
+
+FILE portal/components/app/pager.tsx [source, 124 lines]
+L15: export function usePages<T>(rows: T[], size: number, reset: unknown) {
+L52: export function Pager({
+
+FILE portal/components/app/qa_record_errors.tsx [source, 125 lines]
+L23: export default function QaRecordErrors({
+
+FILE portal/components/app/recheck_sign_in.tsx [source, 113 lines]
+L40: export function RecheckSignIn() {
+
+FILE portal/components/app/review_results.tsx [source, 184 lines]
+L29: interface ResultRow {
+L39: interface Results {
+L47: export function ReviewResults() {
+
+FILE portal/components/app/shell.tsx [source, 514 lines]
+L23: type Case,
+L24: type HitlTask,
+L71: interface Item {
+L78: export const canCases = () => canOpen('cases');
+L140: export function navGroups(
+L165: function onAccent(hex: string): string {
+L177: function BrandMark() {
+L216: export function Shell({
+LIMIT L403: Synthetic cases only.
+
+FILE portal/components/pdf_viewer.tsx [source, 204 lines]
+L37: interface Props {
+L48: async function fetchPdf(url: string): Promise<Blob> {
+L61: function PdfViewer({url, title, filename, onClose}: Props) {
+
+FILE portal/components/ui/button.tsx [source, 55 lines]
+L34: export interface ButtonProps
+
+FILE portal/components/ui/checkbox.tsx [source, 30 lines]
+
+
+FILE portal/components/ui/command.tsx [source, 153 lines]
+LIMIT L47: 'flex h-10 w-full rounded-md bg-transparent py-3 text-sm placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
+
+FILE portal/components/ui/dialog.tsx [source, 117 lines]
+
+
+FILE portal/components/ui/input.tsx [source, 22 lines]
+
+
+FILE portal/components/ui/label.tsx [source, 24 lines]
+
+
+FILE portal/components/ui/radio_group.tsx [source, 42 lines]
+
+
+FILE portal/components/ui/select.tsx [source, 92 lines]
+L10: type El = React.ReactElement<{
+L16: function flat(children: React.ReactNode): El[] {
+L38: function Select({
+LIMIT L12: placeholder?: string;
+LIMIT L28: const SelectValue = (_: {placeholder?: string}) => null;
+LIMIT L57: const placeholder = flat(trigger?.props.children).find(
+LIMIT L59: )?.props.placeholder;
+
+FILE portal/components/ui/sheet.tsx [source, 141 lines]
+L52: interface SheetContentProps
+
+FILE portal/components/ui/sonner.tsx [source, 30 lines]
+L4: type ToasterProps = React.ComponentProps<typeof Sonner>;
+L18: description: 'group-[.toast]:text-muted-foreground',
+
+FILE portal/components/ui/switch.tsx [source, 29 lines]
+
+
+FILE portal/components/ui/table.tsx [source, 153 lines]
+L6: export const TableLabel = React.createContext<string | undefined>(undefined);
+
+FILE portal/components/ui/tabs.tsx [source, 53 lines]
+
+
+FILE portal/components/ui/textarea.tsx [source, 22 lines]
+
+
+FILE portal/components/ui/toggle.tsx [source, 44 lines]
+
+
+FILE portal/components/ui/toggle_group.tsx [source, 59 lines]
+
+
+FILE portal/index.css [source, 513 lines]
+LIMIT L424: ::placeholder {
+
+FILE portal/index.html [source, 23 lines]
+
+
+FILE portal/lib/api.ts [source, 627 lines]
+L13: export interface Me {
+L37: export interface PasswordRules {
+L42: interface PublicConfig {
+L71: export interface Reference {
+L117: export const S: {
+L129: export const roleName = (r: string): string => {
+L139: export const roleWords = (r: string): string => {
+L144: export class ApiError extends Error {
+L157: export type ApiMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+L161: export function registerClerkSignOut(fn: (() => Promise<void>) | null) {
+L165: export async function signOut(): Promise<void> {
+L175: export function api<T = unknown>(
+L191: export function announceSignIn(
+L206: async function request<T>(
+L247: export const errText = (e: unknown): string =>
+L253: export async function saveFile(
+L279: function saveBlob(b: Blob, name: string): void {
+L288: export const saveText = (text: string, name: string, type = 'text/plain') =>
+L292: export interface Recheck {
+L300: export const recheck = (): Recheck | null => S.me?.recheck ?? null;
+L302: export const recheckSoon = () => {
+L307: export function recheckTrip(path?: string): boolean {
+L327: export const has = (p: string) => !!S.me?.permissions?.includes(p);
+L329: export const cite = (id: string): string => S.ref!.cites[id];
+L331: export interface PageView {
+L337: export const canOpen = (key: string) =>
+L339: export const hasAny = (...p: string[]) => p.some(has);
+L341: export const money = (cents: number) =>
+L349: export const agencyZone = (): string | undefined => S.pub?.agencyTimeZone;
+L351: export const todayYmd = (now: Date = new Date()): string =>
+L359: export const fmtD = (d: string) =>
+L367: export const fmtM = (m: string) =>
+L376: export const daysLeft = (iso: string) =>
+L384: export const dueSoonDays = (): number => S.ref!.dueSoonDays;
+L385: export interface Case {
+
+FILE portal/lib/grades.ts [source, 14 lines]
+L13: export const gradeWords = (g: string) =>
+
+FILE portal/lib/hooks.tsx [source, 220 lines]
+L20: type ReactNode,
+L46: export function useUrlTab(
+L69: export function useApi<T>(url: string | null, deps: unknown[] = []) {
+L120: type StepUp = <T>(fn: () => Promise<T>) => Promise<T>;
+L122: export const useStepUp = () => useContext(Ctx);
+L124: export function StepUpProvider({children}: {children: ReactNode}) {
+
+FILE portal/lib/permission_labels.ts [source, 160 lines]
+L151: export const permissionGroupLabel = (g: string): string =>
+L155: export const permissionLabel = (p: string): string => {
+
+FILE portal/lib/policy_events.ts [source, 137 lines]
+L11: export interface PolicyPassage {
+L19: export interface PolicyStreamData {
+L34: function checkedData(event: string, value: unknown): PolicyStreamData {
+L91: export async function readPolicyEvents(
+
+FILE portal/lib/policy_stream.ts [source, 49 lines]
+L16: export async function askPolicyStream(
+
+FILE portal/lib/reviewer_tasks.ts [source, 57 lines]
+L11: export interface ReviewerTask {
+L25: export const prioritizeReviewerTasks = (tasks: readonly ReviewerTask[]) =>
+L34: export function groupReviewerTasks(tasks: readonly ReviewerTask[]) {
+L50: export function reviewerTaskAction(task: ReviewerTask) {
+
+FILE portal/lib/save_merge.ts [source, 64 lines]
+L11: export const sameValue = (a: unknown, b: unknown) =>
+L20: export function merge3(
+
+FILE portal/lib/terms.ts [source, 84 lines]
+L16: export const TERMS = {
+L29: /** The name of the supervisory review stage (7 CFR 275.10(c)(3)), as the State's settings call it ("Supervisory review" by default). Buttons, menus and banners use this word. */
+L30: export const supervisoryReviewStage = (): string =>
+L34: export const inSentence = (t: string): string =>
+L38: export const plural = (n: number, one: string, many = one + 's'): string =>
+L42: export const daysText = (d: number): string =>
+L50: export const fmtLong = (d: string): string =>
+L59: export const fmtDateTime = (d: string): string =>
+L73: export const JURISDICTION_NAMES: Record<string, string> = Object.fromEntries(
+L80: export const jurisdictionName = (code: string): string => {
+
+FILE portal/lib/utils.ts [source, 16 lines]
+L14: export function cn(...inputs: ClassValue[]) {
+
+FILE portal/main.tsx [source, 24 lines]
+
+
+FILE portal/package.json [config, 48 lines]
+{"name": "portal", "scripts": {"dev": "vite", "build": "tsc -b && vite build", "lint": "oxlint", "preview": "vite preview"}, "dependencies": {"@radix-ui/react-checkbox": "^1.4.1", "@radix-ui/react-dialog": "^1.3.1", "@radix-ui/react-label": "^2.1.17", "@radix-ui/react-radio-group": "^1.5.1", "@radix-ui/react-slot": "^1.5.0", "@radix-ui/react-switch": "^1.4.1", "@radix-ui/react-tabs": "^1.2.1", "@radix-ui/react-toggle": "^1.2.1", "@radix-ui/react-toggle-group": "^1.2.1", "@uswds/uswds": "^3.14.0", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "cmdk": "^1.1.1", "lucide-react": "^1.66.0", "next-themes": "^0.4.6", "pdfjs-dist": "6.3.289", "react": "^19.3.1", "react-dom": "^19.3.1", "react-pdf": "^11.0.0", "sonner": "^2.0.8", "tailwind-merge": "^3.7.0"}}
+
+FILE portal/pages/access_reviews.tsx [source, 321 lines]
+L49: interface AccessReview {
+L59: interface ReviewAccount {
+L73: export default function AccessReviews() {
+L172: function ReviewAccounts({
+
+FILE portal/pages/access_settings.tsx [source, 639 lines]
+L61: interface Role {
+L67: interface Change {
+L83: interface View {
+L124: export default function AccessSettings() {
+
+FILE portal/pages/admin.tsx [source, 1091 lines]
+L65: interface HeldReply {
+L69: function waitingNote(r: HeldReply | undefined, decider: string): string {
+L82: interface AdminUser {
+L93: interface AuditRow {
+L108: interface AuditVerify {
+L114: interface HowRole {
+L124: interface HowItWorks {
+L151: export function Users() {
+L686: export function Audit() {
+L921: export function How() {
+L1048: export function Account() {
+LIMIT L629: placeholder="Not set"
+
+FILE portal/pages/alerts.tsx [source, 598 lines]
+L99: export default function Alerts() {
+L152: interface AlertRow {
+L161: interface AlertRule {
+L170: function Inbox() {
+L251: function EscalateForm({
+L291: function Prefs() {
+L341: function Rules() {
+
+FILE portal/pages/audit_labels.ts [source, 176 lines]
+L100: export const actionName = (code: string, detail?: unknown): string => {
+L110: function parseDetail(detail: unknown): object | null {
+L130: export function detailFields(
+L153: export function detailLine(detail: unknown): string {
+
+FILE portal/pages/board.tsx [source, 323 lines]
+L40: interface BCase {
+L58: export default function Board({go}: {go: (to: string) => void}) {
+L248: export function MoveStage({
+LIMIT L124: placeholder="All stages"
+LIMIT L295: placeholder="Choose a stage"
+
+FILE portal/pages/break_glass.tsx [source, 317 lines]
+L48: interface BreakGlassRow {
+L58: export default function BreakGlass() {
+
+FILE portal/pages/call_center.tsx [source, 245 lines]
+L35: interface Pop {
+L43: interface Callback {
+L54: export default function CallCenter({go}: {go: (t: string) => void}) {
+
+FILE portal/pages/case_extras.tsx [source, 424 lines]
+L44: export const fmtWhen = (iso: string) =>
+L56: interface Entry {
+L64: interface CaseEvent {
+L77: interface RegionalOutcome {
+L94: export function CaseHistory({
+L189: export function RegionalPanel({id, released}: {id: string; released: boolean}) {
+L376: export function ReassignDialog({
+LIMIT L317: placeholder="Add an element"
+
+FILE portal/pages/case_language.tsx [source, 177 lines]
+L27: interface LanguageChoice {
+L46: export function LanguagePanel({id}: {id: string}) {
+LIMIT L91: placeholder="Not recorded"
+LIMIT L101: placeholder="Not recorded"
+
+FILE portal/pages/case_page.tsx [source, 3029 lines]
+L26: type CaseSuggestion,
+L48: type ApiError,
+L49: type Case,
+L50: type Reference,
+L106: interface Inputs {
+L130: interface Calc {
+L136: interface Variance {
+L153: interface Finding {
+L167: type NegReview = Record<string, unknown> & {
+L171: interface CaseData {
+L202: interface CaseRecord {
+L275: interface UtilityResult {
+L285: function utilityMessage(r: UtilityResult | null): string {
+L303: function UtilityCheck({
+L393: function axisStep(top: number): number {
+L399: function Waterfall({V}: {V: Variance}) {
+L570: interface RecordData {
+L602: function RecordPreview({id}: {id: string}) {
+L695: function LocalAgencyCodeField({id}: {id: string}) {
+L739: export default function CasePage({
+L2147: function otherReasonCodes(R: Reference, expanded: unknown) {
+L2158: function pick(R: Reference, value: NegReview, key: string, code: string) {
+L2175: function NegativeReviewForm({
+L2257: function VarianceFields({
+L2387: function ExclusionFields({
+L2479: function ProvisionPicker({
+L2523: function SaveExclusionForm({
+L2584: function NotCompleteReasonPicker({
+L2630: function DispositionPicker({
+L2672: function FindingDialog({
+L2827: function AuthorizedPanel({
+L2912: function ComparisonTwoPanel({
+LIMIT L2227: <SelectValue placeholder="Choose one" />
+LIMIT L2606: <SelectValue placeholder="Choose one" />
+LIMIT L2653: <SelectValue placeholder="Choose one" />
+LIMIT L2718: <SelectValue placeholder="Choose one" />
+
+FILE portal/pages/cases.tsx [source, 306 lines]
+L22: type Case,
+L55: export default function Cases({go}: {go: (t: string) => void}) {
+LIMIT L167: placeholder="All stages"
+LIMIT L175: placeholder="All offices"
+LIMIT L274: placeholder={
+
+FILE portal/pages/configuration.tsx [source, 221 lines]
+L32: interface Dep {
+L54: interface Row {
+L77: export default function Configuration() {
+
+FILE portal/pages/corrective_actions.tsx [source, 455 lines]
+L52: interface Plan {
+L86: export default function CorrectiveActions() {
+L91: title: '',
+L97: description: '',
+L143: title: '',
+L149: description: '',
+L323: function MovePlan({p, onClose}: {p: Plan; onClose: (done: boolean) => void}) {
+L412: function History({p, onClose}: {p: Plan; onClose: () => void}) {
+LIMIT L180: placeholder="Choose an element"
+
+FILE portal/pages/disputes.tsx [source, 608 lines]
+L55: interface DisputeClock {
+L61: type DisputeDetail = DisputeClock & {
+L79: type DisputeRow = DisputeClock & {
+L104: function Detail({
+L280: label: 'The day the email reached the arbitrator',
+L431: export default function Disputes() {
+LIMIT L365: placeholder="Choose the decision"
+LIMIT L501: placeholder="Choose a cleared review"
+
+FILE portal/pages/document_checks.tsx [source, 700 lines]
+L75: function DollarField({
+L109: interface Measurement {
+L116: interface IncomeSettingsData {
+L131: interface SettingsDraft {
+L143: function ConsentWording({
+L183: interface WageRow {
+L190: interface WageResult {
+L197: function Measure() {
+L323: function IncomeSettings() {
+L459: function Restricted() {
+L538: function parseCsv(text: string) {
+L566: function WageLoad() {
+L654: export default function DocumentChecks() {
+LIMIT L65: /** The fields an agency's employer request can fill in, in plain words, with the placeholder each button adds to the text. */
+
+FILE portal/pages/eligibility_system.tsx [source, 756 lines]
+L49: interface Change {
+L61: interface Extract {
+L70: interface View {
+L78: interface Run {
+L88: interface Result {
+L97: interface Reject {
+L142: export default function EligibilitySystem() {
+LIMIT L126: unavailable: 'Could not check',
+LIMIT L682: 'unavailable',
+
+FILE portal/pages/finding_form.ts [source, 65 lines]
+L12: export interface FindingChoices {
+L32: export function allowedNatures(
+L42: export function chosenNature(
+L52: export function itemsToChoose(
+L62: export function itemsInWords(items: number[]): string {
+
+FILE portal/pages/hearings.tsx [source, 863 lines]
+L58: export default function Hearings() {
+L90: interface Hearing {
+L110: interface NoticeRow {
+L119: function List({toNotices}: {toNotices: () => void}) {
+L158: function Row({h, reload}: {h: Hearing; reload: () => void}) {
+L589: function Notices() {
+L751: function TakeRequest({
+L813: function Settings() {
+
+FILE portal/pages/home.tsx [source, 346 lines]
+L22: type Case,
+L23: type HitlTask,
+L44: type ReviewerTask,
+L47: export default function Home({go}: {go: (t: string) => void}) {
+L95: function nextStep(): {
+L106: label: 'Open the case',
+L123: label: 'Open the case',
+L132: label: 'Open security notices',
+L146: label: 'See late cases',
+L153: label: 'Open QA reviews',
+L160: label: 'Open rule changes',
+L167: label: 'See open cases',
+L173: function shortcuts(): {to: string; label: string; what: string}[] {
+
+FILE portal/pages/language_access.tsx [source, 966 lines]
+L19: type InterpreterOption,
+L20: type InterpreterOptions,
+L21: type Languages as LanguageList,
+L56: type LanguageItem = LanguageList['languages'][number];
+L57: interface Section {
+L65: interface Term {
+L70: interface InterpreterRequest {
+L82: interface LangReport {
+L88: export default function LanguageAccess() {
+L125: function Languages() {
+L231: function LanguageRow({
+L367: function Sections({
+L381: title: '',
+L562: function Reading() {
+L703: function Interpreters() {
+L918: function Report() {
+LIMIT L77: booking: 'not_booked' | 'booked' | 'declined' | 'unavailable';
+LIMIT L213: placeholder="Choose a language"
+LIMIT L820: r.booking === 'unavailable') && (
+
+FILE portal/pages/letters.tsx [source, 1320 lines]
+L55: interface ViewedPdf {
+L60: interface Held {
+L67: interface Prepared {
+L74: interface Preview {
+L78: interface MailedRow {
+L89: interface Template {
+L122: export default function Letters({go}: {go?: (to: string) => void}) {
+L170: function Send({go}: {go?: (to: string) => void}) {
+L574: title: 'All letters in this batch',
+L603: function AddressDecision({
+L730: function Mailed() {
+L1021: function Templates() {
+L1028: title: '',
+L1215: function Consent() {
+LIMIT L349: placeholder="Choose a letter"
+LIMIT L361: placeholder="Household's choice"
+LIMIT L1157: placeholder="Choose a letter"
+LIMIT L1168: placeholder="Choose a language"
+
+FILE portal/pages/manage.tsx [source, 654 lines]
+L31: type Analytics,
+L32: type Case,
+L66: export function Unit() {
+L156: export function Transmit() {
+L350: function CostShare() {
+L473: export function Insights() {
+
+FILE portal/pages/manual.css [source, 349 lines]
+LIMIT L5: * @file The live policy manual's responsive reading-room styling, adapted from the approved Modern mockup.
+
+FILE portal/pages/manual.tsx [source, 1103 lines]
+L42: export default function Manual({
+L153: interface ManualRule {
+L166: interface ManualLink {
+L172: interface ManualPage {
+L181: interface ManualBook {
+L189: interface ManualFlag {
+L205: function sectionMatches(p: ManualPage, query: string) {
+L229: function Reader({
+L306: function Book({
+L699: function Section({
+L884: function Links({p, reload}: {p: ManualPage; reload: () => void}) {
+L994: function FlagBox({
+L1031: function Flags() {
+LIMIT L575: placeholder="Search sections and rules"
+LIMIT L576: className="min-h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+
+FILE portal/pages/my_findings.tsx [source, 138 lines]
+L31: interface MyFinding {
+L39: interface MyCase {
+L49: export default function MyFindings() {
+
+FILE portal/pages/my_tasks.tsx [source, 153 lines]
+L39: type ReviewerTask,
+L56: export default function MyTasks({go}: {go: (t: string) => void}) {
+
+FILE portal/pages/notifications.tsx [source, 393 lines]
+L21: type Case,
+L22: type HitlTask,
+L36: export interface Note {
+L55: interface HearingDue {
+L63: interface DisputeDue {
+L71: function due(
+L98: export async function deadlineNotes(): Promise<Note[]> {
+L149: export async function loadNotes(): Promise<Note[]> {
+L195: title: 'Returned by a supervisor',
+L214: title: 'Decision needed',
+L228: export const unreadCount = (n: Note[]) => {
+L233: export default function Notifications({go}: {go: (t: string) => void}) {
+
+FILE portal/pages/ops.tsx [source, 1038 lines]
+L113: export default function Ops() {
+L167: type AccountWatch = {running?: boolean; lastRun?: string} | null | undefined;
+L168: type OpsStatus = Record<string, unknown> & {accountWatch?: AccountWatch};
+L169: interface Target {
+L175: interface Release {
+L184: interface Incident {
+L194: interface IdentifierScan {
+L200: interface EvidenceForm {
+L235: function Status({onRecord}: {onRecord?: () => void}) {
+L319: function Targets({manage}: {manage: boolean}) {
+L457: function Evidence() {
+L686: function Releases({can}: {can: boolean}) {
+L849: function Scan() {
+L896: function Incidents({manage}: {manage: boolean}) {
+LIMIT L196: casesNotMarkedSynthetic?: number;
+LIMIT L797: placeholder="Not stated"
+LIMIT L812: placeholder="Choose a person"
+LIMIT L879: {scan.casesNotMarkedSynthetic ?? 0}
+
+FILE portal/pages/payment_rate.tsx [source, 547 lines]
+L52: interface Row {
+L100: type TierResult = {inForce: boolean; sharePct?: number; tier?: string} | null;
+L101: interface Scenarios {
+L115: interface PaymentRateData {
+L131: function WhatIf({fy}: {fy: string}) {
+L370: export default function PaymentRate() {
+
+FILE portal/pages/people.tsx [source, 329 lines]
+L34: interface Member {
+L41: interface Proposal {
+L50: function PersonRow({
+L124: function CheckDialog({
+L240: function UndoDialog({
+L297: export function PeoplePanel({id}: {id: string}) {
+
+FILE portal/pages/policy_chat.tsx [source, 691 lines]
+L26: interface Passage {
+L33: interface Computed {
+L38: interface Turn {
+L55: interface ThreadRow {
+L61: interface Thread {
+L79: function SourceChip({
+L104: function Message({
+L245: export default function PolicyChat({
+LIMIT L594: placeholder={
+
+FILE portal/pages/pre_approval_checks.tsx [source, 436 lines]
+L45: interface Response {
+L51: interface Flag {
+L57: interface Item {
+L62: interface View {
+L83: function Answer({flag, onDone}: {flag: Flag; onDone: () => void}) {
+L151: function FlagRow({
+L209: function CaseCard({
+L233: function Lookup({canRecord, onDone}: {canRecord: boolean; onDone: () => void}) {
+L325: export default function PreApprovalChecks() {
+
+FILE portal/pages/prevent.tsx [source, 158 lines]
+L20: type Case,
+L33: export function Timeliness({go}: {go: (t: string) => void}) {
+
+FILE portal/pages/qa_audits.tsx [source, 494 lines]
+L53: interface Audit {
+L65: interface Person {
+L69: interface FeedbackReport {
+L80: function Result({a, done}: {a: Audit; done: () => void}) {
+L164: function Audits({lead}: {lead: boolean}) {
+L288: function Shares() {
+L331: function Feedback() {
+L461: export default function QaAudits() {
+
+FILE portal/pages/qa_flagged.tsx [source, 368 lines]
+L68: interface FlagRule {
+L77: function Rules() {
+L265: export default function QaFlagged() {
+
+FILE portal/pages/qa_follow_up.tsx [source, 481 lines]
+L50: interface QaError {
+L61: interface RateRow {
+L67: interface QaReport {
+L74: interface Accountable {
+L91: interface QaCause {
+L97: function Corrections({url, empty}: {url: string; empty: React.ReactNode}) {
+L196: function RateTable({
+L234: function Rates() {
+L283: function Accountability() {
+L354: function Causes() {
+L415: export default function QaFollowUp({go}: {go?: (to: string) => void}) {
+
+FILE portal/pages/qa_reviews.tsx [source, 582 lines]
+L75: interface Draw {
+L84: interface DrawReviews {
+L98: export default function QaReviews({go}: {go: (t: string) => void}) {
+
+FILE portal/pages/qc_dashboard.tsx [source, 212 lines]
+L22: type Analytics,
+L23: type Case,
+L47: export default function QcDashboard({go}: {go: (t: string) => void}) {
+
+FILE portal/pages/reports.tsx [source, 401 lines]
+L42: interface ReviewerRow {
+L55: interface MonthRow {
+L62: interface ErrorTypeRow {
+L70: function Activity({q}: {q: string}) {
+L219: function Monthly({q}: {q: string}) {
+L275: function ErrorTypes({q}: {q: string}) {
+L335: export default function Reports() {
+
+FILE portal/pages/review.tsx [source, 145 lines]
+L18: type Case,
+L19: type HitlTask,
+L42: export default function Review({go}: {go: (t: string) => void}) {
+
+FILE portal/pages/rules.tsx [source, 124 lines]
+L31: export default function Rules() {
+
+FILE portal/pages/rules/change_form.tsx [source, 463 lines]
+L52: interface Failure {
+L72: export function ChangeForm({
+
+FILE portal/pages/rules/change_review.tsx [source, 272 lines]
+L32: type RuleChangeDetail,
+L44: export function ChangeReview({
+
+FILE portal/pages/rules/changes_tab.tsx [source, 139 lines]
+L32: export function ChangesTab({
+
+FILE portal/pages/rules/codes.tsx [source, 57 lines]
+L18: export function Codes({kind}: {kind: 'el' | 'na' | 'ca'}) {
+LIMIT L36: placeholder="Search codes"
+
+FILE portal/pages/rules/parse_facts.ts [source, 42 lines]
+L12: export function parseFacts(text: string): {
+
+FILE portal/pages/rules/rule_detail.tsx [source, 234 lines]
+L36: function Version({
+L183: export function RuleDetail({
+
+FILE portal/pages/rules/rule_display.ts [source, 204 lines]
+L16: export interface RuleRow {
+L33: export interface RuleVersion {
+L63: export interface RuleChangeRow {
+L75: export type RuleChangeDetail = RuleChangeRow & {
+L87: export interface RuleEvaluation {
+L102: export interface Health {
+L114: export const TIER: Record<
+L140: export const HASH: Record<
+L151: export const place = (r: {jurisdiction: string}) =>
+L154: export const span = (r: {from: string; to?: string | null}) =>
+L158: export function showValue(v: unknown, unit?: string): string {
+L166: export const CHANGE_TONE: Record<
+L172: export const UNIT_WORDS: Record<string, string> = {
+L185: export const KIND_WORDS: Record<string, string> = {
+L196: export const STATUS_WORDS: Record<string, string> = {
+
+FILE portal/pages/rules/rules_list.tsx [source, 308 lines]
+L33: type Health,
+L34: type RuleRow,
+L41: function Filter({
+L76: function Status({r}: {r: RuleRow}) {
+L106: export function RulesList({
+
+FILE portal/pages/rules/tier_chip.tsx [source, 18 lines]
+L14: export const TierChip = ({tier}: {tier: number}) => (
+
+FILE portal/pages/rules/try_it.tsx [source, 235 lines]
+L28: export function TryIt({ids}: {ids: string[]}) {
+
+FILE portal/pages/second_look_case_panel.tsx [source, 136 lines]
+L16: interface Look {
+L30: export function listLabel(file: string): string {
+L75: function unavailableWords(reason: string): string {
+L82: export function SecondLookCasePanel({id}: {id: string}) {
+LIMIT L23: unavailableReason: string | null;
+LIMIT L47: unavailable: {word: 'Could not be scored', tone: 'info'},
+LIMIT L51: * Why a case could not be scored, and what to do, in plain words for each reason the server records (`unavailable_reason`).
+LIMIT L54: const UNAVAILABLE_WORDS: Record<string, string> = {
+
+FILE portal/pages/second_look_list.tsx [source, 1251 lines]
+L40: interface Interval {
+L46: interface Back {
+L59: interface Fair {
+L74: interface Evidence {
+L87: interface Gate {
+L92: interface Change {
+L108: interface SettingsView {
+L117: interface Run {
+L130: interface Item {
+L142: interface Arm {
+L149: interface Report {
+L191: label: 'Core rules',
+L196: label: 'Core and buffer rules',
+L240: function ReviewerGuidance() {
+L254: function Backtest({b, label}: {b: Back; label: string}) {
+L298: function EvidenceCard({e}: {e: Evidence}) {
+L383: function WorkTab() {
+L659: function RolePick({
+L690: function SettingsTab() {
+L1224: export default function SecondLookList() {
+LIMIT L49: nUnavailable: number;
+LIMIT L125: nUnavailable: number;
+LIMIT L154: nUnavailable: number;
+LIMIT L262: {b.nScored} of {b.nCases} ({b.nUnavailable} could not be scored)
+
+FILE portal/pages/security_notices.tsx [source, 364 lines]
+L76: interface Notice {
+L87: interface Grant {
+L97: function RoleGrants({decider}: {decider: string}) {
+L224: export default function SecurityNotices() {
+
+FILE portal/pages/staff.tsx [source, 257 lines]
+L48: export default function Staff() {
+L82: interface WorkloadRow {
+L89: interface AccessRow {
+L98: function Workload() {
+L205: function Access() {
+LIMIT L138: placeholder="All grades"
+
+FILE portal/pages/training.tsx [source, 247 lines]
+L34: interface Certificate {
+L45: export default function Training({go}: {go: (t: string) => void}) {
+
+FILE portal/pages/training_hub.tsx [source, 791 lines]
+L48: interface Assigned {
+L55: interface ModuleRow {
+L65: interface Badge {
+L70: interface Lesson {
+L81: type ModuleDetail = ModuleRow & {objectives: string[]; lessons: Lesson[]};
+L82: interface Attempt {
+L89: interface Progress {
+L95: interface Trend {
+L110: export default function TrainingHub({go}: {go: (t: string) => void}) {
+L175: function Mine({
+L227: function Library({onOpen}: {onOpen: (id: string) => void}) {
+L262: function Badges() {
+L286: function ModuleView({id, onBack}: {id: string; onBack: () => void}) {
+L464: function Team() {
+L579: function Trends() {
+L670: function Author() {
+L730: function Draft({m, onDone}: {m: ModuleRow; onDone: () => void}) {
+LIMIT L505: placeholder="Choose a lesson"
+LIMIT L604: placeholder="3"
+
+FILE portal/pnpm-lock.yaml [config, ? lines]
+
+
+FILE portal/public/favicon.svg [asset-or-data, ? lines]
+
+
+FILE portal/public/icons.svg [asset-or-data, ? lines]
+
+
+FILE portal/public/login-plate.png [asset-or-data, ? lines]
+
+
+FILE portal/public/logo.svg [asset-or-data, ? lines]
+
+
+FILE portal/tsconfig.app.json [config, ? lines]
+
+
+FILE portal/tsconfig.json [config, ? lines]
+
+
+FILE portal/tsconfig.node.json [config, ? lines]
+
+
+FILE portal/vite.config.ts [source, 30 lines]

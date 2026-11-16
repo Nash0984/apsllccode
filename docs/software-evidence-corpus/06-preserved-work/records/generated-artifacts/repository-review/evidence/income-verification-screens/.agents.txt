@@ -1,0 +1,52 @@
+FILE .agents/agent_assets_metadata.toml [config, ? lines]
+
+
+FILE .agents/memory/MEMORY.md [documentation, 9 lines]
+L1: - [Agency data boundaries](agency-data-boundaries.md) — Keep exact-host selection, isolated stores, and per-agency rule bindings aligned.
+L2: - [Host-routing tests](host-routing-tests.md) — use a client that preserves an explicit Host header when verifying agency routing.
+L3: - [Browser verification availability](browser-verification.md) — verify tester availability; installed Chromium can exercise real authentication without changing it.
+
+FILE .agents/memory/agency-data-boundaries.md [documentation, 10 lines]
+L1: ---
+L2: name: Agency data boundaries
+L3: description: Decisions for isolating synthetic agency records and assigning each request to one agency.
+
+FILE .agents/memory/browser-verification.md [documentation, 16 lines]
+L1: ---
+L2: name: Browser verification availability
+L3: description: A fallback when the documented testing callback and actual runtime capabilities differ.
+
+FILE .agents/memory/build-dependency-licenses.md [documentation, 10 lines]
+L1: ---
+L2: name: Build dependency licenses
+L3: description: Why direct package licenses are insufficient for this project's build-tool review.
+
+FILE .agents/memory/communications-product-direction.md [documentation, 10 lines]
+L1: ---
+L2: name: Communications product direction
+L3: description: White-label multichannel ambition and the distinction between product scope and agency approval.
+
+FILE .agents/memory/host-routing-tests.md [documentation, 10 lines]
+L1: ---
+L2: name: Host-routing test client
+L3: description: An environment-specific constraint for exercising exact-host agency routing.
+
+FILE .agents/memory/live-code-project-boundaries.md [documentation, 14 lines]
+L1: ---
+L2: name: Live code and project boundaries
+L3: description: Keep current source-code evidence and sibling-project capabilities separate in reports and reuse proposals.
+
+FILE .agents/memory/public-benefits-platform-direction.md [documentation, 18 lines]
+L1: ---
+L2: name: Public-benefits platform direction
+L3: description: Product goals for cross-level benefits navigation and auditable AI-assisted decisions.
+
+FILE .agents/memory/sqlite-wal-backup.md [documentation, 10 lines]
+L1: ---
+L2: name: SQLite read-only WAL inspection
+L3: description: A Node SQLite behavior that affects staging and inspecting recovery copies.
+
+FILE .agents/memory/staff-history-privacy.md [documentation, 15 lines]
+L1: ---
+L2: name: Staff history privacy
+L3: description: Privacy and attribution limits when presenting historical staff access audit events.

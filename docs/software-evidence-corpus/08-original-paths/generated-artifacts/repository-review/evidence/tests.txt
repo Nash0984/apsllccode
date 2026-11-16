@@ -1,0 +1,43 @@
+FILE tests/integration/capOverdueSweep.test.ts [test, 652 lines]
+L18: type IeeUserAssignmentRole,
+L30: interface TenantScope {
+L45: async function withTenant<T>(
+L52: async function withTestTenant<T>(fn: () => Promise<T>): Promise<T> {
+L56: async function insertTestCap(opts: {
+L88: async function insertTestUser(opts: {
+L137: async function countAuditEntries(
+L155: async function getAuditDetails(
+L179: async function getCapMetadata(
+L196: async function capVisibleToTenant(
+L210: async function createTestTenants(): Promise<void> {
+L294: describe('CAP overdue sweep — approaching deadline', () => {
+L295: it('exports the 14-day approaching window', () => {
+L299: it('writes an approaching audit entry and metadata sentinel', async () => {
+L314: it('fires for a CAP due in 10 days inside the approaching window', async () => {
+L327: it('does not fire an approaching alert twice within 24 hours', async () => {
+L338: it('records the window and jurisdiction in approaching audit details', async () => {
+L352: it('records submittedByNotified=false for an unknown submittedBy user', async () => {
+L368: it('records submittedByNotified=false without a submittedBy user', async () => {
+L381: it('does not alert a CAP outside the approaching window', async () => {
+L392: describe('CAP overdue sweep — overdue deadline', () => {
+L393: it('writes an overdue audit entry and metadata sentinel', async () => {
+L406: it('is idempotent within 24 hours', async () => {
+L415: it('does not write an overdue entry for a future due date', async () => {
+L424: describe('CAP overdue sweep — exclusions', () => {
+L425: it('only notifies recipients belonging to the swept tenant', async () => {
+L502: it('keeps overdue role and submittedBy notifications within the swept tenant', async () => {
+L601: it('keeps a second tenant invisible and unchanged during a tenant-scoped sweep', async () => {
+L632: it('skips a closed CAP', async () => {
+L644: it('skips a withdrawn CAP', async () => {
+LIMIT L123: : 'Synthetic CAP integration recipient',
+LIMIT L470: .mockImplementation(async ({ to }) => {
+LIMIT L498: sendEmailSpy.mockRestore();
+LIMIT L570: .mockImplementation(async ({ to }) => {
+
+FILE tests/integration/taxCreditZ3Chain.test.ts [test, 163 lines]
+L74: describe('VITA session tax credit chain', () => {
+L139: it('returns CalEITC for a CA VITA applicant with $18,000 income and 3+ children', async () => {
+LIMIT L18: db.select.mockImplementation(() => ({
+LIMIT L36: vi.mock('../../artifacts/jawn-iee/source/api/db', () => ({ db }));
+LIMIT L38: vi.mock('../../artifacts/jawn-iee/source/api/shared/logger.service', () => ({
+LIMIT L49: vi.mock(

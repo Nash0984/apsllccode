@@ -1,0 +1,25 @@
+{
+  "recorded_date": "2026-11-12",
+  "scope": "all files in the preserved six-repository source-files.jsonl inventory",
+  "method": [
+    "Compared each retained clone HEAD with its recorded revision.",
+    "Compared the complete Git tracked-path set with the inventory path set for each repository.",
+    "Required every recorded occurrence to be a regular, non-symlink file.",
+    "Read each file for SHA-256 only and compared it with its preserved digest."
+  ],
+  "result": "passed",
+  "total_files": 11549,
+  "exact_content_groups": 11105,
+  "missing_paths": 0,
+  "extra_tracked_paths": 0,
+  "hash_mismatches": 0,
+  "semantic_assessment_performed_by_check": false,
+  "repositories": [
+    {"repository": "jawnarch", "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89", "files": 5343, "all_sha256_match": true, "rechecked_2026_11_13": {"path": "generated-artifacts/repository-review/jawnarch-at-a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89", "tracked_paths_match": 5343, "sha256_match": 5343, "bytes_hashed": 296702972, "directory_paths_match": 646, "content_semantics_assessed_by_hash_check": false}},
+    {"repository": "qc_platform", "revision": "d605b31cdedf801409908c7721b84c933fe98e2f", "files": 1142, "all_sha256_match": true},
+    {"repository": "JAWNmono1", "revision": "09aaa591140bddbbc02ff50018860e80388f34c4", "files": 4713, "all_sha256_match": true},
+    {"repository": "income-verification-screens", "revision": "0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b", "files": 180, "all_sha256_match": true},
+    {"repository": "og2", "revision": "584310cb36bb774e987e2658d8c7f95f871de42f", "files": 23, "all_sha256_match": true},
+    {"repository": "ogqc1", "revision": "a34c03c635994bfea9819d8865ae0508f0827074", "files": 148, "all_sha256_match": true}
+  ]
+}

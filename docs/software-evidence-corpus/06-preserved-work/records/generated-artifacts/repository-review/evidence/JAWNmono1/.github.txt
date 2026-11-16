@@ -1,0 +1,33 @@
+FILE .github/ISSUE_TEMPLATE/bug_report.md [documentation, 37 lines]
+L1: ---
+L2: name: Bug Report
+L3: about: Report a defect or unexpected behavior
+
+FILE .github/ISSUE_TEMPLATE/feature_request.md [documentation, 22 lines]
+L1: ---
+L2: name: Feature Request
+L3: about: Suggest a new feature or improvement
+
+FILE .github/PULL_REQUEST_TEMPLATE.md [documentation, 47 lines]
+L1: ## Summary
+L7: ## Type of change
+L15: ## Checklist
+L17: ### All PRs
+L25: ### Schema changes (if applicable)
+L31: ### New frontend pages (if applicable)
+L37: ### Security-sensitive changes (if applicable)
+L43: ### Documentation
+
+FILE .github/workflows/ci.yml [config, ? lines]
+
+
+FILE .github/workflows/deploy.yml [config, ? lines]
+
+
+FILE .github/workflows/post-deploy-smoke.yml [config, ? lines]
+
+
+FILE .github/workflows/seed-smoke.yml [config, ? lines]
+
+
+FILE .github/workflows/z3-slo-daily.yml [config, ? lines]

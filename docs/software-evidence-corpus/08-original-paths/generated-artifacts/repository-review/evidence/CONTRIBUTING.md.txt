@@ -1,0 +1,8 @@
+FILE CONTRIBUTING.md [documentation, 110 lines]
+L1: # Contributing to JAWN
+L7: ## Before changing code
+L23: ## Local workflow
+L55: ## Database and secrets
+L68: ## Changes involving security or regulated data
+L83: ## Naming and structure
+L99: ## Pull-request or handoff checklist

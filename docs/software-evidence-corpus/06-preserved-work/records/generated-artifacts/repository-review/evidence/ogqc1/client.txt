@@ -1,0 +1,632 @@
+FILE client/index.html [source, 13 lines]
+
+
+FILE client/src/App.tsx [source, 38 lines]
+L9: function ReviewRoute() {
+L22: export function App() {
+L26: <Route path="/" component={PerDashboard} />
+L27: <Route path="/supervisor" component={SupervisorCockpit} />
+L28: <Route path="/review/:id" component={ReviewRoute} />
+L29: <Route>
+
+FILE client/src/_shared/qcConstants.ts [source, 46 lines]
+L7: export const ERROR_CATEGORY_LABELS: Record<string, string> = {
+L19: export const QC_REVIEW_STATUSES = [
+L27: export type QCReviewStatus = (typeof QC_REVIEW_STATUSES)[number];
+L29: export const QC_FINDING_TYPES = [
+L37: export type QCFindingType = (typeof QC_FINDING_TYPES)[number];
+L39: export const ERROR_SEVERITY_LEVELS = {
+L46: export type ErrorSeverityLevel = keyof typeof ERROR_SEVERITY_LEVELS;
+
+FILE client/src/components/AIGuardrails.tsx [source, 311 lines]
+L9: interface GuardrailRule {
+L25: title: 'Income Verification Required',
+L44: title: 'Shelter Deduction Verification',
+L62: title: 'Household Composition Review',
+L80: title: 'ABAWD Work Requirements Check',
+L101: title: 'Resource Limit Review',
+L120: interface AIGuardrailsProps {
+L162: export function AIGuardrails({ formData, isVisible = true, onAcknowledge }: AIGuardrailsProps) {
+L297: export function useAIGuardrails(formData: Record<string, unknown>) {
+
+FILE client/src/components/AppShell.tsx [source, 17 lines]
+L4: interface AppShellProps {
+L8: export function AppShell({ children }: AppShellProps) {
+
+FILE client/src/components/Header.tsx [source, 23 lines]
+L4: export function Header() {
+
+FILE client/src/components/PolicyChatWidget.tsx [source, 23 lines]
+L8: export function PolicyChatWidget() {
+
+FILE client/src/components/QueryStateHandler.tsx [source, 84 lines]
+L5: interface QueryStateHandlerProps {
+L14: export function QueryStateHandler({
+L55: interface QueryErrorStateProps {
+L61: export function QueryErrorState({ error, onRetry, title }: QueryErrorStateProps) {
+
+FILE client/src/components/RiskAnalysis.tsx [source, 177 lines]
+L6: interface RiskData {
+L12: interface RiskFactor {
+L20: function parseRiskFactors(factors: string[], score: number): RiskFactor[] {
+L25: label: "No integrity flags detected",
+L55: export function RiskAnalysis({ caseId }: { caseId: number }) {
+
+FILE client/src/components/per/TrainingImpactTracing.tsx [source, 683 lines]
+L66: interface TrainingIntervention {
+L80: interface TrainingMetrics {
+L89: interface ErrorTrendData {
+L109: description: 'Training on proper wage documentation and verification procedures per 7 CFR 273.2(f)',
+L122: description: 'Workshop on shelter deduction calculations and required documentation per Admin Code 07.03.17.04',
+L135: description: 'Refresher on ABAWD time limits and exemption categories per 7 CFR 273.24',
+L154: export default function TrainingImpactTracing() {
+L160: description: '',
+L191: title: "Training Intervention Created",
+L200: title: "Error",
+L201: description: "Failed to create training intervention. Please try again.",
+L233: title: "Validation Error",
+L234: description: "Please provide a name and error category.",
+LIMIT L316: placeholder="e.g., Income Verification Refresher"
+LIMIT L326: <SelectValue placeholder="Select category" />
+LIMIT L352: placeholder="Describe the training objectives and methodology..."
+LIMIT L520: <SelectValue placeholder="Filter by category" />
+
+FILE client/src/components/per/dashboard/FFYComplianceCard.tsx [source, 126 lines]
+L9: interface FFYMetricItem {
+L17: interface FFYComplianceData {
+L32: export function FFYComplianceCard() {
+
+FILE client/src/components/per/dashboard/PERQueueStatsPanel.tsx [source, 209 lines]
+L11: interface PERQueueStats {
+L24: export function PERQueueStatsPanel() {
+L57: title: "Correction Recorded",
+L58: description: "The PER item has been marked as corrected.",
+
+FILE client/src/components/per/dashboard/PermComplianceTab.tsx [source, 111 lines]
+L7: interface PermComplianceTabProps {
+L11: export function PermComplianceTab({ dashboardData }: PermComplianceTabProps) {
+
+FILE client/src/components/per/dashboard/RiskQueueTab.tsx [source, 167 lines]
+L9: interface RiskQueueTabProps {
+L16: export function RiskQueueTab({ queueData, statsData, queueLoading, statsLoading }: RiskQueueTabProps) {
+
+FILE client/src/components/per/dashboard/SolutionsHubTab.tsx [source, 207 lines]
+L15: export function SolutionsHubTab() {
+
+FILE client/src/components/per/dashboard/SupervisorDashboardTab.tsx [source, 411 lines]
+L32: interface LdssOffice {
+L38: interface SupervisorDashboardTabProps {
+L48: export function SupervisorDashboardTab({
+LIMIT L70: <SelectValue placeholder={`Select ${jur.localOfficeName} Office`} />
+
+FILE client/src/components/per/dashboard/_stubs.tsx [source, 62 lines]
+L11: type AnyProps = Record<string, unknown>;
+L13: function StubCard({
+L36: export function MetricsCards(_props: AnyProps) {
+L39: export function SystemStatusBar(_props: AnyProps) {
+L42: export function LdssLeagueTab(_props: AnyProps) {
+L45: export function AutoAdjudicationTab(_props: AnyProps) {
+L48: export function NudgesTab(_props: AnyProps) {
+L51: export function ErrorBreakdownTab(_props: AnyProps) {
+L54: export function ExecutiveSummaryTab(_props: AnyProps) {
+L57: export function DrillDownPanel(_props: AnyProps) {
+L60: export function CoachingActionDialog(_props: AnyProps) {
+LIMIT L5: * Placeholder components for PER dashboard tabs that were intentionally
+
+FILE client/src/components/per/dashboard/index.ts [source, 34 lines]
+LIMIT L7: * DrillDownPanel, CoachingActionDialog) are provided as minimal placeholder
+LIMIT L23: // Out-of-scope stubs (re-exported from a single placeholder module)
+
+FILE client/src/components/per/dashboard/types.ts [source, 352 lines]
+L1: export interface DashboardMetrics {
+L19: export interface HighPriorityNudge {
+L30: export interface SystemHealth {
+L43: export interface RiskQueueItem {
+L56: export interface RiskQueueResponse {
+L63: export interface RiskStats {
+L72: export interface LdssMetrics {
+L106: export interface LdssComparisonResponse {
+L127: export interface ExecutiveSummaryResponse {
+L154: export interface TrendDataPoint {
+L170: export interface TrendAlert {
+L178: export interface PreCaseCoachingItem {
+L192: export interface ErrorCategoryAnalysis {
+L201: export interface NudgeComplianceByWorker {
+L210: export interface SupervisorDashboardData {
+L228: export interface ErrorDrillDownData {
+L260: export interface PermTrendDataPoint {
+L270: export interface TrendsResponse {
+L293: export interface LdssLeagueRanking {
+L309: export interface LdssLeagueResponse {
+L328: export interface AutoAdjudicationMetrics {
+L338: export interface AutoAdjudicationQueueItem {
+L349: export interface AutoAdjudicationQueueResponse {
+
+FILE client/src/components/per/dashboard/utils.ts [source, 43 lines]
+L3: export const CHART_COLORS = ["#22c55e", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4"];
+L5: export const getRiskBadgeVariant = (level: string): "destructive" | "secondary" | "outline" | "default" => {
+L14: export const getStatusColor = (status: boolean | undefined): string => {
+L19: export const getTierColor = (tier: string): string => {
+L28: export const getTierBgColor = (tier: string): string => {
+L37: export const formatCurrency = (amount: number): string => {
+L41: export const formatPercentage = (value: number, decimals: number = 1): string => {
+
+FILE client/src/components/qc/QCDataQuestionsTable.tsx [source, 84 lines]
+L10: export interface QCDataQuestionsTableProps {
+L15: export function QCDataQuestionsTable({ questions, onUpdate }: QCDataQuestionsTableProps) {
+LIMIT L39: <SelectValue placeholder="" />
+LIMIT L54: <SelectValue placeholder="" />
+LIMIT L69: <SelectValue placeholder="" />
+
+FILE client/src/components/qc/QCFNS380FaceSheet.tsx [source, 165 lines]
+L12: export interface FNS380Data {
+L32: export interface QCFNS380FaceSheetProps {
+L44: export function QCFNS380FaceSheet({
+LIMIT L72: <Input value={fns380.projectArea} onChange={(e) => update('projectArea', e.target.value)} className="mt-1" placeholder="County/Office" />
+LIMIT L109: <SelectTrigger className="mt-1"><SelectValue placeholder="Select..." /></SelectTrigger>
+LIMIT L123: <SelectTrigger className="mt-1"><SelectValue placeholder="Select..." /></SelectTrigger>
+LIMIT L133: <SelectTrigger className="mt-1"><SelectValue placeholder="Select..." /></SelectTrigger>
+
+FILE client/src/components/qc/QCHeaderTabs.tsx [source, 752 lines]
+L36: export interface QCSamplingTabProps {
+L40: export function QCSamplingTab({ sampleMonth }: QCSamplingTabProps) {
+L106: export interface QCFNSTransmissionTabProps {
+L110: export function QCFNSTransmissionTab({ sampleMonth }: QCFNSTransmissionTabProps) {
+L159: export function QCReviewDocumentsTab() {
+L200: export interface QCAuditLogTabProps {
+L205: export function QCAuditLogTab({ entries, isLoading }: QCAuditLogTabProps) {
+L248: export interface QCSelectionTabProps {
+L263: export function QCSelectionTab({ selectionData, onSelectionDataChange }: QCSelectionTabProps) {
+L344: export interface QCInterfaceTabProps {
+L362: export function QCInterfaceTab({ interfaceData, onInterfaceDataChange }: QCInterfaceTabProps) {
+L455: export interface QCReportsTabProps {
+L459: export function QCReportsTab({ onGenerateReport }: QCReportsTabProps) {
+L527: export interface QCLDSSInfoTabProps {
+L544: export function QCLDSSInfoTab({ ldssInfoData, onLdssInfoDataChange }: QCLDSSInfoTabProps) {
+L629: export interface QCQC10TabProps {
+L641: export function QCQC10Tab({
+LIMIT L52: <Input defaultValue={sampleMonth || ""} className="mt-1" placeholder="MM/YYYY" />
+LIMIT L126: <Input className="mt-1" placeholder="e.g., MD-2026-01-001" />
+LIMIT L134: <Input defaultValue={sampleMonth || ""} className="mt-1" placeholder="MM/YYYY" />
+LIMIT L314: <Input value={selectionData.stratum} onChange={(e) => update('stratum', e.target.value)} className="mt-1" placeholder="e.g., S1, S2" />
+
+FILE client/src/components/qc/QCIncomeSection.tsx [source, 185 lines]
+L15: export interface QCMemberIncomeTableProps {
+L26: export function QCMemberIncomeTable({
+LIMIT L85: placeholder="Enter member name"
+LIMIT L95: placeholder="Employer/Source"
+
+FILE client/src/components/qc/modern/QCCaseReviewModern.tsx [source, 482 lines]
+L48: interface QCCaseReviewModernProps {
+L53: export function QCCaseReviewModern({ viewMode, onViewModeChange }: QCCaseReviewModernProps) {
+
+FILE client/src/components/qc/modern/QCViewToggle.tsx [source, 49 lines]
+L6: interface QCViewToggleProps {
+L12: export function QCViewToggle({ currentMode, onModeChange, userRole }: QCViewToggleProps) {
+
+FILE client/src/components/qc/modern/steps/StepBenefitCalc.tsx [source, 134 lines]
+L12: interface StepBenefitCalcProps {
+L22: export function StepBenefitCalc({
+
+FILE client/src/components/qc/modern/steps/StepCaseOverview.tsx [source, 176 lines]
+L11: interface StepCaseOverviewProps {
+L23: export function StepCaseOverview({
+LIMIT L53: <Input id="caseId" value={reviewData.caseId} onChange={(e) => onReviewDataChange({ caseId: e.target.value })} placeholder="e.g., MD-2026-001234" />
+LIMIT L57: <Input id="reviewNumber" value={reviewData.reviewNumber} onChange={(e) => onReviewDataChange({ reviewNumber: e.target.value })} placeholder="e.g., QC-2026-0001" />
+LIMIT L61: <Input id="hohName" value={reviewData.hohName} onChange={(e) => onReviewDataChange({ hohName: e.target.value })} placeholder="Last, First" />
+LIMIT L75: <SelectValue placeholder="Select status" />
+
+FILE client/src/components/qc/modern/steps/StepDataQuestions.tsx [source, 110 lines]
+L9: interface StepDataQuestionsProps {
+L25: export function StepDataQuestions({ questions, onUpdate }: StepDataQuestionsProps) {
+LIMIT L65: <SelectTrigger className="h-8 mt-1"><SelectValue placeholder="\u2014" /></SelectTrigger>
+LIMIT L76: <SelectTrigger className="h-8 mt-1"><SelectValue placeholder="\u2014" /></SelectTrigger>
+LIMIT L87: <SelectTrigger className="h-8 mt-1"><SelectValue placeholder="\u2014" /></SelectTrigger>
+
+FILE client/src/components/qc/modern/steps/StepDeductions.tsx [source, 103 lines]
+L19: interface StepDeductionsProps {
+L24: export function StepDeductions({ expenseQuestions, onUpdate }: StepDeductionsProps) {
+LIMIT L58: <SelectTrigger className="h-8 mt-1"><SelectValue placeholder="\u2014" /></SelectTrigger>
+LIMIT L69: <SelectTrigger className="h-8 mt-1"><SelectValue placeholder="\u2014" /></SelectTrigger>
+LIMIT L80: <SelectTrigger className="h-8 mt-1"><SelectValue placeholder="\u2014" /></SelectTrigger>
+
+FILE client/src/components/qc/modern/steps/StepErrorDetermination.tsx [source, 233 lines]
+L11: interface StepErrorDeterminationProps {
+L26: export function StepErrorDetermination({
+LIMIT L86: <SelectTrigger id="errorType" className="mt-1"><SelectValue placeholder="Select error type" /></SelectTrigger>
+LIMIT L99: <SelectTrigger id="errorCode" className="mt-1"><SelectValue placeholder="Select code" /></SelectTrigger>
+
+FILE client/src/components/qc/modern/steps/StepIncome.tsx [source, 169 lines]
+L13: interface StepIncomeProps {
+L24: export function StepIncome({
+LIMIT L91: <Input value={entry.memberName} onChange={(e) => onUpdateEntry(entry.id, "memberName", e.target.value)} placeholder="Last, First" className="h-8 mt-1" />
+LIMIT L95: <Input value={entry.source} onChange={(e) => onUpdateEntry(entry.id, "source", e.target.value)} placeholder="e.g., Walmart" className="h-8 mt-1" />
+LIMIT L113: <Input type="number" step="0.01" value={entry.ldssMonth ?? ""} onChange={(e) => onUpdateEntry(entry.id, "ldssMonth", e.target.value ? parseFloat(e.target.value) : null)} className="h-8 mt-1 font-mono 
+LIMIT L117: <Input type="number" step="0.01" value={entry.sampleMonth ?? ""} onChange={(e) => onUpdateEntry(entry.id, "sampleMonth", e.target.value ? parseFloat(e.target.value) : null)} className="h-8 mt-1 font-m
+
+FILE client/src/components/qc/modern/steps/StepNonFinancial.tsx [source, 122 lines]
+L23: interface StepNonFinancialProps {
+L28: export function StepNonFinancial({ elements, onUpdate }: StepNonFinancialProps) {
+LIMIT L83: <SelectValue placeholder="Select..." />
+LIMIT L96: <SelectValue placeholder="Select..." />
+LIMIT L108: <Textarea value={el.notes} onChange={(e) => onUpdate(el.id, "notes", e.target.value)} placeholder="Add notes or findings..." className="h-16 mt-1 text-sm resize-none" />
+
+FILE client/src/components/qc/modern/steps/index.ts [source, 7 lines]
+
+
+FILE client/src/components/qc/modern/types.ts [source, 44 lines]
+L12: export interface QCWizardStep {
+L21: export const QC_REVIEW_STEPS: QCWizardStep[] = [
+L31: export type QCViewMode = "modern" | "classic";
+L33: export function getQCViewMode(): QCViewMode {
+L42: export function setQCViewMode(mode: QCViewMode): void {
+
+FILE client/src/components/qc/types.ts [source, 213 lines]
+L1: export interface QCDataQuestion {
+L10: export interface QCIncomeEntry {
+L24: export interface FPLLimitRow {
+L30: export interface QCArithmeticData {
+L39: export interface QCReviewData {
+L54: export interface NonFinancialElement {
+L63: export type FNS310ErrorType = 'COMP_I' | 'COMP_II' | 'NO_ERROR';
+L64: export type FNS310ErrorClassification = 'agency_error' | 'client_error' | 'no_error';
+L66: export interface FNS310ElementCode {
+L78: export interface FNS310AuditTrail {
+L90: export interface AuditLogEntry {
+L98: export type QCSidebarSection = "case-review" | "non-financial" | "qc-forms" | "calc-sheet" | "comparison" | "520-arithmetic" | "allotment" | "fpl-limits" | "self-employment";
+L99: export type CalcSheetSubsection = "data-questions" | "gross-income" | "expenses" | "calc-generate";
+L100: export type HeaderTab = "Review" | "Sampling" | "FNS Transmission" | "Review Documents" | "Review Process Log" | "Selection" | "Interface" | "Reports" | "LDSS Info" | "QC 10";
+L102: export const HEADER_TABS: HeaderTab[] = ["Review", "Sampling", "FNS Transmission", "Review Documents", "Review Process Log", "Selection", "Interface", "Reports", "LDSS Info", "QC 10"];
+L104: export const INITIAL_DATA_QUESTIONS: QCDataQuestion[] = [
+L115: export const GROSS_INCOME_QUESTIONS: QCDataQuestion[] = [
+L123: export const EXPENSE_QUESTIONS: QCDataQuestion[] = [
+L134: export const INITIAL_NON_FINANCIAL_ELEMENTS: NonFinancialElement[] = [
+L147: export const INITIAL_INCOME_ENTRIES: QCIncomeEntry[] = [
+L157: export const SELF_EMPLOYMENT_ENTRIES: QCIncomeEntry[] = [
+L172: export const FPL_LIMITS_FEDERAL_DEFAULTS: FPLLimitRow[] = [
+L189: export async function fetchThriftyFoodPlan(year: number = 2026): Promise<Record<number, number>> {
+L209: export const THRIFTY_FOOD_PLAN_2026: Record<number, number> = THRIFTY_FOOD_PLAN_DEFAULTS;
+L211: export function calculateTotalIncome(entries: QCIncomeEntry[], field: keyof QCIncomeEntry): number {
+
+FILE client/src/components/shared/Redact.tsx [source, 66 lines]
+L5: export type PiiSensitivity = "ssn" | "caseId" | "dob" | "address";
+L7: interface RedactProps {
+L15: function maskValue(value: string, sensitivity: PiiSensitivity): string {
+L42: export function Redact({
+
+FILE client/src/components/snap/HelpTooltip.tsx [source, 45 lines]
+L4: interface HelpTooltipProps {
+L13: export function HelpTooltip({ title, children }: HelpTooltipProps) {
+
+FILE client/src/components/ui/OmnichannelAssistanceButton.tsx [source, 276 lines]
+L29: interface OmnichannelConfig {
+L41: export function OmnichannelAssistanceButton() {
+
+FILE client/src/components/ui/accordion.tsx [source, 56 lines]
+
+
+FILE client/src/components/ui/alert-dialog.tsx [source, 139 lines]
+
+
+FILE client/src/components/ui/alert.tsx [source, 61 lines]
+
+
+FILE client/src/components/ui/avatar.tsx [source, 50 lines]
+
+
+FILE client/src/components/ui/badge.tsx [source, 42 lines]
+L32: export interface BadgeProps
+L36: function Badge({ className, variant, ...props }: BadgeProps) {
+
+FILE client/src/components/ui/breadcrumb.tsx [source, 115 lines]
+
+
+FILE client/src/components/ui/button.tsx [source, 52 lines]
+L32: export interface ButtonProps
+
+FILE client/src/components/ui/calendar.tsx [source, 66 lines]
+L8: export type CalendarProps = React.ComponentProps<typeof DayPicker>
+L10: function Calendar({
+
+FILE client/src/components/ui/card.tsx [source, 78 lines]
+
+
+FILE client/src/components/ui/checkbox.tsx [source, 27 lines]
+
+
+FILE client/src/components/ui/collapsible.tsx [source, 10 lines]
+
+
+FILE client/src/components/ui/contextual-help.tsx [source, 61 lines]
+L12: interface ContextualHelpProps {
+L17: interface HelpData {
+
+FILE client/src/components/ui/dialog.tsx [source, 121 lines]
+
+
+FILE client/src/components/ui/dropdown-menu.tsx [source, 198 lines]
+
+
+FILE client/src/components/ui/empty-state.tsx [source, 68 lines]
+L3: export interface EmptyStateProps {
+L43: export function EmptyState({
+
+FILE client/src/components/ui/form.tsx [source, 180 lines]
+L10: type ControllerProps,
+L11: type FieldPath,
+L12: type FieldValues,
+L20: type FormFieldContextValue<
+L67: type FormItemContextValue = {
+
+FILE client/src/components/ui/hover-card.tsx [source, 29 lines]
+
+
+FILE client/src/components/ui/info-popover.tsx [source, 35 lines]
+L11: interface InfoPopoverProps {
+L17: export function InfoPopover({ content, label = "Help information", className }: InfoPopoverProps) {
+
+FILE client/src/components/ui/input.tsx [source, 21 lines]
+LIMIT L10: "flex h-11 min-h-[44px] w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foregro
+
+FILE client/src/components/ui/label.tsx [source, 23 lines]
+
+
+FILE client/src/components/ui/legal-notice-collapsible.tsx [source, 51 lines]
+L11: interface LegalNoticeCollapsibleProps {
+L18: export function LegalNoticeCollapsible({
+
+FILE client/src/components/ui/loading.tsx [source, 202 lines]
+L4: interface LoadingSpinnerProps {
+L10: export function LoadingSpinner({
+L36: interface PageLoadingProps {
+L40: export function PageLoading({ message = "Loading page..." }: PageLoadingProps) {
+L55: interface SectionLoadingProps {
+L60: export function SectionLoading({
+L79: interface CardSkeletonProps {
+L83: export function CardSkeleton({ className }: CardSkeletonProps) {
+L103: export function TableSkeleton({ rows = 5 }: { rows?: number }) {
+L135: export function StatsSkeleton({ count = 4 }: { count?: number }) {
+L157: export function FormSkeleton() {
+L179: export function ChartSkeleton({ className }: { className?: string }) {
+
+FILE client/src/components/ui/md-alert.tsx [source, 85 lines]
+L4: interface MDAlertProps {
+L11: export function MDAlert({ variant, title, children, className }: MDAlertProps) {
+
+FILE client/src/components/ui/page-context-tag.tsx [source, 41 lines]
+L7: function findEntry(path: string): PageEntry | undefined {
+L11: interface PageContextTagProps {
+L16: export function PageContextTag({ path, className }: PageContextTagProps) {
+
+FILE client/src/components/ui/pagination.tsx [source, 117 lines]
+L37: type PaginationLinkProps = {
+
+FILE client/src/components/ui/popover.tsx [source, 29 lines]
+
+
+FILE client/src/components/ui/progress.tsx [source, 31 lines]
+L4: interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
+
+FILE client/src/components/ui/quick-actions.tsx [source, 123 lines]
+L7: export interface QuickAction {
+L15: interface QuickActionCardsProps {
+L26: export function QuickActionCards({
+L89: interface GuidanceItem {
+L94: interface PageGuidanceProps {
+L100: export function PageGuidance({ title = "How This Works", items, className }: PageGuidanceProps) {
+
+FILE client/src/components/ui/radio-group.tsx [source, 42 lines]
+
+
+FILE client/src/components/ui/resizable.tsx [source, 49 lines]
+
+
+FILE client/src/components/ui/scroll-area.tsx [source, 21 lines]
+L4: interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
+
+FILE client/src/components/ui/select.tsx [source, 91 lines]
+LIMIT L18: "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 f
+
+FILE client/src/components/ui/separator.tsx [source, 28 lines]
+
+
+FILE client/src/components/ui/sheet.tsx [source, 140 lines]
+L52: interface SheetContentProps
+
+FILE client/src/components/ui/sidebar.tsx [source, 771 lines]
+L33: type SidebarContextProps = {
+L45: function useSidebar() {
+
+FILE client/src/components/ui/skeleton.tsx [source, 15 lines]
+L3: function Skeleton({
+
+FILE client/src/components/ui/slider.tsx [source, 26 lines]
+
+
+FILE client/src/components/ui/status-badge.tsx [source, 81 lines]
+L4: export type StatusType = "significant" | "accepted" | "pending" | "rejected" | "approved" | "needs_more_info";
+L6: interface StatusBadgeProps {
+L14: label: "Significant",
+L19: label: "Accepted",
+L24: label: "Approved",
+L29: label: "Pending",
+L34: label: "Rejected",
+L39: label: "Needs More Info",
+L45: export function StatusBadge({ status, className, showIcon = false }: StatusBadgeProps) {
+L64: export function DocumentStatusBadge({
+
+FILE client/src/components/ui/switch.tsx [source, 26 lines]
+
+
+FILE client/src/components/ui/table.tsx [source, 117 lines]
+
+
+FILE client/src/components/ui/tabs.tsx [source, 53 lines]
+
+
+FILE client/src/components/ui/textarea.tsx [source, 21 lines]
+LIMIT L11: "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focu
+
+FILE client/src/components/ui/toast.tsx [source, 125 lines]
+L112: type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>;
+L113: type ToastActionElement = React.ReactElement<typeof ToastAction>;
+L116: type ToastProps,
+L117: type ToastActionElement,
+
+FILE client/src/components/ui/toaster.tsx [source, 33 lines]
+L11: export function Toaster() {
+
+FILE client/src/components/ui/toggle.tsx [source, 43 lines]
+
+
+FILE client/src/components/ui/tooltip.tsx [source, 30 lines]
+
+
+FILE client/src/components/ui/verification-stamp.tsx [source, 82 lines]
+L4: interface VerificationStampProps {
+L9: export function VerificationStamp({ status, className }: VerificationStampProps) {
+L20: label: "APPROVED",
+L28: label: "VERIFIED",
+L36: label: "REJECTED",
+L44: label: "PENDING",
+L55: label: "UNKNOWN",
+
+FILE client/src/components/wizard/WizardContextRibbon.tsx [source, 55 lines]
+L5: interface WizardContextRibbonProps {
+L15: export function WizardContextRibbon({
+
+FILE client/src/components/wizard/WizardNavigationFooter.tsx [source, 86 lines]
+L5: interface WizardNavigationFooterProps {
+L23: export function WizardNavigationFooter({
+
+FILE client/src/components/wizard/WizardStepLayout.tsx [source, 100 lines]
+L5: interface WizardStepLayoutProps {
+L16: export function WizardStepLayout({
+L69: interface WizardStepCardProps {
+L77: export function WizardStepCard({
+
+FILE client/src/components/wizard/WizardStepProgressBar.tsx [source, 78 lines]
+L6: interface WizardStepProgressBarProps {
+L15: export function WizardStepProgressBar({
+
+FILE client/src/components/wizard/index.ts [source, 5 lines]
+
+
+FILE client/src/components/wizard/types.ts [source, 25 lines]
+L3: export interface WizardStep {
+L13: export interface WizardContextField {
+L19: export interface WizardConfig {
+
+FILE client/src/config/pageRegistry.ts [source, 25 lines]
+L9: export interface PageGuidanceItem {
+L15: export interface PageEntry {
+L23: export const PAGE_REGISTRY: PageEntry[] = [];
+
+FILE client/src/contexts/LanguageContext.tsx [source, 34 lines]
+L3: export type LanguageCode = "en" | "es";
+L5: export interface LanguageContextValue {
+L18: export function LanguageProvider({ children }: { children: ReactNode }) {
+L32: export function useLanguage(): LanguageContextValue {
+
+FILE client/src/contexts/TenantContext.tsx [source, 61 lines]
+L3: export interface StateConfig {
+L13: export interface Tenant {
+L20: export interface TenantContextValue {
+L45: export function TenantProvider({ children }: { children: ReactNode }) {
+L59: export function useTenant(): TenantContextValue {
+
+FILE client/src/hooks/use-auth.ts [source, 39 lines]
+L8: export interface SidecarUser {
+L29: export function useAuth(): {
+
+FILE client/src/hooks/use-toast.ts [source, 89 lines]
+L13: type ToasterToast = ToastProps & {
+L21: function genId(): string {
+L26: interface State {
+L33: function setState(updater: (s: State) => State) {
+L38: function dismissToast(id: string) {
+L48: type Toast = Omit<ToasterToast, "id">;
+L50: export function toast(props: Toast) {
+L73: export function useToast() {
+
+FILE client/src/hooks/useJurisdiction.ts [source, 53 lines]
+L13: export interface JurisdictionDescriptor {
+L23: export interface JurisdictionContext {
+L51: export function useJurisdiction(): JurisdictionContext {
+
+FILE client/src/hooks/useTenant.ts [source, 2 lines]
+
+
+FILE client/src/index.css [source, 64 lines]
+
+
+FILE client/src/lib/exportUtils.ts [source, 47 lines]
+L6: function triggerDownload(blob: Blob, filename: string) {
+L17: export function exportToJSON(data: unknown, filename = "export.json"): void {
+L22: export function exportToCSV(rows: Array<Record<string, unknown>>, filename = "export.csv"): void {
+L45: export function exportToText(text: string, filename = "export.txt"): void {
+
+FILE client/src/lib/formatCurrency.ts [source, 229 lines]
+L40: export function formatCents(cents: number): string {
+L48: export function centsToNumber(cents: number): number {
+L63: export function parseDollarsToCents(dollarInput: string | number): number {
+L79: export function toPercent(decimal: number): number {
+L90: export function toPercentStr(decimal: number): string {
+L103: export function formatPct1dp(pct: number): string {
+L115: export function toPercentStr1dp(decimal: number): string {
+L132: export function annualCentsFromMonthlyDollars(monthlyDollars: string | number): number {
+L143: export function formatRatioDisplay(
+L159: export function formatOcrDollarValue(
+L180: export interface SnapDisplayMathInput {
+L185: export interface SnapDisplayMathResult {
+L207: export function computeSnapDisplayMath(
+
+FILE client/src/lib/queryClient.ts [source, 151 lines]
+L6: export function getCsrfToken(): string | undefined {
+L23: export function registerHeaderProvider(
+L33: export function removeHeaderProvider(name: string): void {
+L41: export function registerTenantHeaderProvider(
+L48: export function getTenantHeaders(): Record<string, string> {
+L56: async function throwIfResNotOk(res: Response) {
+L63: export async function apiRequest(
+L92: export async function apiUpload(
+L115: type UnauthorizedBehavior = "returnNull" | "throw";
+L117: export const getQueryFn: <T>(options: {
+L138: export const queryClient = new QueryClient({
+
+FILE client/src/lib/utils.ts [source, 6 lines]
+L4: export function cn(...inputs: ClassValue[]) {
+
+FILE client/src/main.tsx [source, 30 lines]
+
+
+FILE client/src/pages/admin/PerDashboard.tsx [source, 1128 lines]
+L97: function ChurnRiskRow({ caseId, riskLevel }: { caseId: string | number; riskLevel?: string }) {
+L128: export default function PerDashboard() {
+
+FILE client/src/pages/supervisor/SupervisorCockpit.tsx [source, 948 lines]
+L55: interface ErrorPattern {
+L68: interface FlaggedCase {
+L87: interface TrainingIntervention {
+L100: export default function SupervisorCockpit() {
+L140: title: "Case Assigned",
+L141: description: "Case has been successfully assigned to caseworker with coaching notes.",
+L149: title: "Assignment Failed",
+L150: description: "Failed to assign case. Please try again.",
+L255: title: "Data Refreshed",
+L256: description: "All metrics have been updated.",
+L269: title: "Report Exported",
+L270: description: "QC supervisor report downloaded as JSON.",
+L278: title: "Missing Information",
+L279: description: "Please select a caseworker to assign the case.",
+LIMIT L196: // State average (synthetic — pending integration with FNS national benchmarks)
+LIMIT L608: <SelectValue placeholder="Select error category" />
+LIMIT L707: <SelectValue placeholder="Risk Level" />
+LIMIT L718: <SelectValue placeholder="Status" />
+
+FILE client/src/version.ts [source, 15 lines]
+L7: export const APP_VERSION = "qc-sidecar-0.2.0";
+L9: export function registerVerifiedPage(_pageId: string, _verifiedAt?: string): void {
+L13: export function getAppVersion(): string {
+
+FILE client/tsconfig.json [config, ? lines]

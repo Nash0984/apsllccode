@@ -1,0 +1,3 @@
+FILE playwright.config.ts [source, 137 lines]
+L16: function resolveChromiumPath(): string | undefined {
+LIMIT L126: * with automaticPresenceSimulation so no real user gesture is needed.

@@ -1,0 +1,19 @@
+FILE LICENSES/Apache-2.0.txt [documentation, 73 lines]
+L1: Apache License
+L2: Version 2.0, January 2004
+L3: http://www.apache.org/licenses/
+
+FILE LICENSES/ISC.txt [documentation, 7 lines]
+L1: ISC License
+L3: Copyright <year> <owner> 
+L5: Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in al
+
+FILE LICENSES/LicenseRef-Proprietary.txt [documentation, 6 lines]
+L1: Copyright (c) 2026 Applied Policy Systems LLC. All rights reserved.
+L3: This software and its documentation are proprietary and confidential.
+L4: No license is granted to copy, modify, distribute, host, or use it,
+
+FILE LICENSES/MIT.txt [documentation, 9 lines]
+L1: MIT License
+L3: Copyright (c) <year> <copyright holders>
+L5: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, includin

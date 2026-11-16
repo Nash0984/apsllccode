@@ -1,0 +1,492 @@
+FILE src/ai/providerRegistry.js [source, 78 lines]
+L1: export const AI_TASKS = Object.freeze({
+L13: function invalid(message) {
+L24: export function createAiProviderRegistry(adapters = []) {
+
+FILE src/ai/providerSettings.js [source, 323 lines]
+L14: function invalid(message) {
+L18: function exactKeys(value, expected, label) {
+L24: function normalizeClientReference(value) {
+L33: function normalizeOverrideReference(value) {
+L42: function normalizeStoredOverrides(value, profiles) {
+L75: function normalizeStoredPolicy(value) {
+L115: function defaultPolicy() {
+L119: function normalizeRequest(input, providerRegistry) {
+L210: export function resolveAiProviderRoute(policy, taskId, clientReference = null) {
+L229: export function createAiProviderSettings({ db, agencyId, providerRegistry, clock = () => new Date() }) {
+L232: function read() {
+L284: function update(input, user) {
+LIMIT L44: throw new AppError(503, 'ai_provider_settings_unavailable', 'Client routing overrides are invalid. Sign-in and other agency functions are unaffected.');
+LIMIT L54: throw new AppError(503, 'ai_provider_settings_unavailable', 'Client routing overrides are invalid. Sign-in and other agency functions are unaffected.');
+LIMIT L57: throw new AppError(503, 'ai_provider_settings_unavailable', 'Client routing overrides are invalid. Sign-in and other agency functions are unaffected.');
+LIMIT L64: throw new AppError(503, 'ai_provider_settings_unavailable', 'Client routing overrides are invalid. Sign-in and other agency functions are unaffected.');
+
+FILE src/applications/applicationService.js [source, 125 lines]
+L9: function cleanFileName(name) {
+L19: export function createApplicationService({ db, employerRecords, documentStore, clock = () => new Date() }) {
+L22: function loadApplication(number) {
+L29: function getApplication(number) {
+L34: function requireAwaiting(row) {
+L40: function lookupEmployerRecord(number) {
+L47: function saveDocument(number, buffer, originalName) {
+L75: function listDocuments(number) {
+L83: function submitIncome(number, body) {
+
+FILE src/audit/auditLog.js [source, 37 lines]
+L7: function hashRow(previousHash, at, actor, event, caseId, detailsJson) {
+L13: export function appendAudit(db, { actor, event, caseId = null, details = {}, at = new Date().toISOString() }) {
+L24: export function verifyAuditLog(db) {
+
+FILE src/audit/staffAccessHistory.js [source, 50 lines]
+L16: export function readStaffAccessHistory(db, before = null) {
+LIMIT L30: ? usernameForId(details.userId) ?? 'Unavailable account'
+LIMIT L31: : typeof details.username === 'string' && USERNAME.test(details.username) ? details.username : 'Unavailable account';
+LIMIT L34: actor = usernameForId(Number(row.actor.slice(6))) ?? 'Unavailable staff account';
+LIMIT L36: actor = targetAccount === 'Unavailable account' ? 'Account holder' : targetAccount;
+
+FILE src/auth/applicantAuth.js [source, 126 lines]
+L9: export const APPLICANT_CODE_LIFETIME_MS = 24 * 60 * 60 * 1000;
+L10: export const APPLICANT_IDLE_TIMEOUT_MS = 15 * 60 * 1000;
+L11: export const APPLICANT_ABSOLUTE_TIMEOUT_MS = 60 * 60 * 1000;
+L12: export const APPLICANT_LOCK_MS = 15 * 60 * 1000;
+L13: export const APPLICANT_MAX_FAILURES = 5;
+L19: export function createApplicantAuth({ db, clock = () => new Date() }) {
+L22: function loadCase(caseId) {
+L29: function invalidate(caseId, at, { clearFailures = true } = {}) {
+L36: function issueCodeWithinTransaction(caseId, actor, { lifetimeMs = APPLICANT_CODE_LIFETIME_MS, preserveFailures = true } = {}) {
+L51: function issueCode(caseId, actor, settings) {
+L55: function revoke(caseId, actor) {
+L65: function signIn(applicationNumber, code) {
+L103: function applicationForToken(token) {
+L117: function signOut(token) {
+
+FILE src/auth/personAuth.js [source, 100 lines]
+L9: export const CODE_LIFETIME_MS = 24 * 60 * 60 * 1000;
+L10: export const PERSON_IDLE_TIMEOUT_MS = 15 * 60 * 1000;
+L11: export const PERSON_ABSOLUTE_TIMEOUT_MS = 60 * 60 * 1000;
+L12: export const PERSON_MAXIMUM_FAILED_ATTEMPTS = 5;
+L13: export const PERSON_LOCK_MS = 15 * 60 * 1000;
+L23: export function generateAccessCode() {
+L28: export const normalizeCode = (text) => String(text ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24);
+L30: export function createPersonAuth({ db, clock = () => new Date() }) {
+L34: function issueCode(personId, actor) {
+L47: function signIn(personId, code) {
+L80: function personForToken(token) {
+L93: function signOut(token, person) {
+
+FILE src/auth/staffAuth.js [source, 399 lines]
+L9: export const ROLES = ['caseworker', 'admin'];
+L10: export const MINIMUM_PASSWORD_LENGTH = 12;
+L11: export const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+L12: export const ABSOLUTE_TIMEOUT_MS = 8 * 60 * 60 * 1000;
+L13: export const MAXIMUM_FAILED_ATTEMPTS = 5;
+L14: export const LOCK_MS = 15 * 60 * 1000;
+L24: function protectPlatformAccount(row) {
+L28: export function hashPassword(password) {
+L34: export function checkPassword(password, stored) {
+L43: export function generatePassword() {
+L48: function checkNewPassword(password, username) {
+L56: export function createStaffAuth({ db, clock = () => new Date() }) {
+L63: function insertUser({ username, displayName, role, password }, actor) {
+L81: function createUser(input, actor) {
+L86: function requireUnclaimedOwner() {
+L91: function issueOwnerSetup(actor) {
+L102: function recordOwner(userId, actor) {
+L109: function assignOwner(username, actor) {
+L120: function completeOwnerSetup(input) {
+L138: function checkClerkId(id) {
+L142: function userForClerkId(id) {
+L148: function completeClerkOwnerSetup(input, clerkId) {
+L168: function clerkLinkTarget(username) {
+L176: function insertClerkLink(username, actor, invitedEmail) {
+L188: function issueClerkLink(username, actor, invitedEmail) {
+L192: function assertClerkLinkTarget(username) {
+L196: function cancelClerkLink(username, code, actor) {
+L210: function createClerkGrant(input, actor) {
+L217: function linkClerkAccount(input, clerkId, verifiedEmail) {
+L250: function listUsers() {
+L263: function updateUser(username, input, actor) {
+L298: function setDisabled(username, disabled, actor) {
+L318: function resetPassword(username, actor) {
+L332: function signIn(username, password) {
+L361: function userForToken(token) {
+
+FILE src/calculation/calculateSnapBenefit.js [source, 287 lines]
+L21: export function validateFacts(facts) {
+L33: export function valueForSize(table, size) {
+L37: export function standardDeductionForSize(rules, size) {
+L42: function grossIncomeStep(context, grossIncome) {
+L50: title: 'Gross income test',
+L66: title: 'Is gross income at or under the limit?',
+L75: function earnedAndStandardSteps(context) {
+L84: title: 'Earned income deduction',
+L92: title: 'Standard deduction',
+L102: function medicalAndCareSteps(context) {
+L111: title: 'Medical expenses deduction',
+L122: title: 'Dependent care deduction',
+L132: function shelterStep(context, incomeBeforeShelter) {
+L144: title: 'Excess shelter deduction',
+L156: function netIncomeStep(context, grossIncome, netIncome) {
+L177: function householdShareStep(context, netIncome) {
+L184: title: 'Share the household pays',
+L194: function benefitFromAllotment(context, allotment) {
+L222: export function calculateSnapBenefit(facts, rules) {
+L268: title: 'Monthly benefit',
+
+FILE src/calculation/snapRules.js [source, 82 lines]
+L19: function checkEffectiveDates(ruleSet) {
+L27: function checkSizeTable(name, table, sizes) {
+L35: function checkTables(ruleSet) {
+L47: export function validateRuleSet(ruleSet) {
+L65: export function loadRuleSets(directory) {
+L77: export function findRuleSet(ruleSets, program, date) {
+
+FILE src/cases/caseService.js [source, 368 lines]
+L7: export function addDays(date, days) {
+L13: function wholeNumber(value, name, low, high) {
+L20: function yesOrNo(value, name) {
+L25: function reasonText(value, name) {
+L35: export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
+L38: function loadCase(id) {
+L44: function loadIncome(caseId) {
+L48: function factsFor(caseRow, income) {
+L62: function calculationFor(caseRow, income) {
+L74: function listCases() {
+L88: function getCase(id) {
+L159: function updateHousehold(id, body, actor) {
+L206: function confirmIncome(id, body, actor) {
+L238: function decide(id, body, actor) {
+L316: function escalate(id, body, actor) {
+L337: function releaseEscalation(id, actor) {
+L352: function reopen(id, body, actor) {
+
+FILE src/database/openDatabase.js [source, 326 lines]
+L265: function addReviewColumns(db) {
+L277: function addConsentExpiry(db) {
+L289: export function openDatabase(path) {
+L316: export function withTransaction(db, work) {
+LIMIT L205: -- Synthetic-only messaging configuration and operation metadata. No message bodies or codes.
+
+FILE src/documents/documentStore.js [source, 35 lines]
+L5: export const MAXIMUM_DOCUMENT_BYTES = 10 * 1024 * 1024;
+L8: export function detectDocumentType(buffer) {
+L21: export function createDocumentStore(directory) {
+
+FILE src/errors.js [source, 10 lines]
+L2: export class AppError extends Error {
+
+FILE src/iee/adapterRegistry.js [source, 138 lines]
+L10: function adapterError(code, message) {
+L16: function requestFields(value) {
+L23: function validateAdapter(adapter) {
+L37: function validateExternalCaseId(value) {
+L44: function validateReadResponse(response, program, requestedCaseId) {
+L58: function validateSubmitResponse(response, program, requestedCaseId) {
+L76: export function createIeeAdapterRegistry({ profiles, adapters, ruleSetIdsByProgram }) {
+L94: function resolve(agencyId, program) {
+L109: async function readCase(input) {
+L116: async function submitIncomeVerification(input) {
+LIMIT L31: if (!['synthetic', 'live'].includes(adapter.environment)) throw adapterError('invalid_iee_adapter', 'An IEE adapter needs an environment.');
+LIMIT L104: throw adapterError('iee_adapter_mismatch', `The configured ${program} adapter is unavailable or has the wrong scope.`);
+
+FILE src/iee/agencyProfile.js [source, 159 lines]
+L1: export const IEE_PROGRAMS = Object.freeze(['SNAP', 'MEDICAID']);
+L15: function contrastOnWhite(hex) {
+L23: function invalid(message) {
+L29: function exactKeys(value, allowed, label) {
+L36: function validateProgramConfig(program, config) {
+L55: export function createAgencyProfile(value) {
+L102: export function listAgencyProfiles(profiles) {
+L119: export function validateAgencyRuleSetBindings(profiles, ruleSetIdsByProgram) {
+LIMIT L66: if (!['synthetic', 'live'].includes(value.environment)) throw invalid('environment must be synthetic or live.');
+LIMIT L68: throw invalid('stateCode must be a supported US state code or null for a synthetic profile.');
+
+FILE src/iee/agencyRuntime.js [source, 95 lines]
+L8: function invalid(message) {
+L14: function normalizeHostname(value) {
+L24: export function createAgencyRuntime({ profiles, runtime }) {
+L82: export function createLegacyAgencyProfile(displayName) {
+LIMIT L23: /** Bind synthetic agency profiles to exact hostnames and agency-specific contact settings. */
+LIMIT L47: if (profile.environment !== 'synthetic') {
+LIMIT L84: agencyId: 'synthetic-demo',
+LIMIT L85: displayName: typeof displayName === 'string' && displayName.trim() ? displayName : 'Synthetic Benefits Agency',
+
+FILE src/iee/syntheticSnapAdapter.js [source, 68 lines]
+L5: function reject(code, message) {
+L15: export function createSyntheticSnapAdapter() {
+LIMIT L15: export function createSyntheticSnapAdapter() {
+LIMIT L17: ['synthetic-demo:synthetic-case-001', 'open'],
+LIMIT L18: ['synthetic-demo:synthetic-case-002', 'open'],
+LIMIT L19: ['synthetic-demo:synthetic-case-003', 'closed'],
+
+FILE src/income/employerRecordSource.js [source, 13 lines]
+L4: export function createEmployerRecordSource(recordsByApplicationNumber) {
+
+FILE src/mcp/server.js [source, 113 lines]
+L8: export const PROTOCOL_VERSION = '2025-06-18';
+L9: export const MAX_LINE_BYTES = 64 * 1024;
+L19: export function loadRules() {
+L26: export function createHandler({ clock = () => new Date(), rules = loadRules() } = {}) {
+L29: function handleRequest(id, method, params) {
+L50: function handleMessage(message) {
+L69: function handleLine(line) {
+L86: export function createLineSplitter({ onLine, onTooLong, maxBytes = MAX_LINE_BYTES }) {
+L113: export const tooLongResponse = () => JSON.stringify(failure(null, -32600, `Message is over the ${MAX_LINE_BYTES} byte limit.`));
+
+FILE src/mcp/start.js [source, 17 lines]
+
+
+FILE src/mcp/tools.js [source, 390 lines]
+L11: class InputError extends Error {}
+L15: function checkKeys(args, allowed) {
+L21: function asObject(args) {
+L30: function whole(args, name, low, high, fallback) {
+L40: function flag(args, name, fallback) {
+L47: function isRealDate(text) {
+L53: function dateInput(args, clock) {
+L65: function ruleSetFor(context, date) {
+L71: function snapLimits(rawArgs, context) {
+L102: function snapBenefit(rawArgs, context) {
+L128: function citedEntry(entry) {
+L135: function abawdRules(rawArgs, context) {
+L203: function listRuleSets(rawArgs, context) {
+L214: function monthEntry(raw, rules, index) {
+L238: function abawdStatus(rawArgs, context) {
+L298: export const TOOLS = [
+L301: title: 'SNAP income limits and allotment',
+L302: description: 'Gross and net monthly income limits, maximum allotment and standard deduction for a household size on a date, with regulation citations. Says "I cannot confirm that" when no rule set covers the date.',
+L309: title: 'SNAP benefit calculation',
+L310: description: 'Monthly SNAP benefit for household facts, with every calculation step, its rule and its regulation citation. Omitted money facts default to 0 and omitted flags to false; the defaults used are listed in the answer.',
+L333: title: 'ABAWD time-limit rules',
+L334: description: 'Time-limit rules for able-bodied adults without dependents after Pub. L. 119-21, with each entry citation and its verified flag. Figures with no citation in the rule file are refused.',
+L341: title: 'ABAWD month-by-month status',
+L342: description: 'For each month the caller lists (hours worked and exemption codes), says whether the person met the 80 hour rule, was exempt, was short, or was outside the age band, with the rule behind each result and its verified 
+L371: title: 'Rule sets',
+L372: description: 'Ids, effective dates and sources of every rule set the server reads.',
+L379: export function callTool(name, args, context) {
+L390: export const toolList = () => TOOLS.map((tool) => Object.fromEntries(Object.entries(tool).filter(([key]) => key !== 'run')));
+
+FILE src/messaging/codeDelivery.js [source, 285 lines]
+L30: function exactFields(value, fields) {
+L36: function safeDestination(channel, value) {
+L48: export function createCodeDelivery({ db, applicantAuth, agencyId, displayName, clock = () => new Date(), provider = createSyntheticProvider() }) {
+L59: function caseExists(caseId) {
+L64: function permitted(user, settings = policy()) {
+L69: function expireContacts() {
+L81: function destination(caseId, id) {
+L88: function publicContact(row) {
+L92: function publicDelivery(row) {
+L103: function view(caseId, user) {
+L115: function updatePolicy(input, user) {
+L140: function addDestination(caseId, input, user) {
+L163: function verifyDestination(caseId, id, input, user) {
+L181: function withdrawDestination(caseId, id, input, user) {
+L194: function checkLimits(caseId, contact, user, settings) {
+L207: async function send(caseId, input, user) {
+LIMIT L5: import { createSyntheticProvider } from './syntheticProvider.js';
+LIMIT L14: senderLabel: 'Synthetic agency',
+LIMIT L23: consentVersion: 'synthetic-v1',
+LIMIT L37: if (typeof value !== 'string') fail(400, 'synthetic_destination_required', 'Use a supported synthetic destination.');
+
+FILE src/messaging/resendStaffInvite.js [source, 100 lines]
+L6: export function normalizeStaffInviteEmail(value) {
+L17: function validSender(value) {
+L27: export function staffAccessUrlForRequest(request, trustedHostnames, allowLocalForTests = false) {
+L47: export function createResendStaffInviteSender({
+LIMIT L35: throw new AppError(503, 'staff_invites_unavailable', 'This agency host cannot be used for a staff invitation.');
+LIMIT L39: throw new AppError(503, 'staff_invites_unavailable', 'Staff invitations require the agency’s configured public host.');
+LIMIT L55: throw new AppError(503, 'staff_invites_unavailable', 'Staff invitations are unavailable until the Resend key and verified sender address are configured.');
+
+FILE src/messaging/syntheticProvider.js [source, 11 lines]
+L3: export function createSyntheticProvider() {
+LIMIT L3: export function createSyntheticProvider() {
+LIMIT L8: return { status: 'simulated_delivered', reason: 'simulation_complete', reference: `synthetic-${operationId}` };
+
+FILE src/partners/abawdRules.js [source, 42 lines]
+L2: export function validateAbawdRules(rules) {
+L38: export function checkAbawdRules(rules, label = 'ABAWD rule file') {
+
+FILE src/partners/canonicalJson.js [source, 14 lines]
+L5: export function canonicalJson(value) {
+
+FILE src/partners/partnerService.js [source, 482 lines]
+L20: function requireId(value, label) {
+L25: function monthBounds(month) {
+L31: function monthsBetween(from, to) {
+L47: function isValidDate(text) {
+L53: export const DEFAULT_PARTNER_LIMITS = { attemptsPerMinute: 600, refusalsLoggedPerMinute: 20 };
+L55: export function createPartnerService({ db, rules, clock = () => new Date(), limits = {} }) {
+L67: function registerPartner({ id, name, partnerType, publicKeyPem }, actor) {
+L95: function setPartnerStatus(id, status, actor) {
+L112: function consentEnd(expiresOn) {
+L123: function grantConsent({ personId, partnerId, expiresOn }, actor, via = 'staff') {
+L143: function revokeConsent({ personId, partnerId }, actor, via = 'staff') {
+L156: function checkRecordShape(record) {
+L171: function checkHours(hours) {
+L181: function checkExemption(exemption) {
+L192: function checkSignature(partner, record, signature) {
+L203: function rejectAndLog(error, record) {
+L221: function submitRecord({ record, signature }) {
+L295: function monthlyStatus(personId, from, to) {
+L344: function describeRow(row) {
+L368: function listRecords(status = 'pending') {
+L380: function reviewRecord(partnerId, recordId, { decision, note } = {}, actor) {
+L412: function consentsFor(personId) {
+L429: function listApprovedPartners() {
+L434: function listConsents(status = 'ending_soon') {
+L455: function personLedger(personId) {
+
+FILE src/platform/platformOwner.js [source, 164 lines]
+L8: export const PLATFORM_ACCESS_MS = 15 * 60 * 1000;
+L9: export const PLATFORM_REASONS = Object.freeze([
+L19: function exact(input, keys) {
+L26: export function openPlatformDatabase(path) {
+L44: export function createPlatformOwner({ db, clock = () => new Date() }) {
+L49: function requireOwner(clerkId) {
+L55: function issueSetup() {
+L65: function claim(input, clerkId) {
+L82: function accessFor(clerkId, token, hostname) {
+L90: function pairedAudit(tenantDb, ownerId, event, details) {
+L98: function member(tenantDb, ownerId) {
+L109: function begin(input, clerkId, hostname, agencies) {
+L132: function end(clerkId, token, hostname, agencies) {
+L146: function recordRequest(access, tenantDb, details) {
+L153: function history(clerkId) {
+LIMIT L92: fail(503, 'platform_audit_unavailable', 'Audited access is unavailable because an audit trail needs attention.');
+
+FILE src/platform/platformRecovery.js [source, 387 lines]
+L26: function assertRegular(path, label, privateFile = false) {
+L31: function keyFingerprint(key) {
+L34: function assertPassphrase(value) {
+L40: function privateKey(path, passphrase) {
+L45: function safeProfile(profilePath) {
+L62: function writePrivateExclusive(path, data) {
+L66: function readOwnerFingerprint(db) {
+L71: function checkDatabase(path) {
+L81: function resolveStore(dataDirectory) {
+L85: function writeEnvelope(backupPath, metadata, ciphertext, signature, key) {
+L105: export function generatePlatformRecoveryKeys(directory, passphrase) {
+L141: export function createPlatformRecoveryProfile({ dataDirectory, profilePath, environment, identityRealm, keyDirectory }) {
+L173: export function createPlatformBackup({ dataDirectory, profilePath, keyDirectory, backupPath, passphrase }) {
+L233: function decodeBase64(value, label, expectedBytes) {
+L242: function decodeBackup(backupPath, profile, keyDirectory, passphrase) {
+L294: function validateRestoredSnapshot(snapshotPath, expectedOwnerFingerprint, environment) {
+L314: function assertReplaceable(path) {
+L320: export function restorePlatformBackup({
+
+FILE src/programs/programDirectory.js [source, 481 lines]
+L465: export const PROGRAM_DIRECTORY_METADATA = Object.freeze({
+L466: title: 'Philadelphia-area benefits and assistance',
+L475: export function listProgramDirectory() {
+LIMIT L12: summary: 'Helps eligible households buy food. This Replit app has a synthetic SNAP income-review workflow; it does not submit a complete SNAP application.',
+LIMIT L13: workflowStatus: 'synthetic-review',
+LIMIT L14: statusLabel: 'Synthetic review only',
+LIMIT L472: 'This directory is informational. It does not determine eligibility or submit applications. Official agencies and partners control their rules, decisions, and submission channels. Use synthetic data o
+
+FILE src/programs/syntheticSubmissionSimulator.js [source, 40 lines]
+L4: export const SYNTHETIC_ROUTE_FIXTURE_ID = 'synthetic-route-test-v1';
+L9: export function createSyntheticSubmissionSimulator({ clock = () => new Date(), createReceiptId = () => `SIM-${randomUUID()}` } = {}) {
+LIMIT L4: export const SYNTHETIC_ROUTE_FIXTURE_ID = 'synthetic-route-test-v1';
+LIMIT L9: export function createSyntheticSubmissionSimulator({ clock = () => new Date(), createReceiptId = () => `SIM-${randomUUID()}` } = {}) {
+LIMIT L15: || input.fixtureId !== SYNTHETIC_ROUTE_FIXTURE_ID) {
+LIMIT L16: throw new AppError(400, 'invalid_simulation_request', 'Choose a supported program and the synthetic route-test fixture.');
+
+FILE src/seed/seedSampleCases.js [source, 63 lines]
+L6: export function seedSampleCases(db, sampleCases, { processingDays = 30, clock = () => new Date() } = {}) {
+
+FILE src/server/agencyRouter.js [source, 93 lines]
+L13: export function normalizeHostHeader(header) {
+L25: function sendJson(response, status, body, requestId) {
+L40: export function createAgencyRouter({ tenants, aliases = {}, healthCheck }) {
+LIMIT L73: message: 'This agency site is not configured.',
+LIMIT L85: sendJson(response, 503, { status: 'unavailable', requestId }, requestId);
+
+FILE src/server/clerkGateway.js [source, 66 lines]
+L12: export function createClerkGateway({ router, tenants, publicDirectory, preview }) {
+L17: app.use((req, res, next) => {
+L27: app.use(CLERK_PROXY_PATH, clerkProxyMiddleware());
+L28: app.use(cors({ credentials: true, origin: false }));
+L29: app.use(
+L37: app.use((req, res, next) => {
+L58: app.use((req, res) => router.emit('request', req, res));
+L59: app.use((error, _req, res, _next) => {
+LIMIT L62: if (!res.headersSent) res.status(503).json({ error: 'authentication_unavailable', message: 'Authentication is temporarily unavailable. Please try again.', requestId });
+
+FILE src/server/clerkProxyMiddleware.js [source, 65 lines]
+L5: export const CLERK_PROXY_PATH = '/api/__clerk';
+L7: export function getClerkProxyHost(req) {
+L13: export function clerkProxyMiddleware() {
+
+FILE src/server/clerkSecurity.js [source, 4 lines]
+L1: export function clerkContentSecurityPolicy(preview = false) {
+
+FILE src/server/createServer.js [source, 881 lines]
+L55: function readCookie(request, name) {
+L66: function sendJson(response, status, body, extraHeaders = {}) {
+L78: function readBody(request, limit) {
+L96: async function readJson(request) {
+L110: function checkRequestOrigin(request, allowedHostnames) {
+L126: function safeFileName(name) {
+L130: export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
+L132: export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimi
+L277: function sessionUser(request) {
+L281: function requirePlatformService() {
+L297: function limitRequest(limiter, request, key = request.socket.remoteAddress ?? 'unknown') {
+L755: function authorize(access, request, match) {
+L785: async function serveStatic(request, response, pathname) {
+LIMIT L25: import { createSyntheticSubmissionSimulator } from '../programs/syntheticSubmissionSimulator.js';
+LIMIT L154: if (profile.environment !== 'synthetic') throw new TypeError('Live agency profiles are not enabled in this development server.');
+LIMIT L273: const syntheticSubmissionSimulator = createSyntheticSubmissionSimulator({ clock });
+LIMIT L282: if (!platformOwner || staffAuthMode !== 'clerk') throw new AppError(503, 'platform_unavailable', 'Platform-owner access is not configured in this environment.');
+
+FILE src/server/rateLimiter.js [source, 24 lines]
+L3: export function createRateLimiter({ limit, windowMs, clock = () => new Date() }) {
+L7: function prune(time) {
+L11: function hit(key) {
+
+FILE src/start.js [source, 165 lines]
+LIMIT L15: import { createSyntheticSnapAdapter } from './iee/syntheticSnapAdapter.js';
+LIMIT L59: adapters: [createSyntheticSnapAdapter()],
+LIMIT L80: if (!partnerRules) throw new Error(`Agency ${agency.agencyId} references an unavailable partner rule set.`);
+LIMIT L131: console.log(`  Agency stores:   ${tenants.length} isolated synthetic SQLite stores under ${dataDirectory}`);
+
+FILE src/support/supportWorkspace.js [source, 257 lines]
+L6: export const SUPPORT_SCHEMA = `
+L44: function fields(input, allowed) {
+L49: function choice(value, values) {
+L54: export function createSupportWorkspace({ db, agencyId, agencyName, clock = () => new Date() }) {
+L58: function permitted(user) {
+L64: function admin(user) {
+L67: function expire() {
+L73: function row(id) {
+L78: function verification(item, user) {
+L82: function summary(item, user) {
+L91: function event(item, user, name, templateId = null, outcome = null) {
+L100: function detail(id, user) {
+L111: function overview(user) {
+L121: function create(input, user) {
+L141: function verify(id, input, user) {
+L157: function message(id, input, user) {
+L181: function update(id, input, user) {
+L232: function updatePolicy(input, user) {
+LIMIT L37: { id: 'hours', label: 'Synthetic request for response hours' },
+LIMIT L38: { id: 'documents', label: 'Synthetic document guidance (no case details)' },
+LIMIT L39: { id: 'callback', label: 'Synthetic request for human callback' },
+LIMIT L40: { id: 'notice', label: 'Synthetic notice placeholder — not a legal notice' },
+
+FILE src/tenancy/agencyRecovery.js [source, 217 lines]
+L22: function assertAgencyId(agencyId) {
+L28: function fileHash(path) {
+L32: function assertRegularFile(path, description) {
+L37: function assertDirectory(path, description) {
+L42: function listUploadFiles(directory) {
+L52: function checkDatabase(path) {
+L68: function copyUploads(source, destination) {
+L73: function verifyBackup(backupDirectory, expectedAgencyId) {
+L109: function rollbackReplacement(targetDirectory, rollbackDirectory, movedNames, installedNames) {
+L125: export function createAgencyBackup({ dataDirectory, agencyId, legacyDataAgencyId, backupDirectory }) {
+L172: export function restoreAgencyBackup({ dataDirectory, agencyId, legacyDataAgencyId, backupDirectory }) {
+
+FILE src/tenancy/agencyStorage.js [source, 12 lines]
+L5: export function agencyDataDirectory(baseDirectory, agencyId, legacyDataAgencyId) {
+LIMIT L10: // Keep the existing development database attached to its original synthetic tenant.

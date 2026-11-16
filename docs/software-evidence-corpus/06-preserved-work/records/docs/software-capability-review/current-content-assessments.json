@@ -1,0 +1,250 @@
+{
+  "repository": "Nash0984/jawnarch",
+  "branch": "main",
+  "files": [
+    {
+      "id": "EXPORT-jawn-iee-001",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-001.json",
+      "sha256": "710dfe6a252d16a86ce62ce2581f89b92d7279059804771205ff23cdabf99a8d",
+      "start_line": 1,
+      "end_line": 3218,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-jawn-iee-002",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-002.json",
+      "sha256": "d1d3b4c3ee65946fd590db25cffbdb044241d34e39f4d1b34db1c05d983922e8",
+      "start_line": 1,
+      "end_line": 3224,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-jawn-iee-003",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-003.json",
+      "sha256": "78ae78e3815a8b1ff98681ff7f2587d186de9fb2d157f7d984d25d0f76117de8",
+      "start_line": 1,
+      "end_line": 3298,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-jawn-iee-004",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-004.json",
+      "sha256": "390ff0aab45c1171d741b9185b69c6b98277520edb3a648a07b2731578dc5738",
+      "start_line": 1,
+      "end_line": 3180,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-jawn-iee-005",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-005.json",
+      "sha256": "c41d402215b7732e147a5d34c5b50df23384196c909647e7aa3ff263b9e9bed3",
+      "start_line": 1,
+      "end_line": 3292,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-jawn-iee-006",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-006.json",
+      "sha256": "753815a335b82e23e926aea2b587a20cbfc6ef576800fb7aa6a65b52174a96e0",
+      "start_line": 1,
+      "end_line": 2681,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 81 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-qc-platform-001",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-001.json",
+      "sha256": "fea80dae6ac3d71d486828a1e37e7d22f53522575ccc85c4bf04398125e9859a",
+      "start_line": 1,
+      "end_line": 6604,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-qc-platform-002",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-002.json",
+      "sha256": "636c2010642bd21f2285a76051be5a68440e078d94a9f9de9b6fc53aa56ad30e",
+      "start_line": 1,
+      "end_line": 5724,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-qc-platform-003",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-003.json",
+      "sha256": "96149a54ebaa33278cb4e5a656146dd51ba0098098afd507425124cf95e5ea43",
+      "start_line": 1,
+      "end_line": 5678,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-qc-platform-004",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-004.json",
+      "sha256": "9e30775119150f2f11252bceb4c61245e58e5a3cc80f3d6d91de7314c5da7909",
+      "start_line": 1,
+      "end_line": 6100,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-qc-platform-005",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-005.json",
+      "sha256": "5c08eeb4dbaeb1b5d2485baae2eaf823de81dff850c028b89d2b7b12df41002f",
+      "start_line": 1,
+      "end_line": 6011,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-qc-platform-006",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-006.json",
+      "sha256": "2e0ddbebbfdd1c933ae925fc00682b43be0075fa227e9d75dc0d4c04aa1b7c5c",
+      "start_line": 1,
+      "end_line": 5526,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-qc-platform-007",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-007.json",
+      "sha256": "5513b8a8fe7e5ae7c0f127d1b1698c952839628c5d49b4e0a257fc5e58e2e486",
+      "start_line": 1,
+      "end_line": 5000,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-qc-platform-008",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-008.json",
+      "sha256": "72cb123c96935117235f0729b21a3221c65982815b5af4fdcc7ee366f461a4f8",
+      "start_line": 1,
+      "end_line": 5121,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-qc-platform-009",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-009.json",
+      "sha256": "ec6a2120597fe617feb6a4842376fb31208140af994b490fb05221578cada6b2",
+      "start_line": 1,
+      "end_line": 5123,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 100 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "EXPORT-qc-platform-010",
+      "path": "outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-010.json",
+      "sha256": "db58d3a896cf723a2339070bf52f2d911085eeba420676196eddf26e7117ffaf",
+      "start_line": 1,
+      "end_line": 3705,
+      "inspection_status": "structured_payload_content_parsed; semantic_assessment_pending",
+      "finding": "All 71 saved records parsed as data, with per-record body type, identity and syntax/shape observations. This is not a completed contextual semantic, legal, runtime, status or reuse assessment."
+    },
+    {
+      "id": "LIVE-REGISTRY",
+      "path": "artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts",
+      "sha256": "456563fc567e4d91f84ae82a1f93976d42d7c2c7c215bce0c06449b0e084c897",
+      "start_line": 1,
+      "end_line": 661,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "Explicit Z3-only IEE source families, required-field/context/date normalization, manual-review empty-logic boundary, ownerApprovedTier payload injection, stable digest construction, and dated/undated/duplicate-ID summary. Not a universal rule inventory."
+    },
+    {
+      "id": "LIVE-CONTRACT",
+      "path": "lib/domain-contracts/source/rulesAsCode.ts",
+      "sha256": "abb17cc4e8f298f7e85d5585837a5fd51509d0d472f62cfa775d391fb39dca39",
+      "start_line": 1,
+      "end_line": 196,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "Shared Zen/Z3 envelopes and draft/evaluation contracts carry provenance, source digests, effective windows, replay evidence and dependencies; draft checks require representation-specific payloads and reject reversed dates, duplicate/self dependencies."
+    },
+    {
+      "id": "LIVE-FORMAL",
+      "path": "artifacts/jawn-iee/source/api/db/authority/formalEligibilityRules.ts",
+      "sha256": "07a5516c4eaa642bc5cca1ce10a6c9534461f4a52fa079d75d7aacc7820d18fc",
+      "start_line": 1,
+      "end_line": 163,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "A separate legacy-source normalization imports federal and jurisdiction rule arrays, retains missing dates/authority as null, and reports duplicate IDs, missing citations, dates and approved authority. It does not persist or publish rules."
+    },
+    {
+      "id": "LIVE-FORMAL-RAC-READER",
+      "path": "artifacts/jawn-iee/source/engine/policy/rules/formalRules.service.ts",
+      "sha256": "be6cb1bfe7893c1eaabd735cb9903b8ca800f62d86d326e12c16fa764c81f48b",
+      "start_line": 1,
+      "end_line": 236,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "The runtime service filters and reads approved, effective formal rules from jawn_iee.rac_rules; it does not import the legacy formal arrays. The separate RAC Z3 reader also loads approved rows from rac_rules. No current row or database content was queried."
+    },
+    {
+      "id": "LIVE-PROGRAM-REFERENCES",
+      "path": "artifacts/jawn-iee/source/api/db/authority/benefitProgramReferences.ts",
+      "sha256": "1059f2a7f0a609aa12c1c4ff542b121c29a95d4cea312e00fa796932bdb9ae99",
+      "start_line": 1,
+      "end_line": 117,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "Maps the imported jurisdiction-program corpus and description map into canonical references without database writes. Missing descriptions, dates, citations and authority remain null, not invented draft decisions. Validation reports duplicate codes and counts missing description, citation, effective-date and approved-authority evidence. Imported corpus contents remain separate pending sources."
+    },
+    {
+      "id": "LIVE-LIHEAP-INDEX",
+      "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-index.ts",
+      "sha256": "91ee25c86a67f7364d3c67256865b41de90f9a00f855b3afdc5f3c8ad5547da6",
+      "start_line": 1,
+      "end_line": 144,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "Generated aggregation module explicitly reexports and concatenates 46 imported LIHEAP/CCDF rule groups, retaining nine separately named variant-2 groups. It contains no new policy-value literals or evaluators. Child modules are not thereby assessed, and similarly named jurisdiction/program groups are not declared duplicates."
+    },
+    {
+      "id": "LIVE-ENERGY-INDEX",
+      "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-index.ts",
+      "sha256": "47e18d86aefe3cefdf852109e5ce3d99068d9b972838e59b9cd2b7f09fa27c25",
+      "start_line": 1,
+      "end_line": 78,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "Generated aggregation module explicitly reexports and concatenates 24 rule groups, including LIHEAP plus SNAP, Medicaid and TANF groups. Its STATE_ENERGY_AXIOMS export is a different source origin from the same-named export imported by the separate formal-eligibility normalizer; value equivalence is not established. Child bodies remain pending."
+    },
+    {
+      "id": "LIVE-ALABAMA-AXIOMS",
+      "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts",
+      "sha256": "c33d66f91804657dbaf5d64fe7363aca8a0075c24d2b615f3d92a5c2bbae860e",
+      "start_line": 1,
+      "end_line": 156,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "Five literal Alabama rule records: three income comparisons, a parameterized resource-cap comparison and a TANF lifetime limit. The resource-cap expression depends on supplied snapApplicableResourceLimitCents rather than encoding the numeric amounts stated in its description. Four records use imported FY2026, while the child Medicaid rule has a 2026-02-01 date and two document-evidence records. Runtime fact units, parameter selection and legal accuracy are not established. Two historical server-path comment references still require resolution."
+    },
+    {
+      "id": "LIVE-SEED-MODEL-PENDING",
+      "path": "artifacts/jawn-iee/source/api/db/authority/sources/seedZ3FormalRules.ts",
+      "sha256": "fe143a9c8c74a826569b8547ee47cd93b3ee1af21e72a28d11989ad3b7f04d03",
+      "start_line": 1,
+      "end_line": 4332,
+      "ledger_status": "model_assisted_full_content_read_analyst_validation_pending",
+      "inspection_status": "entire file supplied for model-assisted analysis with contacts redacted; direct reviewing-agent validation pending",
+      "finding": "The complete 224,344-byte source was supplied for contextual model analysis, not executed. The resulting declaration/rule-family notes are preserved as leads in assessments/seed-formal-model-review.json. They are not counted as a completed direct contextual assessment or a verified rule total."
+    },
+    {
+      "id": "LIVE-BENEFIT-PARAMETERS-PAGE",
+      "path": "artifacts/jawn-benefits-portal/source/pages/admin/BenefitParameters.tsx",
+      "sha256": "ce85af223c2d7cea72518f5af771401d51b1f9377c53865c983c390b2072a31f",
+      "start_line": 1,
+      "end_line": 4813,
+      "inspection_status": "model-assisted full-content read with analyst validation of component structure, API routes, UI/API mismatches, role guards and source mounting; not executed",
+      "finding": "The role-protected staff page composes eight parameter tabs and five additional status/threshold panels, reads and mutates benefit and policy data through React Query, and has no delete controls. Current API sources deliberately return 410 for the page's Medicaid and SNAP income-limit create/update calls; other page controls map to separately assessed parameter, FPL, Summer EBT, EITC, and SNAP-option handlers. Browser/API mount and role middleware are traced in source, but no runtime request, live row, complete calculation propagation, or legal correctness is established. Full details and exact route line spans are in assessments/benefit-parameters-page-review.json."
+    },
+    {
+      "id": "LIVE-GROUP-D-REEXPORT",
+      "path": "artifacts/jawn-iee/source/api/db/seeds/seedMnWiOrWvKyMoLaScAlArZ3Axioms.ts",
+      "sha256": "562074e23d5ee217f64b2448c2c93a8dda428b761115309599d7ec1fc7083945",
+      "start_line": 1,
+      "end_line": 11,
+      "inspection_status": "direct full-file contextual assessment; source only; not executed",
+      "finding": "The current same-named seed module reexports ten state axiom arrays from canonical authority-source modules, including AL_AXIOMS from the exact Alabama source that contains the older server-path reference. Its complete eleven-line body has no database writer or seed function. This reconciles a current source counterpart without establishing a Git rename history or treating the distinct JAWNmono1 database writer as equivalent."
+    }
+  ]
+}

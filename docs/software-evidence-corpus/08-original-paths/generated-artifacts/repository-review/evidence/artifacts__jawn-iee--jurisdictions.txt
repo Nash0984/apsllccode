@@ -1,0 +1,403 @@
+FILE artifacts/jawn-iee/source/jurisdictions/README.md [documentation, 1 lines]
+L1: # Jurisdiction-specific configuration files (state/territory rules, contacts, overrides)
+
+FILE artifacts/jawn-iee/source/jurisdictions/configuration/jurisdictionConfig.service.ts [source, 455 lines]
+L21: export type PlatformModule =
+L33: export interface DigitalTwinConfig {
+L75: export const TENANT_CONFIGS: Record<string, Partial<DigitalTwinConfig>> = {
+L306: class JurisdictionConfigService {
+L454: export const jurisdictionConfigService = new JurisdictionConfigService();
+LIMIT L40: simulationMode: boolean;
+LIMIT L72: simulationMode: false,
+
+FILE artifacts/jawn-iee/source/jurisdictions/dc.ts [source, 172 lines]
+L51: export const record: JurisdictionRecord = {
+L87: export const DC_SNAP_OVERRIDES = {
+L111: export const DC_TANF_OVERRIDES = {
+L137: export const DC_MEDICAID_OVERRIDES = {
+L166: export const DC_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/index.ts [source, 60 lines]
+L24: export type JurisdictionProgramModel =
+L30: export type JurisdictionLevel = 'state' | 'county' | 'municipal' | 'territory';
+L36: export interface JurisdictionRecord {
+L60: export type JurisdictionMap = Map<string, JurisdictionRecord>;
+
+FILE artifacts/jawn-iee/source/jurisdictions/municipal/CHI.ts [source, 61 lines]
+L53: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/municipal/COOK.ts [source, 45 lines]
+L37: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/municipal/NYC.ts [source, 66 lines]
+L58: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/municipal/PHL.ts [source, 48 lines]
+L40: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/registry.ts [source, 211 lines]
+L184: export const JURISDICTION_REGISTRY: JurisdictionMap = new Map(
+L207: export function getJurisdictionRecord(
+
+FILE artifacts/jawn-iee/source/jurisdictions/registry/county.repository.ts [source, 28 lines]
+L5: export async function getCounties(filters?: {
+L18: export async function getCountyById(
+
+FILE artifacts/jawn-iee/source/jurisdictions/registry/jurisdictionProfile.repository.ts [source, 245 lines]
+L9: export async function getJurisdictionProfiles(): Promise<
+L24: export async function getAllJurisdictionProfiles(): Promise<
+L33: export async function getJurisdictionProfile(
+L44: export async function getJurisdictionProfileByCode(
+L57: export async function getJurisdictionProfileByTenantId(
+L68: export async function createJurisdictionProfile(
+L78: export async function updateJurisdictionProfile(
+L90: export async function deleteJurisdictionProfile(id: string): Promise<boolean> {
+L99: export async function getStateBenefitPrograms(
+L105: export interface JurisdictionProfileWithPrograms {
+L136: export async function getJurisdictionProfilesWithPrograms(): Promise<
+L183: export async function getJurisdictionExtendedData(
+L217: export async function getSupportedProgramsByCode(
+L229: export async function patchJurisdictionProfileFeatures(
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/AK.ts [source, 137 lines]
+L33: export const record: JurisdictionRecord = {
+L55: export const AK_SNAP_OVERRIDES = {
+L83: export const AK_TANF_OVERRIDES = {
+L104: export const AK_MEDICAID_OVERRIDES = {
+L131: export const AK_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/AL.ts [source, 132 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const AL_SNAP_OVERRIDES = {
+L74: export const AL_TANF_OVERRIDES = {
+L98: export const AL_MEDICAID_OVERRIDES = {
+L126: export const AL_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/AR.ts [source, 129 lines]
+L33: export const record: JurisdictionRecord = {
+L53: export const AR_SNAP_OVERRIDES = {
+L76: export const AR_TANF_OVERRIDES = {
+L98: export const AR_MEDICAID_OVERRIDES = {
+L123: export const AR_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/AZ.ts [source, 126 lines]
+L30: export const record: JurisdictionRecord = {
+L50: export const AZ_SNAP_OVERRIDES = {
+L73: export const AZ_TANF_OVERRIDES = {
+L95: export const AZ_MEDICAID_OVERRIDES = {
+L120: export const AZ_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/CA.ts [source, 146 lines]
+L39: export const record: JurisdictionRecord = {
+L59: export const CA_SNAP_OVERRIDES = {
+L84: export const CA_TANF_OVERRIDES = {
+L110: export const CA_MEDICAID_OVERRIDES = {
+L140: export const CA_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/CO.ts [source, 127 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const CO_SNAP_OVERRIDES = {
+L74: export const CO_TANF_OVERRIDES = {
+L95: export const CO_MEDICAID_OVERRIDES = {
+L121: export const CO_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/CT.ts [source, 34 lines]
+L27: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/DE.ts [source, 131 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const DE_SNAP_OVERRIDES = {
+L74: export const DE_TANF_OVERRIDES = {
+L95: export const DE_MEDICAID_OVERRIDES = {
+L125: export const DE_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/FL.ts [source, 134 lines]
+L33: export const record: JurisdictionRecord = {
+L53: export const FL_SNAP_OVERRIDES = {
+L76: export const FL_TANF_OVERRIDES = {
+L102: export const FL_MEDICAID_OVERRIDES = {
+L128: export const FL_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/GA.ts [source, 136 lines]
+L34: export const record: JurisdictionRecord = {
+L54: export const GA_SNAP_OVERRIDES = {
+L77: export const GA_TANF_OVERRIDES = {
+L100: export const GA_MEDICAID_OVERRIDES = {
+L130: export const GA_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/HI.ts [source, 137 lines]
+L32: export const record: JurisdictionRecord = {
+L53: export const HI_SNAP_OVERRIDES = {
+L81: export const HI_TANF_OVERRIDES = {
+L104: export const HI_MEDICAID_OVERRIDES = {
+L131: export const HI_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/IA.ts [source, 35 lines]
+L28: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/ID.ts [source, 126 lines]
+L32: export const record: JurisdictionRecord = {
+L52: export const ID_SNAP_OVERRIDES = {
+L74: export const ID_TANF_OVERRIDES = {
+L95: export const ID_MEDICAID_OVERRIDES = {
+L120: export const ID_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/IL.ts [source, 132 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const IL_SNAP_OVERRIDES = {
+L78: export const IL_TANF_OVERRIDES = {
+L100: export const IL_MEDICAID_OVERRIDES = {
+L126: export const IL_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/IN.ts [source, 131 lines]
+L33: export const record: JurisdictionRecord = {
+L53: export const IN_SNAP_OVERRIDES = {
+L76: export const IN_TANF_OVERRIDES = {
+L98: export const IN_MEDICAID_OVERRIDES = {
+L125: export const IN_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/KS.ts [source, 36 lines]
+L29: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/KY.ts [source, 127 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const KY_SNAP_OVERRIDES = {
+L74: export const KY_TANF_OVERRIDES = {
+L95: export const KY_MEDICAID_OVERRIDES = {
+L121: export const KY_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/LA.ts [source, 127 lines]
+L32: export const record: JurisdictionRecord = {
+L52: export const LA_SNAP_OVERRIDES = {
+L75: export const LA_TANF_OVERRIDES = {
+L96: export const LA_MEDICAID_OVERRIDES = {
+L121: export const LA_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/MA.ts [source, 130 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const MA_SNAP_OVERRIDES = {
+L76: export const MA_TANF_OVERRIDES = {
+L98: export const MA_MEDICAID_OVERRIDES = {
+L124: export const MA_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/MD.ts [source, 167 lines]
+L40: export const record: JurisdictionRecord = {
+L71: export const MD_SNAP_OVERRIDES = {
+L93: export const MD_TANF_OVERRIDES = {
+L121: export const MD_MEDICAID_OVERRIDES = {
+L144: export const MD_LIHEAP_OVERRIDES = {
+L162: export const MD_CCDF_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/ME.ts [source, 127 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const ME_SNAP_OVERRIDES = {
+L74: export const ME_TANF_OVERRIDES = {
+L96: export const ME_MEDICAID_OVERRIDES = {
+L121: export const ME_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/MI.ts [source, 128 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const MI_SNAP_OVERRIDES = {
+L74: export const MI_TANF_OVERRIDES = {
+L96: export const MI_MEDICAID_OVERRIDES = {
+L122: export const MI_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/MN.ts [source, 141 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const MN_SNAP_OVERRIDES = {
+L75: export const MN_TANF_OVERRIDES = {
+L96: export const MN_MEDICAID_OVERRIDES = {
+L118: export const MN_SSI_SUPPLEMENT_OVERRIDES = {
+L135: export const MN_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/MO.ts [source, 135 lines]
+L33: export const record: JurisdictionRecord = {
+L53: export const MO_SNAP_OVERRIDES = {
+L76: export const MO_TANF_OVERRIDES = {
+L98: export const MO_MEDICAID_OVERRIDES = {
+L129: export const MO_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/MS.ts [source, 37 lines]
+L30: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/MT.ts [source, 125 lines]
+L30: export const record: JurisdictionRecord = {
+L50: export const MT_SNAP_OVERRIDES = {
+L72: export const MT_TANF_OVERRIDES = {
+L94: export const MT_MEDICAID_OVERRIDES = {
+L119: export const MT_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/NC.ts [source, 129 lines]
+L32: export const record: JurisdictionRecord = {
+L52: export const NC_SNAP_OVERRIDES = {
+L75: export const NC_TANF_OVERRIDES = {
+L97: export const NC_MEDICAID_OVERRIDES = {
+L123: export const NC_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/ND.ts [source, 120 lines]
+L29: export const record: JurisdictionRecord = {
+L49: export const ND_SNAP_OVERRIDES = {
+L71: export const ND_TANF_OVERRIDES = {
+L91: export const ND_MEDICAID_OVERRIDES = {
+L114: export const ND_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/NE.ts [source, 36 lines]
+L29: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/NH.ts [source, 125 lines]
+L30: export const record: JurisdictionRecord = {
+L50: export const NH_SNAP_OVERRIDES = {
+L73: export const NH_TANF_OVERRIDES = {
+L94: export const NH_MEDICAID_OVERRIDES = {
+L119: export const NH_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/NJ.ts [source, 129 lines]
+L32: export const record: JurisdictionRecord = {
+L52: export const NJ_SNAP_OVERRIDES = {
+L75: export const NJ_TANF_OVERRIDES = {
+L97: export const NJ_MEDICAID_OVERRIDES = {
+L123: export const NJ_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/NM.ts [source, 127 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const NM_SNAP_OVERRIDES = {
+L74: export const NM_TANF_OVERRIDES = {
+L95: export const NM_MEDICAID_OVERRIDES = {
+L121: export const NM_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/NV.ts [source, 35 lines]
+L28: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/NY.ts [source, 155 lines]
+L42: export const record: JurisdictionRecord = {
+L65: export const NY_SNAP_OVERRIDES = {
+L97: export const NY_TANF_OVERRIDES = {
+L123: export const NY_MEDICAID_OVERRIDES = {
+L149: export const NY_LIHEAP_OVERRIDES = {
+LIMIT L93: * Benefit standards are DB-backed per ADR-010 fail-closed policy.
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/OH.ts [source, 129 lines]
+L33: export const record: JurisdictionRecord = {
+L53: export const OH_SNAP_OVERRIDES = {
+L76: export const OH_TANF_OVERRIDES = {
+L97: export const OH_MEDICAID_OVERRIDES = {
+L123: export const OH_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/OK.ts [source, 37 lines]
+L30: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/OR.ts [source, 128 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const OR_SNAP_OVERRIDES = {
+L74: export const OR_TANF_OVERRIDES = {
+L96: export const OR_MEDICAID_OVERRIDES = {
+L122: export const OR_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/PA.ts [source, 168 lines]
+L44: export const record: JurisdictionRecord = {
+L75: export const PA_SNAP_OVERRIDES = {
+L101: export const PA_TANF_OVERRIDES = {
+L132: export const PA_MEDICAID_OVERRIDES = {
+L164: export const PA_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/RI.ts [source, 127 lines]
+L30: export const record: JurisdictionRecord = {
+L50: export const RI_SNAP_OVERRIDES = {
+L73: export const RI_TANF_OVERRIDES = {
+L95: export const RI_MEDICAID_OVERRIDES = {
+L121: export const RI_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/SC.ts [source, 133 lines]
+L32: export const record: JurisdictionRecord = {
+L52: export const SC_SNAP_OVERRIDES = {
+L75: export const SC_TANF_OVERRIDES = {
+L97: export const SC_MEDICAID_OVERRIDES = {
+L126: export const SC_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/SD.ts [source, 124 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const SD_SNAP_OVERRIDES = {
+L73: export const SD_TANF_OVERRIDES = {
+L95: export const SD_MEDICAID_OVERRIDES = {
+L118: export const SD_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/TN.ts [source, 136 lines]
+L34: export const record: JurisdictionRecord = {
+L54: export const TN_SNAP_OVERRIDES = {
+L77: export const TN_TANF_OVERRIDES = {
+L102: export const TN_MEDICAID_OVERRIDES = {
+L130: export const TN_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/TX.ts [source, 143 lines]
+L33: export const record: JurisdictionRecord = {
+L53: export const TX_SNAP_OVERRIDES = {
+L77: export const TX_TANF_OVERRIDES = {
+L108: export const TX_MEDICAID_OVERRIDES = {
+L137: export const TX_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/UT.ts [source, 139 lines]
+L34: export const record: JurisdictionRecord = {
+L60: export const UT_SNAP_OVERRIDES = {
+L84: export const UT_TANF_OVERRIDES = {
+L106: export const UT_MEDICAID_OVERRIDES = {
+L132: export const UT_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/VA.ts [source, 133 lines]
+L33: export const record: JurisdictionRecord = {
+L53: export const VA_SNAP_OVERRIDES = {
+L77: export const VA_TANF_OVERRIDES = {
+L101: export const VA_MEDICAID_OVERRIDES = {
+L127: export const VA_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/VT.ts [source, 126 lines]
+L30: export const record: JurisdictionRecord = {
+L50: export const VT_SNAP_OVERRIDES = {
+L73: export const VT_TANF_OVERRIDES = {
+L95: export const VT_MEDICAID_OVERRIDES = {
+L120: export const VT_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/WA.ts [source, 128 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const WA_SNAP_OVERRIDES = {
+L74: export const WA_TANF_OVERRIDES = {
+L95: export const WA_MEDICAID_OVERRIDES = {
+L121: export const WA_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/WI.ts [source, 135 lines]
+L32: export const record: JurisdictionRecord = {
+L52: export const WI_SNAP_OVERRIDES = {
+L75: export const WI_TANF_OVERRIDES = {
+L98: export const WI_MEDICAID_OVERRIDES = {
+L129: export const WI_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/WV.ts [source, 127 lines]
+L31: export const record: JurisdictionRecord = {
+L51: export const WV_SNAP_OVERRIDES = {
+L74: export const WV_TANF_OVERRIDES = {
+L96: export const WV_MEDICAID_OVERRIDES = {
+L121: export const WV_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/states/WY.ts [source, 131 lines]
+L32: export const record: JurisdictionRecord = {
+L52: export const WY_SNAP_OVERRIDES = {
+L74: export const WY_TANF_OVERRIDES = {
+L96: export const WY_MEDICAID_OVERRIDES = {
+L125: export const WY_LIHEAP_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/territories/AS.ts [source, 33 lines]
+L26: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/territories/GU.ts [source, 31 lines]
+L24: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/territories/MP.ts [source, 34 lines]
+L27: export const record: JurisdictionRecord = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/territories/PR.ts [source, 141 lines]
+L47: export const record: JurisdictionRecord = {
+L74: export const PR_NAP_OVERRIDES = {
+L104: export const PR_TANF_OVERRIDES = {
+L125: export const PR_MEDICAID_OVERRIDES = {
+
+FILE artifacts/jawn-iee/source/jurisdictions/territories/VI.ts [source, 33 lines]
+L26: export const record: JurisdictionRecord = {

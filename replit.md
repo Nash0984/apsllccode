@@ -11,13 +11,8 @@ Read the root `AGENTS.md` for portable project instructions and `.agents/memory/
 ## Development
 
 - Node 26 and pnpm 10.26.1; install with `pnpm install --frozen-lockfile`.
-  The base editor module provides Node 24; managed workflows use
-  `bash scripts/with-node-runtime.sh` to select the official Node 26 runtime.
-  New ordinary Shells activate it automatically through `.config/bashrc`;
-  reopen older shells. Agent/workflow contexts retain the explicit launcher.
-  On a fresh environment run `bash scripts/setup-node-runtime.sh`; see
-  `docs/workspace-migration.md`. Do not remove the launcher just because the
-  base module supplies pnpm: its absolute shebang also selects the older Node.
+  The Replit editor's Node 24 runtime is an owner-deferred exception, documented
+  in `docs/workspace-migration.md`.
 - LLC frontend: `artifacts/applied-policy-systems`, managed web workflow,
   preview `/`. `apps/llc` is a compatibility symlink, not a second source tree.
 - API: managed API Server workflow, routing `/api` to the existing development
@@ -38,9 +33,7 @@ hot-reload; restart the API workflow after backend changes.
 - Gemini uses the existing `GEMINI_API_KEY` secret and the Pages binding
   allow-list. Never log secrets, write them to files, or forward unrelated
   Replit credentials. A missing AI key must return an explicit 503.
-- Development backup email uses `--email=cloudflare` and the existing private
-  mailer through installed Wrangler tooling; it requires standard Cloudflare
-  authentication, not a platform connector. Production bindings are unchanged.
+- Development email was previously approved through `--email=gmail`.
   Preserve the fixed sender/recipient, account check, no automatic send retries,
   validation, Origin policy and safe failures. Removing the flag disables email;
   valid submissions then report 503, not success.

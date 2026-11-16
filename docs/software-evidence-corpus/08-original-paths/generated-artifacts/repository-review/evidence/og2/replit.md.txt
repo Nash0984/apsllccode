@@ -1,0 +1,7 @@
+FILE replit.md [documentation, 107 lines]
+L1: # JAWN — Joint Access Welfare Network
+L3: ## Overview
+L7: ## User Preferences
+L21: ## System Architecture
+L56: ## Seed Infrastructure
+L73: ## External Dependencies

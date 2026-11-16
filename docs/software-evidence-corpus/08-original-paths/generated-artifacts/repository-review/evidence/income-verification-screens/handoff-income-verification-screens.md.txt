@@ -1,0 +1,13 @@
+FILE handoff-income-verification-screens.md [documentation, 196 lines]
+L1: # active-memory handoff: income-verification-screens (partner portal and cited-rules server)
+L5: ## 0. Instructions for Claude (read first)
+L16: ## 1. Mission
+L21: ## 2. About the user (as relevant to this work)
+L26: ## 3. Style & communication
+L34: ## 4. Hard rules (word for word)
+L46: ## 5. Corrections log
+L57: ## 6. Decisions
+L72: ## 7. Changed / rejected
+L83: ## 8. Data & facts (exact)
+L147: ## 9. People, terms & names
+L152: ## 10. Work state

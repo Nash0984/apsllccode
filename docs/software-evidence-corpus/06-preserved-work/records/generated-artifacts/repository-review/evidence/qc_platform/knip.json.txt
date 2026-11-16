@@ -1,0 +1,1 @@
+FILE knip.json [config, ? lines]

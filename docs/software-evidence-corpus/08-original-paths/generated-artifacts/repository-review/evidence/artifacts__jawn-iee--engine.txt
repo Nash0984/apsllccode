@@ -1,0 +1,3636 @@
+FILE artifacts/jawn-iee/source/engine/INDEX.md [documentation, 127 lines]
+L1: # `engine/` — Neuro-Symbolic Eligibility Engine
+L7: ## Subdirectories
+L18: ## `hybrid/`
+L22: ### Top-level `hybrid/` files
+L39: ### `hybrid/eligibilityEngine/`
+L53: ### `hybrid/hybridGateway/`
+L67: ### `hybrid/neuroSymbolicEngine/`
+L73: ## `z3/`
+L91: ### `z3/benefitCalculation/`
+L100: ### `z3/stateRules/`
+L104: ### `z3/` Program Rule Files
+L119: ## `neural/`
+
+FILE artifacts/jawn-iee/source/engine/extraction.provider-contract.test.ts [test, 124 lines]
+L88: test('tax extraction sends the full form reference through the configured image provider on every request', async () => {
+L105: test('rule extraction sends current ontology content and records the configured model without a provider-specific API', async () => {
+LIMIT L2: import { mock, test } from 'node:test';
+LIMIT L16: mock.module('../api/shared/logger.service', {
+LIMIT L19: mock.module('../api/infrastructure/aiProvider.service', {
+LIMIT L38: mock.module('../cases/determinations/aiOrchestrator.service', {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/digitalTwin.service.ts [source, 431 lines]
+L39: type RoleProgramMapping,
+L43: type TaxFilingData,
+L44: type CrossEnrollmentAnalysis,
+L57: export type EligibilityRequest = DigitalTwinEligibilityRequest;
+L59: export interface HouseholdFacts {
+L73: export interface EligibilityResult {
+L108: class DigitalTwinService {
+L431: export const digitalTwinService = new DigitalTwinService();
+LIMIT L17: * - PolicyImpactSimulator         → engine/policy/simulation/policyImpactSimulator.service.ts
+LIMIT L48: import { policyImpactSimulatorService } from '../policy/simulation/policyImpactSimulator.service';
+LIMIT L55: export type { PolicySimulation } from '../policy/simulation/policyImpactSimulator.service';
+LIMIT L105: import type { PolicySimulation } from '../policy/simulation/policyImpactSimulator.service';
+
+FILE artifacts/jawn-iee/source/engine/hybrid/eligibility-check/eligibilityCheck.service.ts [source, 860 lines]
+L41: export type RiskSeverity = 'blocker' | 'warning' | 'info';
+L42: export type ConfidenceLevel = 'high' | 'medium' | 'low';
+L44: export interface EligibilityCheckRiskFlag {
+L53: export interface EligibilityCheckMissingDocument {
+L61: export interface EligibilityCheckSuggestedAction {
+L68: export interface EligibilityCheckProgramResult {
+L74: export interface AiveSpotCheckResult {
+L82: export interface EligibilityCheckRequest {
+L98: export interface Z3ConsistencyResult {
+L105: export interface EligibilityCheckResponse {
+L123: function monthlyFPLCents(
+L135: function percentOfFPL(
+L146: function computeApprovalProbability(
+L163: function deriveConfidence(
+L188: label: 'Government-issued photo ID',
+L193: label: 'Proof of residency (utility bill, lease, etc.)',
+L199: label: 'Income verification (pay stub, employer letter)',
+L207: label: 'Government-issued photo ID',
+L212: label: 'Proof of state residency',
+L218: label: 'Income verification',
+L223: label: 'Social Security card or proof of SSN',
+L230: label: 'Government-issued photo ID',
+L235: label: 'Birth certificate for children in household',
+L241: label: 'Income verification',
+L248: label: 'Proof of residency and utility account',
+L254: label: 'Income verification',
+L260: class EligibilityCheckService {
+L860: export const eligibilityCheckService = new EligibilityCheckService();
+
+FILE artifacts/jawn-iee/source/engine/hybrid/eligibilityDetermination.service.ts [source, 288 lines]
+L27: type ParameterBindingSnapshot,
+L30: export type EligibilityDetermination =
+L40: export interface RulesEngineResult {
+L54: export interface Z3VerificationResult {
+L68: export interface NeuroSymbolicTrace {
+L79: export type StatutoryCitations = string[];
+L81: class EligibilityDeterminationService {
+L113: type ProgramEnum =
+L287: export const eligibilityDeterminationService =
+
+FILE artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine.service.ts [source, 231 lines]
+L10: export interface DeterminationResult {
+L31: class EligibilityEngineService {
+L231: export const eligibilityEngineService = new EligibilityEngineService();
+LIMIT L164: '[EligibilityEngine] Risk scorer failed — fail-closed per PP-010',
+LIMIT L178: reason: 'risk_scorer_unavailable',
+LIMIT L209: logger.error('[EligibilityEngine] Determination failed — fail-closed', {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/autoEvaluate.service.ts [source, 630 lines]
+L116: export interface AutoEvaluateParams {
+L143: export function resolveProgramsForJurisdiction(
+L187: function resolveEngineStateCode(
+L234: async function hasSebtEligibleAgeChild(householdId: number): Promise<boolean> {
+L283: async function maybeAppendSebt(
+L334: function buildHouseholdFacts(household: {
+L357: async function runAutoEvaluate(params: AutoEvaluateParams): Promise<void> {
+L620: export function triggerAutoEvaluate(params: AutoEvaluateParams): void {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/autoEvaluateMetrics.store.ts [source, 251 lines]
+L28: export interface AutoEvaluateRunRecord {
+L56: export function recordAutoEvaluateRun(
+L72: export function getRecentRuns(
+L91: export interface AutoEvaluateAggregates {
+L108: export function computeAggregates(
+L168: export const CAP_TIGHT_ALERT_THRESHOLD = Math.max(
+L177: export const CAP_TIGHT_WINDOW_HOURS = Math.max(
+L187: export const CAP_TIGHT_ALERT_COOLDOWN_HOURS = Math.max(
+L195: export interface CapTightAlertStatus {
+L217: export function getCapTightAlertStatus(): CapTightAlertStatus {
+L239: export function shouldFireAlert(): boolean {
+L249: export function markAlertFired(): void {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/derivedAssertions.ts [source, 637 lines]
+L30: export interface DerivedFact {
+L35: type DerivedFactFn = (
+L42: function register(
+L53: function registerWildcard(programCode: string, fn: DerivedFactFn): void {
+L135: function ohepLiheapFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L158: export const PHL_CITY_PROGRAMS = new Set([
+L177: export const MD_JURISDICTION_PROGRAMS = new Set([
+L194: export const PA_JURISDICTION_PROGRAMS = new Set([
+L217: export const CHI_CITY_PROGRAMS = new Set([
+L227: function phlCityProgramFacts(
+L337: function chiCityProgramFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L485: function mdPaSnapFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L507: function mdPaTanfFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L527: function mdPaMedicaidFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L545: function mdPaChipFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L569: function stateIncomeFacts(facts: HouseholdFactsInput): DerivedFact[] {
+L616: export function getDerivedFacts(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.contract.test.ts [test, 328 lines]
+L158: test(`adjudication holds ${reason} SNAP policy (${mode}) without exposing diagnostics or proof`, async () => {
+L182: test(`screen preserves engine grounding=${isLegallyGrounded} without promoting it to adjudication`, async () => {
+L199: test('screen returns an advisory failure discriminant when its engine trips', async () => {
+L216: test('adjudicate returns a success discriminant with persisted policy proof', async () => {
+L233: test('adjudicate returns an adjudication failure discriminant when verification trips', async () => {
+L246: test('a disabled wave cannot promote a legacy advisory result into adjudication', async () => {
+L266: test('adjudication rejects a legacy success without persisted policy proof', async () => {
+L284: test('a disabled wave cannot promote a legacy adjudication result into screening', async () => {
+L308: test(`disabled-wave screening preserves callback grounding=${isLegallyGrounded} and remains advisory`, async () => {
+LIMIT L2: import { after, beforeEach, mock, test } from 'node:test';
+LIMIT L55: mock.module('../hybridGateway/index', {
+LIMIT L68: errorCategory: 'policy_unavailable',
+LIMIT L70: policyUnavailable: {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facade.ts [source, 860 lines]
+L47: type RuleViolation = {
+L62: type ParameterBindingSnapshot,
+L94: export interface DocumentAdequacyRequest {
+L124: export interface DocumentAdequacyResult {
+L159: function isWaveEnabled(wave: 1 | 2 | 3): boolean {
+L173: function isRecord(value: unknown): value is Record<string, unknown> {
+L177: function advisoryScreeningFailure(
+L192: function isAdvisoryScreeningFailure(
+L213: function normalizeAdvisoryScreeningResponse(
+L241: function isAdjudicationFailure(value: unknown): value is AdjudicationFailure {
+L254: function isAdjudicationResult(value: unknown): value is AdjudicationResult {
+L276: function adjudicationFailure(
+L296: function normalizeAdjudicationResponse(
+L314: function buildDocumentAssertions(
+L397: class EligibilityEngineFacadeClass {
+L859: export const eligibilityEngineFacade = new EligibilityEngineFacadeClass();
+LIMIT L43: getSnapPolicyUnavailableDetails,
+LIMIT L310: * Build synthetic CaseAssertion objects from extracted document facts.
+LIMIT L321: let syntheticId = 1;
+LIMIT L353: id: syntheticId++,
+
+FILE artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facadeRegistry.ts [source, 40 lines]
+L20: type FacadeAdjudicateFn = (
+L30: export function registerFacadeAdjudicate(fn: FacadeAdjudicateFn): void {
+L38: export function getRegisteredFacadeAdjudicate(): FacadeAdjudicateFn | null {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/facadeTypes.ts [source, 110 lines]
+L22: export interface AdvisoryScreeningRequest {
+L37: export interface AdjudicationRequest {
+L51: export interface AdvisoryScreeningResult {
+L56: export interface AdjudicationResult {
+L68: export interface PersistedPolicyProofMetadata {
+L75: export interface AdvisoryScreeningFailure {
+L85: export interface AdjudicationFailure {
+L96: export type AdvisoryScreeningResponse =
+L98: export type AdjudicationResponse = AdjudicationResult | AdjudicationFailure;
+L100: export interface AdvisoryScreeningServiceOptions {
+L106: export interface AdjudicationServiceOptions {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/eligibilityEngine/ievsConsistency.ts [source, 397 lines]
+L59: export interface IevsIncomeInputs {
+L85: export interface IevsConsistencyResult {
+L198: export async function assertIevsConsistency(params: {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/explanationClauseParser.service.ts [source, 925 lines]
+L43: type EffectiveRacRule = {
+L59: async function loadEffectiveRacRules(
+L109: interface ParsedClause {
+L127: interface ExplanationParseResult {
+L183: function segmentIntoClausesBasic(text: string): string[] {
+L201: function detectClauseType(clause: string): ParsedClause['clauseType'] {
+L212: async function extractAssertionFromClause(
+L268: class ExplanationClauseParser {
+L925: export const explanationClauseParser = new ExplanationClauseParser();
+
+FILE artifacts/jawn-iee/source/engine/hybrid/glassBoxEnforcer.service.ts [source, 179 lines]
+L11: export const Z3ProofSchema = z.object({
+L28: export type Z3Proof = z.infer<typeof Z3ProofSchema>;
+L31: export class GlassBoxViolationError extends Error {
+L45: export function enforceGlassBox(
+L95: export const ComplianceEnforcedResponseSchema = z.object({
+L117: export type ComplianceEnforcedResponse = z.infer<
+L121: export function buildVerifiedEligibilityResponse(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/hybridGateway/auditTrail.ts [source, 58 lines]
+L10: export async function logAuditTrail(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/hybridGateway/eitcParameterBinding.test.ts [test, 137 lines]
+L6: test('binds federal EITC limits to filing status and qualifying-child count', () => {
+L42: test('uses California child-count limits for California EITC cases', () => {
+L70: test('binds California YCTC income limit from its effective policy record', () => {
+L82: test('requires an explicit investment-income fact for EITC evaluation', () => {
+L94: test('DC qualifying-child cases bind the federal-linked state income limit', () => {
+L108: test('DC childless cases cannot inherit the lower federal childless income ceiling', () => {
+L124: test('DC childless periods without a published parameter still require review', () => {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/hybridGateway/eitcParameterBinding.ts [source, 173 lines]
+L10: export interface TaxPolicyParameterFact {
+L16: interface CaliforniaEitcBracket {
+L21: export function getTaxPolicyParameterFacts(
+L54: function getEitcPolicyParameterFacts(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/hybridGateway/groundedResponse.ts [source, 551 lines]
+L13: type EffectiveRacRule = {
+L20: async function loadEffectiveRacRules(
+L50: export async function generateGroundedNudge(
+L121: export async function verifyRagResponse(
+L227: export async function validateConsistency(
+L451: export function validateNeuralSymbolicConsistency(
+L540: function extractSnippetAround(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/hybridGateway/index.ts [source, 4710 lines]
+L134: type AAErrorInput,
+L150: async function loadEffectiveRacRuleCitations(
+L189: function deriveAaErrorsFromViolations(
+L236: function assertIntegerCents(
+L273: export function classifyGatewayError(
+L335: export function mapErrorCategoryToHttp(
+L388: class NeuroSymbolicHybridGateway {
+L4703: export const neuroSymbolicHybridGateway = new NeuroSymbolicHybridGateway();
+LIMIT L43: import { getSnapPolicyUnavailableDetails } from '../neuroSymbolicEngine/policyAvailability';
+LIMIT L279: | 'policy_unavailable'
+LIMIT L281: if (getSnapPolicyUnavailableDetails(error)) return 'policy_unavailable';
+LIMIT L340: | 'policy_unavailable'
+
+FILE artifacts/jawn-iee/source/engine/hybrid/hybridGateway/neuralLayer.ts [source, 102 lines]
+L4: export const GRADE_6_READING_LEVEL_PROMPT = `
+L16: export const QC_PLAIN_LANGUAGE_EXPLANATIONS: Record<
+L30: export async function simplifyToGrade6(
+L65: export function buildTechnicalExplanation(
+L81: export function buildRequiredActions(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/hybridGateway/proactiveReEvaluation.ts [source, 268 lines]
+L28: export interface ProactiveReEvaluationParams {
+L36: export interface ProactiveReEvaluationResult {
+L56: export async function triggerProactiveReEvaluation(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/hybridGateway/symbolicLayer.ts [source, 536 lines]
+L23: type CanonicalRuleForVerification = {
+L27: export async function runZ3IncomeVerification(
+L142: export async function buildRulesAsCodeContext(
+L219: export async function createTaxAssertions(
+L379: export async function buildTaxRulesContext(
+L427: export function mapStatusToDetermination(
+L444: export function mapTaxStatusToDetermination(
+L455: export async function getGatewayStats(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/hybridGateway/types.ts [source, 576 lines]
+L9: export type OperationType =
+L24: export interface SymbolicVerificationResult {
+L38: export interface RuleViolation {
+L47: export interface RulesAsCodeContext {
+L62: export interface FormalRuleInfo {
+L70: export interface StatutorySourceInfo {
+L77: export interface OntologyTermInfo {
+L84: export interface HybridVerificationResult {
+L141: export interface AuditTrailEntry {
+L162: export interface ConsistencyViolation {
+L170: export interface HouseholdFactsInput {
+L492: export interface IncomeVerificationInput {
+L504: export interface ConsistencyCheckInput {
+L517: export interface TaxCreditFactsInput {
+L544: export interface TaxCreditVerificationResult {
+LIMIT L6: import type { SnapPolicyUnavailableDetails } from '../neuroSymbolicEngine/types';
+LIMIT L87: policyUnavailable?: SnapPolicyUnavailableDetails;
+LIMIT L120: | 'policy_unavailable'
+
+FILE artifacts/jawn-iee/source/engine/hybrid/multiProgramAdapterConformance.service.ts [source, 722 lines]
+L18: export type ProgramType = 'WIC' | 'CCDF' | 'SECTION_8' | 'EITC' | 'CTC';
+L20: export interface ProgramTestCase {
+L55: function optionalNumber(
+L61: function dbCaseToTestCase(row: MultiProgramTestCase): ProgramTestCase {
+L93: export interface ProgramTestResult {
+L110: export interface MultiProgramTestSuiteResult {
+L131: function buildEligibilityInput(
+L180: async function runPolicyCalculation(
+L198: export const BUILT_IN_CONFORMANCE_CASES: ProgramTestCase[] = [
+L209: description: 'Pregnant woman with toddler, income under 185% FPL',
+L222: description: 'Child over 5, income over 185% FPL',
+L235: description: 'Breastfeeding mother with infant and toddler',
+L247: description: 'MD pregnant woman, income under 185% FPL',
+L259: description: 'CA family with young children under 185% FPL',
+L274: description: 'Working parent with preschooler, low income',
+L288: description: 'Income exceeds 85% SMI for family of 4',
+L302: description: 'Parent in training with toddler',
+L316: description: 'MD working parent, income under state limit',
+L330: description: 'UT working family with young children',
+L341: description: 'Family at 30% AMI - extremely low income',
+L351: description: 'Income exceeds 50% AMI for household of 2',
+L362: description: 'Family with disabled member, very low income',
+L372: description: 'MD family below 50% AMI',
+L382: description: 'CA family below 50% AMI in high-cost area',
+L396: description: 'Single parent with 2 children, moderate earned income',
+L409: description: 'Single filer, no children, low earned income',
+L422: description: 'Married couple with 3 children',
+L434: description: 'Single parent, income exceeds EITC limit for 1 child',
+L446: description: 'MD head of household with 2 children',
+L460: description: 'Married couple with 2 qualifying children',
+L473: description: 'Single parent with 1 qualifying child',
+L485: description: 'Single parent, income exceeds phase-out',
+L498: description: 'Married couple with 3 children under 17',
+L510: description: 'Child over 17, not qualifying',
+L514: class MultiProgramAdapterConformanceService {
+LIMIT L527: 'CONFORMANCE_CASES_UNAVAILABLE: no active governed multi-program test cases match the requested scope',
+LIMIT L534: `Conformance cases unavailable: ${err instanceof Error ? err.message : String(err)}`,
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/INDEX.md [documentation, 49 lines]
+L1: # engine/hybrid/neuroSymbolicEngine/
+L5: ## Pipeline stages (defined in `types.ts`, orchestrated in `index.ts`)
+L18: ## Files
+L20: ### `index.ts`
+L24: ### `policySnapshot.service.ts`
+L28: ### `supportedJurisdictions.ts`
+L32: ### `jurisdictionUtils.ts`
+L36: ### `normalizedIncomeContext.ts`
+L40: ### `types.ts`
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/incomeFacts.ts [source, 20 lines]
+L3: export function calculateMonthlyUnearnedIncomeCents(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/index.ts [source, 2210 lines]
+L27: type StateEligibilityInput,
+L28: type StateEligibilityResult,
+L29: type SupportedProgram,
+L41: type StateEngineMethod = (
+L84: function toHouseholdFacts(
+L259: export function toStateEligibilityInput(
+L356: interface Stage6Result {
+L371: function requireNonNegativeCents(
+L392: function requireBenefitAmount(
+L413: function requirePositiveHouseholdSize(
+L433: function calculateSnapFromAuthority(
+L553: description: 'Snapshot-backed SNAP allotment.',
+L558: description: '30% of snapshot-backed net income.',
+L573: function validateHouseholdFacts(input: HouseholdFactsInput): {
+L597: async function calculateJurisdictionBenefit(
+L812: description: 'Standard deduction applied',
+L817: description: '20% earned income disregard',
+L822: description: 'Dependent care costs',
+L827: description: 'Excess shelter deduction',
+L832: description: 'Medical expense deduction (elderly/disabled)',
+L900: class NeuroSymbolicHybridEngine {
+L1097: type RacRuleRow = {
+L2206: export const neuroSymbolicEngine = new NeuroSymbolicHybridEngine();
+LIMIT L39: import {getSnapPolicyUnavailableDetails} from './policyAvailability';
+LIMIT L495: 'SNAP_POLICY_UNAVAILABLE: standard deduction is missing from the snapshot.',
+LIMIT L526: 'SNAP_POLICY_UNAVAILABLE: allotment is missing from the snapshot.',
+LIMIT L714: 'unavailable',
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/jurisdictionUtils.ts [source, 66 lines]
+L37: export function resolveStateAxiomProgramCode(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/normalizedIncomeContext.test.ts [test, 24 lines]
+L6: test('calculates unearned income without clamping a valid breakdown', () => {
+L13: test('requires manual review when earned income exceeds gross income', () => {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/normalizedIncomeContext.ts [source, 485 lines]
+L32: export type IncomeLimitSource =
+L41: export interface NormalizedIncomeContext {
+L104: interface ResolvedIncomeLimit {
+L117: async function resolveIncomeLimits(
+L355: export async function buildNormalizedIncomeContext(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policyAvailability.test.ts [test, 61 lines]
+L5: describe('getSnapPolicyUnavailableDetails', () => {
+L6: test('invalid executable policy is not misclassified as missing', () => {
+L12: test('queue review uses only bounded categories and never stored diagnostics', () => {
+L24: test('classifies missing authority and preserves an explicit unavailable version', () => {
+L41: test('classifies an authority read failure as unreachable', () => {
+L53: test('does not classify ordinary eligibility errors as policy outages', () => {
+LIMIT L3: import { getSnapPolicyUnavailableDetails, getSnapPolicyQueueReview } from './policyAvailability';
+LIMIT L5: describe('getSnapPolicyUnavailableDetails', () => {
+LIMIT L7: assert.equal(getSnapPolicyUnavailableDetails(
+LIMIT L8: new Error('SNAP_POLICY_UNAVAILABLE: approved rule is missing executable logic'),
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policyAvailability.ts [source, 84 lines]
+L8: function classifyReason(message: string): SnapPolicyUnavailableReason {
+L31: export interface SnapPolicyReview {
+L39: export function buildSnapPolicyReview(
+L59: export function getSnapPolicyQueueReview(reason: string | null): SnapPolicyReview {
+L71: export function getSnapPolicyUnavailableDetails(
+LIMIT L2: SnapPolicyUnavailableDetails,
+LIMIT L3: SnapPolicyUnavailableReason,
+LIMIT L6: const SNAP_POLICY_UNAVAILABLE_PREFIX = 'SNAP_POLICY_UNAVAILABLE:';
+LIMIT L8: function classifyReason(message: string): SnapPolicyUnavailableReason {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.test.ts [test, 126 lines]
+L12: description: 'Current approved SNAP gross-income rule',
+L116: test('propagates snapshot persistence failures instead of returning an in-memory snapshot', async () => {
+LIMIT L2: import { mock, test } from 'node:test';
+LIMIT L27: mock.module('../../../api/db', {
+LIMIT L74: mock.module('../../policy/fiscalYearParams.service', {
+LIMIT L104: mock.module('../../policy/adapters/jurisdictionRulesConfig.service', {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/policySnapshot.service.ts [source, 1928 lines]
+L26: description: 'MAGI income must not exceed 138% FPL for expansion adults',
+L41: description: 'Federal 60-month lifetime limit on TANF benefits',
+L66: description: '50% overall work participation rate for all families',
+L81: description: 'Must be age 65+, blind, or disabled',
+L93: description: 'Federal Benefit Rate for individuals is $967/month (CY2025)',
+L105: description: 'Federal Benefit Rate for couples is $1,450/month (CY2025)',
+L117: description: 'Resource limit for individuals is $2,000',
+L129: description: 'Resource limit for couples is $3,000',
+L156: description: 'Must have home energy cost responsibility',
+L168: description: 'SSI recipients are categorically eligible',
+L183: description: 'Income must not exceed the effective jurisdiction limit',
+L243: description: '75% of new admissions must be extremely low income (30% AMI)',
+L271: description: 'Must have earned income',
+L283: description: 'Investment income must not exceed $11,950 (TY2025)',
+L308: description: 'Income limit for 3+ qualifying children: $61,555 (TY2025)',
+L323: description: 'Maximum CTC credit is $2,200 per qualifying child (2025)',
+L335: description: 'Qualifying child must be under age 17 at end of tax year',
+L347: description: 'Child must have valid SSN for CTC (not ITIN)',
+L375: description: 'Family income must not exceed 85% of state median income',
+L387: description: 'Child must be under age 13 (under 19 if disabled)',
+L399: description: 'Parent must be working, in training, or in education',
+L469: description: "Property must be applicant's primary residence",
+L481: description: "Property's assessed value must not exceed $350,000",
+L493: description: 'Property assessment must have increased by at least 100%',
+L506: description: 'Applicant must be age 65 or older',
+L518: description: "Property must be applicant's primary residence",
+L530: description: 'Annual household income must not exceed $33,500',
+L543: description: 'Gross income must not exceed 80% of HUD Area Median Income',
+L555: description: 'Must have owned the property for at least 1 year',
+L581: description: 'Must be a current Philadelphia resident',
+L593: description: 'Applicants under age 14 require documented guardian consent',
+L606: description: 'Must be a Philadelphia resident who paid City Wage Tax',
+L618: description: 'Gross household income must be at or below 100% FPL',
+L630: description: 'Must have paid Philadelphia Wage Tax during the tax year',
+L643: description: 'Monthly gross income must not exceed 150% FPL',
+LIMIT L924: 'SNAP_POLICY_UNAVAILABLE: static SNAP rules are not an adjudication authority; use an approved policy snapshot.',
+LIMIT L1252: `SNAP_POLICY_UNAVAILABLE: jurisdiction inheritance cycle includes "${current}".`,
+LIMIT L1260: 'SNAP_POLICY_UNAVAILABLE: jurisdiction inheritance exceeds the supported depth.',
+LIMIT L1272: `SNAP_POLICY_UNAVAILABLE: jurisdiction "${jurisdictionCode}" has no explicit authority chain.`,
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/programIncomeZ3ParameterBinding.test.ts [test, 52 lines]
+L9: description: 'Michigan CCDF monthly income limit',
+L22: test('replaces CCDF policy literals with the exact monthly parameter predicate', () => {
+L41: test('requires manual review when the exact CCDF parameter is missing', () => {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/programIncomeZ3ParameterBinding.ts [source, 203 lines]
+L5: type IncomeProgram = 'SNAP' | 'WIC' | 'TANF' | 'CHIP' | 'MEDICAID' | 'CCDF';
+L6: export type MedicaidIncomeGroup = 'adult' | 'children' | 'pregnant';
+L8: interface IncomeRuleBinding {
+L82: function matchesBinding(
+L93: export function getRequiredMedicaidIncomeGroups(
+L101: function bindingsFor(
+L114: export function resolveProgramIncomeZ3Rules(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapPolicy.fail-closed.test.ts [test, 194 lines]
+L5: type FailureMode = 'outage' | 'missing' | 'stale' | 'invalid';
+L6: interface TestContext {
+L19: description: 'Current approved SNAP gross-income rule',
+L156: async function assertNoBindingSnapshot(
+L180: test('does not create a SNAP snapshot during a database outage', async () => {
+L184: test('does not create a SNAP snapshot when approved rows are missing', async () => {
+L188: test('does not create a SNAP snapshot when benefit parameters are stale', async () => {
+L192: test('does not create a SNAP snapshot when executable rule logic is invalid', async () => {
+LIMIT L3: import { mock, test } from 'node:test';
+LIMIT L98: mock.module('../../../api/db', {
+LIMIT L102: mock.module('../../policy/fiscalYearParams.service', {
+LIMIT L144: mock.module('../../policy/adapters/jurisdictionRulesConfig.service', {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3ParameterBinding.test.ts [test, 228 lines]
+L7: function rule(
+L25: function numericFplLogic(percent: number): string {
+L29: test('SNAP Z3 uses one case-resolved gross-income parameter across jurisdictions', () => {
+L70: test('missing SNAP gross-income rule requires manual review', () => {
+L83: test('WIC Z3 replaces its literal FPL threshold with the case-resolved parameter', () => {
+L112: test('missing WIC income rule requires manual review', () => {
+L125: test('missing resolved WIC income parameter requires manual review', () => {
+L138: test('an unmatched WIC FPL literal cannot pass through as a rule', () => {
+L157: test('an unsupported program FPL literal cannot pass through as a rule', () => {
+L175: test('TANF replaces its jurisdiction income limit with the resolved parameter', () => {
+L190: test('CHIP replaces its jurisdiction income limit with the resolved parameter', () => {
+L205: test('Medicaid keeps adult, child, and pregnancy thresholds jurisdiction-specific', () => {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.test.ts [test, 41 lines]
+L5: test('binds resolved SNAP policy values as system assertions without changing units', () => {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapZ3PolicyParameterBinding.ts [source, 244 lines]
+L10: export interface SnapZ3PolicyParameterContext {
+L20: export interface SnapZ3PolicyParameterValues {
+L36: function requiredPolicyValue(
+L51: function dollarsToCents(
+L65: function decimalToBasisPoints(
+L85: export function toSnapZ3PolicyParameterAssertions(
+L97: export async function resolveSnapZ3PolicyParameterAssertions(
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/supportedJurisdictions.ts [source, 47 lines]
+L14: * parity-guard test (`tests/cases/jurisdictionSupportedParity.test.ts`)
+L46: export const SUPPORTED_JURISDICTIONS: readonly string[] =
+LIMIT L13: * unit tests without extensive mocking.  Extracting the list here lets the
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/swicaCrossMatch.ts [source, 159 lines]
+L32: export async function performSwicaAbawdCrossMatch(params: {
+LIMIT L131: 'These records are synthetic placeholders and must NOT be treated as verified income evidence. ' +
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/types.ts [source, 423 lines]
+L6: export type PipelineStage =
+L16: export interface PipelineContext {
+L28: export interface StageResult {
+L36: export interface PipelineError {
+L43: export interface ResolveResult {
+L50: export interface ProgramDataBundle {
+L62: export interface ProgramRule {
+L75: export interface DeductionConfig {
+L82: export interface CategoricalEligibilityConfig {
+L89: export interface ProvenanceEntry {
+L96: export interface PolicySnapshot {
+L121: export type SnapPolicyUnavailableReason =
+L124: export interface SnapPolicyUnavailableDetails {
+L132: export interface SnapPolicyAuthority {
+L169: export interface Z3ExpressionEntry {
+L176: export interface PolicySnapshotRule {
+L194: export interface RegulatoryTextExcerpt {
+L201: export interface AssertionSet {
+L208: export interface CaseAssertion {
+L216: export interface VerificationResult {
+L229: export interface RuleViolation {
+L239: export interface ProofChainEntry {
+L247: export interface BenefitCalculation {
+L256: export interface BenefitComponent {
+L263: export interface CrossValidationResult {
+L273: export interface CrossValidationDiscrepancy {
+L282: export interface DueProcessTrace {
+L293: export interface DueProcessNotice {
+L304: export interface AppealRights {
+L314: export interface VerificationDocumentationTrail {
+L357: export interface EngineResult {
+L384: export interface EngineOptions {
+L404: export interface SwicaCrossMatchResult {
+LIMIT L121: export type SnapPolicyUnavailableReason =
+LIMIT L124: export interface SnapPolicyUnavailableDetails {
+LIMIT L125: code: 'SNAP_POLICY_UNAVAILABLE';
+LIMIT L126: reason: SnapPolicyUnavailableReason;
+
+FILE artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicGateway.service.ts [source, 464 lines]
+L27: export type DocumentType =
+L47: export interface DocumentClassificationResult {
+L55: export type EligibilityRequest = NeuroSymbolicEligibilityRequest;
+L57: export interface NeuroSymbolicResult {
+L73: export interface NeuroSymbolicTrace {
+L101: class NeuroSymbolicGateway {
+L464: export const neuroSymbolicGateway = new NeuroSymbolicGateway();
+LIMIT L144: // This method does NOT invoke Z3 — the 'z3Verification' trace layer is synthetic.
+
+FILE artifacts/jawn-iee/source/engine/hybrid/normalizationRegistry.ts [source, 156 lines]
+L34: export const CURRENCY_TRANSLATION_MAP: Record<string, string> = {
+L87: function toDollarCents(value: unknown): number | null {
+L107: function normalizeNode(node: unknown): unknown {
+L152: export function normalizePayloadForZ3<T>(payload: T): T {
+LIMIT L87: function toDollarCents(value: unknown): number | null {
+LIMIT L122: const cents = toDollarCents(value);
+
+FILE artifacts/jawn-iee/source/engine/hybrid/programAdapterMap.service.ts [source, 28 lines]
+L11: export const PROGRAM_CODE_TO_ADAPTER: Record<string, string> = {
+
+FILE artifacts/jawn-iee/source/engine/hybrid/rosettaStone.service.ts [source, 287 lines]
+L225: export type MdmABox = Record<string, string>;
+L228: class RosettaStoneMapper {
+L286: export const rosettaStoneMapper = new RosettaStoneMapper();
+
+FILE artifacts/jawn-iee/source/engine/hybrid/rulesEngine.service.ts [source, 1645 lines]
+L114: type SNAPConfig,
+L115: type CategoricalRule,
+L120: type NonSNAPHouseholdFacts,
+L121: type NonSNAPRule,
+L126: export interface RulesEngineResult {
+L137: export interface PolicyCitation {
+L144: export interface SNAPEligibilityResult {
+L193: export interface HybridEligibilityResult {
+L206: export interface HouseholdFacts {
+L273: export interface HouseholdInput {
+L289: interface Rule {
+L301: description: 'Gross income must be within the effective policy threshold',
+L318: description: 'Countable resources must be within limits',
+L336: description: 'At least one member must meet citizenship requirements',
+L351: description: 'Household must have at least one member',
+L363: description: 'Children income must be at or below 318% FPL (Maryland)',
+L384: description: 'Adults income must be at or below 138% FPL',
+L406: description: 'Applicant must reside in the state',
+L440: description: 'Household must include a dependent child under 18',
+L450: description: 'Income must be below TANF payment standard',
+L475: description: 'Income must be at or below the approved Maryland LIHEAP limit',
+L497: description: 'Must be a Maryland resident',
+L510: description: 'Must be aged 65+, blind, or disabled',
+L522: description: 'Countable income must be below Federal Benefit Rate',
+L544: description: 'Resources must be at or below limit per 20 CFR § 416.1205',
+L590: description: 'Must have earned income from employment or self-employment',
+L604: class RulesEngine {
+L1431: description: 'Government-issued photo identification',
+L1437: description: 'Pay stubs, employer letter, or tax returns',
+L1443: description: 'Utility bill, lease agreement, or mortgage statement',
+L1449: description: 'SSN for all household members',
+L1468: description: 'Medical bills, prescriptions, or insurance statements',
+L1477: description: 'Childcare or dependent care receipts',
+L1645: export const rulesEngine = new RulesEngine();
+LIMIT L43: *    Result used as: Primary eligibility result — NOT Z3-verified despite synthetic trace label
+LIMIT L1180: 'unavailable',
+LIMIT L1604: 'unavailable',
+LIMIT L1628: 'unavailable',
+
+FILE artifacts/jawn-iee/source/engine/hybrid/unverifiedDeterminations.service.test.ts [test, 191 lines]
+L99: test('supervisor queue returns safe policy holds for the current tenant and includes the policy path by default', async () => {
+L116: function resetAction(path: string) {
+L124: test('service rejects approve and both override outcomes on SNAP policy holds without any writes', async () => {
+L135: async function postReview(action: string, body: Record<string, unknown>) {
+L137: app.use(express.json());
+L138: app.use('/api/supervisor', supervisorRouter);
+L160: test(`direct ${action} request cannot advance a SNAP policy hold (${JSON.stringify(body)})`, async () => {
+L171: test(`${path} retains its ${action} action (${JSON.stringify(body)})`, async () => {
+L182: test('SNAP policy holds still allow re-verification without approving or denying eligibility', async () => {
+LIMIT L2: import { mock, test } from 'node:test';
+LIMIT L14: verificationPath: 'snap_policy_unavailable',
+LIMIT L15: reason: `SNAP policy authority unavailable (${reason}) — policy version private-diagnostic;`,
+LIMIT L21: let verificationPath = 'snap_policy_unavailable';
+
+FILE artifacts/jawn-iee/source/engine/hybrid/unverifiedDeterminations.service.ts [source, 1262 lines]
+L25: type SnapPolicyReview,
+L30: export type FallbackReason =
+L54: type ValidProgram = (typeof VALID_PROGRAMS)[number];
+L56: function normalizeProgram(raw: string | undefined | null): ValidProgram {
+L61: export interface UnverifiedQueueItem {
+L121: function buildHitlReason(
+L150: type ActionableItem = {
+L158: class UnverifiedDeterminationsService {
+L1261: export const unverifiedDeterminationsService =
+LIMIT L9: *  - 'fallback_unverified'       : Z3 optimizer unavailable; fallback calculation ran
+LIMIT L10: *  - 'db_unavailable_unverified' : DATABASE_UNAVAILABLE thrown during rules-table lookup
+LIMIT L22: import type { SnapPolicyUnavailableDetails } from './neuroSymbolicEngine/types';
+LIMIT L32: | 'db_unavailable_unverified'
+
+FILE artifacts/jawn-iee/source/engine/hybrid/violationTrace.service.ts [source, 1083 lines]
+L14: type EffectiveRacRule = {
+L25: async function loadEffectiveRacRules(
+L64: export interface CounterfactualSuggestion {
+L72: export interface ViolationTraceResult {
+L89: interface ConflictingPredicate {
+L95: interface DueProcessNotice {
+L109: interface ContestRights {
+L118: interface StateContactInfo {
+L318: class ViolationTraceService {
+L1083: export const violationTraceService = new ViolationTraceService();
+
+FILE artifacts/jawn-iee/source/engine/neural/INDEX.md [documentation, 68 lines]
+L1: # engine/neural/
+L5: ## Files
+L7: ### `documentVision.service.ts`
+L11: ### `documentProcessor.service.ts`
+L23: ### `taxDocumentExtraction.service.ts`
+L27: ## Submodule: `documentVision/`
+L31: ### `documentVision/index.ts`
+L35: ### `documentVision/extraction.ts`
+L39: ### `documentVision/processing.ts`
+L47: ### `documentVision/validation.ts`
+L58: ### `documentVision/types.ts`
+
+FILE artifacts/jawn-iee/source/engine/neural/documentProcessor.service.ts [source, 144 lines]
+L14: function svcLog(
+L22: export const documentProcessor = {
+
+FILE artifacts/jawn-iee/source/engine/neural/documentVision.service.ts [source, 29 lines]
+
+
+FILE artifacts/jawn-iee/source/engine/neural/documentVision/extraction.ts [source, 544 lines]
+L22: type ConfirmedTaxFields,
+L32: type SupportedOcrMimeType = (typeof SUPPORTED_OCR_MIME_TYPES)[number];
+L34: function toOcrMimeType(m: string): SupportedOcrMimeType {
+L133: export async function classifyAndExtractWithAI(
+L215: export function prepareForRulesEngine(
+L328: export async function calculateVerificationSatisfaction(
+L504: function mapToJurisdictionProgram(
+L528: export function createPlaceholderResult(): ExtractedDocumentData {
+LIMIT L148: return createPlaceholderResult();
+LIMIT L154: return createPlaceholderResult();
+LIMIT L161: return createPlaceholderResult();
+LIMIT L528: export function createPlaceholderResult(): ExtractedDocumentData {
+
+FILE artifacts/jawn-iee/source/engine/neural/documentVision/index.ts [source, 608 lines]
+L61: export class DocumentVisionService {
+L608: export const documentVisionService = new DocumentVisionService();
+LIMIT L50: createPlaceholderResult,
+LIMIT L269: 'classifyAndExtract: no API key, returning placeholder',
+LIMIT L271: return createPlaceholderResult();
+LIMIT L308: () => createPlaceholderResult(),
+
+FILE artifacts/jawn-iee/source/engine/neural/documentVision/processing.ts [source, 637 lines]
+L9: export function buildFieldValidations(
+L191: export function buildProofTypeVerifications(
+L346: export async function buildZ3VerificationDetails(
+L507: export function buildLegalCitations(
+L530: title: 'SNAP Income Calculation',
+L536: title: 'Income Verification Requirements',
+L543: title: 'Identity Verification',
+L551: title: 'Residence Verification',
+L558: title: 'Standard Utility Allowance',
+L566: title: 'Medical Expense Deduction',
+L575: title: 'Dependent Care Deduction',
+L589: title: 'Time Limit for ABAWDs',
+L598: title: 'SNAP Verification Requirements',
+L607: export function generateHumanReadableExplanation(
+
+FILE artifacts/jawn-iee/source/engine/neural/documentVision/types.ts [source, 164 lines]
+L3: interface FormalRuleMatch {
+L11: export type DocumentCategory =
+L27: export const ABAWD_EXEMPTION_TYPES = {
+L70: export type DocumentSubType =
+L119: export interface DocumentClassification {
+L130: export interface VerificationSatisfaction {
+L151: export interface ExtractedDocumentData {
+
+FILE artifacts/jawn-iee/source/engine/neural/documentVision/validation.lookup.test.ts [test, 44 lines]
+L32: test('each rule lookup reads current stored data instead of reusing an earlier result', async () => {
+LIMIT L2: import { mock, test } from 'node:test';
+LIMIT L8: mock.module('../../../api/db', {
+LIMIT L26: mock.module('../../../api/shared/logger.service', {
+
+FILE artifacts/jawn-iee/source/engine/neural/documentVision/validation.ts [source, 578 lines]
+L13: export function validateCategory(category: string): DocumentCategory {
+L35: export function validateSubType(subType: string): DocumentSubType {
+L90: export function evaluateABAWDExemption(
+L277: export function evaluateVolunteerHours(
+L296: export function evaluateTrainingEnrollment(
+L332: export function evaluateZ3Assertion(
+L375: export function buildVerificationNotes(
+L471: export async function queryFormalRule(
+L519: export async function getABAWDWorkRequirementRule(
+L528: export async function getABAWDExemptionRule(
+L550: export async function getExemptionCitation(
+
+FILE artifacts/jawn-iee/source/engine/neural/taxDocumentExtraction.service.ts [source, 505 lines]
+L22: export interface W2Data {
+L37: export interface Form1099MISCData {
+L47: export interface Form1099NECData {
+L54: export interface TaxDocumentExtractionResult {
+L68: function buildFormTemplateCorpus(documentType: string): string {
+L379: export const taxDocumentExtractionService = {
+
+FILE artifacts/jawn-iee/source/engine/policy/INDEX.md [documentation, 70 lines]
+L1: # engine/policy/
+L5: ## Subdirectories
+L7: ### `rules/`
+L11: ### `adapters/`
+L15: ### `rulesEngines/`
+L19: ### `zenRuleEngine/`
+L23: ### `clients/`
+L27: ### `dataScrapers/`
+L31: ### `research/`
+L35: ### `services/`
+L43: ### `ontologies/`
+L47: ### `schema/`
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/.gitkeep [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/fnsStateOptionsParser.service.ts [source, 465 lines]
+L31: interface FnsStateOption {
+L50: interface MarylandOptionStatus {
+L62: export class FNSStateOptionsParser {
+L465: export const fnsStateOptionsParser = new FNSStateOptionsParser();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionEligibilityAdapter.service.ts [source, 264 lines]
+L15: export interface IncomeThresholds {
+L23: export interface AssetThresholds {
+L31: export interface DeductionRules {
+L43: export interface TimeLimitRules {
+L53: export interface ResolvedAdapter {
+L65: class JurisdictionEligibilityAdapterService {
+L263: export const jurisdictionEligibilityAdapterService =
+LIMIT L100: 'unavailable',
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionProfile.service.ts [source, 274 lines]
+L13: export class JurisdictionProfileService {
+L268: export const jurisdictionProfileService = new JurisdictionProfileService();
+L274: export const stateConfigurationService = jurisdictionProfileService;
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesConfig.service.ts [source, 204 lines]
+L28: export interface JurisdictionRulesConfig {
+L39: export class JurisdictionRulesConfigUnavailableError extends Error {
+L65: export async function getJurisdictionRulesConfig(
+L90: async function loadFromDb(
+LIMIT L12: * Fail-closed: any DB error or missing jurisdiction configuration throws. A
+LIMIT L39: export class JurisdictionRulesConfigUnavailableError extends Error {
+LIMIT L41: readonly reason: 'database_unavailable' | 'not_configured';
+LIMIT L45: reason: 'database_unavailable' | 'not_configured',
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.dispatch.ts [source, 483 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L4: type StateEngineWithNonCore,
+L5: type SupportedProgram,
+L14: type AdditionalProgram,
+L70: type ChiCityProgram,
+L77: type StateEngineDispatcher = (
+L216: export async function calculateStateEligibility(
+L402: export async function lookupJurisdictionEitcRate(
+L474: export function getJurisdictionEitcRate(jurisdictionCode: string): number {
+LIMIT L458: logger.error('[JurisdictionEitcRate] Policy lookup unavailable', {
+LIMIT L468: 'unavailable',
+LIMIT L481: 'unavailable',
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.service.ts [source, 65 lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictionRulesEngines.shared.ts [source, 1029 lines]
+L42: type ProgramCode,
+L47: type SupportedProgram = ProgramCode;
+L62: export const SUPPORTED_JURISDICTIONS: readonly string[] =
+L65: export class JurisdictionNotConfiguredError extends Error {
+L75: export class UnknownProgramCodeError extends Error {
+L106: export interface StateEligibilityInput {
+L307: export interface StateEligibilityResult {
+L365: export async function getFPL(
+L382: export async function getMonthlyFPLPercent(
+L398: function resolvePolicyJurisdiction(explicitCode?: string): string {
+L414: export interface SNAPDataBundle {
+L444: export function resolveSNAPAllotment(
+L456: export function resolveSNAPStandardDeduction(
+L468: export async function resolveSNAPAssetLimit(
+L481: export async function resolveSNAPDeductionCap(
+L526: export async function loadTANFMaxBenefitFromDB(
+L539: export async function loadTANFAssetLimitFromDB(
+L569: export async function loadSNAPStateResourceLimitFromDB(
+L608: export async function loadSNAPBBCEGrossIncomePctFromDB(
+L626: export async function loadSNAPFederalIncomeLimitPctFromDB(
+L642: export async function loadTANFGrossIncomeFplPctFromDB(
+L662: export async function loadMedicaidPregnantIncomeFplPctFromDB(
+L682: export async function loadMedicaidChildrenIncomeFplPctFromDB(
+L705: export async function loadMedicaidAdultIncomeFplPctFromDB(
+L725: export async function loadTANFEarnedIncomeDisregardFlatCentsFromDB(
+L780: export async function loadTANFEarnedIncomeDisregardGrossPctFromDB(
+L844: export async function loadTANFEarnedIncomeDisregardRemainderDivisorFromDB(
+L898: export async function loadSNAPDataBundle(
+L983: export interface StateEngineWithNonCore {
+LIMIT L68: `Jurisdiction '${jurisdictionCode}' is not configured${context ? ` (${context})` : ''}. ` +
+LIMIT L322: /** Stub data sources used when live integration sources are unavailable (e.g. city program APIs). */
+LIMIT L421: /** FPL decimal multiplier for gross income test, e.g. 1.30 (DB-backed, fail-closed per ADR-010). */
+LIMIT L423: /** FPL decimal multiplier for net income test, e.g. 1.00 (DB-backed, fail-closed per ADR-010). */
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/ak.rulesEngine.ts [source, 316 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class AlaskaRulesEngine {
+L134: title: 'Alaska SNAP',
+L209: title: 'Alaska ATAP (TANF)',
+L278: title: 'Alaska Medicaid',
+L316: export const alaskaRulesEngine = new AlaskaRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/al.rulesEngine.ts [source, 354 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class AlabamaRulesEngine {
+L155: title: 'Alabama SNAP',
+L156: description: '130% FPL gross income; resource test applies (no BBCE)',
+L231: title: 'Alabama TANF',
+L232: description: '~20% FPL income limit; 60-month federal lifetime limit',
+L319: title: 'Alabama Medicaid',
+L354: export const alabamaRulesEngine = new AlabamaRulesEngine();
+LIMIT L59: // ADR-010 fail-closed: resource limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/ar.rulesEngine.ts [source, 360 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L29: export class ArkansasRulesEngine {
+L130: title: 'Arkansas SNAP',
+L243: title: 'Arkansas TEA',
+L322: title: 'Arkansas Medicaid Expansion (Arkansas Works)',
+L360: export const arkansasRulesEngine = new ArkansasRulesEngine();
+LIMIT L150: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/az.rulesEngine.ts [source, 359 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class ArizonaRulesEngine {
+L136: title: 'Arizona SNAP',
+L137: description: '185% FPL BBCE; resource test waived',
+L212: title: 'EMPOWER',
+L283: title: 'AHCCCS',
+L351: title: 'Arizona LIHEAP Income Test — 60% SMI',
+L359: export const arizonaRulesEngine = new ArizonaRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/ca.rulesEngine.ts [source, 382 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L22: export class CaliforniaRulesEngine {
+L159: title: 'CalFresh',
+L246: title: 'CalWORKs',
+L247: description: '60-month lifetime limit, no asset test',
+L324: title: 'Medi-Cal',
+L325: description: 'Medi-Cal expansion program',
+L382: export const californiaRulesEngine = new CaliforniaRulesEngine();
+LIMIT L177: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+LIMIT L178: // Throws DATABASE_UNAVAILABLE on connectivity failure — no static fallback.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/chi.rulesEngine.ts [source, 375 lines]
+L20: export type ChiCityProgram =
+L29: export interface ChiCityProgramInput {
+L62: export interface ChiCityProgramResult {
+L77: export class ChicagoRulesEngine extends IllinoisRulesEngine {
+L362: function chiProgramName(program: ChiCityProgram): string {
+L375: export const chicagoRulesEngine = new ChicagoRulesEngine();
+LIMIT L17: // FPL lookups: DB-backed, fail-closed (ADR-010).
+LIMIT L36: * If omitted, computed from the live DB (ADR-010 fail-closed).
+LIMIT L100: * FPL is DB-backed and fail-closed (ADR-010).
+LIMIT L253: // COOK_SENIOR_EXEMPTION/income_limit_annual_dollars (ADR-010 fail-closed).
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/co.rulesEngine.ts [source, 373 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class ColoradoRulesEngine {
+L145: title: 'Colorado SNAP',
+L146: description: '200% FPL BBCE; resource test waived',
+L222: title: 'Colorado Works',
+L223: description: '130% FPL income limit; 48-month state lifetime limit',
+L292: title: 'Health First Colorado',
+L293: description: '138% FPL ACA expansion; 260% children; 195% pregnant',
+L359: title: 'Colorado LEAP Income Test — 60% SMI',
+L373: export const coloradoRulesEngine = new ColoradoRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/dc.rulesEngine.ts [source, 367 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L22: export class DCRulesEngine {
+L159: title: 'DC SNAP',
+L240: title: 'DC TANF',
+L241: description: '60-month lifetime limit, no asset test',
+L318: title: 'DC Medicaid',
+L319: description: 'DC has very generous Medicaid with 215% FPL for adults',
+L367: export const dcRulesEngine = new DCRulesEngine();
+LIMIT L177: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+LIMIT L178: // Throws DATABASE_UNAVAILABLE on connectivity failure — no static fallback.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/de.rulesEngine.ts [source, 363 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class DelawareRulesEngine {
+L136: title: 'Delaware SNAP',
+L137: description: '200% FPL BBCE; resource test waived',
+L212: title: 'Delaware TANF',
+L213: description: '17% FPL income limit; 48-month state lifetime limit',
+L282: title: 'Delaware Medicaid',
+L283: description: '138% FPL ACA expansion; 212% children/pregnant',
+L349: title: 'Delaware LIHEAP Income Test — 60% SMI',
+L363: export const delawareRulesEngine = new DelawareRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/fl.rulesEngine.ts [source, 393 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L28: export class FloridaRulesEngine {
+L129: title: 'Florida SNAP',
+L227: title: 'Florida TCA',
+L313: title: 'Florida Medicaid',
+L384: title: 'Florida LIHEAP Income Test — 150% FPL',
+L393: export const floridaRulesEngine = new FloridaRulesEngine();
+LIMIT L149: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/ga.rulesEngine.ts [source, 425 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class GeorgiaRulesEngine {
+L167: title: 'Georgia SNAP',
+L261: title: 'Georgia TANF',
+L339: title: 'Georgia Pathways',
+L411: title: 'Georgia LIHEAP Income Test — 60% SMI',
+L425: export const georgiaRulesEngine = new GeorgiaRulesEngine();
+LIMIT L192: // ADR-010 fail-closed: asset limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/hi.rulesEngine.ts [source, 316 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class HawaiiRulesEngine {
+L134: title: 'Hawaii SNAP',
+L209: title: 'Hawaii FAM (TANF)',
+L278: title: 'Hawaii Med-QUEST (Medicaid)',
+L316: export const hawaiiRulesEngine = new HawaiiRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/id.rulesEngine.ts [source, 355 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L29: export class IdahoRulesEngine {
+L128: title: 'Idaho SNAP',
+L242: title: 'Idaho TAFI',
+L319: title: 'Idaho Medicaid Expansion',
+L355: export const idahoRulesEngine = new IdahoRulesEngine();
+LIMIT L148: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/il.rulesEngine.ts [source, 420 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L32: export class IllinoisRulesEngine {
+L161: title: 'Illinois SNAP (BBCE)',
+L162: description: 'Illinois uses BBCE with 165% FPL gross income limit',
+L265: title: 'Illinois TANF',
+L340: title: 'Illinois Medicaid',
+L341: description: 'ACA expansion state; 138% FPL adult MAGI threshold',
+L411: title: 'Illinois IHAP Income Test — 60% SMI',
+L420: export const illinoisRulesEngine = new IllinoisRulesEngine();
+LIMIT L178: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/in.rulesEngine.ts [source, 451 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L23: export class IndianaRulesEngine {
+L150: title: 'Indiana SNAP',
+L151: description: 'Indiana uses federal SNAP eligibility without BBCE',
+L281: title: 'Indiana TANF',
+L282: description: '24-month consecutive limit, 60-month lifetime',
+L360: title: 'Indiana Medicaid',
+L361: description: 'HIP 2.0 expansion program since 2015',
+L442: title: 'IN EAP Income Test — 60% SMI',
+L451: export const indianaRulesEngine = new IndianaRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/ky.rulesEngine.ts [source, 333 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class KentuckyRulesEngine {
+L155: title: 'Kentucky SNAP',
+L156: description: '130% FPL gross income; resource test applies (no BBCE)',
+L231: title: 'KTAP',
+L232: description: '~56% FPL income limit; 60-month federal lifetime limit',
+L299: title: 'Kentucky Medicaid',
+L300: description: '138% FPL ACA expansion; 218% KCHIP; 185% pregnant',
+L333: export const kentuckyRulesEngine = new KentuckyRulesEngine();
+LIMIT L59: // ADR-010 fail-closed: resource limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/la.rulesEngine.ts [source, 336 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class LouisianaRulesEngine {
+L155: title: 'Louisiana SNAP',
+L156: description: '130% FPL gross income; resource test applies (no BBCE)',
+L231: title: 'FITAP',
+L232: description: '~15% FPL income limit; 24-month state time limit',
+L301: title: 'Louisiana Medicaid (Adult Group)',
+L336: export const louisianaRulesEngine = new LouisianaRulesEngine();
+LIMIT L59: // ADR-010 fail-closed: resource limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/ma.rulesEngine.ts [source, 367 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L22: export class MassachusettsRulesEngine {
+L137: title: 'Massachusetts SNAP',
+L138: description: '200% FPL BBCE; resource test waived',
+L215: title: 'TAFDC',
+L286: title: 'MassHealth',
+L287: description: '138% FPL ACA expansion; 300% children; 200% pregnant',
+L353: title: 'Massachusetts Fuel Assistance Income Test — 60% SMI',
+L367: export const massachusettsRulesEngine = new MassachusettsRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/md.rulesEngine.ts [source, 440 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L23: export class MarylandRulesEngine {
+L162: title: 'Maryland SNAP',
+L263: title: 'Maryland TCA',
+L264: description: '60-month lifetime limit, 185% FPL income test',
+L341: title: 'Maryland Medicaid',
+L342: description: 'HealthChoice managed care program',
+L431: title: 'MD OHEP Income Test — 60% SMI',
+L440: export const marylandRulesEngine = new MarylandRulesEngine();
+LIMIT L180: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+LIMIT L181: // Throws DATABASE_UNAVAILABLE on connectivity failure — no static fallback.
+LIMIT L190: // ADR-010 fail-closed: asset limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/me.rulesEngine.ts [source, 319 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L22: export class MaineRulesEngine {
+L135: title: 'Maine SNAP',
+L136: description: '185% FPL BBCE; resource test waived',
+L213: title: 'Maine ASPIRE',
+L214: description: '~46% FPL income limit; 60-month federal lifetime limit',
+L281: title: 'Maine MaineCare',
+L319: export const maineRulesEngine = new MaineRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/mi.rulesEngine.ts [source, 369 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L22: export class MichiganRulesEngine {
+L143: title: 'Michigan FAP',
+L144: description: 'Michigan uses BBCE with 200% FPL gross income limit',
+L239: title: 'Michigan FIP',
+L240: description: '60-month lifetime limit',
+L318: title: 'Michigan Medicaid',
+L319: description: 'Healthy Michigan Plan expansion',
+L369: export const michiganRulesEngine = new MichiganRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/mn.rulesEngine.ts [source, 319 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L22: export class MinnesotaRulesEngine {
+L137: title: 'Minnesota SNAP',
+L138: description: '165% FPL BBCE; resource test waived',
+L215: title: 'MFIP',
+L216: description: '~74% FPL income limit; 60-month federal lifetime limit',
+L285: title: 'Medical Assistance',
+L286: description: '138% FPL ACA expansion; 280% children; 278% pregnant',
+L319: export const minnesotaRulesEngine = new MinnesotaRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/mo.rulesEngine.ts [source, 336 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class MissouriRulesEngine {
+L157: title: 'Missouri SNAP',
+L158: description: '130% FPL gross income; resource test applies (no BBCE)',
+L233: title: 'MWA',
+L234: description: '~45% FPL income limit; 60-month federal lifetime limit',
+L301: title: 'MO HealthNet',
+L336: export const missouriRulesEngine = new MissouriRulesEngine();
+LIMIT L61: // ADR-010 fail-closed: resource limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/mt.rulesEngine.ts [source, 317 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class MontanaRulesEngine {
+L136: title: 'Montana SNAP',
+L137: description: '200% FPL BBCE; resource test waived',
+L214: title: 'Montana TANF',
+L215: description: '~46% FPL income limit; 60-month federal lifetime limit',
+L282: title: 'Montana Medicaid (HELP Act)',
+L317: export const montanaRulesEngine = new MontanaRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/nc.rulesEngine.ts [source, 375 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L20: export class NorthCarolinaRulesEngine {
+L143: title: 'North Carolina SNAP',
+L144: description: '130% FPL; no BBCE; resource test applies',
+L219: title: 'Work First',
+L292: title: 'NC Medicaid Expansion',
+L360: title: 'North Carolina LIEAP Income Test — 60% SMI',
+L375: export const northCarolinaRulesEngine = new NorthCarolinaRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/nd.rulesEngine.ts [source, 320 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class NorthDakotaRulesEngine {
+L136: title: 'North Dakota SNAP',
+L137: description: '200% FPL BBCE; resource test waived',
+L214: title: 'North Dakota TANF',
+L215: description: '~40% FPL income limit; 60-month federal lifetime limit',
+L282: title: 'North Dakota Medicaid',
+L320: export const northDakotaRulesEngine = new NorthDakotaRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/newYorkSnapPolicy.test.ts [test, 68 lines]
+L8: test('New York and New York City resolve their own official SNAP BBCE categories', () => {
+L25: test('dependent care, not the presence of a dependent child, selects the 200% category', () => {
+L44: test('missing household-category facts and expired policy data require manual review', () => {
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/newYorkSnapPolicy.ts [source, 62 lines]
+L6: export type NewYorkSnapHouseholdType =
+L11: export interface NewYorkSnapHouseholdFacts {
+L18: export interface NewYorkSnapPolicy {
+L23: export function resolveNewYorkSnapPolicy(
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/nh.rulesEngine.ts [source, 321 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class NewHampshireRulesEngine {
+L136: title: 'New Hampshire SNAP',
+L137: description: '185% FPL BBCE; resource test waived',
+L216: title: 'New Hampshire Family Assistance',
+L217: description: '~39% FPL income limit; 60-month federal lifetime limit',
+L284: title: 'New Hampshire Medicaid (NH Health Protection Program)',
+L321: export const newHampshireRulesEngine = new NewHampshireRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/nj.rulesEngine.ts [source, 364 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class NewJerseyRulesEngine {
+L137: title: 'New Jersey SNAP',
+L138: description: '185% FPL BBCE; resource test waived',
+L213: title: 'WorkFirst NJ',
+L214: description: '~30% FPL income limit; 60-month lifetime limit',
+L283: title: 'NJ FamilyCare',
+L284: description: '138% FPL ACA expansion; 350% children; 200% pregnant',
+L350: title: 'New Jersey LIHEAP Income Test — 60% SMI',
+L364: export const newJerseyRulesEngine = new NewJerseyRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/nm.rulesEngine.ts [source, 391 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L23: export class NewMexicoRulesEngine {
+L162: title: 'New Mexico SNAP',
+L259: title: 'NM Works',
+L260: description: '60-month lifetime limit, $2,000 asset limit',
+L337: title: 'Centennial Care',
+L338: description: 'New Mexico Centennial Care 2.0 managed care Medicaid',
+L391: export const newMexicoRulesEngine = new NewMexicoRulesEngine();
+LIMIT L180: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+LIMIT L181: // Throws DATABASE_UNAVAILABLE on connectivity failure — no static fallback.
+LIMIT L190: // ADR-010 fail-closed: asset limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/ny.rulesEngine.ts [source, 568 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L4: type StateEngineWithNonCore,
+L50: export class NYRulesEngine implements StateEngineWithNonCore {
+L120: title: 'BBCE Waiver Authority',
+L126: title: 'NY SNAP BBCE Expansion',
+L131: title: 'NY SNAP Income Limits',
+L132: description: 'NY SNAP income eligibility regulations',
+L191: title: 'SNAP Net Income Test',
+L192: description: 'Federal SNAP net income standard at 100% FPL',
+L196: title: 'SNAP Deductions',
+L197: description: 'Standard and earned income deductions',
+L252: title: 'BBCE Waiver Authority',
+L258: title: 'NY SNAP BBCE Expansion',
+L264: title: 'NY SNAP Regulations',
+L265: description: 'NY SNAP income eligibility regulations',
+L312: title: 'Family Assistance',
+L313: description: 'NY Family Assistance (TANF) statutory authority',
+L317: title: 'NY TANF Regulations',
+L318: description: 'NY Family Assistance payment standard regulations',
+L322: title: 'Federal TANF',
+L323: description: 'Federal TANF framework',
+L352: title: 'Family Assistance',
+L353: description: 'NY Family Assistance statutory authority — NY OTDA',
+L357: title: 'NY TANF Regulations',
+L358: description: 'NY Family Assistance payment standard',
+L362: title: 'Federal TANF',
+L423: title: 'Medicaid State Plan',
+L424: description: 'NY state Medicaid plan — NY DOH administering agency',
+L428: title: 'ACA Medicaid Expansion',
+L434: title: 'NY Medicaid',
+L435: description: 'New York Medicaid eligibility statute',
+L461: title: 'Medicaid State Plan',
+L462: description: 'NY state Medicaid plan',
+L466: title: 'ACA Medicaid Expansion',
+LIMIT L46: //             loadTANFMaxBenefitFromDB('NY', …) — ADR-010 fail-closed).
+LIMIT L275: * dependent children. Benefit standards are DB-backed (ADR-010 fail-closed).
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/nyc.rulesEngine.ts [source, 720 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L60: class NycRulesEngine extends NYRulesEngine {
+L119: title: 'SNAP Income Standards',
+L120: description: 'Federal SNAP income eligibility rules',
+L124: title: 'NY SNAP BBCE',
+L129: title: 'NY SNAP Income Limits',
+L130: description: 'NY SNAP income eligibility regulations',
+L224: title: 'SNAP Net Income Test',
+L225: description: 'Federal SNAP net income standard at 100% FPL',
+L229: title: 'SNAP Deductions',
+L230: description: 'Standard and earned income deductions',
+L234: title: 'Excess Shelter Deduction',
+L298: title: 'SNAP Income Standards',
+L299: description: 'Federal SNAP income and deduction rules',
+L303: title: 'NY SNAP BBCE',
+L308: title: 'NY SNAP Regulations',
+L309: description: 'NY SNAP income eligibility regulations',
+L363: title: 'Safety Net Assistance',
+L369: title: 'SNA Need Standards',
+L370: description: 'NY Safety Net Assistance monthly need standards',
+L402: title: 'Safety Net Assistance',
+L408: title: 'SNA Need Standard',
+L409: description: 'NY SNA need standard (applied locally by NYC HRA)',
+L413: title: 'Federal TANF',
+L480: title: 'Medicaid State Plan',
+L486: title: 'ACA Medicaid Expansion',
+L492: title: 'NY Medicaid',
+L493: description: 'New York Medicaid eligibility statute',
+L521: title: 'Medicaid State Plan',
+L522: description: 'NY state Medicaid plan — NYC HRA local administration',
+L526: title: 'ACA Medicaid Expansion',
+L527: description: '138% FPL MAGI adult threshold',
+L531: title: 'NY Medicaid',
+L532: description: 'New York Medicaid eligibility statute',
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/oh.rulesEngine.ts [source, 384 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L29: export class OhioRulesEngine {
+L128: title: 'Ohio SNAP',
+L229: title: 'Ohio Works First',
+L304: title: 'Ohio Medicaid',
+L305: description: 'ACA expansion state; 138% FPL adult MAGI threshold',
+L375: title: 'Ohio HEAP Income Test — 175% FPG',
+L384: export const ohioRulesEngine = new OhioRulesEngine();
+LIMIT L146: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/or.rulesEngine.ts [source, 316 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class OregonRulesEngine {
+L133: title: 'Oregon SNAP',
+L134: description: '185% FPL BBCE; resource test waived',
+L209: title: 'Oregon Works',
+L210: description: '~37% FPL; 60-month federal lifetime limit',
+L279: title: 'Oregon Health Plan',
+L280: description: '138% FPL ACA expansion; 305% children; 190% pregnant',
+L316: export const oregonRulesEngine = new OregonRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/pa.rulesEngine.ts [source, 555 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L27: export class PennsylvaniaRulesEngine {
+L166: title: 'Pennsylvania SNAP',
+L214: title: 'Tribal TANF Program Authority',
+L312: title: 'Pennsylvania TANF',
+L313: description: '60-month lifetime limit',
+L390: title: 'Pennsylvania Medicaid',
+L391: description: 'PA Medical Assistance with expansion',
+L545: title: 'Pennsylvania LIHEAP — COMPASS',
+L555: export const pennsylvaniaRulesEngine = new PennsylvaniaRulesEngine();
+LIMIT L231: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+LIMIT L232: // Throws DATABASE_UNAVAILABLE on connectivity failure — no static fallback.
+LIMIT L241: // ADR-010 fail-closed: asset limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/phl.rulesEngine.ts [source, 224 lines]
+L11: export type PhlCityProgram =
+L20: export interface PhlCityProgramInput {
+L42: export interface PhlCityProgramResult {
+L55: export const PHL_FPL_150_PCT_MULTIPLIER = 150;
+L56: export const PHL_FPL_175_PCT_MULTIPLIER = 175;
+L58: export class PhiladelphiaRulesEngine extends PennsylvaniaRulesEngine {
+L224: export const philadelphiaRulesEngine = new PhiladelphiaRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/ri.rulesEngine.ts [source, 323 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L22: export class RhodeIslandRulesEngine {
+L137: title: 'Rhode Island SNAP',
+L138: description: '185% FPL BBCE; resource test waived',
+L215: title: 'Rhode Island FIP',
+L284: title: 'Rhode Island RIte Care',
+L323: export const rhodeIslandRulesEngine = new RhodeIslandRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/sc.rulesEngine.ts [source, 357 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class SouthCarolinaRulesEngine {
+L155: title: 'South Carolina SNAP',
+L156: description: '130% FPL gross income; resource test applies (no BBCE)',
+L235: title: 'Family Independence',
+L236: description: '~28% FPL income limit; 24-month state time limit',
+L322: title: 'SC Healthy Connections',
+L357: export const southCarolinaRulesEngine = new SouthCarolinaRulesEngine();
+LIMIT L59: // ADR-010 fail-closed: resource limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/sd.rulesEngine.ts [source, 322 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L20: export class SouthDakotaRulesEngine {
+L138: title: 'South Dakota SNAP',
+L139: description: '130% FPL standard gross income test; no BBCE',
+L216: title: 'South Dakota TANF',
+L217: description: '~52% FPL income limit; 60-month federal lifetime limit',
+L284: title: 'South Dakota Medicaid',
+L322: export const southDakotaRulesEngine = new SouthDakotaRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/tn.rulesEngine.ts [source, 410 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class TennesseeRulesEngine {
+L142: title: 'Tennessee SNAP',
+L143: description: '130% FPL; no BBCE; resource test applies',
+L220: title: 'Families First',
+L290: title: 'TennCare',
+L329: title: 'TennCare',
+L330: description: 'No ACA expansion; 250% FPL children; 195% FPL pregnant',
+L396: title: 'Tennessee LIHEAP Income Test — 60% SMI',
+L410: export const tennesseeRulesEngine = new TennesseeRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/tx.rulesEngine.ts [source, 455 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L32: export class TexasRulesEngine {
+L148: title: 'Texas SNAP',
+L257: title: 'Texas Works TANF',
+L331: title: 'Texas Medicaid',
+L374: title: 'Texas Medicaid',
+L447: title: 'Texas CEAP Income Test — 150% FPIG',
+L455: export const texasRulesEngine = new TexasRulesEngine();
+LIMIT L166: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/us.rulesEngine.ts [source, 374 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L35: export class FederalBaselineRulesEngine {
+L202: title: 'Federal SNAP Eligibility',
+L246: title: 'Temporary Assistance for Needy Families',
+L335: title: 'Federal Medicaid Baseline',
+L374: export const federalBaselineRulesEngine = new FederalBaselineRulesEngine();
+LIMIT L25: *   - SNAP: calls loadSNAPDataBundle('US', ...) — DB-first, fail-closed (ADR-010).
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/ut.rulesEngine.ts [source, 483 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L25: export class UtahRulesEngine {
+L191: title: 'SNAP Eligibility',
+L327: title: 'Family Employment Program',
+L328: description: 'Utah TANF with 36-month lifetime limit',
+L427: title: 'Medicaid Eligibility',
+L428: description: 'Utah Medicaid expansion implemented 2020',
+L483: export const utahRulesEngine = new UtahRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/va.rulesEngine.ts [source, 410 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class VirginiaRulesEngine {
+L182: title: 'Virginia SNAP',
+L283: title: 'Virginia VIEW',
+L284: description: '24-month consecutive limit, 60-month lifetime',
+L361: title: 'Virginia Medicaid',
+L362: description: 'Virginia Medicaid expansion implemented 2019',
+L410: export const virginiaRulesEngine = new VirginiaRulesEngine();
+LIMIT L202: // ADR-010 fail-closed: max benefit loaded from tanf_income_limits DB table.
+LIMIT L203: // Throws DATABASE_UNAVAILABLE on connectivity failure — no static fallback.
+LIMIT L212: // ADR-010 fail-closed: asset limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/vt.rulesEngine.ts [source, 321 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L22: export class VermontRulesEngine {
+L137: title: 'Vermont SNAP',
+L138: description: '185% FPL BBCE; resource test waived',
+L215: title: 'Vermont Reach Up',
+L286: title: 'Vermont Global Commitment to Health',
+L321: export const vermontRulesEngine = new VermontRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/wa.rulesEngine.ts [source, 402 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L22: export class WashingtonRulesEngine {
+L156: title: 'Washington Basic Food',
+L157: description: '200% FPL BBCE; resource test waived',
+L252: title: 'WorkFirst',
+L253: description: '~30% FPL income limit; 60-month lifetime limit',
+L322: title: 'Apple Health',
+L323: description: '138% FPL ACA expansion; 312% children; 193% pregnant',
+L388: title: 'Washington LIHEAP Income Test — 150% FPL',
+L402: export const washingtonRulesEngine = new WashingtonRulesEngine();
+LIMIT L179: // ADR-010 fail-closed: asset limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/wi.rulesEngine.ts [source, 326 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class WisconsinRulesEngine {
+L135: title: 'Wisconsin SNAP',
+L136: description: '200% FPL BBCE; resource test waived',
+L211: title: 'Wisconsin Works',
+L284: title: 'BadgerCare Plus',
+L326: export const wisconsinRulesEngine = new WisconsinRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/wv.rulesEngine.ts [source, 331 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class WestVirginiaRulesEngine {
+L155: title: 'West Virginia SNAP',
+L156: description: '130% FPL gross income; resource test applies (no BBCE)',
+L229: title: 'WV WORKS',
+L230: description: '~35% FPL income limit; 60-month federal lifetime limit',
+L297: title: 'WV Medicaid',
+L298: description: '138% FPL ACA expansion; 300% children; 185% pregnant',
+L331: export const westVirginiaRulesEngine = new WestVirginiaRulesEngine();
+LIMIT L59: // ADR-010 fail-closed: resource limit loaded from program_parameters DB table.
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/jurisdictions/wy.rulesEngine.ts [source, 363 lines]
+L2: type StateEligibilityInput,
+L3: type StateEligibilityResult,
+L21: export class WyomingRulesEngine {
+L139: title: 'Wyoming SNAP',
+L140: description: '130% FPL standard gross income test; no BBCE',
+L217: title: 'Wyoming TANF',
+L218: description: '~36% FPL income limit; 60-month federal lifetime limit',
+L288: title: 'Wyoming Medicaid (non-expansion)',
+L325: title: 'Wyoming Medicaid (non-expansion)',
+L363: export const wyomingRulesEngine = new WyomingRulesEngine();
+
+FILE artifacts/jawn-iee/source/engine/policy/adapters/rulesEngineAdapter.service.ts [source, 1739 lines]
+L24: export interface HybridEligibilityPayload {
+L73: export interface HybridCalculationResult {
+L113: function createManualReviewError(
+L128: type RulesEngineAdapter = (
+L132: class RulesEngineAdapterService {
+L1301: description: 'Property Tax/Rent Rebate',
+L1306: description: 'Philadelphia Homestead Exemption ($100K reduction)',
+L1311: description: 'Longtime Owner Occupants Program',
+L1316: description: 'Senior Citizen Tax Freeze',
+L1320: description: 'Tiered Assistance Program (Water)',
+L1329: description: 'PACE/PACENET Prescription Assistance (PA)',
+L1336: description: 'Philadelphia Water Revenue Assistance Program (WRAP)',
+L1342: description: 'Philadelphia Wage Tax Refund (low-income residents)',
+L1354: description: "Maryland Renters' Tax Credit",
+L1360: description: "Homeowners' Tax Credit",
+L1366: description: 'Baltimore Senior Tax Credit',
+L1371: description: 'VA Real Estate Tax Relief',
+L1544: description: 'PA SNAP',
+L1553: description: 'VA SNAP',
+L1562: description: 'UT SNAP',
+L1571: description: 'IN SNAP',
+L1580: description: 'MI Food Assistance Program',
+L1739: export const rulesEngineAdapter = new RulesEngineAdapterService();
+LIMIT L90: status?: 'evaluated' | 'not_evaluated' | 'unavailable';
+LIMIT L117: reason: 'missing' | 'ambiguous' | 'invalid' | 'unavailable',
+LIMIT L265: /manualReviewRequired|DATABASE_CONFIG_ERROR|DATABASE_UNAVAILABLE/.test(
+LIMIT L274: : 'Required policy data is unavailable for manual review.',
+
+FILE artifacts/jawn-iee/source/engine/policy/ccdfLimitLookup.service.ts [source, 23 lines]
+L4: export async function getCcdfLimitFromParams(
+
+FILE artifacts/jawn-iee/source/engine/policy/chipLimitLookup.service.ts [source, 34 lines]
+L11: export async function getChipFplPercentFromParams(
+
+FILE artifacts/jawn-iee/source/engine/policy/clients/congressGovClient.service.ts [source, 647 lines]
+L71: export interface CongressBill {
+L96: export interface BillSearchResponse {
+L104: export interface BillDetailsResponse {
+L172: export interface BillAction {
+L188: export interface BillActionsResponse {
+L196: export interface BillCosponsor {
+L209: export interface BillCosponsorsResponse {
+L217: export interface BillCommittee {
+L229: export interface BillCommitteesResponse {
+L237: export interface BillSearchParams {
+L249: export class CongressGovClient {
+L647: export const congressGovClient = new CongressGovClient();
+LIMIT L263: 'Federal bill search features will be unavailable. Set DATA_GOV_API_KEY to enable.',
+LIMIT L292: 'Congress.gov API client is not configured — DATA_GOV_API_KEY is missing.',
+
+FILE artifacts/jawn-iee/source/engine/policy/clients/govInfoClient.service.ts [source, 363 lines]
+L17: interface GovInfoCollectionItem {
+L27: interface GovInfoCollectionResponse {
+L36: interface GovInfoPackageMetadata {
+L54: interface DownloadOptions {
+L60: export class GovInfoClient {
+L363: export const govInfoClient = new GovInfoClient();
+LIMIT L74: 'GovInfo sync features will be unavailable. Set DATA_GOV_API_KEY to enable.',
+LIMIT L102: 'GovInfo API client is not configured — DATA_GOV_API_KEY is missing.',
+
+FILE artifacts/jawn-iee/source/engine/policy/clients/govInfoVersionChecker.service.ts [source, 626 lines]
+L23: export interface VersionCheckResult {
+L35: export interface VersionCheckSummary {
+L42: export class GovInfoVersionChecker {
+L626: export const govInfoVersionChecker = new GovInfoVersionChecker();
+
+FILE artifacts/jawn-iee/source/engine/policy/configLookup.service.ts [source, 26 lines]
+L10: export async function getFnsPerBenchmark(): Promise<{
+
+FILE artifacts/jawn-iee/source/engine/policy/dataScrapers/ecfrBulkDownloader.service.ts [source, 628 lines]
+L25: interface ECFRDownloadResult {
+L32: interface ECFRSection {
+L39: class ECFRBulkDownloader {
+L153: title: '7',
+L189: title: '7',
+L236: type XmlN = Record<string, unknown>;
+L628: export const ecfrBulkDownloader = new ECFRBulkDownloader();
+
+FILE artifacts/jawn-iee/source/engine/policy/dataScrapers/irsDirectDownloader.service.ts [source, 381 lines]
+L12: interface IRSPublication {
+L27: export class IRSDirectDownloader {
+L381: export const irsDirectDownloader = new IRSDirectDownloader();
+
+FILE artifacts/jawn-iee/source/engine/policy/dataScrapers/marylandLegislatureScraper.service.ts [source, 19 lines]
+L11: type ScrapeResult,
+L16: type ScrapeResult,
+L19: export const marylandLegislatureScraper = getStateLegislatureScraper('MD');
+
+FILE artifacts/jawn-iee/source/engine/policy/dataScrapers/primarySourceMonitor.service.ts [source, 352 lines]
+L18: export interface ExtractedRule {
+L28: interface ManualSectionMetadata {
+L35: export interface MonitoringStatus {
+L48: export interface TransmittalDocument {
+L63: export interface ManualSection {
+L73: export class PrimarySourceMonitor {
+L352: export const primarySourceMonitor = new PrimarySourceMonitor();
+
+FILE artifacts/jawn-iee/source/engine/policy/dataScrapers/stateLegislatureRegistry.ts [source, 722 lines]
+L21: type JurisdictionId =
+L79: export interface LegislatureConfig {
+L101: export const STATE_LEGISLATURE_CONFIGS: Record<string, LegislatureConfig> = {
+L629: export function getLegislatureConfig(
+L635: export function getSupportedLegislatureStates(): string[] {
+L644: export function isLegislatureInSession(jurisdictionCode: string): boolean {
+L663: export async function isLegislatureInSessionDb(
+L706: export async function loadSessionWindowsFromDb(): Promise<
+LIMIT L14: * unavailable, so the scraper remains functional in offline/test environments.
+LIMIT L692: // DB unavailable — fall through to hardcoded values
+LIMIT L719: // DB unavailable — callers will fall back to hardcoded sessionMonths
+
+FILE artifacts/jawn-iee/source/engine/policy/dataScrapers/stateLegislatureScraper.service.ts [source, 664 lines]
+L24: type LegislatureConfig,
+L27: export interface ScrapeResult {
+L37: interface BillListItem {
+L46: interface BillDetails {
+L82: export class StateLegislatureScraper {
+L655: export function getStateLegislatureScraper(
+
+FILE artifacts/jawn-iee/source/engine/policy/documentation/platformDocumentation.service.ts [source, 440 lines]
+L13: export interface DocumentationSection {
+L24: export interface PlatformDocumentationConfig {
+L36: export const PLATFORM_DOCUMENTATION: PlatformDocumentationConfig = {
+L71: title: 'Neural Layer — AI Reads & Explains',
+L78: title: 'Symbolic Layer — the Z3 Solver Checks It',
+L85: title: 'Grounded Response — Conversational + Deterministic',
+L111: title: 'Upload',
+L118: title: 'Segment',
+L125: title: 'Extract (Z3 Formalization)',
+L132: title: 'Human Approval',
+L152: title: 'Critical Compliance Feature',
+L157: title: 'Built-In Safeguards',
+L166: title: 'Access Control',
+L186: title: 'Gemini 2.5 Flash',
+L201: title: 'Z3 SMT Solver',
+L217: title: 'Rules-as-Code Layer',
+L235: title: 'Z3 Theorem Prover',
+L242: title: 'Rules as Code Movement',
+L248: title: 'Neuro-Symbolic AI',
+L271: label: 'Code of Federal Regulations (CFR)',
+L276: label: 'Maryland COMAR Regulations',
+L281: label: 'USDA FNS Policy Guidance',
+L286: label: 'Maryland DHS Policy Manuals',
+L351: description: 'JAWN adheres to the following compliance frameworks:',
+L423: export function getPlatformDocumentation(): PlatformDocumentationConfig {
+L430: export function getDocumentationSection(
+
+FILE artifacts/jawn-iee/source/engine/policy/dto/policyAndRules.dto.ts [source, 194 lines]
+L19: export const PolicySourceCreateInputSchema = z.object({
+L39: export type PolicySourceCreateInput = z.infer<
+L43: export const PolicySourceUpdateInputSchema = z.object({
+L54: export type PolicySourceUpdateInput = z.infer<
+L58: export const PolicySyncStatusUpdateInputSchema = z.object({
+L67: export type PolicySyncStatusUpdateInput = z.infer<
+L75: export const StatutorySourceUpdateInputSchema = z.object({
+L87: export type StatutorySourceUpdateInput = z.infer<
+L95: export const MarylandBillUpdateInputSchema = z.object({
+L116: export type MarylandBillUpdateInput = z.infer<
+L124: export const JurisdictionEligibilityAdapterUpdateInputSchema = z.object({
+L135: export type JurisdictionEligibilityAdapterUpdateInput = z.infer<
+L143: export const JurisdictionProfileUpdateInputSchema = z.object({
+L155: export type JurisdictionProfileUpdateInput = z.infer<
+L163: export const LegalOntologyTermUpdateInputSchema = z.object({
+L174: export type LegalOntologyTermUpdateInput = z.infer<
+L182: export const PolicySourceStatusUpdateInputSchema = z.object({
+L192: export type PolicySourceStatusUpdateInput = z.infer<
+
+FILE artifacts/jawn-iee/source/engine/policy/eligibilityPolicySelection.service.test.ts [test, 57 lines]
+L8: function assertSelectionError(
+L19: describe('normalizeEligibilityPolicySelection', () => {
+L20: test('normalizes an explicit supported SNAP selection', () => {
+L27: test('requires jurisdiction and program inputs', () => {
+L38: test('normalizes non-SNAP selections without claiming rule availability', () => {
+L47: test('rejects unknown jurisdiction and program codes', () => {
+
+FILE artifacts/jawn-iee/source/engine/policy/eligibilityPolicySelection.service.ts [source, 100 lines]
+L5: type ProgramCode,
+L12: export type EligibilityPolicySelectionErrorCode =
+L18: export class EligibilityPolicySelectionError extends Error {
+L46: export interface EligibilityPolicySelection {
+L55: export function normalizeEligibilityPolicySelection(
+
+FILE artifacts/jawn-iee/source/engine/policy/embeddings.ts [source, 11 lines]
+LIMIT L5: * from a stable sibling path (tested via vi.mock('../../engine/policy/embeddings')).
+
+FILE artifacts/jawn-iee/source/engine/policy/embeddings/policyEmbeddingRefresh.service.ts [source, 68 lines]
+L13: export interface EmbeddingRefreshResult extends Record<string, unknown> {
+L25: export async function embedFormalRuleById(id: string): Promise<boolean> {
+L38: export async function embedRuleFragmentById(id: string): Promise<boolean> {
+L54: export async function refreshPolicyEmbeddings(
+LIMIT L31: 'jawn_iee.rac_rules has no embedding column; external index unavailable',
+LIMIT L44: 'approved RAC projections have no embedding column; external index unavailable',
+
+FILE artifacts/jawn-iee/source/engine/policy/fiscalYearParams.service.ts [source, 102 lines]
+L41: type FiscalYearConfig,
+L42: type FullBenefitCalculation,
+L43: type ScreenerCreditParams,
+L66: export const getFiscalYearConfigAsync: (
+L78: export async function getTanfMaxBenefitAsync(
+L93: export async function calculateAllBenefitsAsync(
+LIMIT L12: *  No fallback: missing, stale, or unavailable policy data fails closed so a
+LIMIT L24: *  DATABASE_UNAVAILABLE  — DB connectivity failure; callers must hold the
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-chip.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_AZ_CHIP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-snap-variant-2.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_AZ_SNAP_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-snap.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_AZ_SNAP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-tanf-variant-2.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_AZ_TANF_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-tanf.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_AZ_TANF_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-co-chip.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_CO_CHIP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-co-snap-variant-2.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_CO_SNAP_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-co-snap.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_CO_SNAP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-co-tanf-variant-2.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_CO_TANF_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-co-tanf.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_CO_TANF_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-de-chip.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_DE_CHIP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-de-snap-variant-2.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_DE_SNAP_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-de-snap.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_DE_SNAP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-de-tanf-variant-2.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_DE_TANF_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-de-tanf.rules.ts [source, 22 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_DE_TANF_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ga-chip.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_GA_CHIP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ga-snap-variant-2.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_GA_SNAP_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ga-snap.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_GA_SNAP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ga-tanf-variant-2.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_GA_TANF_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ga-tanf.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_GA_TANF_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-index.ts [source, 141 lines]
+L95: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ma-chip.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_MA_CHIP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ma-snap-variant-2.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_MA_SNAP_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ma-snap.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_MA_SNAP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ma-tanf-variant-2.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_MA_TANF_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ma-tanf.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_MA_TANF_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nc-chip.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NC_CHIP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nc-snap-variant-2.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NC_SNAP_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nc-snap.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NC_SNAP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nc-tanf-variant-2.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NC_TANF_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nc-tanf.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NC_TANF_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nj-chip.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NJ_CHIP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nj-snap-variant-2.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NJ_SNAP_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nj-snap.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NJ_SNAP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nj-tanf-variant-2.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NJ_TANF_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nj-tanf.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NJ_TANF_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-tn-chip.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_TN_CHIP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-tn-snap-variant-2.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_TN_SNAP_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-tn-snap.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_TN_SNAP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-tn-tanf-variant-2.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_TN_TANF_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-tn-tanf.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_TN_TANF_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-wa-chip.rules.ts [source, 25 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_WA_CHIP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-wa-snap-variant-2.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_WA_SNAP_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-wa-snap.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_WA_SNAP_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-wa-tanf-variant-2.rules.ts [source, 23 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_WA_TANF_VARIANT_2_RULES: StateAxiomSeed[] =
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-wa-tanf.rules.ts [source, 24 lines]
+L4: export const GA_WA_CO_NJ_DE_MA_NC_TN_AZ_WA_TANF_RULES: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-az-ccdf-variant-2.rules.ts [source, 31 lines]
+L4: export const LIHEAP_CCDF_AZ_CCDF_VARIANT_2_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-az-ccdf.rules.ts [source, 28 lines]
+L4: export const LIHEAP_CCDF_AZ_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-az-liheap.rules.ts [source, 29 lines]
+L4: export const LIHEAP_CCDF_AZ_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ca-ccdf.rules.ts [source, 28 lines]
+L4: export const LIHEAP_CCDF_CA_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-co-ccdf-variant-2.rules.ts [source, 29 lines]
+L4: export const LIHEAP_CCDF_CO_CCDF_VARIANT_2_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-co-ccdf.rules.ts [source, 25 lines]
+L4: export const LIHEAP_CCDF_CO_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-co-liheap.rules.ts [source, 29 lines]
+L4: export const LIHEAP_CCDF_CO_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-dc-ccdf.rules.ts [source, 27 lines]
+L4: export const LIHEAP_CCDF_DC_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-de-ccdf-variant-2.rules.ts [source, 30 lines]
+L4: export const LIHEAP_CCDF_DE_CCDF_VARIANT_2_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-de-ccdf.rules.ts [source, 26 lines]
+L4: export const LIHEAP_CCDF_DE_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-de-liheap.rules.ts [source, 29 lines]
+L4: export const LIHEAP_CCDF_DE_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-fl-ccdf.rules.ts [source, 27 lines]
+L4: export const LIHEAP_CCDF_FL_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-fl-liheap.rules.ts [source, 30 lines]
+L4: export const LIHEAP_CCDF_FL_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ga-ccdf-variant-2.rules.ts [source, 30 lines]
+L4: export const LIHEAP_CCDF_GA_CCDF_VARIANT_2_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ga-ccdf.rules.ts [source, 26 lines]
+L4: export const LIHEAP_CCDF_GA_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ga-liheap.rules.ts [source, 29 lines]
+L4: export const LIHEAP_CCDF_GA_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-il-ccdf.rules.ts [source, 27 lines]
+L4: export const LIHEAP_CCDF_IL_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-in-ccdf.rules.ts [source, 27 lines]
+L4: export const LIHEAP_CCDF_IN_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-index.ts [source, 144 lines]
+L97: export const LIHEAP_CCDF_AXIOMS: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ma-ccdf-variant-2.rules.ts [source, 30 lines]
+L4: export const LIHEAP_CCDF_MA_CCDF_VARIANT_2_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ma-ccdf.rules.ts [source, 27 lines]
+L4: export const LIHEAP_CCDF_MA_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ma-liheap.rules.ts [source, 30 lines]
+L4: export const LIHEAP_CCDF_MA_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-md-ccdf.rules.ts [source, 27 lines]
+L4: export const LIHEAP_CCDF_MD_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-mi-ccdf.rules.ts [source, 26 lines]
+L4: export const LIHEAP_CCDF_MI_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-mi-liheap.rules.ts [source, 29 lines]
+L4: export const LIHEAP_CCDF_MI_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nc-ccdf-variant-2.rules.ts [source, 30 lines]
+L4: export const LIHEAP_CCDF_NC_CCDF_VARIANT_2_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nc-ccdf.rules.ts [source, 26 lines]
+L4: export const LIHEAP_CCDF_NC_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nc-liheap.rules.ts [source, 29 lines]
+L4: export const LIHEAP_CCDF_NC_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nj-ccdf-variant-2.rules.ts [source, 31 lines]
+L4: export const LIHEAP_CCDF_NJ_CCDF_VARIANT_2_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nj-ccdf.rules.ts [source, 25 lines]
+L4: export const LIHEAP_CCDF_NJ_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nj-liheap.rules.ts [source, 29 lines]
+L4: export const LIHEAP_CCDF_NJ_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nm-ccdf.rules.ts [source, 26 lines]
+L4: export const LIHEAP_CCDF_NM_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ny-ccdf.rules.ts [source, 27 lines]
+L4: export const LIHEAP_CCDF_NY_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-oh-ccdf.rules.ts [source, 27 lines]
+L4: export const LIHEAP_CCDF_OH_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-oh-liheap.rules.ts [source, 31 lines]
+L4: export const LIHEAP_CCDF_OH_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-pa-ccdf.rules.ts [source, 28 lines]
+L4: export const LIHEAP_CCDF_PA_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-tn-ccdf-variant-2.rules.ts [source, 30 lines]
+L4: export const LIHEAP_CCDF_TN_CCDF_VARIANT_2_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-tn-ccdf.rules.ts [source, 27 lines]
+L4: export const LIHEAP_CCDF_TN_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-tn-liheap.rules.ts [source, 29 lines]
+L4: export const LIHEAP_CCDF_TN_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-tx-ccdf.rules.ts [source, 27 lines]
+L4: export const LIHEAP_CCDF_TX_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-tx-liheap.rules.ts [source, 32 lines]
+L4: export const LIHEAP_CCDF_TX_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ut-ccdf.rules.ts [source, 27 lines]
+L4: export const LIHEAP_CCDF_UT_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ut-liheap.rules.ts [source, 28 lines]
+L4: export const LIHEAP_CCDF_UT_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-va-ccdf.rules.ts [source, 28 lines]
+L4: export const LIHEAP_CCDF_VA_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-wa-ccdf-variant-2.rules.ts [source, 30 lines]
+L4: export const LIHEAP_CCDF_WA_CCDF_VARIANT_2_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-wa-ccdf.rules.ts [source, 26 lines]
+L4: export const LIHEAP_CCDF_WA_CCDF_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-wa-liheap.rules.ts [source, 30 lines]
+L4: export const LIHEAP_CCDF_WA_LIHEAP_RULES: LiheapCcdfAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/nslpRules.ts [source, 144 lines]
+L33: export interface PolicyRuleDefinition {
+L52: export const NSLP_FREE_MEALS_RULE: PolicyRuleDefinition = {
+L76: export const NSLP_REDUCED_MEALS_RULE: PolicyRuleDefinition = {
+L99: export const NSLP_DIRECT_CERTIFICATION_RULE: PolicyRuleDefinition = {
+L122: export const NSLP_SCHOOL_ENROLLMENT_RULE: PolicyRuleDefinition = {
+L139: export const NSLP_RULES: PolicyRuleDefinition[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/ruleTypes.ts [source, 20 lines]
+L1: export const FY2026 = new Date('2025-10-01');
+L2: export interface StateAxiom {
+L16: export interface StateAxiomSeed extends StateAxiom {}
+L17: export interface LiheapCcdfAxiom extends StateAxiom {
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/section8Rules.ts [source, 140 lines]
+L27: export interface PolicyRuleDefinition {
+L46: export const SECTION8_INCOME_RULE: PolicyRuleDefinition = {
+L69: export const SECTION8_ELI_PREFERENCE_RULE: PolicyRuleDefinition = {
+L95: export const SECTION8_PAYMENT_STANDARD_RULE: PolicyRuleDefinition = {
+L119: export const SECTION8_CITIZENSHIP_RULE: PolicyRuleDefinition = {
+L135: export const SECTION8_RULES: PolicyRuleDefinition[] = [
+LIMIT L92: * contribution, so this calculation is intentionally unavailable and requires
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-ca-liheap.rules.ts [source, 30 lines]
+L4: export const STATE_ENERGY_CA_LIHEAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-ca-medicaid.rules.ts [source, 20 lines]
+L4: export const STATE_ENERGY_CA_MEDICAID_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-ca-snap.rules.ts [source, 22 lines]
+L4: export const STATE_ENERGY_CA_SNAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-dc-liheap.rules.ts [source, 28 lines]
+L4: export const STATE_ENERGY_DC_LIHEAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-dc-medicaid.rules.ts [source, 20 lines]
+L4: export const STATE_ENERGY_DC_MEDICAID_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-dc-snap.rules.ts [source, 21 lines]
+L4: export const STATE_ENERGY_DC_SNAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-dc-tanf.rules.ts [source, 24 lines]
+L4: export const STATE_ENERGY_DC_TANF_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-il-liheap.rules.ts [source, 29 lines]
+L4: export const STATE_ENERGY_IL_LIHEAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-in-liheap.rules.ts [source, 23 lines]
+L4: export const STATE_ENERGY_IN_LIHEAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-in-medicaid.rules.ts [source, 19 lines]
+L4: export const STATE_ENERGY_IN_MEDICAID_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-in-snap.rules.ts [source, 19 lines]
+L4: export const STATE_ENERGY_IN_SNAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-index.ts [source, 78 lines]
+L53: export const STATE_ENERGY_AXIOMS: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-md-liheap.rules.ts [source, 24 lines]
+L4: export const STATE_ENERGY_MD_LIHEAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-mi-medicaid.rules.ts [source, 19 lines]
+L4: export const STATE_ENERGY_MI_MEDICAID_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-mi-snap.rules.ts [source, 19 lines]
+L4: export const STATE_ENERGY_MI_SNAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-nm-liheap.rules.ts [source, 27 lines]
+L4: export const STATE_ENERGY_NM_LIHEAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-nm-medicaid.rules.ts [source, 20 lines]
+L4: export const STATE_ENERGY_NM_MEDICAID_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-nm-snap.rules.ts [source, 22 lines]
+L4: export const STATE_ENERGY_NM_SNAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-ny-liheap.rules.ts [source, 31 lines]
+L4: export const STATE_ENERGY_NY_LIHEAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-pa-liheap.rules.ts [source, 28 lines]
+L4: export const STATE_ENERGY_PA_LIHEAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-ut-medicaid.rules.ts [source, 20 lines]
+L4: export const STATE_ENERGY_UT_MEDICAID_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-ut-snap.rules.ts [source, 20 lines]
+L4: export const STATE_ENERGY_UT_SNAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-va-liheap.rules.ts [source, 28 lines]
+L4: export const STATE_ENERGY_VA_LIHEAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-va-medicaid.rules.ts [source, 19 lines]
+L4: export const STATE_ENERGY_VA_MEDICAID_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-va-snap.rules.ts [source, 21 lines]
+L4: export const STATE_ENERGY_VA_SNAP_RULES: StateAxiom[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/governedRules/wicRules.ts [source, 306 lines]
+L25: export interface PolicyRuleDefinition {
+L51: export const WIC_ADJUNCT_RULE: PolicyRuleDefinition = {
+L96: export const WIC_CHIP_ADJUNCT_RULE_MD: PolicyRuleDefinition = {
+L129: export const WIC_CHIP_ADJUNCT_RULE_PA: PolicyRuleDefinition = {
+L166: export const WIC_CHIP_ADJUNCT_RULE_DC: PolicyRuleDefinition = {
+L202: export const WIC_CHIP_ADJUNCT_RULE_NM: PolicyRuleDefinition = {
+L242: export const WIC_CHIP_ADJUNCT_RULE_VA: PolicyRuleDefinition = {
+L271: export const WIC_NUTRITIONAL_RISK_RULE: PolicyRuleDefinition = {
+L285: export const WIC_PARTICIPANT_CATEGORY_RULE: PolicyRuleDefinition = {
+L299: export const WIC_EXECUTABLE_RULES: readonly PolicyRuleDefinition[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/jurisdictionWaiver.service.ts [source, 249 lines]
+L32: type JurisdictionWaiver,
+L41: export interface WaiverEligibilityResult {
+L87: export async function getActiveWaiverForJurisdiction(
+L147: export function applyWaiverToMAGIResult(
+L217: export async function evaluateWithJurisdictionWaiver(
+LIMIT L16: *   - `getActiveWaiverForJurisdiction()` is fail-closed: it throws on DB error.
+LIMIT L80: * FAIL-CLOSED: throws on DB error — callers must handle or surface the error.
+
+FILE artifacts/jawn-iee/source/engine/policy/medicaidLimitLookup.service.ts [source, 148 lines]
+L8: function toDateStr(d: Date): string {
+L12: function todayStr(): string {
+L16: function activeDateCondition(
+L38: function sanitizeCategory(cat: string): string {
+L42: export interface MedicaidLimitsResult {
+L50: export async function getMedicaidLimitsFromParams(
+
+FILE artifacts/jawn-iee/source/engine/policy/monitoring/z3SkipAlertSweep.service.ts [source, 440 lines]
+L65: export interface Z3SkipAlertSweepResult {
+L81: async function getPlatformAdminEmails(): Promise<string[]> {
+L116: function buildEmailHtml(
+L186: function buildEmailText(
+L230: export async function runZ3SkipAlertSweep(): Promise<Z3SkipAlertSweepResult> {
+L438: export function _resetAlertState(): void {
+LIMIT L370: '[z3SkipAlertSweep] SMTP not configured — email notifications suppressed',
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/.gitkeep [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/calFreshOntology.service.ts [source, 378 lines]
+L15: export interface CalFreshConcept {
+L327: export class CalFreshOntologyService {
+L378: export const calFreshOntologyService = new CalFreshOntologyService();
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/legalOntology.service.ts [source, 747 lines]
+L32: export type OntologyDomain =
+L54: export type RelationshipType =
+L65: export interface CreateTermInput {
+L79: export interface CreateRelationshipInput {
+L88: export interface SimilarTerm {
+L95: class LegalOntologyService {
+L747: export const legalOntologyService = new LegalOntologyService();
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/baseConcepts.ts [source, 421 lines]
+L3: export const BASE_FEDERAL_CONCEPTS: InsertOntologyConcept[] = [
+L173: export const SNAP_CONCEPTS: InsertOntologyConcept[] = [
+L243: export const MEDICAID_CONCEPTS: InsertOntologyConcept[] = [
+L279: export const TANF_CONCEPTS: InsertOntologyConcept[] = [
+L323: export const SSI_CONCEPTS: InsertOntologyConcept[] = [
+L369: export const LIHEAP_CONCEPTS: InsertOntologyConcept[] = [
+L414: export const ALL_BASE_CONCEPTS = [
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/baseRules.ts [source, 1489 lines]
+L3: export const SNAP_FEDERAL_RULES: InsertOntologyRule[] = [
+L443: export const MEDICAID_FEDERAL_RULES: InsertOntologyRule[] = [
+L710: export const TANF_FEDERAL_RULES: InsertOntologyRule[] = [
+L950: export const SSI_FEDERAL_RULES: InsertOntologyRule[] = [
+L1179: export const LIHEAP_FEDERAL_RULES: InsertOntologyRule[] = [
+L1351: export const VITA_TAX_RULES: InsertOntologyRule[] = [
+L1482: export const ALL_FEDERAL_RULES = [
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/AK_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/AK_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/AK_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/AZ_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/AZ_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/AZ_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/CA_LIHEAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/CA_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/CA_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/CA_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/CO_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/CO_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/CO_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/DC_LIHEAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/DC_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/DC_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/DC_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/DE_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/DE_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/DE_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/FL_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/GA_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/GA_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/GA_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/HI_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/HI_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/HI_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/ID_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/ID_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/ID_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/IL_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/IN_LIHEAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/IN_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/IN_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/IN_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MA_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MA_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MA_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MD_LIHEAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MD_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MD_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MD_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/ME_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/ME_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/ME_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MI_LIHEAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MI_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MI_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MI_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MT_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MT_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/MT_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NC_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NC_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NC_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/ND_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/ND_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/ND_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NH_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NH_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NH_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NJ_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NJ_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NJ_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NM_LIHEAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NM_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NM_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/NM_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/OH_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/PA_LIHEAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/PA_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/PA_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/PA_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/PHL_CITY_PROGRAM_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/PHL_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/RI_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/RI_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/RI_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/SD_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/SD_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/SD_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/SSI_FEDERAL_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/TN_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/TN_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/TN_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/TX_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/UT_LIHEAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/UT_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/UT_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/UT_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/VA_LIHEAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/VA_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/VA_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/VA_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/VT_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/VT_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/VT_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/WA_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/WA_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/WA_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/WY_MEDICAID_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/WY_SNAP_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/WY_TANF_RULES.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules/manifest.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/index.ts [source, 39 lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontology/stateRules.ts [source, 229 lines]
+L7: type RuleGroup = InsertOntologyRule[];
+L10: function load(name: string): RuleGroup {
+L22: export const MD_SNAP_RULES: RuleGroup = load('MD_SNAP_RULES');
+L23: export const MD_MEDICAID_RULES: RuleGroup = load('MD_MEDICAID_RULES');
+L24: export const MD_TANF_RULES: RuleGroup = load('MD_TANF_RULES');
+L25: export const UT_SNAP_RULES: RuleGroup = load('UT_SNAP_RULES');
+L26: export const UT_MEDICAID_RULES: RuleGroup = load('UT_MEDICAID_RULES');
+L27: export const IN_SNAP_RULES: RuleGroup = load('IN_SNAP_RULES');
+L28: export const IN_MEDICAID_RULES: RuleGroup = load('IN_MEDICAID_RULES');
+L29: export const MI_SNAP_RULES: RuleGroup = load('MI_SNAP_RULES');
+L30: export const MI_MEDICAID_RULES: RuleGroup = load('MI_MEDICAID_RULES');
+L31: export const UT_TANF_RULES: RuleGroup = load('UT_TANF_RULES');
+L32: export const IN_TANF_RULES: RuleGroup = load('IN_TANF_RULES');
+L33: export const MI_TANF_RULES: RuleGroup = load('MI_TANF_RULES');
+L34: export const MD_LIHEAP_RULES: RuleGroup = load('MD_LIHEAP_RULES');
+L35: export const UT_LIHEAP_RULES: RuleGroup = load('UT_LIHEAP_RULES');
+L36: export const IN_LIHEAP_RULES: RuleGroup = load('IN_LIHEAP_RULES');
+L37: export const MI_LIHEAP_RULES: RuleGroup = load('MI_LIHEAP_RULES');
+L38: export const PA_SNAP_RULES: RuleGroup = load('PA_SNAP_RULES');
+L39: export const VA_SNAP_RULES: RuleGroup = load('VA_SNAP_RULES');
+L40: export const CA_SNAP_RULES: RuleGroup = load('CA_SNAP_RULES');
+L41: export const DC_SNAP_RULES: RuleGroup = load('DC_SNAP_RULES');
+L42: export const PHL_SNAP_RULES: RuleGroup = load('PHL_SNAP_RULES');
+L43: export const PHL_CITY_PROGRAM_RULES: RuleGroup = load('PHL_CITY_PROGRAM_RULES');
+L44: export const NM_SNAP_RULES: RuleGroup = load('NM_SNAP_RULES');
+L45: export const PA_MEDICAID_RULES: RuleGroup = load('PA_MEDICAID_RULES');
+L46: export const PA_TANF_RULES: RuleGroup = load('PA_TANF_RULES');
+L47: export const PA_LIHEAP_RULES: RuleGroup = load('PA_LIHEAP_RULES');
+L48: export const VA_MEDICAID_RULES: RuleGroup = load('VA_MEDICAID_RULES');
+L49: export const VA_TANF_RULES: RuleGroup = load('VA_TANF_RULES');
+L50: export const VA_LIHEAP_RULES: RuleGroup = load('VA_LIHEAP_RULES');
+L51: export const CA_MEDICAID_RULES: RuleGroup = load('CA_MEDICAID_RULES');
+L52: export const CA_TANF_RULES: RuleGroup = load('CA_TANF_RULES');
+L53: export const CA_LIHEAP_RULES: RuleGroup = load('CA_LIHEAP_RULES');
+L54: export const DC_MEDICAID_RULES: RuleGroup = load('DC_MEDICAID_RULES');
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontologyLifecycle.service.test.ts [test, 124 lines]
+L46: test('reconciles an approved publication and audits the result', async () => {
+L67: test('repeated reconciliation may be audited as idempotent', async () => {
+L83: test('failed projection is audited and propagated', async () => {
+L109: test('replacement accepts a separately identified authorized operator', async () => {
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontologyLifecycle.service.ts [source, 193 lines]
+L9: type ApprovedOntologyPublication,
+L12: export type OntologyLifecycleOperation = 'reconcile' | 'replace';
+L14: export interface OntologyLifecycleAuthorization {
+L21: export interface OntologyLifecycleAuditEvent {
+L34: export interface OntologyLifecycleDependencies {
+L43: function validateAuthorization(
+L57: async function defaultAudit(
+L80: async function appendTransactionalAudit(
+L119: export async function runOntologyLifecycle(
+L173: export const reconcileApprovedOntology = (
+L184: export const replaceApprovedOntology = (
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontologyMatcher.service.ts [source, 691 lines]
+L10: interface ConceptMatch {
+L16: interface RuleMatch {
+L22: class OntologyMatcherService {
+L650: export const ontologyMatcherService = new OntologyMatcherService();
+L652: export async function getVerifiedFormalRulesList() {
+L684: export async function getOntologyTermCount() {
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontologyPublication.integration.test.ts [test, 211 lines]
+L9: function publicationFixture(key: string, version: string, digest: string) {
+L42: async function requireOntologySchema(
+LIMIT L200: throw new Error('audit unavailable');
+LIMIT L204: /audit unavailable/,
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontologyPublication.service.test.ts [test, 77 lines]
+L6: type ApprovedOntologyPublication,
+L22: test('ontology publication requires provenance and approval metadata', () => {
+L42: test('unapproved or ineffective ontology publications are never effective', () => {
+
+FILE artifacts/jawn-iee/source/engine/policy/ontologies/ontologyPublication.service.ts [source, 283 lines]
+L7: type InsertOntologyConcept,
+L8: type InsertOntologyRule,
+L11: type OntologyTransaction = Parameters<
+L15: export type ApprovedOntologyPublication = {
+L28: export function validateApprovedOntologyPublication(
+L63: export function isEffectiveApprovedPublication(
+L82: export type OntologyProjectionResult = {
+L89: async function existingProjection(
+L137: export async function projectApprovedOntology(
+L237: export async function importApprovedOntology(
+L245: export async function getApprovedOntologyVersion(
+L268: export async function isOntologyProjectionReady(
+
+FILE artifacts/jawn-iee/source/engine/policy/parameterBindingSnapshot.test.ts [test, 225 lines]
+L9: type ProgramParameterBinding,
+L13: function resolvedParameter(
+L48: function currentRow(binding: ProgramParameterBinding) {
+L76: test('parameter capture stores row identity, source, dates, value, and knowledge time', async () => {
+L117: test('direct parameter-table resolvers can capture the selected row', async () => {
+L136: test('parameter replay rejects missing, superseded, and digest-mismatched rows', () => {
+
+FILE artifacts/jawn-iee/source/engine/policy/parameterBindingSnapshot.ts [source, 326 lines]
+L13: export interface ResolvedParameterRow {
+L41: interface BindingCapture {
+L47: export async function captureProgramParameterBindings<T>(
+L65: export function recordProgramParameterBinding(
+L114: export function recordProgramParameterRowBinding(
+L151: export function notApplicableParameterBindingSnapshot(): ParameterBindingSnapshot {
+L155: export function legacyUnboundParameterBindingSnapshot(): ParameterBindingSnapshot {
+L159: export function isParameterBindingSnapshot(
+L221: function nullableString(value: unknown): value is string | null {
+L225: export interface CurrentParameterRow {
+L249: export function parameterBindingReplayErrors(
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/_index.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/aca_aptc.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/ccdf.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/chip.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/history/benefit-policy-literal-source.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/history/chip-income-limits-source.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/lifeline.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/liheap.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/medicaid.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/phl_homestead.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/sebt.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/section8.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/snap.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/ssi.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/tanf.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/parameters/wic.yaml [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/policy.repository.ts [source, 120 lines]
+L12: export async function getPolicySources(): Promise<PolicySource[]> {
+L16: export async function getPolicySourceById(
+L27: export async function getPolicySourcesByJurisdiction(
+L36: export async function getPolicySourcesByProgram(
+L45: export async function createPolicySource(
+L52: export async function updatePolicySource(
+L64: export async function updatePolicySourceSyncStatus(
+L86: export async function getMarylandBillByNumber(
+L103: export async function createMarylandBill(
+L110: export async function updateMarylandBill(
+
+FILE artifacts/jawn-iee/source/engine/policy/policyAnalogYamlBuilder.ts [source, 1441 lines]
+L31: export interface AllotmentRow {
+L38: export interface IncomeLimitRow {
+L45: export interface DeductionRow {
+L54: export interface FplRow {
+L62: export interface MedicaidRow {
+L73: export interface TanfRow {
+L87: export function fmtDollars(cents: number): string {
+L95: export function fmtDate(d: Date | string): string {
+L101: function uniqueStrings(values: Array<string | null | undefined>): string[] {
+L106: function buildRefBlock(
+L133: function cfrToUrl(citation: string): string | null {
+L163: function buildHouseholdBreakdown(
+L201: function buildScalarValues(
+L220: export function buildSnapYaml(
+L389: export function buildFplYaml(rows: FplRow[], generatedAt: string): string {
+L478: export function buildMedicaidYaml(
+L557: export function buildTanfYaml(rows: TanfRow[], generatedAt: string): string {
+L722: function buildParamMetadata(opts: {
+L763: function buildTopLevelHouseholdBreakdown(
+L802: function buildTopLevelStateHouseholdBreakdown(
+L840: export function buildSnapMaxAllotmentYaml(
+L856: title: '7 U.S. Code § 2017 — Value of allotment',
+L860: title: '7 CFR Part 273 — Certification of eligible households',
+L878: export function buildSnapMinBenefitYaml(
+L893: title: '7 U.S. Code § 2017 — Value of allotment',
+L922: export function buildSnapGrossIncomeLimitYaml(
+L938: title: '7 CFR 273.9(a) — Gross income eligibility test',
+L956: export function buildSnapNetIncomeLimitYaml(
+L972: title: '7 CFR 273.9(b) — Net income eligibility test',
+L990: export function buildSnapDeductionYaml(
+L1012: title: '7 CFR 273.9(d) — Income deductions',
+L1046: export function buildSnapParamFiles(
+L1091: export function buildFpgAnnualYaml(
+L1109: title: '42 U.S. Code § 9902 — Definitions (poverty line)',
+L1133: export function buildFpgMonthlyYaml(
+
+FILE artifacts/jawn-iee/source/engine/policy/policyAsOf.test.ts [test, 53 lines]
+L5: test('accepts a leap-day as-of date and rejects an impossible calendar date', () => {
+L23: test('checks future dates against the caller timezone at a UTC midnight boundary', () => {
+L43: test('rejects missing, invalid, and reversed effective-date ranges', () => {
+
+FILE artifacts/jawn-iee/source/engine/policy/policyAsOf.ts [source, 141 lines]
+L9: export interface PolicyAsOf {
+L16: function policyDateError(code: string, message: string): Error {
+L22: function assertCalendarDate(asOfDate: string): void {
+L47: function dateInTimeZone(now: Date, timeZone: string): string {
+L66: export function validatePolicyAsOf(
+L103: export function currentPolicyAsOf(
+L122: export function validateEffectiveDateRange(
+
+FILE artifacts/jawn-iee/source/engine/policy/policyAuthoring.service.ts [source, 693 lines]
+L15: type SQL,
+L33: class MissingJurisdictionError extends Error {
+L52: function requireTenantScopedWrite(operation: string): never {
+L62: export const policyAuthoringService = {
+
+FILE artifacts/jawn-iee/source/engine/policy/policyManualCitations.service.ts [source, 121 lines]
+L22: export interface ExtractedManualCitation {
+L40: export function extractAuthorityCitations(
+L58: function normalizeForMatch(value: string): string {
+L68: function citationsLooselyMatch(
+L84: export async function resolveManualSectionCitations(
+
+FILE artifacts/jawn-iee/source/engine/policy/policyParams.service.ts [source, 547 lines]
+L29: type PolicyAsOf,
+L35: export interface FederalIncomeBracket {
+L46: export interface FederalTaxBracketResult {
+L54: export interface StateTaxBracket {
+L65: export interface StateTaxBracketResult {
+L71: export interface LocalTaxRateResult {
+L96: export interface JurisdictionSnapOptions {
+L127: export async function getJurisdictionSnapOptions(
+L178: function normaliseFederalFilingStatus(filingStatus: string): string {
+L212: export async function getFederalTaxBrackets(
+L305: export async function getFederalStandardDeduction(
+L365: export async function getStateTaxBrackets(
+L446: export function normaliseLocalityCode(raw: string): string {
+L471: export async function getLocalTaxRate(
+LIMIT L1: // @adr ADR-010 — policy params from DB only via PolicyParamsService; fail-closed on DB unavailability
+LIMIT L7: * (fail-closed, ADR-010).
+LIMIT L11: *   • DB unreachable      → throws DATABASE_UNAVAILABLE   (ops alert; case to manual review)
+LIMIT L116: * DB-first, fail-closed (ADR-010, Task #5365):
+
+FILE artifacts/jawn-iee/source/engine/policy/policySearch.service.ts [source, 217 lines]
+L20: export interface FormalRuleResult {
+L35: export interface DocumentChunkResult {
+L47: export interface RuleFragmentResult {
+L67: export interface PolicySearchResult {
+L75: interface FormalRuleRow {
+L99: export async function semanticPolicySearch(
+L141: async function searchFormalRules(
+LIMIT L10: * db.execute is mocked and the SQL is not actually evaluated, a JS cosine
+LIMIT L12: * rows via mock remain accurate without a live pgvector extension.
+
+FILE artifacts/jawn-iee/source/engine/policy/programParameter.service.fail-closed.test.ts [test, 180 lines]
+L38: void test('preserves database authority failures as DATABASE_UNAVAILABLE', async () => {
+L54: void test('does not return a caller fallback when the historical row is missing', async () => {
+L79: void test('exact jurisdiction reads normalize casing but never inherit another jurisdiction', async () => {
+L101: void test('explicit and implicit federal jurisdiction representations resolve without state substitution', async () => {
+L114: void test('ambiguous approved values are not resolved by selecting the latest row', async () => {
+L123: void test('cents and percent reads reject invalid numbers while preserving legitimate zero', async () => {
+L156: void test('case-variant duplicate authority scopes remain ambiguous', async () => {
+LIMIT L2: import {mock, test} from 'node:test';
+LIMIT L6: let databaseMode: 'unavailable' | 'missing' | 'rows' = 'unavailable';
+LIMIT L11: if (databaseMode === 'unavailable') {
+LIMIT L26: mock.module('../../api/db', {
+
+FILE artifacts/jawn-iee/source/engine/policy/programParameter.service.ts [source, 522 lines]
+L24: type PolicyAsOf,
+L35: export function createManualReviewRequiredError(
+L52: export interface ProgramParameterResult {
+L96: export async function getProgramParameter(
+L236: export async function getProgramParameterCents(
+L269: export async function getProgramParameterCentsExact(
+L311: export async function getProgramParameterTextExact(
+L357: export async function getProgramParameterPercent(
+L395: export async function getProgramParameterPercentExact(
+L451: export async function resolveEligibilityParameter(
+L492: export async function resolveEligibilityParameterPercent(
+LIMIT L218: logger.error('[getProgramParameter] DB error — resolution unavailable', {
+LIMIT L223: const unavailable = new Error(
+LIMIT L224: `DATABASE_UNAVAILABLE: ${programCode}/${parameterKey} resolution failed ` +
+LIMIT L227: Object.assign(unavailable, {code: 'DATABASE_UNAVAILABLE', cause: err});
+
+FILE artifacts/jawn-iee/source/engine/policy/programParameterIdentity.test.ts [test, 55 lines]
+L10: void test('program and parameter identifiers use bound case-insensitive SQL equality', () => {
+L24: void test('case-insensitive identifier lookup does not interpolate untrusted strings', () => {
+L35: void test('jurisdiction and layer normalization preserves policy values and source rows', () => {
+
+FILE artifacts/jawn-iee/source/engine/policy/programParameterIdentity.ts [source, 28 lines]
+L6: export function programParameterIdentityConditions(
+L17: export function normalizeProgramParameterScope<
+
+FILE artifacts/jawn-iee/source/engine/policy/racGoverningSources.ts [source, 175 lines]
+L3: export const GOVERNING_SOURCE_ROLES = [
+L12: export type GoverningSourceRole = (typeof GOVERNING_SOURCE_ROLES)[number];
+L14: export type GoverningSource = {
+L25: export function validateGoverningSources(
+L99: export function snapshotDigest(draft: Record<string, unknown>): string {
+L105: export function draftSnapshotPayload(
+L144: function stableValue(value: unknown): unknown {
+L159: function isCredentialFreeHttpsUrl(value: string): boolean {
+L173: function isRecord(value: unknown): value is Record<string, unknown> {
+
+FILE artifacts/jawn-iee/source/engine/policy/regulationReference.service.ts [source, 100 lines]
+L16: export const regulationReference = {
+
+FILE artifacts/jawn-iee/source/engine/policy/research/calFreshTestCases.ts [source, 814 lines]
+L22: export interface ThesisTestCase {
+L52: export const CALFRESH_TEST_CASES: ThesisTestCase[] = [
+L749: export const THESIS_GROUND_TRUTH_RULES = [
+L753: description: 'Gross Income Limit',
+L760: description: 'County Residency',
+L767: description: 'Elderly or Disabled Eligibility',
+L775: description: 'Citizenship Status',
+L782: description: 'Resource Limits',
+L789: description: 'Student Eligibility',
+L795: export function getTestCasesByCategory(category: ThesisTestCase['category']): ThesisTestCase[] {
+L799: export function getTestCasesByOutcome(outcome: 'SAT' | 'UNSAT'): ThesisTestCase[] {
+L803: export function getTestCaseStats() {
+
+FILE artifacts/jawn-iee/source/engine/policy/research/dataProvenance.service.ts [source, 296 lines]
+L5: export type ProvenanceSource =
+L13: export interface ProvenanceEntry {
+L30: class DataProvenanceService {
+L296: export const dataProvenanceService = new DataProvenanceService();
+
+FILE artifacts/jawn-iee/source/engine/policy/research/readability.service.ts [source, 249 lines]
+L3: export interface ReadabilityMetrics {
+L28: function computeFernandezHuerta(
+L43: function withoutWebAddresses(text: string): string {
+L47: export class ReadabilityService {
+L249: export const readabilityService = new ReadabilityService();
+
+FILE artifacts/jawn-iee/source/engine/policy/research/researchPatternsIntegration.service.ts [source, 724 lines]
+L154: class ResearchPatternsIntegrationService {
+L724: export const researchPatternsIntegrationService = new ResearchPatternsIntegrationService();
+
+FILE artifacts/jawn-iee/source/engine/policy/research/thesisEvaluation.service.ts [source, 312 lines]
+L22: export interface VerificationResult {
+L30: export interface CategoryMetrics {
+L40: export interface ThesisEvaluationReport {
+L78: export class ThesisEvaluationService {
+L312: export const thesisEvaluationService = new ThesisEvaluationService();
+
+FILE artifacts/jawn-iee/source/engine/policy/rules/INDEX.md [documentation, 17 lines]
+L1: # Policy Rules — Index
+L14: ## Related files
+
+FILE artifacts/jawn-iee/source/engine/policy/rules/formalRules.service.ts [source, 236 lines]
+L18: function contentFields(content: unknown, ruleId: string) {
+L35: class FormalRulesService {
+L236: export const formalRulesService = new FormalRulesService();
+
+FILE artifacts/jawn-iee/source/engine/policy/rules/provisionMappings.service.ts [source, 138 lines]
+L5: class ProvisionMappingsService {
+L138: export const provisionMappingsService = new ProvisionMappingsService();
+
+FILE artifacts/jawn-iee/source/engine/policy/rules/ruleChangeLog.service.ts [source, 26 lines]
+L13: export type RuleChangeLog = typeof ruleChangeLogs.$inferSelect;
+L15: class RuleChangeLogService {
+L26: export const ruleChangeLogService = new RuleChangeLogService();
+
+FILE artifacts/jawn-iee/source/engine/policy/rules/snapQualityControlRules.service.ts [source, 351 lines]
+L37: export type FNS310ErrorCode =
+L64: export interface FNS310RiskFlag {
+L116: export function detectFNS310RiskFlags(
+L308: export function calculateComprehensiveRisk(
+
+FILE artifacts/jawn-iee/source/engine/policy/rules/snapQualityControlRules.test.ts [test, 34 lines]
+L19: test('uses an effective federal SNAP resource limit for QC resource flags', () => {
+L25: test('requires the elderly-or-disabled case fact before applying the limit', () => {
+
+FILE artifacts/jawn-iee/source/engine/policy/rulesEngines/ccdfRulesEngine.service.ts [source, 413 lines]
+L25: export type CcdfProviderType =
+L28: export type CcdfActivityType =
+L31: export type CcdfPriority =
+L34: export interface CcdfEligibilityInput {
+L58: export interface CcdfEligibilityResult {
+L96: export function resolveApprovedActivity(input: {
+L126: export function resolvePriority(input: {
+L149: function hasEligibleChild(input: {
+L178: export function evaluateCcdfEligibility(
+
+FILE artifacts/jawn-iee/source/engine/policy/schema/coverageGapReports.schema.ts [source, 89 lines]
+L30: export const coverageGapReports = pgTable(
+L83: export const insertCoverageGapReportSchema =
+L85: export const selectCoverageGapReportSchema =
+L88: export type CoverageGapReport = typeof coverageGapReports.$inferSelect;
+L89: export type NewCoverageGapReport = typeof coverageGapReports.$inferInsert;
+
+FILE artifacts/jawn-iee/source/engine/policy/schema/jurisdictionWaiver.schema.ts [source, 176 lines]
+L38: export const jurisdictionWaivers = pgTable(
+L90: export type JurisdictionWaiver = typeof jurisdictionWaivers.$inferSelect;
+L91: export type NewJurisdictionWaiver = typeof jurisdictionWaivers.$inferInsert;
+L98: export const abawdTimeLimitWaivers = pgTable(
+L175: export type AbawdTimeLimitWaiver = typeof abawdTimeLimitWaivers.$inferSelect;
+L176: export type NewAbawdTimeLimitWaiver = typeof abawdTimeLimitWaivers.$inferInsert;
+
+FILE artifacts/jawn-iee/source/engine/policy/schema/legislatureSessionWindows.schema.ts [source, 51 lines]
+L22: export const legislatureSessionWindows = pgTable(
+L41: export const insertLegislatureSessionWindowSchema = createInsertSchema(
+L44: export const selectLegislatureSessionWindowSchema = createSelectSchema(
+L48: export type LegislatureSessionWindow =
+L50: export type InsertLegislatureSessionWindow =
+
+FILE artifacts/jawn-iee/source/engine/policy/schema/policy.schema.ts [source, 2218 lines]
+L48: export const ruleVersions = pgTable('rule_versions', {
+L73: export const ontologyPublicationVersions = pgTable(
+L104: export const ontologyConcepts = pgTable(
+L154: export const ontologyRules = pgTable(
+L206: export const caseAssertions = pgTable(
+L259: export const policySources = pgTable(
+L315: export const marylandBills = pgTable(
+L350: export type StateLegislativeBill = typeof marylandBills.$inferSelect;
+L351: export type InsertStateLegislativeBill = typeof marylandBills.$inferInsert;
+L353: export type RuleVersion = typeof ruleVersions.$inferSelect;
+L355: export type InsertRuleVersion = typeof ruleVersions.$inferInsert;
+L357: export type OntologyConcept = typeof ontologyConcepts.$inferSelect;
+L359: export type InsertOntologyConcept = typeof ontologyConcepts.$inferInsert;
+L361: export type OntologyRule = typeof ontologyRules.$inferSelect;
+L363: export type InsertOntologyRule = typeof ontologyRules.$inferInsert;
+L365: export type CaseAssertion = typeof caseAssertions.$inferSelect;
+L367: export type InsertCaseAssertion = typeof caseAssertions.$inferInsert;
+L369: export type PolicySource = typeof policySources.$inferSelect;
+L371: export type InsertPolicySource = typeof policySources.$inferInsert;
+L373: export type MarylandBill = typeof marylandBills.$inferSelect;
+L375: export type InsertMarylandBill = typeof marylandBills.$inferInsert;
+L377: export const insertOntologyConceptSchema = createInsertSchema(ontologyConcepts);
+L379: export const selectOntologyConceptSchema = createSelectSchema(ontologyConcepts);
+L381: export const insertOntologyRuleSchema = createInsertSchema(ontologyRules);
+L383: export const selectOntologyRuleSchema = createSelectSchema(ontologyRules);
+L394: export const formalRules = pgTable(
+L492: export const ruleFragments = pgTable(
+L560: export const solverRuns = pgTable(
+L615: export const ontologyTerms = pgTable(
+L671: export const ontologyRelationships = pgTable(
+L715: export const statutorySources = pgTable(
+L753: export const violationTraces = pgTable(
+L799: export type FormalRule = typeof formalRules.$inferSelect;
+L801: export type InsertFormalRule = typeof formalRules.$inferInsert;
+L803: export type RuleFragment = typeof ruleFragments.$inferSelect;
+LIMIT L1624: policyUnavailableReason: jsonb('policy_unavailable_reason'),
+LIMIT L1690: policyUnavailableReason: jsonb('policy_unavailable_reason'),
+
+FILE artifacts/jawn-iee/source/engine/policy/schema/rules.schema.ts [source, 22 lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/schema/z3SkipEvents.schema.ts [source, 64 lines]
+L24: export const z3RuleSkipEvents = pgTable(
+L60: export type Z3RuleSkipEvent = typeof z3RuleSkipEvents.$inferSelect;
+L61: export type InsertZ3RuleSkipEvent = typeof z3RuleSkipEvents.$inferInsert;
+L63: export const insertZ3RuleSkipEventSchema = createInsertSchema(z3RuleSkipEvents);
+L64: export const selectZ3RuleSkipEventSchema = createSelectSchema(z3RuleSkipEvents);
+
+FILE artifacts/jawn-iee/source/engine/policy/services/policySourceHealthCheck.service.ts [source, 428 lines]
+L53: export interface HealthCheckResult {
+L66: export interface HealthCheckSummary {
+L80: async function pingUrl(
+L146: async function pBatch<T, R>(
+L164: function resolveThresholds(): {
+L188: function shouldSkipSource(
+L251: export async function runPolicySourceHealthCheck(): Promise<HealthCheckSummary> {
+L420: export async function getPolicySourceHealthStatus(): Promise<
+
+FILE artifacts/jawn-iee/source/engine/policy/services/sectionStalenessCheck.service.ts [source, 596 lines]
+L62: export type SourceTier =
+L74: export interface StalenessCheckInfo {
+L83: export interface SectionStalenessResult {
+L99: export interface SectionStalenessCheckSummary {
+L113: export function detectSourceTier(sourceUrl: string): SourceTier {
+L143: export function sourceTierLabel(tier: SourceTier): string {
+L172: interface EcfrVersionEntry {
+L184: function parseEcfrPath(
+L207: async function fetchEcfrVersionDate(
+L286: async function fetchHttpLastModified(rawUrl: string): Promise<Date | null> {
+L333: async function resolveLastAmended(
+L360: async function pBatch<T, R>(
+L378: export async function runSectionStalenessCheck(): Promise<SectionStalenessCheckSummary> {
+L584: async function _getSectionStalenessInfo(
+LIMIT L78: checkMethod: 'ecfr_api' | 'http_header' | 'unavailable';
+LIMIT L93: checkMethod: 'ecfr_api' | 'http_header' | 'unavailable';
+LIMIT L205: * Returns null if the API is unavailable or the response is unparseable.
+LIMIT L338: method: 'ecfr_api' | 'http_header' | 'unavailable';
+
+FILE artifacts/jawn-iee/source/engine/policy/simulation/policyImpactSimulator.service.ts [source, 400 lines]
+L19: type FiscalYearConfig,
+L28: export interface PolicySimulation {
+L54: type SyntheticHousehold = {
+L68: class PolicyImpactSimulator {
+L399: export const policyImpactSimulatorService = new PolicyImpactSimulator();
+LIMIT L5: * Runs what-if policy simulations against a synthetic or DB-backed caseload to
+LIMIT L12: * - Every simulation run is appended to the cryptographic audit ledger (NIST AU-9).
+LIMIT L21: import { simulateNonTaxBenefits } from '../../../cases/households/nonTaxBenefitSimulation.service';
+LIMIT L24: import { eeSyntheticCases } from '../../../quality-control/prediction/schema/eligibilityEngineEvaluation.schema';
+
+FILE artifacts/jawn-iee/source/engine/policy/snapLimitLookup.service.ts [source, 45 lines]
+L6: function toDateStr(d: Date): string {
+L10: function todayStr(): string {
+L14: export interface SnapLimitsResult {
+L21: export async function getSnapLimitsFromParams(
+
+FILE artifacts/jawn-iee/source/engine/policy/tanfLimitLookup.service.ts [source, 113 lines]
+L7: function toDateStr(d: Date): string {
+L11: function todayStr(): string {
+L15: function activeDateCondition(table: typeof programParameters, asOf?: Date) {
+L24: export interface TanfLimitsResult {
+L30: export async function getTanfLimitsFromParams(
+L85: export async function loadTANFPaymentStandardFromParams(
+LIMIT L101: `(45 CFR § 260.30 — ADR-010 fail-closed) — manualReviewRequired`,
+LIMIT L108: `DATABASE_UNAVAILABLE: TANF payment_standard DB unreachable for ` +
+LIMIT L110: `(45 CFR § 260.30 — ADR-010 fail-closed) Cause: ${msg}`,
+
+FILE artifacts/jawn-iee/source/engine/policy/terminology/jargonGlossaryData.ts [source, 399 lines]
+L14: export interface FormalGlossarySourceEntry {
+L23: export const JARGON_ENTRIES: FormalGlossarySourceEntry[] = [
+
+FILE artifacts/jawn-iee/source/engine/policy/translation/racTranslationPipeline.service.ts [source, 437 lines]
+L40: export interface RaCTestCase {
+L57: export interface RaCValidationResult {
+L65: export interface RaCTranslationDraft {
+L89: export interface RaCTranslationProvenance {
+L168: export class RaCTranslationPipelineService {
+L436: export const racTranslationPipelineService =
+
+FILE artifacts/jawn-iee/source/engine/policy/zenEngine.runtime.test.ts [test, 168 lines]
+L17: type PackageManifest = {
+L22: function readManifest(): PackageManifest {
+L28: function run(
+L49: test('declares and resolves every GoRules runtime package as a production dependency', () => {
+L79: test('initializes the installed GoRules engine and executes an expression', () => {
+
+FILE artifacts/jawn-iee/source/engine/policy/zenEngine.service.ts [source, 110 lines]
+L21: interface JdmNode {
+L27: interface JdmContent {
+L33: export interface JdmEvaluationResult {
+L38: export interface JdmValidationResult {
+L45: function getEngine(): ZenEngine {
+L52: export const zenEngineService = {
+
+FILE artifacts/jawn-iee/source/engine/policy/zenRuleEngine/rulesAsCodeDrafts.schema.ts [source, 80 lines]
+L12: export const rulesAsCodeDrafts = pgTable(
+L62: export const rulesAsCodeReviews = pgTable(
+L80: export type RulesAsCodeDraftRow = typeof rulesAsCodeDrafts.$inferSelect;
+
+FILE artifacts/jawn-iee/source/engine/policy/zenRuleEngine/snapIncomeRule.decision-table.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/policy/zenRuleEngine/zenDecisionTables.schema.ts [source, 74 lines]
+L21: export const zenDecisionTables = pgTable(
+L73: export type ZenDecisionTable = typeof zenDecisionTables.$inferSelect;
+L74: export type NewZenDecisionTable = typeof zenDecisionTables.$inferInsert;
+
+FILE artifacts/jawn-iee/source/engine/policy/zenRuleEngine/zenSnapRule.service.ts [source, 291 lines]
+L55: function arithmeticFallback(householdSize: number): {
+L70: export interface ZenSnapInput {
+L76: export interface ZenSnapGrossResult {
+L83: export interface ZenSnapNetResult {
+L90: export interface ZenSnapResult {
+L104: async function getZenEngine(): Promise<{
+L115: type ZenEngineInstance = {
+L122: async function loadTableFromDb(
+L182: export async function evaluateSnapIncomeRule(
+LIMIT L209: 'SNAP rule evaluation unavailable: no approved, effective, provenance-complete decision table is available',
+
+FILE artifacts/jawn-iee/source/engine/policy/zenRuleEngine/zenZ3Comparison.service.ts [source, 143 lines]
+L36: export interface Z3StyleResult {
+L46: export interface ComparisonReport {
+L72: function getSnapLimits(householdSize: number): {
+L86: function runZ3StyleCheck(input: ZenSnapInput): Z3StyleResult {
+L108: export async function compareZenVsZ3(
+
+FILE artifacts/jawn-iee/source/engine/validation/aive.service.ts [source, 944 lines]
+L31: export interface DeterminationResult {
+L44: export interface JudgeVerdict {
+L58: type CaseRecord = typeof aiveTestCases.$inferSelect;
+L60: type TestCategory =
+L67: interface TestCase {
+L79: interface EvaluationResult {
+L91: interface TestRun {
+L103: export class AIVEService {
+L944: export const aiveService = new AIVEService();
+LIMIT L250: 'AIVE evaluation unavailable: GEMINI_API_KEY is not configured. ' +
+LIMIT L251: 'AIVE intentionally fails closed rather than emitting synthetic accuracy scores.',
+LIMIT L711: * structured confidence score. If the model is unavailable OR if the parsed
+LIMIT L851: * a FALLBACK_MATH verdict with a fail-closed disposition.
+
+FILE artifacts/jawn-iee/source/engine/z3/.gitkeep [asset-or-data, ? lines]
+
+
+FILE artifacts/jawn-iee/source/engine/z3/PolicyVerificationPort.ts [source, 61 lines]
+L3: export interface CaseAssertionInput {
+L10: export interface Z3VerificationResult {
+L19: export interface FormalRule {
+L30: export interface HouseholdParams {
+L38: export interface BenefitGuardrailResult {
+L45: export interface PolicyVerificationPort {
+
+FILE artifacts/jawn-iee/source/engine/z3/amiMicrosimulation.service.ts [source, 663 lines]
+L52: export interface MicrosimBenefitInput {
+L63: export interface MicrosimBenefitResult {
+L79: export type BenefitCalculatorFn = (
+L117: export interface AMIResult {
+L132: export function getAMI4Person(jurisdictionCode: string): number {
+L139: export function getAMIAdjusted(
+L149: export function calculateAMIResult(params: {
+L185: export interface MicrosimulationPoint {
+L209: export interface MicrosimulationResult {
+L223: export interface CliffPoint {
+L229: export interface DesertZone {
+L236: export async function runMicrosimulation(params: {
+L420: description: 'Benefit desert zone extends to simulation maximum income',
+L462: export interface LatinoCommunityProfile {
+L472: interface ProgramParticipationRate {
+L478: interface LanguageAccessFeature {
+L484: interface ImmigrationConsideration {
+L493: function buildLatinoCommunityProfile(params: {
+L657: export const amiMicrosimulation = {
+LIMIT L2: * AMI Microsimulation Service
+LIMIT L15: * 2. MICROSIMULATION ENGINE
+LIMIT L47: // The microsimulation engine is a pure analytics engine. It knows NOTHING about
+LIMIT L48: // which rules engine backs it — native simulator, Z3 hybridGateway, or a test mock.
+
+FILE artifacts/jawn-iee/source/engine/z3/benefitCalculation/benefitCalculationTypes.ts [source, 143 lines]
+L24: export interface HouseholdParams {
+L49: export interface BenefitResult {
+L67: export interface HouseholdInput {
+L111: export type BenefitResultSource = 'live' | 'fixture' | 'native' | 'skipped';
+L113: export interface BenefitCalculationResult {
+
+FILE artifacts/jawn-iee/source/engine/z3/benefitCalculation/jawnBenefitCalculationEngine.policy-data.test.ts [test, 81 lines]
+L18: function assertManualReviewFor(key: string) {
+L30: test('CDCC uses its approved tax-year expense caps and rate schedule', async () => {
+L42: test('CDCC requires manual review when the requested tax-year record is absent', async () => {
+L55: test('AOTC uses approved tax-year parameters and shared education-credit phase-out values', async () => {
+L70: test('AOTC requires manual review when the requested tax-year record is absent', async () => {
+
+FILE artifacts/jawn-iee/source/engine/z3/benefitCalculation/jawnBenefitCalculationEngine.service.ts [source, 3185 lines]
+L91: type MedicaidWorkHoursStatus,
+L140: function toStateInput(
+L182: interface SchoolMealResult {
+L189: interface CdccPolicyParameters extends Record<string, unknown> {
+L203: interface AotcPolicyParameters extends Record<string, unknown> {
+L212: interface EducationCreditPhaseOutParameters extends Record<string, unknown> {
+L217: function requireTaxYear(
+L231: async function calculateSchoolMeals(params: {
+L309: async function calculateLifeline(params: {
+L347: async function checkMedicaidChip(params: {
+L395: export class JawnBenefitCalculationEngine {
+L764: export const jawnBenefitCalculationEngine = new JawnBenefitCalculationEngine();
+L771: type ChipLimitRow = {fplPercent: number; citation: string};
+L777: async function loadChipIncomeLimit(
+L791: function getPolicyAsOfDate(asOfDate?: string): string {
+L795: async function getFPLAnnual(
+L803: async function getMonthlyFPLPercent(
+L813: function buildResult(params: {
+L847: export async function calculateWICEligibility(
+L1042: title: 'WIC Program',
+L1047: title: 'WIC Income Standards',
+L1057: title: 'WIC Adjunct Eligibility',
+L1071: title: 'WIC Food Packages',
+L1079: export async function calculateCCDFEligibility(
+L1163: title: 'CCDF',
+L1168: title: 'CCDF Activity Requirement',
+L1173: title: 'CCDF Provider Market Rate',
+L1178: title: 'CCDF Copay',
+L1184: title: 'CCDF Priority',
+L1191: export async function calculateSection8Eligibility(
+L1435: title: 'Section 8',
+L1441: title: 'Waiting list',
+L1447: title: 'Payment standard amount',
+L1448: description: 'PHA payment standard used in subsidy calculation',
+L1452: title: 'Subsidy formula',
+LIMIT L438: '[JawnBenefitCalculationEngine] state_snap_options unavailable — skipping core calc',
+LIMIT L447: // A missing or unavailable authority is a hard stop; calculateAllBenefits
+LIMIT L515: // Requires primaryAdultAge from the caller; skipped when age is unavailable
+LIMIT L927: `DATABASE_UNAVAILABLE: WIC income-limit authority unavailable for ${jurisdictionCode} — ` +
+
+FILE artifacts/jawn-iee/source/engine/z3/benefitIncomeFplParameterBinding.test.ts [test, 304 lines]
+L7: test('uses exact-jurisdiction SNAP percentages instead of source literals', async () => {
+L37: test('uses net SNAP parameter keys for net-income rules', async () => {
+L60: test('Pathways and MEDASSIST resolve their own authority keys, not a generic Medicaid percentage', async () => {
+L93: test('SEBT income rules read the US-only federal parameter source', async () => {
+L121: test('requires each unsupported program policy instead of retaining its literal', async () => {
+L156: test('keeps federal and jurisdiction parameters separate within one invocation', async () => {
+L180: test('binds fractional percentages without floating-point division', async () => {
+L202: test('resolves Maryland LIHEAP using its existing jurisdiction parameter key', async () => {
+L225: test('propagates missing policy rather than retaining the source multiplier', async () => {
+L255: test('binds CCDF limits by exact jurisdiction and household size', async () => {
+L285: test('requires household size for CCDF parameter resolution', async () => {
+
+FILE artifacts/jawn-iee/source/engine/z3/benefitIncomeFplParameterBinding.ts [source, 311 lines]
+L10: export interface IncomeFplRule {
+L17: export interface CaseAssertion {
+L22: export type PercentResolver = (
+L29: export type CcdfLimitResolver = (
+L54: function normalizeProgramCode(programCode: string): string | undefined {
+L65: function parameterKeyForRule(
+L124: function buildIncomeFplComparison(
+L146: export async function resolveBenefitIncomeFplZ3Parameters<
+
+FILE artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.test.ts [test, 166 lines]
+L6: interface TestRule {
+L11: interface TestAssertion {
+L25: function caseFact(
+L32: test('SNAP resource limits use the approved effective federal parameter', async () => {
+L60: test('SNAP resource-limit rules require both household facts', async () => {
+L76: test('SNAP BBCE resource-waiver rules do not encode a numeric sentinel', async () => {
+L95: test('SSI resource limits use the correct individual or couple parameter', async () => {
+L129: test('SSI resource limits require an explicit couple-status fact', async () => {
+L145: test('resource-limit assertions that conflict with current policy require review', async () => {
+
+FILE artifacts/jawn-iee/source/engine/z3/benefitResourceZ3ParameterBinding.ts [source, 265 lines]
+L7: interface ResourcePolicyRule {
+L13: interface ResourcePolicyAssertion {
+L21: interface ResourceParameterContext {
+L27: interface ResourceParameterResolution<
+L40: function normalizePredicateName(value: string | null): string {
+L44: function parseBoolean(value: unknown): boolean | undefined {
+L52: function getBooleanCaseFact(
+L81: function getResolvedLimitCents(
+L112: function addParameterAssertion<TAssertion extends ResourcePolicyAssertion>(
+L138: function isSnapResourceRule(rule: ResourcePolicyRule): boolean {
+L142: function isSnapResourceWaiverRule(rule: ResourcePolicyRule): boolean {
+L146: function isSsiResourceRule(rule: ResourcePolicyRule): boolean {
+L150: export async function resolveBenefitResourceZ3Parameters<
+
+FILE artifacts/jawn-iee/source/engine/z3/chipRules.ts [source, 183 lines]
+L13: export interface PolicyRuleDefinition {
+L38: export const CHIP_INCOME_RULE: PolicyRuleDefinition = {
+L62: export const CHIP_CATEGORICAL_RULE: PolicyRuleDefinition = {
+L82: export const CHIP_AGE_RULE: PolicyRuleDefinition = {
+L98: export const CHIP_RULES: PolicyRuleDefinition[] = [
+L120: export const CHIP_STATE_FPL_OVERRIDES: Record<
+
+FILE artifacts/jawn-iee/source/engine/z3/embeddings.service.ts [source, 220 lines]
+L40: export const EMBEDDING_MODEL = resolveEmbedModel({
+L45: export const EMBEDDING_DIMENSION = POLICY_EMBEDDING_DIMENSIONS;
+L49: function getCbThreshold(): number {
+L53: function getCbResetMs(): number {
+L59: export type CircuitState = 'CLOSED' | 'OPEN' | 'HALF_OPEN';
+L61: interface CircuitBreakerState {
+L74: export function getCircuitBreakerState(): Readonly<CircuitBreakerState> {
+L82: export function resetCircuitBreaker(): void {
+L88: function onSuccess(): void {
+L100: function onFailure(): void {
+L120: function shouldAllow(): boolean {
+L148: export function buildEmbeddingText(fields: {
+L173: export function isZeroEmbedding(vec: number[]): boolean {
+L187: export async function generatePolicyEmbedding(
+
+FILE artifacts/jawn-iee/source/engine/z3/fplProgramIdentity.ts [source, 13 lines]
+L10: export function normalizeFplParameterProgramCode(programCode: string): string {
+
+FILE artifacts/jawn-iee/source/engine/z3/generateSmtLib.ts [source, 313 lines]
+L32: export type SmtVarType = 'Int' | 'Bool';
+L68: function tokenize(s: string): string[] {
+L77: class TypeInferrer {
+L256: export function inferVarTypes(z3Logic: string): Map<string, SmtVarType> {
+L270: export function generateSmtLib(
+
+FILE artifacts/jawn-iee/source/engine/z3/incomeFplPolicyBinding.integration.test.ts [test, 108 lines]
+L25: void test(`solver binding resolves actual ${sourceCase.sourceCode} registry records`, async () => {
+L65: void test(`actual ${sourceCase.sourceCode} records fail closed when dated authority is missing`, async () => {
+L101: void test('source namespace normalization is explicit and does not alias unknown programs', () => {
+LIMIT L65: void test(`actual ${sourceCase.sourceCode} records fail closed when dated authority is missing`, async () => {
+
+FILE artifacts/jawn-iee/source/engine/z3/incomeFplPolicyBinding.ts [source, 50 lines]
+L3: type IncomeFplRule,
+L4: type CaseAssertion,
+L5: type PercentResolver,
+L6: type CcdfLimitResolver,
+L10: type MedicaidParameterResolver,
+L14: interface IncomeFplBindingResolvers {
+L21: export async function resolveIncomeFplPolicyParameters<
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionCodeEq.ts [source, 20 lines]
+L18: export function jurisdictionCodeEq(code: string) {
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/INDEX.md [documentation, 69 lines]
+L1: # State-Specific Z3 Rule Files — Index
+L44: ## Municipal jurisdictions
+L51: ## Canonical authoring-source location (ADR-066)
+L64: ## Notes
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/al.rules.ts [source, 6 lines]
+
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ar.rules.ts [source, 130 lines]
+L31: export const AR_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/az.rules.ts [source, 132 lines]
+L35: export const AZ_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ca.rules.ts [source, 167 lines]
+L39: export const CA_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/chi.rules.ts [source, 332 lines]
+L59: export const CHI_UBR_INCOME_FPL_PCT = 4.0;
+L65: export const CHI_EMERGENCY_AID_INCOME_FPL_PCT = 2.0;
+L71: export const COOK_SENIOR_AGE_FLOOR = 65;
+L78: export const COOK_SENIOR_EXEMPTION_INCOME_CAP_CENTS = 6_500_000; // $65,000.00
+L85: export const COOK_SENIOR_FREEZE_INCOME_CAP_CENTS = 6_500_000; // $65,000.00
+L94: export const CHI_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/co.rules.ts [source, 126 lines]
+L31: export const CO_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ct.rules.ts [source, 153 lines]
+L41: export const CT_AXIOMS: StateAxiomSeed[] = [
+LIMIT L119: 'Actual standard is DB-backed at runtime per ADR-010 (fail-closed). ' +
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/de.rules.ts [source, 126 lines]
+L30: export const DE_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/fl.rules.ts [source, 169 lines]
+L41: export const FL_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ga.rules.ts [source, 152 lines]
+L32: export const FY2026 = new Date('2025-10-01');
+L34: export interface StateAxiomSeed {
+L52: export const GA_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ia.rules.ts [source, 156 lines]
+L42: export const IA_AXIOMS: StateAxiomSeed[] = [
+LIMIT L122: 'Actual standard is DB-backed at runtime per ADR-010 (fail-closed). ' +
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ks.rules.ts [source, 159 lines]
+L46: export const KS_AXIOMS: StateAxiomSeed[] = [
+LIMIT L124: 'DB-backed at runtime per ADR-010 (fail-closed). ' +
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ky.rules.ts [source, 122 lines]
+L30: export const KY_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/la.rules.ts [source, 129 lines]
+L31: export const LA_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ma.rules.ts [source, 131 lines]
+L34: export const MA_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/md.rules.ts [source, 188 lines]
+L41: export const MD_FY2026 = new Date('2025-10-01');
+L48: export const MD_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/mn.rules.ts [source, 130 lines]
+L32: export const MN_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/mo.rules.ts [source, 129 lines]
+L31: export const MO_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ms.rules.ts [source, 156 lines]
+L42: export const MS_AXIOMS: StateAxiomSeed[] = [
+LIMIT L121: '(fail-closed). ' +
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/nc.rules.ts [source, 129 lines]
+L32: export const NC_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ne.rules.ts [source, 157 lines]
+L45: export const NE_AXIOMS: StateAxiomSeed[] = [
+LIMIT L123: 'ineligibility. Actual amount is DB-backed at runtime per ADR-010 (fail-closed). ' +
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/nj.rules.ts [source, 127 lines]
+L30: export const NJ_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/nv.rules.ts [source, 152 lines]
+L40: export const NV_AXIOMS: StateAxiomSeed[] = [
+LIMIT L119: 'DB-backed at runtime per ADR-010 (fail-closed). ' +
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ny.rules.ts [source, 253 lines]
+L65: export const NY_SNAP_BBCE_TIER_A_FPL_PCT = 2.0;
+L66: export const NY_SNAP_BBCE_TIER_B_FPL_PCT = 1.5;
+L67: export const NY_SNAP_BBCE_TIER_C_FPL_PCT = 1.3; // equals federal floor (7 CFR 273.9(a)(1))
+L74: export const NY_SNAP_BBCE_RESOURCE_TEST_WAIVED = true;
+L84: export const NY_TANF_INCOME_FPL_PCT_APPROX = 0.38;
+L92: export const NY_MEDICAID_ADULT_FPL_PCT = 1.38;
+L100: export const NY_LIHEAP_USES_SMI_NOT_FPL = true;
+L107: export const NY_AXIOMS: StateAxiomSeed[] = [
+LIMIT L80: * fail-closed) and varies by household size (NY OTDA FY2025 payment standard table).
+LIMIT L217: 'ineligibility. DB-backed at runtime (ADR-010 fail-closed). ' +
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/nyc.rules.ts [source, 209 lines]
+L71: export const NYC_MEDICAID_ADULT_FPL_PCT = 1.38; // same as NY_MEDICAID_ADULT_FPL_PCT
+L93: export const NYC_SNA_CASH_MONTH_LIMIT = 24;
+L103: export const NYC_LIHEAP_INHERITED_FROM_NY_STATE = true;
+L110: export const NYC_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/oh.rules.ts [source, 166 lines]
+L44: export const OH_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/ok.rules.ts [source, 153 lines]
+L42: export const OK_AXIOMS: StateAxiomSeed[] = [
+LIMIT L120: '(fail-closed). ' +
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/or.rules.ts [source, 122 lines]
+L31: export const OR_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/pa.rules.ts [source, 148 lines]
+L45: export const PA_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/sc.rules.ts [source, 131 lines]
+L32: export const SC_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/tn.rules.ts [source, 134 lines]
+L34: export const TN_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/tx.rules.ts [source, 165 lines]
+L42: export const TX_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/wa.rules.ts [source, 127 lines]
+L33: export const WA_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/wi.rules.ts [source, 131 lines]
+L33: export const WI_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/jurisdictionRules/wv.rules.ts [source, 126 lines]
+L30: export const WV_AXIOMS: StateAxiomSeed[] = [
+
+FILE artifacts/jawn-iee/source/engine/z3/lifelineRules.ts [source, 143 lines]
+L15: export interface PolicyRuleDefinition {
+L39: export const LIFELINE_INCOME_RULE: PolicyRuleDefinition = {
+L64: export const LIFELINE_ADJUNCT_RULE: PolicyRuleDefinition = {
+L87: export const LIFELINE_HOUSEHOLD_LIMIT_RULE: PolicyRuleDefinition = {
+L104: export const LIFELINE_RULES: PolicyRuleDefinition[] = [
+L114: export const LIFELINE_BENEFIT_STRUCTURE = {
+L126: export const STATE_LIFELINE_SUPPLEMENTS: Record<
+
+FILE artifacts/jawn-iee/source/engine/z3/medicaidIncomeZ3ParameterBinding.test.ts [test, 103 lines]
+L5: test('does not bind Pathways to an ordinary Medicaid adult income group', async () => {
+L18: test('Medicaid MAGI Z3 rules use exact coverage-group parameters and case date', async () => {
+L62: test('Medicaid Z3 rules reject a missing policy parameter', async () => {
+L79: test('Medicaid binds every matching clause without exempting unrelated clauses', async () => {
+
+FILE artifacts/jawn-iee/source/engine/z3/medicaidIncomeZ3ParameterBinding.ts [source, 160 lines]
+L5: type MedicaidCoverageGroup = 'adult' | 'children' | 'pregnant';
+L7: interface MedicaidIncomeRule {
+L14: export type MedicaidParameterResolver = (
+L25: function coverageGroupForRule(
+L39: function replaceThresholdMultiplier(
+L89: export async function resolveMedicaidIncomeZ3Parameters<
+
+FILE artifacts/jawn-iee/source/engine/z3/nslpRules.ts [source, 43 lines]
+L32: export const NSLP_REIMBURSEMENT_RATES_CENTS = {
+L42: export const NSLP_FREE_MEALS_FPL = 130;
+L43: export const NSLP_REDUCED_MEALS_FPL = 185;
+
+FILE artifacts/jawn-iee/source/engine/z3/policyAssistant.service.ts [source, 349 lines]
+L13: export interface VerifyFacts {
+L28: export interface SolverProofTrail {
+L49: export interface PolicyAssistantResponse {
+L84: export class PolicyAssistantService {
+L349: export const policyAssistantService = new PolicyAssistantService();
+
+FILE artifacts/jawn-iee/source/engine/z3/policyManualQuery.service.ts [source, 609 lines]
+L9: type DocumentChunkSearchResult,
+L14: export interface PolicyDataRow {
+L32: export interface PolicyQueryResult {
+L37: export interface CitationEntry {
+L43: export interface HierarchyCitations {
+L49: interface PolicyDataRowWithEmbedding extends PolicyDataRow {
+L56: export async function queryPolicyDatabase(
+L192: async function fetchKeywordResults(
+L233: async function fetchSemanticResults(
+L249: function mergeAndRerank(
+L293: export function buildCitationHierarchy(
+L342: title: 'FNS Directive',
+L344: description: 'Federal Nutrition Service administrative directive.',
+L352: title: 'MeF Filing Standards',
+L361: title: 'VITA/TCE Compliance',
+L425: export async function logTransactionEntry(data: {
+L455: export async function upsertWorkerProductionMetric(data: {
+L480: export async function getQueryHistoryByUser(
+L499: export async function getProgramChapterRules(
+L519: export async function getProgramSectionRules(
+L541: export async function getPolicyChanges(
+L574: export async function getManualSectionsList(program?: string) {
+L589: export async function getApprovedPolicyChanges(): Promise<
+
+FILE artifacts/jawn-iee/source/engine/z3/ruleExtraction.service.ts [source, 1090 lines]
+L17: export type PromptStrategy = 'vanilla' | 'undirected' | 'directed_symbolic';
+L18: export type RuleType =
+L20: export type EligibilityDomain =
+L32: interface _ExtractedRule {
+L41: interface ExtractionResult {
+L76: function validateZ3Syntax(z3Logic: string): {
+L118: function buildVanillaPrompt(clauseText: string, domain: string): string {
+L139: function buildUndirectedPrompt(
+L174: function buildDirectedSymbolicPrompt(
+L211: async function extractRuleWithStrategy(
+L295: class RuleExtractionService {
+L1029: title: 'COMAR 07.03.17 - Maryland SNAP Regulations',
+L1090: export const ruleExtractionService = new RuleExtractionService();
+
+FILE artifacts/jawn-iee/source/engine/z3/section8Rules.ts [source, 47 lines]
+L32: export const SECTION8_INCOME_TIERS = {
+L43: export const SECTION8_FAMILY_CONTRIBUTION = {
+
+FILE artifacts/jawn-iee/source/engine/z3/summerEbtRules.ts [source, 115 lines]
+L15: export interface PolicyRuleDefinition {
+L33: export const SEBT_INCOME_RULE: PolicyRuleDefinition = {
+L57: export const SEBT_CATEGORICAL_RULE: PolicyRuleDefinition = {
+L79: export const SEBT_AGE_RULE: PolicyRuleDefinition = {
+L97: export const SEBT_RULES: PolicyRuleDefinition[] = [
+L107: export const SEBT_BENEFIT_STRUCTURE = {
+
+FILE artifacts/jawn-iee/source/engine/z3/taxPolicyParameterBindings.test.ts [test, 68 lines]
+L5: test('reports parameterized tax rules when a case assertion is missing', () => {
+L29: test('accepts finite case-bound policy values and ignores unrelated rules', () => {
+L51: test('rejects nonnumeric assertions as policy bindings', () => {
+
+FILE artifacts/jawn-iee/source/engine/z3/taxPolicyParameterBindings.ts [source, 67 lines]
+L1: interface ParameterizedTaxRule {
+L6: interface TaxParameterAssertion {
+L28: function hasNumericAssertion(
+L48: export function findRulesWithUnboundTaxParameters(
+
+FILE artifacts/jawn-iee/source/engine/z3/unresolvedFplPolicyGuard.test.ts [test, 145 lines]
+L9: function numericFplRule(
+L21: test('identifies numeric FPL policy literals across income variable forms', () => {
+L37: test('finds each rule that still embeds a numeric FPL policy literal', () => {
+L50: test('does not classify a named parameter as a hardcoded FPL literal', () => {
+L60: test('accepts only the exact FPL expression resolved by a policy lookup', () => {
+L73: test('a bound expression does not exempt another hardcoded condition', () => {
+L85: test('detects unbound FPL literals with nonstandard integer scaling', () => {
+L94: test('blocks numeric SNAP resource limits from direct Z3 evaluation', () => {
+L106: test('blocks numeric SSI resource limits from direct Z3 evaluation', () => {
+L118: test('blocks fixed federal and state EITC ceilings from direct Z3 evaluation', () => {
+L135: test('does not block non-resource policy expressions', () => {
+
+FILE artifacts/jawn-iee/source/engine/z3/unresolvedFplPolicyGuard.ts [source, 64 lines]
+L1: export interface Z3PolicyRuleWithLogic {
+L17: function getRuleLogic(rule: Z3PolicyRuleWithLogic): string {
+L21: function hasNumericResourcePolicyLiteral(
+L31: function hasNumericEitcPolicyLiteral(
+L39: export function hasNumericFplPolicyLiteral(
+L49: export function findRulesWithNumericFplPolicyLiterals<
+L55: export function findRulesWithUnresolvedBenefitPolicyLiterals<
+
+FILE artifacts/jawn-iee/source/engine/z3/wicParameters.loader.ts [source, 203 lines]
+L28: type PolicyAsOf,
+L37: export interface WicParameters {
+L58: export async function loadWicParameters(
+L127: export async function loadWicAdjunctPrograms(
+L167: function parseAdjunctProgramsJson(
+LIMIT L8: * A missing, malformed, or unavailable authority row is a hard failure. Binding
+LIMIT L9: * decisions must not substitute a static value for an unavailable date-scoped
+LIMIT L55: * A missing or unavailable authority row is a configuration error. Binding WIC
+LIMIT L56: * decisions must not substitute constants for an unavailable historical value.
+
+FILE artifacts/jawn-iee/source/engine/z3/wicRules.ts [source, 502 lines]
+L56: export const WIC_INCOME_RULE: PolicyRuleDefinition = {
+L86: export const WIC_RULES: PolicyRuleDefinition[] = [
+L105: export interface WicAdjunctProgram {
+L136: export const WIC_ADJUNCT_PROGRAMS: ReadonlyArray<WicAdjunctProgram> = [
+L173: export const WIC_ADJUNCT_PROGRAMS_MD: ReadonlyArray<WicAdjunctProgram> = [
+L203: export const WIC_ADJUNCT_PROGRAMS_PA: ReadonlyArray<WicAdjunctProgram> = [
+L249: export const WIC_ADJUNCT_PROGRAMS_UT: ReadonlyArray<WicAdjunctProgram> = [
+L293: export const WIC_ADJUNCT_PROGRAMS_IN: ReadonlyArray<WicAdjunctProgram> = [
+L339: export const WIC_ADJUNCT_PROGRAMS_MI: ReadonlyArray<WicAdjunctProgram> = [
+L368: export const WIC_ADJUNCT_PROGRAMS_VA: ReadonlyArray<WicAdjunctProgram> = [
+L397: export const WIC_ADJUNCT_PROGRAMS_DC: ReadonlyArray<WicAdjunctProgram> = [
+L441: export const WIC_ADJUNCT_PROGRAMS_NM: ReadonlyArray<WicAdjunctProgram> = [
+L460: export const WIC_BENEFIT_STRUCTURE = {
+L465: label: 'Package VII (Fully Breastfeeding Women — 7 CFR 246.10(e)(7))',
+L470: label: 'Package V (Pregnant Women — 7 CFR 246.10(e)(5))',
+L475: label: 'Package IV (Children 1-4 years — 7 CFR 246.10(e)(4))',
+L480: label: 'Package VI (Postpartum Women — 7 CFR 246.10(e)(6))',
+L487: export const WIC_FEDERAL_INCOME_LIMIT_FPL =
+L495: export const WIC_MONTHLY_BENEFIT_CENTS: Record<string, number> = {
+
+FILE artifacts/jawn-iee/source/engine/z3/z3ParserBranches.ts [source, 160 lines]
+L16: export const LESS_THAN_MATCH_RE = /\(assert\s+\(<=?\s+(\w+)\s+(\d+)\)\)/i;
+L17: export const GREATER_THAN_MATCH_RE = /\(assert\s+\(>=?\s+(\w+)\s+(\d+)\)\)/i;
+L18: export const EQUALS_BOOL_MATCH_RE =
+L20: export const EQUALS_NUM_MATCH_RE = /\(assert\s+\(=\s+(\w+)\s+(\d+)\)\)/i;
+L21: export const MULTIPLY_MATCH_RE =
+L23: export const CROSS_MULTIPLY_MATCH_RE =
+L25: export const VAR_TO_VAR_MATCH_RE =
+L36: export const NOT_MATCH_RE = /^\s*\(assert\s+\(not\s+([\s\S]+)\)\s*\)\s*$/i;
+L37: export const COMPOUND_MATCH_RE =
+L39: export const IMPLIES_MATCH_RE = /^\s*\(assert\s+\(=>\s+([\s\S]+)\)\s*\)\s*$/i;
+L54: export const DIVIDE_MATCH_RE =
+L80: export const LINEAR_SUM_EID_MATCH_RE =
+L100: export const VAR_MINUS_VAR_MATCH_RE =
+L121: export const SCALED_MINUS_VAR_MATCH_RE =
+L124: export type ParserBranchName =
+L140: export interface ParserBranch {
+L145: export const PARSER_BRANCHES: ReadonlyArray<ParserBranch> = [
+
+FILE artifacts/jawn-iee/source/engine/z3/z3SkipCounter.ts [source, 398 lines]
+L52: export interface Z3SkipEvent {
+L61: export interface Z3SkipStats {
+L72: export interface Z3PersistentSkipStats {
+L91: function buildSlackPayload(event: Z3SkipEvent, totalSkips: number): object {
+L148: async function sendSlackAlert(
+L215: async function persistSkipEvent(event: Z3SkipEvent): Promise<void> {
+L260: export function recordSkippedRule(
+L310: export function getSkipStats(): Z3SkipStats {
+L327: export async function getPersistentSkipStats(): Promise<Z3PersistentSkipStats> {
+L359: export async function acknowledgeSkipEvent(
+L392: export function _resetSkipStats(): void {
+
+FILE artifacts/jawn-iee/source/engine/z3/z3Solver.agencyScope.test.ts [test, 58 lines]
+L11: function requestContext(agencyId: string): ExecutionContext {
+L22: describe('resolveAgencyScopeId', () => {
+L23: it('uses the agency the caller passes', () => {
+L27: it('prefers the caller agency over the signed-in request agency', () => {
+L33: it('falls back to the signed-in request agency when the caller passes none', () => {
+L40: it('returns undefined outside a request when the caller passes no agency', () => {
+L46: describe('verifyCaseEligibility without an agency', () => {
+L47: it('returns ERROR with the reason and runs nothing', async () => {
+
+FILE artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts [source, 3803 lines]
+L79: type PolicyAsOf,
+L112: function isZ3WasmCrash(err: unknown): boolean {
+L132: type CanonicalZ3ProjectionRow = {
+L155: type Z3EvaluationRule = {
+L169: type CanonicalZ3FormalRule = FormalRule &
+L177: function canonicalZ3Logic(content: unknown): string | null {
+L190: export async function loadApprovedCanonicalZ3Rules(
+L240: description: '',
+L270: export function resetZ3CircuitBreakerForTest(): void {
+L292: export class MissingFormalRulesError extends Error {
+L315: export class SolverTimeoutError extends Error {
+L338: export type OptimizeBenefitResult = {
+L364: export type SolverResult = SolverResultValue;
+L365: export type VerificationStatus =
+L428: interface CircuitBreakerState {
+L440: function checkCircuitBreaker(): boolean {
+L451: function recordZ3Success(): void {
+L462: export interface Z3CircuitOpenAlert {
+L478: export function getZ3CircuitOpenAlerts(): Readonly<Z3CircuitOpenAlert[]> {
+L482: function emitCircuitOpenAlert(
+L513: function recordZ3Failure(tenantId?: string, lastErrorType?: string): void {
+L533: export function getCircuitBreakerState(): Readonly<CircuitBreakerState> {
+L537: export interface RuleViolation {
+L545: export interface SolverRunResult {
+L578: export function resolveAgencyScopeId(
+L588: class Z3SolverService {
+L3803: export const z3SolverService = new Z3SolverService();
+LIMIT L262: * pollution: prior tests using { slot: 0 } pool mocks cause runRealZ3Solver to
+LIMIT L266: * a valid pool slot mock. This function resets that shared module-level state.
+LIMIT L286: * Callers should catch this and return HTTP 503 (Service Unavailable) with a
+LIMIT L1388: '[Z3Solver] Real solver failed — determination is unavailable',
+
+FILE artifacts/jawn-iee/source/engine/z3/z3SolverAdapter.ts [source, 149 lines]
+L18: type PolicyVerificationPort,
+L19: type CaseAssertionInput,
+L20: type Z3VerificationResult,
+L21: type FormalRule,
+L22: type HouseholdParams,
+L23: type BenefitGuardrailResult,
+L33: type PrebuiltAssertion = typeof caseAssertions.$inferSelect;
+L35: function mapAssertionsToPrebuilt(
+L82: class Z3SolverAdapter {
+L148: export const z3SolverAdapter =
+
+FILE artifacts/jawn-iee/source/engine/z3/z3WorkerPool.service.ts [source, 335 lines]
+L37: export type Z3Instance = Awaited<ReturnType<typeof initZ3>>;
+L39: export interface WorkerSlot {
+L47: export interface Z3PoolStats {
+L59: class Z3WorkerPool {
+L335: export const z3WorkerPool = new Z3WorkerPool();

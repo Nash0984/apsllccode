@@ -1,0 +1,21 @@
+- [Personal software showcase](portfolio-showcase.md) — choose real projects for working features and demonstrated coding ability, not production status; exclude the portfolio and APS versions.
+- [APS logo source](aps-logo-source.md) — Drive's custom mark is a transparent cube/network with a two-line LLC wordmark; use a static, compact version in USWDS.
+- [JAWN portfolio evidence](jawn-portfolio-evidence.md) — user confirms authorship and wants VITA, tax, cross-enrollment and predictive work represented without unsupported claims.
+- [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.
+- [Source access routes](integration-access.md) — check native Replit discovery before Admin API; distinguish missing callbacks from authentication failures and verify current Git access.
+- [Website voice decisions](website-voice.md) — portfolio uses Graham's first person; APS uses company voice, with shared themes expressed in distinct copy.
+- [Frontend quality bar](frontend-quality-bar.md) — all previously named baselines remain required; commercially viable quality is an additional acceptance requirement.
+- [Assets under artifact base paths](artifact-base-path-assets.md) — bundle fonts and icons through Vite in path-mounted previews; root-relative URLs can return HTML instead.
+- [Shared website claim register](shared-website-claims.md) — reuse factual claims across portfolio and APS, separately from the software register.
+- [Demo fidelity](aps-demo-fidelity.md) — build useful public demos from verified end-to-end system behavior, not artificially narrow widgets; preserve each system's scope and readiness limits.
+- [Task proposal handling](task-proposals.md) — unreviewed proposals are not accepted work; do not preserve or reconcile superseded drafts because the user will remove them.
+- [Engineering review lessons](engineering-review-lessons.md) — accepted lint peer dependencies do not prove rule compatibility; verify rejection of deliberately unsafe code.
+- [Owner-reviewed licenses](license-review-policy.md) — honor explicit owner review for exact package versions; do not extend approvals to new versions or packages.
+- [Merge and release readiness](merge-release-readiness.md) — apply the shipping review before commits, merges, pull requests or publication; report a clear go/no-go.
+- [Persistence testing](contact-budget-testing.md) — simulator adapters can silently discard persistence settings; prove remaining allowance survives full runtime disposal.
+- [Node runtime version policy](node-runtime-version-policy.md) — target the current suitable LTS major; keep the owner-approved Replit runtime deferral explicit.
+- [Contact alert privacy](contact-alert-privacy.md) — use aggregate outcomes, not raw platform logs, and an alert path independent of contact email.
+- [Contact verification limits](contact-verification-boundaries.md) — managed challenges reduce abuse; provider token reuse detection is not a globally atomic replay barrier.
+- [Print pagination validation](print-pagination-validation.md) — verify actual A4 and Letter PDF pages; screen geometry and keep-together CSS alone do not prove pagination.
+- [Current-source review](source-review-freshness.md) — the user forbids using pinned GitHub snapshots as the review baseline; inspect current branches and label earlier findings historical.
+- [Evidence-generation boundaries](evidence-generation.md) — preserve accepted gap decisions and resume points; verify source identity and reuse retained findings without recovery searches.

@@ -1,7 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { GridContainer, Header, NavMenuButton, PrimaryNav, Title } from '@trussworks/react-uswds';
-import FocusTrap from 'focus-trap-react';
 import { BrandMark } from './BrandMark';
 
 export const NAV_ITEMS = [
@@ -70,41 +69,19 @@ export function Layout() {
   const [expanded, setExpanded] = useState(false);
   const location = useLocation();
   const mainRef = useRef<HTMLElement>(null);
-  const previousPath = useRef(location.pathname);
-  const pendingRouteFocus = useRef(false);
+  const firstRender = useRef(true);
 
   // After each page change (not the first load): close the mobile menu, scroll to top, and move
   // focus to the main content so screen reader users hear the new page.
   useEffect(() => {
-    // Compare paths rather than mount count: StrictMode replays mount effects in development.
-    if (previousPath.current === location.pathname) return;
-    previousPath.current = location.pathname;
-    pendingRouteFocus.current = true;
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
     setExpanded(false);
     window.scrollTo(0, 0);
+    mainRef.current?.focus();
   }, [location.pathname]);
-
-  useEffect(() => {
-    // Wait until the mobile trap has deactivated before moving focus outside it.
-    if (expanded || !pendingRouteFocus.current) return;
-    pendingRouteFocus.current = false;
-    mainRef.current?.focus({ preventScroll: true });
-  }, [expanded, location.pathname]);
-
-  useEffect(() => {
-    if (!expanded) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const desktop = window.matchMedia('(min-width: 64em)');
-    const closeOnDesktop = () => {
-      if (desktop.matches) setExpanded(false);
-    };
-    desktop.addEventListener('change', closeOnDesktop);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      desktop.removeEventListener('change', closeOnDesktop);
-    };
-  }, [expanded]);
 
   const navItems = NAV_ITEMS.map((item) => (
     <NavLink
@@ -121,11 +98,7 @@ export function Layout() {
       <a className="usa-skipnav" href="#main-content">
         Skip to main content
       </a>
-      <div
-        className={`usa-overlay${expanded ? ' is-visible' : ''}`}
-        aria-hidden="true"
-        onClick={() => setExpanded(false)}
-      />
+      <div className={`usa-overlay${expanded ? ' is-visible' : ''}`} />
       <Header basic>
         <div className="usa-nav-container">
           <div className="usa-navbar">
@@ -138,53 +111,13 @@ export function Layout() {
                 </span>
               </Link>
             </Title>
-            <NavMenuButton
-              onClick={() => { setExpanded((open) => !open); }}
-              label="Menu"
-              aria-expanded={expanded}
-              aria-controls="primary-navigation"
-            />
+            <NavMenuButton onClick={() => { setExpanded((open) => !open); }} label="Menu" />
           </div>
-          <FocusTrap
-            active={expanded}
-            focusTrapOptions={{
-              initialFocus: '#primary-navigation .usa-nav__close',
-              escapeDeactivates: false,
-              allowOutsideClick: true,
-              preventScroll: true,
-              // Route navigation already focuses main; do not undo that with delayed restoration.
-              setReturnFocus: () => {
-                if (mainRef.current?.contains(document.activeElement)) return false;
-                // The menu button is hidden after a resize into the desktop layout.
-                const selector = window.matchMedia('(min-width: 64em)').matches
-                  ? '#primary-navigation a'
-                  : '[aria-controls="primary-navigation"]';
-                return document.querySelector<HTMLElement>(selector) ?? false;
-              },
-            }}
-          >
-            <div
-              className="site-navigation"
-              onKeyDown={(event) => {
-                if (event.key === 'Escape') {
-                  event.preventDefault();
-                  setExpanded(false);
-                }
-              }}
-            >
-              <PrimaryNav
-                id="primary-navigation"
-                aria-label="Primary navigation"
-                items={navItems}
-                mobileExpanded={expanded}
-                onToggleMobileNav={() => { setExpanded(false); }}
-              />
-            </div>
-          </FocusTrap>
+          <PrimaryNav items={navItems} mobileExpanded={expanded} onToggleMobileNav={() => { setExpanded(false); }} />
         </div>
       </Header>
 
-      <main id="main-content" ref={mainRef} tabIndex={-1}>
+      <main id="main-content" ref={mainRef} tabIndex={-1} style={{ outline: 'none' }}>
         {/* Every page except Home loads on demand, so the demos' code is not in the main bundle. */}
         <Suspense fallback={<PageLoading />}>
           <Outlet />

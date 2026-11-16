@@ -1,0 +1,36 @@
+FILE tools/demo/seed.ts [source, 792 lines]
+L32: type LabelledCase,
+L36: type FeatureSet,
+L48: export const DEMO_IEE_STAFF = [
+L64: export const DEMO_USERS = [
+L154: function rng(seed: number) {
+L207: function sampleMonthDueBy(
+L226: export function trainingSampleMonths(
+L240: function chance(r: () => number, p: number) {
+L244: export function synthCase(i: number, seed = 7, sampleMonth?: string) {
+L313: export function parseCsv(text: string): string[][] {
+L359: interface Household {
+L370: export function households(files: string[]): Household[] {
+L424: function relativeRisk(h: Household): number {
+L434: export function abstractCounties(
+L445: export const stateLabel = (county: string): string =>
+L451: function elementWeight(code: string, h: Household): number {
+L476: function pickElement(h: Household): string[] {
+L487: export function expandHouseholds(
+L505: export function seedCases(
+L566: function runEvidence(args: string[]) {
+L643: export async function seedDemo(
+LIMIT L5: * @file The one seed for test and training copies: demo users and synthetic cases (the fixtures the tests use, on fixed sample months, and the opt-in command that fills an empty training database, on 
+LIMIT L8: * Data handled: synthetic test data only: fictional names, a shared demo password and generated case values, including income amounts and street addresses on a fictional Demo Street; county detail fil
+LIMIT L171: /** Demo local agency codes (380.A.LAC), one per office above, in the same order. Synthetic. */
+LIMIT L486: /** More synthetic households by resampling the real-shaped ones with new ids and incomes moved by up to 15 percent, so a run can reach a target number of errors per code. */
+
+FILE tools/dev/dev_sign_in_setup.ts [source, 180 lines]
+L16: export const groupFor = (role: string) => `qcp-${role}`;
+L17: export const DEV_CLIENT_ID = 'qc-platform';
+L18: export const DEV_CLIENT_SECRET = 'example-dev-only-qc-platform-client-secret';
+L19: export const DEV_REALM = 'qc-demo';
+L22: export function humanRoles(): string[] {
+L34: export function buildRealm(appBaseUrl = 'http://localhost:3000') {
+
+FILE tools/list_manual_links.ts [source, 71 lines]

@@ -1,0 +1,1 @@
+FILE .mcp.json [config, ? lines]

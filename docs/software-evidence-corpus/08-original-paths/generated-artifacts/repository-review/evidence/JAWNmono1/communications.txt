@@ -1,0 +1,358 @@
+FILE communications/channels/callIntelligence.service.ts [source, 500 lines]
+L31: export interface CallerIdentification {
+L46: export interface IntentSignal {
+L64: export interface CaseworkerBrief {
+L81: export interface EnrichedCallContext {
+L98: export async function identifyCallerByAni(
+L239: export function predictCallerIntent(caller: CallerIdentification): IntentSignal {
+L323: export async function generateCaseworkerBrief(
+L397: export async function buildCallContext(
+L416: function _computeUrgency(
+L431: function _computePriorityScore(
+L444: function _extractActionItems(caller: CallerIdentification, intent: IntentSignal): string[] {
+L465: function _buildRuleBrief(
+LIMIT L18: *   When Z3 is unavailable: eligibility posture omitted from brief.
+
+FILE communications/channels/ivrCallFlow.service.ts [source, 678 lines]
+L34: function buildVoiceResponse(): VoiceResponse {
+L41: export interface InboundCallPayload {
+L47: export interface GatherPayload {
+L54: export interface EnqueueEventPayload {
+L77: interface CallContextEntry {
+L91: function _storeCallContext(callSid: string, entry: CallContextEntry): void {
+L100: export function getCallContext(callSid: string): CallContextEntry | undefined {
+L104: export function deleteCallContext(callSid: string): void {
+L113: export function setCallWorker(callSid: string, workerId: string): boolean {
+L126: async function _resolveOfficeName(tenantId: string): Promise<string> {
+L142: export async function handleInboundCall(
+L235: export function handleLanguageSelect(callSid: string, digits: string, tenantId: string): string {
+L254: export async function handleGatherResult(
+L540: export function handleEnqueueEvent(
+L599: async function _recordCallbackRequest(payload: GatherPayload, tenantId: string): Promise<void> {
+LIMIT L9: * Fail-open: when TWILIO_ACCOUNT_SID is absent returns a service-unavailable TwiML
+LIMIT L151: logger.warn('[IVR] Twilio not configured — returning service-unavailable TwiML', { tenantId });
+LIMIT L155: 'We are sorry, this telephony service is temporarily unavailable. Please try again later.',
+LIMIT L400: // intelligence generation throws (e.g. Gemini unavailable, HMAC key absent).
+
+FILE communications/channels/ncoaVerification.service.ts [source, 154 lines]
+L31: export interface NcoaAddress {
+L39: export type NcoaStatus = 'match' | 'undeliverable' | 'no-match';
+L41: export interface NcoaResult {
+L60: export async function verifyAddressWithNcoa(address: NcoaAddress): Promise<NcoaResult> {
+LIMIT L17: * Fail-closed behavior:
+LIMIT L18: *   If the API is unavailable or unconfigured, the service logs WARN and returns
+LIMIT L67: 'NCOA API not configured (USPS_NCOA_API_URL / USPS_NCOA_API_KEY absent) — ' +
+
+FILE communications/channels/outreachContact.service.ts [source, 77 lines]
+L11: class OutreachContactService {
+L77: export const outreachContactService = new OutreachContactService();
+
+FILE communications/channels/phoneSystemAdapter.service.ts [source, 336 lines]
+L24: export function setPhoneSystemBroadcastFn(fn: (payload: Record<string, unknown>) => void): void {
+L32: export interface CallInitiateOptions {
+L42: export interface CallTransferOptions {
+L49: export interface CallStatus {
+L59: export interface RecordingOptions {
+L67: export interface PhoneSystemAdapter {
+L191: type InsertRow = typeof phoneCallRecords.$inferInsert;
+LIMIT L213: logger.warn('WebSocket broadcast unavailable', {
+LIMIT L219: logger.warn('WebSocket broadcast unavailable', {
+LIMIT L259: logger.warn('WebSocket broadcast unavailable', { context: 'updateCallStatus', callId });
+LIMIT L262: logger.warn('WebSocket broadcast unavailable', { context: 'updateCallStatus', callId });
+
+FILE communications/channels/screenPop.service.ts [source, 263 lines]
+L29: export interface ScreenPopEvent {
+L76: export interface QueueDepthEvent {
+L83: export type SseEvent = ScreenPopEvent | QueueDepthEvent;
+L93: function _registryKey(tenantId: string, workerId: string): string {
+L101: function _maskClientName(name: string | null | undefined): string | null {
+L114: export function addScreenPopClient(tenantId: string, workerId: string, res: Response): void {
+L130: export function removeScreenPopClient(tenantId: string, workerId: string, res: Response): void {
+L144: export interface ScreenPopIntelligence {
+L167: export function emitEnrichedScreenPop(
+L192: export function emitQueueDepth(tenantId: string, queues: Record<string, number>): void {
+L205: export function screenPopClientCount(): number {
+L222: function _broadcastToTenant(
+
+FILE communications/channels/twilioConfig.service.ts [source, 123 lines]
+L10: interface TwilioConfig {
+L17: interface TwilioNotConfigured {
+L22: type TwilioConfigResult = TwilioConfig | TwilioNotConfigured;
+L28: export function getTwilioConfig(): TwilioConfigResult {
+L64: export function getTwilioClient() {
+L97: export function validateTwilioSignature(
+LIMIT L26: * Returns null if Twilio is not configured
+LIMIT L68: logger.warn('Twilio not configured', { reason: config.reason });
+LIMIT L95: * @returns true if the signature is valid, false otherwise (including when Twilio is not configured).
+LIMIT L119: logger.warn('Twilio SMS not configured', {
+
+FILE communications/channels/twilioVoiceAdapter.service.ts [source, 860 lines]
+L36: function isRetryableTwilioError(err: unknown): boolean {
+L45: interface TwilioCallResource {
+L58: type TwilioCalls = {
+L62: interface TwilioClientLike {
+L72: export class TwilioVoiceAdapter extends BasePhoneSystemAdapter {
+
+FILE communications/interpreter/interpreterBooking.service.ts [source, 285 lines]
+L43: function isRetryableLLError(err: unknown): boolean {
+L70: export interface CreateBookingParams {
+L81: export interface BookingResult {
+L91: function makeStubResult(language: string): { providerRef: string; phoneNumber: string } {
+L98: async function callLanguageLineApi(params: {
+L168: export async function createInterpreterBooking(
+L241: export async function getCaseBookings(
+L251: export async function updateBookingLanguageOnCase(
+
+FILE communications/notices/abawdTerminationSweep.service.ts [source, 247 lines]
+L39: export interface AbawdTerminationSweepResult extends Record<string, unknown> {
+L62: export async function runAbawdTerminationSweep(): Promise<AbawdTerminationSweepResult> {
+L203: export async function insertAbawdTerminationNoticeForCase(
+
+FILE communications/notices/acaReferralNotices.service.ts [source, 338 lines]
+L31: export type AcaReferralEvent =
+L45: export interface AcaAtContext {
+L70: export function denialCodeToReason(code: string | undefined): string | undefined {
+L82: function buildAtQueuedBody(ctx?: AcaAtContext): string[] {
+L111: function buildAtTransmittedBody(ctx?: AcaAtContext): string[] {
+L180: function formatAptcDollars(cents: number): string {
+L189: function resolveEventBody(event: AcaReferralEvent, ctx?: AcaAtContext): string[] {
+L217: async function resolveHouseholdEmail(householdId: number): Promise<string | null> {
+L255: export async function generateAcaReferralNotice(
+
+FILE communications/notices/fairHearing.service.ts [source, 315 lines]
+L12: export interface AdverseActionNotice {
+L26: export interface FairHearingLetter {
+L37: export class AidPaidPendingError extends Error {
+L53: class FairHearingService {
+L315: export const fairHearingService = new FairHearingService();
+
+FILE communications/notices/lepTagline.service.ts [source, 173 lines]
+L18: export interface LanguageEntry {
+L24: export const NATIONAL_TAGLINES: LanguageEntry[] = [
+L131: export const PDF_SAFE_TAGLINES: Record<string, string> = {
+L154: export function getJurisdictionLanguages(jurisdictionId: string): LanguageEntry[] {
+L167: export function generateTaglineBlock(jurisdictionId: string): string {
+
+FILE communications/notices/noticeGeneration.service.ts [source, 3056 lines]
+L43: export const SUPPORTED_BACKEND_LOCALES = ['en', 'es', 'ht', 'ko', 'vi', 'zh'] as const;
+L44: export type SupportedBackendLocale = (typeof SUPPORTED_BACKEND_LOCALES)[number];
+L46: export type NoticeType =
+L80: export interface NoticeContent {
+L143: export interface NoticeRecord {
+L300: function getStateCitations(stateCode: string, noticeType: NoticeType): string[] {
+L342: interface NoticeTemplate {
+L385: async function applyDictionarySubstitution(
+L444: export const ABAWD_NOTICE_BODY_PARAGRAPHS: readonly string[] = [
+L449: export const ABAWD_NOTICE_PLAIN_LANGUAGE_FALLBACK =
+L452: export const SNAP_GENERAL_WORK_REQUIREMENTS_BODY_PARAGRAPHS: readonly string[] = [
+L471: export async function resolveNoticeLanguage(
+L538: interface DbTemplateResult {
+L549: async function loadTemplatesFromDb(
+L637: export function buildNoticeTemplates(stateCode: string): Record<NoticeType, NoticeTemplate> {
+L640: title: 'Notice — Your Papers Are Missing',
+L647: title: 'Notice of Action — Your Case Is Denied',
+L654: title: 'Notice of Action — Your Case Is Approved',
+L664: title: 'Notice — It Is Time to Renew Your Case',
+L674: title: 'Notice of Action - Case Closure',
+L684: title: 'Notice of Action — Your Benefits Were Cut',
+L694: title: 'Notice — We Paid You Too Much',
+L704: title: 'Your Right to a Fair Hearing',
+L714: title: 'Notice — We Need More from You',
+L724: title: 'Notice — SNAP Help Right Away',
+L734: title: 'Notice — SNAP Work Rules Warning',
+L744: title: 'Notice — Your SNAP Was Approved',
+L754: title: 'Notice — Your SNAP Was Denied',
+L764: title: 'Notice — Your TANF Cash Was Approved',
+L774: title: 'Notice — Your TANF Cash Was Denied',
+L784: title: 'Notice — Your Medicaid Plan Was Approved',
+L794: title: 'Notice — Your Medicaid Plan Was Denied',
+L804: title: 'Notice — Your LIHEAP Help Was Approved',
+L814: title: 'Notice — Your LIHEAP Help Was Denied',
+L824: title: 'Notice — We Paid You Too Much in SNAP',
+LIMIT L604: //   'pending'     — Placeholder text present (marked "TRANSLATION PENDING") —
+LIMIT L616: //                 no placeholder marker present, treat as approved.
+LIMIT L619: //   'pending'   — body contains "TRANSLATION PENDING" placeholder; fall back to English.
+LIMIT L1214: return { verified: false, warnings: ['Consistency verification unavailable'] } as {
+
+FILE communications/notices/noticeIssuedHandler.ts [source, 103 lines]
+L43: async function handleNoticeIssued(event: NoticeIssuedEvent): Promise<void> {
+L98: export function registerNoticeIssuedHandler(): void {
+
+FILE communications/notices/noticeStorage.ts [source, 64 lines]
+L20: export interface NoticeStorage {
+L34: export class DiskNoticeStorage implements NoticeStorage {
+L64: export const diskNoticeStorage = new DiskNoticeStorage();
+
+FILE communications/notices/printDispatch.service.ts [source, 386 lines]
+L25: export class PrintNotConfiguredError extends Error {
+L44: export class NcoaUndeliverableError extends Error {
+L57: export interface NcoaVerificationSummary {
+L62: export interface PrintRecipientAddress {
+L70: export interface PrintJob {
+L86: export interface PrintJobStatus {
+L94: function getSpoolDir(): string {
+L100: function isVendorMode(): boolean {
+L104: function isSpoolMode(): boolean {
+L108: class PrintDispatchService {
+L386: export const printDispatchService = new PrintDispatchService();
+LIMIT L12: * Fail-closed: missing config throws PrintNotConfiguredError so callers surface
+LIMIT L28: 'Print dispatch is not configured. Set PRINT_VENDOR_API_URL + PRINT_VENDOR_API_KEY ' +
+LIMIT L125: *   • NCOA unavailable — WARN logged; original address used (dispatch never blocked).
+
+FILE communications/notices/renewalReminder.service.ts [source, 331 lines]
+L25: export interface RenewalReminderParams {
+L34: export interface RenewalReminderResult {
+L48: export function closestMilestone(days: number): 60 | 30 | 14 | 7 | 3 {
+L56: export async function sendRenewalReminder(
+L173: title: 'Benefits Renewal Reminder',
+L237: async function resolveRenewalTemplate(
+L265: interface MessageParams {
+L278: function buildRenewalMessage(p: MessageParams): {
+
+FILE communications/notices/schema/callbackRequests.schema.ts [source, 86 lines]
+L25: export const callbackRequests = pgTable(
+L85: export type CallbackRequest = typeof callbackRequests.$inferSelect;
+L86: export type InsertCallbackRequest = typeof callbackRequests.$inferInsert;
+
+FILE communications/notices/schema/generatedNotices.schema.ts [source, 28 lines]
+L16: export const generatedNotices = pgTable('generated_notices', {
+L27: export type GeneratedNotice = typeof generatedNotices.$inferSelect;
+L28: export type NewGeneratedNotice = typeof generatedNotices.$inferInsert;
+
+FILE communications/notices/schema/interpreterBookings.schema.ts [source, 58 lines]
+L16: export const interpreterBookings = pgTable(
+L50: export const interpreterBookingsRelations = relations(interpreterBookings, ({ one }) => ({
+L57: export type InterpreterBooking = typeof interpreterBookings.$inferSelect;
+L58: export type InsertInterpreterBooking = typeof interpreterBookings.$inferInsert;
+
+FILE communications/notices/schema/outreach.schema.ts [source, 927 lines]
+L22: export const noticeLogs = pgTable(
+L74: export type NoticeLog = typeof noticeLogs.$inferSelect;
+L76: export type InsertNoticeLog = typeof noticeLogs.$inferInsert;
+L78: export const alertRules = pgTable('alert_rules', {
+L104: export const alertHistory = pgTable('alert_history', {
+L126: export const alertRulesRelations = relations(alertRules, ({ one, many }) => ({
+L134: export const alertHistoryRelations = relations(alertHistory, ({ one }) => ({
+L145: export type AlertRule = typeof alertRules.$inferSelect;
+L147: export type InsertAlertRule = typeof alertRules.$inferInsert;
+L149: export type AlertHistory = typeof alertHistory.$inferSelect;
+L151: export type InsertAlertHistory = typeof alertHistory.$inferInsert;
+L156: export const notifications = pgTable(
+L206: export type Notification = typeof notifications.$inferSelect;
+L208: export type InsertNotification = typeof notifications.$inferInsert;
+L213: export const notificationPreferences = pgTable(
+L259: export type NotificationPreference = typeof notificationPreferences.$inferSelect;
+L261: export type InsertNotificationPreference = typeof notificationPreferences.$inferInsert;
+L269: export const notificationTypePreferences = pgTable(
+L290: export type NotificationTypePreference = typeof notificationTypePreferences.$inferSelect;
+L292: export type InsertNotificationTypePreference = typeof notificationTypePreferences.$inferInsert;
+L297: export const notificationTemplates = pgTable(
+L323: export type NotificationTemplate = typeof notificationTemplates.$inferSelect;
+L325: export type InsertNotificationTemplate = typeof notificationTemplates.$inferInsert;
+L331: export const phoneSystemConfigs = pgTable(
+L359: export type PhoneSystemConfig = typeof phoneSystemConfigs.$inferSelect;
+L361: export type InsertPhoneSystemConfig = typeof phoneSystemConfigs.$inferInsert;
+L363: export const phoneCallRecords = pgTable(
+L413: export type PhoneCallRecord = typeof phoneCallRecords.$inferSelect;
+L415: export type InsertPhoneCallRecord = typeof phoneCallRecords.$inferInsert;
+L417: export const agentCallStatus = pgTable(
+L443: export type AgentCallStatus = typeof agentCallStatus.$inferSelect;
+L445: export type InsertAgentCallStatus = typeof agentCallStatus.$inferInsert;
+L447: export const callQueues = pgTable(
+L478: export type CallQueue = typeof callQueues.$inferSelect;
+L480: export type InsertCallQueue = typeof callQueues.$inferInsert;
+LIMIT L739: whatToDoNext: text('what_to_do_next'),
+LIMIT L881: whatToDoNext: text('what_to_do_next'),
+
+FILE communications/notices/workRequirementNotices.service.ts [source, 692 lines]
+L24: type NoticeContent,
+L25: type NoticeType,
+L30: export interface NoticeTemplate {
+L44: export interface NoticeSection {
+L54: export interface NoticeTypeConfig {
+L70: export interface GoodCauseException {
+L81: export interface FairHearingSection {
+L92: export interface NoticeContentConfig {
+L96: class WorkRequirementNoticesService {
+L678: export const workRequirementNoticesService = new WorkRequirementNoticesService();
+L686: export const ABAWD_WORK_NOTICE_LABELS: readonly string[] = [
+LIMIT L448: const defaultDatePlaceholder = data.config['default_date_placeholder'] || '[Date]';
+LIMIT L461: data.periodEndDate || defaultDatePlaceholder,
+
+FILE communications/notifications/alert.service.ts [source, 472 lines]
+L18: type ServiceMetrics = MonitoringDashboardMetrics;
+L20: export class AlertService {
+L470: export const alertService = new AlertService();
+
+FILE communications/notifications/barNotification.service.ts [source, 651 lines]
+L21: type CaseLifecycleEvent,
+L36: interface NotificationResult {
+L42: interface CheckpointData {
+L49: interface OverdueCheckpointData extends CheckpointData {
+L59: export class BARNotificationService {
+L651: export const barNotificationService = new BARNotificationService();
+LIMIT L12: * - Gracefully degrades when email service unavailable
+
+FILE communications/notifications/email.service.ts [source, 300 lines]
+L20: export class EmailNotConfiguredError extends Error {
+L30: export interface EmailAttachment {
+L36: export interface EmailParams {
+L44: export interface EmailBranding {
+L50: export interface EmailTestResult {
+L55: export interface EmailServiceInterface {
+L76: export class EmailService implements EmailServiceInterface {
+L300: export const emailService = new EmailService();
+LIMIT L9: * Fail-closed design: when SMTP is not configured, sendEmail() throws
+LIMIT L23: 'Email transport is not configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, ' +
+LIMIT L89: logger.warn('Email service not configured — outbound email is disabled.', {
+LIMIT L106: return { connected: false, message: 'SMTP not configured' };
+
+FILE communications/notifications/notification.service.ts [source, 566 lines]
+L7: type NotificationPreference,
+L14: export interface CreateNotificationParams {
+L26: export interface NotificationServiceInterface {
+L73: class NotificationService implements NotificationServiceInterface {
+L286: title: 'New Feedback Submission',
+L310: title: 'Rule Extraction Complete',
+L328: title: 'New Client Assignment',
+L341: title: 'Policy Update',
+L372: title: 'Evaluation Engine Concurrency Cap Saturated',
+L566: export const notificationService = new NotificationService();
+
+FILE communications/notifications/perProactiveMessaging.service.ts [source, 787 lines]
+L29: export interface ProactiveMessage {
+L136: class PerProactiveMessagingService {
+L787: export const perProactiveMessagingService = new PerProactiveMessagingService();
+LIMIT L648: logger.debug('SMS not sent - Twilio not configured', { messageId, recipientId });
+LIMIT L649: return { success: false, error: 'Twilio not configured' };
+
+FILE communications/notifications/webPush.service.ts [source, 97 lines]
+L21: export interface PushSubscriptionPayload {
+L29: export interface PushNotificationPayload {
+L39: function ensureVapid(): boolean {
+L56: export function getVapidPublicKey(): string | null {
+L65: export async function sendWebPushNotification(
+LIMIT L8: * Degrades gracefully: if VAPID keys are not configured, all push
+
+FILE communications/notifications/websocket.service.ts [source, 451 lines]
+L21: interface AuthenticatedWebSocket extends WebSocket {
+L33: async function getUserById(userId: string) {
+L41: export class WebSocketService {
+L57: path: '/ws/notifications',
+L449: export function getWebSocketService(): WebSocketService | null {
+
+FILE communications/templates/bar/caseworkerReminder.ts [source, 21 lines]
+L1: interface CaseworkerReminderParams {
+L9: export function caseworkerReminderTemplate(params: CaseworkerReminderParams) {
+
+FILE communications/templates/bar/overdueAlert.ts [source, 21 lines]
+L1: interface OverdueAlertParams {
+L9: export function overdueAlertTemplate(params: OverdueAlertParams) {
+
+FILE communications/templates/bar/supervisorReviewPrompt.ts [source, 23 lines]
+L1: interface SupervisorReviewPromptParams {
+L8: export function supervisorReviewPromptTemplate(params: SupervisorReviewPromptParams) {
+
+FILE communications/templates/vita/eitcReferral.ts [source, 85 lines]
+L1: export interface EitcReferralParams {
+L11: export function eitcReferralTemplate(params: EitcReferralParams) {

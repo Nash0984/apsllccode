@@ -1,0 +1,340 @@
+FILE outputs/database-connection-recovery/README.md [documentation, 74 lines]
+L1: # Database connection recovery — verified status
+L20: ## What was verified directly
+L30: ## Confirmed live application failures
+L42: ## Secrets inventory limits
+L46: ## Prior greenfield recovery direction
+L55: ## Reset and recovery sequence
+L64: ## Provider documentation — guidance, not proof of current state
+L72: ## Changes and remaining status
+
+FILE outputs/database-connection-recovery/clean-install-direction.md [documentation, 107 lines]
+L1: # Clean installation direction
+L3: ## Confirmed owner requirements
+L16: ## Third-party guidance checked
+L39: ## Executed state
+L55: ## Incomplete work
+L69: ## Secret reset boundary
+L86: ## Later rebuild direction
+
+FILE outputs/database-connection-recovery/current-inventory.json [config, ? lines]
+
+
+FILE outputs/database-connection-recovery/fresh-neon-targets.json [config, ? lines]
+
+
+FILE outputs/database-connection-recovery/provider-correction.md [documentation, 90 lines]
+L1: # Provider correction — Clerk and Neon
+L3: ## Owner direction
+L14: ## Corrections applied
+L31: ## Current direct provider evidence
+L51: ## Verification and remaining work
+L65: ## Additional prerequisite check
+
+FILE outputs/database-connection-recovery/rebuild-readiness.md [documentation, 248 lines]
+L1: # Database rebuild readiness
+L7: ## Purpose and boundary
+L23: ## Decisions already established
+L53: ## Product and service boundary to verify before provisioning
+L69: ## Provider and sovereignty decision gate
+L103: ## Verified empty Neon placeholder projects
+L126: ## Complete source and data capture gate
+L161: ## Clean-install and cutover sequence
+L203: ## No-go conditions
+L222: ## Related task disposition
+L239: ## Current readiness result
+
+FILE outputs/database-connection-recovery/repair-progress.md [documentation, 108 lines]
+L1: # Connection repairs — 2026-10-25
+L11: ## Scope and targets
+L22: ## Applied changes
+L24: ### IEE / portal
+L35: ### QC
+L63: ### Policy Reference
+L84: ### VITA
+L91: ## Verification
+L102: ## Withdrawn handoff
+
+FILE outputs/database-connection-recovery/reset-status.md [documentation, 325 lines]
+L1: # Secret reset status
+L3: ## Current verification
+L20: ## Owner instruction
+L22: ### Restoration authorization: granted
+L38: ## Capability boundary
+L45: ## Incomplete acceptance criteria
+L55: ## Subsequent restoration checks and repair
+L100: ## Latest startup behavior verification
+L130: ## Greenfield connection standard and root cause
+L170: ### Decision and blocker
+L193: ## 2026-10-28 cross-source update
+L195: ### Current secret-presence check
+
+FILE outputs/database-connection-recovery/root-causes.md [documentation, 37 lines]
+L1: # Database and secret setup: confirmed causes
+L6: ## Scope and method
+L9: ## Confirmed failures
+L18: ## IEE migration evidence
+L23: ## Separate non-secret routing failure
+L26: ## Provider findings and limits
+L32: ## Conclusion
+
+FILE outputs/database-connection-recovery/secret-code-references.json [config, ? lines]
+
+
+FILE outputs/database-connection-recovery/secret-consumers.md [documentation, 60 lines]
+L1: # Secret consumer classification
+L53: ## Missing/mismatched runtime setup observed in live logs
+
+FILE outputs/database-connection-recovery/verified-neon-inventory.md [documentation, 86 lines]
+L1: # Verified Neon inventory for restoration
+L9: ## Projects and table counts
+L48: ## Current app-side evidence
+L78: ## Runtime state
+
+FILE outputs/iee-helium-copy-inventory-2026-10-19/.gitignore [asset-or-data, ? lines]
+
+
+FILE outputs/iee-helium-copy-inventory-2026-10-19/README.md [documentation, 62 lines]
+L1: # IEE Helium copy inventory
+L7: ## heliumdb.jawn_iee
+L30: ## jawn_iee.jawn_iee
+L55: ## Shared structure
+
+FILE outputs/iee-helium-copy-inventory-2026-10-19/table-inventory.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/all-database-schema-catalog.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-001.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-002.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-003.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-004.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-005.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-006.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-007.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-008.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-009.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-010.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-011.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-012.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-013.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-014.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-015.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-016.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-definitions/qc-platform-017.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-logic-object-index.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-rule-source-counts.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/database-table-size-estimates.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/findings.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/helium-schema-columns.csv [asset-or-data, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-001.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-002.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-003.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-004.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-005.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/jawn-iee/rules-006.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/jawn-policy-rule-inventory.xlsx [asset-or-data, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/jawn-rule-inventory.html [source, 1 lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/policyengine-us-candidate-corpus.xlsx [asset-or-data, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/policyengine-us-policy-tests.xlsx [asset-or-data, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/processing-manifest.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/manifest.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-001.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-002.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-003.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-004.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-005.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-006.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-007.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-008.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-009.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/qc-platform/rules-010.json [config, ? lines]
+
+
+FILE outputs/jawn-rule-source-inventory-2026-10-16/validation.json [config, ? lines]
+
+
+FILE outputs/ml-predictive-analytics-workflow-assessment-2026-10-29.md [documentation, 190 lines]
+L1: # JAWN ML and predictive-analytics workflow assessment
+L7: ## Conclusion
+L15: ## Evidence boundaries
+L25: ## Existing capability map
+L44: ## Actual workflow connections
+L46: ### Integrated IEE and portal
+L63: ### Independent QC
+L75: ## Confirmed repair targets
+L77: ### 1. Accuracy metrics are mislabeled in both products
+L88: ### 2. Error-rate forecasts use an invalid case/error join in both products
+L98: ### 3. QC prediction UI omits a required API field
+L106: ### 4. QC accuracy UI and API disagree
+
+FILE outputs/ml-predictive-qc-file-inventory.md [documentation, 394 lines]
+L1: ## `artifacts/jawn-iee`
+L3: ### Predictive analytics, error prediction, and risk scoring
+L119: ### Neural and hybrid eligibility processing
+L165: ## `artifacts/jawn-benefits-portal`
+L167: ### Predictive, fairness, conformal, and risk interfaces
+L236: ## `artifacts/jawn-quality-control`
+L238: ### Prediction, risk, and model services
+L305: ### QC and predictive routes, pages, and tests
+L358: ## Shared implementation and repository tooling
+L388: ## `artifacts/jawn-benefits-mobile`
+L392: ## Requested hidden, ignored, asset, and output locations
+
+FILE outputs/policy-content-capture-2026-10-19/capture-report.md [documentation, 77 lines]
+L1: # JAWN rules, parameters, and decision evidence capture
+L6: ## What was captured
+L17: ## Rule and source extracts
+L28: ## Code structure and execution findings
+L43: ## Material data/code differences found
+L53: ## Limits and interpretation
+L61: ## Output files
+
+FILE outputs/policy-content-capture-2026-10-19/capture-verification.json [config, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/helium-audit-provenance-records-redacted.json.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/helium-rule-governance-records.json.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/helium-rule-record-manifest.json [config, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/helium-schema-inventory.json.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/neon-database-schema-inventory.json.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/neon-qc-platform-rule-records-01.jsonl.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/neon-qc-platform-rule-records-02.jsonl.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/neon-qc-platform-rule-records-03.jsonl.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/neon-qc-platform-rule-records-04.jsonl.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/neon-qc-platform-rule-records-05.jsonl.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/repository-rule-shaped-typescript-objects.json.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/repository-rule-source-manifest.json.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/rule-decision-provenance-table-shape-index.json [config, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/rule-seed-migration-and-axiom-source-bundle.tar.gz [asset-or-data, ? lines]
+
+
+FILE outputs/policy-content-capture-2026-10-19/rule-source-bundle-manifest.json [config, ? lines]
+
+
+FILE outputs/postgresql-connection-history-ledger.json [config, ? lines]
+
+
+FILE outputs/postgresql-database-inventory-2026-10-02-full.xlsx [asset-or-data, ? lines]
+
+
+FILE outputs/postgresql-database-inventory-2026-10-02-source-evidence.xlsx [asset-or-data, ? lines]
+
+
+FILE outputs/postgresql-database-inventory-2026-10-02-verified.xlsx [asset-or-data, ? lines]
+
+
+FILE outputs/postgresql-database-inventory-2026-10-02.xlsx [asset-or-data, ? lines]

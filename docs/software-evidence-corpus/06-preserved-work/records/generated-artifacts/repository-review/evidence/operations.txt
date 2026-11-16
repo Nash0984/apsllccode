@@ -1,0 +1,184 @@
+FILE operations/database-catalog-inventory-2026-09-29.md [documentation, 923 lines]
+L1: # Full PostgreSQL catalog inventory — 2026-09-29
+L9: ## Observation and identity
+L58: ## Application-schema objects
+L103: ### Every table with rows
+L132: ## Shared PostgreSQL objects, extensions and roles
+L192: ## Store boundaries observed live; authority not selected
+L194: ### Integrated `jawn_iee` / `jawn_portal`
+L253: ### Independently governed product databases
+L286: ### Populated records compared in both directions
+L327: ### IEE seed execution remains gated
+L353: ### Ambiguous stores and files: current read-only measurements
+L397: ### Later live content check and project-history provenance — 2026-09-29
+
+FILE operations/database-cluster-inventory-2026-10-01.json [config, ? lines]
+
+
+FILE operations/database-cluster-inventory-running.md [documentation, 386 lines]
+L1: # Running PostgreSQL cluster inventory
+L9: ## 2026-10-01 — Read-only database, schema, and row-count inventory
+L11: ### Scope and method
+L36: ### Cluster totals
+L51: ### Database listing
+L105: ### Verified product-schema differences
+L135: ### Findings from earlier reports that were not rechecked in this pass
+L152: ### Earlier direct connection-probe observation
+L162: ### 2026-10-01 — Total database size column added
+L182: ### 2026-10-01 — Per-database storage and contents columns added
+L245: ### Unknowns and investigative limits — explicit exhaustion disclosure
+L288: ### 2026-10-01 — Actual content behind zero SQL-visible row counts
+
+FILE operations/database-cluster-schema-inventory-live-2026-10-02.md [documentation, 230 lines]
+L1: # Live PostgreSQL Database and Schema Inventory
+L3: ## Snapshot identity
+L21: ## Fields and limits
+L36: ## Non-template databases
+L38: ### `postgres` — OID `5`
+L48: ### `heliumdb_tmp_1769262944206` — OID `8036352`
+L58: ### `heliumdb_tmp_1769653470308` — OID `11152895`
+L68: ### `heliumdb_tmp_1769792475201` — OID `12060901`
+L78: ### `heliumdb_tmp_1769817152009` — OID `12194043`
+L88: ### `heliumdb` — OID `17793024`
+L106: ### `vita_efile` — OID `25253393`
+L116: ### `jawn_vita` — OID `25256587`
+
+FILE operations/database-content-recheck-2026-09-28.md [documentation, 498 lines]
+L1: # JAWN database content and boundary recheck — 2026-09-28
+L17: ## What was actually checked
+L52: ## Every physical store remains preserved
+L88: ### Full scan of the nonempty unmapped files
+L159: ## Actual content, not just row counts
+L216: ## Owner attestation and source-to-runtime policy conflicts
+L272: ## Verified data-change candidates surfaced for owner attention
+L323: ## Conflicts to bring to the owner; none silently selected
+L362: ## Ownership, connection and recovery gates
+L428: ### Follow-up search of local hidden and archived material
+L466: ## Owner-review sequence before any future operation
+
+FILE operations/database-inventory-2026-09-26.md [documentation, 122 lines]
+L1: # PostgreSQL workspace inventory — 2026-09-26
+L68: ## Names, runtime, and provenance limits
+L108: ## Evidence and next decision
+
+FILE operations/database-reconciliation-applications-2026-09-27.md [documentation, 55 lines]
+L1: # IEE applications source: database-reconciliation evidence (2026-09-27)
+L36: ### Reconciliation consequence, not a migration instruction
+
+FILE operations/database-reconciliation-direct-read-2026-09-27.md [documentation, 136 lines]
+L1: # Direct-read recovery: seed and database update effects (2026-09-27)
+L11: ## Completed direct reads from the previously unverified starting paths
+L45: ## Directly read additional seed and fixture files
+L58: ### Second direct-reading batch: mutating IEE seeds
+L74: ### Runtime and execution-path checks for this batch
+L100: ## Explicitly not yet complete
+
+FILE operations/database-reconciliation-evidence-2026-09-27.md [documentation, 1209 lines]
+L1: # Database reconciliation — recoverable evidence checkpoint (2026-09-27)
+L12: ## Follow-up read-only catalog check (2026-09-27)
+L76: ## Capture boundaries
+L95: ### Source fingerprint and coverage
+L120: ### Temporary detailed reports still found at capture time
+L134: ## Rechecked physical catalog
+L179: ## IEE source-to-record and control comparisons
+L257: ## Explicitly unresolved before a migration/retirement decision
+L295: ## Additional read-only recheck on 2026-09-27
+L341: ### Unmapped files remeasured, not attributed or decoded
+L367: ### Read-only content signals in the unmapped files
+L396: ### Whole-file content comparison (read-only, later on 2026-09-27)
+
+FILE operations/database-reconciliation-proposal-2026-09-27.md [documentation, 475 lines]
+L1: # JAWN database-boundary reconciliation proposal — not approved
+L22: ## Proposed logical authority and physical-store disposition
+L54: ### External program rules to evaluate, not database-wide defaults
+L98: ### Current automation and evidence gaps (read-only review)
+L146: ### Technical and regulatory accuracy of this proposal
+L188: ## What the broader workspace actually contains
+L241: ### Direct jurisdiction source-to-database cross-check
+L354: ## Portal declaration: code conflict requiring an owner decision
+L416: ## Evidence and recovery gates for any later data operation
+L465: ### Open owner evidence request
+
+FILE operations/database-reconciliation-seed-file-inventory-2026-09-27.md [documentation, 268 lines]
+L1: # Workspace seed-file discovery — 2026-09-27
+L26: ## IEE seed directory: 119 tracked files
+L163: ## Seed-named IEE authority sources outside that directory: 3
+L177: ## SQL fixtures and archived seed migration: 5
+L192: ## Related locations that are *not* standalone active seed scripts
+
+FILE operations/database-url-and-secret-inventory-2026-10-03.md [documentation, 228 lines]
+L1: # Product database URLs and secret consumers
+L10: ## Verified database connections
+L53: ### Additional migration and operational bindings
+L81: ## Inventory method and limits
+L105: ## Required current application or operational consumers
+L137: ## Test/proof consumers, not ordinary runtime bindings
+L147: ## Repository-unreferenced candidates
+L174: ## Unresolved product and platform-related settings
+L187: ## Validation
+
+FILE operations/development-access-matrix.md [documentation, 144 lines]
+L1: # JAWN development access matrix
+L9: ## Plain-language login instructions
+L11: ### First access on a new development install
+L24: ### Quality Control staff
+L64: ### Existing QC users recovering access
+L71: ### Other JAWN products
+L88: ## Access matrix
+L101: ## Common standard versus distinct identity sets
+L121: ## Evidence sources inspected
+
+FILE operations/iee-authority-source-review-2026-09-28.md [documentation, 71 lines]
+L1: # jawn_iee authority source directory: read-only reconciliation
+L5: ## Coverage and how the counts were checked
+L13: ## Every file and its proposed data relationship
+L59: ## Current database compatibility and record check
+L65: ## Safe sequence, still awaiting owner review
+
+FILE operations/iee-dist-structural-review-2026-09-28.html [source, 11 lines]
+L6: function declSummary(d){return Object.entries(d||{}).filter(([,v])=>Array.isArray(v)&&v.length).map(([k,v])=>k+': '+v.join(', ')).join('\n')||'No top-level declarations identified';}
+L10: function filter(input,body,count){const q=input.value.trim().toLowerCase();let shown=0;for(const tr of body.rows){const visible=!q||tr.dataset.search.includes(q);tr.hidden=!visible;if(visible)shown++;}count.textContent=fmt(shown)+
+LIMIT L3: </style></head><body><header><h1>Eligibility engine build (jawn_iee dist): structural review</h1><p>Generated 2026-09-28 · Complete file inventory and source-map index for the current dist snapshot</p
+
+FILE operations/iee-seed-reconciliation-2026-09-27.md [documentation, 211 lines]
+L1: # Current jawn_iee seed sources: dedicated-database needs
+L19: ## Owner's decision and the implementation mismatch
+L32: ## Verified live target and product need
+L48: ## Do not import as product reference data
+L52: ### File-level inventory boundary
+L67: ## Next decision and preservation gate
+L75: ## Code correction after the read-only snapshot
+L83: ## Owner correction and controlled execution — 2026-09-28
+L105: ## Recursive authority-source review — 2026-09-28
+L109: ## Current content-level recheck — 2026-09-28
+L124: ## Recovered full parameter corpus — 2026-09-28
+L193: ## Historical project-created database bundles — 2026-09-29
+
+FILE operations/jawn-qc-artifact-recovery.md [documentation, 117 lines]
+L1: # jawn_qc whole-artifact recovery and implementation
+L3: ## Purpose and owner direction
+L9: ## Recovered prior references
+L21: ## Whole-product recovery dimensions
+L37: ## Current executable starting points
+L45: ## Additional workbook recovery locations
+L71: ## Connected implementation artifacts located
+L93: ## Implementation status
+L101: ### Applied period/source and SSI correction
+L111: ### Governance integration conflict found during the approved trace
+
+FILE operations/policy-parameter-recovery.md [documentation, 138 lines]
+L1: # Policy parameter recovery
+L7: ## Recording rules
+L16: ## Set: jawn_qc synchronous evaluator lookups
+L38: ## Additional lookup families in the same source
+L53: ## Migration and database fragments
+L68: ## Earlier recovery work and recoverable value sets
+L82: ### QC candidate correspondence, not value approval
+L97: ### Connected-source references
+L112: ## Subsequent live QC records and primary verification
+L133: ## Remaining coverage
+
+FILE operations/policy-reference-iee-rule-disposition-2026-09-27.md [documentation, 81 lines]
+L1: # Policy-reference records considered for jawn_iee — read-only decision record
+L11: ## Verified physical records
+L47: ## Proposed ownership and gates

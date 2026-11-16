@@ -1,0 +1,1845 @@
+{
+  "commit": "0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b",
+  "files": [
+    {
+      "path": ".agents/agent_assets_metadata.toml",
+      "bytes": 2338,
+      "sha256": "a7c9cf9323507fb008d7cf66988f4c44402642af5afbb03b9b7636f69a891a15",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": ".agents/memory/MEMORY.md",
+      "bytes": 1508,
+      "sha256": "ec53f85c92b0c6121f1c6308fa88391131c370641520d6463a4909628d591f4c",
+      "kind": "documentation",
+      "lines": 9,
+      "content_scanned": true
+    },
+    {
+      "path": ".agents/memory/agency-data-boundaries.md",
+      "bytes": 1371,
+      "sha256": "d580fbac127339b415524d7163ec44f9edf5eee61c6df165489093b78cd5ed0b",
+      "kind": "documentation",
+      "lines": 10,
+      "content_scanned": true
+    },
+    {
+      "path": ".agents/memory/browser-verification.md",
+      "bytes": 1527,
+      "sha256": "6cc5e50f7131622767e076683f087ba3f99e6f61f41a9daeea9e1f978021c534",
+      "kind": "documentation",
+      "lines": 16,
+      "content_scanned": true
+    },
+    {
+      "path": ".agents/memory/build-dependency-licenses.md",
+      "bytes": 806,
+      "sha256": "13cbbcb46514f7a11fb9074ef3c2155d215110a5f213dc8be9be137f0ac10938",
+      "kind": "documentation",
+      "lines": 10,
+      "content_scanned": true
+    },
+    {
+      "path": ".agents/memory/communications-product-direction.md",
+      "bytes": 1368,
+      "sha256": "7d0c409cede2e562fcb97136ebe896dfcf3589d76952a9682fbe9126b0c4b776",
+      "kind": "documentation",
+      "lines": 10,
+      "content_scanned": true
+    },
+    {
+      "path": ".agents/memory/host-routing-tests.md",
+      "bytes": 724,
+      "sha256": "61a12b4b5af8692378d7ea81a017f8549766124928dcf41e874c544e43a035ad",
+      "kind": "documentation",
+      "lines": 10,
+      "content_scanned": true
+    },
+    {
+      "path": ".agents/memory/live-code-project-boundaries.md",
+      "bytes": 1851,
+      "sha256": "7274d33bbf310cf5a34b2335cbb38104c1f517418594078a9f3021f2a74d8f3f",
+      "kind": "documentation",
+      "lines": 14,
+      "content_scanned": true
+    },
+    {
+      "path": ".agents/memory/public-benefits-platform-direction.md",
+      "bytes": 2926,
+      "sha256": "d2476ab24707f78889192b10adb17a9dd023376c48b5c1a74dd3394df09a9b36",
+      "kind": "documentation",
+      "lines": 18,
+      "content_scanned": true
+    },
+    {
+      "path": ".agents/memory/sqlite-wal-backup.md",
+      "bytes": 649,
+      "sha256": "87f4f88f81d93929d1b5816942ea08aec34137e594a55d418c708430c087c19f",
+      "kind": "documentation",
+      "lines": 10,
+      "content_scanned": true
+    },
+    {
+      "path": ".agents/memory/staff-history-privacy.md",
+      "bytes": 821,
+      "sha256": "f86e5981300bd6278a1e37aa90118591331d1a1923ef3e9f6e883bf6154f7608",
+      "kind": "documentation",
+      "lines": 15,
+      "content_scanned": true
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 87,
+      "sha256": "df64357b891650bf4cf0f0f9a2b8d2cad03c7f720581dace4bdecfe2af96bbc7",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": ".jules/bolt.md",
+      "bytes": 1328,
+      "sha256": "f67dbfc25f768e8b783d46348ddcfad5aad97e5d450454782988823adcd19e7a",
+      "kind": "documentation",
+      "lines": 7,
+      "content_scanned": true
+    },
+    {
+      "path": ".jules/sentinel.md",
+      "bytes": 672,
+      "sha256": "03d8a253c8ad86422e845314c8c0a67fae195aa184588e4f0bf1cd25d0f84126",
+      "kind": "documentation",
+      "lines": 5,
+      "content_scanned": true
+    },
+    {
+      "path": ".replit",
+      "bytes": 1072,
+      "sha256": "8659ca2b1f940b0bb409f522d63ba44d68b70a8f03318770450422df63825fb3",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": ".replitignore",
+      "bytes": 64,
+      "sha256": "21e97c589f0b5fd28b1c80ce967ded73fe16d57e1d80149007a14768f3188a68",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 10601,
+      "sha256": "9d092d75df28a6507e51aee47026ca9345210369123977fd9708a33a38861913",
+      "kind": "documentation",
+      "lines": 86,
+      "content_scanned": true
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": "LICENSE-CC0",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": "README.md",
+      "bytes": 24009,
+      "sha256": "10ea71502d21b60a1c5f89e1a76e5336543f7583cc59f888c313ffebf4c7c9a4",
+      "kind": "documentation",
+      "lines": 217,
+      "content_scanned": true
+    },
+    {
+      "path": "agency-options.json",
+      "bytes": 36,
+      "sha256": "2603c8eda92b7affb0c9b66740ce6b38169d975933b16a45b01110a4bf14c894",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "config/agency-runtime.json",
+      "bytes": 423,
+      "sha256": "980ac0d65cc88baf48a6597dbae0f94dd8e460c21c6ab466c4c2bc7852ee3273",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "config/iee-agency-profiles.json",
+      "bytes": 1314,
+      "sha256": "239e5fdd1ea0eaff0222c8f32c82630a045bdf6b0d4e65436902844cb86ad95a",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "docs/agency-isolation.md",
+      "bytes": 6493,
+      "sha256": "2151a79b76a75f22f5ca07d96c8e59a6455c3b9dbb7d68f20f1624c885b2554a",
+      "kind": "documentation",
+      "lines": 43,
+      "content_scanned": true
+    },
+    {
+      "path": "docs/agency-tenancy.md",
+      "bytes": 4102,
+      "sha256": "ec29efc5dfc299076b0032f0433288a8fdb03935116c91e09ad4073e55adf45d",
+      "kind": "documentation",
+      "lines": 35,
+      "content_scanned": true
+    },
+    {
+      "path": "docs/ai-provider-routing.md",
+      "bytes": 2726,
+      "sha256": "a646cdd56a7b1d7bae320bb4fe4b9c950f3d56ff7971a6f310e59619bf4bf5dd",
+      "kind": "documentation",
+      "lines": 29,
+      "content_scanned": true
+    },
+    {
+      "path": "docs/code-delivery.md",
+      "bytes": 9000,
+      "sha256": "85c15ca8fb98a6dcc55a0c94333e8339306789d40d17bf0087fcc5a2e26d0473",
+      "kind": "documentation",
+      "lines": 145,
+      "content_scanned": true
+    },
+    {
+      "path": "docs/iee-adapter-foundation.md",
+      "bytes": 3535,
+      "sha256": "9e9764fd6fdf28b895d93b557c86640969b255d32de38323d08c1468334722e2",
+      "kind": "documentation",
+      "lines": 32,
+      "content_scanned": true
+    },
+    {
+      "path": "docs/pilot-communications-policy.html",
+      "bytes": 26358,
+      "sha256": "5bcfbdf885c2c304f54e4da57ce8bb0ed0ec977b121333c4a87215c91c811d6c",
+      "kind": "source",
+      "lines": 186,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 16
+    },
+    {
+      "path": "docs/platform-owner.md",
+      "bytes": 8580,
+      "sha256": "02b5d08cade27f2c3a0adeed527c6a9f26d0226e864d516fd5eab774603c1eb9",
+      "kind": "documentation",
+      "lines": 87,
+      "content_scanned": true
+    },
+    {
+      "path": "docs/research/engine-test-kit-trial-offer-draft.md",
+      "bytes": 1971,
+      "sha256": "7c0d181af0dd71b14f8277674ad1fb219aae5636009ce4e599797acf8d1e1683",
+      "kind": "documentation",
+      "lines": 39,
+      "content_scanned": true
+    },
+    {
+      "path": "docs/research/income-verification-brainstorm-and-options.md",
+      "bytes": 66434,
+      "sha256": "eb0a78dc614ab7d5129ae6f299831929ee031374bc1519ccb03515227952df9b",
+      "kind": "documentation",
+      "lines": 597,
+      "content_scanned": true
+    },
+    {
+      "path": "docs/research/master-findings-benefits-tech-strategy.md",
+      "bytes": 19720,
+      "sha256": "e15d24893b0373d5e5f28e732d5febd4343016445662a51182f3a5bb472fe05f",
+      "kind": "documentation",
+      "lines": 207,
+      "content_scanned": true
+    },
+    {
+      "path": "docs/research/open-source-contribution-backlog.md",
+      "bytes": 6871,
+      "sha256": "e23ad7a67fff8486e13af33e7e3927e96d99e5b7ec94e0456748b3ce829266f0",
+      "kind": "documentation",
+      "lines": 64,
+      "content_scanned": true
+    },
+    {
+      "path": "docs/research/partner-change-reporting.md",
+      "bytes": 2477,
+      "sha256": "f48263c361311f455eb4d649552ed9d945ee2adbe77bf0605eaf1010870def95",
+      "kind": "documentation",
+      "lines": 71,
+      "content_scanned": true
+    },
+    {
+      "path": "frontend/staffAuth.css",
+      "bytes": 521,
+      "sha256": "e84d87a376174309ff67188ffc7b5253f2a11666450ef587b2af925e09890531",
+      "kind": "source",
+      "lines": 10,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "frontend/staffAuth.jsx",
+      "bytes": 11612,
+      "sha256": "2be157e98c3987fd76135d306b31b0a54fd7d357e2d30981e6940cb45271ce8d",
+      "kind": "source",
+      "lines": 191,
+      "content_scanned": true,
+      "symbols_found": 15,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "handoff-income-verification-screens.md",
+      "bytes": 20005,
+      "sha256": "4c2b14aad77bc9361773ba81c284d1af4f7160f785e620b57c00a8d390b90b1e",
+      "kind": "documentation",
+      "lines": 196,
+      "content_scanned": true
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 71247,
+      "sha256": "e43fbfb2e28ca54b2cfa46b25bb910e42ac5e98dd5bede1288a3665ab4d2a58f",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "package.json",
+      "bytes": 956,
+      "sha256": "811537d78d2f22110e86f539437cc22f21a68723a829842b754b1898450f2f12",
+      "kind": "config",
+      "lines": 32,
+      "content_scanned": true
+    },
+    {
+      "path": "project/Applicant.dc.html",
+      "bytes": 16179,
+      "sha256": "603594ccbcd11de7b6de4f282b2bb84e9dc4f131a3016febb108bcd5b4902562",
+      "kind": "source",
+      "lines": 258,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 13
+    },
+    {
+      "path": "project/Main.dc.html",
+      "bytes": 22340,
+      "sha256": "1aef2825e9caa783948bb617f91b71ef66153102f538b20e150a1e0e1d2f85e1",
+      "kind": "source",
+      "lines": 380,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 14
+    },
+    {
+      "path": "project/canvas.json",
+      "bytes": 455,
+      "sha256": "89d0e0be1f23e87784a15eb6f23cb254b8c1c105d63c173370ba459790e1fded",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "public/ai-provider-settings.html",
+      "bytes": 5436,
+      "sha256": "0d0ea55ecd2332abc0f95a6a1ae9d3cb0caafc27e6f739e726bcbc33ee7e7d7c",
+      "kind": "source",
+      "lines": 99,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "public/aiProviderSettings.css",
+      "bytes": 2456,
+      "sha256": "63a260577f9085c04dde322fbf3e06d81da4d8a815df2686fd2ab1963e8fc35d",
+      "kind": "source",
+      "lines": 46,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/aiProviderSettings.js",
+      "bytes": 9834,
+      "sha256": "4ea57334501d8f6c5b072eb86e75cf92189644d0114d071cdc6c530392531e9b",
+      "kind": "source",
+      "lines": 223,
+      "content_scanned": true,
+      "symbols_found": 8,
+      "limit_markers_found": 3
+    },
+    {
+      "path": "public/apply.html",
+      "bytes": 914,
+      "sha256": "900e64344031483ea68f6c6e537ca48e2860ca9607d50ee46403d6c54a77ffe5",
+      "kind": "source",
+      "lines": 28,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/apply.js",
+      "bytes": 14544,
+      "sha256": "e067f5fb5a18be832bd0f397442c019f76da3bf2e14fe5bb4aa77efdd862ebba",
+      "kind": "source",
+      "lines": 333,
+      "content_scanned": true,
+      "symbols_found": 11,
+      "limit_markers_found": 3
+    },
+    {
+      "path": "public/canonicalJson.js",
+      "bytes": 650,
+      "sha256": "cba003d2e9c3539be2f790630411adac7181461dc09c77bdf24ec966e7cd2fe4",
+      "kind": "source",
+      "lines": 14,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/caseworker.html",
+      "bytes": 1589,
+      "sha256": "ade4f5527df1e201ce24753cc6812818d7dbefad62c21d3058d07641cca991bf",
+      "kind": "source",
+      "lines": 39,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/caseworker.js",
+      "bytes": 21848,
+      "sha256": "739b47cdfd03480710032c17a24cf55e219eb994cb4740a7d1425caca2ed3acc",
+      "kind": "source",
+      "lines": 501,
+      "content_scanned": true,
+      "symbols_found": 17,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/codeDelivery.js",
+      "bytes": 28342,
+      "sha256": "0fffeb055f58ab54a4af191da092d0505d66aae30a511be27e8627046d070cbe",
+      "kind": "source",
+      "lines": 513,
+      "content_scanned": true,
+      "symbols_found": 12,
+      "limit_markers_found": 43
+    },
+    {
+      "path": "public/consent.html",
+      "bytes": 792,
+      "sha256": "d67863c6561136422c226d903961aa4bac4aefc058094ab0bb64af4421e8014b",
+      "kind": "source",
+      "lines": 25,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/consent.js",
+      "bytes": 7056,
+      "sha256": "3908bb34d4b2856c5575dfd5d8e10c6fc9f7eb5995766d9f5945211cea74d2f4",
+      "kind": "source",
+      "lines": 113,
+      "content_scanned": true,
+      "symbols_found": 5,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "public/logo.svg",
+      "bytes": 577,
+      "sha256": "f8ec0563feb8381364b5377f0414a216e60845d876306a07da6dfae4ee816672",
+      "kind": "asset-or-data",
+      "content_scanned": false
+    },
+    {
+      "path": "public/partner.html",
+      "bytes": 1902,
+      "sha256": "c158413577e9bb8e11dfa68e879dbeed9c94f70caa4bede4feb4c30d46e39808",
+      "kind": "source",
+      "lines": 39,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "public/partner.js",
+      "bytes": 11554,
+      "sha256": "8a1d6704278c0a2b926d68b5907fc016c1570bb027ea6cb99e8260f3561aaf2f",
+      "kind": "source",
+      "lines": 181,
+      "content_scanned": true,
+      "symbols_found": 9,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "public/partnerImport.js",
+      "bytes": 6536,
+      "sha256": "066f80f8b39a553611e7c2e394dbcd4da909541d1a39af876f9ddf1324d0a742",
+      "kind": "source",
+      "lines": 143,
+      "content_scanned": true,
+      "symbols_found": 10,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/platform-owner.html",
+      "bytes": 1248,
+      "sha256": "416f80dd73e8f952cac54b8cf19348d3eebaa19d59f70f8f2801a6e5e6902165",
+      "kind": "source",
+      "lines": 30,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/platformOwner.css",
+      "bytes": 13658,
+      "sha256": "41bbe27f28e44c129a3e31f268d35822964987b8870c9054bce92d214a3048b4",
+      "kind": "source",
+      "lines": 401,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/platformOwner.js",
+      "bytes": 19355,
+      "sha256": "7eddee7addbd488842b5ef67dc608042aa08511f47941d65d4de1cf2ea4fc3ae",
+      "kind": "source",
+      "lines": 394,
+      "content_scanned": true,
+      "symbols_found": 16,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "public/programs/index.html",
+      "bytes": 4695,
+      "sha256": "3e09d428953ddae59f0749eed5473c30f895d1c83593c8b4c7f282d3525d998f",
+      "kind": "source",
+      "lines": 89,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 11
+    },
+    {
+      "path": "public/programs/programs.css",
+      "bytes": 9455,
+      "sha256": "e77c8a3598a8c903b46f3dbd440e333ba8720efaaa81a1297686bc786cf64b75",
+      "kind": "source",
+      "lines": 161,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 13
+    },
+    {
+      "path": "public/programs/programs.js",
+      "bytes": 9412,
+      "sha256": "8fa21812d97b21e3358c20359010c86ba7bae814107df6302da93277ec0acdce",
+      "kind": "source",
+      "lines": 200,
+      "content_scanned": true,
+      "symbols_found": 12,
+      "limit_markers_found": 26
+    },
+    {
+      "path": "public/review.html",
+      "bytes": 1546,
+      "sha256": "7ee90499a061ef9cfff3f990d942f7f4238051b9edd14462d168452146d5ce19",
+      "kind": "source",
+      "lines": 44,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/review.js",
+      "bytes": 11625,
+      "sha256": "113e9979aa69a90acd610d11ed6f6942a8b912e43d7d6f9fb1249107d52ab415",
+      "kind": "source",
+      "lines": 192,
+      "content_scanned": true,
+      "symbols_found": 11,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/rules.html",
+      "bytes": 1238,
+      "sha256": "8cc6ddd28c92ff2456b0a18e001fc0bae162d7e677459f52f798dbb0bb9cdae8",
+      "kind": "source",
+      "lines": 31,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/rules.js",
+      "bytes": 12184,
+      "sha256": "aabeaac1f7aac300dce1cc69039373837c0b5a389e8c0ebff6297ce3f124f518",
+      "kind": "source",
+      "lines": 185,
+      "content_scanned": true,
+      "symbols_found": 11,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "public/setup.html",
+      "bytes": 705,
+      "sha256": "eca00be818e30c6207aa13538d29cfbb5b394f008ef8859f90e80fa7250b55b7",
+      "kind": "source",
+      "lines": 18,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "public/setup.js",
+      "bytes": 4679,
+      "sha256": "3c34f295d10e692c6f55244c6ac42ac66bbcc583aa8a8bed03ba268e60d59bb9",
+      "kind": "source",
+      "lines": 66,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "public/shared.js",
+      "bytes": 8492,
+      "sha256": "9df603f66fbf597ea83f912e6a5f6122111dcc05341b18860109813e68b7f2ea",
+      "kind": "source",
+      "lines": 194,
+      "content_scanned": true,
+      "symbols_found": 13,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "public/signin.html",
+      "bytes": 831,
+      "sha256": "1aa2ce6d8e2f15fd91b80771020fdad2b4aaadf5b3c80859852416b82ca3f8ca",
+      "kind": "source",
+      "lines": 25,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/signin.js",
+      "bytes": 4222,
+      "sha256": "f3a98ef7fd8585d016bcfbcabaa23ba814b30f06792f29e35d4ee35595d71923",
+      "kind": "source",
+      "lines": 66,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/staff-auth.html",
+      "bytes": 468,
+      "sha256": "d7b28792813b0f8aaefd8f81e1c475746896582f8b1c97bdc8b726801680a325",
+      "kind": "source",
+      "lines": 15,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/staff-management.html",
+      "bytes": 5615,
+      "sha256": "1846ca0ee63fdbc7db090b35535ad6574f9d9a6948c492150f885f551daffa77",
+      "kind": "source",
+      "lines": 109,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/staffAccessHistory.js",
+      "bytes": 6534,
+      "sha256": "1701d9bd6a37a2bd8dcf767b84790e95fb6f39932ca23ff1a052723be2c1cc27",
+      "kind": "source",
+      "lines": 177,
+      "content_scanned": true,
+      "symbols_found": 9,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/staffManagement.css",
+      "bytes": 8785,
+      "sha256": "0b344be61e9840343b945af414ec49da7c665ae4c655f24883765b4b5a9bba8a",
+      "kind": "source",
+      "lines": 206,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/staffManagement.js",
+      "bytes": 19695,
+      "sha256": "aa7740ec51d4c154fa1d7c65c591c110b37e1496417c4f89f33c5c16076d4844",
+      "kind": "source",
+      "lines": 508,
+      "content_scanned": true,
+      "symbols_found": 19,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "public/styles.css",
+      "bytes": 16034,
+      "sha256": "8809c366d0dfc74461361f54eac5d2beef1072da686aa2dab66f8c57442d2ec1",
+      "kind": "source",
+      "lines": 262,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "public/support.css",
+      "bytes": 9849,
+      "sha256": "79e842dcec2897c38f051ad7832d7b1e079707a04ccf9655d2d6c1e102ad9546",
+      "kind": "source",
+      "lines": 123,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/support.html",
+      "bytes": 1369,
+      "sha256": "627b35e0233aba7c758cb221f7908bb8f5444dfb844efb251b78d4cba6340db0",
+      "kind": "source",
+      "lines": 35,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "public/support.js",
+      "bytes": 32647,
+      "sha256": "852b50c3eaefd1b0e94ba13bd93e7948da7dd46d27d1859942943e1b263704af",
+      "kind": "source",
+      "lines": 434,
+      "content_scanned": true,
+      "symbols_found": 32,
+      "limit_markers_found": 33
+    },
+    {
+      "path": "replit.md",
+      "bytes": 15761,
+      "sha256": "ed08ead8249637d606b943f25c3a0fccdbcb31d05a3a0df3f665ed5d937aa53e",
+      "kind": "documentation",
+      "lines": 132,
+      "content_scanned": true
+    },
+    {
+      "path": "rules/abawd/abawd-pl119-21.json",
+      "bytes": 14707,
+      "sha256": "c0f6dd626db0ff5364d69cc810a80797d65df22b6c33d1bc39934a4bb1fd1e5d",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "rules/snap-fy2026.json",
+      "bytes": 2744,
+      "sha256": "099f78ad545ab2046ffbd12bd1efab60adb58c8da912508387e14c4fce4a1f8f",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "rules/snap-fy2027.json",
+      "bytes": 2739,
+      "sha256": "a354eccaa066a03dfa9b6c03632f828538c3017465d7f7d6ca312da0e786a2f6",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "sample/cases.json",
+      "bytes": 1517,
+      "sha256": "fc7599f7cf7eb5e6eb1b2938051703800a239feb268270caad2deff60cf86756",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "sample/employer-records.json",
+      "bytes": 278,
+      "sha256": "91124c1553c7ab2cfa958f33b3d4a3ac86de2de6d167071b09ae5a28bdd89870",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "scripts/agency-recovery.js",
+      "bytes": 2988,
+      "sha256": "a00e8551846f04f5c86f900e6ccf116ca3e57ebacf4e5eaadc2f032561665a9b",
+      "kind": "source",
+      "lines": 62,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "scripts/build-staff-auth.js",
+      "bytes": 1002,
+      "sha256": "77de9918a98c81e656ee53584822b1a1e4377b4ffe97a0edefb6fefd626b7d5c",
+      "kind": "source",
+      "lines": 24,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "scripts/check-ai-provider-settings-browser.js",
+      "bytes": 7682,
+      "sha256": "d68bcffa5d004b8efb8ec0db7da88e76c76db5251b2cee63c3cb4b842214c0cd",
+      "kind": "source",
+      "lines": 148,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 5
+    },
+    {
+      "path": "scripts/check-code-delivery-browser.js",
+      "bytes": 9435,
+      "sha256": "cc7dbdcf3f4dbda08c057a94ebf8075b88df498135e8c0b2672aaef76f980112",
+      "kind": "source",
+      "lines": 136,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 3
+    },
+    {
+      "path": "scripts/check-platform-owner-browser.js",
+      "bytes": 8415,
+      "sha256": "5bf3096aa626723fc863462c3ed2e2b00b22c21e61076c19353b06c85de60c5a",
+      "kind": "source",
+      "lines": 138,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 5
+    },
+    {
+      "path": "scripts/check-program-directory-browser.js",
+      "bytes": 7048,
+      "sha256": "bd0cb8562e1cc79392297f83854c57c6c35e861d9cd48c2e935f9e78c26b35f5",
+      "kind": "source",
+      "lines": 138,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 4
+    },
+    {
+      "path": "scripts/check-staff-management-browser.js",
+      "bytes": 21443,
+      "sha256": "41b1243c656746908846a00fd616182c46bd558b4fd0b4c26a8d95b3cffdb88f",
+      "kind": "source",
+      "lines": 275,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 10
+    },
+    {
+      "path": "scripts/competitive-analysis-data.mjs",
+      "bytes": 51252,
+      "sha256": "0bc5865d048b7515abd3184fb66315a37a9a69698a5bc30db5a8330b1b6df4b2",
+      "kind": "source",
+      "lines": 643,
+      "content_scanned": true,
+      "symbols_found": 38,
+      "limit_markers_found": 31
+    },
+    {
+      "path": "scripts/competitive-analysis-preview.jsx",
+      "bytes": 22110,
+      "sha256": "7ede537b35309955ea50e91ffb1cfee65fac64c884f98b7105949eb72f5f2e2d",
+      "kind": "source",
+      "lines": 272,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 3
+    },
+    {
+      "path": "scripts/generate-competitive-analysis.mjs",
+      "bytes": 38116,
+      "sha256": "8de7d4c9be69067e6e4eb125367f34479711afac3f66b2a6d9ac43f8aa255261",
+      "kind": "source",
+      "lines": 661,
+      "content_scanned": true,
+      "symbols_found": 26,
+      "limit_markers_found": 5
+    },
+    {
+      "path": "scripts/partner-sign.js",
+      "bytes": 1917,
+      "sha256": "f3371295b6dd26492c76a3ad00b20266c0db23f639276f7f4fd77d474155aac7",
+      "kind": "source",
+      "lines": 26,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "scripts/platform-owner.js",
+      "bytes": 5724,
+      "sha256": "7dee045a9efe53c772f692b4c8213c0cdeb028842099dc5c1ac9e561fe0173da",
+      "kind": "source",
+      "lines": 108,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "scripts/post-merge.sh",
+      "bytes": 491,
+      "sha256": "71fc759a7181902f230e3790d3d2fae2c4629e3faccbd1bad19724ebedf6ac16",
+      "kind": "source",
+      "lines": 12,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "scripts/staff-admin.js",
+      "bytes": 6008,
+      "sha256": "f4308ecaeee44692eb0e9795a1a357419ad2c152c292a18a284f4d6ecb7bf7bf",
+      "kind": "source",
+      "lines": 97,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "spec/abawd-partner-api.openapi.json",
+      "bytes": 7419,
+      "sha256": "0bd96da6fae8d2253b9890734d298cda0d6442f69f0bf05230efcc568f0bd87b",
+      "kind": "config",
+      "content_scanned": false
+    },
+    {
+      "path": "src/ai/providerRegistry.js",
+      "bytes": 3542,
+      "sha256": "320567e7b592eb53b59d95e8b84171cf558b9b319e48a936d521941df284d749",
+      "kind": "source",
+      "lines": 78,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/ai/providerSettings.js",
+      "bytes": 16626,
+      "sha256": "bd6920bebcf3a6b49ebe73c3070b22c135bb2487567713bd61489960a7b5fa47",
+      "kind": "source",
+      "lines": 323,
+      "content_scanned": true,
+      "symbols_found": 12,
+      "limit_markers_found": 13
+    },
+    {
+      "path": "src/applications/applicationService.js",
+      "bytes": 6084,
+      "sha256": "9bbf52fd8bf7ad869fd43aa10213d63818d556ad6a7415bcbf553e447aec0f4e",
+      "kind": "source",
+      "lines": 125,
+      "content_scanned": true,
+      "symbols_found": 9,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/audit/auditLog.js",
+      "bytes": 1814,
+      "sha256": "8c26b76134ebef4b5074066584dadac3213813e2a82672927ebbd946eaaf6093",
+      "kind": "source",
+      "lines": 37,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/audit/staffAccessHistory.js",
+      "bytes": 2897,
+      "sha256": "e4bcc3bc371b2d74cfcd5fa9facbfa23cbdfc6a7a0445e097773c968762fbfd7",
+      "kind": "source",
+      "lines": 50,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 4
+    },
+    {
+      "path": "src/auth/applicantAuth.js",
+      "bytes": 7365,
+      "sha256": "4a6c18bffcdcb8fe482a7b828d65c5c11f72d64e866e973ce32b852568e9eeb0",
+      "kind": "source",
+      "lines": 126,
+      "content_scanned": true,
+      "symbols_found": 14,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/auth/personAuth.js",
+      "bytes": 6133,
+      "sha256": "584f27fdbfeb0404495b154c4b1ab5448d4d3131d689865229d5c5a1da817fd1",
+      "kind": "source",
+      "lines": 100,
+      "content_scanned": true,
+      "symbols_found": 12,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/auth/staffAuth.js",
+      "bytes": 24503,
+      "sha256": "19979c05f2c4b8f1b6e0b7c98b20cefa77bec10915c7bfa48d34abfde295eb33",
+      "kind": "source",
+      "lines": 399,
+      "content_scanned": true,
+      "symbols_found": 37,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/calculation/calculateSnapBenefit.js",
+      "bytes": 11970,
+      "sha256": "d909e0c8edfac61b19ea1715e8498dc01b15a6b7a2f4041b7b91aebe1a47cfea",
+      "kind": "source",
+      "lines": 287,
+      "content_scanned": true,
+      "symbols_found": 20,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/calculation/snapRules.js",
+      "bytes": 3514,
+      "sha256": "4b41976545c9a50c5dc1476e0223e700ad8d5fcb0069dc843cc2a4d263912cd6",
+      "kind": "source",
+      "lines": 82,
+      "content_scanned": true,
+      "symbols_found": 6,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/cases/caseService.js",
+      "bytes": 15327,
+      "sha256": "ff4c0b7af96b05ff5a799837fe1f5b10561e74332207bef9055f759ba702c228",
+      "kind": "source",
+      "lines": 368,
+      "content_scanned": true,
+      "symbols_found": 17,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/database/openDatabase.js",
+      "bytes": 12039,
+      "sha256": "df6b534f424ade605224fa3add2327425c4de43849fe6376be8a30519957f341",
+      "kind": "source",
+      "lines": 326,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "src/documents/documentStore.js",
+      "bytes": 1521,
+      "sha256": "d8a4181b365d1ee3a1618051b20513471fb6fc675252982a73bbc9a8119aff85",
+      "kind": "source",
+      "lines": 35,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/errors.js",
+      "bytes": 333,
+      "sha256": "4e76d62a34fb5cb8391893385da13ea0510ffda0f594740dbcd6992c9e78441a",
+      "kind": "source",
+      "lines": 10,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/iee/adapterRegistry.js",
+      "bytes": 6272,
+      "sha256": "fc6f9f19846c1014496c61738bdc90db15781b9feef6abef30911e68c96be7ad",
+      "kind": "source",
+      "lines": 138,
+      "content_scanned": true,
+      "symbols_found": 10,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "src/iee/agencyProfile.js",
+      "bytes": 8061,
+      "sha256": "5c116218e4d864c2b15a6860981b152af47ae28d1211732970eff964db12bd10",
+      "kind": "source",
+      "lines": 159,
+      "content_scanned": true,
+      "symbols_found": 8,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "src/iee/agencyRuntime.js",
+      "bytes": 4517,
+      "sha256": "8c3c6eddc0393335c19343c1b96bb6b2a004d868f73188b24946410a7e45c339",
+      "kind": "source",
+      "lines": 95,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 6
+    },
+    {
+      "path": "src/iee/syntheticSnapAdapter.js",
+      "bytes": 2840,
+      "sha256": "13d328f2f5b2c2a814bb901c9c26224e13bf2bf5c3b45588737dd26b56d7a08a",
+      "kind": "source",
+      "lines": 68,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 11
+    },
+    {
+      "path": "src/income/employerRecordSource.js",
+      "bytes": 707,
+      "sha256": "84544fdfec7dea25afae8df4a10b630dbadfd12772064d4c40df8992e5f64428",
+      "kind": "source",
+      "lines": 13,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/mcp/server.js",
+      "bytes": 5773,
+      "sha256": "c2057ecf3fd279022412ab8121acab97b7bdc7b737001a380f86df96fc0f4125",
+      "kind": "source",
+      "lines": 113,
+      "content_scanned": true,
+      "symbols_found": 9,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/mcp/start.js",
+      "bytes": 627,
+      "sha256": "2f3c40a75d94ddab2d762596bc950aabdf3a451572a74c8153e653c2e4fd17a2",
+      "kind": "source",
+      "lines": 17,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/mcp/tools.js",
+      "bytes": 22636,
+      "sha256": "69043aa584588075be97a137fb3a0a3831196063de40f5bd7a37201047b1eb76",
+      "kind": "source",
+      "lines": 390,
+      "content_scanned": true,
+      "symbols_found": 28,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/messaging/codeDelivery.js",
+      "bytes": 18458,
+      "sha256": "09c0504a5ded7b05f305a642cd996f07f26b23ff3c6481ab1a6af219265d345d",
+      "kind": "source",
+      "lines": 285,
+      "content_scanned": true,
+      "symbols_found": 16,
+      "limit_markers_found": 21
+    },
+    {
+      "path": "src/messaging/resendStaffInvite.js",
+      "bytes": 4083,
+      "sha256": "c025db20f1b795fac9b461d27345ab495c74ee05dcb64ec87d549b8a82b12c93",
+      "kind": "source",
+      "lines": 100,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 3
+    },
+    {
+      "path": "src/messaging/syntheticProvider.js",
+      "bytes": 578,
+      "sha256": "084b5e482e999a16534a32a664732cb3191e7f7d630bf0faf509623f5d49a0f0",
+      "kind": "source",
+      "lines": 11,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "src/partners/abawdRules.js",
+      "bytes": 2012,
+      "sha256": "4d488475e281c695e1a161e55d2fb58657328d1dca1bb4e2525a0c27acf522f2",
+      "kind": "source",
+      "lines": 42,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/partners/canonicalJson.js",
+      "bytes": 679,
+      "sha256": "13a584ba76a9c3813d57224655c81d209a58e7e1c0926e4c13af0592da212246",
+      "kind": "source",
+      "lines": 14,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/partners/partnerService.js",
+      "bytes": 28344,
+      "sha256": "a2c364691b72096731528ac77ed96fd06311fe835313e1fc32223b39dc4d8228",
+      "kind": "source",
+      "lines": 482,
+      "content_scanned": true,
+      "symbols_found": 25,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/platform/platformOwner.js",
+      "bytes": 9572,
+      "sha256": "2afc2c3e3c9ae671059c48195c9a5c674146deeada07da67fd75dee1e96f79fd",
+      "kind": "source",
+      "lines": 164,
+      "content_scanned": true,
+      "symbols_found": 15,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "src/platform/platformRecovery.js",
+      "bytes": 18608,
+      "sha256": "92db6082fa35a12b1cd5643209de6fae50552421cfeaf1caf2cc1657270d7743",
+      "kind": "source",
+      "lines": 387,
+      "content_scanned": true,
+      "symbols_found": 18,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/programs/programDirectory.js",
+      "bytes": 24217,
+      "sha256": "725746ac332c5546d80a3d65ba1593cc577830f3ae105017d705e0f28ebf8fb1",
+      "kind": "source",
+      "lines": 481,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 4
+    },
+    {
+      "path": "src/programs/syntheticSubmissionSimulator.js",
+      "bytes": 1876,
+      "sha256": "c4b330bf86221bab0194e025b2000b09501df02caa79f63625a722db5380f8c5",
+      "kind": "source",
+      "lines": 40,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 5
+    },
+    {
+      "path": "src/seed/seedSampleCases.js",
+      "bytes": 2482,
+      "sha256": "4d9062c73b12e7c01c9aef861f1aa17429b1cfd210d7ba73b35354011a15ec8e",
+      "kind": "source",
+      "lines": 63,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/server/agencyRouter.js",
+      "bytes": 3801,
+      "sha256": "b871e9cb2b185c9b05a23f483aa12ecab465f9a958362c42ef6ee93939256df6",
+      "kind": "source",
+      "lines": 93,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "src/server/clerkGateway.js",
+      "bytes": 2835,
+      "sha256": "683c076ab5f2fcd15daf53132fbba3454b0f8465bde722c526f9736bc7c50a1d",
+      "kind": "source",
+      "lines": 66,
+      "content_scanned": true,
+      "symbols_found": 8,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "src/server/clerkProxyMiddleware.js",
+      "bytes": 2770,
+      "sha256": "bb6b82cccabc2a5a9af70f74557b466234878ec941bf278ab3280fa3520e3dd7",
+      "kind": "source",
+      "lines": 65,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/server/clerkSecurity.js",
+      "bytes": 584,
+      "sha256": "90bbd2ca57a840025b852740e1b1218676d95671f9bec42961005d26f485857a",
+      "kind": "source",
+      "lines": 4,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/server/createServer.js",
+      "bytes": 51879,
+      "sha256": "c06756d898fc59ed2bd0f97b19cceab534bbc6d3071045aa8132fbc462437965",
+      "kind": "source",
+      "lines": 881,
+      "content_scanned": true,
+      "symbols_found": 13,
+      "limit_markers_found": 12
+    },
+    {
+      "path": "src/server/rateLimiter.js",
+      "bytes": 999,
+      "sha256": "f29d5c28810d996bda1df4ca93d691b6c5fe2aca303959265e95380f98a26175",
+      "kind": "source",
+      "lines": 24,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/start.js",
+      "bytes": 8404,
+      "sha256": "85c6485f2f19eea48e69b4ff1497e2a5d2fbc5905823286481aa774a296559cd",
+      "kind": "source",
+      "lines": 165,
+      "content_scanned": true,
+      "symbols_found": 0,
+      "limit_markers_found": 5
+    },
+    {
+      "path": "src/support/supportWorkspace.js",
+      "bytes": 14671,
+      "sha256": "4a725a8d1d4b4013b2362cd5d35c3fc154d60b6661e5e24a281da728541942ce",
+      "kind": "source",
+      "lines": 257,
+      "content_scanned": true,
+      "symbols_found": 18,
+      "limit_markers_found": 12
+    },
+    {
+      "path": "src/tenancy/agencyRecovery.js",
+      "bytes": 9238,
+      "sha256": "ca6cc9b633295ecc49899e7cb9e0455771761bf226933603cc9fb8fad6b327c6",
+      "kind": "source",
+      "lines": 217,
+      "content_scanned": true,
+      "symbols_found": 11,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "src/tenancy/agencyStorage.js",
+      "bytes": 603,
+      "sha256": "edf23c28327949afff2b28e5e828db2dd91c80866fb8b149e07e1ba422c7402d",
+      "kind": "source",
+      "lines": 12,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 1
+    },
+    {
+      "path": "tests/abawdRules.test.js",
+      "bytes": 3087,
+      "sha256": "9d7903458369157d6113e6b05464a757a1fc80a53131d6eea531205f763d2898",
+      "kind": "test",
+      "lines": 57,
+      "content_scanned": true,
+      "symbols_found": 6,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/agencyIsolation.test.js",
+      "bytes": 13715,
+      "sha256": "41490026560edf449d0e12a9a8f1c866754b43d7e95a4ad09231cd09fdc6873a",
+      "kind": "test",
+      "lines": 298,
+      "content_scanned": true,
+      "symbols_found": 6,
+      "limit_markers_found": 14
+    },
+    {
+      "path": "tests/agencyRecovery.test.js",
+      "bytes": 5871,
+      "sha256": "5a9b436c88b855bd279db55af33839d31df6d6814fc7b115c277807ffb00f345",
+      "kind": "test",
+      "lines": 126,
+      "content_scanned": true,
+      "symbols_found": 5,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/agencyRuntime.test.js",
+      "bytes": 1674,
+      "sha256": "acdbbe2f649cacab46fcb06a4283e66d66b7961731343747fd0753d2774a2cef",
+      "kind": "test",
+      "lines": 32,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 3
+    },
+    {
+      "path": "tests/aiProviderSettings.test.js",
+      "bytes": 9474,
+      "sha256": "e4a66cabb8ce9c52b4f72d503267c2ca148b0eb5cefaa907de05fd89042e701e",
+      "kind": "test",
+      "lines": 211,
+      "content_scanned": true,
+      "symbols_found": 6,
+      "limit_markers_found": 26
+    },
+    {
+      "path": "tests/api.test.js",
+      "bytes": 18574,
+      "sha256": "f1e0e73cb41c9c3879409549bfb8b9f48cacebbc3375fd398282e668ab04f5a4",
+      "kind": "test",
+      "lines": 355,
+      "content_scanned": true,
+      "symbols_found": 29,
+      "limit_markers_found": 6
+    },
+    {
+      "path": "tests/applicantAuth.test.js",
+      "bytes": 6988,
+      "sha256": "b0c7a85143fec245ec3135726644c6c2fa7a5ef1eca4699d70230b975f504f15",
+      "kind": "test",
+      "lines": 118,
+      "content_scanned": true,
+      "symbols_found": 6,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/audit.test.js",
+      "bytes": 1803,
+      "sha256": "a1acb25add3a4d6cd5f6cf05d9b3e5dce4f3755b723fc28d0a5ceb996990ced1",
+      "kind": "test",
+      "lines": 48,
+      "content_scanned": true,
+      "symbols_found": 6,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/calculation.test.js",
+      "bytes": 8350,
+      "sha256": "603519ca5d3c9b4d982c91dd8883240e015d554504d2ec31731e9f53a76d05d7",
+      "kind": "test",
+      "lines": 145,
+      "content_scanned": true,
+      "symbols_found": 10,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/clerkStaff.test.js",
+      "bytes": 7748,
+      "sha256": "cdec178e9729f700cf50e3ca48d3d91607b14a048d742e6d15005e8d261c8994",
+      "kind": "test",
+      "lines": 118,
+      "content_scanned": true,
+      "symbols_found": 7,
+      "limit_markers_found": 5
+    },
+    {
+      "path": "tests/codeDelivery.test.js",
+      "bytes": 19780,
+      "sha256": "8aa38593514f1e7c8311d0142e9db0dda914565e463725b2955f90dafab85155",
+      "kind": "test",
+      "lines": 319,
+      "content_scanned": true,
+      "symbols_found": 13,
+      "limit_markers_found": 25
+    },
+    {
+      "path": "tests/consentAndLimits.test.js",
+      "bytes": 10704,
+      "sha256": "7860274c16bc118a2f9800555bc407e49ed9b6ca7703cf605e94202359223920",
+      "kind": "test",
+      "lines": 181,
+      "content_scanned": true,
+      "symbols_found": 17,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/health.test.js",
+      "bytes": 632,
+      "sha256": "1416e7770d67aca8c488767bfabb57adcd87484dd27c4d433b23b5288d5a4b6a",
+      "kind": "test",
+      "lines": 14,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/helpContact.test.js",
+      "bytes": 751,
+      "sha256": "8dcbc32afbfd6e652da84470dab993e2a5c42747014094b61c65b77beb253b72",
+      "kind": "test",
+      "lines": 15,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "tests/helpers/startTestServer.js",
+      "bytes": 9412,
+      "sha256": "9a65fa3f38675ef1e6d69eff2a5af359fcd424ffaf2a685364cf2250cd9dd341",
+      "kind": "test",
+      "lines": 180,
+      "content_scanned": true,
+      "symbols_found": 8,
+      "limit_markers_found": 3
+    },
+    {
+      "path": "tests/ieeAdapters.test.js",
+      "bytes": 12006,
+      "sha256": "49b9a8bf7fb7c732d0e8cfcbbff81d076df6c5723c8bb04f9851dea45b015ccc",
+      "kind": "test",
+      "lines": 323,
+      "content_scanned": true,
+      "symbols_found": 14,
+      "limit_markers_found": 67
+    },
+    {
+      "path": "tests/mcp.test.js",
+      "bytes": 16625,
+      "sha256": "e3fe7e816830c3fcecc39c5e1f6fe13d073f4675c0064463f8d4f0fca854b136",
+      "kind": "test",
+      "lines": 307,
+      "content_scanned": true,
+      "symbols_found": 27,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/ownerSetup.test.js",
+      "bytes": 8756,
+      "sha256": "3fa9a3de7b33d837bb534773531dffe53782e63f98557a0fed8b53cec70560e3",
+      "kind": "test",
+      "lines": 150,
+      "content_scanned": true,
+      "symbols_found": 9,
+      "limit_markers_found": 2
+    },
+    {
+      "path": "tests/partnerPortal.test.js",
+      "bytes": 8234,
+      "sha256": "378868cb2b642ecb0944bb7c1423c09958d1838a44c0315b8b1e8fc8e83eb6b3",
+      "kind": "test",
+      "lines": 156,
+      "content_scanned": true,
+      "symbols_found": 21,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/partnerReview.test.js",
+      "bytes": 8449,
+      "sha256": "5acacca3f86d73fe6ddabf4c15ae0939866cc36a45d7a077bfdf814dd1fad852",
+      "kind": "test",
+      "lines": 134,
+      "content_scanned": true,
+      "symbols_found": 11,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/partners.test.js",
+      "bytes": 9119,
+      "sha256": "34bed0e2a4db3595139d0b77cf80455552f88a20a618db7ba380c28a1e71c861",
+      "kind": "test",
+      "lines": 201,
+      "content_scanned": true,
+      "symbols_found": 21,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/personConsent.test.js",
+      "bytes": 12379,
+      "sha256": "181c49981fad50c8b841f0165257671603a665f709b316ceff01d46a6859021e",
+      "kind": "test",
+      "lines": 177,
+      "content_scanned": true,
+      "symbols_found": 15,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/platformOwner.test.js",
+      "bytes": 14290,
+      "sha256": "9db232c25ba514bffcba9b32910542734088eb635b8f06e08947bb68cdb430bf",
+      "kind": "test",
+      "lines": 235,
+      "content_scanned": true,
+      "symbols_found": 10,
+      "limit_markers_found": 24
+    },
+    {
+      "path": "tests/platformRecovery.test.js",
+      "bytes": 13530,
+      "sha256": "aef726b8b36c3a89e39995f3bb251e2776a55041952b783c8252c3353c2ee7ae",
+      "kind": "test",
+      "lines": 249,
+      "content_scanned": true,
+      "symbols_found": 9,
+      "limit_markers_found": 23
+    },
+    {
+      "path": "tests/programDirectory.test.js",
+      "bytes": 3727,
+      "sha256": "65968fa200f092e26e8453848709d57fed77e0d9dd840f0a599c80cf59e6f1b7",
+      "kind": "test",
+      "lines": 81,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 11
+    },
+    {
+      "path": "tests/replitPreview.test.js",
+      "bytes": 1878,
+      "sha256": "6d7def400dee16fe3ddac008cb7e9dec8cd7e11c5e43377ab7be561004aac699",
+      "kind": "test",
+      "lines": 47,
+      "content_scanned": true,
+      "symbols_found": 3,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/resendStaffInvite.test.js",
+      "bytes": 3278,
+      "sha256": "780a8188d239e34d5c0e641c3352c33ecb138572e1acc33f8d043ef9f457e75c",
+      "kind": "test",
+      "lines": 72,
+      "content_scanned": true,
+      "symbols_found": 4,
+      "limit_markers_found": 8
+    },
+    {
+      "path": "tests/specSync.test.js",
+      "bytes": 6262,
+      "sha256": "35fb4106b1eff22f8ae63fcea0c4d51afd8e24c890964058b11a6b06cf00783f",
+      "kind": "test",
+      "lines": 108,
+      "content_scanned": true,
+      "symbols_found": 9,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/staffAdminCli.test.js",
+      "bytes": 1747,
+      "sha256": "ef2d0cf03b5e2ecb5a8d5caa43cf6868d920e728fe35486a0117953f92160f03",
+      "kind": "test",
+      "lines": 36,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 5
+    },
+    {
+      "path": "tests/staffAuth.test.js",
+      "bytes": 11783,
+      "sha256": "c674f0cd62cb76460f1e00d925568fb4e8c5d22599790d2d99d1353289a8c292",
+      "kind": "test",
+      "lines": 193,
+      "content_scanned": true,
+      "symbols_found": 21,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/staffManagement.test.js",
+      "bytes": 33863,
+      "sha256": "a703610511f09361392ab63b95686e268ac27ebf026a8caa5436c05b8e0020af",
+      "kind": "test",
+      "lines": 535,
+      "content_scanned": true,
+      "symbols_found": 21,
+      "limit_markers_found": 20
+    },
+    {
+      "path": "tests/startup.test.js",
+      "bytes": 3175,
+      "sha256": "d1e141b4646e9dc726fa4c44051b78c5c8c62f13acf652386bc01816432936d1",
+      "kind": "test",
+      "lines": 69,
+      "content_scanned": true,
+      "symbols_found": 2,
+      "limit_markers_found": 4
+    },
+    {
+      "path": "tests/startupPreview.test.js",
+      "bytes": 1947,
+      "sha256": "4845b81952446f442f47a2721cfbd645fb4461e21754d38ffbf5df2c41d57b7e",
+      "kind": "test",
+      "lines": 43,
+      "content_scanned": true,
+      "symbols_found": 1,
+      "limit_markers_found": 0
+    },
+    {
+      "path": "tests/supportWorkspace.test.js",
+      "bytes": 9290,
+      "sha256": "aa41b52c716c02864e40dd16594e5a2e30d66ccb25c42f5fcaf6cc92bb81197b",
+      "kind": "test",
+      "lines": 165,
+      "content_scanned": true,
+      "symbols_found": 5,
+      "limit_markers_found": 3
+    }
+  ],
+  "directories": [
+    {
+      "path": ".agents",
+      "tracked_file_count": 11
+    },
+    {
+      "path": ".agents/memory",
+      "tracked_file_count": 10
+    },
+    {
+      "path": ".jules",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "config",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "docs",
+      "tracked_file_count": 12
+    },
+    {
+      "path": "docs/research",
+      "tracked_file_count": 5
+    },
+    {
+      "path": "frontend",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "project",
+      "tracked_file_count": 3
+    },
+    {
+      "path": "public",
+      "tracked_file_count": 39
+    },
+    {
+      "path": "public/programs",
+      "tracked_file_count": 3
+    },
+    {
+      "path": "rules",
+      "tracked_file_count": 3
+    },
+    {
+      "path": "rules/abawd",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "sample",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "scripts",
+      "tracked_file_count": 14
+    },
+    {
+      "path": "spec",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "src",
+      "tracked_file_count": 43
+    },
+    {
+      "path": "src/ai",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "src/applications",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "src/audit",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "src/auth",
+      "tracked_file_count": 3
+    },
+    {
+      "path": "src/calculation",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "src/cases",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "src/database",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "src/documents",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "src/iee",
+      "tracked_file_count": 4
+    },
+    {
+      "path": "src/income",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "src/mcp",
+      "tracked_file_count": 3
+    },
+    {
+      "path": "src/messaging",
+      "tracked_file_count": 3
+    },
+    {
+      "path": "src/partners",
+      "tracked_file_count": 3
+    },
+    {
+      "path": "src/platform",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "src/programs",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "src/seed",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "src/server",
+      "tracked_file_count": 6
+    },
+    {
+      "path": "src/support",
+      "tracked_file_count": 1
+    },
+    {
+      "path": "src/tenancy",
+      "tracked_file_count": 2
+    },
+    {
+      "path": "tests",
+      "tracked_file_count": 34
+    },
+    {
+      "path": "tests/helpers",
+      "tracked_file_count": 1
+    }
+  ]
+}

@@ -1,0 +1,1256 @@
+FILE artifacts/jawn-iee/source/cases/INDEX.md [documentation, 148 lines]
+L1: # `cases/` — Case Management Directory
+L7: ## Subdirectories
+L19: ## `applications/`
+L37: ### `applications/screening/`
+L46: ## `determinations/`
+L78: ### `determinations/dto/`
+L84: ### `determinations/models/`
+L90: ### `determinations/schema/`
+L113: ## `households/`
+L125: ## `renewals/`
+L137: ## `hearings/`
+
+FILE artifacts/jawn-iee/source/cases/applications/applicationProgress.service.ts [source, 103 lines]
+L15: export type ApplicationProgress = typeof applicationProgress.$inferSelect;
+L17: class ApplicationProgressService {
+L103: export const applicationProgressService = new ApplicationProgressService();
+
+FILE artifacts/jawn-iee/source/cases/applications/applicationSubmission.idempotency.contract.test.ts [test, 124 lines]
+L76: test('atomic Section 8 contract uses one transaction client and committed identity on replay', async () => {
+LIMIT L2: import { mock, test } from 'node:test';
+LIMIT L54: mock.module('../../api/db', { namedExports: { db } });
+LIMIT L55: mock.module('../../compliance/pii/piiFieldEncryption.service', {
+LIMIT L63: mock.module('../determinations/caseDelegations.service', {
+
+FILE artifacts/jawn-iee/source/cases/applications/applicationSubmission.service.ts [source, 1097 lines]
+L31: type DbExecutor = Parameters<Parameters<typeof db.transaction>[0]>[0];
+L33: function canonicalize(value: unknown): unknown {
+L46: export function hashSubmissionPayload(payload: unknown): string {
+L53: export class IdempotencyPayloadConflict extends Error {
+L73: function extractStateCode(address: unknown): string | null {
+L82: export type SubmittedCase = typeof cases.$inferSelect;
+L83: export type SubmittedHousehold = typeof households.$inferSelect;
+L85: export interface MemberInput {
+L103: export interface ApplicationResult {
+L109: async function createHouseholdWithMembers(
+L262: async function linkRecentDocuments(
+L287: async function linkIntelligentDocuments(
+L302: class ApplicationSubmissionService {
+L1097: export const applicationSubmissionService = new ApplicationSubmissionService();
+LIMIT L181: // NOT NULL column — fall back to sentinel placeholder when DOB not provided at intake.
+LIMIT L186: // Empty-string sentinel ('') when DOB unavailable — NOT NULL column (task #5232).
+LIMIT L224: // NOT NULL column — fall back to sentinel placeholder when DOB not provided at intake.
+LIMIT L229: // Empty-string sentinel ('') when DOB unavailable — NOT NULL column (task #5232).
+
+FILE artifacts/jawn-iee/source/cases/applications/autoPopulate.service.ts [source, 1300 lines]
+L26: export interface AutoFillPayload {
+L35: export interface ExParteResult {
+L41: export interface PopulatedField {
+L60: export interface PopulatedSection {
+L70: export interface AutoPopulateResult {
+L85: export interface FieldConfirmation {
+L568: class AutoPopulateService {
+L1300: export const autoPopulateService = new AutoPopulateService();
+
+FILE artifacts/jawn-iee/source/cases/applications/benefitsCrossEnrollment.service.ts [source, 1095 lines]
+L58: type PolicyAsOf,
+L69: interface StateEnergyConfig {
+L115: function getStateEnergyConfig(
+L121: async function resolveProgramParameterPercentExact(
+L180: export interface HouseholdScreeningData {
+L209: export interface TaxFilingData {
+L233: export interface CrossEnrollmentScreeningResult {
+L248: export interface CrossEnrollmentAnalysis {
+L267: function getFPL(
+L288: export interface EitcScreenInput {
+L303: export interface EitcScreenResult {
+L331: export function eitcScreen(input: EitcScreenInput): EitcScreenResult {
+L403: export async function resolveSnapBbcePercent(
+L427: class BenefitsCrossEnrollmentService {
+L1094: export const benefitsCrossEnrollmentService =
+LIMIT L162: code === 'DATABASE_UNAVAILABLE'
+LIMIT L163: ? 'unavailable'
+LIMIT L386: throw new ManualReviewRequiredError(policyContext, 'unavailable');
+LIMIT L617: // report unavailable policy data as manual review.
+
+FILE artifacts/jawn-iee/source/cases/applications/crossEnrollment.repository.ts [source, 59 lines]
+L5: export async function createCrossEnrollmentOpportunity(
+L15: export async function getCrossEnrollmentOpportunities(filters: {
+L39: export async function updateCrossEnrollmentOpportunity(
+L51: export async function createCrossEnrollmentAuditEvent(
+
+FILE artifacts/jawn-iee/source/cases/applications/crossEnrollmentEngine.service.ts [source, 1779 lines]
+L8: type InsertCrossEnrollmentRecommendation,
+L21: type HybridEligibilityPayload,
+L26: type CommunityResource,
+L41: interface HouseholdData {
+L70: interface BenefitRecommendation {
+L89: interface CrossEnrollmentAnalysis {
+L98: interface WhatIfScenario {
+L106: export interface PathwayDispatch {
+L116: export interface PathwaySequence {
+L124: interface SebtRules {
+L135: class CrossEnrollmentEngineService {
+L1767: title: 'High-Impact Cross-Enrollment Opportunities',
+L1779: export const crossEnrollmentEngineService = new CrossEnrollmentEngineService();
+LIMIT L62: * synthetic equivalent). Each entry may carry a `dateOfBirth` string, used to
+LIMIT L593: * excluded rather than assumed-eligible (fail-closed for a statutory age test).
+LIMIT L764: // Fail-closed: stays false on DB error so no EITC referral is generated.
+LIMIT L778: // Fail-closed: isNonFiler remains false; no EITC recommendation generated
+
+FILE artifacts/jawn-iee/source/cases/applications/crossEnrollmentTrigger.service.ts [source, 1414 lines]
+L47: type InsertCrossEnrollmentTrigger,
+L52: type MAGIHouseholdMember,
+L56: type MAGIResult,
+L57: type MAGIIncomeComponents,
+L70: type Z3SolverSvc = typeof Z3SolverServiceInstance;
+L89: export interface ChipEligibilityResult {
+L97: export interface MarketplaceEligibilityResult {
+L110: export interface WicAdjunctEligibilityResult {
+L119: export type TriggerStatus =
+L126: export interface CrossEnrollmentTriggerResult {
+L163: export function assessChipEligibility(
+L207: export function assessMarketplaceEligibility(
+L249: export function assessWicAdjunctEligibility(
+L296: export type HouseholdMemberRow = {
+L314: function toAnnualCents(
+L359: export function dbMembersToMagi(dbRows: HouseholdMemberRow[]): {
+L412: function deriveTriggerStatus(
+L425: class CrossEnrollmentTriggerService {
+L801: export const crossEnrollmentTriggerService =
+L809: export const triggerCrossEnrollmentEvaluation =
+L818: export const getTriggerRecordsForCase =
+L829: interface CrossEnrollmentRoutingFacts {
+L858: function buildCrossEnrollmentAssertions(
+L928: async function verifyCrossEnrollmentRouting(
+L1009: interface ChipBoundaryFacts {
+L1026: async function verifyChipBoundary(
+L1107: interface MarketplaceBoundaryFacts {
+L1123: async function verifyMarketplaceBoundary(
+L1207: interface WicAdjunctBoundaryFacts {
+L1226: async function verifyWicAdjunctBoundary(
+L1337: export async function triggerSEBTScreen(
+LIMIT L443: *  11. INSERT cross_enrollment_triggers row (fail-closed — throws on DB error)
+LIMIT L449: *   household aggregate is unavailable, and for household composition only.
+LIMIT L453: * No FSM transitions. Read-only on cases table. Fail-closed throughout.
+LIMIT L506: // ── Step 4: Fail-closed on missing composition data ───────────────────
+
+FILE artifacts/jawn-iee/source/cases/applications/navigator.service.ts [source, 202 lines]
+L6: export async function getOrgClients(orgId: number) {
+L23: export async function getOrgStats(orgId: number) {
+L44: export async function getNavigatorGoals(navigatorId: number) {
+L55: export async function createNavigatorGoal(data: {
+L71: export async function getNavigatorPeers(periodType: string) {
+L91: export async function getNavigatorKpis(
+L117: export async function getNavigatorSessions(userId: string | undefined) {
+L130: export async function getNavigatorExports(userId: string | undefined) {
+L142: export async function createCaseOnBehalfOf(data: {
+L169: export async function getCaseForOrg(caseId: number) {
+L177: export async function createDocumentForCase(data: {
+L196: export async function getOrgById(orgId: number) {
+
+FILE artifacts/jawn-iee/source/cases/applications/navigatorContext.service.ts [source, 755 lines]
+L58: function getHealthExchange(jurisdictionCode: string): string {
+L64: function getDisabilityRightsOrg(jurisdictionCode: string): string {
+L71: function getFoodBank(jurisdictionCode: string): string {
+L77: function getEnergyEligibility(jurisdictionCode: string): string {
+L84: function getVitaResource(jurisdictionCode: string): string {
+L88: export interface NavigatorCapability {
+L99: export interface ClientNeed {
+L109: export interface ResourceReferral {
+L119: export interface NavigatorContext {
+L132: export interface NavigatorMetrics {
+L253: function buildClientNeeds(jurisdictionCode: string): ClientNeed[] {
+L402: class NavigatorContextService {
+L755: export const navigatorContextService = new NavigatorContextService();
+
+FILE artifacts/jawn-iee/source/cases/applications/proApplicantGate.service.ts [source, 667 lines]
+L10: type LegacyAppealCitation,
+L25: export const PROGRAM_APPEAL_CITATIONS: Record<string, LegacyAppealCitation> =
+L33: export const SELF_ATTESTATION_RULES: Record<
+L107: export interface CollateralContactRecord {
+L126: export interface SelfAttestationRecord {
+L138: export interface OverrideRequest {
+L158: export interface OverrideReview {
+L166: export interface DenialPreventionChecklist {
+L178: export interface TimelinessAlert {
+L190: export interface ExpeditedScreeningResult {
+L198: export class ProApplicantGateService {
+L667: export const proApplicantGateService = new ProApplicantGateService();
+
+FILE artifacts/jawn-iee/source/cases/applications/screener.service.ts [source, 150 lines]
+L6: export async function getScreenerSession(sessionId: string) {
+L15: export async function createScreenerSession(data: {
+L31: export interface NavigatorClaimFields {
+L37: export async function claimScreenerSession(
+L118: export async function persistVitaEligibility(
+L136: export async function getUserVitaStatus(
+
+FILE artifacts/jawn-iee/source/cases/applications/screening/immigrationScreener.service.ts [source, 649 lines]
+L8: export interface ParsedSaveResponse {
+L15: export interface SecondaryVerificationResult {
+L20: interface ImmigrationStatus {
+L39: interface QualifiedAlienResult {
+L295: class ImmigrationScreenerService {
+L649: export const immigrationScreenerService = new ImmigrationScreenerService();
+LIMIT L497: *   NOT_AUTHORIZED                   → isEligible: false (fail-closed)
+LIMIT L499: *   Unknown codes                    → isEligible: false (fail-closed)
+LIMIT L543: '[ImmigrationScreener] Unknown SAVE response code — fail-closed',
+LIMIT L564: // ONT-T002: This placeholder pattern is compliant with the NOT NULL
+
+FILE artifacts/jawn-iee/source/cases/applications/screening/wageVerification.service.ts [source, 189 lines]
+L27: export interface NdnhWageRecord {
+L34: export interface ReconciliationResult {
+L54: class WageVerificationService {
+L189: export const wageVerificationService = new WageVerificationService();
+LIMIT L105: // ONT-T002: This placeholder pattern is compliant with the NOT NULL
+LIMIT L127: 'Placeholder created for NDNH wage variance HITL review',
+
+FILE artifacts/jawn-iee/source/cases/applications/wizardFlowConfig.service.ts [source, 236 lines]
+L4: export interface FlowStep {
+L19: export interface FlowGraph {
+L23: export interface SubflowConfig {
+L31: export interface ResolvedStep {
+L39: class WizardFlowConfigService {
+L236: export const wizardFlowConfigService = new WizardFlowConfigService();
+
+FILE artifacts/jawn-iee/source/cases/caseload/caseloadTwin.service.ts [source, 898 lines]
+L51: type InsertCaseloadTwinRun,
+L52: type InsertCaseloadTwinResult,
+L53: type InsertCaseloadTwinSnapshot,
+L54: type TwinRunMode,
+L71: export class ChaosInjectionError extends Error {
+L109: export const ChaosInjector = {
+L158: function twinHash(index: number, slot: number): number {
+L166: function twinFrac(index: number, slot: number): number {
+L170: function monthlyFPLForSize(size: number): number {
+L178: export interface SyntheticHousehold {
+L198: export function generateSyntheticHousehold(
+L259: export interface TwinRunConfig {
+L278: export interface SnapshotConfig {
+L285: export interface SnapshotReport {
+L293: export interface TwinRunReport {
+L317: interface ScenarioParams {
+L323: function shouldInjectChaos(injectRate: number, index: number): boolean {
+L332: class CaseloadTwinService {
+L898: export const caseloadTwinService = new CaseloadTwinService();
+LIMIT L4: * Infrastructure simulation for production-representative caseloads.
+LIMIT L19: *    not synthetic re-generation.  Without replaySourceRunId, load mode
+LIMIT L20: *    generates fresh synthetic cases.
+LIMIT L58: // ChaosInjector — real integration-boundary failure simulation
+
+FILE artifacts/jawn-iee/source/cases/determinations/acaReferralSweep.service.ts [source, 720 lines]
+L48: export interface ConsentExpirySweepResult {
+L54: export interface TransferFailedRetryResult {
+L79: export async function runConsentExpirySweep(
+L246: export async function runTransferFailedRetrySweep(
+L500: export interface AtPendingSweepResult {
+L526: export async function runAtPendingTransmissionSweep(
+L700: async function _expireReferral(
+
+FILE artifacts/jawn-iee/source/cases/determinations/adminBurdenReduction.service.ts [source, 1536 lines]
+L9: interface BurdenComponentRow {
+L22: interface BurdenAssessmentRow {
+L43: interface EquityMetricRow {
+L61: interface DocRequirementRow {
+L76: interface StaffFeedbackRow {
+L94: interface UncertaintyFactorRow {
+L107: interface InitiativeRow {
+L123: interface ConfigRow {
+L128: interface SummaryStatsRow {
+L135: interface GroupCountRow {
+L140: interface DocSimplificationRow {
+L145: interface StaffCourtesyStatsRow {
+L153: interface BurdenComponent {
+L166: interface BurdenAssessment {
+L187: interface EquityMetric {
+L205: interface DocumentRequirement {
+L220: interface StaffFeedback {
+L238: interface UncertaintyFactor {
+L251: interface BurdenInitiative {
+L266: interface BurdenSummary {
+L279: class AdminBurdenReductionService {
+L988: type StepRow = {
+L1174: type ChurnRow = {
+L1536: export const adminBurdenReductionService = new AdminBurdenReductionService();
+
+FILE artifacts/jawn-iee/source/cases/determinations/aiOrchestrator.service.ts [source, 1007 lines]
+L14: function toSupportedMimeType(
+L59: export interface GenerateTextOptions {
+L72: export interface AnalyzeImageOptions {
+L80: export interface ExecuteCodeOptions {
+L87: export interface CodeExecutionResult {
+L93: export interface MetricsReport {
+L115: export interface ChatMessage {
+L120: export interface ABoxFact {
+L164: function isValidPredicateValue(predicate: string, value: string): boolean {
+L179: interface QueuedRequest {
+L204: class AIOrchestrator {
+L1007: export const aiOrchestrator = AIOrchestrator.getInstance();
+LIMIT L406: errMsg.includes('503') || // Service unavailable
+
+FILE artifacts/jawn-iee/source/cases/determinations/appointment.service.ts [source, 52 lines]
+L6: export async function getAppointments(userId: string, role: string) {
+L28: export async function createAppointment(
+L35: export async function cancelAppointment(
+
+FILE artifacts/jawn-iee/source/cases/determinations/assertHumanReviewer.ts [source, 51 lines]
+L25: export class InvalidReviewerError extends Error {
+L47: export function assertHumanReviewer(reviewedBy: string): void {
+LIMIT L7: * `'SYSTEM_RPA'`, the empty string `''`, or any non-UUID placeholder are
+
+FILE artifacts/jawn-iee/source/cases/determinations/callCenter.service.ts [source, 85 lines]
+L7: export async function getCallsCountToday(today: Date) {
+L15: export async function getRepCallsToday(repId: string, today: Date) {
+L38: export async function getRepCallLogs(repId: string, startDate: Date) {
+L51: export async function lookupCaseForCallCenter(q: string) {
+L74: export async function insertCallLog(data: typeof callLogs.$inferInsert) {
+L79: export async function getActiveCallScripts() {
+
+FILE artifacts/jawn-iee/source/cases/determinations/case.repository.ts [source, 23 lines]
+L6: export async function createCaseActivityEvent(
+L16: export async function getCaseActivityEvents(
+
+FILE artifacts/jawn-iee/source/cases/determinations/caseAssertion.service.ts [source, 1113 lines]
+L37: export type AssertionType = 'fact' | 'claim' | 'explanation_derived';
+L38: export type ExtractionMethod =
+L51: interface CaseFactInput {
+L62: interface HouseholdData {
+L127: function alignPredicateToConcept(predicateName: string): string {
+L151: class CaseAssertionService {
+L1113: export const caseAssertionService = new CaseAssertionService();
+LIMIT L255: // Uses DB-backed SUA/BBCE/FPL values with 10-min cache + federal fail-closed fallback.
+
+FILE artifacts/jawn-iee/source/cases/determinations/caseData.service.ts [source, 667 lines]
+L15: type TenantRlsContext,
+L29: export type Case = typeof cases.$inferSelect;
+L30: export type Document = typeof documents.$inferSelect;
+L31: export type EligibilityDetermination =
+L34: function requireTenantRlsDb() {
+L42: class CaseDataService {
+L667: export const caseDataService = new CaseDataService();
+
+FILE artifacts/jawn-iee/source/cases/determinations/caseDelegations.service.ts [source, 237 lines]
+L16: export async function getDelegationsForUser(userId: string) {
+L31: export async function getPendingDelegationsForUser(
+L54: export async function getDelegationsByCaseId(caseId: number) {
+L62: export async function getCaseForDelegation(caseId: number) {
+L71: export async function createDelegationRecord(data: {
+L94: export async function updateCaseAssignee(
+L104: export async function getDelegationById(id: number) {
+L113: export type DelegationRecordUpdate = {
+L123: export async function updateDelegationRecord(
+L138: export async function getDelegationAuditHistory() {
+L157: export async function getEligibleDelegateUsers(tenantId: string) {
+L195: async function _insertDelegationAuditLog(params: {
+
+FILE artifacts/jawn-iee/source/cases/determinations/caseEventTracking.service.ts [source, 219 lines]
+L4: export type CaseEventType =
+L38: export interface CaseEventInput {
+L52: class CaseEventTrackingService {
+L219: export const caseEventTrackingService = new CaseEventTrackingService();
+
+FILE artifacts/jawn-iee/source/cases/determinations/caseLifecycle.service.ts [source, 779 lines]
+L35: export type DbTransaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+L45: type CaseMachineEvent,
+L46: type AnyMachineState,
+L47: type AnyMachineEventType,
+L141: export function dbStatusToMachineState(
+L150: export function machineStateToDbStatus(state: AnyMachineState): string {
+L156: export interface TransitionContext {
+L185: export class CrossTenantTransitionError extends Error {
+L205: * Application roles cannot impersonate it (`set_config` cannot alter
+L215: interface CaseTransitionWrite {
+L229: async function writeCaseTransition(
+L267: export interface TransitionResult {
+L295: export type CaseLifecycleTx = Parameters<
+L301: export class CaseLifecycleService {
+L737: export const caseLifecycleService = new CaseLifecycleService();
+L753: export function findEventForTransition(
+LIMIT L306: * closed as unavailable; this service never invents a transition.
+
+FILE artifacts/jawn-iee/source/cases/determinations/caseMachine.adapter.test.ts [test, 23 lines]
+L9: test('legacy event adapter delegates renewal and closure to CaseLifecycleModel', () => {
+L19: test('legacy event adapter rejects unmappable competing vocabulary', () => {
+
+FILE artifacts/jawn-iee/source/cases/determinations/caseMachine.ts [source, 193 lines]
+L11: type LegacyCaseEvent,
+L12: type LegacyCaseState,
+L15: export const CASE_MACHINE_VERSION = 2 as const;
+L17: export type CaseMachineState = LegacyCaseState;
+L18: export type TanfSpecificState =
+L20: export type TanfCaseMachineState = CaseMachineState | TanfSpecificState;
+L21: export const TANF_SPECIFIC_STATES: ReadonlyArray<TanfSpecificState> = [
+L26: export const TANF_MACHINE_STATES: ReadonlyArray<TanfCaseMachineState> = [
+L40: export type MedicaidSpecificState =
+L42: export type MedicaidCaseMachineState = CaseMachineState | MedicaidSpecificState;
+L43: export const MEDICAID_SPECIFIC_STATES: ReadonlyArray<MedicaidSpecificState> = [
+L48: export const MEDICAID_MACHINE_STATES: ReadonlyArray<MedicaidCaseMachineState> =
+L63: export type AnyMachineState =
+L65: export type BaseCaseMachineEventType = LegacyCaseEvent;
+L66: export type CaseMachineEventType = BaseCaseMachineEventType;
+L67: export type TanfSpecificEventType =
+L73: export type TanfCaseMachineEventType =
+L75: export type MedicaidSpecificEventType =
+L84: export type MedicaidCaseMachineEventType =
+L86: export type AnyMachineEventType =
+L89: export interface CaseMachineEvent {
+L95: export class InvalidCaseTransitionError extends Error {
+L107: function nextState(
+L134: export function isValidTransition(
+L141: export function resolveNextStateForProgram(
+L149: export function resolveNextState(
+L156: export function validEventsForProgram(
+L179: export function validEventsFromState(
+L186: export const caseMachine = Object.freeze({
+L189: export const tanfCaseMachine = caseMachine;
+L190: export const medicaidCaseMachine = caseMachine;
+L191: export function selectMachineForProgram(_program: string): typeof caseMachine {
+LIMIT L6: * unsupported legacy vocabulary remains unavailable rather than guessed.
+LIMIT L101: `Invalid or unavailable case lifecycle transition: cannot send "${event}" from state "${fromState}".`,
+
+FILE artifacts/jawn-iee/source/cases/determinations/caseNotes.service.ts [source, 54 lines]
+L14: export interface CaseNoteInsert {
+L25: class CaseNotesService {
+L54: export const caseNotesService = new CaseNotesService();
+
+FILE artifacts/jawn-iee/source/cases/determinations/caseOwnership.service.test.ts [test, 231 lines]
+L60: function setApplicantAuthority(overrides: Record<string, unknown> = {}) {
+L75: function setCase(overrides: Record<string, unknown> = {}) {
+L84: function setHousehold(overrides: Record<string, unknown> = {}) {
+L93: test('applicant access uses active product assignment, matching case and household scope, and household ownership', async () => {
+L115: test('applicant access rejects absent product assignment and does not inspect a case', async () => {
+L129: test('applicant access rejects tenantless cases and households', async () => {
+L151: test('applicant access rejects cross-tenant household and non-owner access', async () => {
+L170: test('staff scope comes from active product authority, not caller role or tenant fields', async () => {
+L199: test('only an active product platform-admin appointment can access a global case', async () => {
+LIMIT L2: import { mock, test } from 'node:test';
+LIMIT L53: mock.module('../../api/db', { namedExports: { db: database } });
+LIMIT L54: mock.module('../../api/shared/logger.service', {
+
+FILE artifacts/jawn-iee/source/cases/determinations/caseOwnership.service.ts [source, 423 lines]
+L14: export interface CaseOwnershipResult {
+L22: export interface ClientCaseInfo {
+L30: export interface StaffCaseAccessResult {
+L42: class CaseOwnershipService {
+L423: export const caseOwnershipService = new CaseOwnershipService();
+LIMIT L46: * keeps direct service callers fail-closed as well as authenticated routes.
+
+FILE artifacts/jawn-iee/source/cases/determinations/changeReport.service.ts [source, 785 lines]
+L43: type HouseholdMember,
+L47: type ChangeReport,
+L48: type InsertChangeReport,
+L49: type ChangeType,
+L53: type CaseStatus,
+L57: type MAGIHouseholdMember,
+L61: type MAGIIncomeComponents,
+L92: async function transitionCase(
+L165: export interface HouseholdMemberSnapshot extends MAGIHouseholdMember {
+L202: export interface HouseholdSnapshot {
+L217: function toAnnualCents(
+L239: function dbMemberToSnapshot(m: HouseholdMember): HouseholdMemberSnapshot {
+L280: function defaultMemberSnapshot(caseId: number): HouseholdMemberSnapshot {
+L323: function buildPostSnapshot(
+L385: export interface SubmitChangeReportParams {
+L393: export interface SubmitChangeReportResult {
+L401: export interface ProcessChangeReportResult {
+L410: export interface OverdueChangeReport {
+L421: class ChangeReportService {
+L784: export const changeReportService = new ChangeReportService();
+LIMIT L9: * FAIL-CLOSED MANDATE:
+LIMIT L315: *   - action='added': inserts a placeholder member, increments householdSize.
+LIMIT L356: // Append a placeholder for the new member (actual fields unknown until further intake)
+LIMIT L535: * FAIL-CLOSED: Any exception leaves the case in `change_reported`, sets
+
+FILE artifacts/jawn-iee/source/cases/determinations/claimEstablishment.service.ts [source, 737 lines]
+L38: type OverpaymentClaim,
+L39: type InsertOverpaymentClaim,
+L40: type ClaimCategory,
+L56: export const MINIMUM_MONTHLY_REPAYMENT_CENTS = 1000;
+L62: export const EARNED_INCOME_DEDUCTION_RATE_PCT = 20;
+L66: export interface ButForDeductionParams {
+L72: export interface ButForResult {
+L99: export function computeButForBenefitFromParams(
+L209: export async function computeButForBenefit(
+L346: export interface EstablishClaimParams {
+L374: export async function establishClaim(
+L497: export async function generateDemandLetter(
+L529: description: 'Pay the full amount by the due date.',
+L595: export async function createRepaymentPlan(
+L671: export async function flagForIPVReferral(
+L719: export async function getClaimsByCase(
+L729: export const claimEstablishmentService = {
+LIMIT L215: // ── Fetch standard deduction (household-size-aware, fail-closed) ─────────
+LIMIT L220: //   3. FAIL CLOSED: POLICY_DATA_MISSING — no hardcoded fallback.
+LIMIT L272: // FAIL CLOSED: no authoritative policy row for this period.
+LIMIT L287: // ── Fetch shelter cap (fail-closed) ──────────────────────────────────────
+
+FILE artifacts/jawn-iee/source/cases/determinations/communityPartnerCertification.service.ts [source, 995 lines]
+L9: interface PartnerOrgRow {
+L37: interface SubmissionRow {
+L69: interface CountRow {
+L73: interface _IdRow {
+L77: interface TrackingRow {
+L82: interface RecentSubmissionRow {
+L86: class CommunityPartnerCertificationService {
+L994: export const communityPartnerCertificationService =
+
+FILE artifacts/jawn-iee/source/cases/determinations/conformalPrediction.calculations.ts [source, 106 lines]
+L9: export const CONFORMAL_ALPHA_MAX = 0.1;
+L12: export const CONFORMAL_ALPHA_MIN = 0.001;
+L14: export type VerificationLabel = 'VERIFIED' | 'NOT_VERIFIED';
+L16: export interface ConformalCalibrationData {
+L26: export interface ConformalPredictionSetCalculation {
+L37: export function conformalEvidenceCutoffExclusive(asOf: Date): Date {
+L50: export function computeIcpPValue(
+L68: export function computeConformalPredictionSet(
+
+FILE artifacts/jawn-iee/source/cases/determinations/conformalPrediction.scoped.integration.test.ts [test, 170 lines]
+L115: test('exact approved program/jurisdiction configuration succeeds with provenance', async () => {
+L129: test('missing, conflicting, unapproved, and out-of-period configuration fails closed', async (t) => {
+L146: test('calibration query joins and constrains the complete operational scope', async () => {
+L156: test('an unaccepted scope stays unavailable even when matching configuration exists', async () => {
+L164: test('coverage cannot activate from matching configuration and evidence alone', async () => {
+LIMIT L2: // This test uses Node's experimental module-mock runner for mock.module().
+LIMIT L4: import { mock, test } from 'node:test';
+LIMIT L100: mock.module('../../api/db', { namedExports: { db: database } });
+LIMIT L140: /CONFORMAL_CONFIG_(UNAVAILABLE|INVALID)/,
+
+FILE artifacts/jawn-iee/source/cases/determinations/conformalPrediction.service.test.ts [test, 42 lines]
+L9: type ConformalCalibrationData,
+L12: test('ICP p-values are deterministic and include the finite-sample correction', () => {
+L17: test('prediction sets fail closed when both labels remain plausible', () => {
+L30: test('product alpha bounds remain explicit safety bounds', () => {
+L35: test('historical evidence cutoff excludes every record after the requested day', () => {
+LIMIT L17: test('prediction sets fail closed when both labels remain plausible', () => {
+
+FILE artifacts/jawn-iee/source/cases/determinations/conformalPrediction.service.ts [source, 939 lines]
+L63: export const CONFORMAL_MIN_CALIBRATION_SIZE = 10;
+L66: export const CONFORMAL_OPTION_PREFIX = 'conformal_alpha_';
+L69: export const CONFORMAL_ENABLED_OPTION_CODE = 'conformal_enabled';
+L70: export const CONFORMAL_CALIBRATION_FRACTION_OPTION_CODE =
+L73: export interface ConformalScope {
+L82: export interface ConformalConfiguration {
+L91: type VerificationLabel = 'VERIFIED' | 'NOT_VERIFIED';
+L93: export interface ConformalPredictionSet {
+L109: export interface ConformalGateResult {
+L120: interface SupportedConformalScope {
+L130: function supportedVerificationTypes(scope: ConformalScope): string[] {
+L146: export function assertConformalScopeSupported(scope: ConformalScope): void {
+L157: async function resolveParameter(scope: ConformalScope, key: string) {
+L221: export async function resolveConformalConfiguration(
+L294: export async function listConformalVerificationTypes(
+L390: export async function loadCalibrationData(
+L484: export async function loadAlphaConfig(
+L504: export async function isConformalPredictionEnabled(): Promise<boolean> {
+L529: export async function evaluateConformalGate(
+L775: export async function computeEmpiricalCoverage(scope: ConformalScope): Promise<{
+LIMIT L191: `CONFORMAL_CONFIG_UNAVAILABLE: ${key} has no unique approved in-period value`,
+LIMIT L202: `CONFORMAL_CONFIG_UNAVAILABLE: ${key} is missing approval or source provenance`,
+LIMIT L350: `CONFORMAL_CONFIG_UNAVAILABLE: ${row.parameterKey} is missing approval or source provenance`,
+LIMIT L358: 'CONFORMAL_CONFIG_UNAVAILABLE: verification-type configuration is conflicting',
+
+FILE artifacts/jawn-iee/source/cases/determinations/conformalScopeConformance.registry.json [config, ? lines]
+
+
+FILE artifacts/jawn-iee/source/cases/determinations/dto/caseManagement.dto.ts [source, 348 lines]
+L22: export const CaseCreateInputSchema = z.object({
+L29: export type CaseCreateInput = z.infer<typeof CaseCreateInputSchema>;
+L31: export const CaseStatusUpdateInputSchema = z.object({
+L38: export type CaseStatusUpdateInput = z.infer<typeof CaseStatusUpdateInputSchema>;
+L40: export const CaseApplicationDataUpdateInputSchema = z.object({
+L43: export type CaseApplicationDataUpdateInput = z.infer<
+L47: export const FvoWaiverUpdateInputSchema = z.object({
+L51: export type FvoWaiverUpdateInput = z.infer<typeof FvoWaiverUpdateInputSchema>;
+L57: export const DelegationUpdateInputSchema = z.object({
+L69: export type DelegationUpdateInput = z.infer<typeof DelegationUpdateInputSchema>;
+L75: export const HouseholdScenarioCreateInputSchema = z.object({
+L84: export type HouseholdScenarioCreateInput = z.infer<
+L88: export const HouseholdScenarioUpdateInputSchema = z.object({
+L100: export type HouseholdScenarioUpdateInput = z.infer<
+L108: export const AbawdVerificationUpdateInputSchema = z.object({
+L123: export type AbawdVerificationUpdateInput = z.infer<
+L131: export const EligibilityDeterminationCreateInputSchema = z.object({
+L144: export type EligibilityDeterminationCreateInput = z.infer<
+L148: export const EligibilityHumanReviewUpdateInputSchema = z.object({
+L158: export type EligibilityHumanReviewUpdateInput = z.infer<
+L166: export const CaseNoteCreateInputSchema = z.object({
+L176: export type CaseNoteCreateInput = z.infer<typeof CaseNoteCreateInputSchema>;
+L182: export const ChangeReportCreateInputSchema = z.object({
+L193: export type ChangeReportCreateInput = z.infer<
+L201: export const FairHearingRequestInputSchema = z.object({
+L216: export type FairHearingRequestInput = z.infer<
+L220: export const HearingStatusUpdateInputSchema = z.object({
+L238: export type HearingStatusUpdateInput = z.infer<
+L246: export const ApplicationProgressUpsertInputSchema = z.object({
+L258: export type ApplicationProgressUpsertInput = z.infer<
+L266: export const CrossEnrollmentOpportunityUpdateInputSchema = z.object({
+L287: export type CrossEnrollmentOpportunityUpdateInput = z.infer<
+L295: export const CaseAssigneeUpdateInputSchema = z.object({
+L304: export type CaseAssigneeUpdateInput = z.infer<
+L312: export const WorkRequirementUpdateInputSchema = z.object({
+
+FILE artifacts/jawn-iee/source/cases/determinations/ebtTheftClaim.service.ts [source, 784 lines]
+L29: type EbtTheftClaim,
+L46: function isFederalHoliday(d: Date): boolean {
+L75: export function addBusinessDays(start: Date, days: number): Date {
+L92: export function businessDaysRemaining(deadline: Date): number {
+L122: export interface FileClaimInput {
+L134: export interface ApproveClaimInput {
+L141: export interface DenyClaimInput {
+L148: export interface ClaimDashboardRow extends EbtTheftClaim {
+L155: export class EbtClaimNotFoundError extends Error {
+L162: export class EbtClaimAlreadyResolvedError extends Error {
+L185: export async function fileClaim(input: FileClaimInput): Promise<EbtTheftClaim> {
+L300: export async function approveClaim(
+L412: export async function denyClaim(input: DenyClaimInput): Promise<EbtTheftClaim> {
+L493: export async function markReplaced(
+L622: export async function getOpenClaimsForDashboard(
+L660: export async function getCaseTheftClaims(
+L679: export async function runEbtTheftDeadlineSweep(): Promise<{
+
+FILE artifacts/jawn-iee/source/cases/determinations/gatedWorkflow.service.ts [source, 1533 lines]
+L10: type AutoPopulateResult,
+L11: type PopulatedField,
+L18: export interface GateDefinition {
+L29: export interface GateStatus {
+L44: export type SupportedProgram =
+L58: export interface GatedWorkflowState {
+L76: export interface GateTransitionRecord {
+L129: description: 'Verify identity documentation for all household members',
+L143: description: 'Verify all earned and unearned income sources',
+L158: description: 'Verify all claimed deductions and expenses',
+L173: description: 'Verify eligibility determination and benefit calculation',
+L188: description: 'Document any errors found and their impact',
+L202: description: 'Final QC determination and certification',
+L219: description: "Review complete case summary and worker's actions",
+L248: description: 'Verify compliance with federal and state regulations',
+L262: description: 'Review risk indicators and system flags',
+L276: description: 'Make final certification decision',
+L293: description: 'Review case assignment and initial information',
+L307: description: 'Review all submitted documents and AI-extracted data',
+L321: description: 'Verify all case data against documents',
+L335: description: 'Run eligibility determination',
+L349: description: 'Add case notes and submit for approval',
+L366: description: 'Verify all household members and relationships',
+L376: description: 'Verify all income sources',
+L386: description: 'Review supporting documentation',
+L396: description: 'Supervisor reviews and approves determination',
+L407: class GatedWorkflowService {
+L1533: export const gatedWorkflowService = new GatedWorkflowService();
+LIMIT L963: // T004 Fix B — Fail-closed on Z3 error (#244): return satisfied=false, never satisfied=true
+
+FILE artifacts/jawn-iee/source/cases/determinations/hitlReview.service.ts [source, 642 lines]
+L20: export type HitlReviewItem = typeof hitlReviewQueue.$inferSelect;
+L25: class HitlReviewService {
+L642: export const hitlReviewService = new HitlReviewService();
+
+FILE artifacts/jawn-iee/source/cases/determinations/incomeVerification.service.ts [source, 318 lines]
+L41: export interface ConsentContext {
+L48: export type VerificationReason =
+L57: export interface IncomeVerificationResult {
+L78: export interface STPEligibilityResult {
+L107: export function evaluateSTPEligibility(
+L135: class IncomeVerificationService {
+L318: export const incomeVerificationService = new IncomeVerificationService();
+LIMIT L17: * FAIL-CLOSED PATHS (all route to HITL):
+LIMIT L18: *   - Circuit breaker open         → reason: 'adapter_unavailable'
+LIMIT L51: | 'adapter_unavailable'
+LIMIT L179: reason: isCircuitOpen ? 'adapter_unavailable' : 'adapter_error',
+
+FILE artifacts/jawn-iee/source/cases/determinations/jurisdictionRouting.service.ts [source, 152 lines]
+L6: export interface RoutingResult {
+L17: class JurisdictionRoutingService {
+L152: export const jurisdictionRoutingService = new JurisdictionRoutingService();
+
+FILE artifacts/jawn-iee/source/cases/determinations/lifecycleAuthorization.test.ts [test, 43 lines]
+L8: test('lifecycle authorization accepts tenant-scoped actor commands', () => {
+L17: test('lifecycle authorization accepts explicitly identified system jobs', () => {
+L26: test('lifecycle authorization rejects anonymous and malformed tenantless commands', () => {
+
+FILE artifacts/jawn-iee/source/cases/determinations/lifecycleAuthorization.ts [source, 52 lines]
+L10: export interface LifecycleAuthorizationContext {
+L16: export class InvalidLifecycleAuthorizationError extends Error {
+L31: export function assertLifecycleCommandAuthorized(
+
+FILE artifacts/jawn-iee/source/cases/determinations/models/CaseLifecycleModel.contract.test.ts [test, 86 lines]
+L15: test('canonical lifecycle contract rejects hearing-state skips', () => {
+L25: test('canonical lifecycle contract rejects approval without HITL verification', () => {
+L32: test('canonical lifecycle contract preserves renewal, closure, and controlled reopen', () => {
+L47: test('canonical lifecycle contract denies every unlisted edge by default', () => {
+L70: test('approval requires both human verification and a positive benefit amount', () => {
+
+FILE artifacts/jawn-iee/source/cases/determinations/models/CaseLifecycleModel.ts [source, 743 lines]
+L25: export type CaseStatus =
+L53: export type LegacyCaseState =
+L72: export type LegacyCaseEvent =
+L107: export interface TransitionContext {
+L140: export interface AuditPayload {
+L149: export type DomainEvent =
+L320: interface TransitionResult {
+L326: export class InvalidCaseTransitionError extends Error {
+L458: function buildDomainEvent(
+L542: function buildAuditFact(
+L571: export function requestTransition(
+L662: export function isValidCaseTransition(
+L669: export function validCaseTargets(currentStatus: CaseStatus): CaseStatus[] {
+L720: export function resolveLegacyNextState(
+L733: export function validLegacyEventsFromState(
+LIMIT L717: * Missing mappings are unavailable, not inferred, and program-specific
+
+FILE artifacts/jawn-iee/source/cases/determinations/programCaseConfig.ts [source, 20 lines]
+
+
+FILE artifacts/jawn-iee/source/cases/determinations/rpaNoTouch.conformal.runtime.test.ts [test, 79 lines]
+L64: test('incomplete conformal scope denies no-touch processing and requires human review', async () => {
+LIMIT L2: import { mock, test } from 'node:test';
+LIMIT L36: mock.module('../../api/db', { namedExports: { db: database } });
+LIMIT L37: mock.module('../../engine/hybrid/eligibilityEngine/facade', {
+LIMIT L42: mock.module('./hitlReview.service', {
+
+FILE artifacts/jawn-iee/source/cases/determinations/rpaNoTouch.service.ts [source, 1144 lines]
+L40: type CaseStatus,
+L47: type ConformalGateResult,
+L48: type ConformalScope,
+L53: interface RpaNoTouchThresholds {
+L73: export const RPA_JURISDICTION_THRESHOLD_FLOORS = {
+L84: function clampThreshold(
+L130: interface ThresholdResolutionResult {
+L137: async function getNoTouchThresholds(
+L290: export interface NoTouchEligibilityResult {
+L348: export interface PriorityHumanReviewBatchStats {
+L356: class RpaNoTouchService {
+L1144: export const rpaNoTouchService = new RpaNoTouchService();
+LIMIT L284: `DATABASE_UNAVAILABLE: RPA threshold DB lookup failed for jurisdictionCode=${jurisdictionCode} — manualReviewRequired. ` +
+LIMIT L413: 'CONFORMAL_SCOPE_UNAVAILABLE: case tenant, jurisdiction, program, and effective date are required',
+LIMIT L603: 'Risk prediction unavailable — manual review required; no-touch processing denied',
+LIMIT L815: : 'unavailable_z3_not_run',
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/acaMarketplaceReferral.schema.ts [source, 137 lines]
+L56: export const acaMarketplaceReferrals = pgTable(
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/callCenter.schema.ts [source, 232 lines]
+L36: export const callLogs = pgTable(
+L94: export type CallLog = typeof callLogs.$inferSelect;
+L95: export type InsertCallLog = typeof callLogs.$inferInsert;
+L101: export const insertCallLogSchema = createInsertSchema(callLogs, {
+L114: export const selectCallLogSchema = createSelectSchema(callLogs);
+L122: export const callScripts = pgTable(
+L162: export type CallScript = typeof callScripts.$inferSelect;
+L163: export type InsertCallScript = typeof callScripts.$inferInsert;
+L165: export const insertCallScriptSchema = createInsertSchema(callScripts, {
+L171: export const selectCallScriptSchema = createSelectSchema(callScripts);
+L182: export const callCenterMetricsDaily = pgTable(
+L230: export type CallCenterMetricsDaily = typeof callCenterMetricsDaily.$inferSelect;
+L231: export type InsertCallCenterMetricsDaily =
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/caseloadTwin.schema.ts [source, 246 lines]
+L40: export const twinRunStatusEnum = jawnIeeSchema.enum('twin_run_status_enum', [
+L47: export const twinRunModeEnum = jawnIeeSchema.enum('twin_run_mode_enum', [
+L69: export const caseloadTwinSnapshots = pgTable(
+L108: export const caseloadTwinRuns = pgTable(
+L183: export const caseloadTwinResults = pgTable(
+L225: export type CaseloadTwinSnapshot = typeof caseloadTwinSnapshots.$inferSelect;
+L226: export type InsertCaseloadTwinSnapshot =
+L228: export type CaseloadTwinRun = typeof caseloadTwinRuns.$inferSelect;
+L229: export type InsertCaseloadTwinRun = typeof caseloadTwinRuns.$inferInsert;
+L230: export type CaseloadTwinResult = typeof caseloadTwinResults.$inferSelect;
+L231: export type InsertCaseloadTwinResult = typeof caseloadTwinResults.$inferInsert;
+L232: export type TwinRunStatus = (typeof twinRunStatusEnum.enumValues)[number];
+L233: export type TwinRunMode = (typeof twinRunModeEnum.enumValues)[number];
+L235: export const insertCaseloadTwinRunSchema = createInsertSchema(caseloadTwinRuns);
+L236: export const selectCaseloadTwinRunSchema = createSelectSchema(caseloadTwinRuns);
+L237: export const insertCaseloadTwinResultSchema =
+L239: export const selectCaseloadTwinResultSchema =
+L241: export const insertCaseloadTwinSnapshotSchema = createInsertSchema(
+L244: export const selectCaseloadTwinSnapshotSchema = createSelectSchema(
+LIMIT L5: * Tables for infrastructure simulation runs: snapshot generation,
+LIMIT L9: * Distinct from the policy microsimulation tables (policySimulations):
+LIMIT L14: *   1. caseload_twin_snapshots  — named, isolated synthetic-household datasets
+LIMIT L18: *   2. caseload_twin_runs — one row per simulation run, linked optionally to a
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/changeReport.schema.ts [source, 96 lines]
+L25: export const changeTypeEnum = jawnIeeSchema.enum('change_type_enum', [
+L33: export const changeReportStatusEnum = jawnIeeSchema.enum('change_report_status_enum', [
+L39: export const changeReports = pgTable(
+L89: export type ChangeReport = typeof changeReports.$inferSelect;
+L90: export type InsertChangeReport = typeof changeReports.$inferInsert;
+L91: export type ChangeType = (typeof changeTypeEnum.enumValues)[number];
+L92: export type ChangeReportStatus =
+L95: export const insertChangeReportSchema = createInsertSchema(changeReports);
+L96: export const selectChangeReportSchema = createSelectSchema(changeReports);
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/claimEstablishment.schema.ts [source, 155 lines]
+L36: export const claimCategoryEnum = jawnIeeSchema.enum('claim_category_enum', [
+L52: export const claimStatusEnum = jawnIeeSchema.enum('claim_status_enum', [
+L62: export const overpaymentClaims = pgTable(
+L147: export type OverpaymentClaim = typeof overpaymentClaims.$inferSelect;
+L148: export type InsertOverpaymentClaim = typeof overpaymentClaims.$inferInsert;
+L149: export type ClaimCategory = (typeof claimCategoryEnum.enumValues)[number];
+L150: export type ClaimStatus = (typeof claimStatusEnum.enumValues)[number];
+L152: export const insertOverpaymentClaimSchema =
+L154: export const selectOverpaymentClaimSchema =
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/crossEnrollmentTrigger.schema.ts [source, 177 lines]
+L45: export const crossEnrollmentTriggers = pgTable(
+L125: export type CrossEnrollmentTrigger =
+L127: export type InsertCrossEnrollmentTrigger =
+L137: export const crossEnrollmentOutcomes = pgTable(
+L174: export type CrossEnrollmentOutcome =
+L176: export type InsertCrossEnrollmentOutcome =
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/directSubmissionQueue.schema.ts [source, 64 lines]
+L26: export const directSubmissionQueue = pgTable(
+L61: export type DirectSubmissionQueueRow =
+L63: export type InsertDirectSubmissionQueueRow =
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/eligibility.schema.ts [source, 1547 lines]
+L40: export const clientCasesTable = pgTable(
+L94: export const cases = pgTable(
+L201: export const section8DispatchOutbox = pgTable(
+L225: export const eligibilityDeterminations = pgTable(
+L288: export const caseDelegations = pgTable(
+L328: export const caseNotes = pgTable(
+L357: export const verificationRecords = pgTable(
+L389: export type ClientCase = typeof cases.$inferSelect;
+L391: export type InsertClientCase = typeof cases.$inferInsert;
+L393: export const householdsRelations = relations(households, ({ one, many }) => ({
+L403: export const casesRelations = relations(cases, ({ one, many }) => ({
+L417: export const eligibilityDeterminationsRelations = relations(
+L428: export type Case = typeof cases.$inferSelect;
+L430: export type InsertCase = typeof cases.$inferInsert;
+L432: export type EligibilityDetermination =
+L435: export type InsertEligibilityDetermination =
+L438: export type CaseDelegation = typeof caseDelegations.$inferSelect;
+L440: export type InsertCaseDelegation = typeof caseDelegations.$inferInsert;
+L442: export type VerificationRecord = typeof verificationRecords.$inferSelect;
+L444: export type InsertVerificationRecord = typeof verificationRecords.$inferInsert;
+L446: export const insertCaseSchema = createInsertSchema(cases);
+L448: export const selectCaseSchema = createSelectSchema(cases);
+L450: export const insertEligibilityDeterminationSchema = createInsertSchema(
+L454: export const selectEligibilityDeterminationSchema = createSelectSchema(
+L458: export const caseLifecycleEvents = pgTable('case_lifecycle_events', {
+L480: export type CaseLifecycleEvent = typeof caseLifecycleEvents.$inferSelect;
+L482: export type InsertCaseLifecycleEvent = typeof caseLifecycleEvents.$inferInsert;
+L501: export const caseStateTransitions = pgTable(
+L557: export type CaseStateTransition = typeof caseStateTransitions.$inferSelect;
+L559: export type InsertCaseStateTransition =
+L562: export const caseStateTransitionsRelations = relations(
+L572: export const churnTracking = pgTable('churn_tracking', {
+L596: export type ChurnTracking = typeof churnTracking.$inferSelect;
+L598: export type InsertChurnTracking = typeof churnTracking.$inferInsert;
+L600: export const abawdExemptionVerifications = pgTable(
+LIMIT L734: // Tax is not evaluated by IEE scenario simulation. Keep these nullable so
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/fairHearing.schema.ts [source, 576 lines]
+L37: export const fairHearingRequestStatusEnum = jawnIeeSchema.enum(
+L42: export const hearingOutcomeEnum = jawnIeeSchema.enum('hearing_outcome', [
+L61: export const adverseActionNotices = pgTable(
+L93: export const fairHearingRequests = pgTable(
+L158: export const hearingDockets = pgTable(
+L202: export const hearingDecisions = pgTable(
+L246: export const hearingContinuances = pgTable(
+L276: export const hearingInterpreterRequests = pgTable(
+L308: export const hearingComplianceDeadlines = pgTable(
+L355: export const hearingAuthorizedRepresentatives = pgTable(
+L402: export type AdverseActionNoticeRecord =
+L404: export type InsertAdverseActionNoticeRecord =
+L406: export type FairHearingRequest = typeof fairHearingRequests.$inferSelect;
+L407: export type InsertFairHearingRequest = typeof fairHearingRequests.$inferInsert;
+L408: export type HearingDocket = typeof hearingDockets.$inferSelect;
+L409: export type InsertHearingDocket = typeof hearingDockets.$inferInsert;
+L410: export type HearingDecision = typeof hearingDecisions.$inferSelect;
+L411: export type InsertHearingDecision = typeof hearingDecisions.$inferInsert;
+L412: export type HearingContinuance = typeof hearingContinuances.$inferSelect;
+L413: export type InsertHearingContinuance = typeof hearingContinuances.$inferInsert;
+L414: export type HearingInterpreterRequest =
+L416: export type InsertHearingInterpreterRequest =
+L418: export type HearingComplianceDeadline =
+L420: export type InsertHearingComplianceDeadline =
+L422: export type HearingAuthorizedRepresentative =
+L424: export type InsertHearingAuthorizedRepresentative =
+L431: export const referralConsentStatusEnum = jawnIeeSchema.enum('referral_consent_status', [
+L448: export const hearingReferralConsents = pgTable(
+L474: export const partnerAcceptanceStatusEnum = jawnIeeSchema.enum('partner_acceptance_status', [
+L489: export const hearingPartnerOutcomes = pgTable(
+L522: export const calibrationDispositionEnum = jawnIeeSchema.enum('calibration_disposition', [
+L541: export const ruleCalibrationFlags = pgTable(
+L567: export type HearingReferralConsent =
+L569: export type InsertHearingReferralConsent =
+L571: export type HearingPartnerOutcome = typeof hearingPartnerOutcomes.$inferSelect;
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/hearingRoleConfig.schema.ts [source, 175 lines]
+L55: export const hearingProgramConfig = pgTable(
+L123: export const hearingOfficerProgramGrants = pgTable(
+L163: export type HearingProgramConfig = typeof hearingProgramConfig.$inferSelect;
+L164: export type InsertHearingProgramConfig =
+L166: export type HearingOfficerProgramGrant =
+L168: export type InsertHearingOfficerProgramGrant =
+L175: export type HearingCapabilityAction = 'schedule' | 'mark_held' | 'decide';
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/household.schema.ts [source, 272 lines]
+L17: export const households = pgTable(
+L49: export const householdMembers = pgTable(
+L143: export const householdProfiles = pgTable(
+L255: export const householdMembersRelations = relations(
+L265: export type Household = typeof households.$inferSelect;
+L266: export type InsertHousehold = typeof households.$inferInsert;
+L268: export type HouseholdMember = typeof householdMembers.$inferSelect;
+L269: export type InsertHouseholdMember = typeof householdMembers.$inferInsert;
+L271: export type HouseholdProfile = typeof householdProfiles.$inferSelect;
+L272: export type InsertHouseholdProfile = typeof householdProfiles.$inferInsert;
+LIMIT L70: // NOT NULL: empty-string sentinel ('') used when DOB is unavailable at intake.
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/medicaidWorkHours.schema.ts [source, 164 lines]
+L34: export const medicaidWorkHoursComplianceStatusEnum = jawnIeeSchema.enum(
+L45: export const medicaidExemptionCategoryEnum = jawnIeeSchema.enum(
+L64: export const medicaidWorkHoursTracking = pgTable(
+L146: export const insertMedicaidWorkHoursTrackingSchema = createInsertSchema(
+L157: export const selectMedicaidWorkHoursTrackingSchema = createSelectSchema(
+L161: export type MedicaidWorkHoursTracking =
+L163: export type InsertMedicaidWorkHoursTracking =
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/parameterBinding.schema.ts [source, 38 lines]
+L1: export interface ProgramParameterBinding {
+L34: export interface ParameterBindingSnapshot {
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/proactiveProfiling.schema.ts [source, 79 lines]
+L31: export const profilingOpportunities = pgTable(
+L70: export type ProfilingOpportunity = typeof profilingOpportunities.$inferSelect;
+L71: export type InsertProfilingOpportunity =
+L74: export const insertProfilingOpportunitySchema = createInsertSchema(
+L77: export const selectProfilingOpportunitySchema = createSelectSchema(
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/referralPartners.schema.ts [source, 95 lines]
+L46: export const referralPartners = pgTable(
+L94: export type ReferralPartner = typeof referralPartners.$inferSelect;
+L95: export type InsertReferralPartner = typeof referralPartners.$inferInsert;
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/smsOutreach.schema.ts [source, 64 lines]
+L14: export const smsOutreachMessageTypeEnum = jawnIeeSchema.enum('sms_outreach_message_type', [
+L32: export const smsOutreachLog = pgTable(
+L63: export type SmsOutreachLog = typeof smsOutreachLog.$inferSelect;
+L64: export type InsertSmsOutreachLog = typeof smsOutreachLog.$inferInsert;
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/workflowPatterns.schema.ts [source, 267 lines]
+L24: export const flowTypeEnum = jawnIeeSchema.enum('flow_type', [
+L34: export const dataSourceEnum = jawnIeeSchema.enum('data_source', [
+L43: export const wizardFlowConfigs = pgTable(
+L90: export const eligibilityClassificationResultSchema = z.object({
+L107: export const jurisdictionRoutingConfig = pgTable(
+L151: export const programCatalog = pgTable(
+L179: export const insertWizardFlowConfigSchema =
+L181: export const selectWizardFlowConfigSchema =
+L183: export type WizardFlowConfig = typeof wizardFlowConfigs.$inferSelect;
+L184: export type InsertWizardFlowConfig = typeof wizardFlowConfigs.$inferInsert;
+L186: export const insertJurisdictionRoutingConfigSchema = createInsertSchema(
+L189: export const selectJurisdictionRoutingConfigSchema = createSelectSchema(
+L192: export type JurisdictionRoutingConfig =
+L194: export type InsertJurisdictionRoutingConfig =
+L197: export const insertProgramCatalogSchema = createInsertSchema(programCatalog);
+L198: export const selectProgramCatalogSchema = createSelectSchema(programCatalog);
+L199: export type ProgramCatalogEntry = typeof programCatalog.$inferSelect;
+L200: export type InsertProgramCatalogEntry = typeof programCatalog.$inferInsert;
+L202: export const wizardFlowConfigJsonSchema = z.object({
+
+FILE artifacts/jawn-iee/source/cases/determinations/schema/workforceIntelligence.schema.ts [source, 76 lines]
+L27: export const eligibilityWorkerActivity = pgTable(
+L46: export const supervisorEquitySnapshots = pgTable(
+L69: export type EligibilityWorkerActivity =
+L71: export type InsertEligibilityWorkerActivity =
+L73: export type SupervisorEquitySnapshot =
+L75: export type InsertSupervisorEquitySnapshot =
+
+FILE artifacts/jawn-iee/source/cases/determinations/svesSOLQIClearance.service.ts [source, 833 lines]
+L32: export interface SVESQueryRequest {
+L41: export interface SOLQIQueryRequest {
+L50: export interface SVESResponse {
+L72: export interface SOLQIResponse {
+L91: export interface ClearanceResult {
+L99: interface CircuitBreakerState {
+L105: class SVESSOLQIClearanceService {
+L833: export const svesSOLQIClearanceService = new SVESSOLQIClearanceService();
+LIMIT L353: 'SSA SVES live query failed — results are synthetic and must not be used as determinate eligibility evidence';
+LIMIT L360: 'SSA SVES production integration not established — results are synthetic and must not be used as determinate eligibility evidence';
+LIMIT L363: 'SSA SVES credentials not configured — results are synthetic and must not be used as determinate eligibility evidence';
+LIMIT L367: 'SSA SVES circuit breaker open — results are synthetic and must not be used as determinate eligibility evidence';
+
+FILE artifacts/jawn-iee/source/cases/determinations/workRequirement.service.ts [source, 1369 lines]
+L30: type AbawdWaiverUsabilityCandidate,
+L55: interface DbQueryResult<T = Record<string, unknown>> {
+L59: interface WorkRequirementConfigRow {
+L75: interface WorkTrackingRow {
+L92: interface ExemptionRow {
+L104: interface WorkStatsRow {
+L113: interface ExemptionCountRow {
+L118: interface IdRow {
+L122: interface AbawdWaiverRow extends AbawdWaiverUsabilityCandidate {
+L131: interface WorkRequirementConfig {
+L147: interface _ExemptionVerification {
+L180: class WorkRequirementService {
+L1129: description: 'Physically or mentally unfit for employment',
+L1134: description: 'Responsible for dependent child under 14',
+L1145: description: 'Currently pregnant',
+L1150: description: 'Caretaker of incapacitated household member',
+L1155: description: 'Working 80 or more hours per month',
+L1160: description: 'Enrolled in education or training program',
+L1165: description: 'Receiving unemployment compensation',
+L1170: description: 'Participating in drug/alcohol treatment program',
+L1177: export const workRequirementService = new WorkRequirementService();
+L1183: export const ABAWD_MAX_AGE = 64;
+L1198: export const MEDICAID_WORK_REQ_AGE_MIN = 19;
+L1201: export const MEDICAID_WORK_REQ_AGE_MAX = 64;
+L1204: export const MEDICAID_WORK_REQ_MONTHLY_HOURS = 80;
+L1206: export interface MedicaidWorkHoursInput {
+L1228: export function calculateMedicaidWorkHoursStatus(
+L1319: function buildStatusMessage(
+L1344: function exemptionLabel(cat: MedicaidExemptionCategory): string {
+
+FILE artifacts/jawn-iee/source/cases/hearings/aidPaidPending.service.ts [source, 412 lines]
+L54: async function lookupHearingConfig(
+L79: export class NoticeNotFoundError extends Error {
+L90: export class DuplicateAppealError extends Error {
+L98: export class AppealWindowExpiredError extends Error {
+L110: export interface AppealRequest {
+L130: export interface AidPaidPendingResult {
+L160: async function resolvePriorBenefitCents(caseId: number): Promise<number> {
+L197: async function applyFsmCaseTransition(
+L253: export async function evaluateAidPaidPending(
+
+FILE artifacts/jawn-iee/source/cases/hearings/fairHearingBase.service.ts [source, 172 lines]
+L27: export const FEDERAL_APPEAL_WINDOW_DAYS = 90;
+L30: export const FEDERAL_AID_PAID_PENDING_DAYS = 10;
+L33: export const FEDERAL_NOTICE_PERIOD_DAYS = 15;
+L53: export function computeUtcDayDiff(earlier: Date, later: Date): number {
+
+FILE artifacts/jawn-iee/source/cases/hearings/fairHearingIntake.service.ts [source, 152 lines]
+L16: export interface AppealSubmissionInput {
+L25: export interface AppealSubmissionResult {
+L34: export class FairHearingConfigurationError extends Error {
+L42: export class InvalidAppealError extends Error {
+L71: export class FairHearingIntakeService extends FairHearingBaseService {
+L75: export const fairHearingIntakeService = new FairHearingIntakeService();
+L87: export async function submitAppeal(
+LIMIT L37: super(`Fair hearing content is not configured for program ${programCode}.`);
+
+FILE artifacts/jawn-iee/source/cases/hearings/hearingComplianceDeadline.service.ts [source, 233 lines]
+L21: export class DeadlineNotFoundError extends Error {
+L28: export class DeadlineAlreadyCompletedError extends Error {
+L35: export interface CreateComplianceDeadlineInput {
+L43: export interface ComplianceDeadlineResult {
+L66: export async function createComplianceDeadline(
+L127: export async function markDeadlineComplete(
+L200: export async function getOpenComplianceDeadlines(tenantId?: string) {
+
+FILE artifacts/jawn-iee/source/cases/hearings/hearingContinuance.service.ts [source, 357 lines]
+L25: export class ContinuanceLimitReachedError extends Error {
+L36: export class SeparationOfDutiesError extends Error {
+L47: export class DocketNotFoundError extends Error {
+L55: export interface RequestContinuanceInput {
+L63: export interface GrantContinuanceInput {
+L69: export interface DenyContinuanceInput {
+L75: export interface ContinuanceResult {
+L88: async function resolveMaxContinuances(docketId: number): Promise<number> {
+L126: export async function requestContinuance(
+L184: export class ContinuanceAlreadyResolvedError extends Error {
+L194: export async function grantContinuance(
+L278: export async function denyContinuance(
+L329: export async function getContinuanceHistory(docketId: number) {
+L340: export async function getRemainingContinuances(
+
+FILE artifacts/jawn-iee/source/cases/hearings/hearingInterpreter.service.ts [source, 139 lines]
+L22: export class InterpreterAlreadyRequestedError extends Error {
+L30: export interface RequestInterpreterInput {
+L37: export interface InterpreterRequestResult {
+L50: export async function requestInterpreter(
+
+FILE artifacts/jawn-iee/source/cases/hearings/phlFairHearing.service.ts [source, 387 lines]
+L71: export class PhlProgramError extends Error {
+L79: export class PhlAppealWindowExpiredError extends Error {
+L92: export interface PhlEligibilityDeterminationInput {
+L105: export interface PhlFairHearingAppealInput {
+L114: export interface PhlDueProcessTrace {
+L125: export interface PhlEligibilityDeterminationResult {
+L131: export interface PhlFairHearingAppealResult {
+L139: function assertPhlProgram(
+L150: function buildDueProcessTrace(
+L181: export async function recordPhlEligibilityDetermination(
+L257: export async function submitPhlFairHearingAppeal(
+L366: export class PhlFairHearingService extends FairHearingBaseService {
+L387: export const phlFairHearingService = new PhlFairHearingService();
+
+FILE artifacts/jawn-iee/source/cases/households/household.service.ts [source, 110 lines]
+L13: export type HouseholdMemberInsert = typeof householdMembers.$inferInsert;
+L14: export type Household = typeof households.$inferSelect;
+L15: export type HouseholdMember = typeof householdMembers.$inferSelect;
+L17: function requireTenantRlsDb() {
+L25: class HouseholdService {
+L110: export const householdService = new HouseholdService();
+
+FILE artifacts/jawn-iee/source/cases/households/householdScenario.service.ts [source, 122 lines]
+L15: class HouseholdScenarioService {
+L122: export const digitalTwinScenarioService = new HouseholdScenarioService();
+
+FILE artifacts/jawn-iee/source/cases/households/mpiCaseLinking.service.ts [source, 615 lines]
+L17: function jaroWinkler(s1: string, s2: string): number {
+L56: interface MpiMatchResult {
+L66: interface PersonIdentifiers {
+L75: export interface MpiCandidate {
+L87: export interface DeduplicationResult {
+L94: class MpiCaseLinkingService {
+L615: export const mpiCaseLinkingService = new MpiCaseLinkingService();
+
+FILE artifacts/jawn-iee/source/cases/households/nonTaxBenefitSimulation.service.ts [source, 194 lines]
+L15: type FiscalYearConfig,
+L19: export type NonTaxSimulationResult = {
+L44: type Inputs = {
+L60: export async function simulateNonTaxBenefits(
+LIMIT L2: * Non-tax benefit what-if simulation.
+LIMIT L19: export type NonTaxSimulationResult = {
+LIMIT L62: ): Promise<NonTaxSimulationResult> {
+
+FILE artifacts/jawn-iee/source/cases/intake/intakeCopilot.service.ts [source, 1807 lines]
+L6: type HybridEligibilityPayload,
+L27: type IntakeSession = {
+L44: type IntakeMessage = {
+L58: type ApplicationForm = {
+L76: interface ExtractedData {
+L83: interface HybridValidationContext {
+L91: interface BenefitSuggestions {
+L98: interface DialogueResponse {
+L108: export class IntakeCopilotService {
+L1255: title: 'Complete identity verification',
+L1266: title: 'Collect income documentation',
+L1277: title: 'Schedule eligibility interview',
+L1807: export const intakeCopilotService = new IntakeCopilotService();
+LIMIT L1047: throw new Error('AI note generation unavailable. Please try again.');
+LIMIT L1088: '\n\n---\nSource: keyword-fallback (policy checklist — AI unavailable)';
+LIMIT L1362: ? 'AI unavailable — showing standard policy checklist'
+LIMIT L1383: verificationStatus: 'verified' | 'pending' | 'unavailable';
+
+FILE artifacts/jawn-iee/source/cases/renewals/certificationDocket.service.ts [source, 869 lines]
+L75: type NoticeContent,
+L84: export interface ExpiringCase {
+L95: export interface BatchResult {
+L102: export interface WaveResult {
+L109: export interface LapseDetectionResult {
+L115: export interface LapsedCase {
+L126: export interface LapsedAlert {
+L140: export interface LapseRateMetrics {
+L156: export async function getExpiringCases(
+L202: export async function getExpiringCasesByWindow(
+L293: export function buildNoePayload(
+L349: export async function runRecertificationBatch(
+L466: export async function runReminderWave(
+L559: export async function runLapseDetection(
+L697: export async function getLapsedCases(): Promise<LapsedCase[]> {
+L728: export async function getLapsedAlerts(): Promise<LapsedAlert[]> {
+L772: export async function resolveLapseAlert(
+L834: export async function getLapseRateMetrics(): Promise<LapseRateMetrics> {
+
+FILE artifacts/jawn-iee/source/cases/renewals/certificationExpiryReminder.service.ts [source, 285 lines]
+L61: type ActiveRenewalStatus = (typeof ACTIVE_RENEWAL_STATUSES)[number];
+L62: type CaseProgram = typeof cases.$inferSelect.program;
+L64: export interface CertificationExpirySweepResult {
+L72: export interface ReminderSweepSummary {
+L83: export async function runCertificationExpiryReminderSweep(): Promise<ReminderSweepSummary> {
+L89: label: '60d' | '14d';
+L120: async function runWindow(
+L121: label: '60d' | '14d',
+L261: async function checkActiveRenewalExists(
+
+FILE artifacts/jawn-iee/source/cases/renewals/exParteRenewal.service.ts [source, 2094 lines]
+L43: type IevsIncomeInputs,
+L52: type ConnectionMode,
+L64: type IevsCrossMatchResult,
+L74: export interface ExParteRenewalConfig {
+L102: export interface ExParteDecision {
+L114: export interface ExParteRenewalResult {
+L141: export interface RenewalCase {
+L158: class ExParteRenewalService {
+L520: title: 'IEVS Income Discrepancy — Manual Review Required',
+L2066: title: 'NOMI Delivery Not Confirmed — Denial Blocked',
+L2094: export const exParteRenewalService = new ExParteRenewalService();
+LIMIT L472: // Fail-closed: any required source not live → pending_review (42 CFR § 435.916).
+LIMIT L661: // Load due process rights from database (fail closed if not found)
+LIMIT L733: // Try to load due process rights for error response (fall back to empty if DB unavailable)
+LIMIT L1379: // ── Step 3: Stub path — adapter not configured or credentials absent ──
+
+FILE artifacts/jawn-iee/source/cases/renewals/medicaidExParteIndividualSweep.service.ts [source, 481 lines]
+L50: export interface HouseholdMemberInput {
+L67: export interface HouseholdSweepInput {
+L85: export type IndividualSweepOutcome =
+L88: export interface IndividualMemberResult {
+L109: export interface HouseholdSweepResult {
+L131: class MedicaidExParteIndividualSweepService {
+L287: export const medicaidExParteIndividualSweepService =
+L292: export interface IndividualExParteSweepResult {
+L316: function resolveIncomeFrequency(
+L352: export async function runMedicaidIndividualExParteSweep(
+LIMIT L78: * Used by the public demo endpoint so synthetic data NEVER triggers live FDSH
+LIMIT L173: // Synthetic requests must not trigger real federal data hub calls.
+
+FILE artifacts/jawn-iee/source/cases/renewals/smsRenewalOutreach.service.test.ts [test, 153 lines]
+L27: function sqlText(query: unknown): string {
+L94: test('Spanish renewal text links the renewal page and opt-out to APP_URL', async () => {
+L116: test('renewal texts are refused and logged as skipped_no_app_url when APP_URL is unset', async () => {
+L129: test('an opted-out household gets no text and an opted_out log row', async () => {
+L142: test('a Twilio send failure is logged as an error and counted', async () => {
+LIMIT L2: import { afterEach, beforeEach, mock, test } from 'node:test';
+LIMIT L49: mock.module('../../api/db', {
+LIMIT L74: mock.module('../../communications/channels/twilioConfig.service', {
+LIMIT L83: if (twilioFails) throw new Error('Twilio unavailable');
+
+FILE artifacts/jawn-iee/source/cases/renewals/smsRenewalOutreach.service.ts [source, 1045 lines]
+L152: type MessageType = '30_DAY' | '14_DAY' | '7_DAY';
+L169: function getSmsOptOutSecret(): string {
+L180: export interface SmsOutreachConfig {
+L201: export async function getSmsOutreachConfig(
+L273: export const PORTAL_RENEWAL_PATH = '/portal/recertification';
+L276: function getPortalRenewalUrl(): string {
+L298: export function buildMessage(
+L403: export async function fetchAciChurnType(
+L456: export function generateOptOutToken(householdId: number): string {
+L467: export function verifyOptOutToken(token: string): number | null {
+L489: export interface OutreachRunResult {
+L498: interface HighRiskCase {
+L520: async function queryHighRiskCasesPage(
+L574: async function queryAllHighRiskCasesInWindow(
+L599: async function resolvePhoneForUser(
+L615: async function alreadySentForCase(
+L637: type SendOutcome =
+L645: interface OutreachLogKey {
+L654: async function writeOutreachLog(
+L671: function applicantLinks(
+L690: function twilioSender(
+L713: async function deliverText(
+L748: async function sendAndLog(opts: {
+L828: async function processWindow(
+L916: export async function updateRenewalOutcomes(): Promise<number> {
+L944: export async function recordOptOut(householdId: number): Promise<boolean> {
+L959: export async function recordOptIn(householdId: number): Promise<boolean> {
+L977: export async function lookupHouseholdByPhone(
+L998: export async function runSmsRenewalOutreach(
+LIMIT L20: *     when it is not configured.
+LIMIT L113: * The URL placeholder {{url}} is substituted at call time.
+LIMIT L173: 'SMS_OPT_OUT_TOKEN_SECRET is not configured. ' +
+LIMIT L698: log.warn('[smsRenewalOutreach] Twilio not configured — skipping send', {
+
+FILE artifacts/jawn-iee/source/cases/workflow/caseworkWorkflow.service.ts [source, 748 lines]
+L27: type EligibilityDetermination,
+L31: type HitlReviewItem,
+L39: type CaseStatus,
+L40: type DomainEvent,
+L53: export interface ActorContext {
+L59: export interface SubmitCaseResult {
+L63: export interface EscalateCaseResult {
+L68: export interface DetermineEligibilityResult {
+L80: export interface RulesUnconfiguredResult {
+L88: export interface CompleteHITLReviewResult {
+L95: export interface CloseCaseResult {
+L99: export interface FileAppealResult {
+L107: function dispatchStatusChangeEvent(event: DomainEvent): void {
+L120: class CaseworkWorkflowService {
+L481: title: 'Denial Blocked — NOMI Not Delivered',
+L748: export const caseworkWorkflowService = new CaseworkWorkflowService();

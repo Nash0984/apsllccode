@@ -1,0 +1,141 @@
+FILE artifacts/mockup-sandbox/.replit-artifact/artifact.toml [config, 22 lines]
+L1: kind = "design"
+L2: previewPath = "/__mockup/"
+L3: title = "Mockup Sandbox"
+L4: version = "1.0.0"
+L5: id = "artifacts/mockup-sandbox"
+L6: router = "path"
+L7: 
+L8: [[integratedSkills]]
+L9: name = "mockup-sandbox"
+L10: version = "1.0.0"
+L11: 
+L12: [[services]]
+L13: name = "Component Preview Server"
+L14: paths = [ "/__mockup/" ]
+L15: localPort = 23636
+L16: 
+L17: [services.development]
+L18: run = "MOCKUP_SANDBOX_PORT=23636 BASE_PATH=/__mockup/ npm run dev"
+L19: 
+L20: [services.env]
+L21: MOCKUP_SANDBOX_PORT = "23636"
+L22: BASE_PATH = "/__mockup/"
+
+FILE artifacts/mockup-sandbox/components.json [config, ? lines]
+
+
+FILE artifacts/mockup-sandbox/index.html [source, 51 lines]
+LIMIT L11: <meta property="og:title" content="Mockup Canvas" />
+LIMIT L15: <meta name="twitter:title" content="Mockup Canvas" />
+LIMIT L18: <title>Mockup Canvas</title>
+
+FILE artifacts/mockup-sandbox/package-lock.json [config, ? lines]
+
+
+FILE artifacts/mockup-sandbox/package.json [config, 76 lines]
+{"name": "mockup-sandbox", "scripts": {"predev": "ss -tlnp 2>/dev/null | grep \":${MOCKUP_SANDBOX_PORT:-23636}\" | grep -oP 'pid=\\K[0-9]+' | xargs -r kill -9 2>/dev/null || true; sleep 1", "dev": "vite --config vite.config.ts --host 0.0.0.0", "build": "vite build --config vite.config.ts", "serve": "vite preview --config vite.config.ts --host 0.0.0.0", "typecheck": "tsc -p tsconfig.json --noEmit"}, "dependencies": {"html-to-image": "^1.11.13", "html2canvas": "^1.4.1", "jspdf": "^4.2.1"}}
+
+FILE artifacts/mockup-sandbox/public/ads/ad-caseworker.html [source, 217 lines]
+
+
+FILE artifacts/mockup-sandbox/public/ads/ad-integrator.html [source, 137 lines]
+
+
+FILE artifacts/mockup-sandbox/public/ads/ad-legislative.html [source, 207 lines]
+
+
+FILE artifacts/mockup-sandbox/public/ads/ad-state-cio.html [source, 88 lines]
+
+
+FILE artifacts/mockup-sandbox/public/ads/jawn-equity-linkedin.html [source, 137 lines]
+
+
+FILE artifacts/mockup-sandbox/public/ads/jawn-snap-linkedin.html [source, 217 lines]
+
+
+FILE artifacts/mockup-sandbox/public/ads/jawn-speed-linkedin.html [source, 207 lines]
+
+
+FILE artifacts/mockup-sandbox/public/ads/jawn-z3-linkedin.html [source, 88 lines]
+
+
+FILE artifacts/mockup-sandbox/public/big-ideas-quadrant.html [source, 103 lines]
+
+
+FILE artifacts/mockup-sandbox/public/captions/admin.vtt [asset-or-data, ? lines]
+
+
+FILE artifacts/mockup-sandbox/public/captions/applicant.vtt [asset-or-data, ? lines]
+
+
+FILE artifacts/mockup-sandbox/public/captions/frontline.vtt [asset-or-data, ? lines]
+
+
+FILE artifacts/mockup-sandbox/public/captions/specialist.vtt [asset-or-data, ? lines]
+
+
+FILE artifacts/mockup-sandbox/public/captions/supervisor.vtt [asset-or-data, ? lines]
+
+
+FILE artifacts/mockup-sandbox/public/favicon.svg [asset-or-data, ? lines]
+
+
+FILE artifacts/mockup-sandbox/public/graham-timeline.html [source, 127 lines]
+
+
+FILE artifacts/mockup-sandbox/public/one-pagers/jawn-commissioner-brief.html [source, 231 lines]
+
+
+FILE artifacts/mockup-sandbox/public/one-pagers/jawn-state-cio-brief.html [source, 236 lines]
+
+
+FILE artifacts/mockup-sandbox/public/one-pagers/one-pager-policy.html [source, 231 lines]
+
+
+FILE artifacts/mockup-sandbox/public/one-pagers/one-pager-technical.html [source, 236 lines]
+
+
+FILE artifacts/mockup-sandbox/src/App.tsx [source, 89 lines]
+L7: function getPreviewTarget(): {
+L23: function PreviewPage() {
+L52: function LandingPage() {
+L85: export default function App() {
+LIMIT L4: './components/mockups/**/*.tsx',
+LIMIT L17: const key = `./components/mockups/${folder}/${name}.tsx`;
+LIMIT L57: <h1 className="text-xl font-semibold mb-1">Mockup Practice Area</h1>
+LIMIT L60: ? 'No components yet — add files to src/components/mockups/ to get started.'
+
+FILE artifacts/mockup-sandbox/src/components/mockups/brand-guidelines/BrandGuidelines.tsx [source, 1 lines]
+
+
+FILE artifacts/mockup-sandbox/src/components/mockups/brand-in-action/BrandInAction.tsx [source, 1 lines]
+
+
+FILE artifacts/mockup-sandbox/src/index.css [source, 231 lines]
+
+
+FILE artifacts/mockup-sandbox/src/lib/utils.ts [source, 6 lines]
+L4: export function cn(...inputs: ClassValue[]) {
+
+FILE artifacts/mockup-sandbox/src/main.tsx [source, 10 lines]
+
+
+FILE artifacts/mockup-sandbox/src/stubs/RoleGuard.ts [source, 29 lines]
+L3: export function useRoleCheck() {
+L10: export function RoleGuard({ children }: { children: React.ReactNode }) {
+L14: export function getRoleDescription(_role: string): string {
+L17: export function getRoleDisplayName(_role: string): string {
+L20: export const DEV_BYPASS_RBAC = true;
+L21: export function RequireAAL({ children }: { children: React.ReactNode }) {
+L25: export const ROLE_HIERARCHY = {};
+L26: export const STAFF_ROLES: UserRole[] = [];
+L27: export function isStaffRole(_role: string): boolean {
+
+FILE artifacts/mockup-sandbox/tsconfig.json [config, ? lines]
+
+
+FILE artifacts/mockup-sandbox/vite.config.ts [source, 123 lines]
+LIMIT L6: const port = parseInt(process.env.MOCKUP_SANDBOX_PORT ?? '3001', 10);
+LIMIT L11: console.warn('[mockup-sandbox] BASE_PATH not set — falling back to /__mockup/');
+LIMIT L12: return '/__mockup/';

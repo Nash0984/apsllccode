@@ -4,7 +4,6 @@
 - [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.
 - [Source access routes](integration-access.md) — check native Replit discovery before Admin API; distinguish missing callbacks from authentication failures and verify current Git access.
 - [Website voice decisions](website-voice.md) — portfolio uses Graham's first person; APS uses company voice, with shared themes expressed in distinct copy.
-- [Frontend quality bar](frontend-quality-bar.md) — all previously named baselines remain required; commercially viable quality is an additional acceptance requirement.
 - [Assets under artifact base paths](artifact-base-path-assets.md) — bundle fonts and icons through Vite in path-mounted previews; root-relative URLs can return HTML instead.
 - [Shared website claim register](shared-website-claims.md) — reuse factual claims across portfolio and APS, separately from the software register.
 - [Demo fidelity](aps-demo-fidelity.md) — build useful public demos from verified end-to-end system behavior, not artificially narrow widgets; preserve each system's scope and readiness limits.
@@ -12,12 +11,11 @@
 - [Engineering review lessons](engineering-review-lessons.md) — accepted lint peer dependencies do not prove rule compatibility; verify rejection of deliberately unsafe code.
 - [Owner-reviewed licenses](license-review-policy.md) — honor explicit owner review for exact package versions; do not extend approvals to new versions or packages.
 - [Merge and release readiness](merge-release-readiness.md) — apply the shipping review before commits, merges, pull requests or publication; report a clear go/no-go.
-- [Platform portability](platform-portability.md) — do not introduce Replit-specific application, test or CI dependencies; use portable interfaces.
 - [Persistence testing](contact-budget-testing.md) — simulator adapters can silently discard persistence settings; prove remaining allowance survives full runtime disposal.
 - [Node runtime version policy](node-runtime-version-policy.md) — target the current suitable LTS major; keep the owner-approved Replit runtime deferral explicit.
 - [Contact alert privacy](contact-alert-privacy.md) — use aggregate outcomes, not raw platform logs, and an alert path independent of contact email.
 - [Contact verification limits](contact-verification-boundaries.md) — managed challenges reduce abuse; provider token reuse detection is not a globally atomic replay barrier.
 - [Print pagination validation](print-pagination-validation.md) — verify actual A4 and Letter PDF pages; screen geometry and keep-together CSS alone do not prove pagination.
-- [Current-source review](source-review-freshness.md) — use today's code captures; older code snapshots need approval, not historical non-code context; today is America/New_York.
+- [JAWN rule-body inventory](rule-body-inventory.md) — the user expects 5,000–10,000 rule bodies to find; record this as scope, not as a verified count.
+- [Current-source review](source-review-freshness.md) — the user forbids using pinned GitHub snapshots as the review baseline; inspect current branches and label earlier findings historical.
 - [Evidence-generation boundaries](evidence-generation.md) — preserve accepted gap decisions and resume points; verify source identity and reuse retained findings without recovery searches.
-- [Canvas reference labels](canvas-reference-labels.md) — managed artifact titles reset; use persistent adjacent labels and preserve theme references for reusable deprecated designs.

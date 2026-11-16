@@ -1,0 +1,11 @@
+FILE scripts/ci/post-merge.sh [source, 68 lines]
+
+
+FILE scripts/ci/run-migrations.ts [source, 184 lines]
+L62: async function ensureDrizzleSchema(pool: InstanceType<typeof Pool>): Promise<void> {
+L73: async function recordInDrizzle(pool: InstanceType<typeof Pool>, sqlPath: string): Promise<void> {
+L88: async function main(): Promise<void> {
+
+FILE scripts/postinstall-drizzle-shims.cjs [source, 412 lines]
+L41: function abort(msg) {
+L45: function run() {

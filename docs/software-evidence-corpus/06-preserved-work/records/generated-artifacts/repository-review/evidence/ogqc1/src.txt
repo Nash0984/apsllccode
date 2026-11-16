@@ -1,0 +1,273 @@
+FILE src/config/federalBenefitTables.ts [source, 55 lines]
+L44: export function getSnapStandardDeduction(householdSize: number): number {
+L50: export function getSnapMaxAllotment(householdSize: number): number {
+
+FILE src/config/riskProfiles.ts [source, 101 lines]
+L11: export interface JurisdictionProfile {
+L22: export const JURISDICTION_RULES: Record<string, JurisdictionProfile> = {
+L95: export function getJurisdictionProfile(jurisdiction: string): JurisdictionProfile {
+L99: export function getSupportedJurisdictions(): string[] {
+
+FILE src/crossProgramQC.schema.ts [source, 192 lines]
+L37: export const permSampleCases = pgTable("perm_sample_cases", {
+L67: export const meqcReviews = pgTable("meqc_reviews", {
+L96: export const tanfTdpSubmissions = pgTable("tanf_tdp_submissions", {
+L129: export const liheapLpiwgMetrics = pgTable("liheap_lpiwg_metrics", {
+L160: export const qcFrameworkConfig = pgTable("qc_framework_config", {
+L177: export type PermSampleCase = typeof permSampleCases.$inferSelect;
+L178: export type InsertPermSampleCase = typeof permSampleCases.$inferInsert;
+L179: export type MeqcReview = typeof meqcReviews.$inferSelect;
+L180: export type InsertMeqcReview = typeof meqcReviews.$inferInsert;
+L181: export type TanfTdpSubmission = typeof tanfTdpSubmissions.$inferSelect;
+L182: export type InsertTanfTdpSubmission = typeof tanfTdpSubmissions.$inferInsert;
+L183: export type LiheapLpiwgMetric = typeof liheapLpiwgMetrics.$inferSelect;
+L184: export type InsertLiheapLpiwgMetric = typeof liheapLpiwgMetrics.$inferInsert;
+L185: export type QcFrameworkConfig = typeof qcFrameworkConfig.$inferSelect;
+L186: export type InsertQcFrameworkConfig = typeof qcFrameworkConfig.$inferInsert;
+L188: export const insertPermSampleCaseSchema = createInsertSchema(permSampleCases);
+L189: export const insertMeqcReviewSchema = createInsertSchema(meqcReviews);
+L190: export const insertTanfTdpSubmissionSchema = createInsertSchema(tanfTdpSubmissions);
+L191: export const insertLiheapLpiwgMetricSchema = createInsertSchema(liheapLpiwgMetrics);
+L192: export const insertQcFrameworkConfigSchema = createInsertSchema(qcFrameworkConfig);
+
+FILE src/engine/fns310PolicyRules.service.ts [source, 322 lines]
+L29: export type FNS310ErrorCode =
+L56: export interface FNS310RiskFlag {
+L105: export function detectFNS310RiskFlags(caseData: CaseRiskData): FNS310RiskFlag[] {
+L142: description: 'Shelter documents present but shelter cost is zero or missing. Verify rent/mortgage/utility deductions.',
+L181: description: 'Household includes non-citizen members. Verify immigration status and SNAP-eligible alien classification.',
+L192: description: 'Work registration requirement not met. Verify E&T enrollment or exemption status.',
+L203: description: 'SSN verification incomplete. Confirm SSN for all household members or document good cause exception.',
+L214: description: 'Residency not verified. Confirm household resides in the state and has intent to remain.',
+L238: description: 'Household includes student member(s). Verify student eligibility exemption (work 20+ hrs, work-study, etc.).',
+L266: export function calculateComprehensiveRisk(
+L307: export function getFNS310Summary(flags: FNS310RiskFlag[]): {
+
+FILE src/engine/glassBoxEnforcer.service.ts [source, 168 lines]
+L12: export const Z3ProofSchema = z.object({
+L25: export type Z3Proof = z.infer<typeof Z3ProofSchema>;
+L27: export class GlassBoxViolationError extends Error {
+L41: export function enforceGlassBox(gatewayResult: HybridVerificationResult): Z3Proof {
+L89: export const ComplianceEnforcedResponseSchema = z.object({
+L111: export type ComplianceEnforcedResponse = z.infer<typeof ComplianceEnforcedResponseSchema>;
+L113: export function buildVerifiedEligibilityResponse(
+
+FILE src/engine/index.ts [source, 29 lines]
+L27: type FNS310ErrorCode,
+L28: type FNS310RiskFlag,
+
+FILE src/engine/riskLogic.service.ts [source, 669 lines]
+L24: type FNS310ErrorCode,
+L25: type FNS310RiskFlag,
+L34: interface RiskProfile {
+L45: export interface CaseRiskData {
+L74: export function calculateRiskFactors(caseData: CaseRiskData): string[] {
+L97: export function calculateRiskScore(caseData: CaseRiskData, factors: string[]): number {
+L114: export function calculateComprehensiveRisk(caseData: CaseRiskData): {
+L135: export async function calculateCaseRisk(caseId: number): Promise<RiskProfile> {
+L172: function getLocalHistoricPatterns(householdCharacteristics?: {
+L250: export interface IHistoricRiskAnalyticsService {
+L279: export async function calculateCaseRiskWithHistoricPatterns(
+L383: export function getRadarRiskSummary(
+L396: label: 'Critical Risk',
+L403: label: 'High Risk',
+L410: label: 'Moderate Risk',
+L417: label: 'Low Risk',
+L431: export const FEDERAL_PER_THRESHOLD = 0.65;
+L433: export interface ProgrammaticErrorRiskResult {
+L452: export class ProgrammaticErrorRiskScorer {
+L541: export const programmaticErrorRiskScorer = new ProgrammaticErrorRiskScorer();
+L558: export interface RiskFactor {
+L581: export async function explainRiskScore(caseId: number): Promise<{
+L603: description: 'Verified income disagrees with self-report by >10%.',
+L615: description: 'Case is active but no procedural notices have been sent.',
+L628: description: 'Processing delays detected (>10 days).',
+LIMIT L169: // LOCAL FALLBACK — used when HistoricRiskAnalyticsService is unavailable
+
+FILE src/engine/snapErrorPrediction.service.ts [source, 240 lines]
+L17: export interface SnapErrorPredictionResult {
+L35: class SnapErrorPredictionService {
+L239: export const snapErrorPredictionService = new SnapErrorPredictionService();
+LIMIT L68: // Since we don't have shelterExpenses in the current FeatureVector, we use a proxy or placeholder
+
+FILE src/engine/z3Solver.service.ts [source, 1568 lines]
+L44: type InsertSolverRun, type SolverRun, type OntologyRule
+L58: interface OntologyCacheEntry { rules: OntologyRule[]; expiresAt: number; }
+L76: export class MissingFormalRulesError extends Error {
+L91: export type SolverResult = "SAT" | "UNSAT" | "UNKNOWN" | "ERROR";
+L92: export type VerificationStatus = "eligible" | "ineligible" | "needs_review" | "error";
+L98: interface CircuitBreakerState {
+L110: function checkCircuitBreaker(): boolean {
+L121: function recordZ3Success(): void {
+L126: function recordZ3Failure(): void {
+L138: export function getCircuitBreakerState(): Readonly<CircuitBreakerState> {
+L144: async function getZ3(): Promise<Awaited<ReturnType<typeof initZ3>>> {
+L151: interface RuleViolation {
+L159: interface SolverRunResult {
+L173: class Z3SolverService {
+L1568: export const z3SolverService = new Z3SolverService();
+LIMIT L70: * Callers should catch this and return HTTP 503 (Service Unavailable) with a
+LIMIT L1541: optimizationPath: ['Using fallback calculation - Z3 Optimizer unavailable'],
+
+FILE src/enums.ts [source, 155 lines]
+L20: export const eligibilityDomainEnum = pgEnum("eligibility_domain", [
+L42: export const modalityEnum = pgEnum("modality", [
+L52: export const jurisdictionEnum = pgEnum("jurisdiction", [
+L69: export const programEnum = pgEnum("program", [
+L88: export const errorSeverityEnum = pgEnum("error_severity", [
+L99: export const remediationStatusEnum = pgEnum("remediation_status", [
+L112: export const perNudgePriorityEnum = pgEnum("per_nudge_priority", [
+L122: export const perNudgeStatusEnum = pgEnum("per_nudge_status", [
+L134: export const qcReviewStatusEnum = pgEnum("qc_review_status", [
+L148: export const qcFindingTypeEnum = pgEnum("qc_finding_type", [
+
+FILE src/infrastructure/ai.schema.ts [source, 84 lines]
+L38: export const transactionLogs = pgTable(
+L83: export type TransactionLog = typeof transactionLogs.$inferSelect;
+L84: export type InsertTransactionLog = typeof transactionLogs.$inferInsert;
+
+FILE src/infrastructure/benefits.schema.ts [source, 67 lines]
+L43: export const incomeRecords = pgTable(
+L66: export type IncomeRecord = typeof incomeRecords.$inferSelect;
+L67: export type InsertIncomeRecord = typeof incomeRecords.$inferInsert;
+
+FILE src/infrastructure/communications.schema.ts [source, 62 lines]
+L41: export const noticeLogs = pgTable(
+L61: export type NoticeLog = typeof noticeLogs.$inferSelect;
+L62: export type InsertNoticeLog = typeof noticeLogs.$inferInsert;
+
+FILE src/infrastructure/jurisdictions.schema.ts [source, 27 lines]
+L10: export const jurisdictions = pgTable("jurisdictions", {
+L26: export type Jurisdiction = typeof jurisdictions.$inferSelect;
+L27: export type InsertJurisdiction = typeof jurisdictions.$inferInsert;
+
+FILE src/infrastructure/policy.schema.ts [source, 310 lines]
+L53: export const ontologyRules = pgTable(
+L88: export const caseAssertions = pgTable(
+L129: export const formalRules = pgTable(
+L178: export const ruleFragments = pgTable(
+L219: export const solverRuns = pgTable(
+L260: export const neuroSymbolicAuditLogs = pgTable(
+L290: export type OntologyRule = typeof ontologyRules.$inferSelect;
+L291: export type InsertOntologyRule = typeof ontologyRules.$inferInsert;
+L293: export type CaseAssertion = typeof caseAssertions.$inferSelect;
+L294: export type InsertCaseAssertion = typeof caseAssertions.$inferInsert;
+L296: export type FormalRule = typeof formalRules.$inferSelect;
+L297: export type InsertFormalRule = typeof formalRules.$inferInsert;
+L299: export type RuleFragment = typeof ruleFragments.$inferSelect;
+L300: export type InsertRuleFragment = typeof ruleFragments.$inferInsert;
+L302: export type SolverRun = typeof solverRuns.$inferSelect;
+L303: export type InsertSolverRun = typeof solverRuns.$inferInsert;
+L305: export type NeuroSymbolicAuditLog = typeof neuroSymbolicAuditLogs.$inferSelect;
+L306: export type InsertNeuroSymbolicAuditLog = typeof neuroSymbolicAuditLogs.$inferInsert;
+L309: export const insertOntologyRuleSchema = createInsertSchema(ontologyRules);
+L310: export const selectOntologyRuleSchema = createSelectSchema(ontologyRules);
+
+FILE src/infrastructure/tenancy.schema.ts [source, 37 lines]
+L22: export const tenants = pgTable("tenants", {
+L36: export type Tenant = typeof tenants.$inferSelect;
+L37: export type InsertTenant = typeof tenants.$inferInsert;
+
+FILE src/kernel/db.ts [source, 33 lines]
+L26: export const pool = new Pool({
+L31: export const db = drizzle(pool, { schema });
+L33: export type Database = typeof db;
+
+FILE src/kernel/logger.ts [source, 53 lines]
+L13: export interface Logger {
+L20: function emit(
+L44: export function createLogger(scope: string): Logger {
+L53: export const logger: Logger = createLogger("jawn-qc-sidecar");
+
+FILE src/mlPlatform.schema.ts [source, 174 lines]
+L15: export const predictionHistory = pgTable("prediction_history", {
+L38: export type PredictionHistory = typeof predictionHistory.$inferSelect;
+L40: export type InsertPredictionHistory = typeof predictionHistory.$inferInsert;
+L43: export const mlModels = pgTable("ml_models", {
+L58: export type MlModel = typeof mlModels.$inferSelect;
+L60: export type InsertMlModel = typeof mlModels.$inferInsert;
+L63: export const analyticsAggregations = pgTable("analytics_aggregations", {
+L79: export type AnalyticsAggregation = typeof analyticsAggregations.$inferSelect;
+L81: export type InsertAnalyticsAggregation = typeof analyticsAggregations.$inferInsert;
+L90: export const predictiveProfiles = pgTable("predictive_profiles", {
+L98: export type PredictiveProfile = typeof predictiveProfiles.$inferSelect;
+L99: export type InsertPredictiveProfile = typeof predictiveProfiles.$inferInsert;
+L144: export const federalComplianceGrants = pgTable(
+L173: export type FederalComplianceGrant = typeof federalComplianceGrants.$inferSelect;
+L174: export type InsertFederalComplianceGrant = typeof federalComplianceGrants.$inferInsert;
+
+FILE src/qcPer.schema.ts [source, 1432 lines]
+L44: export const perReviewQueue = pgTable("per_review_queue", {
+L82: export const perAuditLogs = pgTable("per_audit_logs", {
+L101: export const perReviewQueueRelations = relations(perReviewQueue, ({ many }) => ({
+L107: export const perAuditLogsRelations = relations(perAuditLogs, ({ one }) => ({
+L115: export type PERReviewItem = typeof perReviewQueue.$inferSelect;
+L117: export type InsertPERReviewItem = typeof perReviewQueue.$inferInsert;
+L119: export type PERAuditLog = typeof perAuditLogs.$inferSelect;
+L121: export type InsertPERAuditLog = typeof perAuditLogs.$inferInsert;
+L128: export const perCorrectionDeadlines = pgTable("per_correction_deadlines", {
+L152: export type PERCorrectionDeadline = typeof perCorrectionDeadlines.$inferSelect;
+L154: export type InsertPERCorrectionDeadline = typeof perCorrectionDeadlines.$inferInsert;
+L161: export const perPriorityThresholds = pgTable("per_priority_thresholds", {
+L183: export type PERPriorityThreshold = typeof perPriorityThresholds.$inferSelect;
+L185: export type InsertPERPriorityThreshold = typeof perPriorityThresholds.$inferInsert;
+L192: export const perErrorTypeMappings = pgTable("per_error_type_mappings", {
+L215: export type PERErrorTypeMapping = typeof perErrorTypeMappings.$inferSelect;
+L217: export type InsertPERErrorTypeMapping = typeof perErrorTypeMappings.$inferInsert;
+L228: export const qcVerificationStandards = pgTable("qc_verification_standards", {
+L270: export type QCVerificationStandard = typeof qcVerificationStandards.$inferSelect;
+L272: export type InsertQCVerificationStandard = typeof qcVerificationStandards.$inferInsert;
+L278: export const errorReports = pgTable("error_reports", {
+L334: export const remediationActions = pgTable("remediation_actions", {
+L366: export type ErrorReport = typeof errorReports.$inferSelect;
+L368: export type InsertErrorReport = typeof errorReports.$inferInsert;
+L370: export type RemediationAction = typeof remediationActions.$inferSelect;
+L372: export type InsertRemediationAction = typeof remediationActions.$inferInsert;
+L375: export const perCaseworkerNudges = pgTable("per_caseworker_nudges", {
+L411: export const perCaseworkerNudgesRelations = relations(perCaseworkerNudges, ({ one }) => ({
+L420: export type PerCaseworkerNudge = typeof perCaseworkerNudges.$inferSelect;
+L422: export type InsertPerCaseworkerNudge = typeof perCaseworkerNudges.$inferInsert;
+L429: export const fnsStateOptions = pgTable("fns_state_options", {
+L450: export type FnsStateOption = typeof fnsStateOptions.$inferSelect;
+L452: export type InsertFnsStateOption = typeof fnsStateOptions.$inferInsert;
+L460: export const fnsErrorReports = pgTable("fns_error_reports", {
+L495: export type FnsErrorReport = typeof fnsErrorReports.$inferSelect;
+
+FILE src/schema.ts [source, 41 lines]
+
+
+FILE src/services/caseAssertion.stub.ts [source, 33 lines]
+L21: type CaseAssertionRow = typeof caseAssertions.$inferSelect;
+L23: class CaseAssertionServiceStub {
+L33: export const caseAssertionService = new CaseAssertionServiceStub();
+
+FILE src/services/featureEngineering.stub.ts [source, 51 lines]
+L20: export interface CaseFeatureVector {
+L45: class FeatureEngineeringServiceStub {
+L51: export const featureEngineeringService = new FeatureEngineeringServiceStub();
+
+FILE src/services/snapBenefitConfig.stub.ts [source, 29 lines]
+L23: export async function getSnapEarnedIncomeRate(): Promise<number> {
+L27: export async function getSUAAmountCents(_stateCode: string): Promise<number> {
+
+FILE src/services/violationTrace.stub.ts [source, 39 lines]
+L19: export interface ViolationTraceResult {
+L31: class ViolationTraceServiceStub {
+L39: export const violationTraceService = new ViolationTraceServiceStub();
+
+FILE src/shared/executionContext.ts [source, 16 lines]
+L9: export interface ExecutionContext {
+
+FILE src/types/hybridGateway.types.ts [source, 123 lines]
+L21: export type GatewayDetermination =
+L27: export interface RuleViolation {
+L36: export interface SymbolicVerificationResult {
+L50: export interface FormalRuleInfo {
+L58: export interface StatutorySourceInfo {
+L65: export interface OntologyTermInfo {
+L72: export interface RulesAsCodeContext {
+L80: export interface AuditTrailEntry {
+L91: export interface HybridVerificationResult {
+
+FILE src/types/rulesEngine.types.ts [source, 22 lines]
+L14: export interface RulesEngineResult {

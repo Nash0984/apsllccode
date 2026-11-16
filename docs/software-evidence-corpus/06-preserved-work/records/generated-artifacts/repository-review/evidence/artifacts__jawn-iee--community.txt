@@ -1,0 +1,10 @@
+FILE artifacts/jawn-iee/source/community/gamification/badgeAwardSweep.service.ts [source, 101 lines]
+L31: export interface BadgeAwardSweepResult extends Record<string, unknown> {
+L41: async function getDistinctNavigatorIds(): Promise<string[]> {
+L60: export async function runBadgeAwardSweep(): Promise<BadgeAwardSweepResult> {
+
+FILE artifacts/jawn-iee/source/community/navigator/communityReferrals.service.ts [source, 149 lines]
+L9: export async function createReferral(params: {
+L30: export async function getReferralStats(params: {
+L93: export async function getCaseReferrals(
+L132: export async function updateReferralOutcome(params: {

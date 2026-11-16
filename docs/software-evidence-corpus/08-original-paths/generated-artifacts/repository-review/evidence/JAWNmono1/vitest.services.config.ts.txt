@@ -1,0 +1,5 @@
+FILE vitest.services.config.ts [source, 95 lines]
+LIMIT L30: // researchApi.test.ts: serverFixture — keep only the mocked variant here.
+LIMIT L31: 'tests/integration/researchApi.mocked.test.ts',
+LIMIT L36: // Direction B coverage harness: mocks fetch; no DB, no serverFixture needed
+LIMIT L38: // GitHub adapter: mocks ReplitConnectors + Octokit; no DB, no serverFixture needed
