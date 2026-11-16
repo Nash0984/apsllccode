@@ -23,8 +23,11 @@ Read the root `AGENTS.md` for portable project instructions and `.agents/memory/
   base module supplies pnpm: its absolute shebang also selects the older Node.
 - LLC frontend and Pages Functions: `artifacts/applied-policy-systems`, managed
   web workflow, preview `/`. Cloudflare Pages builds from this canonical source.
-- API: managed API Server workflow, routing `/api` to the existing development
-  gateway and private Cloudflare Pages runtime. No Vite API proxy is needed.
+- API: managed API Server workflow routes the LLC's `/api` requests through the
+  Pages development gateway. The separate Express service currently exposes
+  only its health route; this workspace does not establish a client for it. Do
+  not treat it as the LLC API or an established mobile API. No Vite API proxy
+  is needed.
 - Portfolio: interactive app in `artifacts/personal-portfolio`, managed web
   workflow, preview `/personal-portfolio/`. The user explicitly requested an
   interactive, well-designed app rather than only a static-site port.

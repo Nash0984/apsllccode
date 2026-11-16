@@ -66,9 +66,10 @@ test portability, contact/AI handling and documentation. Findings:
 
 Boundary clarification after inspecting the running workflow: the API artifact's
 development entrypoint wraps the Pages development harness and approved mail
-gateway. Its compiled Express entrypoint is a different, health-only surface.
-The new process test covers that compiled entrypoint, while existing harness
-tests and the Pages boundary tests cover the current development backend logic.
+gateway. Its separate Express service currently exposes only health; its
+intended consumer is not established by this workspace's client code. The process test covers that route, while
+existing harness tests and the Pages boundary tests cover the current LLC
+development backend logic; neither establishes a mobile client contract.
 Do not equate the Express process test with a live Pages integration test.
 
 Fresh Replit dependency, static-code and privacy-dataflow scans returned zero
