@@ -57,7 +57,7 @@ export function createContactHandler(now: () => number = Date.now, verify: Conta
         <p style="white-space: pre-wrap;">${message}</p>
       </div>`.value,
       text: `New inquiry\n\nName: ${name}\nEmail: ${email}\nOrganization: ${organization}\n\n${message}`,
-    }, context.waitUntil?.bind(context));
+    });
 
     if ("error" in result) {
       if (result.status === 429) return contactThrottled();

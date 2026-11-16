@@ -21,7 +21,7 @@ test('docs/', async (t) => {
     const endpoints = [...read('api.md').matchAll(/^## `(GET|POST) (\/api\/[\w/-]+)`/gm)];
     assert.ok(endpoints.length >= 7);
     for (const [, method, path] of endpoints) {
-      const file = `${root}apps/llc/functions${path}.ts`;
+      const file = `${root}artifacts/applied-policy-systems/functions${path}.ts`;
       assert.ok(existsSync(file), `${path} has no file at ${file}`);
       const source = readFileSync(file, 'utf8');
       assert.match(source, method === 'POST' ? /export async function onRequest(Post)?\b/ : /export async function onRequest(Get)?\b/, `${path} has no ${method} handler`);
@@ -33,7 +33,7 @@ test('docs/', async (t) => {
     const created = /(^|\/)(dist|tmp|\.dev\.vars)(\/|$)/;
     const missing: string[] = [];
     for (const f of docs) {
-      for (const [, path] of read(f).matchAll(/`((?:apps|packages|docs|\.codacy)\/[\w./-]*)`/g)) {
+      for (const [, path] of read(f).matchAll(/`((?:apps|artifacts|packages|docs|\.codacy)\/[\w./-]*)`/g)) {
         const clean = path.replace(/\*+$/, '').replace(/\/$/, '');
         if (!created.test(clean) && !existsSync(root + clean)) missing.push(`${f}: ${path}`);
       }
@@ -43,7 +43,7 @@ test('docs/', async (t) => {
 
   await t.test('every npm script the docs name exists', () => {
     const rootScripts = scripts('.');
-    const workspace: Record<string, string> = { '@aps/llc': 'apps/llc', '@aps/mailer': 'apps/mailer', '@aps/portfolio': 'apps/portfolio' };
+    const workspace: Record<string, string> = { '@aps/mailer': 'apps/mailer', '@aps/portfolio': 'apps/portfolio' };
     for (const f of docs) {
       for (const [, name, ws] of read(f).matchAll(/npm run ([\w:-]+)(?: -w (@aps\/[\w-]+))?/g)) {
         const available = ws ? scripts(workspace[ws]) : rootScripts;

@@ -34,7 +34,3 @@ simple = { limit = 3, period = 60 }
 [[services]]
 binding = "MAILER"
 service = "aps-mailer"
-
-[[services]]
-binding = "CONTACT_MONITOR"
-service = "aps-contact-monitor"
