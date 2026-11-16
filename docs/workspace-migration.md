@@ -2,12 +2,12 @@
 
 ## Preserved applications
 
-The LLC application is now `artifacts/applied-policy-systems`, package
+The LLC application is `artifacts/applied-policy-systems`, package
 `@workspace/applied-policy-systems`, preview `/`. Its original React components,
 USWDS Sass, self-hosted fonts, assets, tests, privacy notices, explicit submission
 flows, Pages Functions, Gemini configuration and mailer binding are retained.
-`apps/llc` is a relative compatibility symlink to this directory, so existing
-test paths, scripts and links still resolve to the same source, not a second copy.
+Scripts, tests, docs and Cloudflare Pages use this canonical source directory
+directly; there is no duplicate app or compatibility symlink.
 
 The interactive personal portfolio is a separate web artifact in
 `artifacts/personal-portfolio`, package `@workspace/personal-portfolio`, preview
@@ -101,21 +101,22 @@ The unused database and Express scaffold files remain available, but are not
 substitutes for the original services.
 
 The Wrangler configs, Pages project name, mailer service binding, headers,
-redirects, secrets, domains and DNS remain unchanged. The owner updated
-the `apsllccode` Pages build command to use the pnpm workspace and added the
-current application directory and pnpm lockfile to its build watch paths. This
-settings-only change did not start a build or publish a new release.
+redirects, secrets, domains and DNS remain unchanged. The `apsllccode` Pages
+project builds from the canonical artifact directory. Its build command uses
+the pnpm workspace, and its watch paths include the artifact directory and lock
+file. Removing the compatibility symlink and updating these settings did not
+start a build or publish a new release.
 
 After a production Pages release, run `pnpm run smoke:aps-domains`. The check
 requests both `appliedpolicysystems.com` and `www.appliedpolicysystems.com`,
 confirms successful responses contain the Applied Policy Systems LLC page
 identity, and reports failures against the affected domain.
 
-The `apsllccode` Pages build runs from `apps/llc` with
+The `apsllccode` Pages build runs from `artifacts/applied-policy-systems` with
 `cd ../.. && pnpm install --frozen-lockfile && pnpm run build:llc`; the output
-remains `artifacts/applied-policy-systems/dist` (also reachable as
-`apps/llc/dist`). Its watch paths retain the existing entries and include
-`artifacts/applied-policy-systems/**` and `pnpm-lock.yaml`.
+remains `artifacts/applied-policy-systems/dist`. Its watch paths retain the
+existing entries and include `artifacts/applied-policy-systems/**` and
+`pnpm-lock.yaml`.
 
 The Cloudflare configuration declares a `MAILER` service binding for the contact
 Worker; that declaration is not evidence of deployed contact delivery.

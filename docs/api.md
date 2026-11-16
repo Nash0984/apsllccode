@@ -1,6 +1,6 @@
 # API reference
 
-The LLC site's API runs as Cloudflare Pages Functions in `apps/llc/functions`. Each file path is its URL. Every endpoint returns JSON.
+The LLC site's API runs as Cloudflare Pages Functions in `artifacts/applied-policy-systems/functions`. Each file path is its URL. Every endpoint returns JSON.
 
 ## Shared behavior
 
@@ -8,9 +8,9 @@ The LLC site's API runs as Cloudflare Pages Functions in `apps/llc/functions`. E
 * **Body fails validation:** HTTP 400 with `{"error": "Invalid request", "details": {...}}`. `details` is the flattened Zod error.
 * **Missing Gemini key:** every `/api/ai/*` endpoint returns HTTP 503 with `{"error": "AI service not configured"}`.
 * **Model call fails:** HTTP 500 with a generic message. The error detail is logged on the server only.
-* **CORS:** `functions/_middleware.ts` sets `Access-Control-Allow-Origin` only for the origins in `apps/llc/src/config/cors.ts`. Same-origin calls need no entry.
+* **CORS:** `functions/_middleware.ts` sets `Access-Control-Allow-Origin` only for the origins in `artifacts/applied-policy-systems/src/config/cors.ts`. Same-origin calls need no entry.
 * **Origin check:** a POST whose `Origin` header is another site, and not in `cors.ts`, gets HTTP 403 with `{"error": "Origin not allowed"}`. A request with no `Origin` header, such as `curl`, passes.
-* **Security headers:** the middleware adds the CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy` and `Permissions-Policy` from `apps/llc/src/config/securityHeaders.ts` to every response. `apps/llc/public/_headers` repeats them, and a test keeps the two equal.
+* **Security headers:** the middleware adds the CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy` and `Permissions-Policy` from `artifacts/applied-policy-systems/src/config/securityHeaders.ts` to every response. `artifacts/applied-policy-systems/public/_headers` repeats them, and a test keeps the two equal.
 
 ## `GET /api/health`
 

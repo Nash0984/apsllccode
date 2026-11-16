@@ -10,10 +10,6 @@ preview_urls = false
 enabled = true
 head_sampling_rate = 1
 
-[[services]]
-binding = "CONTACT_MONITOR"
-service = "aps-contact-monitor"
-
 [vars]
 # For first provisioning ONLY, override with --var RECIPIENT_BUDGET_MODE:prepare.
 # Verify /_budget/ready through a private service binding before enforcing.
