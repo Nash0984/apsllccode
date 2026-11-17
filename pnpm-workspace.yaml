@@ -27,6 +27,13 @@
 # ============================================================================
 minimumReleaseAge: 1440
 
+# Root test contract: run each configured non-root package's exact `test`
+# script once, skipping packages without it. `test:*` scripts are opt-in through
+# their package's `test`, not additional root entry points. Workspace negations
+# and unconfigured directories stay excluded. Root scripts/*.test.mjs run
+# separately, once; never recurse into the root orchestration command.
+includeWorkspaceRoot: false
+
 packages:
   - artifacts/*
   - lib/*
