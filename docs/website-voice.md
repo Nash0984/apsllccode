@@ -2,7 +2,9 @@
 
 ## Purpose
 
-Use the same underlying commitments across both sites without making them sound like one brand. Graham's portfolio describes his own work and point of view. Applied Policy Systems (APS) describes a firm's services and prototypes.
+Both sites represent Graham and the same body of work, with different purposes rather than unrelated identities. Graham's portfolio describes his own contribution and point of view. Applied Policy Systems (APS) explains how that expertise helps clients. Preserve recognizable commonality in voice, facts, terminology and visual character; do not force differences simply to avoid overlap.
+
+**Owner clarification — November 17, 2026:** no overall design direction has been selected. Apply this shared foundation when evaluating every retained design variation, without treating an existing live design or proposed mockup as approved. Individual mockups and external snapshots need their own recorded updates; changing this guide does not synchronize them.
 
 ## Confirmed direction
 

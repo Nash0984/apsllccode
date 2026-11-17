@@ -31,6 +31,10 @@ APS retains the exact existing custom cube mark and adjacent readable company na
 
 ## Shared rules and distinct purposes
 
+**Owner clarification — November 17, 2026:** both websites are Graham in different professional contexts, describing the same underlying expertise and work. All retained directions must preserve a recognizable relationship in voice, terminology, factual claims and visual character. Different audiences justify different emphasis, not unrelated personalities or artificial differences. No direction, combination or overall rebrand has been selected.
+
+This clarification updates the common design brief for all variations, including historical references. It does not mean their individual components, canvas views, offline exports or Drive snapshots have been revised. Keep each variation's live/proposed/deprecated status and theme explicit, preserve alternatives for comparison, and record actual revisions separately.
+
 - **Personal:** first person; distinguish Graham's own contribution, the team's work, evidence and limitations. Support hiring, collaboration, writing and résumé exploration without forcing every reader into an LLC sales funnel.
 - **APS:** company voice; explain relevant services, outputs, review boundaries and an appropriate engagement next step. Do not turn the firm into a duplicate résumé or attribute earlier career work automatically to LLC engagements.
 - **Software:** retain consistent product facts, authorship, readiness and limits across both sites. Audience-based changes in presentation are appropriate; contradictory capabilities are not.
