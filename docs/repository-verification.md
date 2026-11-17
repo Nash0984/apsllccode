@@ -1,6 +1,6 @@
 # Repository verification
 
-## Branch reconciliation follow-up — November 16, 2026
+## Branch reconciliation and synchronization — November 17, 2026
 
 **Bottom line:** the earlier path-only review was not reliable. Git history
 shows the root LLC source moved during migration and was later retained in a
@@ -12,6 +12,39 @@ The code was rechecked against both rename history and the active workspace.
 The user-directed outcomes are recorded below; no old root application was
 merged wholesale into the current sites.
 
+### Current synchronization state
+
+The local and GitHub `main` branches had diverged after later task merges:
+three local commits and four GitHub commits shared the same base. The four
+GitHub commits include merged PR 50's Semaphore status verification. Their
+only overlapping path was this report; the histories merged cleanly on the
+review branch `review/sync-after-task-merges`. No force push or production
+deployment was used.
+
+Immediately before publishing that review branch, GitHub had these 13
+non-main branches:
+
+- `agent/contact-gate-no-alert-monitor`
+- `ci/portable-browser-test`
+- `ci/semaphore-same-sha-retry`
+- `ci/semaphore-status-verification`
+- `cleanup-remove-unused-loader2-import-10228479334298876644`
+- `fix-sensitive-data-logging-server-4354405929712987355`
+- `jules-18360010567828322121-0e261ff8`
+- `jules-7082215905881836608-04acbf68`
+- `jules-8227949978481018772-03c5c19e`
+- `jules-982111295384837896-b3e84964`
+- `perf-optimize-formal-logic-cache-15890600313216583908`
+- `perf-optimize-platform-pillars-12498513308291906297`
+- `security-fix-info-disclosure-api-5091002194190268189`
+
+PR 51 was the only open pull request at that point. PR 42 is closed and its
+remote branch remains; PR 50 is merged and its remote branch remains. The
+review branch above adds one more non-main reference when published.
+
+The following branch ledger records the initial review; it is not itself a
+current list of remote refs.
+
 | Branch reviewed | Rename-aware finding |
 | --- | --- |
 | `agent/contact-gate-no-alert-monitor` | The monitor removal is already in current main (`c7e4b06`); current mail delivery still enforces the one-time challenge claim. The branch version removes that protection, so it must not be merged unchanged. |
@@ -21,11 +54,11 @@ merged wholesale into the current sites.
 | `fix-sensitive-data-logging-server-4354405929712987355` | The old root `server.ts` is no longer an active service. Current API failure logs use fixed event names and request IDs, not contact form contents. |
 | `fix/test-chat-missing-api-key-16226093371960455631` | The old `/api/chat` test is superseded; active AI endpoint tests verify a generic 503 when configuration is missing. |
 | `jules-10210180320825238870-30d9d1b2` | The Gemini cache and client-error test work was ported in `1ca6a4a` and improved in the active service; its npm lockfile changes are not part of this pnpm workspace. |
-| `jules-14090200744271550525-3a3386e6` | Its additional ResearchPage optimization is archived as a non-live source file under `.migration-backup/branch-archives/pr-13-research-performance/`; the remote branch remains while its disposition is unconfirmed. |
-| `jules-16483231916620770712-94679f06` | Closed PR 41 targets the retired chat route and replaces `_redirects` with the different `_routes.json` mechanism. It was not ported; current redirects and active AI-boundary tests remain. |
+| `jules-14090200744271550525-3a3386e6` | Its additional ResearchPage optimization is archived as a non-live source file under `.migration-backup/branch-archives/pr-13-research-performance/`; the remote branch reference has since been removed. |
+| `jules-16483231916620770712-94679f06` | Closed PR 41 targeted the retired chat route and replaced `_redirects` with the different `_routes.json` mechanism. It was not ported; current redirects and active AI-boundary tests remain, and the remote ref has since been removed. |
 | `jules-18360010567828322121-0e261ff8` | The active health test covers more cases. Its unused `update-check.cjs` only fetches `main` and prints Git status, so it was not made an application or CI dependency. |
 | `jules-6505043592417936693-8c69cf83` | The active Pages middleware has an explicit origin allowlist, blocks untrusted state-changing requests and has regression tests; the branch's old root server is gone. |
-| `jules-7082215905881836608-04acbf68` | The exact five changed files from PR 42 are archived under `.migration-backup/branch-archives/pr-42-research-refactor/`, outside the active build. PR 42 remains open pending a separate close/branch decision. |
+| `jules-7082215905881836608-04acbf68` | The exact five changed files from PR 42 are archived under `.migration-backup/branch-archives/pr-42-research-refactor/`, outside the active build. PR 42 was closed without merging; its remote branch remains. |
 | `jules-8227949978481018772-03c5c19e` | Its missing-key test targets the retired chat route; the active AI tests cover the current 503 behavior. |
 | `jules-8643412578970933680-42cb5bb5` | The health-test patch is equivalent to code already on main; the exact-duplicate remote branch reference was removed. |
 | `jules-982111295384837896-b3e84964` | The current workspace already declares `@google/genai` at `^1.52.0`; its missing-key test is covered by active tests. Its root npm lockfile is obsolete. |
@@ -34,8 +67,9 @@ merged wholesale into the current sites.
 | `security-fix-info-disclosure-api-5091002194190268189` | Current AI handlers return fixed error messages and log request IDs rather than provider details. The old root endpoints are not used. |
 
 Two exact-duplicate remote references were removed after confirming their commits
-were already represented in `main` and neither had a pull request. The remote
-now has 16 non-main branches; PR 42 is the only open pull request.
+were already represented in `main` and neither had a pull request. Subsequent
+task merges and cleanup changed the remote branch count; the current 13 branch
+references are listed above.
 
 Local-only references were checked separately:
 
@@ -84,16 +118,17 @@ returns three successful `ci/semaphoreci/push` statuses and three successful
 and pipeline. Semaphore results appear as GitHub **commit statuses**, so the
 `check-runs` endpoint alone is not a complete way to look for them.
 
-### PR 42 state
+### Historical PR 42 status run
 
-At this verification, PR 42 is open, not draft, at head commit
+At the time of this check, PR 42 was open, not draft, at head commit
 `0783bf63799560dab185b01a33e7a244dd2a9dee`. Before a manual trigger, no
 Semaphore workflow was listed for its branch. An
 [API-triggered run for `refs/pull/42`](https://jawn.semaphoreci.com/workflows/ff8569c7-20ff-496b-8286-fda39cf8c02e?pipeline_id=dfd46bb7-9652-42fb-8e1d-0c33eb779bd0)
 on that exact commit ended `failed` with result reason `stuck`, before any
 blocks or jobs were created. It did not post a Semaphore status to the commit.
-This is a provider startup failure, not a test failure or a passing check; PR 42
-still has no verified Semaphore result. GitHub's commit-status endpoint
+This was a provider startup failure, not a test failure or a passing check.
+PR 42 has since been closed without merging; its source is preserved in the
+non-live archive and its remote branch remains. GitHub's commit-status endpoint
 continued to return no statuses for its head after the run.
 
 ### Repeatable verification route
