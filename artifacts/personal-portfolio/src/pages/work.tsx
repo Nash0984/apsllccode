@@ -8,6 +8,7 @@ import { filterCases } from '@/data/filter-cases';
 import { CaseCard } from '@/components/case-card';
 import { Reveal } from '@/components/motion';
 import { SoftwareAtlas } from '@/components/software-atlas';
+import { JawnName } from '@/components/jawn-name';
 
 export default function Work() {
   usePageMeta(META.work);
@@ -48,7 +49,7 @@ export default function Work() {
         <div className="browser-controls">
           <fieldset className="case-filters" aria-describedby="case-filter-hint">
             <legend>Show projects about</legend>
-            <p className="case-filter-hint" id="case-filter-hint">Select a topic to show related case studies. Choose all projects to reset.</p>
+            <p className="case-filter-hint" id="case-filter-hint">Select a topic to show related case studies. Search narrows the selected topic.</p>
             <div className="case-filter-buttons">
               {TOPICS.map((t) => (
                 <label key={t.value} className="case-filter" data-checked={topic === t.value}>
@@ -90,6 +91,11 @@ export default function Work() {
         <p className="result-count" role="status" aria-live="polite" data-testid="text-result-count">
           Showing {results.length} of {CASES.length} projects
         </p>
+        {results.length > 0 && (topic !== 'all' || query !== '') && (
+          <button type="button" className="button ghost" onClick={reset} data-testid="button-reset-filters">
+            Reset topic and search
+          </button>
+        )}
 
         {results.length > 0 ? (
           <ol className="cases">
@@ -112,7 +118,7 @@ export default function Work() {
         <p className="eyebrow">Software</p>
         <h2 id="software-title">From the policy work to the code</h2>
         <div className="crosswalk">
-          <p><strong>Navigators at tax sites</strong> showed me that tax and benefits data meet at one table. JAWN and the VITA software model that meeting: consent first, then screening, then a person.</p>
+          <p><strong>Navigators at tax sites</strong> showed me that tax and benefits data meet at one table. <JawnName /> and the VITA software model that meeting: consent first, then screening, then a person.</p>
           <p><strong>Quality control</strong> depends on where reviewers look. The QC platform suggests where, and leaves the finding to them.</p>
           <p><strong>Explaining SNAP to families and staff</strong> is why the calculator shows every step and the rule behind it.</p>
         </div>

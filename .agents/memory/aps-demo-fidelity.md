@@ -55,6 +55,20 @@ Demo assessment must consume the relevant retained product evaluations, research
 
 **How to apply:** Follow preservation indices and content references across directories, retain nonidentical findings and distinguish design proposals, source evidence and executed checks. Do not count identical mirrors as independent verification or classify a document by its title alone.
 
+The capability assessment must cover the wider GitHub project family and the
+matching Replit applications at individual workflow, feature, role and state
+level; the websites' current small example list must not define review scope.
+
+**Why:** The owner repeated that selecting better demos requires understanding
+the full functionality across the other GitHub repositories and Replit, not
+another set of website-specific scaffolds or a focused sample of source files.
+
+**How to apply:** Treat demo candidates as provisional until the coverage and
+source-version comparison support them. Reuse the retained detailed catalogue
+without equating declared entries or located paths with verified behavior.
+Record unavailable Replit inspection and unverified GitHub/Replit parity
+explicitly instead of inferring that repository contents are the complete app.
+
 Integrations do not themselves contain or establish the official application screens.
 
 **Why:** The owner explicitly reminded the review not to confuse connected tools or design references with the actual products' interfaces.

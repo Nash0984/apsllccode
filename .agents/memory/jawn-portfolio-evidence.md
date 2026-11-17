@@ -7,6 +7,12 @@ The user confirmed they are the author of the JAWN projects discussed for the pe
 
 The user explicitly defines the IEE, Portal, and Mobile artifacts in `jawnarch` as one overall software package: one complete JAWN product, not three separate products.
 
+The user defines JAWN as **Joint Access Welfare Net** and wants its background explained subtly through contextual help, rather than crowding the page.
+
+**Why:** The acronym alone does not explain the product to portfolio visitors; the user specifically requested a tooltip.
+
+**How to apply:** Use the confirmed expansion and retained product context. Do not invent a naming history, public deployment, or additional product capabilities.
+
 Reuse preserved source reviews at their actual inspection depth and source identity before starting new discovery. A missing cache or an incomplete handover does not undo a prior review, but does not establish its completeness either. Keep user-confirmed prior work distinct from independently reproduced findings. Apply the [current-source review direction](source-review-freshness.md); retained snapshots must not become the governing review baseline.
 
 **Why:** The user corrected a repeated archive survey after explaining that the material had already been reviewed.

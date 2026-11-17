@@ -2,6 +2,15 @@
 
 14 November 2026 · Task 99 · Review and recommendations, not approval to rewrite
 
+**17 November implementation update:** the owner subsequently authorized
+improvements to the existing sites. Home now has a compact software overview,
+clearer headline treatment and résumé/hiring actions. Work has an explicit
+topic/search reset and accurate instructions; Work/Writing fragment navigation
+accounts for the sticky header. Contact now reports denied clipboard access
+with a visible, announced fallback. See the [current revision and verification](README.md#existing-site-improvements--17-november-2026).
+The original-product demonstration and remaining review gates below are not
+waived by these changes.
+
 ## Bottom line up front
 
 **The personal positioning and program case studies are a credible foundation, but the software presentation does not yet meet the owner's requirement.** It includes real source-backed engineering explanations, yet all four “Try it” panels are locally scripted illustrations. Disclosing that limitation is necessary and honest; it does not turn them into demonstrations of the actual applications. Prior agent implementation and passing tests are not grounds to accept this choice.

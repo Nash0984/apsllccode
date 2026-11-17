@@ -5,6 +5,8 @@ description: User-confirmed voice and positioning decisions for the portfolio an
 
 Every page in a website review needs a complete copy review even if it needs no design or technical changes. Include visible text, applicable interaction states, metadata and downloads, followed by holistic site rereads.
 
+Use “resume” without accent marks for the page and document label.
+
 **Why:** On 2026-11-14 the owner reiterated that each page's copy is part of the review, not just its interface.
 
 **How to apply:** Track editorial findings and unresolved wording separately from technical checks and owner acceptance; do not treat passing copy tests as editorial approval.

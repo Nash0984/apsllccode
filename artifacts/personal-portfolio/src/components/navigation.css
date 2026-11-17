@@ -1,0 +1,4 @@
+/* Match anchor offsets to the actual sticky header, including wrapped navigation. */
+html {
+  scroll-padding-block-start: calc(var(--portfolio-header-height, 5rem) + 1.25rem);
+}

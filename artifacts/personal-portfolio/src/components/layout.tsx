@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { EMAIL, LINKEDIN, NAV, SITE_NAME } from '@/data/site';
+import './navigation.css';
 
 function isCurrent(href: string, location: string) {
   if (href === '/') return location === '/' || location === '';
@@ -10,10 +11,29 @@ function isCurrent(href: string, location: string) {
 export function Layout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const mainRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const first = useRef(true);
   const [scrolled, setScrolled] = useState(false);
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const updateOffset = () => {
+      document.documentElement.style.setProperty(
+        '--portfolio-header-height',
+        `${Math.ceil(header.getBoundingClientRect().height)}px`,
+      );
+    };
+    updateOffset();
+    const observer = new ResizeObserver(updateOffset);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty('--portfolio-header-height');
+    };
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -60,7 +80,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#main" data-testid="link-skip">
         Skip to main content
       </a>
-      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <header ref={headerRef} className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="wrap header-row">
           <Link href="/" className="site-name" data-testid="link-home-logo">
             <span className="mark" aria-hidden="true">GO</span>

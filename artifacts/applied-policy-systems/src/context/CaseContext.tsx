@@ -25,7 +25,7 @@ interface CaseContextType {
   isCaseBound: boolean;
   sessionLog: SessionEvent[];
   addEvent: (type: string, details: string, statute?: string) => void;
-  dispatchAuditTrail: () => Promise<void>;
+  dispatchAuditTrail: (downloadContainer: HTMLElement) => Promise<void>;
   performIntegrityCheck: () => Promise<void>;
   integrityReport: IntegrityReport | null;
   isAnalyzingIntegrity: boolean;
@@ -82,8 +82,9 @@ export function CaseProvider({ children }: { children: ReactNode }) {
   }, [sessionLog]);
 
   // Saves the session audit log as a JSON file in the visitor's browser. Nothing is sent to a server.
-  const dispatchAuditTrail = useCallback(async () => {
-    if (!activeCaseId) return;
+  const dispatchAuditTrail = useCallback(async (downloadContainer: HTMLElement) => {
+    if (!activeCaseId) throw new Error('Set a sample case ID before downloading.');
+    if (!downloadContainer.isConnected) throw new Error('Reopen the download window and try again.');
 
     setIsDispatching(true);
     try {
@@ -99,10 +100,17 @@ export function CaseProvider({ children }: { children: ReactNode }) {
       const link = document.createElement('a');
       link.href = url;
       link.download = `APS_AUDIT_LOG_${activeCaseId.replace(/[^A-Za-z0-9_-]/g, '')}.json`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
+      link.hidden = true;
+      // A modal focus trap correctly blocks clicks outside its subtree, even
+      // programmatic ones. Keep this local download inside the active dialog.
+      downloadContainer.appendChild(link);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+        // Let the browser start consuming the Blob before releasing its URL.
+        setTimeout(() => { URL.revokeObjectURL(url); }, 1000);
+      }
     } finally {
       setIsDispatching(false);
     }

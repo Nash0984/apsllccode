@@ -2,6 +2,15 @@
 
 14 November 2026 · Applied Policy Systems · review and recommendations, not approval to rewrite
 
+**17 November implementation update:** the owner subsequently authorized
+improvements to the existing sites. Home now separates client needs from founder
+biography, exposes existing deliverables with service-detail links, and attributes
+prior-career results explicitly. The session-log dialog no longer closes from
+the focus trap's development-mode deactivation; dismissal is explicit and its
+success timer is cleaned up. See the [current revision and verification](README.md#existing-site-improvements--17-november-2026).
+The historical findings below remain evidence, not a claim that these changes
+resolve every software-fidelity, AI, biography or whole-site review issue.
+
 ## Bottom line up front
 
 **Keep the underlying visual identity and preserve the real functional work, but do not freeze the current demo coverage.** The custom connected-cube mark, USWDS-based typography/components, restrained teal/navy/gold palette and clear service categories provide a credible foundation. Targeted page corrections are justified; the software showcase needs a more substantial, source-led presentation assessment than a cosmetic cleanup of its existing widgets.
