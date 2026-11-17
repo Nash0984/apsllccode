@@ -61,6 +61,19 @@ export default function ApsVerifiableSystems() {
         </header>
 
         <main id="aps2-top">
+          <section className="bb-shared-thread" aria-labelledby="aps2-shared-heading">
+            <p className="bb-kicker">Shared foundation · proposed across both sites</p>
+            <h2 id="aps2-shared-heading">One body of work, two purposes.</h2>
+            <p>Both sites reflect Graham’s work connecting public policy, program operations, and technology to people’s experience.</p>
+            <ol className="bb-shared-path" aria-label="Shared professional throughline">
+              <li>Public policy</li><li>Program operations</li><li>Technology</li><li>People’s experience</li>
+            </ol>
+            <div className="bb-shared-perspectives">
+              <p><strong>Personal portfolio</strong><span>Graham’s leadership, contribution, writing, and technical work.</span></p>
+              <p><strong>Applied Policy Systems LLC</strong><span>Company services, scoped deliverables, and client experience.</span></p>
+            </div>
+            <p className="bb-shared-status">Theme comparison only. No direction is selected; live websites are unchanged.</p>
+          </section>
           <section className="bb-hero">
             <div className="bb-hero-layout">
               <div>

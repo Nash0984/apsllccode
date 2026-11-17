@@ -38,9 +38,22 @@ export default function PortfolioLeadership() {
           <figure><img className="bb-portrait" src="/__mockup/images/graham-oneill.jpg" alt="Portrait of Graham O’Neill" /><figcaption className="bb-fontlabel">Human introduction · supplied portrait</figcaption></figure>
         </div>
       </header>
+      <section className="bb-shared-thread" aria-labelledby="port1-shared-heading">
+        <p className="bb-kicker">Shared foundation · proposed across both sites</p>
+        <h2 id="port1-shared-heading">One body of work, two purposes.</h2>
+        <p>Both sites reflect Graham’s work connecting public policy, program operations, and technology to people’s experience.</p>
+        <ol className="bb-shared-path" aria-label="Shared professional throughline">
+          <li>Public policy</li><li>Program operations</li><li>Technology</li><li>People’s experience</li>
+        </ol>
+        <div className="bb-shared-perspectives">
+          <p><strong>Personal portfolio</strong><span>Graham’s leadership, contribution, writing, and technical work.</span></p>
+          <p><strong>Applied Policy Systems LLC</strong><span>Company services, scoped deliverables, and client experience.</span></p>
+        </div>
+        <p className="bb-shared-status">Theme comparison only. No direction is selected; live websites are unchanged.</p>
+      </section>
       <section className="bb-section" id="port1-rationale"><p className="bb-kicker">The central idea</p><h2>Public work, made legible.</h2>
         <div className="bb-split"><div><h3>Why this direction</h3><p>Readers meet a leader who understands both program operations and the tools people encounter. Warm editorial typography signals reflection; an earthy green foundation keeps the tone grounded in public service.</p></div>
-          <div><h3>Distinct from the firm</h3><p>This is Graham’s first-person account of contribution, judgment and evidence. A hiring executive or collaborator should be able to follow the work to its sources, then choose a résumé, writing or conversation path.</p></div></div>
+          <div><h3>Same foundation, different role</h3><p>This is Graham’s first-person account of contribution, judgment, and evidence. A hiring executive or collaborator should be able to follow the work to its sources, then choose a resume, writing, or conversation path.</p></div></div>
       </section>
       <section className="bb-section" id="port1-palette"><p className="bb-kicker">Role-based color</p><h2>Warm paper, field-green, measured clay.</h2>
         <p>Use paper as the reading surface, evergreen as the anchor, and clay for purposeful emphasis. Ochre is annotation—not body text. Selectable values are embedded directly in each swatch.</p>

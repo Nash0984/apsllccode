@@ -1,12 +1,13 @@
 # Direction 2 — Systems Builder / Verifiable Systems
 
-**Status: proposed brand direction for owner comparison.** These boards are identity studies, not live pages, website redesigns, software demonstrations, or a claim of adoption.
+**Status: proposed brand direction for owner comparison.** These boards are identity studies, not live pages, website redesigns, software demonstrations, or a claim of adoption. The portfolio and APS express the same underlying expertise and work for different purposes; no direction has been selected.
 
 ## The distinction
 
 - **Graham O’Neill — Systems Builder:** speak to the reader through the person who understands how policy, operations and software meet in practice. Put engineering judgment and contribution before biography. The approved headline remains exact. A reader should find contribution, evidence/attribution and a useful next step in that order.
 - **Applied Policy Systems LLC — Verifiable Systems:** present work as something a client can inspect, question and scope. Lead with deliverables, review boundaries and next steps—not a founder résumé or a fixed service-count pitch. A prospect should understand service, deliverable, limits and next step.
-- The shared standard is practical, clear and accountable; the purpose and attribution change. Portfolio uses “I”; APS uses “we.”
+- The same shared foundation appears on both boards: **public policy → program operations → technology → people’s experience**. The portfolio emphasizes Graham’s leadership, contribution, writing, and technical work; APS emphasizes company services, scoped deliverables, and client experience.
+- The shared standard is practical, clear and accountable; the purpose and attribution change. Portfolio uses “I”; APS uses “we.” Keep both perspectives recognizable without making the sites say the exact same thing.
 
 ## Visual system and use
 

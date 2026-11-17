@@ -55,6 +55,19 @@ export default function PortfolioSystemsBuilder() {
         </header>
 
         <main id="port2-top">
+          <section className="bb-shared-thread" aria-labelledby="port2-shared-heading">
+            <p className="bb-kicker">Shared foundation · proposed across both sites</p>
+            <h2 id="port2-shared-heading">One body of work, two purposes.</h2>
+            <p>Both sites reflect Graham’s work connecting public policy, program operations, and technology to people’s experience.</p>
+            <ol className="bb-shared-path" aria-label="Shared professional throughline">
+              <li>Public policy</li><li>Program operations</li><li>Technology</li><li>People’s experience</li>
+            </ol>
+            <div className="bb-shared-perspectives">
+              <p><strong>Personal portfolio</strong><span>Graham’s leadership, contribution, writing, and technical work.</span></p>
+              <p><strong>Applied Policy Systems LLC</strong><span>Company services, scoped deliverables, and client experience.</span></p>
+            </div>
+            <p className="bb-shared-status">Theme comparison only. No direction is selected; live websites are unchanged.</p>
+          </section>
           <section className="bb-hero">
             <div className="bb-hero-layout">
               <div className="bb-hero-copy">
@@ -72,7 +85,7 @@ export default function PortfolioSystemsBuilder() {
                 <figcaption className="bb-meta">Personal identity only · supplied portrait</figcaption>
               </figure>
             </div>
-            <div className="bb-path-band"><strong>Policy → operations → software</strong> <span className="bb-meta">The route is the story; evidence shows who did what.</span></div>
+            <div className="bb-path-band"><strong>Policy → program operations → technology → people’s experience</strong> <span className="bb-meta">The shared route is the story; evidence shows who did what.</span></div>
           </section>
 
           <section className="bb-section" id="port2-direction">
