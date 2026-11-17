@@ -320,7 +320,7 @@ test("a newly discovered package makes the command-wiring regression fail for un
   assert.match(result.stdout, /packages\/new-runtime-check\/package\.json script "lint" must start with/u);
 });
 
-test("root quality commands reach new workspace checks exactly once and honor exclusions", (t) => {
+function makeQualityCommandFixture(t) {
   const rootManifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
   const fixture = makeFixture(t, { engine: rootManifest.engines.node });
   const marker = path.join(fixture, "checks-ran");
@@ -395,7 +395,7 @@ test("root quality commands reach new workspace checks exactly once and honor ex
   }
   expected.typecheck.unshift("root:typecheck:libs");
   expected.lint.push("root:lint:security");
-  const assertRootCoverage = (name) => {
+  const runRootCommand = (name) => {
     fs.rmSync(marker, { force: true });
     const result = spawnSync("pnpm", ["run", name], {
       cwd: fixture,
@@ -404,14 +404,30 @@ test("root quality commands reach new workspace checks exactly once and honor ex
       env: { ...process.env, PATH: `${binDir}${path.delimiter}${process.env.PATH}` },
     });
     assert.ifError(result.error);
+    assert.equal(result.signal, null, "Root check must exit normally, not be killed");
+    return result;
+  };
+  const readChecks = () => fs.existsSync(marker)
+    ? fs.readFileSync(marker, "utf8").trim().split("\n")
+    : [];
+  const assertRootCoverage = (name) => {
+    const result = runRootCommand(name);
     assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
-    const ran = fs.readFileSync(marker, "utf8").trim().split("\n");
+    const ran = readChecks();
     if (name === "typecheck") {
       assert.equal(ran[0], "root:typecheck:libs", "Build library references before package checks");
     }
     assert.deepEqual(ran.toSorted(), expected[name].toSorted(),
       `${name} must reach every selected script exactly once, without excluded or suffixed checks`);
   };
+  return {
+    fixture, rootManifest, newManifest, binDir, recordCommand,
+    runRootCommand, readChecks, assertRootCoverage,
+  };
+}
+
+test("root quality commands reach new workspace checks exactly once and honor exclusions", (t) => {
+  const { fixture, rootManifest, assertRootCoverage } = makeQualityCommandFixture(t);
   for (const name of ["lint", "typecheck"]) assertRootCoverage(name);
 
   // Mutation control: the previous selectors succeed but omit the guarded new
@@ -427,6 +443,90 @@ test("root quality commands reach new workspace checks exactly once and honor ex
     assert.throws(() => assertRootCoverage(name),
       { message: new RegExp(`${name} must reach every selected script exactly once`, "u") });
   }
+});
+
+for (const name of ["lint", "typecheck"]) {
+  test(`root ${name} fails when a newly discovered workspace package fails`, (t) => {
+    const {
+      fixture, rootManifest, newManifest, recordCommand, runRootCommand, readChecks,
+    } = makeQualityCommandFixture(t);
+    const destination = path.join(fixture, newManifest);
+    const manifest = JSON.parse(fs.readFileSync(destination, "utf8"));
+    const failureId = `deliberate-package-failure:${name}`;
+    const failureMessage = `Intentional fixture ${name} failure`;
+    manifest.scripts[name] = [
+      "node ../../scripts/check-node-runtime.mjs --preflight",
+      recordCommand(failureId),
+      `node -e 'console.error(${JSON.stringify(failureMessage)}); process.exit(23)'`,
+    ].join(" && ");
+    fs.writeFileSync(destination, JSON.stringify(manifest));
+
+    const assertFailurePropagates = () => {
+      const result = runRootCommand(name);
+      const output = `${result.stdout}\n${result.stderr}`;
+      // Prove the intended package ran, rather than passing because of an
+      // unrelated runtime, command-discovery, or tool failure.
+      assert.equal(readChecks().filter((id) => id === failureId).length, 1, output);
+      assert.match(output, new RegExp(failureMessage, "u"));
+      assert.ok(Number.isInteger(result.status) && result.status > 0,
+        `Root ${name} must report the package failure:\n${output}`);
+      if (name === "typecheck") {
+        assert.equal(readChecks()[0], "root:typecheck:libs", output);
+      } else {
+        assert.ok(!readChecks().includes("root:lint:security"), output);
+        assert.ok(!readChecks().includes("artifacts/personal-portfolio/package.json:typecheck"), output);
+      }
+    };
+    assertFailurePropagates();
+
+    // Mutation control: a root command that swallows the real package failure
+    // must be rejected by this same assertion.
+    fs.writeFileSync(path.join(fixture, "package.json"), JSON.stringify({
+      ...rootManifest,
+      scripts: { ...rootManifest.scripts, [name]: `${rootManifest.scripts[name]} || true` },
+    }));
+    assert.throws(assertFailurePropagates,
+      { message: new RegExp(`Root ${name} must report the package failure`, "u") });
+  });
+}
+
+test("a failed library-reference build stops root typecheck before any leaf checks", (t) => {
+  const {
+    fixture, rootManifest, binDir, recordCommand, runRootCommand, readChecks,
+  } = makeQualityCommandFixture(t);
+  fs.writeFileSync(path.join(binDir, "tsc"), [
+    "#!/bin/sh",
+    recordCommand("deliberate-library-build-failure"),
+    'echo "Intentional fixture library-reference failure" >&2',
+    "exit 29",
+    "",
+  ].join("\n"), { mode: 0o755 });
+
+  const assertBuildStopsLeaves = () => {
+    const result = runRootCommand("typecheck");
+    const output = `${result.stdout}\n${result.stderr}`;
+    assert.match(output, /Intentional fixture library-reference failure/u);
+    assert.deepEqual(readChecks(), ["deliberate-library-build-failure"],
+      "Failed library build must prevent every leaf typecheck");
+    assert.ok(Number.isInteger(result.status) && result.status > 0,
+      `Root typecheck must report the library build failure:\n${output}`);
+  };
+  assertBuildStopsLeaves();
+
+  // Mutation control: continuing after the failed prerequisite must be caught,
+  // even though the harmless leaf checks can all succeed.
+  assert.ok(rootManifest.scripts.typecheck.includes("pnpm run typecheck:libs &&"));
+  fs.writeFileSync(path.join(fixture, "package.json"), JSON.stringify({
+    ...rootManifest,
+    scripts: {
+      ...rootManifest.scripts,
+      typecheck: rootManifest.scripts.typecheck.replace(
+        "pnpm run typecheck:libs &&", "pnpm run typecheck:libs;",
+      ),
+    },
+  }));
+  assert.throws(assertBuildStopsLeaves,
+    { message: /Failed library build must prevent every leaf typecheck/u });
 });
 
 test("pnpm root and filtered commands reject an unsupported active Node before starting work", (t) => {
