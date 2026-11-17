@@ -93,12 +93,18 @@ the Google Workspace MX records and stops mail to the Google inboxes.
 | Watch paths | `apps/portfolio/*` |
 | Supported repository runtime | Node 26 |
 | Build environment variables | `NODE_VERSION=26`; `SKIP_DEPENDENCY_INSTALL=1` in production and preview |
-| Custom domain | `grahamoneill.com` is active in Cloudflare but not yet attached to this Pages project; the zone currently has no DNS records |
+| Custom domain | `grahamoneill.com` is attached and active on this Pages project. Its active Cloudflare zone has a proxied apex CNAME to `grahamoneill.pages.dev`; no `www` hostname is configured. |
 
 This Pages project builds the **original static portfolio**, not the interactive
 artifact under `artifacts/personal-portfolio`. Changing that target is a separate
 release decision. Its Node 26 setting does not change the deployed application
 architecture or verify a subsequent hosted build.
+
+The portfolio build source now sets canonical and social-share metadata to
+`https://grahamoneill.com` and packages the 1200 × 630 share image at
+`/og-image.png`. These code changes require an approved Pages release before
+they appear on the live site. The apex DNS change did not modify
+email-routing records.
 
 Both Pages projects exclude `ci/*` from preview deployment while keeping
 production deployments on `main` enabled. Their watch paths include the actual

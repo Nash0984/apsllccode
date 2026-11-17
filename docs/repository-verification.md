@@ -1,13 +1,172 @@
 # Repository verification
 
-## Current preparation update — November 14, 2026
+## Branch reconciliation and synchronization — November 17, 2026
 
-**Release remains no-go.** Git review/preparation, current-LTS alignment and
-incremental verification are owner-approved. A push is not approved: pushing
-the deployment-linked branch can publish changes. Canvas reconciliation is
-deferred; no snapshot has been refreshed or represented as current.
+**Bottom line:** the earlier path-only review was not reliable. Git history
+shows the root LLC source moved during migration and was later retained in a
+tracked backup; the active LLC is
+`artifacts/applied-policy-systems`. A branch path missing from the root therefore
+does not by itself mean its code is obsolete.
 
-This update supplements, rather than replaces, the dated inspection below.
+The code was rechecked against both rename history and the active workspace.
+The user-directed outcomes are recorded below; no old root application was
+merged wholesale into the current sites.
+
+### Current synchronization state
+
+The local and GitHub `main` branches had diverged after later task merges:
+three local commits and four GitHub commits shared the same base. The four
+GitHub commits include merged PR 50's Semaphore status verification. Their
+only overlapping path was this report; the histories merged cleanly on the
+review branch `review/sync-after-task-merges`. No force push or production
+deployment was used.
+
+Immediately before publishing that review branch, GitHub had these 13
+non-main branches:
+
+- `agent/contact-gate-no-alert-monitor`
+- `ci/portable-browser-test`
+- `ci/semaphore-same-sha-retry`
+- `ci/semaphore-status-verification`
+- `cleanup-remove-unused-loader2-import-10228479334298876644`
+- `fix-sensitive-data-logging-server-4354405929712987355`
+- `jules-18360010567828322121-0e261ff8`
+- `jules-7082215905881836608-04acbf68`
+- `jules-8227949978481018772-03c5c19e`
+- `jules-982111295384837896-b3e84964`
+- `perf-optimize-formal-logic-cache-15890600313216583908`
+- `perf-optimize-platform-pillars-12498513308291906297`
+- `security-fix-info-disclosure-api-5091002194190268189`
+
+PR 51 was the only open pull request at that point. PR 42 is closed and its
+remote branch remains; PR 50 is merged and its remote branch remains. The
+review branch above adds one more non-main reference when published.
+
+The following branch ledger records the initial review; it is not itself a
+current list of remote refs.
+
+| Branch reviewed | Rename-aware finding |
+| --- | --- |
+| `agent/contact-gate-no-alert-monitor` | The monitor removal is already in current main (`c7e4b06`); current mail delivery still enforces the one-time challenge claim. The branch version removes that protection, so it must not be merged unchanged. |
+| `ci/portable-browser-test` | The portable Chromium-path validation was adapted into the personal-portfolio test helpers. Its `/repl/tools/bin/chromium` fallback, Linux-only dependency exclusions and removal of Node-runtime wrappers were not adopted. Its 976-file evidence corpus remains on the branch and was not copied. |
+| `claude/sync-gitbook-richtext-tests` | Its token-restoration test change is present in `main` as `5be41c3`; the exact-duplicate remote branch reference was removed. |
+| `cleanup-remove-unused-loader2-import-10228479334298876644` | The old root `ContactForm.tsx` is not part of either active site; the import-only cleanup has no current target. |
+| `fix-sensitive-data-logging-server-4354405929712987355` | The old root `server.ts` is no longer an active service. Current API failure logs use fixed event names and request IDs, not contact form contents. |
+| `fix/test-chat-missing-api-key-16226093371960455631` | The old `/api/chat` test is superseded; active AI endpoint tests verify a generic 503 when configuration is missing. |
+| `jules-10210180320825238870-30d9d1b2` | The Gemini cache and client-error test work was ported in `1ca6a4a` and improved in the active service; its npm lockfile changes are not part of this pnpm workspace. |
+| `jules-14090200744271550525-3a3386e6` | Its additional ResearchPage optimization is archived as a non-live source file under `.migration-backup/branch-archives/pr-13-research-performance/`; the remote branch reference has since been removed. |
+| `jules-16483231916620770712-94679f06` | Closed PR 41 targeted the retired chat route and replaced `_redirects` with the different `_routes.json` mechanism. It was not ported; current redirects and active AI-boundary tests remain, and the remote ref has since been removed. |
+| `jules-18360010567828322121-0e261ff8` | The active health test covers more cases. Its unused `update-check.cjs` only fetches `main` and prints Git status, so it was not made an application or CI dependency. |
+| `jules-6505043592417936693-8c69cf83` | The active Pages middleware has an explicit origin allowlist, blocks untrusted state-changing requests and has regression tests; the branch's old root server is gone. |
+| `jules-7082215905881836608-04acbf68` | The exact five changed files from PR 42 are archived under `.migration-backup/branch-archives/pr-42-research-refactor/`, outside the active build. PR 42 was closed without merging; its remote branch remains. |
+| `jules-8227949978481018772-03c5c19e` | Its missing-key test targets the retired chat route; the active AI tests cover the current 503 behavior. |
+| `jules-8643412578970933680-42cb5bb5` | The health-test patch is equivalent to code already on main; the exact-duplicate remote branch reference was removed. |
+| `jules-982111295384837896-b3e84964` | The current workspace already declares `@google/genai` at `^1.52.0`; its missing-key test is covered by active tests. Its root npm lockfile is obsolete. |
+| `perf-optimize-formal-logic-cache-15890600313216583908` | Cache behavior is already ported and bounded in the active Gemini service, with retry and eviction tests. |
+| `perf-optimize-platform-pillars-12498513308291906297` | This optimizes the retired `Platform` page; current `/expertise` and `/capabilities` routes redirect to `/services`. |
+| `security-fix-info-disclosure-api-5091002194190268189` | Current AI handlers return fixed error messages and log request IDs rather than provider details. The old root endpoints are not used. |
+
+Two exact-duplicate remote references were removed after confirming their commits
+were already represented in `main` and neither had a pull request. Subsequent
+task merges and cleanup changed the remote branch count; the current 13 branch
+references are listed above.
+
+Local-only references were checked separately:
+
+- `ci/portable-browser-test` was removed locally only after confirming its
+  unpublished solo-ownership note is already in `main`; the GitHub branch
+  remains.
+- `ci/semaphore-quality` and `subrepl-cs6bczwc` pointed to commits already in
+  `main`, so their redundant local references were removed.
+- `replit-agent` remains a local snapshot, not a GitHub branch. Its final tree
+  differs from `main` in only two files: older workflow commands without the
+  Node 26 wrapper and an older GitBook test that does not restore its token.
+  Its 95 commits outside `main` are being preserved until the owner decides
+  whether to remove that local historical reference.
+- The domain note is already on `origin/main`; the local `main` had no unpublished
+  domain-note commit to push before this reconciliation.
+
+Cloudflare's current watch lists do not include the non-live archive or the
+new portfolio test helper, so these changes do not trigger a site deployment.
+No Cloudflare setting or queued deployment was changed. The portfolio and LLC
+production projects remain configured as before.
+
+## Semaphore branch-check verification — November 17, 2026
+
+### Access route
+
+The Semaphore MCP tools still return “Semaphore MCP read tools are disabled
+for this organization.” This limitation applies to that MCP route; it does not
+prevent access through the separately connected Semaphore API integration.
+That API returned HTTP 200 for organization project listing and workflow and
+pipeline reads. It confirmed the private `apsllccode` project
+(`ceb0089b-6c3a-445a-802c-0c24af7a3333`), its GitHub App repository connection,
+and branch, pull-request and forked-pull-request triggers. No Replit package,
+application dependency, or GitHub Actions workflow was added or used as CI
+evidence.
+
+### Verified branch run and commit status
+
+The successful `ci/portable-browser-test` branch run finished on November 14
+with Semaphore pipeline result `passed` for commit
+`6b312c1e97e36d40436f63648276291a55f44a3a`. The [Semaphore workflow and
+pipeline](https://jawn.semaphoreci.com/workflows/734891ef-ddba-4fb9-a964-7e2288536c77?pipeline_id=6e00e67b-c870-4037-be19-eedaa09c1230)
+reports that exact branch and commit. GitHub's commit-status endpoint for the
+[same commit](https://github.com/Nash0984/apsllccode/commit/6b312c1e97e36d40436f63648276291a55f44a3a)
+returns three successful `ci/semaphoreci/push` statuses and three successful
+`ci/semaphoreci/pr` statuses; their target URLs point to the Semaphore workflow
+and pipeline. Semaphore results appear as GitHub **commit statuses**, so the
+`check-runs` endpoint alone is not a complete way to look for them.
+
+### Historical PR 42 status run
+
+At the time of this check, PR 42 was open, not draft, at head commit
+`0783bf63799560dab185b01a33e7a244dd2a9dee`. Before a manual trigger, no
+Semaphore workflow was listed for its branch. An
+[API-triggered run for `refs/pull/42`](https://jawn.semaphoreci.com/workflows/ff8569c7-20ff-496b-8286-fda39cf8c02e?pipeline_id=dfd46bb7-9652-42fb-8e1d-0c33eb779bd0)
+on that exact commit ended `failed` with result reason `stuck`, before any
+blocks or jobs were created. It did not post a Semaphore status to the commit.
+This was a provider startup failure, not a test failure or a passing check.
+PR 42 has since been closed without merging; its source is preserved in the
+non-live archive and its remote branch remains. GitHub's commit-status endpoint
+continued to return no statuses for its head after the run.
+
+### Repeatable verification route
+
+1. Use the connected Semaphore API route, not the disabled MCP read route, to
+   list `/api/v1alpha/projects?page=1` and find `apsllccode`.
+2. List workflows at
+   `/api/v1alpha/plumber-workflows?project_id=<project-id>` (optionally filter
+   by `branch_name`). Read the workflow's `commit_sha` and `initial_ppl_id`,
+   then fetch `/api/v1alpha/pipelines/<initial_ppl_id>`. Confirm the branch,
+   exact commit, `state: done`, and `result: passed` before calling it a pass.
+3. Open that exact GitHub commit's status page or read
+   `/repos/Nash0984/apsllccode/commits/<sha>/status`. Confirm the
+   `ci/semaphoreci/*` context is successful and its `target_url` opens the
+   same Semaphore workflow. Do not use GitHub Actions check-runs as a substitute
+   for this status lookup.
+4. If the MCP route reports its organization-level read restriction, switch to
+   the separate connected Semaphore API route. If a run remains stuck before
+   jobs start, report that as an execution-start failure and do not treat it as
+   a code-check result.
+
+The November 16 local workspace verification used Node 26. Two
+default-concurrency full-suite attempts hit a 30-second page-load timeout in
+the LLC browser test; the isolated test passed, and serializing the portfolio
+test files made all 62 tests pass. The subsequent full `pnpm run ci` passed
+typecheck, lint, tests, site builds and the API-server build. The separate
+dependency audit reported no known vulnerabilities. No new dependency was
+added.
+
+## Historical preparation snapshot — November 14, 2026
+
+**Status at that time: release no-go.** This November 14 snapshot is retained
+for provenance only. Its branch counts, pull-request state and push approval
+are not current; use the November 16 reconciliation and CI evidence above for
+the latest verified state.
+
+The dated findings below remain historical evidence and must not be treated as
+today's code or Git state.
 
 ### Verified in this preparation pass
 
@@ -87,7 +246,7 @@ and present the exact release impact. Earlier statements about hosted settings,
 remote CI blockers or live delivery below remain historical until freshly
 verified; they are not newly certified by this update.
 
-## Open pull-request review — November 14, 2026
+## Historical open pull-request review — November 14, 2026
 
 **Subsequent decision:** the owner approved Semaphore instead of upgrading
 GitHub Actions, and the quality Actions workflow is now disabled. The source
@@ -465,3 +624,30 @@ review, tests and external-service verification have distinct scopes.
 | Production database | Not applicable: no application database is used or migrated |
 | Revertibility | Additive documentation/preview configuration change; original evidence and saved history preserved |
 | Deployment/remote enforcement | No-go: remote CI account blocker, runtime mismatch and unverified live service controls remain |
+
+## Semaphore PR failure-status verification — November 17, 2026
+
+A controlled test used the `ci/semaphore-status-verification` branch and
+[PR 50](https://github.com/Nash0984/apsllccode/pull/50). The `ci/*` branch
+filter and `[CF-Pages-Skip]` commit prefix kept this test out of production
+deployments. A temporary command at the start of the real **Typecheck, tests
+and builds** block printed `Controlled status-verification failure` and exited
+with code 42. That command was removed in the next commit; the production
+pipeline definition has no test-only failure step.
+
+The [failing PR commit](https://github.com/Nash0984/apsllccode/commit/9595386b1c4e23e02fc07bcef26fb25e9e615cc4)
+received the GitHub commit status
+`ci/semaphoreci/pr: Typecheck, tests and builds` with state `failure`.
+Its target is the exact [Semaphore PR workflow and pipeline](https://jawn.semaphoreci.com/workflows/3c2a4173-b7ba-4d8a-83a5-8159f199736a?pipeline_id=e81f69b5-492e-46f5-82ab-174cb5180201).
+Semaphore reports that block as failed from a real job; the independent
+dependency/license and security blocks passed. The status is a Semaphore
+commit status, not a GitHub Actions check.
+
+The follow-up removed the intentional failure. On
+[the follow-up PR commit](https://github.com/Nash0984/apsllccode/commit/169b2c5ac86a02ecc968fb502254176e959988e2),
+GitHub showed all three `ci/semaphoreci/pr` contexts as `success`, linked to
+the [passing Semaphore PR workflow and pipeline](https://jawn.semaphoreci.com/workflows/ccdc742b-28dc-4682-8484-64c85ae7e2c7?pipeline_id=679680e9-d176-48df-9bb2-b858b07fb71b).
+The original failed status remains attached to its original commit, while the
+PR head and its current status rollup are green after the follow-up. The
+[PR status page](https://github.com/Nash0984/apsllccode/pull/50) shows the
+current result and provides the Semaphore run links.

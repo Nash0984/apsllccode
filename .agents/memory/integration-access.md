@@ -73,6 +73,20 @@ Once an authorized route has successfully read the needed private repositories,
 use it for the remaining source work instead of repeating access checks or
 treating a different connector's limitation as a prerequisite.
 
+When a Git command deletes a remote ref but the editor's safety gate rejects
+the local tracking-ref update, verify the remote first; never blindly repeat
+the destructive push. If the remote ref is gone, prune only the stale local
+tracking ref with the explicitly permitted Git command.
+
+**Why:** A guarded remote deletion succeeded before the local ref lock was
+blocked, so treating the overall command failure as proof that nothing happened
+could cause an unsafe retry.
+
+**How to apply:** Separate remote state from local tracking state. Confirm the
+remote ref's current SHA, then use a narrowly scoped `fetch --prune` when the
+remote deletion is already confirmed. Do not bypass the safety gate for broad
+or unverified Git operations.
+
 **Why:** The owner explicitly states that GitHub is already fully connected
 and no additional access remains to grant. Working CLI/API and Git-proxy reads
 must advance the website task, not lead back to permission requests.
@@ -88,6 +102,21 @@ Do not generalize the GitHub runtime limitation to all connected services. Autho
 **Why:** Alternate connected services successfully exposed project records and a named product description even while GitHub repository access remained unavailable.
 
 **How to apply:** Use narrowly scoped, read-only inventory and documentation calls to identify candidate applications. A database name or deployment record is a lead, not proof of application behavior, authorship, completion or a public live URL; verify those separately before publishing portfolio claims.
+
+## Semaphore API and MCP are separate access routes
+
+A Semaphore MCP read denial for an organization does not establish that the
+separate Semaphore API integration is unavailable. The API route can still
+read projects, workflows, pipelines and their commit-linked results.
+
+**Why:** The MCP tools returned an organization-level read restriction while
+the separately connected API route successfully read the same organization's
+project and CI history.
+
+**How to apply:** Check the available integration routes and use the working
+API route for read-only CI verification. Treat the MCP restriction as specific
+to that route; do not reconnect credentials or claim that Semaphore history is
+inaccessible without checking the API route.
 
 Identify software sources to the owner using the GitHub owner/repository **and the exact corresponding Replit project name** together.
 
