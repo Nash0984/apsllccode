@@ -1,13 +1,16 @@
 # Direction 1 — Leadership / Civic delivery
 
-**Status: proposed exploration, not an approved production identity.** This direction tests a public-service leadership narrative for Graham alongside a distinct, practical delivery identity for Applied Policy Systems.
+**Status: proposed exploration, not an approved production identity.** This direction tests a public-service leadership narrative for Graham alongside a company-facing delivery perspective for Applied Policy Systems. Both refer to the same underlying expertise and work; neither represents an independent or conflicting identity.
+
+## Shared foundation across all four comparisons
+Each proposed board now carries the same visual throughline: **public policy → program operations → technology → people’s experience**. The personal portfolio emphasizes Graham’s leadership, contribution, writing, and technical work. Applied Policy Systems emphasizes company services, scoped deliverables, and client experience. Keep that relationship visible without copying the same page purpose or choosing a color/type direction in advance.
 
 ## Distinction
 The portfolio is an individual’s point of view: warm paper, editorial serif, human portrait, and evidence-led project sheets. Leadership and practical outcomes lead, while build work is shown as real, inspectable evidence. APS speaks as a firm: civic green-blue, sturdy public-information typography, and a delivery brief structure that names possible outputs and boundaries. It is not a second résumé.
 
 ## Reading order
 - **Portfolio:** approved headline → who Graham serves / what he does → contribution and evidence → project notes or writing → résumé or collaboration next step. Keep source and role context beside claims. Do not force personal contact into a sales path.
-- **APS:** client problem → what we can examine or produce → deliverable and limits → relevant evidence with attribution → discuss a project. Keep founder biography out of the opening pitch.
+- **APS:** client problem → what we can examine or produce → deliverable and limits → relevant evidence with attribution → discuss a project. Keep founder biography out of the opening pitch; retain the visible connection to the same founder and body of expertise.
 - **Future software presentation:** identify the actual public/applicant/taxpayer entry, inputs, outcome, help and correction path, and role handoffs. If the work is internal-only, label that scope plainly. These boards do not demonstrate or claim product capability.
 
 ## Visual rules (proposed)

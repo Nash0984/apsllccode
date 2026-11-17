@@ -27,10 +27,23 @@ export default function ApsCivicDelivery() {
           <div className="bb-ui"><div className="bb-mark-row"><img className="bb-mark" src="/__mockup/images/aps-cube.svg" alt="Applied Policy Systems custom cube mark" /><span>Applied Policy<br/>Systems LLC</span></div><p className="bb-fontlabel">Exact existing custom mark · paired with readable wordmark</p><p>Mark stays intact; do not redraw, crop, distort, or add text inside it.</p></div>
         </div>
       </header>
+      <section className="bb-shared-thread" aria-labelledby="aps1-shared-heading">
+        <p className="bb-kicker">Shared foundation · proposed across both sites</p>
+        <h2 id="aps1-shared-heading">One body of work, two purposes.</h2>
+        <p>Both sites reflect Graham’s work connecting public policy, program operations, and technology to people’s experience.</p>
+        <ol className="bb-shared-path" aria-label="Shared professional throughline">
+          <li>Public policy</li><li>Program operations</li><li>Technology</li><li>People’s experience</li>
+        </ol>
+        <div className="bb-shared-perspectives">
+          <p><strong>Personal portfolio</strong><span>Graham’s leadership, contribution, writing, and technical work.</span></p>
+          <p><strong>Applied Policy Systems LLC</strong><span>Company services, scoped deliverables, and client experience.</span></p>
+        </div>
+        <p className="bb-shared-status">Theme comparison only. No direction is selected; live websites are unchanged.</p>
+      </section>
       <section className="bb-section" id="aps1-idea"><p className="bb-kicker">Position before decoration</p><h2>Make the public program practical.</h2>
         <div className="bb-split"><div><h3>What prospects need to know</h3><p>We help connect policy to program operations, write build-ready requirements, and prototype traceable rules and tools. Those are flexible themes—not a fixed service count or universal promise.</p></div>
           <div><h3>Where trust comes from</h3><p>Show the client problem, possible work product, assumptions and boundaries, then the next conversation. Attribute prior career evidence to the founder’s earlier work rather than implying it was an LLC engagement.</p></div></div>
-        <details><summary>How this differs from Graham’s personal identity</summary><p>APS uses “we” for the firm’s approach and services. The portfolio uses “I” for Graham’s own work and judgment. Shared standards of clarity and accountability remain; audience, attribution, and purpose differ.</p></details>
+        <details><summary>How the firm relates to Graham’s portfolio</summary><p>APS uses “we” for the firm’s approach and services. The portfolio uses “I” for Graham’s own work and judgment. Both reflect the same underlying expertise; audience, attribution, and purpose differ.</p></details>
       </section>
       <section className="bb-section" id="aps1-palette"><p className="bb-kicker">Role-based color system</p><h2>Civic evergreen with a copper signal.</h2>
         <p>Green-blue carries dependable service structure; mineral neutrals keep documents readable. Copper marks a prompt or key detail, not a large field of body text. The palette retains a recognizable civic character without claiming government status.</p>

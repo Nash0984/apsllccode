@@ -139,6 +139,17 @@
 [data-brand-board="BRAND-PORT-2"] .bb-portrait img { width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: saturate(.82); }
 [data-brand-board="BRAND-PORT-2"] .bb-path-band { margin: 1.5rem 0; padding: 1.1rem; border-top: 1px solid var(--bb-border); border-bottom: 1px solid var(--bb-border); }
 [data-brand-board="BRAND-PORT-2"] .bb-path-band strong { color: var(--bb-primary); }
+[data-brand-board] .bb-shared-thread { margin: 1rem 0 1.5rem; padding: clamp(1rem, 2.5vw, 1.5rem); border-block: 1px solid var(--bb-border); border-inline-start: 5px solid var(--bb-primary); background: var(--bb-muted); }
+[data-brand-board] .bb-shared-thread h2 { margin: .15em 0 .35em; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+[data-brand-board] .bb-shared-thread > p { margin: .4em 0; }
+[data-brand-board] .bb-shared-path { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0; padding: 0; list-style: none; }
+[data-brand-board] .bb-shared-path li { padding: .45rem .15rem 0; border-top: 2px solid var(--bb-primary); font-weight: 700; }
+[data-brand-board] .bb-shared-path li::before { content: counter(list-item, decimal-leading-zero) " · "; color: var(--bb-primary); font: 700 .8em var(--bb-mono); }
+[data-brand-board] .bb-shared-perspectives { display: grid; gap: .6rem; }
+[data-brand-board] .bb-shared-perspectives p { margin: 0; padding: .7rem; border: 1px solid var(--bb-border); background: var(--bb-background); }
+[data-brand-board] .bb-shared-perspectives strong, [data-brand-board] .bb-shared-perspectives span { display: block; }
+[data-brand-board] .bb-shared-perspectives strong { color: var(--bb-primary); }
+[data-brand-board] .bb-shared-status { color: var(--bb-muted); font-size: .88rem; }
 [data-brand-board="BRAND-PORT-2"] .bb-light-dark { display: grid; gap: 1rem; }
 
 /* Verifiable Systems: formal document framing and a visible scope boundary. */
@@ -168,6 +179,7 @@
   [data-brand-board] .bb-swatch-row { grid-template-columns: repeat(5, minmax(0,1fr)); }
   [data-brand-board] .bb-scale { grid-template-columns: repeat(10, minmax(0,1fr)); }
   [data-brand-board] .bb-grid--2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  [data-brand-board] .bb-shared-perspectives { grid-template-columns: repeat(2, minmax(0,1fr)); }
   [data-brand-board="BRAND-PORT-2"] .bb-light-dark,
   [data-brand-board="BRAND-APS-2"] .bb-light-dark { grid-template-columns: repeat(2, minmax(0,1fr)); }
   [data-brand-board="BRAND-APS-2"] .bb-ledger-row { grid-template-columns: minmax(8rem,.7fr) 2fr; gap: 1rem; }

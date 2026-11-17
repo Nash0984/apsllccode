@@ -2,7 +2,7 @@
 
 **Status:** Proposed comparisons; not approved for adoption or applied to either live website.  
 **Prepared:** November 14, 2026, America/New_York.  
-**Preservation:** Canvas and Google Drive only, as requested. No new Miro board.
+**Preservation:** Existing Canvas, Google Drive folder and Miro design-record board are used; no separate Miro board is created.
 
 ## Bottom line
 
@@ -33,7 +33,7 @@ APS retains the exact existing custom cube mark and adjacent readable company na
 
 **Owner clarification — November 17, 2026:** both websites are Graham in different professional contexts, describing the same underlying expertise and work. All retained directions must preserve a recognizable relationship in voice, terminology, factual claims and visual character. Different audiences justify different emphasis, not unrelated personalities or artificial differences. No direction, combination or overall rebrand has been selected.
 
-This clarification updates the common design brief for all variations, including historical references. It does not mean their individual components, canvas views, offline exports or Drive snapshots have been revised. Keep each variation's live/proposed/deprecated status and theme explicit, preserve alternatives for comparison, and record actual revisions separately.
+This clarification has now been applied to all four proposed component boards and their shared guidance: each shows the common policy-to-people throughline and both site purposes. Their separate palettes, type choices and themes remain comparison options. No variation is selected, no live website changed, and older site-review mockups remain historical/deprecated. The individual offline exports, Drive files, Canvas frames and Miro record are reconciled separately in [the design-record reconciliation](design-reconciliation.md).
 
 - **Personal:** first person; distinguish Graham's own contribution, the team's work, evidence and limitations. Support hiring, collaboration, writing and résumé exploration without forcing every reader into an LLC sales funnel.
 - **APS:** company voice; explain relevant services, outputs, review boundaries and an appropriate engagement next step. Do not turn the firm into a duplicate résumé or attribute earlier career work automatically to LLC engagements.
@@ -63,4 +63,4 @@ The sandbox typecheck and production build passed under the project's Node 26 la
 
 The offline export is separately checked without network access. Detailed results are retained in `verification.json`; do not treat these checks as screen-reader testing, a full WCAG audit, validation of product behavior or approval of public website copy.
 
-Any selection or combination remains an owner decision. No live-site redesign, publishing, GitHub push, application dependency change, backend change or Miro write is part of this delivery.
+Any selection or combination remains an owner decision. No live-site redesign, publishing, GitHub push, application dependency change or backend change is part of this reconciliation.
