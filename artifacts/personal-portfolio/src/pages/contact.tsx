@@ -63,6 +63,11 @@ export default function Contact() {
         </p>
       </div>
 
+      <p className="measure">
+        For a consulting engagement, I work through Applied Policy Systems LLC. Mention the organization
+        and project in your email; for a role or personal collaboration, contact me directly here.
+      </p>
+
       <h2>Where I can be useful</h2>
       <ul className="help-grid">
         {HELP.map((h, i) => (

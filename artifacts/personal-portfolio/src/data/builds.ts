@@ -61,7 +61,7 @@ export const BUILDS: Build[] = [
     ],
     decisions: [
       { title: 'Unknown beats a confident wrong number', choice: 'Missing policy authority returns an unknown value.', tradeoff: 'Fewer instant answers for families, but no fabricated amounts that a worker later has to walk back.' },
-      { title: 'One core, several doors', choice: 'Portal and Mobile share the eligibility and casework core.', tradeoff: 'Channel teams move slower on core changes, but a household cannot get two different answers from two apps.' },
+      { title: 'One core, several doors', choice: 'Portal and Mobile share the eligibility and casework core.', tradeoff: 'A core rule change can affect both channels; each still needs checks for its version, inputs, dates and source availability.' },
       { title: 'Consent before cross-program use', choice: 'Tax-linked referrals stop at a consent check.', tradeoff: 'Some eligible families are never screened, which is the price of using tax data only with permission.' },
     ],
     boundary: [

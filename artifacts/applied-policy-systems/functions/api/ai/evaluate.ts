@@ -66,7 +66,7 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
   const { fileData, policyId, persona } = parsed.data;
 
   let systemInstruction = BASE_SYSTEM_INSTRUCTION;
-  systemInstruction += `\n\n[SYSTEM DIRECTIVE: ENFORCE ONTOLOGICAL NODE]\n${VERIFICATION_RULES[policyId]}`;
+  systemInstruction += `\n\n[DOCUMENT REVIEW TOPIC: UNVALIDATED REFERENCE CONTEXT]\nThe following topic examples and source labels are not an authoritative, complete or current rule set. Verify applicability separately; never convert these examples into required evidence, legal thresholds or official decisions.\n${VERIFICATION_RULES[policyId]}`;
   systemInstruction += `\n\n${PERSONA_INSTRUCTIONS[persona]}`;
 
   try {

@@ -14,11 +14,12 @@ fi
 node_major="$(tr -d '[:space:]' < .nvmrc)"
 [[ "$node_major" =~ ^[0-9]+$ ]] || { echo "Invalid .nvmrc major." >&2; return 1; }
 ci_tools="$(mktemp -d "${TMPDIR:-/tmp}/aps-ci-node.XXXXXX")"
+node_dist="https://nodejs.org/dist/latest-v${node_major}.x"
 curl --fail --silent --show-error --location --retry 3 --proto '=https' --tlsv1.2 \
-  "https://nodejs.org/dist/latest-v${node_major}.x/SHASUMS256.txt" \
+  "$node_dist/SHASUMS256.txt" \
   --output "$ci_tools/SHASUMS256.txt"
 node_checksum="$(awk -v major="$node_major" \
-  '$2 ~ ("^node-v" major "\\.[0-9]+\\.[0-9]+-linux-x64\\.tar\\.xz$") {print $1 "  " $2}' \
+  '$2 ~ ("^node-v" major "\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?-linux-x64\\.tar\\.xz$") {print $1 "  " $2}' \
   "$ci_tools/SHASUMS256.txt")"
 [[ "$(printf '%s\n' "$node_checksum" | wc -l)" -eq 1 && -n "$node_checksum" ]] \
   || { echo "Expected exactly one official Node archive checksum." >&2; return 1; }
@@ -42,4 +43,3 @@ npm install --prefix "$ci_tools/pnpm" --ignore-scripts --no-audit --no-fund "pnp
 export PATH="$ci_tools/pnpm/node_modules/.bin:$PATH"
 node --version
 pnpm --version
-node scripts/check-node-runtime.mjs

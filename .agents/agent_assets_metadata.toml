@@ -210,3 +210,31 @@ mtime_ms = 1794711215411
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/904d429a-7163-4ba3-8ac3-ebdb11b7ffe0/180dd4b1-034c-41eb-96f0-92c0390de38b"
 storage_version_token = "1794711426845674"
 content_type = "text/html"
+
+[[outputs]]
+id = "YX_ynIUBaNwq_l_t_5xP8"
+uri = "file://generated-artifacts/journey-map/original-software-journey-map.html"
+type = "html"
+title = "Original-software journey map and integration decisions"
+description = "Consolidated applicant, taxpayer, staff and website-visitor journeys, with a specific integration choice, supporting evidence and remaining gates for each experience."
+logical_id = "f1a28f4a-c97c-4878-aa14-7940cef337e7"
+content_hash = "sha256:aaf6a1386b76c0a5cdb921b457559d0223c465818d1d76a968dfbe1d30e433f8"
+size = 38986
+mtime_ms = 1794928848729
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/f1a28f4a-c97c-4878-aa14-7940cef337e7/b7de3388-2961-4884-82aa-583a2965d9d4"
+storage_version_token = "1794928860632534"
+content_type = "text/html"
+
+[[outputs]]
+id = "gWgkC8LiWt68B5VlpSCSG"
+uri = "file://generated-artifacts/standards-reuse-search/reuse-findings.html"
+type = "html"
+title = "Standards and user-needs reconciliation"
+description = "Existing accessibility, plain-language, program, tax, AI-governance, competitor and user-research evidence reconciled against the original-software journeys, with limits and release gates."
+logical_id = "f477caea-817e-48ca-94df-f26389cdacd4"
+content_hash = "sha256:a30b95dcd57547b6e94b7f913944bf66431255e17ee3134b125cc69854d5deb8"
+size = 32921
+mtime_ms = 1794930705262
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:428a3ba1-dcc9-414c-a74c-7e6dfdb67832/f477caea-817e-48ca-94df-f26389cdacd4/5206912b-9330-42e1-8886-76805356a319"
+storage_version_token = "1794930728506654"
+content_type = "text/html"

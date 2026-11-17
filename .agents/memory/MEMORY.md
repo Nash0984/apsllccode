@@ -17,6 +17,7 @@
 - [Platform portability](platform-portability.md) — do not introduce Replit-specific application, test or CI dependencies; use portable interfaces.
 - [Persistence testing](contact-budget-testing.md) — simulator adapters can silently discard persistence settings; prove remaining allowance survives full runtime disposal.
 - [Node runtime version policy](node-runtime-version-policy.md) — target the current suitable LTS and verify the actual editor shell; failed catalog routes do not prove platform-wide limits.
+- [Node worker launch context](node-worker-launch-context.md) — expanded startup flags can break solver workers; qualify clean-launch test results separately from ordinary startup.
 - [Contact alert scope](contact-alert-privacy.md) — owner does not want a separate webhook-based contact alert destination; do not add one unless requested.
 - [Contact verification limits](contact-verification-boundaries.md) — managed challenges reduce abuse; provider token reuse detection is not a globally atomic replay barrier.
 - [Print pagination validation](print-pagination-validation.md) — verify actual A4 and Letter PDF pages; screen geometry and keep-together CSS alone do not prove pagination.
@@ -26,3 +27,4 @@
 - [Canvas reference labels](canvas-reference-labels.md) — managed artifact titles reset; use persistent adjacent labels and preserve theme references for reusable deprecated designs.
 - [Portfolio domain](portfolio-domain.md) — grahamoneill.com is owner-registered; verify hosting and DNS before treating it as live.
 - [Solo ownership](solo-ownership.md) — the user owns and operates this workspace alone; assess unclear files by evidence, not assumptions about other contributors.
+- [Fragment navigation timing](fragment-navigation-timing.md) — reduced motion does not prevent font-swap layout shifts; test delayed fonts and never override subsequent visitor scrolling.

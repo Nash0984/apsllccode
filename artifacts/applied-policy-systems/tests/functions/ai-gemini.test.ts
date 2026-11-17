@@ -136,7 +136,7 @@ test("POST /api/ai/evaluate prompt", async (t) => {
     const body = { fileData: { mimeType: "image/png", data: "AA==" }, policyId: "earned-income", persona: "client" };
     await evaluate.onRequestPost({ request: post("/api/ai/evaluate", body), env });
     const system = systemText(calls[0]);
-    hasText(system, "ENFORCE ONTOLOGICAL NODE");
+    hasText(system, "UNVALIDATED REFERENCE CONTEXT");
     hasText(system, "GROSS_INCOME");
     hasText(system, "RESIDENT NAVIGATOR");
     assert.deepStrictEqual(calls[0].body.contents[0].parts[1].inlineData, { data: "AA==", mimeType: "image/png" });
@@ -162,6 +162,30 @@ test("POST /api/ai/evaluate prompt", async (t) => {
       assert.equal(res.status, 200);
       hasText(systemText(calls[0]), node);
       hasText(systemText(calls[0]), 'ELIGIBILITY WORKER');
+    }
+  });
+
+  await t.test("assembled prompts for both personas keep every topic illustrative and source-bounded", async () => {
+    for (const persona of ['client', 'worker']) {
+      for (const policyId of ['earned-income', 'id-citizenship', 'residency', 'asset-verification', 'abawd-work']) {
+        const calls = stubGemini(JSON.stringify({ status: "draft", message: "Review needed", extractedData: [] }));
+        const response = await evaluate.onRequestPost({
+          request: post("/api/ai/evaluate", { fileData: { mimeType: "image/png", data: "AA==" }, policyId, persona }), env,
+        });
+        assert.equal(response.status, 200);
+        const system = systemText(calls[0]);
+        hasText(system, 'not an authoritative, complete or current rule set');
+        hasText(system, 'illustrative model estimate only');
+        hasText(system, 'A score of 1.0 does not prove compliance');
+        hasText(system, 'if their applicability or currency is unknown, say so');
+        for (const unsupported of [
+          'Execute deterministic extraction', 'MUST provide a deterministic audit trail',
+          'Primary_Tier_1.0', 'Secondary_Tier_0.5', 'Deterministic_Constraint',
+          'strictly based on the Evidence_Hierarchy', 'explicitly citing the statute',
+        ]) {
+          lacksText(system, unsupported);
+        }
+      }
     }
   });
 });

@@ -7,7 +7,10 @@ improvements to the existing sites. Home now has a compact software overview,
 clearer headline treatment and résumé/hiring actions. Work has an explicit
 topic/search reset and accurate instructions; Work/Writing fragment navigation
 accounts for the sticky header. Contact now reports denied clipboard access
-with a visible, announced fallback. See the [current revision and verification](README.md#existing-site-improvements--17-november-2026).
+with a visible, announced fallback. The latest holistic refresh clarified that
+the four software entries are related examples, not four unrelated products,
+and removed an absolute cross-channel answer guarantee for JAWN. See the
+[current revision and verification](README.md#current-whole-site-review-and-changes--17-november-2026).
 The original-product demonstration and remaining review gates below are not
 waived by these changes.
 
@@ -17,7 +20,7 @@ waived by these changes.
 
 Keep the approved first-person headline and the connection between public-program leadership and hands-on development. Challenge the fixed four-project framing, the narrow calculator description of the now-broader income application, the linear JAWN diagram and absolute architecture promises, duplicated full explorers, and the lack of a clear distinction between personal contact and an LLC engagement.
 
-The ordered source/copy review covers Home → Work → Writing → Résumé → Contact → recovery, including shared components, nested explorer views and supporting data. Browser evidence is recorded separately below. No public page, demo engine, dependency, runtime configuration or production system was changed during this audit.
+The ordered source/copy review covers Home → Work → Writing → Résumé → Contact → recovery, including shared components, nested explorer views and supporting data. Browser evidence is recorded separately below. The refresh corrected Work copy, not the demo engines, dependencies, runtime configuration or production system.
 
 This is a critical expert review, not participant research, current-law validation, independent approval or a full WCAG certification. Findings are classified as **confirmed**, **design recommendation**, **source/evidence limitation**, or **retain after challenge**. The distinction prevents both uncritical acceptance and invented defects.
 
@@ -77,14 +80,14 @@ An initial full-page non-scrolling screenshot contains large blank sections beca
 
 ### S01–S02: opening and case browser
 
-Read heading, five-case/four-software explanation, two jump links, four topic controls and counts, search/clear, result announcement and empty/reset state.
+Read heading, five-case/four-related-software-example explanation, two jump links, four topic controls and counts, search/clear, result announcement and empty/reset state.
 
 - **Retain after challenge:** explicit context → contribution → outcome → source structure, search rather than an unstructured wall, native radio controls, text result count and clear empty recovery.
-- **PORT-F01, confirmed instruction mismatch:** “Choose all projects to reset” changes only the topic; it does not clear a search query. Say “Choose All projects to remove the topic filter,” or implement a clearly named reset. Do not make the current promise and behavior disagree.
+- **PORT-F01, corrected:** the copy now distinguishes clearing the topic from resetting topic and search together; the Work browser regression checks the relationship and resulting behavior.
 - Topic counts are total case counts, not necessarily the current search result count. Clarify only if testing shows confusion; do not silently redefine them.
 - Matching hidden details can produce a result without a visible highlighted match until expanded. Consider making the matching context easier to discover, while preserving user control. This is a usability recommendation, not broken search.
 - Filters affect case studies, not the software explorer below. Current labels generally say so; keep the boundary explicit if restructuring the page.
-- **PORT-F07, browser-confirmed anchor obstruction:** Work's “Policy case studies” jump puts the heading at viewport top 0 beneath the 77px sticky header. The Software jump was clear in the measured state. Give section targets an appropriate responsive scroll offset and verify keyboard continuity; do not declare every anchor broken.
+- **PORT-F07, corrected:** section targets now account for the sticky header; direct and in-page section navigation is rechecked at 390, 768 and 1280px. Do not infer that every anchor was previously broken.
 - **PORT-F08, minor label issue:** accessible topic labels include “Online delivery 1 projects” and redundant “All projects 5 projects.” Use singular/plural-aware labels and avoid repeating “projects.”
 
 ### S03: all five case studies, in displayed order
@@ -118,7 +121,7 @@ Read all three crosswalk paragraphs connecting tax-site navigators, QC reviewer 
 - Read purpose, summary, five techniques; Portal/Mobile → household screening → VITA consent → governed calculator → manual-review node details; three choices/costs; three limits; four source links.
 - **Retain:** one overall product, channel/core distinction, provenance/unknown handling, consent and human review as meaningful engineering topics.
 - **PORT-F03, source/presentation overclaim:** the visual rail implies one verified sequence, but the JAWN illustration explicitly combines three separate pieces and disclaims a verified route. The topology's VITA integration is `candidate-pending-contract-review`. Do not turn related components into a demonstrated end-to-end path.
-- **PORT-F04, unsupported guarantee:** “a household cannot get two different answers from two apps” is stronger than a shared-core design establishes. Channel versioning, inputs, dates, caches and partial integration can differ. Explain the design intention without asserting an impossible outcome.
+- **PORT-F04, corrected:** the Work page now says a core change may affect both channels but each still needs checks for its version, inputs, dates and source availability. This states the architecture tradeoff without promising identical outputs.
 - `governance/jawn-product-topology.json` defers product counting; VITA and QC are standalone candidates with promotion conditions, and channels have their own state. Keep the owner's master-service/internal-variant context, but trace actual contracts before claiming exact runtime or storage sharing.
 - Try-it consent, missing-authority and manual-review toggles are prewritten outcomes, not a current household record moving through the original UI.
 
@@ -203,7 +206,11 @@ Read headline, policy/operations/software invitation, sensitive-data warning, em
 
 The browser confirmed both stubbed clipboard success and rejection; the rejected case left the label/status unchanged. Email and LinkedIn destinations were read, not activated. No message was sent.
 
-No server form or AI feature is introduced here. No new Gmail access, retention automation, CRM or booking integration is justified for this review.
+**Current correction:** denied clipboard access now has a visible announced
+fallback, and the page distinguishes consulting through Applied Policy Systems
+LLC from a leadership role or direct personal collaboration. No server form or
+AI feature is introduced here. No new Gmail access, retention automation, CRM
+or booking integration is justified for this review.
 
 ## PORT-06 — recovery and holistic reread
 
@@ -227,15 +234,15 @@ Observed routing/reflow qualifications:
 
 | Check | Observed result | Limit |
 | --- | --- | --- |
-| Portfolio TypeScript | Passed on Node 24.22.1. | Not functional or editorial acceptance. |
-| Non-browser tests | 48 passed, zero failed/skipped. | Browser suites deliberately excluded to avoid a duplicate browser run. Includes evidence, filtering, source/copy and export checks. |
-| Shared-claim check | Passed across 120 copy files and 67 registered facts. | Recorded freshness/reference/evidence rules; not a new external-source audit. Refreshed the private generated résumé-evidence report. |
-| Portfolio-scoped source ESLint | Passed. | Focused security/source lint, not full accessibility, dependency or project-wide lint approval. APS's recorded lint failure remains open. |
+| Portfolio TypeScript | Current workspace TypeScript check passed. | Not functional or editorial acceptance. |
+| Portfolio/APS tests | Latest APS package suite passed; portfolio test suite includes the additional real contact-timeout browser journey. | Browser simulation is not real email delivery or participant research. |
+| Shared-claim check | Existing shared claims and evidence gates remain in place. | Not a new external-source audit. |
+| Lint/build/dependency checks | See the current project validation record. | Passing automation is not full accessibility or owner acceptance. |
 | Software source links | 15 targets present in their pinned Git objects. | Not anonymous GitHub access, latest-source coverage or original runtime verification. |
 | Controlled browser journey | Returned with confirmed clipboard/anchor defects and the detailed states recorded above. | Same tester/task; no new full LLC pass. No non-GET request was attempted; interceptor was in place. Full keyboard, screen reader, zoom and live external destinations remain untested. |
 | Visual evidence | Two initial captures and 12 locally retained browser screenshots, including settled hero/failure states. | Initial full-page Reveal gaps were rejected as evidence of permanently missing content. Captures show the portfolio, not original products. |
 | Original-product screens | Not verified by this review. | Portfolio/LLC captures are not official income/JAWN/QC application screens. |
-| Owner approval/remediation | No new application changes; decisions pending. | Portfolio review is not acceptance of prior implementation. |
+| Owner approval/remediation | Copy corrections and contact recovery are implemented locally. | Portfolio review is not acceptance of the remaining scripted demos or the site as a whole. |
 
 ## Proposed decision sequence
 

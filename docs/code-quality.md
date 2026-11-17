@@ -17,6 +17,11 @@ package-manager version. Do not use npm to install workspace dependencies or
 regenerate the dependency graph. The isolated CI tool bootstrap is not a
 workspace install.
 
+The Semaphore pipeline installs and verifies the supported Node 26 runtime.
+The project does not claim compatibility with other Node majors. Unsupported
+versions are covered by focused runtime-guard tests rather than a recurring
+multi-version CI matrix.
+
 ```sh
 pnpm install --frozen-lockfile
 # Ubuntu runner prerequisites for existing PDF/archive tests:

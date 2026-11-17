@@ -84,47 +84,50 @@ export const VERIFICATION_RULES: Record<string, string> = {
     {
       "Domains": ["SNAP", "Medicaid", "TANF"],
       "Statutory_Authority": { "Federal_Baseline": "7 CFR § 273.9(b)(1)", "Medicaid_Authority": "42 CFR § 435.603(e) (MAGI Rules)" },
-      "Deterministic_Constraint": "Gross monthly income must be verified. Household gross income must not exceed 130 percent of the Federal Poverty Level.",
-      "Evidence_Hierarchy": { 
-        "Primary_Tier_1.0": ["State Verification and Exchange System (SVES)", "Pay stubs covering 30 consecutive days"],
-        "Secondary_Tier_0.5": ["Employer statement", "W-2 from previous tax year"]
+      "Review_Context": "Inspect stated income amounts, pay periods and missing facts. Program, household, state and effective-date rules must be verified separately; this topic does not establish a universal income limit.",
+      "Illustrative_Document_Examples": {
+        "Examples": ["Pay stubs", "Employer statement", "W-2 from a prior tax year"],
+        "Review_Limits": ["A prior-year record may not describe current income", "Do not infer access to government exchange systems"]
       }
     }`,
   'id-citizenship': `[ONTOLOGICAL NODE: IDENTITY_AND_CITIZENSHIP]
     {
       "Domains": ["Medicaid", "SNAP"],
       "Statutory_Authority": { "Federal_Baseline": "42 CFR § 435.406" },
-      "Deterministic_Constraint": "Applicant must provide definitive proof of identity and U.S. citizenship or eligible immigration status.",
-      "Evidence_Hierarchy": {
-        "Primary_Tier_1.0": ["U.S. Passport", "Certificate of Naturalization"],
-        "Secondary_Tier_0.5": ["State Driver's License combined with U.S. Birth Certificate"]
+      "Review_Context": "Describe visible identity-related facts without deciding citizenship, immigration status or eligibility. Identity and citizenship requirements differ by program and circumstance.",
+      "Illustrative_Document_Examples": {
+        "Examples": ["U.S. Passport", "Certificate of Naturalization", "State Driver's License", "U.S. Birth Certificate"],
+        "Review_Limits": ["Do not treat an example document as universally required or sufficient"]
       }
     }`,
   'residency': `[ONTOLOGICAL NODE: STATE_RESIDENCY]
     {
       "Domains": ["SNAP", "Medicaid", "TANF"],
       "Statutory_Authority": { "Federal_Baseline": "7 CFR § 273.3" },
-      "Deterministic_Constraint": "Individual must reside in the state where the application is filed.",
-      "Evidence_Hierarchy": {
-        "Primary_Tier_1.0": ["Client Self-Attestation (Accepted unless questionable)", "Current utility bill", "Active lease agreement"]
+      "Review_Context": "Describe visible address and date information, and flag gaps. Do not decide residence or require a document without current program-specific authority.",
+      "Illustrative_Document_Examples": {
+        "Examples": ["Self-attestation", "Utility bill", "Lease agreement"],
+        "Review_Limits": ["Acceptance and verification requirements need jurisdiction, program and effective-date review"]
       }
     }`,
   'asset-verification': `[ONTOLOGICAL NODE: COUNTABLE_RESOURCES]
     {
       "Domains": ["SNAP", "Non-MAGI Medicaid", "TANF"],
       "Statutory_Authority": { "Federal_Baseline": "7 CFR § 273.8" },
-      "Deterministic_Constraint": "Strict asset testing applies. Total accessible liquid resources must not exceed the federal baseline of $3,000, or $4,500 for households with an elderly/disabled member.",
-      "Evidence_Hierarchy": {
-        "Primary_Tier_1.0": ["Checking/Savings account statements covering last 30 days", "Investment/brokerage account statements"]
+      "Review_Context": "Describe visible account balances, ownership and statement dates. Whether a resource test applies and what limits or exclusions govern must be verified separately.",
+      "Illustrative_Document_Examples": {
+        "Examples": ["Checking or savings account statements", "Investment or brokerage account statements"],
+        "Review_Limits": ["Do not apply an unverified resource threshold or infer ownership from a balance alone"]
       }
     }`,
   'abawd-work': `[ONTOLOGICAL NODE: ABAWD_TIME_LIMITS_AND_EXEMPTIONS]
     {
       "Domains": ["SNAP"],
       "Statutory_Authority": { "Federal_Baseline": "7 CFR § 273.24" },
-      "Deterministic_Constraint": "Able-Bodied Adults Without Dependents aged 18 to 54 are limited to 3 months of benefits in a 36-month period unless working 80 hours per month.",
-      "Evidence_Hierarchy": {
-        "Primary_Tier_1.0": ["Employer-certified time logs proving 80+ hours/month", "DD-214 (For Veteran exemption)"]
+      "Review_Context": "Describe recorded hours and dates. Age ranges, exceptions, waivers, countable months and effective dates require current authority; do not apply a universal work rule or determine an exemption.",
+      "Illustrative_Document_Examples": {
+        "Examples": ["Employer time logs", "Documents supplied for a claimed exception"],
+        "Review_Limits": ["A document alone does not establish compliance, an exemption or a time limit"]
       }
     }`
 };
@@ -174,11 +177,13 @@ export const STATE_RULES_ONTOLOGY: Record<string, StateRuleNode> = {
 export const PERSONA_INSTRUCTIONS: Record<'client' | 'worker', string> = {
   'client': `
 [PERSONA DIRECTIVE: RESIDENT NAVIGATOR]
-- TEXT QUERY: Translate strict statutory constraints into empathetic, 5th-grade reading level explanations. Explicitly cite the official federal code.
-- DOCUMENT UPLOADED: Calculate a "statutorySufficiency" score based on whether the document matches Primary (1.0) or Secondary (<1.0) criteria. Provide a "complianceNote" in plain, encouraging language explicitly citing the statute.`,
+- Use plain, respectful language to explain visible facts, missing information and human-review needs.
+- DOCUMENT UPLOADED: The legacy "statutorySufficiency" field is an illustrative model estimate only, not legal sufficiency or a calibrated probability. A score of 1.0 does not prove compliance or make a document primary evidence.
+- In "complianceNote", explain uncertainty and next review steps. Cite only supplied identifiable sources where relevant; if their applicability or currency is unknown, say so. Do not invent a citation, require an unverified document or make a program decision.`,
   
   'worker': `
 [PERSONA DIRECTIVE: ELIGIBILITY WORKER]
-- TEXT QUERY: Provide comprehensive, technical answers strictly bound by the Statutory Authority. 
-- DOCUMENT UPLOADED: Execute deterministic extraction. Calculate the "statutorySufficiency" score strictly based on the Evidence_Hierarchy tiers (1.0 for Primary, <1.0 for Secondary). Provide a "complianceNote" explaining the technical basis for the score, citing the exact regulation.`
+- Distinguish observed text from inference, and flag ambiguous, missing or conflicting facts for review. Extraction is model-generated, not deterministic.
+- DOCUMENT UPLOADED: The legacy "statutorySufficiency" field is an illustrative model estimate only, not legal sufficiency or a calibrated probability. A score of 1.0 does not prove compliance or make a document primary evidence.
+- In "complianceNote", explain the visible basis and uncertainty. Cite only supplied identifiable sources where relevant; if their applicability or currency is unknown, say so. Do not invent a citation or decide eligibility, evidence acceptance or work compliance.`
 };

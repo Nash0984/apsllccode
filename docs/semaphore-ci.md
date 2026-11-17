@@ -1,7 +1,7 @@
 # Semaphore engineering checks
 
 Semaphore replaces the disabled GitHub Actions `Engineering quality` workflow.
-Its three independent blocks run workspace typechecking, lint, tests and builds;
+Its independent blocks run workspace typechecking, lint, tests and builds;
 dependency auditing and a non-blocking license inventory; and Trivy
 vulnerability, secret and configuration scanning.
 
@@ -36,3 +36,19 @@ The obsolete Actions quality workflow has been removed from the current tree;
 its prior definition remains in Git history. Semaphore is the only configured
 repository quality pipeline. GitHub Actions service-level controls and
 unrelated Copilot and Dependabot automation are separate and unchanged.
+
+## Real-runtime preflight matrix
+
+A separate three-job matrix uses the declared `.nvmrc` major, the previous LTS
+major (declared minus two), and the next major (declared plus one). The bootstrap
+downloads checksum-verified official Node executables and the exact declared
+pnpm version. If the next major has no stable release, it explicitly uses the
+latest available official prerelease from Node's release index. Missing releases
+fail the job rather than silently substituting another runtime.
+
+The dependency-free verifier checks the real executable's major and exercises
+the direct preflight plus actual root and filtered build preflight prefixes in
+an isolated workspace. Application work is replaced with a file-writing sentinel:
+the supported runtime must reach it, and both unsupported runtimes must exit
+with the actionable runtime error without creating it. No matrix job installs
+application dependencies, builds the application, or uses simulated versions.

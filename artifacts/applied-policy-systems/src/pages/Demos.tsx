@@ -77,8 +77,9 @@ function DemoNotice() {
         <p className="usa-alert__text">
           These are prototypes. Use fictional data only. When you submit a document, question or rule text, that content
           and the selected document-review options are sent to Google’s Gemini model for processing. Your sample case ID
-          and session log are not included in those requests; the log is created in this browser and saved to your device
-          only if you download it. AI results may be wrong. They are not tax or eligibility decisions or legal advice.
+          and session log are not included in those document, question or rule-text requests. The log is created in this
+          browser and saved to your device only if you download it. If you choose Session log review, its recorded
+          event contents are sent to Gemini for that separate analysis. AI results may be wrong. They are not tax or eligibility decisions or legal advice.
           {' '}These experiments are not connected to the integrated eligibility engine and do not cover its complete rule set.
         </p>
       </div>

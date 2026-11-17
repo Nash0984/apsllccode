@@ -28,3 +28,13 @@ only the missing browser download exposed the user-visible failure.
 filename and meaningful file contents in the actual surrounding UI. Preserve
 modal keyboard/focus protections rather than disabling them to make an export
 test pass.
+
+Validate AI safety and assurance language in the final assembled provider
+request, not only in a base instruction or the public disclaimer.
+
+**Why:** Appended persona and topic instructions can contradict a corrected
+base instruction, leaving the behavior the visitor exercises unchanged.
+
+**How to apply:** Exercise every relevant persona/topic combination at the
+provider boundary. Include response labels in the same review; a caution in
+one paragraph does not neutralize a definitive label elsewhere.

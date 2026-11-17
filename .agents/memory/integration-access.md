@@ -3,6 +3,20 @@ name: Source access routes
 description: Native discovery, Admin API and source-control access; distinguishes authorization, attachment, callable runtime access and output restrictions.
 ---
 
+## Access barriers
+
+When a useful source is blocked by a login, subscription or access restriction,
+try an authorized alternative route or equivalent public source. If the missing
+material still matters to the task, ask the owner for help with the exact gap.
+Do not bypass access controls or infer the content of an inaccessible source.
+
+**Why:** The owner explicitly requested alternatives or a question rather than
+treating an access wall as the end of the work.
+
+**How to apply:** Distinguish a particular failed route from unavailable
+information. Reuse retained verified findings where appropriate and identify
+what remains unknown instead of requesting credentials unnecessarily.
+
 ## Branding work: creation and preservation
 
 For brand-direction work, use integrations to enhance creation and preserve the finished state, not to search connected accounts for existing material unless the owner specifically requests that search.
@@ -40,6 +54,12 @@ to either website. Never test write permissions by changing budgets, granting
 membership or publishing a project without the corresponding intended action.
 
 ## Required readiness checks
+
+Check relevant skills and connected services at the start of substantial work and again when the scope, evidence needs or blockers change. Read the provider's instructions before diagnosing a failed call; look for another supported implementation or authorized access route before asking the owner to reconnect.
+
+**Why:** The owner explicitly requested dynamic discovery across available skills and connectors, rather than repeatedly suggesting that a particular failed implementation means the capability is unavailable.
+
+**How to apply:** Choose tools for the actual work, not just exact repository-name searches. Distinguish an empty workspace from a failed connection. Use screen-reference services for the references they describe without redundant external verification; that does not make reference screens evidence of the owner's original application behavior.
 
 Before diagnosing an integration as unavailable, requesting credentials, or asking the owner to reconnect, use the integration-management guidance to check its current authorization and attachment status. Proactively attach existing authorized connections to this project when instructed, then verify and report the resulting state. Read the relevant provider instructions before making service calls; use skill discovery to select the appropriate primary and secondary skills rather than assuming tools are unavailable.
 
@@ -102,6 +122,16 @@ Do not generalize the GitHub runtime limitation to all connected services. Autho
 **Why:** Alternate connected services successfully exposed project records and a named product description even while GitHub repository access remained unavailable.
 
 **How to apply:** Use narrowly scoped, read-only inventory and documentation calls to identify candidate applications. A database name or deployment record is a lead, not proof of application behavior, authorship, completion or a public live URL; verify those separately before publishing portfolio claims.
+
+Miro's team-space listing can return “Access forbidden” while content search
+and explicit board reads work through the same connection.
+
+**Why:** The space-listing request failed, but content search located the QC
+screen map and JAWN design board, and reading both boards succeeded without
+reconnecting.
+
+**How to apply:** Check the relevant read-only content/board route before
+diagnosing the entire Miro connection as broken or requesting reconnection.
 
 ## Semaphore API and MCP are separate access routes
 

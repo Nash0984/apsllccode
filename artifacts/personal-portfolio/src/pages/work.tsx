@@ -36,7 +36,8 @@ export default function Work() {
         <p className="lede">
           These five case studies cover tax filing and public benefits in Maryland and Philadelphia. Each identifies my
           role, reports what changed and links to a source; I note when that source verifies only part of the account.
-          After them are four software projects I built for the same kinds of problems, each linked to its code.
+          After them are four software examples from related applications. Some are parts of the same larger product;
+          each links to the source I reviewed.
         </p>
         <nav className="jump" aria-label="On this page">
           <a href="#case-browser-title" data-testid="link-jump-cases">Policy case studies</a>

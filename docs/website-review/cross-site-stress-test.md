@@ -130,3 +130,70 @@ Before final task acceptance:
 5. Preserve the updated actual records/captures with receipts. Existing snapshots are dated, not continuously synchronized.
 
 The current comparison does not replace remaining page/browser findings, certify the original capability assessment or declare either site ready to publish.
+
+## Current post-edit reconciliation — 17 November 2026
+
+**Bottom line:** after the latest edits, the sites read as two views of the same
+body of work rather than duplicate sales pages. APS describes the company's
+program/client problems, services and engagement route; the portfolio uses
+Graham's first-person perspective to explain his leadership, authored work,
+technical judgment, writing and résumé. Both rely on the same claim/evidence
+boundaries. Neither presents prior program outcomes as APS client results or
+turns software ownership into a claim of sole authorship for every team result.
+
+The changes support that split: APS Home leads with client needs and concrete
+deliverables, while the personal Home gives a concise software overview and
+directs technical readers to Work. Work now clarifies that its four entries
+are related software examples and that some are parts of the same larger
+product. The JAWN text no longer promises identical answers across channels;
+it names version, input, date and source-availability checks. These are
+clarifications of scope, not new capability claims.
+
+**Visitor paths reread together:**
+
+| Path | Current job and coherence finding |
+| --- | --- |
+| APS Home → Services → Demos | A client can understand the firm's program/software help before reading founder background, then see bounded examples and their limits. Local demonstrations and scripted fixture behavior must stay explicit. |
+| APS Contact → Privacy | The contact request now announces required controls and bounded recovery. Definite rejection and uncertain delivery are distinct; no automatic duplicate email is attempted. The direct email link remains available. |
+| Portfolio Home → Work → Writing/Résumé | A hiring/collaboration reader sees one first-person professional story, then sourced cases, code context and authored writing. The four software examples do not imply four unrelated products. |
+| Portfolio Contact → APS Contact | Personal collaboration and a firm engagement have different entry points. Their voices vary appropriately while privacy, contact identity and factual claims stay consistent. |
+
+**Still not demonstrated:** the portfolio's four runnable panels are local
+scripted illustrations; APS's demonstrations are bounded public examples and
+AI experiments. Neither website currently proves an end-to-end original
+applicant/taxpayer journey from the actual software UI. That is a real
+demonstration gap, not a reason to remove the accurate written software record
+or claim the applications lack public functionality. Build any replacement
+from identified source behavior and verified screens only.
+
+The remaining owner choices are specific: approve the final copy/layout,
+confirm the intended audience for APS's “Work email” field, and select which
+original application states can be shown publicly. Manual screen-reader/zoom
+testing, real external email delivery and production social-preview behavior
+remain unverified; passing browser/reflow tests do not close those gates.
+
+### Audience-specific practice check
+
+On 17 November, the current direction was checked against two publicly
+accessible Nielsen Norman Group sources, not template-vendor marketing:
+
+- [Trustworthiness in Web Design: 4 Credibility Factors](https://www.nngroup.com/articles/trustworthy-design/)
+  (2016): clear organization, upfront information, comprehensive/current content
+  and external corroboration support trust. **APS application:** make the
+  engagement understandable through audience, problem, deliverables, process,
+  accountable people and contact—not a founder résumé or unsupported client
+  testimonials. This research spans service sites; it is not a study of APS buyers
+  or evidence that public-sector consulting needs fixed public prices.
+- [5 Steps to Creating a UX-Design Portfolio](https://www.nngroup.com/articles/ux-design-portfolios/)
+  (2019): its survey of 204 UX hiring professionals emphasizes the problem,
+  individual role, collaboration, constraints, reasoning, results and scannable
+  case studies. **Portfolio application:** keep Graham's contribution and
+  professional fit visible, pair concise outcomes with optional depth, and show
+  real work rather than just polished screenshots. This is transferable portfolio
+  guidance, not direct research on public-administration executive recruitment.
+
+These checks reinforce rather than reverse the two-site approach. The personal
+Contact page now explicitly distinguishes a consulting engagement through APS
+from a leadership role or personal collaboration. They do not justify making
+both sites identical, inventing testimonials, turning every capability into a
+separate product, or publishing protected applicant information.
