@@ -1,5 +1,75 @@
 # Repository verification
 
+## Latest branch and evidence status — November 17, 2026
+
+**Bottom line:** the latest task work is safely pushed to
+`review/sync-after-task-merges`, but it is not yet in `main`. Several older
+branch changes are already represented in current files and must not be merged
+as whole branches. No remote branch was deleted or force-pushed during this
+refresh.
+
+### Current Git state
+
+- `origin/main` is `3e3509d`, which merged PR 52. The local `main` branch was
+  fast-forwarded to that exact commit after confirming it had no unpublished
+  commits.
+- `review/sync-after-task-merges` and its GitHub branch are both `522fc0e`;
+  the worktree is clean. Relative to `origin/main`, the review branch has eleven
+  commits not in `main`, while `main` has the PR 52 merge commit not on the
+  review branch.
+- Task 108's `6b33270` and Task 119's `522fc0e` are on the pushed review branch,
+  not on `main`. A new review is needed to bring that post-PR-52 work into main.
+- A fresh fetch found five old remote references already deleted upstream:
+  `fix/test-chat-missing-api-key-16226093371960455631`,
+  `jules-10210180320825238870-30d9d1b2`,
+  `jules-14090200744271550525-3a3386e6`,
+  `jules-16483231916620770712-94679f06`, and
+  `jules-6505043592417936693-8c69cf83`. Fetch only pruned their stale local
+  tracking labels; it did not delete remote branches.
+- Local `replit-agent` and remote `gitsafe-backup/main` have identical file
+  contents. `subrepl-9w361uv1` points to history already contained in main.
+  These references were left untouched.
+
+The current review branch passed typecheck, lint, tests, site/API builds and
+dependency audit in the November 17 run. The three app workflow starts reported
+occupied ports; direct probes received responses from existing listeners. No
+process was stopped and those start errors were not treated as code-test
+failures.
+
+### What the portable-browser branch actually preserves
+
+`origin/ci/portable-browser-test` contains a 976-file evidence corpus
+(`765e8b4`), about 102 MiB of file content and 692,406 added lines. Its eight
+sections include product maps, cross-project comparisons, technical
+assessments, source/coverage records, plans and decisions, preserved review
+material, methods, and original-path captures. It is not a new runnable
+application. Most of the files are private research snapshots rather than new
+website code.
+
+The evidence was compared with current `origin/main` by content, not by
+filenames:
+
+- All 20 technical assessments and all 33 source/coverage records match current
+  tracked files. The 74-file copy of the preserved software-review folder also
+  matches current tracked files.
+- Of the 86 other records in sections 01–05 and 07, 81 match current files; one
+  portfolio design-record copy is older than the current version, and four
+  generated outputs or scripts are not tracked at the corresponding paths.
+- Of 488 original-path captures, 165 match current tracked files, 15 differ,
+  and 308 have no current-main file at the same path. This comparison does not
+  establish whether those 308 exist in another store or source repository.
+- The local ignored `docs/software-evidence-corpus` directory is not a full
+  copy: none of the 976 branch files matched it by Git content hash.
+
+The current `.gitignore` says private research payloads have App Storage copies
+and excludes raw records from Git. The tracked handoff says the historical ZIP
+was not included after merge and identifies several ignored generated payloads
+as unavailable in the merged workspace. I have not independently verified the
+App Storage objects. Therefore the full branch must not be merged wholesale,
+and the remote branch must not be deleted until any unique required material
+has a verified durable copy. The owner wants the content reconciled, not an
+opaque branch retained as the final deliverable.
+
 ## Branch reconciliation and synchronization — November 17, 2026
 
 **Bottom line:** the earlier path-only review was not reliable. Git history
@@ -67,9 +137,9 @@ current list of remote refs.
 | `security-fix-info-disclosure-api-5091002194190268189` | Current AI handlers return fixed error messages and log request IDs rather than provider details. The old root endpoints are not used. |
 
 Two exact-duplicate remote references were removed after confirming their commits
-were already represented in `main` and neither had a pull request. Subsequent
-task merges and cleanup changed the remote branch count; the current 13 branch
-references are listed above.
+were already represented in `main` and neither had a pull request. The
+references listed above describe the initial review, not the latest refreshed
+branch list; the latest state is recorded first in this document.
 
 Local-only references were checked separately:
 
