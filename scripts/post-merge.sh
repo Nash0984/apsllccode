@@ -8,12 +8,8 @@ if [[ "$(node --version)" != v"$(cat .nvmrc)".* ]]; then
   exec bash scripts/with-node-runtime.sh bash scripts/post-merge.sh "$@"
 fi
 
-# pnpm installs incrementally into its versioned store. Avoid clean installs
-# that remove modules used by live previews; install the frozen workspace graph
-# and let workflow reconciliation restart processes after setup.
+# Restore the frozen dependency graph. Typecheck, lint, tests, and production
+# builds are already separate managed workflows; repeating all of them here
+# made post-merge setup slow and resource-intensive. Workflow reconciliation
+# runs after this script and restarts the services that need the new install.
 pnpm install --frozen-lockfile
-pnpm run typecheck
-pnpm run lint
-pnpm test
-pnpm run build:llc
-PORT=20176 BASE_PATH=/personal-portfolio/ pnpm --filter @workspace/personal-portfolio run build
