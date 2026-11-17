@@ -38,11 +38,16 @@ test('software copy keeps claim boundaries and avoids absolute guarantees', () =
   assert.doesNotMatch(text, /no double transmissions|never sending|in production|live service/i);
 });
 
-test('home and work both present the software, with the empty-state guard kept', () => {
+test('home offers a bounded overview while Work owns the full software explorer', () => {
   const home = readFileSync(new URL('../src/pages/home.tsx', import.meta.url), 'utf8');
   const work = readFileSync(new URL('../src/pages/work.tsx', import.meta.url), 'utf8');
   assert.match(home, /BUILDS\.length > 0 &&/);
-  assert.match(home, /<SoftwareAtlas \/>/);
+  assert.match(home, /BUILDS\.map/);
+  assert.match(home, /b\.purpose/);
+  assert.match(home, /b\.boundary\[0\]/);
+  assert.match(home, /href="\/work#software" data-testid="link-home-software-work"/);
+  assert.match(home, /Scenarios are local scripts, not the original applications/);
+  assert.doesNotMatch(home, /<SoftwareAtlas/);
   assert.match(work, /id="software"/);
   assert.match(work, /<SoftwareAtlas \/>/);
   assert.match(work, /filterCases\(CASES, topic, q\)/);

@@ -10,7 +10,7 @@ import { chromiumExecutablePath } from './chromium-path.mjs';
 // Exercise the other site's real app, not a copied or mocked component.
 const llcRoot = fileURLToPath(new URL('../../applied-policy-systems/', import.meta.url));
 
-test('LLC public pages render on phone and desktop without runtime errors or horizontal overflow', async () => {
+test('LLC pages reflow and session logs really download without runtime errors', async () => {
   const reservation = createServer();
   await new Promise((resolve, reject) => {
     reservation.once('error', reject);
@@ -46,7 +46,7 @@ test('LLC public pages render on phone and desktop without runtime errors or hor
       headless: true,
       args: ['--no-sandbox'],
     });
-    for (const width of [390, 1280]) {
+    for (const width of [390, 768, 1280]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
@@ -60,6 +60,45 @@ test('LLC public pages render on phone and desktop without runtime errors or hor
             document.documentElement.scrollWidth <= window.innerWidth + 1,
           ), `${route} overflows at ${width}px`);
         }
+        // Exercise the real app and dialog in StrictMode, not a copied
+        // component or a success-message assertion that could hide a blocked download.
+        const submittedPaths = [];
+        page.on('request', (request) => {
+          if (request.method() !== 'GET') submittedPaths.push(new URL(request.url()).pathname);
+        });
+        await page.route('**/api/ai/route', (route) => route.fulfill({
+          status: 200, contentType: 'application/json', body: JSON.stringify({ message: 'UNKNOWN' }),
+        }));
+        await page.goto(`${base}/demos`);
+        await page.getByRole('textbox', { name: 'Sample case ID', exact: true }).fill('SAMPLE-1001');
+        await page.getByRole('button', { name: 'Use this case ID', exact: true }).click();
+        await page.locator('#policy-questions').getByRole('button', { name: 'Use example question', exact: true }).click();
+        await page.locator('#policy-questions').getByRole('button', { name: 'Ask the question', exact: true }).click();
+        const opener = page.locator('#download-session-log');
+        await opener.waitFor({ state: 'visible' });
+        await opener.click();
+        const dialog = page.getByRole('dialog', { name: 'Download the session log', exact: true });
+        // USWDS's wrapper has no own layout box; the positioned modal is
+        // what visitors see. Still locate it through the named dialog landmark.
+        await dialog.locator('.usa-modal').waitFor({ state: 'visible' });
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'detached' });
+        assert.equal(await opener.evaluate((element) => element === document.activeElement), true);
+        await page.keyboard.press('Enter');
+        await dialog.locator('.usa-modal').waitFor({ state: 'visible' });
+        const downloadPromise = page.waitForEvent('download');
+        await dialog.getByRole('button', { name: 'Download the file', exact: true }).click();
+        const download = await downloadPromise;
+        assert.equal(download.suggestedFilename(), 'APS_AUDIT_LOG_SAMPLE-1001.json');
+        const stream = await download.createReadStream();
+        assert.ok(stream);
+        const chunks = [];
+        for await (const chunk of stream) chunks.push(chunk);
+        const payload = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        assert.equal(payload.caseId, 'SAMPLE-1001');
+        assert.equal(payload.events.length, 1);
+        assert.equal(payload.events[0].type, 'Policy Query');
+        assert.deepEqual(submittedPaths, ['/api/ai/route'], 'Export must stay on the device');
         assert.deepEqual(errors, [], `No runtime errors at ${width}px`);
       } finally {
         await page.close();

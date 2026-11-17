@@ -31,6 +31,30 @@ repository administrator access did not remove GitHub plan restrictions.
 Keep any unmerged activation, schedule or enforcement limits explicit. Do not
 post a synthetic passing status as a substitute for checks that have not run.
 
+For Semaphore PR runs, GitHub commit statuses attach to the PR head SHA, while
+Semaphore's pipeline metadata can report the synthetic merge SHA for the PR
+ref. Compare the GitHub status endpoint and PR `statusCheckRollup` against the
+unchanged head SHA; record the pipeline SHA separately.
+
+**Why:** A same-commit retry test showed two distinct identifiers for the PR
+head and Semaphore's synthetic merge ref, even though both retries updated the
+same GitHub commit-status context.
+
+**How to apply:** When verifying a Semaphore PR result, capture `headRefOid`,
+query statuses for that SHA, inspect `statusCheckRollup`, and retain the
+Semaphore workflow link and its reported pipeline SHA as separate evidence.
+
+Native Semaphore partial rebuilds can republish successful sibling status
+contexts with new pipeline links even when those sibling jobs were reused.
+
+**Why:** A controlled failed-block retry preserved the dependency/security job
+IDs but updated all PR context links to the partial pipeline. Status timestamps
+and target URLs alone therefore do not prove that a check executed again.
+
+**How to apply:** Compare detailed pipeline job IDs and `partial_rerun_of`
+alongside GitHub status history when distinguishing reused checks from newly
+executed checks.
+
 ## Cloudflare skipped deployment records
 
 A CI-skipped push can still create Pages deployment records marked as

@@ -49,7 +49,7 @@ export default function Work() {
         <div className="browser-controls">
           <fieldset className="case-filters" aria-describedby="case-filter-hint">
             <legend>Show projects about</legend>
-            <p className="case-filter-hint" id="case-filter-hint">Select a topic to show related case studies. Choose all projects to reset.</p>
+            <p className="case-filter-hint" id="case-filter-hint">Select a topic to show related case studies. Search narrows the selected topic.</p>
             <div className="case-filter-buttons">
               {TOPICS.map((t) => (
                 <label key={t.value} className="case-filter" data-checked={topic === t.value}>
@@ -91,6 +91,11 @@ export default function Work() {
         <p className="result-count" role="status" aria-live="polite" data-testid="text-result-count">
           Showing {results.length} of {CASES.length} projects
         </p>
+        {results.length > 0 && (topic !== 'all' || query !== '') && (
+          <button type="button" className="button ghost" onClick={reset} data-testid="button-reset-filters">
+            Reset topic and search
+          </button>
+        )}
 
         {results.length > 0 ? (
           <ol className="cases">

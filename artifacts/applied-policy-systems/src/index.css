@@ -203,7 +203,6 @@
   border: 1px solid #dfe1e2;
   border-top: 4px solid var(--aps-teal);
   border-radius: 0.5rem;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 6px 18px rgb(17 47 78 / 6%);
 }
 
 .service-icon {
@@ -426,3 +425,17 @@
 .ns-guide__rule--limit { border-left-color: var(--aps-gold); }
 .demos-setup { display: grid; gap: 1.5rem; align-items: start; }
 @media (width >= 64em) { .demos-setup { grid-template-columns: 1fr 1fr; } }
+
+/* Home pass 2026-11: client needs in the hero, outputs on service cards. */
+.site-hero__grid { display: grid; gap: 2rem; }
+@media (width >= 64em) { .site-hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: 3rem; } }
+.site-hero__aside { padding: 1.5rem; border-top: 4px solid var(--aps-gold); background: rgb(17 47 78 / 55%); border-radius: 0 0 0.5rem 0.5rem; }
+.site-hero__aside-title { margin: 0 0 0.75rem; font-weight: 700; color: var(--aps-gold-light); }
+.site-hero__needs { margin: 0; padding: 0; list-style: none; }
+.site-hero__needs li { max-width: none; padding: 0.6rem 0; border-top: 1px solid rgb(255 255 255 / 22%); line-height: 1.45; }
+.site-hero .usa-button:focus-visible, .site-hero a:focus-visible { outline: 0.25rem solid var(--aps-gold-light); outline-offset: 0.2rem; }
+.site-card--service { display: flex; flex-direction: column; }
+.site-card__outputs-label { margin: 1.25rem 0 0.4rem; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--aps-teal); }
+.site-card__outputs { margin: 0 0 1rem; padding-left: 1.25rem; }
+.site-card__outputs li + li { margin-top: 0.3rem; }
+.site-card__more { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: auto; font-weight: 700; }

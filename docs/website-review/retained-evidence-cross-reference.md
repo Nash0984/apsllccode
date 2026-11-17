@@ -1,5 +1,207 @@
 # Retained evidence cross-check for the website review
 
+## Real-project demonstration selection — 17 November 2026
+
+**Owner's requirement:** determine better examples for *all* demos and software
+examples: demonstrations of the actual projects, not fresh scaffolding. This
+selection refines the existing R01–R28/J01–J10 recommendations; it does not
+authorize replacing application behavior with website-specific engines.
+
+### Expanded full-functionality requirement and present coverage
+
+The owner subsequently required the **other GitHub repositories and their
+Replit counterparts** to be inspected at atomic functional detail. Therefore
+the choices below remain **provisional**, not a completed all-project selection.
+Eight GitHub repositories were listed through authenticated account access.
+Fresh default-branch trees were obtained for `jawnarch`, `JAWNmono1`,
+`income-verification-screens`, `qc_platform`, `qc_platform_ag` and `og2`.
+The website repository is this work's delivery context. The existing explicit
+exclusion of `ogqc1` and the equivalent embedded sidecar is preserved, not
+silently converted into completed coverage.
+
+The current trees contain 5,343, 4,713, 869, 1,428, 1 and 23 tracked files
+respectively. File counts are inventory, **not** feature counts or completed
+semantic reviews. `qc_platform_ag` currently exposes only a generic README on
+its GitHub default branch; that does not establish what its Replit project may
+contain. `og2` remains historical declaration/archive context, not independently
+verified runtime breadth.
+
+The existing capability catalogue contains **388 declared entries**, not merely
+the four software cards on the portfolio. A fresh path-presence comparison
+against current `jawnarch` located every listed evidence path for 355 entries;
+31 list no evidence paths, and two point to a missing publication directory.
+Those two remain the already-recorded design-intent/replay/rollback gap, not
+new authority to invent an implementation. A directory match only establishes
+that a location exists; none of these 355 entries receives functional approval
+from this comparison.
+
+The declared ownership spans IEE (294 entries), Portal (140), Mobile (15),
+VITA (53), QC (60), policy reference (46), Canvas (21), and architecture review
+(39). These overlap and must not be summed as distinct capabilities. Additional
+current income/QC functionality and older standalone/lineage implementations
+must be reconciled rather than assumed covered by the JAWN declarations.
+
+For each atomic capability, the review needs: original product/channel and
+role; UI entry; request/domain/storage chain; allowed and denied permissions;
+validated inputs; initial and resulting state; meaningful output; persistence;
+correction/retry/conflict behavior; failure/unavailable states; external
+dependency boundary; current source identity; and whether runtime behavior was
+actually observed. A screen name, route listing, test definition or retained
+summary alone is not a completed capability assessment.
+
+**Replit comparison is not established.** The installed native past-work
+instructions were read and their documented project-discovery callback was
+attempted, but `findResources` is not callable in this chat. This is a runtime
+tool limitation, not proof of an authorization failure, a missing project or
+disconnected account. The Admin API's directory scope does not provide
+cross-project source access. Whether GitHub includes the owner's current
+Replit changes has been asked explicitly; until resolved, do not claim
+GitHub/Replit parity or exhaustive coverage.
+
+### Follow-on source detail: QC governance, corrective action and reporting
+
+The owner answered that they are **not sure** whether GitHub contains current
+Replit changes. Parity therefore remains unknown; this does not stop the
+GitHub review or turn it into a Replit review.
+
+Eight current `jawnarch/main` source files were fetched on 17 November for this
+follow-on reading: model governance page/service/admin routes, CAP page/service/
+routes, and statutory reports page/routes. The observed branch remained
+`a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89`. The table below records **selected,
+directly checked source spans**, not new whole-file assessment credit, executed
+checks, complete endpoint-mount validation, or original rendered UI verification.
+Replit project-name mapping for this monorepo remains unverified in this round.
+
+Paths below are under `artifacts/jawn-quality-control/source/`. Each row is a
+separate operation/boundary, not an assertion that it belongs in a public demo.
+
+| Atomic operation | UI / request / implementation evidence | Supported state or output; limits and recovery |
+| --- | --- | --- |
+| List/filter configuration revisions | `pages/ModelGovernancePage.tsx:394–423`; `routes/admin.routes.ts:114–130`; `services/qcModelConfig.service.ts:349–474` | Filtered revisions, approval events and currently selected configuration are distinct. Listing is not approval or activation. Governance/tenant middleware is required by the route; its full internals were not revalidated here. |
+| Create an immutable configuration revision | `ModelGovernancePage.tsx:111,169–170`; `qcModelConfig.service.ts:264–281`; admin configuration route | A separate revision is created rather than an automatic calibration overwriting governed settings. Exact request-schema and database guarantees remain separate checks. |
+| Record approval | `ModelGovernancePage.tsx:207–221,302–305`; `admin.routes.ts:132–151`; `qcModelConfig.service.ts:282–348` | Posts revision/model/artifact/evaluation coordinates and reason; records an approval event. The current UI says **“Approve and activate”**, but this handler only records approval. Preserve this mismatch; do not claim activation from the button label. |
+| Revoke approval | `ModelGovernancePage.tsx:335–345,380–383`; `admin.routes.ts:154–173` | A separate revoked event is recorded, not deletion of revision history. Current active-selection effects must be checked through the lifecycle reader. |
+| Activate an approved revision | `admin.routes.ts:176–199`; `qcModelConfig.service.ts:510–558` | Separate endpoint checks registered model identity, tenant/program/jurisdiction/revision and matching approval/artifact; appends lifecycle state. Missing revision or approval rejects the action. This is not the approval endpoint. |
+| Deactivate current configuration | `admin.routes.ts:202–224`; `qcModelConfig.service.ts:478–507` | Requires a current active/rolled-back configuration and approval for the requested model version; records deactivation or rejects when none is active. |
+| Roll back model configuration | `admin.routes.ts:227–249`; `qcModelConfig.service.ts:527–539,561–563` | Separate lifecycle action; the service checks a prior state for the target revision before using activation checks. Do not generalize this to the separately missing policy-release/replay capability. |
+| Refuse an unavailable configuration | `qcModelConfig.service.ts:170–185,565–579` | Missing coordinates/current configuration produce `available:false`, `approved:false` and an unavailable reason. Default numeric fields in the object do not make the model available. |
+| Prevent automatic governed-config mutation | `qcModelConfig.service.ts:156–165` | Automated calibration's upsert entry throws; reviewed revision creation is the supported route. A retraining/calibration control is not an unrestricted active-model update. |
+| List CAPs and their states | `pages/CorrectiveActionPlansPage.tsx:75–79,292–306`; `routes/cap.routes.ts:49–77`; `correctiveActionPlan.service.ts:310–359` | Shows plan/state/rates/deadline records. The inspected page exposes listing, creation and export; a service operation's existence does not establish an equivalent control on this page. |
+| Create a CAP draft | `CorrectiveActionPlansPage.tsx:81–96`; `cap.routes.ts:82–139`; `correctiveActionPlan.service.ts:272–308` | Request requires jurisdiction/year/rates/submitted-by; inserts a draft with a computed deadline. This does not prove a legally correct threshold, valid rate range, complete field validation or verified actor attribution. |
+| Threshold-triggered CAP candidate | `correctiveActionPlan.service.ts:38–39,202–269`; `cap.routes.ts:169–211` | Separate auto-flag operation uses the source's configured 0.06 threshold and 90-day deadline. These are implementation values, not independent confirmation of current regulatory requirements. Underlying rate inputs and runtime invocation still need checking. |
+| Change CAP status | `cap.routes.ts:246–309`; `correctiveActionPlan.service.ts:389–429` | Allow-listed states update the tenant-scoped record and applicable timestamps. The inspected handler/service do **not** establish an enforced predecessor→successor state machine; do not invent one in a demo. |
+| Close a CAP | `cap.routes.ts:313–356`; `correctiveActionPlan.service.ts:432–462` | Separate close path writes closure notes/actor/time and optional final error rate; missing record is rejected. Actual verified identity versus caller-supplied actor fields remains an authority check. |
+| Withdraw a CAP | `cap.routes.ts:360–405`; `correctiveActionPlan.service.ts:584–590` | Uses status update with withdrawal actor/reason; this is not deletion or proof that a statutory filing was withdrawn. |
+| Delete a draft CAP | `cap.routes.ts:411–452`; `correctiveActionPlan.service.ts:593–604` | Administrative and tenant-match middleware plus an explicit draft-only guard; missing record returns 404, other state returns 409. Database isolation/race behavior is not certified by these guards alone. |
+| Update the tracked error rate | `cap.routes.ts:458–501`; `correctiveActionPlan.service.ts:465–477` | Mutates the plan's current rate, not the underlying statistical sample or a household's benefit. Range/provenance and authorized actor semantics need separate validation. |
+| Add a CAP action item | `cap.routes.ts:553–604`; `correctiveActionPlan.service.ts:480–504` | Creates a pending action under a plan; route requires a title and checks the plan exists. Full original UI handling is not established by the service. |
+| Update/complete a CAP action item | `cap.routes.ts:608–655`; `correctiveActionPlan.service.ts:507–542` | Separate item update/completion timestamp path; missing plan/item is rejected. Do not imply that completing an item automatically closes the plan. |
+| Export the actual CAP record | `CorrectiveActionPlansPage.tsx:98–105,308–325`; `cap.routes.ts:508–549`; `correctiveActionPlan.service.ts:545–582` | Builds XML from stored plan/items; requires the server HMAC key and refuses unsigned export; returns attachment and HMAC header. No key value was accessed. An XML download is not federal submission or acceptance. |
+| CAP operational metrics | `cap.routes.ts:146–166`; `correctiveActionPlan.service.ts:606–648` | Counts open, overdue, closed-this-fiscal-year and auto-flagged plans and closure time. A count on this screen is not an accuracy improvement or measured program effect. |
+| Request aggregate FNS-810 data | `pages/StatutoryReportsPage.tsx:78–83,161–163`; `routes/reports.routes.ts:52–111` | Tenant report request uses `qc:report` (despite the older header comment saying `reports:read`). An unavailable authorized case-data contract returns 503; the generator/query/math were not re-assessed in this slice. |
+| Request case-level FNS-811 data | `StatutoryReportsPage.tsx:85–90,164–166`; `reports.routes.ts:116–169` | Distinct case-level request, not a second aggregate score. Case-data-contract failure remains unavailable, not an empty successful report. |
+| Download either report as CSV | `StatutoryReportsPage.tsx:92–99,167–181`; `reports.routes.ts:84–94,144–155` | UI requests `format=csv`; routes call separate serializers and return attachments. Column correctness, original browser download, statistical validity and actual federal acceptance remain unverified here. |
+| Handle report period/date inputs | `StatutoryReportsPage.tsx:72–76`; `reports.routes.ts:37–41,58–66,122–128` | Missing **or invalid** date text falls back to default period boundaries; reporting period normalizes to monthly/quarterly. This is not explicit invalid-date rejection or proof of start/end ordering checks. |
+
+**Effect on demo selection:** preserve model revision/approval/activation,
+corrective-action management and case-backed reports as substantive capabilities
+in the QC account. A preset colour/risk output cannot stand in for them. Neither
+the existing CAP page nor a service/route list is proof of a finished operational
+journey, and no website-only replacement controls were created.
+
+**Next unresolved dependencies:** model request schemas and authoritative
+middleware; actual configuration reader and transaction/lifecycle ordering;
+CAP input/rate/source contracts; report generator/serializer bodies and original
+case-data availability; original rendered UI and safe synthetic runtime checks.
+The wider 388-entry and other-repository assessment remains open. A model-assisted
+reading aid was not promoted to evidence because its filenames/line citations
+did not reliably match the actual files; the table above uses the checked source
+spans instead.
+
+### Recommended starting point
+
+Lead with **a real applicant-to-reviewed-case journey from the current
+income-verification application**, then **VITA taxpayer preparation/consent and
+site operations**, then **QC review with a separately identified interpretable
+second-look example**. These are selected workflows within the actual product
+family, not a claim that three cards describe everything built.
+
+The first demonstration should let someone correct an input or evidence item,
+see why an earlier result needs review, and reach the original application's
+supported human-reviewed output. A successful run alone is insufficient. The
+visitor should see the actual application interface, an understandable result,
+and at least one genuine refusal or correction path.
+
+### Fresh source check and confidence
+
+Default-branch identities and the named source files below were fetched from
+GitHub on 17 November 2026. This is **current source inspection**, not a runtime
+pass or a capture of the rendered original applications:
+
+| Product source | Observed commit | Freshly inspected evidence and what it supports |
+| --- | --- | --- |
+| [Income verification / program cases](https://github.com/Nash0984/income-verification-screens/tree/91178e2d7ea67c2cbe0270ad4a7ea8381c2423aa) | `91178e2d7ea67c2cbe0270ad4a7ea8381c2423aa` | `public/apply.js`, `public/program-cases.js`, `src/programs/programCaseService.js`: source-specific consent, sample document submission, applicant/staff case views, package scope/currentness warnings, current-evaluation checks, explicit human decisions, pending-evidence refusal, and stored idempotent **synthetic** submissions/receipts. |
+| [JAWN / VITA](https://github.com/Nash0984/jawnarch/tree/a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89) | `a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89` | `artifacts/jawn-vita-efile-diy/source/pages/{TaxpayerDashboard,ConsentSignature}.tsx` and `server/filing/eFileQueueService.ts`: taxpayer view, server-bound consent/signature and document generation/approval boundaries. The taxpayer timeline deliberately marks preparation details unknown when the return service cannot establish them. |
+| [Standalone QC platform](https://github.com/Nash0984/qc_platform/tree/7ab6f969239fd54209da9a5ec54600dc42848987) | `7ab6f969239fd54209da9a5ec54600dc42848987` | `portal/pages/second_look_case_panel.tsx`, `server/domain/second_look_service.ts`: real suggestion/model identity, plain-language unavailable reasons, assigned-reviewer work, approval/digest checks, stored predictions and human-review tasks. This is not the integrated JAWN QC implementation. |
+
+The complete repository file trees were checked to locate these files; those
+trees are not blanket assessments of every module. The larger retained corpus
+still supplies the historical context below. No original application was
+started, no sibling database was copied or changed, and no real participant,
+mail, filing, employer or agency service was called for this selection.
+
+### Disposition of every current website example
+
+| Current surface | Better real-project example | Required result / recovery and disposition |
+| --- | --- | --- |
+| Portfolio: JAWN atlas scenario | Actual consent-gated tax-to-benefit referral and applicant/worker handoff within the verified JAWN channels | Follow the actual program-specific result or unavailable/manual-review response. Preserve one-product browser/mobile/core identity. Keep the newer income-verification implementation separately identified rather than implying the two runtimes are connected. Replace the local selector, not its wording alone. |
+| Portfolio: VITA Draft → Signed illustration | Original taxpayer draft/consent/signature and independent preparer/reviewer workflow | Change the stored return, observe which approvals no longer match, and show the original queue refusing an incomplete approval chain. The output is a reviewed synthetic return/document and its actual state, **not** IRS acceptance. Pair with the original site's volunteer/certification/capacity work where verified. |
+| Portfolio: four preset QC outcomes | Original integrated JAWN QC return/rework/release workflow, plus a distinctly named standalone second-look inspection | An actual failed gate blocks release; correction changes the real record. In the separate second-look view, inspect suggestion versus human finding, model identity and unavailable evidence. Do not merge the two implementations or expose private/blinded reviewer information. |
+| Portfolio: standalone SNAP arithmetic panel | Calculation/dated-rule detail inside the original income/program-case journey | Let changed facts cause a genuine re-evaluation or stale-result refusal. Show actual steps/sources and limitations. Stop presenting arithmetic as the scope of the broader product. Retain an independent calculator only if the original module and its scope can be executed unchanged and identified. |
+| APS: scripted income-verification “end to end” demo | The original applicant evidence → staff review → dated evaluation → explicit decision → synthetic receipt path | Show both participant and staff experience, request for information/correction, and the original stored receipt. Do not splice together independent application routes and call the seam integrated unless the original running app proves it. |
+| APS: scripted QC “end to end” demo | The original operational QC case review with return/rework and controlled release | Use the actual role restrictions and state transitions; describe the participant consequence without inventing a public QC dashboard or agency transmission. Keep second-look assistance a separate branch with its own source identity. |
+| APS: generic document-analysis AI box | The actual application's sample-document intake and evidence-review screen | A synthetic document becomes a reviewable evidence item; a person corrects/confirms facts and sees the resulting case state. A free-floating Gemini response is not evidence that the project's real evidence-processing pipeline ran. |
+| APS: limited policy-question router | Inspect the actual case's applicable source package, dated rules and execution/scope limitations | Answer a concrete “why this result?” question from the selected case's real trace. Remove the router from the flagship account unless its own original-product workflow is verified; do not build a new chatbot as a substitute. |
+| APS: rule-to-logic AI draft | Actual rule/source-version inspection within the chosen case; separately, original policy-authoring UI only if located and executable | Show a real version/currentness/manual-review boundary. Do not imply a generated SMT draft was executed, a citation proves completeness, or the paused policy-reference service is available. Demote/remove the standalone widget rather than invent an authoring application. |
+| APS: AI review of a browser session log | Original case history, evidence/decision binding and persisted synthetic receipt or QC review record | Explain who did what and what the participant receives using actual stored records. A website click log is not the application's audit trail, and an AI conflict summary is not an audit. Keep local log export only as an explicitly ancillary experiment until replaced. |
+
+These dispositions cover the current entries; they are not reasons to suppress
+the other authored capabilities. Carry **renewal/review and hearing/help
+boundaries**, **VITA volunteer/site operations**, **mobile document-to-worker
+handoff**, **cross-program consent/referral**, and **burden/cliff or workload
+comparison** into the corresponding real journeys where their original
+interface and result are established. Leave unverified segments named and open;
+do not turn them into additional decorative cards or invented features.
+
+### Delivery rule: real execution, or honest evidence
+
+1. **Preferred:** the original application in a dedicated synthetic environment,
+   using its real interface, authentication/roles, domain modules, calculations
+   and isolated persistence. The websites explain and launch the same working
+   example; the portfolio emphasizes authorship/trade-offs and APS emphasizes
+   the service problem and result.
+2. **Acceptable bounded adaptation:** reuse the actual executable project module
+   with an explicit version and a verified interface contract. Label exactly
+   which slice runs and what was excluded. Keep its original validation,
+   failures and persistence semantics; no replacement formulas or state machine.
+3. **If safe execution is unavailable:** use dated captures/recordings and actual
+   redacted/synthetic outputs from the original running application, clearly
+   labelled as a walkthrough rather than an interactive demo. Source evidence
+   alone remains a technical case study, not a running demonstration.
+
+Before any replacement is called ready, capture the original participant and
+operational views and prove a meaningful happy path **and** correction/refusal
+path against the observed source version. Use disposable synthetic records,
+deny external communications/filing/payment/provider calls unless explicitly
+authorized, and verify reset/expiry and role isolation. Never use real tax or
+household records or copy production credentials/databases to make a demo work.
+Original-app repairs, service unpausing and deployment remain separate decisions.
+
+**Next implementation target:** validate the original income application's
+applicant and staff journey first, including which routes genuinely connect,
+then choose full-app hosting versus exact-module reuse from that observation.
+This selection does not claim that any replacement has already been built.
+
 14 November 2026 · Supporting Task 99, not restarting capability mapping
 
 ## Purpose and boundary

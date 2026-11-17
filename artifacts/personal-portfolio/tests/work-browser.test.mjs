@@ -182,6 +182,81 @@ test('skip link and topic filters work with the keyboard on desktop', async () =
   }
 });
 
+test('blocked clipboard access gives a visible fallback instead of silent failure', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async () => { throw new DOMException('Permission denied', 'NotAllowedError'); } },
+      });
+    });
+    await page.goto(`${baseURL}/contact`);
+    await page.getByTestId('button-copy-email').click();
+    const status = page.getByRole('status');
+    await status.getByText('Couldn’t copy the address. Select the email address above to open your mail app, or copy it manually.').waitFor();
+    assert.equal(await status.isVisible(), true);
+    assert.ok((await page.getByTestId('link-email').getAttribute('href')).startsWith('mailto:'));
+    assert.equal(await page.getByTestId('button-copy-email').innerText(), 'Copy address');
+  } finally {
+    await page.close();
+  }
+});
+
+test('portfolio pages reflow and the concise homepage still leads to the full Work explorer', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const route of ['/', '/work', '/writing', '/resume', '/contact']) {
+        await page.goto(`${baseURL}${route}`);
+        await page.getByRole('heading', { level: 1 }).waitFor();
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+          `${route} overflows at ${width}px`);
+      }
+    }
+    await page.goto(`${baseURL}/`);
+    assert.equal(await page.locator('[data-testid^="card-home-build-"]').count(), 4);
+    assert.equal(await page.locator('.atlas').count(), 0);
+    await page.getByTestId('link-home-software-work').click();
+    await page.waitForURL('**/work#software');
+    assert.equal(await page.locator('#software .atlas').count(), 1);
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+for (const width of [390, 768, 1280]) {
+  test(`section links clear the sticky header at ${width}px`, async () => {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    try {
+      for (const route of ['work', 'writing']) {
+        await page.goto(`${baseURL}/${route}`);
+        const jumpLink = page.locator('.jump a').first();
+        const hash = await jumpLink.getAttribute('href');
+        await jumpLink.click();
+        await page.waitForFunction((id) => {
+          const heading = document.getElementById(id);
+          const header = document.querySelector('.site-header');
+          return heading && header && heading.getBoundingClientRect().top >= header.getBoundingClientRect().bottom;
+        }, hash.slice(1));
+      }
+      // Direct entry must have the same offset as an in-page click.
+      await page.goto(`${baseURL}/work#software`);
+      await page.waitForFunction(() => {
+        const target = document.getElementById('software');
+        const header = document.querySelector('.site-header');
+        return target && header && target.getBoundingClientRect().top >= header.getBoundingClientRect().bottom;
+      });
+    } finally {
+      await page.close();
+    }
+  });
+}
+
 for (const viewport of [
   { label: 'phone', width: 390, height: 844, key: 'Space' },
   { label: 'desktop', width: 1280, height: 900, key: 'Enter' },
@@ -258,6 +333,11 @@ for (const viewport of [
       await page.getByTestId('input-search').fill('Philadelphia');
       assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 3 of 5 projects');
       assert.equal(await page.getByTestId('card-case-yei').isVisible(), true);
+
+      await page.getByTestId('button-reset-filters').click();
+      assert.equal(await page.getByTestId('input-search').inputValue(), '');
+      assert.equal(await page.getByTestId('radio-filter-all').isChecked(), true);
+      assert.equal((await page.getByTestId('text-result-count').innerText()).trim(), 'Showing 5 of 5 projects');
 
       await page.getByTestId('input-search').fill('no-such-case-study');
       assert.equal(await page.getByTestId('state-empty').isVisible(), true);

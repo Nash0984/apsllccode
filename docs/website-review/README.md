@@ -1,5 +1,67 @@
 # Website review and design record
 
+## Existing-site improvements — 17 November 2026
+
+The owner has now asked to improve the **existing** portfolio and APS websites,
+using the saved variations and research as references. This supersedes the
+14 November pause for the bounded implementation below; it does not approve
+every proposed brand direction or bypass the original-product demo gates.
+
+This revision improves both homepages in place, retains their existing
+USWDS-aligned identities and shared factual sources, and preserves the saved
+design variations. It introduces no new dependency, CMS, account system,
+deployment setting or production publication.
+
+| Website / page / component | Implemented change | Boundary |
+| --- | --- | --- |
+| Portfolio / Home / opening | More readable approved headline; direct résumé action; hiring-aware closing copy | First-person voice and sourced results retained |
+| Portfolio / Home / software | Concise data-driven overview links to the complete Work explorer instead of duplicating it | All Work demonstrations retained; local-script limitation remains explicit |
+| Portfolio / Work and Writing / anchors | Fragment offset follows the actual sticky-header height | Applies to direct fragment entry and in-page jumps |
+| Portfolio / Work / filters | Accurate instructions and an explicit topic-and-search reset when results remain | Existing no-results recovery retained |
+| Portfolio / Contact / copy address | Visible, announced manual-copy/mail fallback when clipboard access is denied | No new form, collection or external transmission |
+| APS / Home / opening and services | Client needs lead; concrete existing deliverables and links to service details | Founder biography removed from hero; earlier results explicitly attributed below |
+| APS / Demos / session-log dialog | Explicit dismissal replaces close-on-focus-trap-deactivation; success timer cleaned up on dismissal | Existing local-only JSON export and AI/demo behavior unchanged |
+
+The design workflow was also used for the owner's requested anti-generic pass.
+No dedicated anti-slop checker was found among the installed skills or
+connected capabilities; this is a focused expert critique, not a certification.
+Audience chips, the repeated portrait connector, repeated numbered/boxed lists,
+decorative diamond markers and card hover-lift effects were removed. Existing
+type/colour identities, facts, real portrait/logo, accessible service-link names
+and reduced-motion support were retained. Styles were consolidated instead of
+leaving successive overrides for the removed treatments.
+
+Both site TypeScript checks, security lint, 67 portfolio tests, 203 APS tests
+and both production builds passed after this pass. The browser checks include
+320/390/768/1280px portfolio reflow, 390/768/1280px APS reflow, direct and in-page
+fragment navigation, filter recovery, clipboard denial and the existing
+keyboard/download flows. Final screenshots checked both revised openings.
+
+The session-log browser test exposed a second defect: the modal's focus trap
+prevented the temporary export link outside it from initiating a download.
+The link now lives inside the active dialog, and the Blob URL is released
+after the browser can consume it. Focus protection remains intact. A targeted
+follow-up verified real JSON download events, filenames and parsed synthetic
+case/event content on desktop and phone, no outgoing export requests,
+auto-close and fresh reopen. The earlier keyboard, focus-return, focus-trap,
+Escape/Cancel/close-icon and backdrop checks passed. This evidence is stronger
+than the old success-message-only behavior. A permanent browser regression
+also passed at 390/768/1280px, checking a real JSON download and parsed contents,
+with the AI response intercepted and no export request sent.
+
+**The software assessment is still open.** The owner has requested atomic
+functional coverage across the other GitHub repositories and their Replit
+counterparts before finalizing the replacement demonstrations. The
+[current coverage and provisional selection](retained-evidence-cross-reference.md#real-project-demonstration-selection--17-november-2026)
+records the 388-entry retained catalogue, fresh source-tree comparison and
+the unresolved cross-project Replit comparison. No real-project replacement
+demo has been claimed implemented by this website pass.
+
+The historical findings remain useful, but “unapplied” labels
+for the components listed above should be read with this later revision.
+Broader software fidelity, remaining copy/biography findings, whole-site
+acceptance and release qualification are **not** claimed closed.
+
 ## Owner-directed closeout — 14 November 2026
 
 **Bottom line:** the owner asked to close the current task and finish the

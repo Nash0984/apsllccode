@@ -4,7 +4,6 @@ import { Seo } from '../components/Seo';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
 import { PROOF } from '../content/proof';
-import { claimText } from '@workspace/website-claims';
 
 export default function Home() {
   return (
@@ -16,7 +15,8 @@ export default function Home() {
 
       <section className="site-hero" aria-labelledby="hero-title">
         <GridContainer>
-          <div className="tablet-lg:grid-col-9">
+          <div className="site-hero__grid">
+          <div className="site-hero__main">
             <p className="site-eyebrow">For teams building tax and public-benefit systems</p>
             <h1 id="hero-title" className="site-hero__title">
               Make tax and benefit rules easier to inspect.
@@ -24,8 +24,7 @@ export default function Home() {
             <p className="site-hero__lede">
               We help agencies and vendors trace program rules through the workflows and software that apply them. We
               tie requirements to their sources and test selected cases; small prototypes make the logic available for
-              review, not production use. Founder {claimText('identity.founder-name')} brings {claimText('career.experience-years')} of experience across free tax filing,
-              tax credits, SNAP, Medicaid and LIHEAP.
+              review, not production use.
             </p>
             <div className="site-hero__actions">
               <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">
@@ -35,6 +34,15 @@ export default function Home() {
                 See how we help
               </Link>
             </div>
+          </div>
+          <div className="site-hero__aside">
+            <p className="site-hero__aside-title" id="hero-needs-title">Where we can help</p>
+            <ul className="site-hero__needs" aria-labelledby="hero-needs-title">
+              <li>a rule change has to reach intake, casework or tax-site workflows</li>
+              <li>policy staff and engineers read the same requirement differently</li>
+              <li>a vendor build needs sample-case checks before it goes further</li>
+            </ul>
+          </div>
           </div>
         </GridContainer>
       </section>
@@ -47,10 +55,17 @@ export default function Home() {
           </h2>
           <ul className="site-cards" aria-label="Services">
             {SERVICES.map((service) => (
-              <li key={service.id} className="site-card">
+              <li key={service.id} className="site-card site-card--service">
                 <ServiceIcon name={service.icon} />
                 <h3 className="font-heading-md margin-top-2 margin-bottom-1">{service.title}</h3>
                 <p className="margin-y-0">{service.summary}</p>
+                <p className="site-card__outputs-label">You get</p>
+                <ul className="site-card__outputs">
+                  {service.deliverables.map((d) => <li key={d}>{d}</li>)}
+                </ul>
+                <Link className="usa-link site-card__more" to={`/services#${service.id}`}>
+                  How this service works<span className="usa-sr-only">: {service.title}</span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -64,7 +79,7 @@ export default function Home() {
             Results from inside the programs
           </h2>
           <p className="measure-5 font-body-md">
-            {claimText('identity.founder-name')} ran benefits and tax programs for {claimText('career.experience-years')}. Each linked report supports its cited program result; owner-reported context is labeled separately.
+            These results come from the founder’s public-sector work before the firm, not from APS engagements. Each linked report supports its cited program result; owner-reported context is labeled separately. <Link className="usa-link" to="/about">More about the founder</Link>.
           </p>
           <ul className="site-proof__list">
             {PROOF.map((point) => (
