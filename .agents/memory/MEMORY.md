@@ -28,3 +28,4 @@
 - [Portfolio domain](portfolio-domain.md) — grahamoneill.com is owner-registered; verify hosting and DNS before treating it as live.
 - [Solo ownership](solo-ownership.md) — the user owns and operates this workspace alone; assess unclear files by evidence, not assumptions about other contributors.
 - [Fragment navigation timing](fragment-navigation-timing.md) — reduced motion does not prevent font-swap layout shifts; test delayed fonts and never override subsequent visitor scrolling.
+- [Greenfield tooling](greenfield-tooling.md) — owner permits replacing build tools rather than preserving legacy dependencies; product content and integrations remain protected.

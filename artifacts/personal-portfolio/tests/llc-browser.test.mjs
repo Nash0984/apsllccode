@@ -18,7 +18,7 @@ test('LLC pages reflow and session logs really download without runtime errors',
   });
   const { port } = reservation.address();
   await new Promise((resolve) => reservation.close(resolve));
-  const child = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--strictPort'], {
+  const child = spawn(process.execPath, ['../../scripts/site-tool.mjs', 'dev'], {
     cwd: llcRoot,
     env: { ...process.env, PORT: String(port), BASE_PATH: '/' },
     stdio: 'ignore',
@@ -131,7 +131,7 @@ test('LLC contact keeps entries and avoids a duplicate send when delivery is unc
   });
   const { port } = reservation.address();
   await new Promise((resolve) => reservation.close(resolve));
-  const child = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--strictPort'], {
+  const child = spawn(process.execPath, ['../../scripts/site-tool.mjs', 'dev'], {
     cwd: llcRoot,
     env: { ...process.env, PORT: String(port), BASE_PATH: '/' },
     stdio: 'ignore',

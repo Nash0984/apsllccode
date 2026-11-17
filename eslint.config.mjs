@@ -1,4 +1,4 @@
-import tseslint from 'typescript-eslint';
+import babelParser from '@babel/eslint-parser';
 import security from 'eslint-plugin-security';
 import { fixupPluginRules } from '@eslint/compat';
 
@@ -11,9 +11,19 @@ export default [
   {
     files: ['**/*.{js,mjs,cjs,ts,tsx,jsx}'],
     languageOptions: {
-      parser: tseslint.parser,
+      parser: babelParser,
       ecmaVersion: 'latest',
       sourceType: 'module',
+      parserOptions: {
+        requireConfigFile: false,
+        babelOptions: {
+          babelrc: false,
+          configFile: false,
+          parserOpts: {
+            plugins: ['typescript', 'jsx'],
+          },
+        },
+      },
     },
     // The security plugin still calls legacy rule-context methods. Use the
     // official compatibility layer rather than pinning an unsupported ESLint.

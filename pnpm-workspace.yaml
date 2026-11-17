@@ -27,12 +27,6 @@
 # ---------------------------------------------------------------------------
 minimumReleaseAge: 1440
 
-# The upstream Picomatch ReDoS fix is not yet released. Keep this narrow audit
-# exception only while the tested local patch in patches/ is applied.
-auditConfig:
-  ignoreGhsas:
-    - GHSA-fc5q-39xc-vjpf
-
 # Root test contract: run each configured non-root package's exact `test`
 # script once, skipping packages without it. `test:*` scripts are opt-in through
 # their package's `test`, not additional root entry points. Workspace negations
@@ -50,12 +44,10 @@ packages:
   - packages/*
 
 catalog:
-  '@tailwindcss/vite': ^4.1.14
   '@tanstack/react-query': ^5.90.21
   '@types/node': ^25.3.3
   '@types/react': ^19.2.0
   '@types/react-dom': ^19.2.0
-  '@vitejs/plugin-react': ^5.0.4
   class-variance-authority: ^0.7.1
   clsx: ^2.1.1
   drizzle-orm: ^0.45.2
@@ -68,7 +60,6 @@ catalog:
   tailwind-merge: ^3.3.1
   tailwindcss: ^4.1.14
   tsx: ^4.21.0
-  vite: ^7.3.2
   wouter: ^3.3.5
   zod: ^4.6.7
 
@@ -81,6 +72,9 @@ onlyBuiltDependencies:
   - unrs-resolver
 
 overrides:
+  # Sass's JS compile API and CLI use chokidar. The optional Parcel native
+  # watcher is not loaded by this build; exclude its vulnerable matcher chain.
+  "sass>@parcel/watcher": "-"
   # The latest ESLint/parser graph still selects minimatch 10, affected by
   # GHSA-g3hv-75wg-m249. Scope to that major; verify lint and its rule tests.
   "minimatch@^10": "^11.0.1"
@@ -98,5 +92,3 @@ overrides:
   # orval pins js-yaml to an exact version older than the CVE fix (>=4.3.2)
   js-yaml: '4.3.2'
 
-patchedDependencies:
-  picomatch@4.0.7: patches/picomatch@4.0.7.patch

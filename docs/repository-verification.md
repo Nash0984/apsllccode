@@ -1,5 +1,88 @@
 # Repository verification
 
+## Dependency replacement — November 17, 2026
+
+**Outcome: picomatch is removed from the installed graph, and the unchanged
+high-severity audit passes.** The owner authorized replacing development tools
+rather than preserving the old stack. There is no local matcher fork, package
+alias, advisory suppression, audit exemption or reduced audit threshold.
+
+### What was replaced
+
+[GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
+affects picomatch through 4.0.7, with no patched upstream release available.
+Removing only the two original reported paths was insufficient: Vite,
+tinyglobby, Orval and Sass's optional native watcher also reached picomatch.
+The final replacement removes those consumers instead of changing matching
+semantics or disguising the vulnerable package as a workspace dependency.
+
+- Replaced Vite and its React/Tailwind plugins in all three web artifacts with
+  esbuild's maintained build/watch/server APIs and a shared, small site
+  launcher. Existing commands, artifact base paths, static output directories,
+  React apps, public assets and Cloudflare Functions are retained.
+- Tailwind is compiled with `@tailwindcss/postcss@4.3.3` and
+  `postcss@8.5.25`. Sass `1.105.2` still compiles the USWDS theme using its
+  public JS API; the optional `sass>@parcel/watcher` dependency is explicitly
+  removed with pnpm's dependency-removal override. It is not used by this
+  compile API. esbuild watches source files; no watcher replacement is faked.
+- Replaced Orval with `@hey-api/openapi-ts@0.99.0`. It generates the actual
+  OpenAPI TypeScript and Zod contracts. Both the API response validator and
+  the maintained React Query health adapter consume that generated contract,
+  rather than leaving unused generated files behind.
+- The earlier `fast-glob` removal and Babel ESLint parser replacement remain.
+  Canvas discovery uses Node filesystem traversal and its generated lazy
+  imports retain underscore exclusions and nested directories. Each lazy
+  design's styles load with that design rather than mixing theme CSS.
+- Incoming main-branch work added a temporary picomatch source patch and audit
+  exception. Those, the patch-only regression and its direct picomatch test
+  dependency were removed because the replacement graph no longer needs the
+  library. Incoming test-discovery and coverage safeguards were retained.
+
+The new direct dependencies (esbuild, Tailwind's PostCSS integration, PostCSS
+and Hey API) declare MIT licenses. Their full transitive inventory passes the
+existing license policy with five exact-version owner approvals and no new
+review requirements. The one-day release-age protection remains enabled.
+
+### Build and development behavior
+
+- Production JavaScript and CSS entry names are content-hashed and HTML points
+  to the resulting files, preserving the existing immutable `/assets/*` cache
+  policy. Fonts and imported images are bundled under each artifact's base.
+- The development server serves only its generated public directory, not the
+  source tree or environment files. It uses esbuild's path handling and SPA
+  fallback for direct deep links. Only explicit build constants are exposed
+  to the browser, never the full process environment.
+- Development processes use separate output directories per port so browser
+  tests cannot delete the running preview's files. Source edits rebuild before
+  the next request. This pipeline uses browser refresh rather than React
+  Fast Refresh; it does not promise preservation of component state on edits.
+- Mockup discovery refreshes when TSX files are added or removed. Missing
+  source directories, build failures and occupied ports fail explicitly.
+
+### Verification
+
+- Frozen install, schema generation, full typecheck and security lint: passed.
+- Full tests passed, including LLC, mailer, static portfolio, interactive
+  portfolio, API and tooling suites and the real-site browser tests. Completion
+  validation repeats these checks after incorporating the incoming main-branch
+  test-discovery safeguards.
+- New build/server regression checks cover hashed assets, base-prefixed HTML,
+  public-file copies, environment isolation, SPA deep links and rebuilding
+  edited source.
+- Both site production builds, API-server build and canvas production build
+  were verified with the replacement toolchain.
+- `pnpm run check:dependencies`: passed, no known vulnerabilities.
+- `pnpm why -r picomatch` and `pnpm why -r micromatch`: no dependency paths.
+- `pnpm run check:licenses`: passed; 561 packages inventoried, five exact
+  owner reviews, zero requiring additional review.
+
+**Shipping gate: go for review/merge.** Frozen install, schema generation,
+typecheck, lint, full tests, all production builds, audit and license checks
+passed. Both live site previews and a nested canvas preview rendered without
+browser errors. The launcher exposes only explicit build constants; no
+credential, authorization, personal-data or database behavior changed.
+Production release remains out of scope; no push or deployment was performed.
+
 ## Latest branch and evidence status — November 17, 2026
 
 **Bottom line:** the latest task work is safely pushed to

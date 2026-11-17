@@ -17,7 +17,8 @@ const present = (file) => existsSync(new URL(file, new URL('../', import.meta.ur
 const platformPackage = /@replit\/|stripe-replit-sync/i;
 
 test('all active manifests and the resolved workspace lockfile are platform-independent', () => {
-  const manifests = ['package.json', ...active.filter((file) => file.endsWith('/package.json'))];
+  const manifests = ['package.json', ...active.filter((file) =>
+    file.endsWith('/package.json') && present(file))];
   for (const file of manifests) {
     const manifest = JSON.parse(read(file));
     for (const field of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']) {

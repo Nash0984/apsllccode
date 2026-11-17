@@ -928,7 +928,7 @@ test("lint, typecheck, codegen, and maintenance commands invoke tools only on su
   const binDir = path.join(fixture, "bin");
   fs.mkdirSync(binDir);
   const marker = path.join(fixture, "tools-ran");
-  for (const tool of ["tsc", "eslint", "orval"]) {
+  for (const tool of ["tsc", "eslint", "openapi-ts"]) {
     fs.writeFileSync(path.join(binDir, tool),
       `#!/bin/sh\nprintf '%s\\n' '${tool}' >> "$NODE_RUNTIME_TOOL_MARKER"\n`,
       { mode: 0o755 });
@@ -998,7 +998,7 @@ test("lint, typecheck, codegen, and maintenance commands invoke tools only on su
           assert.equal(fs.readFileSync(marker, "utf8"), `${expectedTool}\n`, context);
         }
         if (args.at(-1) === "codegen") {
-          assert.equal(fs.readFileSync(marker, "utf8"), "orval\ntsc\n", context);
+          assert.equal(fs.readFileSync(marker, "utf8"), "openapi-ts\ntsc\n", context);
         }
       } else {
         assert.notEqual(result.status, 0, context);

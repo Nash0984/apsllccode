@@ -7,7 +7,7 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const ignoredDirectories = new Set([
   "node_modules", "dist", "build", "coverage", "generated-artifacts",
   "out-tsc", "tmp", ".git", ".cache", ".next", ".nuxt", ".output",
-  ".svelte-kit", ".turbo", ".vercel", ".expo", ".expo-shared", ".wrangler",
+  ".svelte-kit", ".turbo", ".vercel", ".expo", ".expo-shared", ".wrangler", ".site-dev",
 ]);
 const testFilePattern = /(?:\.test|\.spec)\.[cm]?[jt]sx?$/u;
 const shellOperators = new Set(["&&", "||", ";", "|"]);

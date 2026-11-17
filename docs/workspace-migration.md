@@ -99,9 +99,14 @@ it stops with an error rather than using an unverified fallback.
 
 Start the managed **Applied Policy Systems**, **API Server**, and
 **Graham O’Neill — Portfolio** workflows for Replit preview. The LLC frontend
-uses Vite at `/`; the API artifact owns `/api`, and the portfolio owns
+uses the shared esbuild site launcher at `/`; the API artifact owns `/api`, and the portfolio owns
 `/personal-portfolio/`.
-There is no Vite API proxy. Ports are supplied by the managed workflows.
+There is no frontend API proxy. Ports are supplied by the managed workflows.
+The site launcher preserves the production output directories and base paths.
+Source changes rebuild before the next request; refresh the browser to load
+them (React Fast Refresh is not provided). API schema generation uses
+`@hey-api/openapi-ts`; run `pnpm --filter @workspace/api-spec run codegen`
+after changing the OpenAPI contract.
 The API artifact's development command runs the original gateway and a private
 Wrangler Pages runtime for the LLC; this is separate from the Express service.
 The Express service currently exposes only its health route, and this workspace

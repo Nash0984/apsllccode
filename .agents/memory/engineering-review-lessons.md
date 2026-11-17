@@ -1,6 +1,6 @@
 ---
 name: Engineering review lessons
-description: Non-obvious tool compatibility and browser-output evidence limits.
+description: Non-obvious security, tool compatibility and browser-output evidence limits.
 ---
 
 Do not infer that security lint works from accepted peer dependencies or a
@@ -28,6 +28,17 @@ only the missing browser download exposed the user-visible failure.
 filename and meaningful file contents in the actual surrounding UI. Preserve
 modal keyboard/focus protections rather than disabling them to make an export
 test pass.
+
+Treat audit paths as representative rather than exhaustive, and do not interpret
+a clean registry scan as proof that local workspace source is safe.
+
+**Why:** A local package override made the registry audit report no findings,
+but that scanner result did not independently review the fork's security or
+glob-compatibility behavior.
+
+**How to apply:** Compare `pnpm audit` with `pnpm why -r <package>`, inspect the
+lockfile, and treat any unreviewed local patch as unresolved until its source
+and consumer compatibility receive independent review.
 
 Validate AI safety and assurance language in the final assembled provider
 request, not only in a base instruction or the public disclaimer.
