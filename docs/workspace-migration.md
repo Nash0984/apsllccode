@@ -28,6 +28,29 @@ Pages projects select major 26, accepting later Node 26 patch releases. Full CI
 has passed on the official Node 26.13.1 runtime; a subsequent hosted Pages build
 has not been verified.
 
+### Developer command runtime inventory
+
+Root and configured workspace manifests use explicit Node preflights for
+development, build, test, coverage, CI, lint, typecheck, and API code generation.
+The remaining maintenance entry points are classified as follows:
+
+| Location | Commands | Runtime handling |
+| --- | --- | --- |
+| Root | `check:dependencies`, `check:licenses`, `licenses:report`, `check:agent-memory`, `claims:check-links`, `smoke:aps-domains`, `docs:sync` | Explicit preflight before tools, network requests, or writes |
+| Personal portfolio | `resume:generate`, `resume:check-evidence`, `resume:evidence-report`, `claims:check` | Explicit preflight, including direct filtered invocations |
+| Root | `check:node-runtime` | Checks the active runtime itself, then configuration alignment |
+| Root and shell scripts | `preinstall`, runtime setup/activation/launcher | Bootstrap and recovery remain usable without a supported active Node |
+| API and frontend packages | `start`, `serve`, `preview` | Production/serving commands unchanged |
+| Mailer and database packages | `deploy`, `push`, `push-force` | Deployment/database mutations, not maintenance checks; unchanged |
+| APS and scripts packages | `clean`, `hello` | Shell cleanup and example utility, not maintenance checks; unchanged |
+
+Packages without scripts introduce no command entry points. The documentation
+handoff manifest is outside the configured workspace and defines no scripts.
+The regression discovers configured packages through pnpm and enforces guards
+for maintenance command families as well as the existing quality commands.
+It substitutes tools only in temporary fixtures, so it cannot publish docs,
+contact production domains, or regenerate résumé files.
+
 **Replit runtime setup:** the base module still provides Node 24, but the
 managed development and validation workflows now select official Node 26
 through `scripts/with-node-runtime.sh`. The earlier deferral has been superseded.
@@ -59,18 +82,13 @@ It never silently downgrades, downloads on workflow startup, changes credentials
 or weakens the package preflight guard. If a required runtime/library is missing,
 it stops with an error rather than using an unverified fallback.
 
-- `pnpm run lint`: every discovered workspace package's exact `lint` script,
-  plus the interactive portfolio's existing typecheck and root security lint.
-  The portfolio currently has no `lint` script; if one is added, remove that
-  explicit typecheck fallback when it covers the same work.
-- `pnpm run typecheck`: build the root TypeScript library references first,
-  then run every discovered workspace package's exact `typecheck` script.
-  Libraries without a standalone script remain covered by the reference build.
-- Both commands follow `pnpm-workspace.yaml`, including negated package globs.
-  Packages without the named script are skipped. The root is not recursively
-  invoked, and suffixed scripts such as `lint:security`, `typecheck:libs` and
-  code generation are not automatically selected: their owning command runs
-  them explicitly where needed. Each selected script runs once per root command.
+- `pnpm run lint`: each discovered package's `lint` script, plus the interactive
+  portfolio's existing typecheck and root security lint. Packages without a
+  `lint` script are skipped.
+- `pnpm run typecheck`: build root TypeScript library references, then run each
+  discovered package's `typecheck` script. Both root commands follow
+  `pnpm-workspace.yaml`; packages are checked once, without recursively invoking
+  the root scripts.
 - `pnpm test`: application, browser, gateway and repository-tooling regressions.
 - `pnpm run ci`: full type checks, lint, tests and current application builds.
 - `pnpm run coverage`: original coverage reporting.
