@@ -12,19 +12,50 @@ import {
 } from "./check-node-runtime.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const manifests = [
-  "package.json",
-  "artifacts/api-server/package.json",
-  "artifacts/applied-policy-systems/package.json",
-  "artifacts/personal-portfolio/package.json",
-  "artifacts/mockup-sandbox/package.json",
-  "apps/mailer/package.json",
-  "apps/portfolio/package.json",
-  "lib/api-spec/package.json",
-  "scripts/package.json",
-];
+function discoverManifests(workspaceDir) {
+  // Let pnpm interpret its own configuration (including glob negations), rather
+  // than duplicating the workspace list or maintaining a partial YAML parser.
+  const result = spawnSync("pnpm", ["list", "--recursive", "--depth", "-1", "--json"], {
+    cwd: workspaceDir,
+    encoding: "utf8",
+    timeout: 15_000,
+  });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, `Workspace discovery failed:\n${result.stderr}`);
+  const ignoredDirectories = new Set([
+    "node_modules", "dist", "build", "coverage", "generated-artifacts",
+    "out-tsc", "tmp", ".git", ".cache", ".next", ".nuxt", ".output",
+    ".svelte-kit", ".turbo", ".vercel", ".expo", ".expo-shared", ".wrangler",
+  ]);
+  const discovered = JSON.parse(result.stdout)
+    .map((pkg) => path.relative(workspaceDir, pkg.path).split(path.sep).join("/"))
+    .filter((directory) => !directory.split("/").some((part) => ignoredDirectories.has(part)))
+    .map((directory) => path.posix.join(directory, "package.json"));
+  // Root scripts are part of the contract even if pnpm changes whether it
+  // includes the workspace root in recursive list output.
+  return [...new Set(["package.json", ...discovered])].sort();
+}
+
+function assertCommandPreflights(workspaceDir, manifests) {
+  for (const manifest of manifests) {
+    const { scripts = {} } = JSON.parse(fs.readFileSync(path.join(workspaceDir, manifest), "utf8"));
+    const relativeGuard = path.posix.relative(
+      path.posix.dirname(manifest), "scripts/check-node-runtime.mjs",
+    );
+    const guard = relativeGuard.includes("/") ? relativeGuard : `./${relativeGuard}`;
+    for (const [name, command] of Object.entries(scripts)) {
+      if (!/^(?:dev|test|build|lint|typecheck)(?::|$)|^(?:ci|coverage|codegen)$/u.test(name)) continue;
+      assert.ok(
+        command.startsWith(`node ${guard} --preflight && `),
+        `${manifest} script "${name}" must start with "node ${guard} --preflight && " to stop before running tools on an unsupported Node version`,
+      );
+    }
+  }
+}
+
+const manifests = discoverManifests(rootDir);
 const checkCommands = manifests.flatMap((manifest) => {
-  const { name: packageName, scripts } = JSON.parse(
+  const { name: packageName, scripts = {} } = JSON.parse(
     fs.readFileSync(path.join(rootDir, manifest), "utf8"),
   );
   return Object.keys(scripts)
@@ -34,7 +65,7 @@ const checkCommands = manifests.flatMap((manifest) => {
       name,
       args: manifest === "package.json"
         ? ["run", name]
-        : ["--filter", packageName, "run", name],
+        : ["--filter", packageName ?? `./${path.posix.dirname(manifest)}`, "run", name],
     }));
 });
 
@@ -176,20 +207,83 @@ test("the preflight CLI is silent on success and exits before the next command o
 });
 
 test("every development, test, build, lint, typecheck, and codegen command starts with the preflight", () => {
-  for (const manifest of manifests) {
-    const { scripts } = JSON.parse(fs.readFileSync(path.join(rootDir, manifest), "utf8"));
-    const relativeGuard = path.posix.relative(
-      path.posix.dirname(manifest), "scripts/check-node-runtime.mjs",
-    );
-    const guard = relativeGuard.includes("/") ? relativeGuard : `./${relativeGuard}`;
-    for (const [name, command] of Object.entries(scripts)) {
-      if (!/^(?:dev|test|build|lint|typecheck)(?::|$)|^(?:ci|coverage|codegen)$/u.test(name)) continue;
-      assert.ok(
-        command.startsWith(`node ${guard} --preflight && `),
-        `${manifest} script "${name}" must stop before running tools on an unsupported Node version`,
-      );
-    }
+  assertCommandPreflights(rootDir, manifests);
+});
+
+test("workspace discovery follows configured globs and exclusions without checking generated manifests", (t) => {
+  const fixture = makeFixture(t);
+  fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"), [
+    "packages:",
+    "  - 'modules/**'",
+    "  - '!modules/excluded'",
+    "  - 'single-package'",
+    "",
+  ].join("\n"));
+  const included = [
+    "modules/new-package", "modules/integrations/nested", "single-package",
+  ];
+  const excluded = [
+    "modules/excluded", "unconfigured/package",
+    ...["node_modules", "dist", "build", "coverage", "generated-artifacts", "out-tsc", "tmp", ".next"]
+      .map((directory) => `modules/${directory}/generated-package`),
+  ];
+  for (const directory of [...included, ...excluded]) {
+    fs.mkdirSync(path.join(fixture, directory), { recursive: true });
+    fs.writeFileSync(path.join(fixture, directory, "package.json"), JSON.stringify({
+      name: `fixture-${directory.replaceAll("/", "-")}`,
+      // Included packages deliberately have no scripts.
+      ...(!included.includes(directory) ? { scripts: { lint: "eslint ." } } : {}),
+    }));
   }
+  const discovered = discoverManifests(fixture);
+  assert.deepEqual(discovered, [
+    "package.json", ...included.map((directory) => `${directory}/package.json`),
+  ].sort());
+  assertCommandPreflights(fixture, discovered);
+});
+
+test("a newly discovered package makes the command-wiring regression fail for unguarded checks", (t) => {
+  const fixture = makeFixture(t);
+  fs.copyFileSync(path.join(rootDir, "pnpm-workspace.yaml"), path.join(fixture, "pnpm-workspace.yaml"));
+  const manifest = "packages/new-runtime-check/package.json";
+  fs.mkdirSync(path.dirname(path.join(fixture, manifest)), { recursive: true });
+  const writeScripts = (scripts) => fs.writeFileSync(path.join(fixture, manifest), JSON.stringify({
+    name: "@fixture/new-runtime-check", scripts,
+  }));
+  writeScripts({});
+  const discovered = discoverManifests(fixture);
+  assert.ok(discovered.includes(manifest), "New packages must be found without lockfile or manifest-list edits");
+  for (const name of ["lint", "lint:security", "typecheck", "typecheck:libs", "codegen"]) {
+    for (const command of [
+      "eslint .",
+      "node ../scripts/check-node-runtime.mjs --preflight && eslint .",
+      "eslint . && node ../../scripts/check-node-runtime.mjs --preflight",
+      "node ../../scripts/check-node-runtime.mjs --preflight; eslint .",
+    ]) {
+      writeScripts({ [name]: command });
+      assert.throws(() => assertCommandPreflights(fixture, discovered),
+        { message: new RegExp(`${manifest} script "${name}" must start with`, "u") });
+    }
+    writeScripts({ [name]: "node ../../scripts/check-node-runtime.mjs --preflight && eslint ." });
+    assertCommandPreflights(fixture, discovered);
+  }
+
+  // Exercise the real regression in a child test runner, not just the helper.
+  fs.mkdirSync(path.join(fixture, "scripts"));
+  for (const file of ["check-node-runtime.mjs", "check-node-runtime.test.mjs"]) {
+    fs.copyFileSync(path.join(rootDir, "scripts", file), path.join(fixture, "scripts", file));
+  }
+  writeScripts({ lint: "eslint ." });
+  const env = { ...process.env };
+  // The child must be an independent runner, not an inherited test worker.
+  delete env.NODE_TEST_CONTEXT;
+  const result = spawnSync(process.execPath, [
+    "--test", "--test-reporter=tap", "--test-name-pattern=^every development,",
+    "scripts/check-node-runtime.test.mjs",
+  ], { cwd: fixture, encoding: "utf8", timeout: 15_000, env });
+  assert.ifError(result.error);
+  assert.equal(result.status, 1, `${result.stdout}\n${result.stderr}`);
+  assert.match(result.stdout, /packages\/new-runtime-check\/package\.json script "lint" must start with/u);
 });
 
 test("pnpm root and filtered commands reject an unsupported active Node before starting work", (t) => {
@@ -237,8 +331,7 @@ test("lint, typecheck, and codegen invoke tools only on supported Node versions"
       ...(relativePath === "package.json" ? { engines: manifest.engines } : {}),
     }));
   }
-  fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"),
-    "packages:\n  - artifacts/*\n  - apps/*\n  - lib/*\n  - scripts\n");
+  fs.copyFileSync(path.join(rootDir, "pnpm-workspace.yaml"), path.join(fixture, "pnpm-workspace.yaml"));
   fs.copyFileSync(
     path.join(rootDir, "scripts/check-node-runtime.mjs"),
     path.join(fixture, "scripts/check-node-runtime.mjs"),
