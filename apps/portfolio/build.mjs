@@ -10,6 +10,8 @@ import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, "dist");
 const SITE_NAME = "Graham O’Neill";
+const SITE_ORIGIN = "https://grahamoneill.com";
+const SHARE_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 
 export const NAV = [
   { href: "/", label: "Home", key: "home" },
@@ -43,6 +45,8 @@ export function layout({ title, description, nav, noindex }, body) {
   const fullTitle = esc(nav === "home" ? SITE_NAME : `${title} | ${SITE_NAME}`);
   const desc = esc(description);
   const isHome = nav === "home";
+  const canonicalPath = NAV.find((item) => item.key === nav)?.href;
+  const canonicalUrl = !noindex && canonicalPath ? `${SITE_ORIGIN}${canonicalPath}` : null;
   const links = NAV.map((item) => {
     const current = item.key === nav ? ' aria-current="page"' : "";
     return "<li><a href=\"" + esc(item.href) + "\"" + current + ">" + esc(item.label) + "</a></li>";
@@ -54,9 +58,18 @@ export function layout({ title, description, nav, noindex }, body) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${fullTitle}</title>
   <meta name="description" content="${desc}">${noindex ? '\n  <meta name="robots" content="noindex">' : ""}
+${canonicalUrl ? `  <link rel="canonical" href="${canonicalUrl}">\n  <meta property="og:url" content="${canonicalUrl}">` : ""}
   <meta property="og:title" content="${fullTitle}">
   <meta property="og:description" content="${desc}">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="${SHARE_IMAGE}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Graham O’Neill’s portfolio in a warm paper-and-rust color palette.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${fullTitle}">
+  <meta name="twitter:description" content="${desc}">
+  <meta name="twitter:image" content="${SHARE_IMAGE}">
   <link rel="preload" href="/fonts/source-sans-3-v20-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-serif-4-v15-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${isHome ? '  <link rel="preload" href="/fonts/source-serif-4-v15-italic-latin.woff2" as="font" type="font/woff2" crossorigin>\n' : ""}  <link rel="stylesheet" href="/styles.css">

@@ -38,6 +38,20 @@ test("each page has one h1, a title, a description, lang and a skip link", () =>
   }
 });
 
+test("indexable pages use the approved canonical hostname and share image", () => {
+  for (const [index, item] of NAV.entries()) {
+    const file = pages[index];
+    const html = read(file);
+    const canonical = `https://grahamoneill.com${item.href}`;
+    assert.match(html, new RegExp(`<link rel="canonical" href="${canonical.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}">`));
+    assert.match(html, new RegExp(`<meta property="og:url" content="${canonical.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}">`));
+    assert.match(html, /<meta property="og:image" content="https:\/\/grahamoneill\.com\/og-image\.png">/);
+    assert.match(html, /<meta name="twitter:image" content="https:\/\/grahamoneill\.com\/og-image\.png">/);
+  }
+  assert.ok(existsSync(join(dist, "og-image.png")), "social-share image is missing from the built site");
+  assert.doesNotMatch(read("404.html"), /rel="canonical"/, "the noindex 404 page should not claim a canonical URL");
+});
+
 test("exactly one menu item is marked current on each page", () => {
   for (const file of pages) {
     const html = readFileSync(join(dist, file), "utf8");
