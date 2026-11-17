@@ -215,14 +215,22 @@ test('portfolio pages reflow and the concise homepage still leads to the full Wo
         await page.getByRole('heading', { level: 1 }).waitFor();
         const layout = await page.evaluate(() => ({
           viewport: window.innerWidth,
+          clientWidth: document.documentElement.clientWidth,
           scrollWidth: document.documentElement.scrollWidth,
+          scrollX: window.scrollX,
           fonts: document.fonts.status,
           overflowing: [...document.querySelectorAll('body *')].flatMap((element) => {
             const rect = element.getBoundingClientRect();
-            return rect.right > window.innerWidth + 1
-              ? [{ tag: element.tagName, class: element.className, right: rect.right }]
-              : [];
-          }).slice(-15),
+            const style = getComputedStyle(element);
+            const contentOverflow = element.scrollWidth > element.clientWidth + 1;
+            if (style.display === 'none' || (rect.right <= window.innerWidth + 1 && !contentOverflow)) return [];
+            return [{
+              selector: `${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}${[...element.classList].map((name) => `.${name}`).join('')}`,
+              rect: { left: Math.round(rect.left * 10) / 10, right: Math.round(rect.right * 10) / 10, width: Math.round(rect.width * 10) / 10 },
+              content: { clientWidth: element.clientWidth, scrollWidth: element.scrollWidth },
+              style: { display: style.display, position: style.position, boxSizing: style.boxSizing, width: style.width, minWidth: style.minWidth, maxWidth: style.maxWidth, overflowX: style.overflowX, whiteSpace: style.whiteSpace },
+            }];
+          }).sort((a, b) => b.rect.right - a.rect.right).slice(0, 15),
         }));
         assert.ok(layout.scrollWidth <= layout.viewport + 1,
           `${route} overflows at ${width}px: ${JSON.stringify(layout)}`);
