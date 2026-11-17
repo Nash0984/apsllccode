@@ -1,13 +1,84 @@
 # Repository verification
 
-## Current preparation update — November 14, 2026
+## Branch reconciliation follow-up — November 16, 2026
 
-**Release remains no-go.** Git review/preparation, current-LTS alignment and
-incremental verification are owner-approved. A push is not approved: pushing
-the deployment-linked branch can publish changes. Canvas reconciliation is
-deferred; no snapshot has been refreshed or represented as current.
+**Bottom line:** the earlier path-only review was not reliable. Git history
+shows the root LLC source moved during migration and was later retained in a
+tracked backup; the active LLC is
+`artifacts/applied-policy-systems`. A branch path missing from the root therefore
+does not by itself mean its code is obsolete.
 
-This update supplements, rather than replaces, the dated inspection below.
+The code was rechecked against both rename history and the active workspace.
+The user-directed outcomes are recorded below; no old root application was
+merged wholesale into the current sites.
+
+| Branch reviewed | Rename-aware finding |
+| --- | --- |
+| `agent/contact-gate-no-alert-monitor` | The monitor removal is already in current main (`c7e4b06`); current mail delivery still enforces the one-time challenge claim. The branch version removes that protection, so it must not be merged unchanged. |
+| `ci/portable-browser-test` | The portable Chromium-path validation was adapted into the personal-portfolio test helpers. Its `/repl/tools/bin/chromium` fallback, Linux-only dependency exclusions and removal of Node-runtime wrappers were not adopted. Its 976-file evidence corpus remains on the branch and was not copied. |
+| `claude/sync-gitbook-richtext-tests` | Its token-restoration test change is present in `main` as `5be41c3`; the exact-duplicate remote branch reference was removed. |
+| `cleanup-remove-unused-loader2-import-10228479334298876644` | The old root `ContactForm.tsx` is not part of either active site; the import-only cleanup has no current target. |
+| `fix-sensitive-data-logging-server-4354405929712987355` | The old root `server.ts` is no longer an active service. Current API failure logs use fixed event names and request IDs, not contact form contents. |
+| `fix/test-chat-missing-api-key-16226093371960455631` | The old `/api/chat` test is superseded; active AI endpoint tests verify a generic 503 when configuration is missing. |
+| `jules-10210180320825238870-30d9d1b2` | The Gemini cache and client-error test work was ported in `1ca6a4a` and improved in the active service; its npm lockfile changes are not part of this pnpm workspace. |
+| `jules-14090200744271550525-3a3386e6` | Its additional ResearchPage optimization is archived as a non-live source file under `.migration-backup/branch-archives/pr-13-research-performance/`; the remote branch remains while its disposition is unconfirmed. |
+| `jules-16483231916620770712-94679f06` | Closed PR 41 targets the retired chat route and replaces `_redirects` with the different `_routes.json` mechanism. It was not ported; current redirects and active AI-boundary tests remain. |
+| `jules-18360010567828322121-0e261ff8` | The active health test covers more cases. Its unused `update-check.cjs` only fetches `main` and prints Git status, so it was not made an application or CI dependency. |
+| `jules-6505043592417936693-8c69cf83` | The active Pages middleware has an explicit origin allowlist, blocks untrusted state-changing requests and has regression tests; the branch's old root server is gone. |
+| `jules-7082215905881836608-04acbf68` | The exact five changed files from PR 42 are archived under `.migration-backup/branch-archives/pr-42-research-refactor/`, outside the active build. PR 42 remains open pending a separate close/branch decision. |
+| `jules-8227949978481018772-03c5c19e` | Its missing-key test targets the retired chat route; the active AI tests cover the current 503 behavior. |
+| `jules-8643412578970933680-42cb5bb5` | The health-test patch is equivalent to code already on main; the exact-duplicate remote branch reference was removed. |
+| `jules-982111295384837896-b3e84964` | The current workspace already declares `@google/genai` at `^1.52.0`; its missing-key test is covered by active tests. Its root npm lockfile is obsolete. |
+| `perf-optimize-formal-logic-cache-15890600313216583908` | Cache behavior is already ported and bounded in the active Gemini service, with retry and eviction tests. |
+| `perf-optimize-platform-pillars-12498513308291906297` | This optimizes the retired `Platform` page; current `/expertise` and `/capabilities` routes redirect to `/services`. |
+| `security-fix-info-disclosure-api-5091002194190268189` | Current AI handlers return fixed error messages and log request IDs rather than provider details. The old root endpoints are not used. |
+
+Two exact-duplicate remote references were removed after confirming their commits
+were already represented in `main` and neither had a pull request. The remote
+now has 16 non-main branches; PR 42 is the only open pull request.
+
+Local-only references were checked separately:
+
+- `ci/portable-browser-test` was removed locally only after confirming its
+  unpublished solo-ownership note is already in `main`; the GitHub branch
+  remains.
+- `ci/semaphore-quality` and `subrepl-cs6bczwc` pointed to commits already in
+  `main`, so their redundant local references were removed.
+- `replit-agent` remains a local snapshot, not a GitHub branch. Its final tree
+  differs from `main` in only two files: older workflow commands without the
+  Node 26 wrapper and an older GitBook test that does not restore its token.
+  Its 95 commits outside `main` are being preserved until the owner decides
+  whether to remove that local historical reference.
+- The domain note is already on `origin/main`; the local `main` had no unpublished
+  domain-note commit to push before this reconciliation.
+
+Cloudflare's current watch lists do not include the non-live archive or the
+new portfolio test helper, so these changes do not trigger a site deployment.
+No Cloudflare setting or queued deployment was changed. The portfolio and LLC
+production projects remain configured as before.
+
+## CI evidence
+
+The Semaphore connection returned the organization but then reported that
+read tools are disabled for it, so per-branch Semaphore history could not be
+verified. GitHub reports no status checks for draft PR 42. Neither result is
+being treated as a passing check; no branch was merged on that basis. The
+current workspace was verified locally with Node 26. Two default-concurrency
+full-suite attempts hit a 30-second page-load timeout in the LLC browser test;
+the isolated test passed, and serializing the portfolio test files made all
+62 tests pass. The subsequent full `pnpm run ci` passed typecheck, lint, tests,
+site builds and the API-server build. The separate dependency audit reported
+no known vulnerabilities. No new dependency was added.
+
+## Historical preparation snapshot — November 14, 2026
+
+**Status at that time: release no-go.** This November 14 snapshot is retained
+for provenance only. Its branch counts, pull-request state and push approval
+are not current; use the November 16 reconciliation and CI evidence above for
+the latest verified state.
+
+The dated findings below remain historical evidence and must not be treated as
+today's code or Git state.
 
 ### Verified in this preparation pass
 
@@ -87,7 +158,7 @@ and present the exact release impact. Earlier statements about hosted settings,
 remote CI blockers or live delivery below remain historical until freshly
 verified; they are not newly certified by this update.
 
-## Open pull-request review — November 14, 2026
+## Historical open pull-request review — November 14, 2026
 
 **Subsequent decision:** the owner approved Semaphore instead of upgrading
 GitHub Actions, and the quality Actions workflow is now disabled. The source
