@@ -23,6 +23,7 @@ blocks:
       jobs:
         - name: Workspace quality
           commands:
+            - if [ "${SEMAPHORE_STATUS_RETRY_TEST_FAIL:-}" = "1" ]; then echo "Controlled same-commit retry test failure"; exit 42; fi
             - bash scripts/ci/run.sh quality
   - name: Dependency audit and license inventory
     dependencies: []
