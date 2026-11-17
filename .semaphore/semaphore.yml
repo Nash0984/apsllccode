@@ -23,6 +23,7 @@ blocks:
       jobs:
         - name: Workspace quality
           commands:
+            - if [ "${STATUS_PARTIAL_RETRY_TEST:-}" = "1" ] && [ "${SEMAPHORE_PIPELINE_RERUN:-}" != "true" ]; then echo "Controlled initial failure; partial retry must run real quality checks"; exit 42; fi
             - bash scripts/ci/run.sh quality
   - name: Dependency audit and license inventory
     dependencies: []
