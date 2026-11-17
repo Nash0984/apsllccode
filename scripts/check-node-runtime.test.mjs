@@ -286,6 +286,115 @@ test("a newly discovered package makes the command-wiring regression fail for un
   assert.match(result.stdout, /packages\/new-runtime-check\/package\.json script "lint" must start with/u);
 });
 
+test("root quality commands reach new workspace checks exactly once and honor exclusions", (t) => {
+  const rootManifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  const fixture = makeFixture(t, { engine: rootManifest.engines.node });
+  const marker = path.join(fixture, "checks-ran");
+  const fallbackManifest = "artifacts/personal-portfolio/package.json";
+  const expected = { lint: [], typecheck: [] };
+  const recordCommand = (id) =>
+    `node -e 'require("node:fs").appendFileSync(${JSON.stringify(marker)}, ${JSON.stringify(`${id}\n`)})'`;
+
+  // Use the actual root commands and package discovery configuration. Replace
+  // only package tools, so a stale root filter cannot be hidden by the fixture.
+  for (const manifest of manifests) {
+    const source = JSON.parse(fs.readFileSync(path.join(rootDir, manifest), "utf8"));
+    const destination = path.join(fixture, manifest);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    if (manifest === "package.json") {
+      fs.writeFileSync(destination, JSON.stringify(source));
+      continue;
+    }
+    const scripts = {};
+    for (const name of ["lint", "typecheck"]) {
+      if (!source.scripts?.[name]) continue;
+      const id = `${manifest}:${name}`;
+      const guard = path.posix.relative(path.posix.dirname(manifest), "scripts/check-node-runtime.mjs");
+      scripts[name] = `node ./${guard} --preflight && ${recordCommand(id)}`;
+      expected[name].push(id);
+      if (manifest === fallbackManifest && name === "typecheck") expected.lint.push(id);
+    }
+    fs.writeFileSync(destination, JSON.stringify({ name: source.name, private: true, scripts }));
+  }
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-node-runtime.mjs"),
+    path.join(fixture, "scripts/check-node-runtime.mjs"),
+  );
+  const workspaceConfig = fs.readFileSync(path.join(rootDir, "pnpm-workspace.yaml"), "utf8");
+  fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"),
+    workspaceConfig.replace("packages:\n", "packages:\n  - '!packages/excluded-quality-check'\n"));
+
+  const newManifest = "packages/new-quality-check/package.json";
+  const newScripts = {};
+  for (const name of ["lint", "typecheck"]) {
+    const id = `${newManifest}:${name}`;
+    newScripts[name] = `node ../../scripts/check-node-runtime.mjs --preflight && ${recordCommand(id)}`;
+    // Suffixed checks are intentionally not independent root entry points.
+    newScripts[`${name}:extra`] = recordCommand(`unexpected:${name}:extra`);
+    expected[name].push(id);
+  }
+  for (const [manifest, scripts] of [
+    [newManifest, newScripts],
+    ["packages/excluded-quality-check/package.json", {
+      lint: recordCommand("unexpected:excluded:lint"),
+      typecheck: recordCommand("unexpected:excluded:typecheck"),
+    }],
+    ["outside-workspace/quality-check/package.json", {
+      lint: recordCommand("unexpected:unconfigured:lint"),
+      typecheck: recordCommand("unexpected:unconfigured:typecheck"),
+    }],
+    ["packages/no-quality-scripts/package.json", {}],
+  ]) {
+    const destination = path.join(fixture, manifest);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.writeFileSync(destination, JSON.stringify({ name: `@fixture/${path.posix.dirname(manifest).replaceAll("/", "-")}`, scripts }));
+  }
+  const discovered = discoverManifests(fixture);
+  assert.ok(discovered.includes(newManifest), "New package must be discovered without installation");
+  assert.ok(!discovered.includes("packages/excluded-quality-check/package.json"));
+  assert.ok(!discovered.includes("outside-workspace/quality-check/package.json"));
+
+  const binDir = path.join(fixture, "bin");
+  fs.mkdirSync(binDir);
+  for (const [tool, id] of [["tsc", "root:typecheck:libs"], ["eslint", "root:lint:security"]]) {
+    fs.writeFileSync(path.join(binDir, tool), `#!/bin/sh\n${recordCommand(id)}\n`, { mode: 0o755 });
+  }
+  expected.typecheck.unshift("root:typecheck:libs");
+  expected.lint.push("root:lint:security");
+  const assertRootCoverage = (name) => {
+    fs.rmSync(marker, { force: true });
+    const result = spawnSync("pnpm", ["run", name], {
+      cwd: fixture,
+      encoding: "utf8",
+      timeout: 30_000,
+      env: { ...process.env, PATH: `${binDir}${path.delimiter}${process.env.PATH}` },
+    });
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+    const ran = fs.readFileSync(marker, "utf8").trim().split("\n");
+    if (name === "typecheck") {
+      assert.equal(ran[0], "root:typecheck:libs", "Build library references before package checks");
+    }
+    assert.deepEqual(ran.toSorted(), expected[name].toSorted(),
+      `${name} must reach every selected script exactly once, without excluded or suffixed checks`);
+  };
+  for (const name of ["lint", "typecheck"]) assertRootCoverage(name);
+
+  // Mutation control: the previous selectors succeed but omit the guarded new
+  // package. The same coverage assertion must detect that silent omission.
+  const oldCommands = {
+    lint: "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/applied-policy-systems run lint && pnpm --filter @aps/mailer run lint && pnpm --filter @workspace/personal-portfolio run typecheck && pnpm run lint:security",
+    typecheck: 'node scripts/check-node-runtime.mjs --preflight && pnpm run typecheck:libs && pnpm -r --filter "./artifacts/**" --filter "./scripts" --if-present run typecheck',
+  };
+  for (const [name, command] of Object.entries(oldCommands)) {
+    fs.writeFileSync(path.join(fixture, "package.json"), JSON.stringify({
+      ...rootManifest, scripts: { ...rootManifest.scripts, [name]: command },
+    }));
+    assert.throws(() => assertRootCoverage(name),
+      { message: new RegExp(`${name} must reach every selected script exactly once`, "u") });
+  }
+});
+
 test("pnpm root and filtered commands reject an unsupported active Node before starting work", (t) => {
   const fixture = makeFixture(t);
   const preloader = path.join(fixture, "version.mjs");

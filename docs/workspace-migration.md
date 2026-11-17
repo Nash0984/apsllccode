@@ -59,7 +59,18 @@ It never silently downgrades, downloads on workflow startup, changes credentials
 or weakens the package preflight guard. If a required runtime/library is missing,
 it stops with an error rather than using an unverified fallback.
 
-- `pnpm run lint`: LLC/mailer checks, portfolio type checks and security lint.
+- `pnpm run lint`: every discovered workspace package's exact `lint` script,
+  plus the interactive portfolio's existing typecheck and root security lint.
+  The portfolio currently has no `lint` script; if one is added, remove that
+  explicit typecheck fallback when it covers the same work.
+- `pnpm run typecheck`: build the root TypeScript library references first,
+  then run every discovered workspace package's exact `typecheck` script.
+  Libraries without a standalone script remain covered by the reference build.
+- Both commands follow `pnpm-workspace.yaml`, including negated package globs.
+  Packages without the named script are skipped. The root is not recursively
+  invoked, and suffixed scripts such as `lint:security`, `typecheck:libs` and
+  code generation are not automatically selected: their owning command runs
+  them explicitly where needed. Each selected script runs once per root command.
 - `pnpm test`: application, browser, gateway and repository-tooling regressions.
 - `pnpm run ci`: full type checks, lint, tests and current application builds.
 - `pnpm run coverage`: original coverage reporting.
