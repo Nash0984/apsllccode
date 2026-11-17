@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "hello": "tsx ./src/hello.ts",
+    "test": "node ./check-node-runtime.mjs --preflight && node --test *.test.mjs",
     "typecheck": "node ./check-node-runtime.mjs --preflight && tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {

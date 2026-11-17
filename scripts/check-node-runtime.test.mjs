@@ -10,6 +10,7 @@ import {
   validateActiveNodeRuntime,
   validateNodeRuntime,
 } from "./check-node-runtime.mjs";
+import { findWorkspacePackagesWithoutTestScript } from "./check-workspace-tests.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function discoverManifests(workspaceDir) {
@@ -271,6 +272,70 @@ test("workspace discovery follows configured globs and exclusions without checki
   assertCommandPreflights(fixture, discovered);
 });
 
+test("test coverage check reports only configured packages with test files but no test script", (t) => {
+  const fixture = makeFixture(t);
+  fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"), [
+    "packages:",
+    "  - 'packages/*'",
+    "  - 'packages/container/nested'",
+    "  - '!packages/excluded'",
+    "  - '!packages/container/nested'",
+    "",
+  ].join("\n"));
+
+  const createPackage = (directory, { name, scripts } = {}) => {
+    const packageDir = path.join(fixture, directory);
+    fs.mkdirSync(packageDir, { recursive: true });
+    fs.writeFileSync(path.join(packageDir, "package.json"), JSON.stringify({
+      name: name ?? `@fixture/${directory.replaceAll("/", "-")}`,
+      scripts: scripts ?? {},
+    }));
+    return packageDir;
+  };
+  const missingScript = createPackage("packages/missing-script");
+  fs.mkdirSync(path.join(missingScript, "tests"));
+  fs.writeFileSync(path.join(missingScript, "tests", "smoke.mjs"), "");
+
+  const withScript = createPackage("packages/with-script", {
+    scripts: { test: "node --test" },
+  });
+  fs.writeFileSync(path.join(withScript, "suite.test.mjs"), "");
+  createPackage("packages/no-tests");
+
+  const excluded = createPackage("packages/excluded");
+  fs.writeFileSync(path.join(excluded, "hidden.test.mjs"), "");
+  createPackage("packages/container");
+  const nestedExcluded = createPackage("packages/container/nested");
+  fs.mkdirSync(path.join(nestedExcluded, "tests"));
+  fs.writeFileSync(path.join(nestedExcluded, "tests", "hidden.mjs"), "");
+  const unconfigured = createPackage("outside/unconfigured");
+  fs.writeFileSync(path.join(unconfigured, "hidden.test.mjs"), "");
+
+  const missing = findWorkspacePackagesWithoutTestScript(fixture);
+  assert.deepEqual(missing, [{
+    name: "@fixture/packages-missing-script",
+    manifest: "packages/missing-script/package.json",
+    testFile: "packages/missing-script/tests/smoke.mjs",
+  }]);
+
+  fs.mkdirSync(path.join(fixture, "scripts"));
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-workspace-tests.mjs"),
+    path.join(fixture, "scripts/check-workspace-tests.mjs"),
+  );
+  const result = spawnSync(process.execPath, ["scripts/check-workspace-tests.mjs"], {
+    cwd: fixture,
+    encoding: "utf8",
+  });
+  assert.ifError(result.error);
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(
+    result.stderr,
+    /@fixture\/packages-missing-script .*contains packages\/missing-script\/tests\/smoke\.mjs/u,
+  );
+  assert.doesNotMatch(result.stderr, /packages\/excluded|outside\/unconfigured/u);
+});
+
 test("a newly discovered package makes the command-wiring regression fail for unguarded checks", (t) => {
   const fixture = makeFixture(t);
   fs.copyFileSync(path.join(rootDir, "pnpm-workspace.yaml"), path.join(fixture, "pnpm-workspace.yaml"));
@@ -307,6 +372,10 @@ test("a newly discovered package makes the command-wiring regression fail for un
   for (const file of ["check-node-runtime.mjs", "check-node-runtime.test.mjs"]) {
     fs.copyFileSync(path.join(rootDir, "scripts", file), path.join(fixture, "scripts", file));
   }
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-workspace-tests.mjs"),
+    path.join(fixture, "scripts/check-workspace-tests.mjs"),
+  );
   writeScripts({ lint: "eslint ." });
   const env = { ...process.env };
   // The child must be an independent runner, not an inherited test worker.
@@ -529,7 +598,7 @@ test("a failed library-reference build stops root typecheck before any leaf chec
     { message: /Failed library build must prevent every leaf typecheck/u });
 });
 
-test("root tests reach new workspace tests and the root script suite exactly once while honoring exclusions", (t) => {
+test("root tests reach new workspace tests and the scripts suite exactly once while honoring exclusions", (t) => {
   const rootManifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
   const fixture = makeFixture(t, { engine: rootManifest.engines.node });
   const marker = path.join(fixture, "tests-ran");
@@ -539,7 +608,7 @@ test("root tests reach new workspace tests and the root script suite exactly onc
 
   // Preserve actual discovery and root orchestration, replacing package test
   // tools only. Never copy this test file: doing so would recursively launch
-  // fixtures when the child reaches scripts/*.test.mjs.
+  // fixtures when the child reaches the scripts workspace package.
   for (const manifest of manifests) {
     const source = JSON.parse(fs.readFileSync(path.join(rootDir, manifest), "utf8"));
     const destination = path.join(fixture, manifest);
@@ -548,8 +617,12 @@ test("root tests reach new workspace tests and the root script suite exactly onc
     if (manifest !== "package.json" && source.scripts?.test) {
       const id = `${manifest}:test`;
       const guard = path.posix.relative(path.posix.dirname(manifest), "scripts/check-node-runtime.mjs");
-      scripts.test = `node ./${guard} --preflight && ${recordCommand(id)}`;
-      expected.push(id);
+      if (manifest === "scripts/package.json") {
+        scripts.test = `node ./${guard} --preflight && node --test *.test.mjs`;
+      } else {
+        scripts.test = `node ./${guard} --preflight && ${recordCommand(id)}`;
+        expected.push(id);
+      }
     }
     fs.writeFileSync(destination, JSON.stringify(
       manifest === "package.json" ? source : { name: source.name, private: true, scripts },
@@ -558,6 +631,10 @@ test("root tests reach new workspace tests and the root script suite exactly onc
   fs.copyFileSync(
     path.join(rootDir, "scripts/check-node-runtime.mjs"),
     path.join(fixture, "scripts/check-node-runtime.mjs"),
+  );
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-workspace-tests.mjs"),
+    path.join(fixture, "scripts/check-workspace-tests.mjs"),
   );
   const workspaceConfig = fs.readFileSync(path.join(rootDir, "pnpm-workspace.yaml"), "utf8");
   fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"),
@@ -607,10 +684,9 @@ test("root tests reach new workspace tests and the root script suite exactly onc
   assertRootCoverage();
 
   // Mutation controls: successful commands can still silently omit coverage.
-  // Prove this regression catches both the former allowlist and a lost root suite.
+  // Prove this regression catches the former allowlist and duplicate test runs.
   for (const command of [
     "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/applied-policy-systems test && pnpm --filter @aps/mailer test && pnpm --filter @aps/portfolio test && pnpm --filter @workspace/personal-portfolio test && pnpm --filter @workspace/api-server test && node --test scripts/*.test.mjs",
-    "node scripts/check-node-runtime.mjs --preflight && pnpm -r --if-present run test",
     `${rootManifest.scripts.test} && pnpm --filter @fixture/packages-new-test-check test`,
   ]) {
     fs.writeFileSync(path.join(fixture, "package.json"), JSON.stringify({
