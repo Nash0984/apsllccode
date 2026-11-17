@@ -5,7 +5,19 @@ description: Candidate software examples and caveats from the Drive repository i
 
 The user confirmed they are the author of the JAWN projects discussed for the personal portfolio. The Drive “JAWN Repo Portfolio” snapshot dated 2026-11-01 labels `qc_platform` as the build target, `jawnarch` and `JAWNmono1` as read-only harvest sources, and `apsllccode` as the company website. Keep the company site out of the personal portfolio as the user instructed. The inventory is not proof of current repository state or product behavior.
 
-The user explicitly defines the IEE, Portal, and Mobile artifacts in `jawnarch` as one overall software package: one complete JAWN product, not three separate products.
+The user explicitly defines the IEE, Portal, and Mobile artifacts in `jawnarch`
+as one overall software package: one JAWN product, not three separate products.
+This integrated bundle is the **main model**; related functionality also exists
+as independent standalones. The owner cautions that the implementation is
+imperfect, so neither equal functionality nor complete execution is implied.
+
+**Why:** The owner reiterated the integrated-versus-standalone relationship
+after the review focused on a standalone VITA preview.
+
+**How to apply:** Start with the integrated bundle when tracing JAWN journeys,
+then compare the relevant standalone paths. Preserve differences and verify
+each path; a standalone's rough edge, pause or scope does not establish the
+bundle's capability or readiness.
 
 The user defines JAWN as **Joint Access Welfare Net** and wants its background explained subtly through contextual help, rather than crowding the page.
 

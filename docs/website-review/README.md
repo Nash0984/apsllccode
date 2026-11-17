@@ -1,5 +1,17 @@
 # Website review and design record
 
+## Journey-map decision brief
+
+See [the consolidated original-software journey map and integration decisions](consolidated-journey-map.md)
+for the applicant, taxpayer, staff and website-visitor sequences, selected
+integration approach, variant boundaries and remaining verification gates.
+This is a recommendation deliverable, not completed demo replacement or
+permission to publish.
+
+The [recursive standards and user-needs reuse search](standards-and-user-needs-reuse-search.md)
+identifies existing cross-repository comparisons, standards, usability work and
+their evidence limits. Reconcile those records before drafting a new assessment.
+
 <a id="existing-site-improvements--17-november-2026"></a>
 
 ## Current whole-site review and changes — 17 November 2026

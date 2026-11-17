@@ -55,6 +55,12 @@ membership or publishing a project without the corresponding intended action.
 
 ## Required readiness checks
 
+Check relevant skills and connected services at the start of substantial work and again when the scope, evidence needs or blockers change. Read the provider's instructions before diagnosing a failed call; look for another supported implementation or authorized access route before asking the owner to reconnect.
+
+**Why:** The owner explicitly requested dynamic discovery across available skills and connectors, rather than repeatedly suggesting that a particular failed implementation means the capability is unavailable.
+
+**How to apply:** Choose tools for the actual work, not just exact repository-name searches. Distinguish an empty workspace from a failed connection. Use screen-reference services for the references they describe without redundant external verification; that does not make reference screens evidence of the owner's original application behavior.
+
 Before diagnosing an integration as unavailable, requesting credentials, or asking the owner to reconnect, use the integration-management guidance to check its current authorization and attachment status. Proactively attach existing authorized connections to this project when instructed, then verify and report the resulting state. Read the relevant provider instructions before making service calls; use skill discovery to select the appropriate primary and secondary skills rather than assuming tools are unavailable.
 
 **Why:** The owner repeatedly authorized connections, but some still needed attachment to the current session. The owner explicitly required this distinction to be checked across existing connections instead of repeating authorization requests.
@@ -116,6 +122,16 @@ Do not generalize the GitHub runtime limitation to all connected services. Autho
 **Why:** Alternate connected services successfully exposed project records and a named product description even while GitHub repository access remained unavailable.
 
 **How to apply:** Use narrowly scoped, read-only inventory and documentation calls to identify candidate applications. A database name or deployment record is a lead, not proof of application behavior, authorship, completion or a public live URL; verify those separately before publishing portfolio claims.
+
+Miro's team-space listing can return “Access forbidden” while content search
+and explicit board reads work through the same connection.
+
+**Why:** The space-listing request failed, but content search located the QC
+screen map and JAWN design board, and reading both boards succeeded without
+reconnecting.
+
+**How to apply:** Check the relevant read-only content/board route before
+diagnosing the entire Miro connection as broken or requesting reconnection.
 
 ## Semaphore API and MCP are separate access routes
 
