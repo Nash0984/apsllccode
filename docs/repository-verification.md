@@ -13,10 +13,10 @@ refresh.
 - `origin/main` is `3e3509d`, which merged PR 52. The local `main` branch was
   fast-forwarded to that exact commit after confirming it had no unpublished
   commits.
-- `review/sync-after-task-merges` and its GitHub branch are both `522fc0e`;
-  the worktree is clean. Relative to `origin/main`, the review branch has eleven
-  commits not in `main`, while `main` has the PR 52 merge commit not on the
-  review branch.
+- The branch-state snapshot was taken at `522fc0e`: the review branch had
+  eleven commits not in `main`, while `main` had the PR 52 merge commit not on
+  the review branch. This report was subsequently pushed as the
+  documentation-only commit `ff488cf`; no application code changed.
 - Task 108's `6b33270` and Task 119's `522fc0e` are on the pushed review branch,
   not on `main`. A new review is needed to bring that post-PR-52 work into main.
 - A fresh fetch found five old remote references already deleted upstream:
@@ -30,11 +30,20 @@ refresh.
   contents. `subrepl-9w361uv1` points to history already contained in main.
   These references were left untouched.
 
-The current review branch passed typecheck, lint, tests, site/API builds and
-dependency audit in the November 17 run. The three app workflow starts reported
-occupied ports; direct probes received responses from existing listeners. No
-process was stopped and those start errors were not treated as code-test
-failures.
+In the November 17 17:48 run, typecheck, lint, tests, and site/API builds
+passed. The dependency audit failed on two high-severity findings for
+`picomatch`, through the `typescript-eslint`/`tinyglobby` and
+`fast-glob`/`micromatch` development-tool chains. The
+[GitHub advisory](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) affects
+versions through 4.0.7 and lists no patched release; the current npm version
+query also returns 4.0.7. A production-only dependency query found no
+`picomatch` path, so this is presently a development-tooling audit failure,
+not evidence that the published sites bundle the vulnerable package. No
+dependency change was made.
+
+The three app workflow starts reported occupied ports; direct probes received
+responses from existing listeners. No process was stopped and those start
+errors were not treated as code-test failures.
 
 ### What the portable-browser branch actually preserves
 
