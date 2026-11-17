@@ -2,12 +2,13 @@
 
 14 November 2026 · Applied Policy Systems · review and recommendations, not approval to rewrite
 
-**17 November implementation update:** the owner subsequently authorized
-improvements to the existing sites. Home now separates client needs from founder
+**17 November implementation updates:** Home separates client needs from founder
 biography, exposes existing deliverables with service-detail links, and attributes
-prior-career results explicitly. The session-log dialog no longer closes from
-the focus trap's development-mode deactivation; dismissal is explicit and its
-success timer is cleaned up. See the [current revision and verification](README.md#existing-site-improvements--17-november-2026).
+prior-career results explicitly. The session-log dialog has explicit dismissal;
+its real download remains protected by browser regression tests. Contact now
+marks all five fields required, bounds the request time and distinguishes a
+definite rejection from uncertain delivery without automatic retries. See the
+[current revision and verification](README.md#current-whole-site-review-and-changes--17-november-2026).
 The historical findings below remain evidence, not a claim that these changes
 resolve every software-fidelity, AI, biography or whole-site review issue.
 
@@ -31,7 +32,10 @@ The demos **do demonstrate software development**: deterministic arithmetic, inp
 
 Current GitHub source checks materially strengthen that last distinction: the original income product now includes a real Z3 evaluation worker, governed policy/case workflows and program-specific evidence/submission controls that are not represented by the small historical public fixture. JAWN includes integrated QC routes and related services as well as separate artifact variants. The owner identifies JAWN as the most robust QC implementation. These sources must inform the showcase, but neither internal documents nor selected code reads prove every feature works in a current running original application. Detailed sources and remaining boundaries follow the verification ledger.
 
-No new application copy, theme, service offering or demo coverage has been implemented during this whole-site audit. Earlier Home navigation/contrast fixes remain a separate checkpoint. No live email/model submission, publication, production write or folder deletion was performed.
+This refresh corrected a separate personal-portfolio claim and the LLC contact
+failure states; it did not add a service, change demo coverage or simulate the
+original product UI. No live email/model submission, publication, production
+write or folder deletion was performed.
 
 ## Reading order and reference system
 
@@ -199,16 +203,26 @@ Recommended direction for owner consideration: fewer, more coherent entry journe
 | Reference | Assessment in reading order | Disposition |
 | --- | --- | --- |
 | S01 Heading/intro and email fallback | A project/deadline prompt and direct email give a usable route for different engagement stages. | Retain broad invitation and fallback. |
-| S02 Status and errors | Read empty/error/sending/success states, associated errors and first-invalid-field focus. HTTP failure retains entered fields; successful submission clears them. | Retain no-auto-retry behavior. Verify controlled outcomes. |
+| S02 Status and errors | Read empty/error/sending/success states, associated errors and first-invalid-field focus. Definite rejection and uncertain delivery have distinct states; both retain entries. Uncertain delivery pauses the form rather than offering a retry. | Implemented with no automatic retry; local browser test verifies a stalled request. Real email/provider delivery was not exercised. |
 | S03 Name/email | Labels, hints, maxlength/autocomplete and validation were inspected. “Work email” is not technically enforced as an employer-domain restriction. | Propose “Email” if independent/community partners are intended; owner audience decision. |
 | S04 Organization/topic | Required organization, four topic choices and topic prefixing are consistent with the service structure. | Retain until an explicit data-minimization decision; do not silently change the server contract. |
 | S05 Message | Character limit reserves room for the server topic prefix. Hint/error associations and counter were read. | Retain. |
 | S06 Bot verification | Public-config loading, timeout, unavailable/retry, token-ready/expired/error, refresh after submission and development-mode disclosure were inspected. | Preserve fail-closed submission and field preservation; mocked widget behavior is not production Turnstile assurance. |
-| S07 Submit/privacy/footer | Disabled/loading state, honeypot, privacy link and fallback give a complete intended path. | Retain; no real email sent in this review. |
+| S07 Submit/privacy/footer | Disabled/loading state, honeypot, privacy link and fallback give a complete intended path. All five visitor fields expose required semantics. | Required attributes added; custom errors remain. No real email sent in this review. |
 
-**LLC-F04, correct:** “All fields are required” and custom errors exist, but the actual required controls have neither `required` nor `aria-required`. Add semantic required state while retaining `noValidate` and accessible custom error handling. USWDS explicitly recommends the `required` attribute. A visible sentence alone is not equivalent control-level semantics.
+**LLC-F04, corrected:** all five visitor controls now use the `required` attribute
+while the page retains `noValidate` and its custom error/focus handling. The
+mobile/tablet/desktop browser route test checks the rendered DOM rather than only
+looking for source strings.
 
-**LLC-F05, engineering/usability recommendation:** the contact POST has no explicit client deadline/abort recovery. A request that never settles can leave submission pending indefinitely. Implement a bounded wait and an honest **delivery not confirmed** state; do not auto-resend, because the first message might have been delivered before its acknowledgement was lost. “Message not sent” is too certain for every network failure.
+**LLC-F05, corrected:** the contact POST now has a 20-second client deadline
+and abort signal. A network failure, timeout or 5xx is **delivery not confirmed**,
+not “message not sent”; the entered values remain and the form is paused to avoid
+a duplicate. A definite 4xx rejection remains “not sent.” Helper tests cover
+success, rejection, server failure, network failure and timeout; the real mobile
+form test confirms entries remain, no resend control appears and exactly one
+submission occurs. This cannot prove whether a remote mailer accepted a message
+when its reply was lost, so the direct email path is the safe follow-up.
 
 ### APS-06 — Privacy `/privacy`
 
@@ -310,6 +324,11 @@ The public fixture remains useful as a bounded example, but cannot define the up
 
 ## Consolidated decision, after evidence reconciliation
 
-Recommended first implementation batch: the definite About sentence; consistent AI disclosure; semantically required fields; honest bounded contact recovery; AI prompt/classification language aligned with documented limits; lint-gate remediation; runtime-documentation reconciliation. Include any confirmed navigation/modal/download defects from the walkthrough.
+Implemented corrections now include the About sentence, optional AI session-log
+disclosure, semantically required fields, bounded contact recovery and base AI
+instructions that disclaim deterministic/legal-sufficiency assurance. The
+current full workspace lint/type/test/build pipeline passes. Original-product
+demo fidelity, broader biography/positioning decisions and manual accessibility
+acceptance are not established by those checks.
 
 Separately review the proposed Home/company-voice wording, proof grouping, Demos hierarchy and any broader service/software positioning. Preserve all source detail, existing working workflows, the custom logo and the USWDS-based brand. No blanket rewrite or new service claim is authorized by agreeing that the audit should continue.

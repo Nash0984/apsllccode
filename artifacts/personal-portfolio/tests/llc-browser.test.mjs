@@ -59,6 +59,13 @@ test('LLC pages reflow and session logs really download without runtime errors',
           assert.ok(await page.evaluate(() =>
             document.documentElement.scrollWidth <= window.innerWidth + 1,
           ), `${route} overflows at ${width}px`);
+          if (route === '/contact') {
+            for (const label of ['Name', 'Work email', 'Organization', 'Topic', 'Message']) {
+              const field = page.getByLabel(label, { exact: true });
+              assert.equal(await field.evaluate((element) => element.required), true,
+                `${label} is programmatically marked required`);
+            }
+          }
         }
         // Exercise the real app and dialog in StrictMode, not a copied
         // component or a success-message assertion that could hide a blocked download.
@@ -104,6 +111,82 @@ test('LLC pages reflow and session logs really download without runtime errors',
         await page.close();
       }
     }
+  } finally {
+    await browser?.close();
+    if (child.exitCode === null) {
+      await new Promise((resolve) => {
+        const timer = setTimeout(() => child.kill('SIGKILL'), 2_000);
+        child.once('exit', () => { clearTimeout(timer); resolve(); });
+        child.kill('SIGTERM');
+      });
+    }
+  }
+});
+
+test('LLC contact keeps entries and avoids a duplicate send when delivery is unconfirmed', async () => {
+  const reservation = createServer();
+  await new Promise((resolve, reject) => {
+    reservation.once('error', reject);
+    reservation.listen(0, '127.0.0.1', resolve);
+  });
+  const { port } = reservation.address();
+  await new Promise((resolve) => reservation.close(resolve));
+  const child = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--strictPort'], {
+    cwd: llcRoot,
+    env: { ...process.env, PORT: String(port), BASE_PATH: '/' },
+    stdio: 'ignore',
+  });
+  let browser;
+  try {
+    const base = `http://127.0.0.1:${port}`;
+    const deadline = Date.now() + 30_000;
+    while (Date.now() < deadline) {
+      if (child.exitCode !== null) throw new Error(`LLC test server exited: ${child.exitCode}`);
+      try {
+        if ((await fetch(base)).ok) break;
+      } catch {
+        await new Promise((resolve) => setTimeout(resolve, 150));
+      }
+    }
+    browser = await chromium.launch({
+      ...(chromiumExecutablePath ? { executablePath: chromiumExecutablePath } : {}),
+      headless: true,
+      args: ['--no-sandbox'],
+    });
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.addInitScript(() => {
+      const nativeSetTimeout = window.setTimeout.bind(window);
+      window.setTimeout = (callback, delay, ...args) =>
+        nativeSetTimeout(callback, delay === 20_000 ? 5 : delay, ...args);
+    });
+    let submissions = 0;
+    await page.route('**/api/contact', async (route) => {
+      if (route.request().method() === 'GET') {
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ mode: 'development' }) });
+        return;
+      }
+      submissions += 1;
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      try {
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) });
+      } catch {
+        // The client should have aborted its bounded wait before this response arrives.
+      }
+    });
+    await page.goto(`${base}/contact`);
+    await page.getByLabel('Name', { exact: true }).fill('Example contact');
+    await page.getByLabel('Work email', { exact: true }).fill('example@example.org');
+    await page.getByLabel('Organization', { exact: true }).fill('Example organization');
+    await page.getByLabel('Topic', { exact: true }).selectOption({ label: 'Something else' });
+    await page.getByLabel('Message', { exact: true }).fill('Synthetic test message');
+    await page.getByRole('button', { name: 'Send message', exact: true }).click();
+    await page.getByRole('alert').getByRole('heading', { name: 'Delivery not confirmed' }).waitFor();
+
+    assert.equal(await page.getByLabel('Name', { exact: true }).inputValue(), 'Example contact');
+    assert.equal(await page.getByLabel('Message', { exact: true }).inputValue(), 'Synthetic test message');
+    assert.equal(await page.getByRole('button', { name: 'Send message', exact: true }).count(), 0,
+      'the form must not offer a retry while delivery is uncertain');
+    assert.equal(submissions, 1, 'a timeout must not automatically retry');
   } finally {
     await browser?.close();
     if (child.exitCode === null) {

@@ -44,7 +44,7 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(servicesPage, /sample scenarios/);
   assert.match(demos, /These are prototypes\. Use fictional data only/);
   assert.match(demos, /document, question or rule text/);
-  assert.match(demos, /sample case ID\s+and session log are not included in those requests/);
+  assert.match(demos, /sample case ID\s+and session log are not included in those document, question or rule-text requests/);
   assert.doesNotMatch(demos, /anything you enter or upload is sent to Google/);
   assert.match(demos, /not tax or eligibility decisions/);
   assert.match(demos, /Google’s Gemini API to make that suggestion/);
@@ -128,12 +128,18 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
 
 test("APS contact feedback uses company voice without forcing it into form errors", () => {
   const contact = readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8");
-  const validation = contact.slice(contact.indexOf("function validate"), contact.indexOf("/** Posts the form"));
+  const delivery = readFileSync(new URL("../src/services/contactSubmission.ts", import.meta.url), "utf8");
+  const validation = contact.slice(contact.indexOf("function validate"), contact.indexOf("/** Posts once;"));
 
   assert.match(contact, /Thank you\. We’ll reply by email\./);
   assert.match(contact, /We use what you send only to reply to you\./);
   assert.match(contact, /Message not sent/);
-  assert.match(contact, /Your message could not be sent\./);
+  assert.match(contact, /Delivery not confirmed/);
+  assert.match(contact, /Please don’t submit it again/);
+  assert.doesNotMatch(contact, /I can’t tell whether your message arrived/);
+  const about = readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(about, /He directed the \{claimText\("career\.maryland-title"/);
+  assert.match(delivery, /Your message could not be sent\./);
   assert.match(validation, /Enter your name\./);
   assert.match(validation, /Enter your work email\./);
   assert.match(validation, /Choose a topic\./);
@@ -148,6 +154,20 @@ test("APS results are linked to public sources and prototypes stay bounded", () 
   assert.match(prototypes.summary, /inspect and test the logic/);
   assert.ok(prototypes.deliverables.some((deliverable) => /fabricated data/.test(deliverable)));
   assert.match(prototypes.deliverables.join(" "), /limits and decisions that need a person/);
+});
+
+test("AI disclosure and instructions do not promise legal or deterministic assurance", () => {
+  const demos = readFileSync(new URL("../src/pages/Demos.tsx", import.meta.url), "utf8");
+  const instructions = readFileSync(new URL("../server/gemini.ts", import.meta.url), "utf8");
+  assert.match(demos, /If you choose Session log review, its recorded/);
+  assert.match(demos, /event contents are sent to Gemini/);
+  assert.doesNotMatch(instructions, /MUST provide a deterministic audit trail/);
+  assert.match(instructions, /do not invent statutory citations/);
+  assert.match(instructions, /not a legal sufficiency finding/);
+  assert.match(instructions, /A score of 1\.0 does not establish/);
+  const sandbox = readFileSync(new URL("../src/components/Sandbox.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(sandbox, /isPrimary|Unverified prompt background|targeted prompts/);
+  assert.match(sandbox, /not legal sufficiency or document acceptance/);
 });
 
 test("system demo copy keeps human decisions and canonical engine requirements explicit", () => {

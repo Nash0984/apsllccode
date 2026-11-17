@@ -1,16 +1,39 @@
 # Website review and design record
 
-## Existing-site improvements — 17 November 2026
+<a id="existing-site-improvements--17-november-2026"></a>
 
-The owner has now asked to improve the **existing** portfolio and APS websites,
-using the saved variations and research as references. This supersedes the
-14 November pause for the bounded implementation below; it does not approve
-every proposed brand direction or bypass the original-product demo gates.
+## Current whole-site review and changes — 17 November 2026
 
-This revision improves both homepages in place, retains their existing
-USWDS-aligned identities and shared factual sources, and preserves the saved
-design variations. It introduces no new dependency, CMS, account system,
-deployment setting or production publication.
+**Standing acceptance requirement:** every feature and demonstration on both
+sites must represent real implemented behavior and meaningful supported user
+journeys, not scripted imitations or concepts presented as working software.
+This applies across the entire experience, not only document upload or AI.
+Synthetic test data is appropriate; fabricated functionality is not. The LLC
+frames the work for prospective clients, while the portfolio explains Graham's
+contributions and capabilities. Underlying facts and limits must remain
+consistent. The existing scripted illustrations do not satisfy this requirement
+and are not accepted as completed real-product demonstrations.
+
+**Bottom line:** the existing page-by-page reviews were reconciled with current
+routes and source, and two portfolio copy claims were corrected. The LLC contact
+form now has required-field semantics and a bounded, one-attempt submission flow
+that distinguishes a rejected message from uncertain delivery, preserves entries
+and prevents an accidental resend. This is a useful evidence-backed improvement,
+not final owner acceptance, a redesign of the source applications or a claim of
+WCAG certification.
+
+The review remains ordered as a visitor experiences it: APS Home → Services →
+About → Demos → Contact → Privacy → Terms → recovery, then Portfolio Home →
+Work → Writing → Résumé → Contact → recovery, including shared components and
+the Work subviews. Existing detailed records remain the source for page-level
+copy, hierarchy, interaction, fact, accessibility and engineering findings;
+this refresh rechecked the relevant current code and did not repeat the wider
+software research. No unsupported applicant screen or product capability was
+invented, and the existing USWDS-aligned site identities were retained.
+
+This work makes no new dependency, CMS, account system, deployment-setting or
+production change. It does not make simulated portfolio interactions into
+original-product demos.
 
 | Website / page / component | Implemented change | Boundary |
 | --- | --- | --- |
@@ -18,9 +41,15 @@ deployment setting or production publication.
 | Portfolio / Home / software | Concise data-driven overview links to the complete Work explorer instead of duplicating it | All Work demonstrations retained; local-script limitation remains explicit |
 | Portfolio / Work and Writing / anchors | Fragment offset follows the actual sticky-header height | Applies to direct fragment entry and in-page jumps |
 | Portfolio / Work / filters | Accurate instructions and an explicit topic-and-search reset when results remain | Existing no-results recovery retained |
+| Portfolio / Work / software examples | Explains that the four examples are related applications, with some belonging to one larger product | Avoids implying four unrelated products |
+| Portfolio / Work / JAWN | Removes an absolute cross-channel answer guarantee | Names version, inputs, dates and source availability as relevant checks |
 | Portfolio / Contact / copy address | Visible, announced manual-copy/mail fallback when clipboard access is denied | No new form, collection or external transmission |
 | APS / Home / opening and services | Client needs lead; concrete existing deliverables and links to service details | Founder biography removed from hero; earlier results explicitly attributed below |
 | APS / Demos / session-log dialog | Explicit dismissal replaces close-on-focus-trap-deactivation; success timer cleaned up on dismissal | Existing local-only JSON export and AI/demo behavior unchanged |
+| APS / Contact / required controls | All five visitor fields now have programmatic required semantics while custom errors and `noValidate` remain | Does not replace server-side validation |
+| APS / Contact / uncertain delivery | Request times out, never auto-retries, preserves entries and pauses the form if delivery cannot be confirmed | 4xx rejection remains “not sent”; network, timeout and 5xx are uncertain |
+| APS / About / founder biography | Fixes the duplicated “directed the Director” construction while retaining the registered title | No role or date changed |
+| APS / Demos / disclosure and model instructions | Discloses optional session-log transmission; removes deterministic/legal-sufficiency promises from model instructions | Existing scores remain unvalidated demonstration heuristics, not legal decisions |
 
 The design workflow was also used for the owner's requested anti-generic pass.
 No dedicated anti-slop checker was found among the installed skills or
@@ -31,11 +60,63 @@ type/colour identities, facts, real portrait/logo, accessible service-link names
 and reduced-motion support were retained. Styles were consolidated instead of
 leaving successive overrides for the removed treatments.
 
-Both site TypeScript checks, security lint, 67 portfolio tests, 203 APS tests
-and both production builds passed after this pass. The browser checks include
-320/390/768/1280px portfolio reflow, 390/768/1280px APS reflow, direct and in-page
-fragment navigation, filter recovery, clipboard denial and the existing
-keyboard/download flows. Final screenshots checked both revised openings.
+Both local site workflows were restarted after changes and the root routes
+returned 200. The latest validation counts and commands are recorded in the
+[current closeout ledger](#current-closeout-ledger). Browser checks include
+320/390/768/1280px Portfolio reflow, 390/768/1280px APS reflow, direct and
+in-page fragment navigation, filter recovery, clipboard denial, keyboard and
+download flows, required contact-field semantics and a stalled LLC submission.
+Desktop and phone captures were reviewed for the main visual hierarchy.
+
+### Current closeout ledger
+
+| Review / gate | Current result | Evidence limit |
+| --- | --- | --- |
+| Source and route reconciliation | Current APS and Portfolio artifacts match the ordered reviews below; earlier individual page findings were retained, not re-researched. | Does not include unrelated legacy `apps/portfolio` or verify source applications. |
+| Portfolio Work copy | Clarifies overlap among four examples and removes the unsupported absolute JAWN answer guarantee. | Does not select the eventual original-product journeys. |
+| LLC Contact | Required semantics, timeout, no retry, retained entries and a paused uncertain state are implemented. | No real email or live provider transaction was sent. |
+| Responsive and interaction tests | Existing page suites include phone/tablet/desktop reflow, navigation, filters, resume downloads, tooltips, session-log export and the new uncertain-delivery behavior. | Automated interaction is not manual screen-reader/zoom or participant research. |
+| Original-product demos | Source-backed limits are retained; the portfolio’s “Try it” panels remain local scripted illustrations, not original app engines. | Official source-application screens and complete applicant journeys are still not verified. |
+| Final owner-only review | Distinct company vs. personal voice and the confirmed claims register remain aligned. | Owner still decides whether to accept the copy/layout and which exact source-app states may be shown. |
+
+The complete `pnpm run ci` pipeline passed on the current runtime, including
+workspace type checks, security lint, package/browser tests and both site plus API
+builds: 210 APS tests, 72 portfolio tests, 23 mailer tests, 16 legacy-site tests,
+one built API contract test and 76 workspace-script tests passed. The final
+portfolio copy change was followed by another passing portfolio suite and build.
+Shared-claim validation passed across 122 copy files and 67 registered facts.
+The separate dependency audit found no known vulnerabilities; the license
+inventory checked 617 packages with zero requiring review, retaining only
+exact-version owner approvals. Build
+warnings remain for an obsolete Sass deprecation suppression and a tooltip
+source-map location; neither stopped compilation. Required-field semantics
+and the uncertain-delivery mobile path were exercised in the actual app.
+
+The initial preview contact-config 502 was traced to the existing API workflow
+being stopped, not an absent implementation. That existing development gateway
+was started; no new service or production bypass was added. The Expo connector
+was callable for an official-documentation search. Its mobile build/simulator
+capabilities do not establish fidelity of the original JAWN Mobile application,
+so no paid simulator or new Expo dependency was introduced for these Vite sites.
+
+**Shipping verdict:** no-go for a claim of final redesign acceptance or
+production release. The bounded changes pass code, dependency/license and
+tested visitor-flow gates, and are additive/reversible with no database or
+authorization model changes. Secrets remain server-side; no visitor payload was
+added to logging. The full-workspace tests include platform-portability and
+contact/AI safety checks. Remaining manual accessibility, original-product demo
+fidelity, owner acceptance and production qualification are not waived.
+
+The completion review found that appended document-review persona instructions
+still contradicted the corrected base instruction. Both personas and all five
+topic contexts were aligned, universal evidence tiers/threshold assertions were
+removed from these model contexts, and an intercepted provider-request regression
+now checks all ten assembled combinations. The UI no longer labels a model
+estimate as “primary” or “secondary” evidence. These are corrections to the
+existing analysis feature, not a claim of a complete document-intelligence system.
+The owner's requirement remains an actual upload/scan, document/field review,
+correction and supported next-step experience from real software, not a
+prompt-writing interface or a new scripted illustration.
 
 The session-log browser test exposed a second defect: the modal's focus trap
 prevented the temporary export link outside it from initiating a download.
@@ -49,9 +130,9 @@ than the old success-message-only behavior. A permanent browser regression
 also passed at 390/768/1280px, checking a real JSON download and parsed contents,
 with the AI response intercepted and no export request sent.
 
-**The software assessment is still open.** The owner has requested atomic
-functional coverage across the other GitHub repositories and their Replit
-counterparts before finalizing the replacement demonstrations. The
+**Original-product demonstration decisions are still open.** The owner has
+requested source-faithful, useful working journeys before replacing the current
+illustrations. The
 [current coverage and provisional selection](retained-evidence-cross-reference.md#real-project-demonstration-selection--17-november-2026)
 records the 388-entry retained catalogue, fresh source-tree comparison and
 the unresolved cross-project Replit comparison. No real-project replacement
@@ -59,8 +140,9 @@ demo has been claimed implemented by this website pass.
 
 The historical findings remain useful, but “unapplied” labels
 for the components listed above should be read with this later revision.
-Broader software fidelity, remaining copy/biography findings, whole-site
-acceptance and release qualification are **not** claimed closed.
+Remaining source-application UI/fidelity decisions, manual assistive-technology
+and zoom review, final owner acceptance and release qualification are **not**
+claimed closed.
 
 ## Owner-directed closeout — 14 November 2026
 

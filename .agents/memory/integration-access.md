@@ -3,6 +3,20 @@ name: Source access routes
 description: Native discovery, Admin API and source-control access; distinguishes authorization, attachment, callable runtime access and output restrictions.
 ---
 
+## Access barriers
+
+When a useful source is blocked by a login, subscription or access restriction,
+try an authorized alternative route or equivalent public source. If the missing
+material still matters to the task, ask the owner for help with the exact gap.
+Do not bypass access controls or infer the content of an inaccessible source.
+
+**Why:** The owner explicitly requested alternatives or a question rather than
+treating an access wall as the end of the work.
+
+**How to apply:** Distinguish a particular failed route from unavailable
+information. Reuse retained verified findings where appropriate and identify
+what remains unknown instead of requesting credentials unnecessarily.
+
 ## Branding work: creation and preservation
 
 For brand-direction work, use integrations to enhance creation and preserve the finished state, not to search connected accounts for existing material unless the owner specifically requests that search.

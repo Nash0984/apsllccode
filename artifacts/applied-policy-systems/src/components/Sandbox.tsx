@@ -148,12 +148,12 @@ export function Sandbox() {
           </optgroup>
         ))}
       </select>
-      <p id="sandbox-coverage">Five of nine topics have targeted prompts. Unearned income, medical exemption, shelter/utilities and dependent care are unavailable here. The prompts contain simplified, unverified policy assertions, not current program guidance. Scores are model estimates, not deterministic verification.</p>
+      <p id="sandbox-coverage">Document analysis is available for five of the nine listed topics. Unearned income, medical exemption, shelter/utilities and dependent care are unavailable here. Upload a fictional sample only. Extracted information needs human review; this tool does not establish legal sufficiency or current program requirements.</p>
 
       <div className="usa-summary-box margin-top-3" role="region" aria-labelledby="sandbox-source-title">
         <div className="usa-summary-box__body">
           <h3 className="usa-summary-box__heading" id="sandbox-source-title">
-            Unverified prompt background for this topic
+            Topic background — check current program requirements
           </h3>
           <div className="usa-summary-box__text">
             <p className="margin-0">{activeProtocol.statutoryDetail}</p>
@@ -212,7 +212,6 @@ export function Sandbox() {
             <p className="text-bold margin-top-0">{t('simulators.aiDraft')}</p>
             <ul className="usa-card-group">
               {extractedVariables.map((variable, idx) => {
-                const isPrimary = variable.statutorySufficiency >= 1.0;
                 return (
                   <li key={idx} className="usa-card tablet:grid-col-6">
                     <div className="usa-card__container">
@@ -224,8 +223,8 @@ export function Sandbox() {
                           <strong>Value found:</strong> {variable.value}
                         </p>
                         <p>
-                          <strong>Model's evidence estimate:</strong> {variable.statutorySufficiency.toFixed(1)}{' '}
-                          ({isPrimary ? 'primary' : 'secondary'})
+                          <strong>Model's evidence estimate:</strong> {variable.statutorySufficiency.toFixed(1)} out of 1.
+                          {' '}This is an unvalidated model estimate, not legal sufficiency or document acceptance.
                         </p>
                         <p><strong>AI note:</strong> {variable.complianceNote}</p>
                       </div>

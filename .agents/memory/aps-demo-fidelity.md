@@ -3,6 +3,20 @@ name: Demo fidelity
 description: How public demos should represent the user's real tax and public-benefit systems.
 ---
 
+The real-functionality requirement applies to **every feature and demonstration
+on both websites**, not just document upload or AI features.
+
+**Why:** The owner explicitly corrected a narrower interpretation after the
+document-intelligence discussion: “applies to everything, not just the upload.”
+
+**How to apply:** Verify the represented behavior and relevant complete user
+journey against the actual implementation. Do not substitute scripted outcomes,
+concept screens or explanatory text for functioning software. Keep synthetic
+test data distinct from simulated functionality. Present client value on the
+LLC site and personal contribution on the portfolio while preserving the same
+underlying capabilities and limits. Surface anything unverified rather than
+inventing missing behavior.
+
 The original completed software-capability mapping prerequisite was explicitly relaxed on 2026-11-14: the owner authorized “Allow review with evidence limits” for the coordinated website review. This is permission to use retained qualified evidence, not a declaration that the exhaustive assessment is complete or that every demo expansion is approved.
 
 **Why:** The user explicitly corrected a proposed implementation sequence that bypassed the still-active capability reconciliation and prematurely centered the current examples.
@@ -74,3 +88,13 @@ Integrations do not themselves contain or establish the official application scr
 **Why:** The owner explicitly reminded the review not to confuse connected tools or design references with the actual products' interfaces.
 
 **How to apply:** Establish visual fidelity from the running original application or a verified rendering/capture of its implemented UI, tied to its source and state. GitHub can supply UI source; Miro/Drive can preserve qualified captures; outside references can inform design. None substitutes for verifying the original screen. Capturing the LLC website verifies only that website, not the income, QC or JAWN application's appearance.
+
+Document intelligence must be demonstrated as a real upload/scan and review
+workflow, not a prompt-writing interface or a scripted imitation.
+
+**Why:** The owner explicitly reiterated that everything shown should be real,
+including modern document upload, scanning and intelligence.
+
+**How to apply:** Distinguish actual file analysis from the complete experience:
+source document, extracted fields, uncertainty, user correction and the supported
+next action. Do not claim these steps exist until the implementation is verified.

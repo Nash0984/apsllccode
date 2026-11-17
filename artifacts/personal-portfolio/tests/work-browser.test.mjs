@@ -229,6 +229,26 @@ test('portfolio pages reflow and the concise homepage still leads to the full Wo
   }
 });
 
+test('Work describes overlapping software examples without an absolute channel guarantee', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(`${baseURL}/work`);
+    const introduction = await page.locator('.page-head .lede').innerText();
+    assert.match(introduction, /four software examples from related applications/i);
+    assert.match(introduction, /Some are parts of the same larger product/i);
+    assert.doesNotMatch(introduction, /four software projects/i);
+
+    await page.getByTestId('button-build-jawn').click();
+    await page.getByTestId('button-lens-decisions').click();
+    const tradeoffs = await page.locator('.decisions').innerText();
+    assert.match(tradeoffs, /A core rule change can affect both channels/i);
+    assert.match(tradeoffs, /version, inputs, dates and source availability/i);
+    assert.doesNotMatch(tradeoffs, /cannot get two different answers/i);
+  } finally {
+    await page.close();
+  }
+});
+
 for (const width of [390, 768, 1280]) {
   test(`section links clear the sticky header at ${width}px`, async () => {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });

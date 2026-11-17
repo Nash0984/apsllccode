@@ -5,6 +5,7 @@ import { Seo } from '../components/Seo';
 import { CONTACT_EMAIL } from '../components/Layout';
 import { CONTACT_LIMITS, topicPrefix } from '../../server/contactLimits.ts';
 import { ContactVerification, type VerificationState } from '../components/ContactVerification';
+import { submitContactRequest } from '../services/contactSubmission';
 
 const TOPICS = [
   'Tax and benefit program operations',
@@ -50,34 +51,34 @@ function validate(data: FormData): Errors {
   return errors;
 }
 
-/** Posts the form to /api/contact. Throws with the server's message when it is not accepted. */
-async function sendContact(data: FormData, token: string): Promise<void> {
-  const response = await fetch(`${import.meta.env.BASE_URL}api/contact`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+/** Posts once; only a definite server rejection is presented as definitely unsent. */
+async function sendContact(data: FormData, token: string): Promise<Status> {
+  const result = await submitContactRequest(`${import.meta.env.BASE_URL}api/contact`, {
       name: field(data, 'name'),
       email: field(data, 'email'),
       organization: field(data, 'organization'),
       message: `${topicPrefix(field(data, 'topic'))}${field(data, 'message')}`,
       turnstileToken: token,
-    }),
   });
-  const body = (await response.json().catch(() => ({}))) as { message?: string };
-  if (!response.ok) throw new Error(body.message || 'Your message could not be sent.');
+  if (result.kind === 'sent') return { kind: 'sent' };
+  if (result.kind === 'rejected') return { kind: 'error', message: result.message };
+  return {
+    kind: 'unconfirmed',
+    message: 'The request timed out or lost its reply, so we can’t tell whether your message arrived. Your entries are still here. Please don’t submit it again; use the email link above to ask whether it reached us.',
+  };
 }
 
-type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string };
+type Status =
+  | { kind: 'idle' }
+  | { kind: 'sending' }
+  | { kind: 'sent' }
+  | { kind: 'error'; message: string }
+  | { kind: 'unconfirmed'; message: string };
 
 /** Sends the form and returns the status to show. Bots fill the hidden "website" field; people never see it. */
 async function submitContact(data: FormData, token: string): Promise<Status> {
   if (data.get('website')) return { kind: 'sent' };
-  try {
-    await sendContact(data, token);
-    return { kind: 'sent' };
-  } catch (error) {
-    return { kind: 'error', message: error instanceof Error ? error.message : 'Your message could not be sent.' };
-  }
+  return sendContact(data, token);
 }
 
 /** USWDS form group: label, optional hint, error message shown after a submit, then the control. */
@@ -124,7 +125,7 @@ export default function Contact() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status.kind === 'sending') return;
+    if (status.kind === 'sending' || status.kind === 'unconfirmed') return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const found = validate(data);
@@ -181,6 +182,14 @@ export default function Contact() {
             </div>
           </div>
         )}
+        {status.kind === 'unconfirmed' && (
+          <div className="usa-alert usa-alert--warning margin-y-3" role="alert">
+            <div className="usa-alert__body">
+              <h2 className="usa-alert__heading">Delivery not confirmed</h2>
+              <p className="usa-alert__text">{status.message}</p>
+            </div>
+          </div>
+        )}
       </div>
 
       <form
@@ -202,6 +211,7 @@ export default function Contact() {
               type="text"
               autoComplete="name"
               maxLength={CONTACT_LIMITS.name}
+              required
               aria-describedby={describedBy}
               aria-invalid={invalid}
             />
@@ -217,6 +227,7 @@ export default function Contact() {
               type="email"
               autoComplete="email"
               maxLength={CONTACT_LIMITS.email}
+              required
               aria-describedby={describedBy}
               aria-invalid={invalid}
             />
@@ -232,6 +243,7 @@ export default function Contact() {
               type="text"
               autoComplete="organization"
               maxLength={CONTACT_LIMITS.organization}
+              required
               aria-describedby={describedBy}
               aria-invalid={invalid}
             />
@@ -245,6 +257,7 @@ export default function Contact() {
               id="topic"
               name="topic"
               defaultValue=""
+              required
               aria-describedby={describedBy}
               aria-invalid={invalid}
             >
@@ -266,6 +279,7 @@ export default function Contact() {
                 name="message"
                 isTextArea
                 maxLength={MESSAGE_MAX}
+                required
                 className={invalid ? 'usa-input--error' : undefined}
                 aria-describedby={[describedBy, 'message-info'].filter(Boolean).join(' ')}
                 aria-invalid={invalid}
@@ -281,9 +295,15 @@ export default function Contact() {
 
         <ContactVerification key={verificationKey} onChange={setVerification} />
 
-        <button className="usa-button margin-top-3" type="submit" disabled={status.kind === 'sending' || !verification.ready}>
-          {status.kind === 'sending' ? 'Sending…' : 'Send message'}
-        </button>
+        {status.kind === 'unconfirmed' ? (
+          <p className="usa-hint margin-top-3">
+            To avoid a duplicate, this form is paused. Use the email link above to check delivery before sending another message.
+          </p>
+        ) : (
+          <button className="usa-button margin-top-3" type="submit" disabled={status.kind === 'sending' || !verification.ready}>
+            {status.kind === 'sending' ? 'Sending…' : 'Send message'}
+          </button>
+        )}
         <p className="margin-top-2">
           We use what you send only to reply to you. <Link className="usa-link" to="/privacy">Read how we handle it</Link>.
         </p>
