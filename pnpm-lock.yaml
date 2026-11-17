@@ -75,6 +75,11 @@ overrides:
   esbuild: 0.28.2
   js-yaml: 4.3.2
 
+patchedDependencies:
+  picomatch@4.0.7:
+    hash: d0ee47c0e434bd675537365d9760c6d13b98b62c3048bae58d7575dd9179dc67
+    path: patches/picomatch@4.0.7.patch
+
 importers:
 
   .:
@@ -88,6 +93,9 @@ importers:
       eslint-plugin-security:
         specifier: ^3.0.1
         version: 3.0.1
+      picomatch:
+        specifier: 4.0.7
+        version: 4.0.7(patch_hash=d0ee47c0e434bd675537365d9760c6d13b98b62c3048bae58d7575dd9179dc67)
       prettier:
         specifier: ^3.9.10
         version: 3.9.10
@@ -5279,7 +5287,7 @@ snapshots:
       detect-libc: 2.1.2
       is-glob: 4.0.3
       node-addon-api: 7.1.1
-      picomatch: 4.0.7
+      picomatch: 4.0.7(patch_hash=d0ee47c0e434bd675537365d9760c6d13b98b62c3048bae58d7575dd9179dc67)
     optionalDependencies:
       '@parcel/watcher-android-arm64': 2.6.0
       '@parcel/watcher-darwin-arm64': 2.6.0
@@ -6982,9 +6990,9 @@ snapshots:
 
   fast-uri@3.1.9: {}
 
-  fdir@6.5.0(picomatch@4.0.7):
+  fdir@6.5.0(picomatch@4.0.7(patch_hash=d0ee47c0e434bd675537365d9760c6d13b98b62c3048bae58d7575dd9179dc67)):
     optionalDependencies:
-      picomatch: 4.0.7
+      picomatch: 4.0.7(patch_hash=d0ee47c0e434bd675537365d9760c6d13b98b62c3048bae58d7575dd9179dc67)
 
   fetch-blob@3.2.0:
     dependencies:
@@ -7573,7 +7581,7 @@ snapshots:
 
   picocolors@1.1.1: {}
 
-  picomatch@4.0.7: {}
+  picomatch@4.0.7(patch_hash=d0ee47c0e434bd675537365d9760c6d13b98b62c3048bae58d7575dd9179dc67): {}
 
   pino-abstract-transport@2.0.0:
     dependencies:
@@ -8088,8 +8096,8 @@ snapshots:
 
   tinyglobby@0.2.17:
     dependencies:
-      fdir: 6.5.0(picomatch@4.0.7)
-      picomatch: 4.0.7
+      fdir: 6.5.0(picomatch@4.0.7(patch_hash=d0ee47c0e434bd675537365d9760c6d13b98b62c3048bae58d7575dd9179dc67))
+      picomatch: 4.0.7(patch_hash=d0ee47c0e434bd675537365d9760c6d13b98b62c3048bae58d7575dd9179dc67)
 
   toidentifier@1.0.1: {}
 
@@ -8217,8 +8225,8 @@ snapshots:
   vite@7.3.7(@types/node@25.9.9)(jiti@2.7.0)(lightningcss@1.32.0)(sass@1.105.2)(tsx@4.23.15)(yaml@2.9.1):
     dependencies:
       esbuild: 0.28.2
-      fdir: 6.5.0(picomatch@4.0.7)
-      picomatch: 4.0.7
+      fdir: 6.5.0(picomatch@4.0.7(patch_hash=d0ee47c0e434bd675537365d9760c6d13b98b62c3048bae58d7575dd9179dc67))
+      picomatch: 4.0.7(patch_hash=d0ee47c0e434bd675537365d9760c6d13b98b62c3048bae58d7575dd9179dc67)
       postcss: 8.5.29
       rollup: 4.64.5
       tinyglobby: 0.2.17

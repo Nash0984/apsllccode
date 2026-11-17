@@ -11,6 +11,7 @@ import {
   validateNodeRuntime,
 } from "./check-node-runtime.mjs";
 import { findWorkspacePackagesWithoutTestScript } from "./check-workspace-tests.mjs";
+import { findUncoveredTests } from "./check-test-coverage.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function discoverManifests(workspaceDir) {
@@ -272,6 +273,38 @@ test("workspace discovery follows configured globs and exclusions without checki
   assertCommandPreflights(fixture, discovered);
 });
 
+test("test coverage matching detects a file omitted by a package command", (t) => {
+  const fixture = makeFixture(t);
+  const packageDir = path.join(fixture, "package");
+  fs.mkdirSync(path.join(packageDir, "tests", "nested"), { recursive: true });
+  fs.mkdirSync(path.join(packageDir, "misc"), { recursive: true });
+  for (const file of [
+    "tests/unit.test.mjs",
+    "tests/nested/omitted.test.mjs",
+    "misc/another-omitted.test.mjs",
+  ]) {
+    fs.writeFileSync(path.join(packageDir, file), "");
+  }
+
+  assert.deepEqual(
+    findUncoveredTests(packageDir, 'node --test "tests/*.test.mjs"'),
+    ["misc/another-omitted.test.mjs", "tests/nested/omitted.test.mjs"],
+  );
+  assert.deepEqual(
+    findUncoveredTests(packageDir, 'node --test "tests/**/*.test.mjs"'),
+    ["misc/another-omitted.test.mjs"],
+  );
+  assert.deepEqual(
+    findUncoveredTests(packageDir, 'node --test "tests/**/*.test.mjs"', { commandScoped: true }),
+    [],
+  );
+  assert.deepEqual(
+    findUncoveredTests(packageDir, "vitest run"),
+    [],
+    "package-specific runners without Node's explicit test globs remain unchanged",
+  );
+});
+
 test("test coverage check reports only configured packages with test files but no test script", (t) => {
   const fixture = makeFixture(t);
   fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"), [
@@ -336,6 +369,52 @@ test("test coverage check reports only configured packages with test files but n
   assert.doesNotMatch(result.stderr, /packages\/excluded|outside\/unconfigured/u);
 });
 
+test("the test coverage check reports omitted package tests and honors workspace exclusions", (t) => {
+  const fixture = makeFixture(t);
+  fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"), [
+    "packages:",
+    "  - 'packages/*'",
+    "  - '!packages/excluded'",
+    "",
+  ].join("\n"));
+  const checker = path.join(fixture, "scripts", "check-test-coverage.mjs");
+  fs.mkdirSync(path.dirname(checker), { recursive: true });
+  fs.copyFileSync(path.join(rootDir, "scripts/check-test-coverage.mjs"), checker);
+
+  const addPackage = (directory, command) => {
+    const packageDir = path.join(fixture, directory);
+    fs.mkdirSync(path.join(packageDir, "tests"), { recursive: true });
+    fs.writeFileSync(path.join(packageDir, "package.json"), JSON.stringify({
+      name: `@fixture/${directory.replaceAll("/", "-")}`,
+      scripts: { test: command },
+    }));
+    fs.writeFileSync(path.join(packageDir, "tests", "included.test.mjs"), "");
+    fs.writeFileSync(path.join(packageDir, "tests", "omitted.test.mjs"), "");
+  };
+
+  addPackage("packages/audited", "node --test tests/included.test.mjs");
+  addPackage("packages/excluded", "node --test tests/included.test.mjs");
+  addPackage("outside-workspace", "node --test tests/included.test.mjs");
+  const runCheck = () => spawnSync(process.execPath, [checker], {
+    cwd: fixture,
+    encoding: "utf8",
+    timeout: 15_000,
+  });
+
+  const failed = runCheck();
+  assert.equal(failed.status, 1, `${failed.stdout}\n${failed.stderr}`);
+  assert.match(failed.stderr, /packages\/audited\/package\.json: test file "tests\/omitted\.test\.mjs"/u);
+  assert.doesNotMatch(failed.stderr, /packages\/excluded|outside-workspace/u);
+
+  const auditedManifest = path.join(fixture, "packages/audited/package.json");
+  const audited = JSON.parse(fs.readFileSync(auditedManifest, "utf8"));
+  audited.scripts.test = "node --test tests/*.test.mjs";
+  fs.writeFileSync(auditedManifest, JSON.stringify(audited));
+  const passed = runCheck();
+  assert.equal(passed.status, 0, `${passed.stdout}\n${passed.stderr}`);
+  assert.equal(passed.stderr, "");
+});
+
 test("a newly discovered package makes the command-wiring regression fail for unguarded checks", (t) => {
   const fixture = makeFixture(t);
   fs.copyFileSync(path.join(rootDir, "pnpm-workspace.yaml"), path.join(fixture, "pnpm-workspace.yaml"));
@@ -375,6 +454,10 @@ test("a newly discovered package makes the command-wiring regression fail for un
   fs.copyFileSync(
     path.join(rootDir, "scripts/check-workspace-tests.mjs"),
     path.join(fixture, "scripts/check-workspace-tests.mjs"),
+  );
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-test-coverage.mjs"),
+    path.join(fixture, "scripts/check-test-coverage.mjs"),
   );
   writeScripts({ lint: "eslint ." });
   const env = { ...process.env };
@@ -422,6 +505,10 @@ function makeQualityCommandFixture(t) {
   fs.copyFileSync(
     path.join(rootDir, "scripts/check-node-runtime.mjs"),
     path.join(fixture, "scripts/check-node-runtime.mjs"),
+  );
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-test-coverage.mjs"),
+    path.join(fixture, "scripts/check-test-coverage.mjs"),
   );
   const workspaceConfig = fs.readFileSync(path.join(rootDir, "pnpm-workspace.yaml"), "utf8");
   fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"),
@@ -721,6 +808,10 @@ test("root tests reach new workspace tests and the scripts suite exactly once wh
   fs.copyFileSync(
     path.join(rootDir, "scripts/check-workspace-tests.mjs"),
     path.join(fixture, "scripts/check-workspace-tests.mjs"),
+  );
+  fs.copyFileSync(
+    path.join(rootDir, "scripts/check-test-coverage.mjs"),
+    path.join(fixture, "scripts/check-test-coverage.mjs"),
   );
   const workspaceConfig = fs.readFileSync(path.join(rootDir, "pnpm-workspace.yaml"), "utf8");
   fs.writeFileSync(path.join(fixture, "pnpm-workspace.yaml"),

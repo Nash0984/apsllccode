@@ -38,8 +38,15 @@ passed. The dependency audit failed on two high-severity findings for
 versions through 4.0.7 and lists no patched release; the current npm version
 query also returns 4.0.7. A production-only dependency query found no
 `picomatch` path, so this is presently a development-tooling audit failure,
-not evidence that the published sites bundle the vulnerable package. No
-dependency change was made.
+not evidence that the published sites bundle the vulnerable package.
+
+After that snapshot, the mockup preview plugin moved from `fast-glob` to
+Node's built-in glob API, removing the vulnerable `picomatch@2.3.2` branch. A
+local patch based on the still-unreleased upstream fix for `picomatch@4.0.7`
+addresses the remaining ReDoS path; a focused regression test checks the
+compiled pattern structure and matching behavior. The audit ignores only
+`CVE-2026-112366` while that patch is applied. Remove both the patch and this
+exception once a fixed upstream release is available.
 
 The three app workflow starts reported occupied ports; direct probes received
 responses from existing listeners. No process was stopped and those start
