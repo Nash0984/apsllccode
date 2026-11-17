@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { BUILDS, THREADS, type Build } from '@/data/builds';
 import { DEMOS } from '@/components/software-demos';
+import { JawnName } from '@/components/jawn-name';
 
 type Lens = 'flow' | 'decisions' | 'boundary' | 'try';
 const LENSES: { id: Lens; label: string }[] = [
@@ -83,7 +84,7 @@ export function SoftwareAtlas({ headingLevel = 'h3' }: { headingLevel?: 'h2' | '
       <section id="atlas-panel" className={`atlas-panel accent-${b.accent}`} aria-labelledby={`atlas-title-${b.id}`}>
         <div className="atlas-head" key={b.id}>
           <p className="atlas-kind">{b.kind}</p>
-          <H id={`atlas-title-${b.id}`} className="atlas-title">{b.title}</H>
+          <H id={`atlas-title-${b.id}`} className="atlas-title">{b.id === 'jawn' ? <JawnName /> : b.title}</H>
           <p className="atlas-summary">{b.summary}</p>
           <ul className="build-stack" aria-label={`${b.title} techniques`}>
             {b.stack.map((s) => <li key={s}>{s}</li>)}

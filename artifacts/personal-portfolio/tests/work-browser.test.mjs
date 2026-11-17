@@ -64,6 +64,41 @@ test.before(async () => {
   });
 });
 
+for (const width of [390, 768, 1280]) {
+  test(`JAWN context supports focus, Escape, hover and touch at ${width}px`, async () => {
+    const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: true });
+    page.setDefaultTimeout(5_000);
+    try {
+      await page.goto(`${baseURL}/work`);
+      const trigger = page.getByRole('button', { name: 'About JAWN', exact: true }).last();
+      await trigger.scrollIntoViewIfNeeded();
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await trigger.focus();
+      const tooltip = page.getByRole('tooltip');
+      await tooltip.waitFor({ state: 'visible' });
+      assert.match(await tooltip.innerText(), /Joint Access Welfare Net/);
+      const descriptionId = await trigger.getAttribute('aria-describedby');
+      assert.equal(descriptionId, await tooltip.getAttribute('id'));
+      await page.keyboard.press('Escape');
+      await tooltip.waitFor({ state: 'hidden' });
+      await trigger.blur();
+      await page.mouse.move(0, 0);
+      await trigger.hover();
+      await tooltip.waitFor({ state: 'visible' });
+      const bounds = await page.locator('.jawn-context-note').boundingBox();
+      assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= width);
+      await page.keyboard.press('Escape');
+      await page.mouse.move(0, 0);
+      await trigger.tap();
+      await tooltip.waitFor({ state: 'visible' });
+      await trigger.tap();
+      await tooltip.waitFor({ state: 'hidden' });
+    } finally {
+      await page.close();
+    }
+  });
+}
+
 test.after(async () => {
   await browser?.close();
   if (serverProcess && serverProcess.exitCode === null) {

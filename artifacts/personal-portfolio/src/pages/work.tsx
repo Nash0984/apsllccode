@@ -8,6 +8,7 @@ import { filterCases } from '@/data/filter-cases';
 import { CaseCard } from '@/components/case-card';
 import { Reveal } from '@/components/motion';
 import { SoftwareAtlas } from '@/components/software-atlas';
+import { JawnName } from '@/components/jawn-name';
 
 export default function Work() {
   usePageMeta(META.work);
@@ -112,7 +113,7 @@ export default function Work() {
         <p className="eyebrow">Software</p>
         <h2 id="software-title">From the policy work to the code</h2>
         <div className="crosswalk">
-          <p><strong>Navigators at tax sites</strong> showed me that tax and benefits data meet at one table. JAWN and the VITA software model that meeting: consent first, then screening, then a person.</p>
+          <p><strong>Navigators at tax sites</strong> showed me that tax and benefits data meet at one table. <JawnName /> and the VITA software model that meeting: consent first, then screening, then a person.</p>
           <p><strong>Quality control</strong> depends on where reviewers look. The QC platform suggests where, and leaves the finding to them.</p>
           <p><strong>Explaining SNAP to families and staff</strong> is why the calculator shows every step and the rule behind it.</p>
         </div>
