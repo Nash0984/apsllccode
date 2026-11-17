@@ -25,14 +25,16 @@ Local runtime guards must work for both root and filtered package commands witho
 
 **How to apply:** Keep runtime enforcement explicit when changing command entry points; use the declared engine range rather than silently allowing a different runtime.
 
-For real-executable rejection tests, an absent official `latest-vMAJOR.x`
-download alias does not establish that the next major is unavailable.
-Check the official release index for prereleases as well.
+Routine CI should test the Node majors the product actually claims to support.
+For this single-runtime project, run full checks on Node 26 and test unsupported
+runtime rejection with focused guard tests; do not add a recurring real-binary
+matrix for other majors without a concrete support requirement.
 
-**Why:** The next major had published executable prereleases in the release
-index while its latest-major alias returned 404. A rejection test can use a
-prerelease without approving that version for application development.
+**Why:** The owner clarified that this is greenfield work and expects the best
+technical standards, not compatibility coverage for its own sake. Node 24 and
+27 are not supported application targets here; repeatedly downloading them
+adds maintenance and CI cost without testing the full application on them.
 
-**How to apply:** Prefer a stable release when available, label prerelease
-coverage accurately, and never substitute a simulated runtime when promising
-real-executable coverage.
+**How to apply:** Keep the declared Node 26 contract consistent across local
+development, CI and hosted builds. Add more runtime targets only when an
+explicit support contract or concrete deployment need requires them.

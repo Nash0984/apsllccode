@@ -157,7 +157,9 @@ test('LLC contact keeps entries and avoids a duplicate send when delivery is unc
     await page.addInitScript(() => {
       const nativeSetTimeout = window.setTimeout.bind(window);
       window.setTimeout = (callback, delay, ...args) =>
-        nativeSetTimeout(callback, delay === 20_000 ? 5 : delay, ...args);
+        // Leave enough time for the browser to dispatch the request before the
+        // client aborts it, even on a busy CI runner.
+        nativeSetTimeout(callback, delay === 20_000 ? 250 : delay, ...args);
     });
     let submissions = 0;
     await page.route('**/api/contact', async (route) => {
@@ -166,7 +168,7 @@ test('LLC contact keeps entries and avoids a duplicate send when delivery is unc
         return;
       }
       submissions += 1;
-      await new Promise((resolve) => setTimeout(resolve, 50));
+       await new Promise((resolve) => setTimeout(resolve, 1_000));
       try {
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) });
       } catch {

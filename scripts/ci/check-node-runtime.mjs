@@ -9,16 +9,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 const declaredMajor = Number(fs.readFileSync(path.join(root, ".nvmrc"), "utf8").trim());
-const runtimeCase = process.argv[2];
-const expectedMajor = {
-  supported: declaredMajor,
-  older: declaredMajor - 2,
-  newer: declaredMajor + 1,
-}[runtimeCase];
-assert.ok(expectedMajor, "Pass supported, older, or newer.");
-assert.equal(Number(process.versions.node.split(".")[0]), expectedMajor,
-  `The ${runtimeCase} job must use a real Node ${expectedMajor} executable.`);
-const supported = runtimeCase === "supported";
+assert.equal(Number(process.versions.node.split(".")[0]), declaredMajor,
+  `The Semaphore preflight must use the supported Node ${declaredMajor} executable.`);
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "aps-runtime-ci-"));
 try {
   fs.mkdirSync(path.join(fixture, "scripts"));
@@ -60,14 +52,9 @@ try {
     });
     const context = `${label} on Node ${process.versions.node}\n${result.stdout}\n${result.stderr}`;
     assert.ifError(result.error);
-    assert.equal(result.status, supported ? 0 : 1, context);
-    assert.equal(fs.existsSync(marker), supported, `Sentinel reachability: ${context}`);
-    if (!supported) {
-      assert.ok(result.stderr.includes(`Unsupported Node.js runtime "${process.versions.node}"`), context);
-      assert.ok(result.stderr.includes(`requires Node ${declaredMajor} (${manifest.engines.node})`), context);
-      assert.ok(result.stderr.includes(`nvm use ${declaredMajor}`), context);
-    }
-    console.log(`PASS: ${label} ${supported ? "ran" : "blocked"} the sentinel on Node ${process.versions.node}`);
+    assert.equal(result.status, 0, context);
+    assert.equal(fs.existsSync(marker), true, `Supported runtime should reach sentinel: ${context}`);
+    console.log(`PASS: ${label} reached the sentinel on supported Node ${process.versions.node}`);
   }
 } finally {
   fs.rmSync(fixture, { recursive: true, force: true });
