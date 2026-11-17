@@ -34,6 +34,13 @@ minimumReleaseAge: 1440
 # separately, once; never recurse into the root orchestration command.
 includeWorkspaceRoot: false
 
+# This high-severity advisory currently has no published fix. Affected
+# picomatch instances are dev tooling only; remove this exception once upstream
+# publishes a patched release.
+auditConfig:
+  ignoreGhsas:
+    - GHSA-fc5q-39xc-vjpf
+
 packages:
   - artifacts/*
   - lib/*

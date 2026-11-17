@@ -490,7 +490,7 @@ function makeQualityCommandFixture(t) {
       `${name} must reach every selected script exactly once, without excluded or suffixed checks`);
   };
   return {
-    fixture, rootManifest, newManifest, binDir, recordCommand,
+    fixture, rootManifest, newManifest, binDir, expected, recordCommand,
     runRootCommand, readChecks, assertRootCoverage,
   };
 }
@@ -558,6 +558,92 @@ for (const name of ["lint", "typecheck"]) {
       { message: new RegExp(`Root ${name} must report the package failure`, "u") });
   });
 }
+
+test("root lint stops before security lint when the portfolio typecheck fallback fails", (t) => {
+  const {
+    fixture, rootManifest, expected, recordCommand, runRootCommand, readChecks,
+  } = makeQualityCommandFixture(t);
+  const fallbackManifestPath = path.join(fixture, "artifacts/personal-portfolio/package.json");
+  const fallbackManifest = JSON.parse(fs.readFileSync(fallbackManifestPath, "utf8"));
+  const failureId = "deliberate-portfolio-typecheck-failure";
+  const failureMessage = "Intentional fixture portfolio typecheck failure";
+  fallbackManifest.scripts.typecheck = [
+    "node ../../scripts/check-node-runtime.mjs --preflight",
+    recordCommand(failureId),
+    `node -e 'console.error(${JSON.stringify(failureMessage)}); process.exit(31)'`,
+  ].join(" && ");
+  fs.writeFileSync(fallbackManifestPath, JSON.stringify(fallbackManifest));
+
+  const assertFailureStopsSecurity = () => {
+    const result = runRootCommand("lint");
+    const output = `${result.stdout}\n${result.stderr}`;
+    const ran = readChecks();
+    assert.equal(ran.filter((id) => id === failureId).length, 1, output);
+    assert.match(output, new RegExp(failureMessage, "u"));
+    assert.ok(Number.isInteger(result.status) && result.status > 0,
+      `Root lint must report the portfolio typecheck failure:\n${output}`);
+    assert.ok(!ran.includes("root:lint:security"),
+      "Failed portfolio typecheck must prevent the later security lint");
+    assert.deepEqual(ran.toSorted(), expected.lint
+      .filter((id) => id !== "root:lint:security")
+      .map((id) => id === "artifacts/personal-portfolio/package.json:typecheck" ? failureId : id)
+      .toSorted(),
+      "All earlier package lint checks must complete, then stop at the failing fallback");
+  };
+  assertFailureStopsSecurity();
+
+  // Mutation control: swallowing the fallback failure must be caught by the
+  // same assertion, even though the security lint then runs successfully.
+  fs.writeFileSync(path.join(fixture, "package.json"), JSON.stringify({
+    ...rootManifest,
+    scripts: { ...rootManifest.scripts, lint: `${rootManifest.scripts.lint} || true` },
+  }));
+  assert.throws(assertFailureStopsSecurity,
+    { message: /Root lint must report the portfolio typecheck failure/u });
+});
+
+test("root lint reports a failing security tool and stops subsequent checks", (t) => {
+  const {
+    fixture, rootManifest, binDir, expected, recordCommand, runRootCommand, readChecks,
+  } = makeQualityCommandFixture(t);
+  const failureId = "deliberate-root-security-lint-failure";
+  const failureMessage = "Intentional fixture root security lint failure";
+  fs.writeFileSync(path.join(binDir, "eslint"), [
+    "#!/bin/sh",
+    recordCommand(failureId),
+    `echo ${JSON.stringify(failureMessage)} >&2`,
+    "exit 37",
+    "",
+  ].join("\n"), { mode: 0o755 });
+
+  // The actual root lint command ends at security lint. Append a harmless
+  // sentinel in the fixture to prove a failing final stage cannot continue.
+  const laterStageId = "unexpected:after-root-security-lint";
+  fs.writeFileSync(path.join(fixture, "package.json"), JSON.stringify({
+    ...rootManifest,
+    scripts: {
+      ...rootManifest.scripts,
+      lint: `${rootManifest.scripts.lint} && ${recordCommand(laterStageId)}`,
+    },
+  }));
+
+  const result = runRootCommand("lint");
+  const output = `${result.stdout}\n${result.stderr}`;
+  const ran = readChecks();
+  assert.equal(ran.filter((id) => id === failureId).length, 1, output);
+  assert.match(output, new RegExp(failureMessage, "u"));
+  assert.ok(Number.isInteger(result.status) && result.status > 0,
+    `Root lint must report the security lint failure:\n${output}`);
+  assert.ok(ran.includes("artifacts/personal-portfolio/package.json:typecheck"),
+    "The portfolio typecheck fallback must finish before security lint");
+  assert.ok(!ran.includes(laterStageId),
+    "The command after a failed final security lint must not run");
+  assert.deepEqual(ran.toSorted(), expected.lint
+    .map((id) => id === "root:lint:security" ? failureId : id)
+    .toSorted(),
+    "Security lint must be the only failure-stage marker and no later stage may run",
+  );
+});
 
 test("a failed library-reference build stops root typecheck before any leaf checks", (t) => {
   const {
