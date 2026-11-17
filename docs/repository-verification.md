@@ -589,3 +589,30 @@ review, tests and external-service verification have distinct scopes.
 | Production database | Not applicable: no application database is used or migrated |
 | Revertibility | Additive documentation/preview configuration change; original evidence and saved history preserved |
 | Deployment/remote enforcement | No-go: remote CI account blocker, runtime mismatch and unverified live service controls remain |
+
+## Semaphore PR failure-status verification — November 17, 2026
+
+A controlled test used the `ci/semaphore-status-verification` branch and
+[PR 50](https://github.com/Nash0984/apsllccode/pull/50). The `ci/*` branch
+filter and `[CF-Pages-Skip]` commit prefix kept this test out of production
+deployments. A temporary command at the start of the real **Typecheck, tests
+and builds** block printed `Controlled status-verification failure` and exited
+with code 42. That command was removed in the next commit; the production
+pipeline definition has no test-only failure step.
+
+The [failing PR commit](https://github.com/Nash0984/apsllccode/commit/9595386b1c4e23e02fc07bcef26fb25e9e615cc4)
+received the GitHub commit status
+`ci/semaphoreci/pr: Typecheck, tests and builds` with state `failure`.
+Its target is the exact [Semaphore PR workflow and pipeline](https://jawn.semaphoreci.com/workflows/3c2a4173-b7ba-4d8a-83a5-8159f199736a?pipeline_id=e81f69b5-492e-46f5-82ab-174cb5180201).
+Semaphore reports that block as failed from a real job; the independent
+dependency/license and security blocks passed. The status is a Semaphore
+commit status, not a GitHub Actions check.
+
+The follow-up removed the intentional failure. On
+[the follow-up PR commit](https://github.com/Nash0984/apsllccode/commit/169b2c5ac86a02ecc968fb502254176e959988e2),
+GitHub showed all three `ci/semaphoreci/pr` contexts as `success`, linked to
+the [passing Semaphore PR workflow and pipeline](https://jawn.semaphoreci.com/workflows/ccdc742b-28dc-4682-8484-64c85ae7e2c7?pipeline_id=679680e9-d176-48df-9bb2-b858b07fb71b).
+The original failed status remains attached to its original commit, while the
+PR head and its current status rollup are green after the follow-up. The
+[PR status page](https://github.com/Nash0984/apsllccode/pull/50) shows the
+current result and provides the Semaphore run links.
