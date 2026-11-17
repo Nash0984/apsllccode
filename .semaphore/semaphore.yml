@@ -17,6 +17,16 @@ global_job_config:
     commands:
       - checkout
 blocks:
+  - name: Real Node runtime preflight
+    dependencies: []
+    task:
+      jobs:
+        - name: Runtime acceptance and rejection
+          matrix:
+            - env_var: NODE_RUNTIME_CASE
+              values: ["supported", "older", "newer"]
+          commands:
+            - source scripts/ci/setup-node.sh "$NODE_RUNTIME_CASE" && node scripts/ci/check-node-runtime.mjs "$NODE_RUNTIME_CASE"
   - name: Typecheck, tests and builds
     dependencies: []
     task:

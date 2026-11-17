@@ -24,3 +24,15 @@ Local runtime guards must work for both root and filtered package commands witho
 **Why:** pnpm does not run arbitrary `pre*` hooks by default, and managed preview workflows invoke package scripts directly. A root-only or hook-only check can leave those commands unprotected.
 
 **How to apply:** Keep runtime enforcement explicit when changing command entry points; use the declared engine range rather than silently allowing a different runtime.
+
+For real-executable rejection tests, an absent official `latest-vMAJOR.x`
+download alias does not establish that the next major is unavailable.
+Check the official release index for prereleases as well.
+
+**Why:** The next major had published executable prereleases in the release
+index while its latest-major alias returned 404. A rejection test can use a
+prerelease without approving that version for application development.
+
+**How to apply:** Prefer a stable release when available, label prerelease
+coverage accurately, and never substitute a simulated runtime when promising
+real-executable coverage.
