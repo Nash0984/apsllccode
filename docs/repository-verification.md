@@ -57,18 +57,71 @@ new portfolio test helper, so these changes do not trigger a site deployment.
 No Cloudflare setting or queued deployment was changed. The portfolio and LLC
 production projects remain configured as before.
 
-## CI evidence
+## Semaphore branch-check verification — November 17, 2026
 
-The Semaphore connection returned the organization but then reported that
-read tools are disabled for it, so per-branch Semaphore history could not be
-verified. GitHub reports no status checks for draft PR 42. Neither result is
-being treated as a passing check; no branch was merged on that basis. The
-current workspace was verified locally with Node 26. Two default-concurrency
-full-suite attempts hit a 30-second page-load timeout in the LLC browser test;
-the isolated test passed, and serializing the portfolio test files made all
-62 tests pass. The subsequent full `pnpm run ci` passed typecheck, lint, tests,
-site builds and the API-server build. The separate dependency audit reported
-no known vulnerabilities. No new dependency was added.
+### Access route
+
+The Semaphore MCP tools still return “Semaphore MCP read tools are disabled
+for this organization.” This limitation applies to that MCP route; it does not
+prevent access through the separately connected Semaphore API integration.
+That API returned HTTP 200 for organization project listing and workflow and
+pipeline reads. It confirmed the private `apsllccode` project
+(`ceb0089b-6c3a-445a-802c-0c24af7a3333`), its GitHub App repository connection,
+and branch, pull-request and forked-pull-request triggers. No Replit package,
+application dependency, or GitHub Actions workflow was added or used as CI
+evidence.
+
+### Verified branch run and commit status
+
+The successful `ci/portable-browser-test` branch run finished on November 14
+with Semaphore pipeline result `passed` for commit
+`6b312c1e97e36d40436f63648276291a55f44a3a`. The [Semaphore workflow and
+pipeline](https://jawn.semaphoreci.com/workflows/734891ef-ddba-4fb9-a964-7e2288536c77?pipeline_id=6e00e67b-c870-4037-be19-eedaa09c1230)
+reports that exact branch and commit. GitHub's commit-status endpoint for the
+[same commit](https://github.com/Nash0984/apsllccode/commit/6b312c1e97e36d40436f63648276291a55f44a3a)
+returns three successful `ci/semaphoreci/push` statuses and three successful
+`ci/semaphoreci/pr` statuses; their target URLs point to the Semaphore workflow
+and pipeline. Semaphore results appear as GitHub **commit statuses**, so the
+`check-runs` endpoint alone is not a complete way to look for them.
+
+### PR 42 state
+
+At this verification, PR 42 is open, not draft, at head commit
+`0783bf63799560dab185b01a33e7a244dd2a9dee`. Before a manual trigger, no
+Semaphore workflow was listed for its branch. An
+[API-triggered run for `refs/pull/42`](https://jawn.semaphoreci.com/workflows/ff8569c7-20ff-496b-8286-fda39cf8c02e?pipeline_id=dfd46bb7-9652-42fb-8e1d-0c33eb779bd0)
+on that exact commit ended `failed` with result reason `stuck`, before any
+blocks or jobs were created. It did not post a Semaphore status to the commit.
+This is a provider startup failure, not a test failure or a passing check; PR 42
+still has no verified Semaphore result. GitHub's commit-status endpoint
+continued to return no statuses for its head after the run.
+
+### Repeatable verification route
+
+1. Use the connected Semaphore API route, not the disabled MCP read route, to
+   list `/api/v1alpha/projects?page=1` and find `apsllccode`.
+2. List workflows at
+   `/api/v1alpha/plumber-workflows?project_id=<project-id>` (optionally filter
+   by `branch_name`). Read the workflow's `commit_sha` and `initial_ppl_id`,
+   then fetch `/api/v1alpha/pipelines/<initial_ppl_id>`. Confirm the branch,
+   exact commit, `state: done`, and `result: passed` before calling it a pass.
+3. Open that exact GitHub commit's status page or read
+   `/repos/Nash0984/apsllccode/commits/<sha>/status`. Confirm the
+   `ci/semaphoreci/*` context is successful and its `target_url` opens the
+   same Semaphore workflow. Do not use GitHub Actions check-runs as a substitute
+   for this status lookup.
+4. If the MCP route reports its organization-level read restriction, switch to
+   the separate connected Semaphore API route. If a run remains stuck before
+   jobs start, report that as an execution-start failure and do not treat it as
+   a code-check result.
+
+The November 16 local workspace verification used Node 26. Two
+default-concurrency full-suite attempts hit a 30-second page-load timeout in
+the LLC browser test; the isolated test passed, and serializing the portfolio
+test files made all 62 tests pass. The subsequent full `pnpm run ci` passed
+typecheck, lint, tests, site builds and the API-server build. The separate
+dependency audit reported no known vulnerabilities. No new dependency was
+added.
 
 ## Historical preparation snapshot — November 14, 2026
 
