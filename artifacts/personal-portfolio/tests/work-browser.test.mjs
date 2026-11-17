@@ -219,6 +219,16 @@ test('portfolio pages reflow and the concise homepage still leads to the full Wo
           scrollWidth: document.documentElement.scrollWidth,
           scrollX: window.scrollX,
           fonts: document.fonts.status,
+          body: (() => {
+            const rect = document.body.getBoundingClientRect();
+            const style = getComputedStyle(document.body);
+            return {
+              rect: { left: rect.left, right: rect.right, width: rect.width },
+              clientWidth: document.body.clientWidth,
+              scrollWidth: document.body.scrollWidth,
+              style: { width: style.width, minWidth: style.minWidth, maxWidth: style.maxWidth, margin: style.margin, padding: style.padding, display: style.display, transform: style.transform, overflowX: style.overflowX },
+            };
+          })(),
           overflowing: [...document.querySelectorAll('body *')].flatMap((element) => {
             const rect = element.getBoundingClientRect();
             const style = getComputedStyle(element);
@@ -229,6 +239,16 @@ test('portfolio pages reflow and the concise homepage still leads to the full Wo
               rect: { left: Math.round(rect.left * 10) / 10, right: Math.round(rect.right * 10) / 10, width: Math.round(rect.width * 10) / 10 },
               content: { clientWidth: element.clientWidth, scrollWidth: element.scrollWidth },
               style: { display: style.display, position: style.position, boxSizing: style.boxSizing, width: style.width, minWidth: style.minWidth, maxWidth: style.maxWidth, overflowX: style.overflowX, whiteSpace: style.whiteSpace },
+              children: contentOverflow ? [...element.children].map((child) => {
+                const childRect = child.getBoundingClientRect();
+                const childStyle = getComputedStyle(child);
+                return {
+                  selector: `${child.tagName.toLowerCase()}${child.id ? `#${child.id}` : ''}${[...child.classList].map((name) => `.${name}`).join('')}`,
+                  rect: { left: Math.round(childRect.left * 10) / 10, right: Math.round(childRect.right * 10) / 10, width: Math.round(childRect.width * 10) / 10 },
+                  content: { clientWidth: child.clientWidth, scrollWidth: child.scrollWidth },
+                  style: { display: childStyle.display, boxSizing: childStyle.boxSizing, width: childStyle.width, minWidth: childStyle.minWidth, maxWidth: childStyle.maxWidth, flex: childStyle.flex, whiteSpace: childStyle.whiteSpace, overflowWrap: childStyle.overflowWrap },
+                };
+              }) : undefined,
             }];
           }).sort((a, b) => b.rect.right - a.rect.right).slice(0, 15),
         }));
