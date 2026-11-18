@@ -2,7 +2,7 @@ import type { Env } from "./env.ts";
 
 export type Verification = { ok: true; tokenHash: string } | { ok: false; status: 400 | 503; message: string };
 export type ContactVerifier = (env: Env, token: unknown) => Promise<Verification>;
-const FALLBACK = "Please email graham@appliedpolicysystems.com directly.";
+export const FALLBACK = "Please email contact@appliedpolicysystems.com directly.";
 const encoder = new TextEncoder();
 const unavailable = (): Verification => ({
   ok: false, status: 503, message: `Bot verification is unavailable. ${FALLBACK}`,

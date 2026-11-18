@@ -4,7 +4,7 @@ import { html, json, parseBody } from "@aps/shared/http";
 import type { PagesContext } from "../../server/env.ts";
 import { CONTACT_LIMITS } from "../../server/contactLimits.ts";
 import { contactThrottled, createContactBudget } from "../../server/contactAbuse.ts";
-import { claimContactToken, verifyContact, type ContactVerifier } from "../../server/contactVerification.ts";
+import { claimContactToken, FALLBACK, verifyContact, type ContactVerifier } from "../../server/contactVerification.ts";
 
 const RequestSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(CONTACT_LIMITS.name),
@@ -37,10 +37,10 @@ export function createContactHandler(now: () => number = Date.now, verify: Conta
     // The mailer's shared Durable Object is the atomic replay barrier across Pages isolates.
     const challengeClaim = await claimContactToken(env.MAILER, verification.tokenHash);
     if (challengeClaim === "duplicate") {
-      return json({ success: false, message: "Please complete a fresh bot verification and try again. Please email graham@appliedpolicysystems.com directly." }, 400);
+      return json({ success: false, message: `Please complete a fresh bot verification and try again. ${FALLBACK}` }, 400);
     }
     if (challengeClaim !== "claimed") {
-      return json({ success: false, message: "Bot verification is unavailable. Please email graham@appliedpolicysystems.com directly." }, 503);
+      return json({ success: false, message: `Bot verification is unavailable. ${FALLBACK}` }, 503);
     }
 
     const result = await sendSiteEmail(env, {
@@ -62,7 +62,7 @@ export function createContactHandler(now: () => number = Date.now, verify: Conta
     if ("error" in result) {
       if (result.status === 429) return contactThrottled();
       return json(
-        { success: false, message: "Your message could not be sent. Please email graham@appliedpolicysystems.com directly." },
+        { success: false, message: `Your message could not be sent. ${FALLBACK}` },
         result.status,
       );
     }
@@ -81,7 +81,7 @@ export function onRequestGet({ env }: PagesContext): Response {
   const configured = Boolean(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_HOSTNAMES?.trim());
   const response = json(configured ? { mode: "turnstile", siteKey: env.TURNSTILE_SITE_KEY } : {
     mode: "unavailable",
-    message: "Bot verification is unavailable. Please email graham@appliedpolicysystems.com directly.",
+    message: `Bot verification is unavailable. ${FALLBACK}`,
   }, configured ? 200 : 503);
   response.headers.set("cache-control", "no-store");
   return response;

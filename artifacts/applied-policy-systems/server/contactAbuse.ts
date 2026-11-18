@@ -32,7 +32,7 @@ export function createContactBudget(now: () => number = Date.now) {
 export function contactThrottled(retryAfter = CONTACT_WINDOW_SECONDS): Response {
   return Response.json({
     success: false,
-    message: "Too many messages. Please wait a minute before trying again, or email graham@appliedpolicysystems.com directly.",
+    message: "Too many messages. Please wait a minute before trying again, or email contact@appliedpolicysystems.com directly.",
   }, {
     status: 429,
     headers: { "Retry-After": String(retryAfter), "cache-control": "no-store" },

@@ -97,7 +97,7 @@ test("propagates mail Worker throttling and outages without exposing its respons
     if (status === 429) assert.equal(response.headers.get("retry-after"), "60");
     const body = await response.json();
     assert.equal(body.success, false);
-    assert.match(body.message, /email graham@/);
+    assert.match(body.message, /email contact@appliedpolicysystems\.com/);
     assert.ok(!body.message.includes("private upstream data"));
   }
 });

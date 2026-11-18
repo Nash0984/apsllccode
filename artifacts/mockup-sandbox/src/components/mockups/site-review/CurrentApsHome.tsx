@@ -185,7 +185,7 @@ export function CurrentApsHome() {
           <div className="mobile-lg:grid-col-8"><nav className="usa-footer__nav" aria-label="Footer navigation"><ul className="grid-row grid-gap">
             {footerLinks.map(([label, href]) => <li key={href} className="mobile-lg:grid-col-auto usa-footer__primary-content"><a className="usa-footer__primary-link" href={href}>{label}</a></li>)}
           </ul></nav></div>
-          <div className="mobile-lg:grid-col-4"><address className="usa-footer__address"><div className="usa-footer__contact-info"><a href="mailto:graham@appliedpolicysystems.com">graham@appliedpolicysystems.com</a></div></address></div>
+          <div className="mobile-lg:grid-col-4"><address className="usa-footer__address"><div className="usa-footer__contact-info"><a href="mailto:contact@appliedpolicysystems.com">contact@appliedpolicysystems.com</a></div></address></div>
         </div></div></div>
         <div className="usa-footer__secondary-section"><div className="grid-container"><p className="margin-0">© {new Date().getFullYear()} Applied Policy Systems LLC · Philadelphia, Pennsylvania</p></div></div>
       </footer>

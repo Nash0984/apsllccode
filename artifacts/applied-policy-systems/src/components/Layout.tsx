@@ -11,7 +11,7 @@ export const NAV_ITEMS = [
   { to: '/contact', label: 'Contact' },
 ];
 
-export const CONTACT_EMAIL = 'graham@appliedpolicysystems.com';
+export const CONTACT_EMAIL = 'contact@appliedpolicysystems.com';
 
 const FOOTER_ITEMS = [...NAV_ITEMS, { to: '/privacy', label: 'Privacy' }, { to: '/terms', label: 'Terms' }];
 

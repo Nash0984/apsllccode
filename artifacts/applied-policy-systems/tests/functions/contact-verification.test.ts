@@ -108,7 +108,7 @@ test("invalid, expired, replayed and wrong-context tokens never reach MAILER", a
       } } },
     }) });
     assert.equal(response.status, 400);
-    assert.match((await response.json()).message, /email graham@/);
+    assert.match((await response.json()).message, /email contact@appliedpolicysystems\.com/);
     assert.equal(sends, 0);
   }
 });
@@ -136,7 +136,7 @@ test("provider failures, invalid config and malformed responses return safe 503 
       } } },
     });
     assert.equal(response.status, 503);
-    assert.match((await response.json()).message, /unavailable.*email graham@/);
+    assert.match((await response.json()).message, /unavailable.*email contact@appliedpolicysystems\.com/);
     assert.equal(calls, 1);
     assert.equal(sends, 0);
   }
