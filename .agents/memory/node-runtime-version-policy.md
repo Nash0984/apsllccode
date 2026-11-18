@@ -24,17 +24,3 @@ Local runtime guards must work for both root and filtered package commands witho
 **Why:** pnpm does not run arbitrary `pre*` hooks by default, and managed preview workflows invoke package scripts directly. A root-only or hook-only check can leave those commands unprotected.
 
 **How to apply:** Keep runtime enforcement explicit when changing command entry points; use the declared engine range rather than silently allowing a different runtime.
-
-Routine CI should test the Node majors the product actually claims to support.
-For this single-runtime project, run full checks on Node 26 and test unsupported
-runtime rejection with focused guard tests; do not add a recurring real-binary
-matrix for other majors without a concrete support requirement.
-
-**Why:** The owner clarified that this is greenfield work and expects the best
-technical standards, not compatibility coverage for its own sake. Node 24 and
-27 are not supported application targets here; repeatedly downloading them
-adds maintenance and CI cost without testing the full application on them.
-
-**How to apply:** Keep the declared Node 26 contract consistent across local
-development, CI and hosted builds. Add more runtime targets only when an
-explicit support contract or concrete deployment need requires them.

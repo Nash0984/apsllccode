@@ -11,13 +11,12 @@
 - [Shared website claim register](shared-website-claims.md) — reuse factual claims across portfolio and APS, separately from the software register.
 - [Demo fidelity](aps-demo-fidelity.md) — build useful public demos from verified end-to-end system behavior, not artificially narrow widgets; preserve each system's scope and readiness limits.
 - [Task proposal handling](task-proposals.md) — unreviewed proposals are not accepted work; do not preserve or reconcile superseded drafts because the user will remove them.
-- [Engineering review lessons](engineering-review-lessons.md) — prove lint rules reject unsafe code; verify exports through actual downloads and payloads, not success messages.
+- [Engineering review lessons](engineering-review-lessons.md) — accepted lint peer dependencies do not prove rule compatibility; verify rejection of deliberately unsafe code.
 - [Owner-reviewed licenses](license-review-policy.md) — honor explicit owner review for exact package versions; do not extend approvals to new versions or packages.
 - [Merge and release readiness](merge-release-readiness.md) — apply the shipping review before commits, merges, pull requests or publication; report a clear go/no-go.
 - [Platform portability](platform-portability.md) — do not introduce Replit-specific application, test or CI dependencies; use portable interfaces.
 - [Persistence testing](contact-budget-testing.md) — simulator adapters can silently discard persistence settings; prove remaining allowance survives full runtime disposal.
 - [Node runtime version policy](node-runtime-version-policy.md) — target the current suitable LTS and verify the actual editor shell; failed catalog routes do not prove platform-wide limits.
-- [Node worker launch context](node-worker-launch-context.md) — expanded startup flags can break solver workers; qualify clean-launch test results separately from ordinary startup.
 - [Contact alert scope](contact-alert-privacy.md) — owner does not want a separate webhook-based contact alert destination; do not add one unless requested.
 - [Contact verification limits](contact-verification-boundaries.md) — managed challenges reduce abuse; provider token reuse detection is not a globally atomic replay barrier.
 - [Print pagination validation](print-pagination-validation.md) — verify actual A4 and Letter PDF pages; screen geometry and keep-together CSS alone do not prove pagination.
@@ -27,4 +26,3 @@
 - [Canvas reference labels](canvas-reference-labels.md) — managed artifact titles reset; use persistent adjacent labels and preserve theme references for reusable deprecated designs.
 - [Portfolio domain](portfolio-domain.md) — grahamoneill.com is owner-registered; verify hosting and DNS before treating it as live.
 - [Solo ownership](solo-ownership.md) — the user owns and operates this workspace alone; assess unclear files by evidence, not assumptions about other contributors.
-- [Fragment navigation timing](fragment-navigation-timing.md) — reduced motion does not prevent font-swap layout shifts; test delayed fonts and never override subsequent visitor scrolling.

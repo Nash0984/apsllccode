@@ -1,84 +1,5 @@
 # Repository verification
 
-## Latest branch and evidence status — November 17, 2026
-
-**Bottom line:** the latest task work is safely pushed to
-`review/sync-after-task-merges`, but it is not yet in `main`. Several older
-branch changes are already represented in current files and must not be merged
-as whole branches. No remote branch was deleted or force-pushed during this
-refresh.
-
-### Current Git state
-
-- `origin/main` is `3e3509d`, which merged PR 52. The local `main` branch was
-  fast-forwarded to that exact commit after confirming it had no unpublished
-  commits.
-- The branch-state snapshot was taken at `522fc0e`: the review branch had
-  eleven commits not in `main`, while `main` had the PR 52 merge commit not on
-  the review branch. This report was subsequently pushed as the
-  documentation-only commit `ff488cf`; no application code changed.
-- Task 108's `6b33270` and Task 119's `522fc0e` are on the pushed review branch,
-  not on `main`. A new review is needed to bring that post-PR-52 work into main.
-- A fresh fetch found five old remote references already deleted upstream:
-  `fix/test-chat-missing-api-key-16226093371960455631`,
-  `jules-10210180320825238870-30d9d1b2`,
-  `jules-14090200744271550525-3a3386e6`,
-  `jules-16483231916620770712-94679f06`, and
-  `jules-6505043592417936693-8c69cf83`. Fetch only pruned their stale local
-  tracking labels; it did not delete remote branches.
-- Local `replit-agent` and remote `gitsafe-backup/main` have identical file
-  contents. `subrepl-9w361uv1` points to history already contained in main.
-  These references were left untouched.
-
-In the November 17 17:48 run, typecheck, lint, tests, and site/API builds
-passed. The dependency audit failed on two high-severity findings for
-`picomatch`, through the `typescript-eslint`/`tinyglobby` and
-`fast-glob`/`micromatch` development-tool chains. The
-[GitHub advisory](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) affects
-versions through 4.0.7 and lists no patched release; the current npm version
-query also returns 4.0.7. A production-only dependency query found no
-`picomatch` path, so this is presently a development-tooling audit failure,
-not evidence that the published sites bundle the vulnerable package. No
-dependency change was made.
-
-The three app workflow starts reported occupied ports; direct probes received
-responses from existing listeners. No process was stopped and those start
-errors were not treated as code-test failures.
-
-### What the portable-browser branch actually preserves
-
-`origin/ci/portable-browser-test` contains a 976-file evidence corpus
-(`765e8b4`), about 102 MiB of file content and 692,406 added lines. Its eight
-sections include product maps, cross-project comparisons, technical
-assessments, source/coverage records, plans and decisions, preserved review
-material, methods, and original-path captures. It is not a new runnable
-application. Most of the files are private research snapshots rather than new
-website code.
-
-The evidence was compared with current `origin/main` by content, not by
-filenames:
-
-- All 20 technical assessments and all 33 source/coverage records match current
-  tracked files. The 74-file copy of the preserved software-review folder also
-  matches current tracked files.
-- Of the 86 other records in sections 01–05 and 07, 81 match current files; one
-  portfolio design-record copy is older than the current version, and four
-  generated outputs or scripts are not tracked at the corresponding paths.
-- Of 488 original-path captures, 165 match current tracked files, 15 differ,
-  and 308 have no current-main file at the same path. This comparison does not
-  establish whether those 308 exist in another store or source repository.
-- The local ignored `docs/software-evidence-corpus` directory is not a full
-  copy: none of the 976 branch files matched it by Git content hash.
-
-The current `.gitignore` says private research payloads have App Storage copies
-and excludes raw records from Git. The tracked handoff says the historical ZIP
-was not included after merge and identifies several ignored generated payloads
-as unavailable in the merged workspace. I have not independently verified the
-App Storage objects. Therefore the full branch must not be merged wholesale,
-and the remote branch must not be deleted until any unique required material
-has a verified durable copy. The owner wants the content reconciled, not an
-opaque branch retained as the final deliverable.
-
 ## Branch reconciliation and synchronization — November 17, 2026
 
 **Bottom line:** the earlier path-only review was not reliable. Git history
@@ -146,9 +67,9 @@ current list of remote refs.
 | `security-fix-info-disclosure-api-5091002194190268189` | Current AI handlers return fixed error messages and log request IDs rather than provider details. The old root endpoints are not used. |
 
 Two exact-duplicate remote references were removed after confirming their commits
-were already represented in `main` and neither had a pull request. The
-references listed above describe the initial review, not the latest refreshed
-branch list; the latest state is recorded first in this document.
+were already represented in `main` and neither had a pull request. Subsequent
+task merges and cleanup changed the remote branch count; the current 13 branch
+references are listed above.
 
 Local-only references were checked separately:
 
@@ -730,89 +651,3 @@ The original failed status remains attached to its original commit, while the
 PR head and its current status rollup are green after the follow-up. The
 [PR status page](https://github.com/Nash0984/apsllccode/pull/50) shows the
 current result and provides the Semaphore run links.
-
-## Same-commit Semaphore PR retry verification — November 17, 2026
-
-A second CI-only test used [PR 51](https://github.com/Nash0984/apsllccode/pull/51),
-whose head stayed at commit
-[`29ad572ad6d00fa06b4f023806faa4afa2fca7bd`](https://github.com/Nash0984/apsllccode/commit/29ad572ad6d00fa06b4f023806faa4afa2fca7bd)
-for both runs. The temporary PR changed only `.semaphore/semaphore.yml`; an
-explicit `SEMAPHORE_STATUS_RETRY_TEST_FAIL=1` parameter made its real
-**Typecheck, tests and builds** block exit with code 42. The dependency/license
-and security blocks passed. GitHub's combined status endpoint for the head SHA
-reported `ci/semaphoreci/pr: Typecheck, tests and builds` as `failure`, and the
-PR's `statusCheckRollup` was `FAILURE`. The
-[failing workflow](https://jawn.semaphoreci.com/workflows/9da551e4-9c21-4e57-8a3d-200383aa6783?pipeline_id=945992b1-7651-45a7-8cb4-d5a1c34b587e)
-contains the failed quality job.
-
-A second workflow run omitted the failure parameter and used the exact same
-PR head SHA. All three PR blocks passed. The
-[passing workflow](https://jawn.semaphoreci.com/workflows/abb2c029-c09f-4b33-8dd9-9fecb40983a7?pipeline_id=3a331526-fb72-43c0-8d41-7bfc8a02af0d)
-posted `success` to the same GitHub status context; the combined status
-endpoint returned `success`, and the PR rollup changed to `SUCCESS`. The
-commit's individual status history still contains the earlier `failure`
-record, but the combined status and PR rollup use the latest result for that
-context. This confirms a same-commit retry clears the failed PR status without
-erasing its history.
-
-Semaphore's PR pipeline metadata reported synthetic merge commit
-`4920d708824dbdfb30ae8c58ab55e4c372bdf32b`; GitHub attached the PR statuses to
-the unchanged head SHA above. The temporary test PR was closed without merging
-and its branch deleted. No change was pushed to `main`, and the controlled
-failure parameter is not present in the main pipeline configuration.
-
-### Native failed-block partial retry — November 17, 2026
-
-At the owner's request, a separate [CI-only PR 53](https://github.com/Nash0984/apsllccode/pull/53)
-verified a native partial rebuild, rather than another full workflow run.
-Its head stayed at `a9f3b556109175c723ca9edc64d22894f8d62261`; both pipelines
-reported the same synthetic PR merge SHA,
-`36187ed9683e6c29f436e4d4c08a773e37d16b3f`.
-
-The temporary YAML inserted a parameter-gated exit 42 before the existing
-quality command. It failed only when `STATUS_PARTIAL_RETRY_TEST=1` and
-`SEMAPHORE_PIPELINE_RERUN` was not `true`, so the native retry could retain the
-parameter and still execute the real quality checks. Semaphore documents the
-[pipeline-rerun variable](https://docs.semaphoreci.com/reference/env-vars#pipeline-rerun).
-Normal automatic push and PR workflows passed before the controlled run,
-avoiding overlapping updates to the tested PR statuses.
-
-The [controlled initial pipeline](https://jawn.semaphoreci.com/workflows/53a3fd90-0221-4c85-a77f-387ed054fcfd?pipeline_id=48266dab-f12a-43c9-bd1e-99b47d3c96f3)
-failed quality and passed the other two blocks. After all jobs finished, the
-native `POST /api/v1alpha/pipelines/48266dab-f12a-43c9-bd1e-99b47d3c96f3/partial_rebuild`
-operation, with an idempotency `request_token`, created the
-[partial retry pipeline](https://jawn.semaphoreci.com/workflows/53a3fd90-0221-4c85-a77f-387ed054fcfd?pipeline_id=c3cf7dff-41e9-4800-a642-3d2b765d8031).
-The new pipeline's `partial_rerun_of` identifies the initial failed pipeline;
-its workflow ID, commit SHA and test parameter were unchanged.
-
-Detailed pipeline reads confirmed that only quality received a new job:
-
-| Block | Initial job ID | Partial retry job ID | Result |
-| --- | --- | --- | --- |
-| Typecheck, tests and builds | `fdcef471-e15e-4959-bd84-d9b21f4639dd` | `8203e1f2-6c32-4610-b874-f13af005593d` | Failure → real quality-check pass |
-| Dependency audit and license inventory | `76fe1283-09f5-4cd8-835a-5b24f6c3cef0` | Same job ID | Successful result reused |
-| Vulnerabilities, secrets and configuration | `3a7af076-2bc4-47a4-96e0-95867dd52899` | Same job ID | Successful result reused |
-
-GitHub REST `/repos/Nash0984/apsllccode/commits/a9f3b556109175c723ca9edc64d22894f8d62261/status`
-and GraphQL `pullRequest(number: 53) { headRefOid statusCheckRollup { state } }`
-were checked before, during and after the partial rebuild:
-
-| Stage | Quality PR context | Other two PR contexts | Combined commit status / PR rollup |
-| --- | --- | --- | --- |
-| Controlled initial failure | `failure` | `success` | `failure` / `FAILURE` |
-| Partial retry running | `pending` | `success` | `pending` / `PENDING` |
-| Partial retry finished | `success` | `success` | `success` / `SUCCESS` |
-
-Semaphore republished all three PR contexts with target URLs pointing to the
-partial pipeline, including the two reused successes; this did **not** mean
-those jobs executed again. The three separate `ci/semaphoreci/push` contexts
-kept their earlier successful push workflow targets. GitHub's `/statuses`
-history retained the quality failure, pending retry and success records. The
-latest quality success was posted at `2026-11-17T06:30:54Z`.
-
-PR 53 was closed without merging and its remote branch deleted. This test
-pushed no change to `main`, whose remote SHA remained
-`eedd09dbceaf23ce9d7f21aea332f71673f4b9d5` before and after the test.
-Only the isolated `ci/*` branch's YAML was changed, using a
-`[CF-Pages-Skip]` commit. No application files, production configuration or
-deployment operation were changed. No failure hook remains in the deliverable.

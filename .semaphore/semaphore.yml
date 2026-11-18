@@ -17,13 +17,6 @@ global_job_config:
     commands:
       - checkout
 blocks:
-  - name: Supported Node runtime preflight
-    dependencies: []
-    task:
-      jobs:
-        - name: Node 26 preflight
-          commands:
-            - source scripts/ci/setup-node.sh && node scripts/ci/check-node-runtime.mjs
   - name: Typecheck, tests and builds
     dependencies: []
     task:

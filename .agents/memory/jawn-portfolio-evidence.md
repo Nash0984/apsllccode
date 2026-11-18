@@ -5,25 +5,7 @@ description: Candidate software examples and caveats from the Drive repository i
 
 The user confirmed they are the author of the JAWN projects discussed for the personal portfolio. The Drive “JAWN Repo Portfolio” snapshot dated 2026-11-01 labels `qc_platform` as the build target, `jawnarch` and `JAWNmono1` as read-only harvest sources, and `apsllccode` as the company website. Keep the company site out of the personal portfolio as the user instructed. The inventory is not proof of current repository state or product behavior.
 
-The user explicitly defines the IEE, Portal, and Mobile artifacts in `jawnarch`
-as one overall software package: one JAWN product, not three separate products.
-This integrated bundle is the **main model**; related functionality also exists
-as independent standalones. The owner cautions that the implementation is
-imperfect, so neither equal functionality nor complete execution is implied.
-
-**Why:** The owner reiterated the integrated-versus-standalone relationship
-after the review focused on a standalone VITA preview.
-
-**How to apply:** Start with the integrated bundle when tracing JAWN journeys,
-then compare the relevant standalone paths. Preserve differences and verify
-each path; a standalone's rough edge, pause or scope does not establish the
-bundle's capability or readiness.
-
-The user defines JAWN as **Joint Access Welfare Net** and wants its background explained subtly through contextual help, rather than crowding the page.
-
-**Why:** The acronym alone does not explain the product to portfolio visitors; the user specifically requested a tooltip.
-
-**How to apply:** Use the confirmed expansion and retained product context. Do not invent a naming history, public deployment, or additional product capabilities.
+The user explicitly defines the IEE, Portal, and Mobile artifacts in `jawnarch` as one overall software package: one complete JAWN product, not three separate products.
 
 Reuse preserved source reviews at their actual inspection depth and source identity before starting new discovery. A missing cache or an incomplete handover does not undo a prior review, but does not establish its completeness either. Keep user-confirmed prior work distinct from independently reproduced findings. Apply the [current-source review direction](source-review-freshness.md); retained snapshots must not become the governing review baseline.
 

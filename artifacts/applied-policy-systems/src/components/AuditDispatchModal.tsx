@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { FocusTrap } from 'focus-trap-react';
 import { useCase } from '../context/CaseContext';
 
@@ -15,18 +15,6 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
   const { activeCaseId, dispatchAuditTrail, isDispatching } = useCase();
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const downloadContainer = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!isOpen) {
-      setStatus('idle');
-      setErrorMessage('');
-    }
-    return () => {
-      if (closeTimer.current !== null) clearTimeout(closeTimer.current);
-    };
-  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -34,11 +22,11 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
     e.preventDefault();
     try {
       setStatus('idle');
-      if (!downloadContainer.current) throw new Error('Reopen the download window and try again.');
-      await dispatchAuditTrail(downloadContainer.current);
+      await dispatchAuditTrail();
       setStatus('success');
-      closeTimer.current = setTimeout(() => {
+      setTimeout(() => {
         onClose();
+        setStatus('idle');
       }, CLOSE_AFTER_SUCCESS_MS);
     } catch (err: unknown) {
       setStatus('error');
@@ -47,38 +35,18 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
   };
 
   return (
-    <FocusTrap focusTrapOptions={{
-      // StrictMode intentionally deactivates and reactivates effects on mount.
-      // Closing from onDeactivate immediately dismissed a newly opened dialog.
-      initialFocus: '#audit-modal-title',
-      escapeDeactivates: false,
-      clickOutsideDeactivates: false,
-    }}>
-      <div
-        className="usa-modal-wrapper is-visible"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="audit-modal-title"
-        onKeyDown={(event) => {
-          if (event.key === 'Escape') {
-            event.preventDefault();
-            event.stopPropagation();
-            onClose();
-          }
-        }}
-      >
-        <div className="usa-modal-overlay" onClick={(event) => {
-          if (event.target === event.currentTarget) onClose();
-        }}>
+    <FocusTrap focusTrapOptions={{ onDeactivate: onClose, escapeDeactivates: true, clickOutsideDeactivates: true }}>
+      <div className="usa-modal-wrapper is-visible" role="dialog" aria-modal="true" aria-labelledby="audit-modal-title">
+        <div className="usa-modal-overlay">
           <div className="usa-modal">
             <div className="usa-modal__content">
-              <div className="usa-modal__main" ref={downloadContainer}>
-                <h2 className="usa-modal__heading" id="audit-modal-title" tabIndex={-1}>
+              <div className="usa-modal__main">
+                <h2 className="usa-modal__heading" id="audit-modal-title">
                   Download the session log
                 </h2>
                 {status === 'success' ? (
                   <div className="usa-prose" aria-live="polite">
-                    <p>Download requested. Check your browser’s downloads.</p>
+                    <p>Done. The file is in your browser’s downloads folder.</p>
                   </div>
                 ) : (
                   <form onSubmit={(e) => { void handleSubmit(e); }}>
