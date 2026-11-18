@@ -177,7 +177,7 @@ export function CurrentPortfolioWork() {
       </div></main>
       <footer className="site-footer"><div className="wrap footer-grid">
         <p className="footer-line">Graham O’Neill makes complex public programs easier to use—and easier to run.</p>
-        <ul className="footer-links"><li><a href="mailto:graham.oneill@gmail.com">graham.oneill@gmail.com</a></li><li><a href="https://www.linkedin.com/in/grahamoneill1">LinkedIn</a></li></ul>
+        <ul className="footer-links"><li><a href="mailto:contact@grahamoneill.com">contact@grahamoneill.com</a></li><li><a href="https://www.linkedin.com/in/grahamoneill1">LinkedIn</a></li></ul>
         <p className="footer-note">No tracking, no cookies.</p>
       </div></footer>
     </div>

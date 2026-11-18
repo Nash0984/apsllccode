@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createContactHandler } from "../../functions/api/contact.ts";
 import { post } from "../helpers.ts";
 import { CONTACT_LIMITS, topicPrefix } from "../../server/contactLimits.ts";
@@ -96,4 +99,19 @@ test("POST /api/contact", async (t) => {
     });
     assert.strictEqual(m.calls[0].body.subject, "New inquiry: DHS Bcc: x@example.com - Ana");
   });
+});
+
+test("the site and its contact messages show only the public contact address", () => {
+  const root = fileURLToPath(new URL("../../", import.meta.url));
+  const files = [join(root, "index.html"), ...["src", "server", "functions", "public"].flatMap((dir) =>
+    readdirSync(join(root, dir), { recursive: true, encoding: "utf8" })
+      .filter((file) => /\.(tsx?|html|txt|xml|json)$/.test(file))
+      .map((file) => join(root, dir, file)))];
+  for (const file of files) {
+    for (const [address] of readFileSync(file, "utf8").matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) {
+      if (/@(?:[\w-]+\.)*(?:example\.\w+|agency\.gov|dhs\.gov)$/.test(address)) continue; // form placeholders
+      assert.strictEqual(address, "contact@appliedpolicysystems.com", `${file} shows ${address}`);
+    }
+  }
+  assert.match(readFileSync(join(root, "src/components/Layout.tsx"), "utf8"), /CONTACT_EMAIL = 'contact@appliedpolicysystems\.com'/);
 });
