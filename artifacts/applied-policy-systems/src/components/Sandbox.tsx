@@ -148,7 +148,7 @@ export function Sandbox() {
           </optgroup>
         ))}
       </select>
-      <p id="sandbox-coverage">Five of nine topics have targeted prompts. Unearned income, medical exemption, shelter/utilities and dependent care are unavailable here. The prompts contain simplified, unverified policy assertions, not current program guidance. Scores are model estimates, not deterministic verification.</p>
+        <p id="sandbox-coverage">Five of nine topics have targeted extraction prompts. Unearned income, medical exemption, shelter/utilities and dependent care are unavailable here. The topic notes are simplified and unverified, not current program guidance. This experiment extracts visible details; it does not assess legal sufficiency, compliance or eligibility. Results may be incomplete or wrong.</p>
 
       <div className="usa-summary-box margin-top-3" role="region" aria-labelledby="sandbox-source-title">
         <div className="usa-summary-box__body">
@@ -212,7 +212,6 @@ export function Sandbox() {
             <p className="text-bold margin-top-0">{t('simulators.aiDraft')}</p>
             <ul className="usa-card-group">
               {extractedVariables.map((variable, idx) => {
-                const isPrimary = variable.statutorySufficiency >= 1.0;
                 return (
                   <li key={idx} className="usa-card tablet:grid-col-6">
                     <div className="usa-card__container">
@@ -221,13 +220,9 @@ export function Sandbox() {
                       </div>
                       <div className="usa-card__body">
                         <p>
-                          <strong>Value found:</strong> {variable.value}
+                          <strong>Model-extracted value:</strong> {variable.value}
                         </p>
-                        <p>
-                          <strong>Model's evidence estimate:</strong> {variable.statutorySufficiency.toFixed(1)}{' '}
-                          ({isPrimary ? 'primary' : 'secondary'})
-                        </p>
-                        <p><strong>AI note:</strong> {variable.complianceNote}</p>
+                        <p><strong>AI review note:</strong> {variable.reviewNote}</p>
                       </div>
                     </div>
                   </li>

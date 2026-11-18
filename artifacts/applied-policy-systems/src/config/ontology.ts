@@ -5,8 +5,7 @@
 export interface ExtractedField {
   field: string;
   value: string;
-  statutorySufficiency: number;
-  complianceNote: string;
+  reviewNote: string;
 }
 
 export interface StateRuleNode {
@@ -80,53 +79,26 @@ export const LOGIC_PIPELINES = [
 // ============================================================================
 
 export const VERIFICATION_RULES: Record<string, string> = {
-  'earned-income': `[ONTOLOGICAL NODE: GROSS_INCOME]
-    {
-      "Domains": ["SNAP", "Medicaid", "TANF"],
-      "Statutory_Authority": { "Federal_Baseline": "7 CFR § 273.9(b)(1)", "Medicaid_Authority": "42 CFR § 435.603(e) (MAGI Rules)" },
-      "Deterministic_Constraint": "Gross monthly income must be verified. Household gross income must not exceed 130 percent of the Federal Poverty Level.",
-      "Evidence_Hierarchy": { 
-        "Primary_Tier_1.0": ["State Verification and Exchange System (SVES)", "Pay stubs covering 30 consecutive days"],
-        "Secondary_Tier_0.5": ["Employer statement", "W-2 from previous tax year"]
-      }
-    }`,
-  'id-citizenship': `[ONTOLOGICAL NODE: IDENTITY_AND_CITIZENSHIP]
-    {
-      "Domains": ["Medicaid", "SNAP"],
-      "Statutory_Authority": { "Federal_Baseline": "42 CFR § 435.406" },
-      "Deterministic_Constraint": "Applicant must provide definitive proof of identity and U.S. citizenship or eligible immigration status.",
-      "Evidence_Hierarchy": {
-        "Primary_Tier_1.0": ["U.S. Passport", "Certificate of Naturalization"],
-        "Secondary_Tier_0.5": ["State Driver's License combined with U.S. Birth Certificate"]
-      }
-    }`,
-  'residency': `[ONTOLOGICAL NODE: STATE_RESIDENCY]
-    {
-      "Domains": ["SNAP", "Medicaid", "TANF"],
-      "Statutory_Authority": { "Federal_Baseline": "7 CFR § 273.3" },
-      "Deterministic_Constraint": "Individual must reside in the state where the application is filed.",
-      "Evidence_Hierarchy": {
-        "Primary_Tier_1.0": ["Client Self-Attestation (Accepted unless questionable)", "Current utility bill", "Active lease agreement"]
-      }
-    }`,
-  'asset-verification': `[ONTOLOGICAL NODE: COUNTABLE_RESOURCES]
-    {
-      "Domains": ["SNAP", "Non-MAGI Medicaid", "TANF"],
-      "Statutory_Authority": { "Federal_Baseline": "7 CFR § 273.8" },
-      "Deterministic_Constraint": "Strict asset testing applies. Total accessible liquid resources must not exceed the federal baseline of $3,000, or $4,500 for households with an elderly/disabled member.",
-      "Evidence_Hierarchy": {
-        "Primary_Tier_1.0": ["Checking/Savings account statements covering last 30 days", "Investment/brokerage account statements"]
-      }
-    }`,
-  'abawd-work': `[ONTOLOGICAL NODE: ABAWD_TIME_LIMITS_AND_EXEMPTIONS]
-    {
-      "Domains": ["SNAP"],
-      "Statutory_Authority": { "Federal_Baseline": "7 CFR § 273.24" },
-      "Deterministic_Constraint": "Able-Bodied Adults Without Dependents aged 18 to 54 are limited to 3 months of benefits in a 36-month period unless working 80 hours per month.",
-      "Evidence_Hierarchy": {
-        "Primary_Tier_1.0": ["Employer-certified time logs proving 80+ hours/month", "DD-214 (For Veteran exemption)"]
-      }
-    }`
+  'earned-income': `[DEMO REVIEW FOCUS: GROSS_INCOME]
+    Identify visible income-related details such as document type, pay period, employer and gross amount.
+    Do not infer missing values, apply eligibility criteria, rank legal evidence, or decide whether a document is sufficient.
+    Do not repeat full account numbers, government ID numbers, or full addresses.`,
+  'id-citizenship': `[DEMO REVIEW FOCUS: IDENTITY_AND_CITIZENSHIP]
+    Identify the visible document type, issuer and dates when legible.
+    Do not verify identity, citizenship, immigration status, or legal eligibility.
+    Do not repeat full government ID numbers, birth dates, or addresses.`,
+  'residency': `[DEMO REVIEW FOCUS: STATE_RESIDENCY]
+    Identify the visible document type, issuer and date when legible.
+    Do not decide residence, jurisdiction, or program eligibility.
+    Do not repeat a full home address, account number, or government ID number.`,
+  'asset-verification': `[DEMO REVIEW FOCUS: COUNTABLE_RESOURCES]
+    Identify visible account type, statement period, institution and balance fields when legible.
+    Do not classify resources under program rules or decide whether a document is sufficient.
+    Do not repeat account numbers or full addresses.`,
+  'abawd-work': `[DEMO REVIEW FOCUS: ABAWD_TIME_LIMITS_AND_EXEMPTIONS]
+    Identify visible work, activity or time-period details when legible.
+    Do not determine whether a person meets a work rule, exemption, time limit, or eligibility criterion.
+    Do not repeat full government ID numbers or addresses.`
 };
 
 // ============================================================================
@@ -174,11 +146,11 @@ export const STATE_RULES_ONTOLOGY: Record<string, StateRuleNode> = {
 export const PERSONA_INSTRUCTIONS: Record<'client' | 'worker', string> = {
   'client': `
 [PERSONA DIRECTIVE: RESIDENT NAVIGATOR]
-- TEXT QUERY: Translate strict statutory constraints into empathetic, 5th-grade reading level explanations. Explicitly cite the official federal code.
-- DOCUMENT UPLOADED: Calculate a "statutorySufficiency" score based on whether the document matches Primary (1.0) or Secondary (<1.0) criteria. Provide a "complianceNote" in plain, encouraging language explicitly citing the statute.`,
+- TEXT QUERY: Explain the example in plain, respectful language. Do not present it as current or complete program guidance or a decision about the resident.
+- DOCUMENT UPLOADED: Extract only visible details and provide a "reviewNote" that identifies uncertainty or a useful human follow-up. Do not assess legal sufficiency, compliance, or eligibility.`,
   
   'worker': `
 [PERSONA DIRECTIVE: ELIGIBILITY WORKER]
-- TEXT QUERY: Provide comprehensive, technical answers strictly bound by the Statutory Authority. 
-- DOCUMENT UPLOADED: Execute deterministic extraction. Calculate the "statutorySufficiency" score strictly based on the Evidence_Hierarchy tiers (1.0 for Primary, <1.0 for Secondary). Provide a "complianceNote" explaining the technical basis for the score, citing the exact regulation.`
+- TEXT QUERY: Explain the example and identify uncertainty. Do not present it as authoritative, current policy or a verified legal interpretation.
+- DOCUMENT UPLOADED: Extract only visible details and provide a "reviewNote" that identifies uncertainty or a useful human follow-up. Do not assess legal sufficiency, compliance, or eligibility.`
 };

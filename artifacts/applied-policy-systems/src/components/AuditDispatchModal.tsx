@@ -35,9 +35,25 @@ export function AuditDispatchModal({ isOpen, onClose }: AuditDispatchModalProps)
   };
 
   return (
-    <FocusTrap focusTrapOptions={{ onDeactivate: onClose, escapeDeactivates: true, clickOutsideDeactivates: true }}>
-      <div className="usa-modal-wrapper is-visible" role="dialog" aria-modal="true" aria-labelledby="audit-modal-title">
-        <div className="usa-modal-overlay">
+    <FocusTrap focusTrapOptions={{ escapeDeactivates: false, clickOutsideDeactivates: false }}>
+      <div
+        className="usa-modal-wrapper is-visible"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="audit-modal-title"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            onClose();
+          }
+        }}
+      >
+        <div
+          className="usa-modal-overlay"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) onClose();
+          }}
+        >
           <div className="usa-modal">
             <div className="usa-modal__content">
               <div className="usa-modal__main">

@@ -5,6 +5,7 @@ import { Seo } from '../components/Seo';
 import { CONTACT_EMAIL } from '../components/Layout';
 import { CONTACT_LIMITS, topicPrefix } from '../../server/contactLimits.ts';
 import { ContactVerification, type VerificationState } from '../components/ContactVerification';
+import { DeliveryNotConfirmedError, postContactForm } from '../components/contactRequest';
 
 const TOPICS = [
   'Tax and benefit program operations',
@@ -50,24 +51,22 @@ function validate(data: FormData): Errors {
   return errors;
 }
 
-/** Posts the form to /api/contact. Throws with the server's message when it is not accepted. */
 async function sendContact(data: FormData, token: string): Promise<void> {
-  const response = await fetch(`${import.meta.env.BASE_URL}api/contact`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  await postContactForm(`${import.meta.env.BASE_URL}api/contact`, {
       name: field(data, 'name'),
       email: field(data, 'email'),
       organization: field(data, 'organization'),
       message: `${topicPrefix(field(data, 'topic'))}${field(data, 'message')}`,
       turnstileToken: token,
-    }),
   });
-  const body = (await response.json().catch(() => ({}))) as { message?: string };
-  if (!response.ok) throw new Error(body.message || 'Your message could not be sent.');
 }
 
-type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string };
+type Status =
+  | { kind: 'idle' }
+  | { kind: 'sending' }
+  | { kind: 'sent' }
+  | { kind: 'unconfirmed' }
+  | { kind: 'error'; message: string };
 
 /** Sends the form and returns the status to show. Bots fill the hidden "website" field; people never see it. */
 async function submitContact(data: FormData, token: string): Promise<Status> {
@@ -76,6 +75,7 @@ async function submitContact(data: FormData, token: string): Promise<Status> {
     await sendContact(data, token);
     return { kind: 'sent' };
   } catch (error) {
+    if (error instanceof DeliveryNotConfirmedError) return { kind: 'unconfirmed' };
     return { kind: 'error', message: error instanceof Error ? error.message : 'Your message could not be sent.' };
   }
 }
@@ -181,6 +181,17 @@ export default function Contact() {
             </div>
           </div>
         )}
+        {status.kind === 'unconfirmed' && (
+          <div className="usa-alert usa-alert--warning margin-y-3" role="alert">
+            <div className="usa-alert__body">
+              <h2 className="usa-alert__heading">Delivery not confirmed</h2>
+              <p className="usa-alert__text">
+                We could not confirm whether your message was delivered. It may still have reached us. To avoid a
+                duplicate, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> before trying again.
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
       <form
@@ -202,6 +213,7 @@ export default function Contact() {
               type="text"
               autoComplete="name"
               maxLength={CONTACT_LIMITS.name}
+              required
               aria-describedby={describedBy}
               aria-invalid={invalid}
             />
@@ -217,6 +229,7 @@ export default function Contact() {
               type="email"
               autoComplete="email"
               maxLength={CONTACT_LIMITS.email}
+              required
               aria-describedby={describedBy}
               aria-invalid={invalid}
             />
@@ -232,6 +245,7 @@ export default function Contact() {
               type="text"
               autoComplete="organization"
               maxLength={CONTACT_LIMITS.organization}
+              required
               aria-describedby={describedBy}
               aria-invalid={invalid}
             />
@@ -245,6 +259,7 @@ export default function Contact() {
               id="topic"
               name="topic"
               defaultValue=""
+              required
               aria-describedby={describedBy}
               aria-invalid={invalid}
             >
@@ -266,6 +281,7 @@ export default function Contact() {
                 name="message"
                 isTextArea
                 maxLength={MESSAGE_MAX}
+                required
                 className={invalid ? 'usa-input--error' : undefined}
                 aria-describedby={[describedBy, 'message-info'].filter(Boolean).join(' ')}
                 aria-invalid={invalid}
