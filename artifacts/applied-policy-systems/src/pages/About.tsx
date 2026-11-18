@@ -82,8 +82,7 @@ export default function About() {
               </h2>
               <p className="measure-5">
                 {claimText("identity.founder-name", "firstName")} has worked in benefits and free tax help for {claimText("career.experience-years")}.
-                He directed the {claimText("career.maryland-title", "short")} at the Maryland
-                Department of Human Services. He has served on the IRS Electronic
+                He directed the Office of Benefits Access at the Maryland Department of Human Services. He has served on the IRS Electronic
                 Tax Administration Advisory Committee since {claimText("career.etac-start")}.
               </p>
               <p className="measure-5">

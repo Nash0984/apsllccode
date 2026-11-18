@@ -102,7 +102,8 @@ export function CaseProvider({ children }: { children: ReactNode }) {
       document.body.appendChild(link);
       link.click();
       link.remove();
-      URL.revokeObjectURL(url);
+      // Give the browser time to start the download before releasing its object URL.
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     } finally {
       setIsDispatching(false);
     }

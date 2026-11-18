@@ -15,6 +15,7 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   const seo = readFileSync(new URL("../src/components/Seo.tsx", import.meta.url), "utf8");
   const contact = readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8");
   const demos = readFileSync(new URL("../src/pages/Demos.tsx", import.meta.url), "utf8");
+  const contactRequest = readFileSync(new URL("../src/components/contactRequest.ts", import.meta.url), "utf8");
   const sandbox = readFileSync(new URL("../src/components/Sandbox.tsx", import.meta.url), "utf8");
   const policyManual = readFileSync(new URL("../src/components/PolicyManual.tsx", import.meta.url), "utf8");
   const extractionEngine = readFileSync(new URL("../src/components/ExtractionEngine.tsx", import.meta.url), "utf8");
@@ -28,6 +29,7 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(home, /Building or improving a public-service system/);
   assert.match(home, /From policy to tools people can use/);
   assert.match(about, /founded in Pennsylvania in \{claimText\("career\.aps-founded"\)\}/);
+  assert.match(about, /He directed the Office of Benefits Access at the Maryland Department of Human Services/);
   assert.match(about, /Prototypes help teams inspect the\s+logic; they do not make program decisions/);
   assert.match(about, /width-full height-auto radius-lg shadow-2/);
   assert.deepStrictEqual(
@@ -43,16 +45,20 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(home, /sample cases to compare expected and observed results/);
   assert.match(servicesPage, /sample scenarios/);
   assert.match(demos, /These are prototypes\. Use fictional data only/);
-  assert.match(demos, /document, question or rule text/);
-  assert.match(demos, /sample case ID\s+and session log are not included in those requests/);
+  assert.match(demos, /Documents, questions, rule text/);
+  assert.match(demos, /Your sample case ID stays in this browser/);
+  assert.match(demos, /Session\s+events stay here unless you choose the AI conflict-draft action/);
+  assert.match(demos, /sends event contents, but not the case\s+ID, to Gemini/);
   assert.doesNotMatch(demos, /anything you enter or upload is sent to Google/);
   assert.match(demos, /not tax or eligibility decisions/);
   assert.match(demos, /Google’s Gemini API to make that suggestion/);
   assert.match(demos, /it does not verify compliance/);
   assert.match(demos, /Download your session log/i);
   assert.doesNotMatch(demos, /session log is ready to review/);
-  assert.match(sandbox, /Model's evidence estimate/);
-  assert.match(sandbox, /AI note:/);
+  assert.match(sandbox, /Model-extracted value/);
+  assert.match(sandbox, /AI review note/);
+  assert.match(sandbox, /does not assess legal sufficiency, compliance or eligibility/);
+  assert.doesNotMatch(sandbox, /statutorySufficiency|complianceNote|Model's evidence estimate/);
   assert.doesNotMatch(sandbox, /Rule to check against|Checking the document against/);
   assert.match(policyManual, /the explanation and source shown below are preset content/);
   assert.doesNotMatch(policyManual, /Answers come from an AI model/);
@@ -70,6 +76,8 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(contact, /Tax and benefit program operations/);
   assert.match(contact, /Build-ready requirements from policy/);
   assert.match(contact, /Traceable rules and software prototypes/);
+  assert.match(contact, /required/);
+  assert.match(contact, /Delivery not confirmed/);
   assert.doesNotMatch(contact, /Eligibility and quality control expertise/);
   assert.match(html, /description" content="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes\./);
   assert.match(html, /og:description" content="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes\./);
@@ -128,12 +136,14 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
 
 test("APS contact feedback uses company voice without forcing it into form errors", () => {
   const contact = readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8");
-  const validation = contact.slice(contact.indexOf("function validate"), contact.indexOf("/** Posts the form"));
+  const contactRequest = readFileSync(new URL("../src/components/contactRequest.ts", import.meta.url), "utf8");
+  const validation = contact.slice(contact.indexOf("function validate"), contact.indexOf("async function sendContact"));
 
   assert.match(contact, /Thank you\. We’ll reply by email\./);
   assert.match(contact, /We use what you send only to reply to you\./);
   assert.match(contact, /Message not sent/);
-  assert.match(contact, /Your message could not be sent\./);
+  assert.match(contact, /Delivery not confirmed/);
+  assert.match(contactRequest, /Your message could not be sent\./);
   assert.match(validation, /Enter your name\./);
   assert.match(validation, /Enter your work email\./);
   assert.match(validation, /Choose a topic\./);

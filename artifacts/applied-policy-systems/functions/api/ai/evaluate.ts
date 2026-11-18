@@ -27,8 +27,7 @@ const ModelResponseSchema = z.object({
   extractedData: z.array(z.object({
     field: z.string().min(1).max(200),
     value: z.string().max(2000),
-    statutorySufficiency: z.number().min(0).max(1),
-    complianceNote: z.string().max(3000),
+    reviewNote: z.string().max(3000),
   })).max(100),
 });
 
@@ -44,17 +43,16 @@ const ResponseSchema = {
         properties: {
           field: { type: Type.STRING },
           value: { type: Type.STRING },
-          statutorySufficiency: { type: Type.NUMBER },
-          complianceNote: { type: Type.STRING },
+          reviewNote: { type: Type.STRING },
         },
-        required: ["field", "value", "statutorySufficiency", "complianceNote"],
+        required: ["field", "value", "reviewNote"],
       },
     },
   },
   required: ["status", "message", "extractedData"],
 };
 
-/** POST /api/ai/evaluate: scores an uploaded document against one verification rule. */
+/** POST /api/ai/evaluate: extracts visible document details for human review. */
 export async function onRequestPost({ request, env }: PagesContext): Promise<Response> {
   const requestId = newRequestId();
   const respond = (body: unknown, status = 200) => withRequestId(json(body, status), requestId);

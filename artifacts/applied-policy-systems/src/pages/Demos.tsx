@@ -75,11 +75,11 @@ function DemoNotice() {
     <section className="usa-alert usa-alert--warning usa-alert--slim margin-y-3" aria-label="Before you use the AI experiments">
       <div className="usa-alert__body">
         <p className="usa-alert__text">
-          These are prototypes. Use fictional data only. When you submit a document, question or rule text, that content
-          and the selected document-review options are sent to Google’s Gemini model for processing. Your sample case ID
-          and session log are not included in those requests; the log is created in this browser and saved to your device
-          only if you download it. AI results may be wrong. They are not tax or eligibility decisions or legal advice.
-          {' '}These experiments are not connected to the integrated eligibility engine and do not cover its complete rule set.
+          These are prototypes. Use fictional data only. Documents, questions, rule text and selected document-review
+          options are sent to Google’s Gemini API for processing. Your sample case ID stays in this browser. Session
+          events stay here unless you choose the AI conflict-draft action; that sends event contents, but not the case
+          ID, to Gemini. The log is saved to your device only when you download it. AI results may be wrong. These
+          experiments are not tax or eligibility decisions or legal advice, and are not connected to the integrated eligibility engine or its complete rule set.
         </p>
       </div>
     </section>
