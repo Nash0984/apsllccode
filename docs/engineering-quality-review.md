@@ -9,20 +9,23 @@ Replit is currently working on contact emails, so this review made no contact
 code, Cloudflare, push, or deployment changes.
 
 The [repository verification record](repository-verification.md) has the current
-Git/branch ledger. Local `main` is three commits ahead of GitHub, and the
-generated `.site-dev` cleanup is staged but uncommitted. A push could trigger a
-Pages build. Keep the source private; add no Replit runtime or CI dependency.
+Git/branch ledger. Local `main` is four commits ahead of GitHub, including a
+local commit that removed generated `.site-dev` outputs and added ignore rules.
+Four documentation files have later uncommitted edits. The earlier source and
+runtime commits could trigger a Pages build if pushed. Keep the source private;
+add no Replit runtime or CI dependency.
 
 ### Current data flows
 
 | System | Verified behavior and data | Current boundary |
 | --- | --- | --- |
-| Applied Policy Systems Pages site | Public contact fields go through validation and Turnstile; accepted requests call the private mailer. The application has no contact database. AI experiment text and supported document files are sent to Gemini; the site does not persist those inputs. | The Privacy page says use sample data only. Production Gemini billing/service tier was not verified; do not send real tax, benefits, health, or confidential records. |
+| Applied Policy Systems Pages site | Public contact fields go through validation and Turnstile; accepted requests call the private mailer for the fixed business inbox. The application has no contact database. AI experiment text and supported document files are sent to Google's Gemini API; the site does not persist those inputs. | The Privacy page says use sample data only. Gemini's paid/unpaid billing tier was not verified; provider terms allow paid-service prompts to be retained briefly for abuse monitoring and stored in any country. Do not send real tax, benefits, health, or confidential records. |
 | Public policy experiments | The SNAP calculator is a browser-side deterministic simulation. Document evaluation is generative Gemini extraction, not the integrated deterministic eligibility/rules engine. | Current SNAP tables are FY2026 and expired September 30, 2026. Do not present its benefit result as current; the complete FY2027 schedule and jurisdiction behavior have not been validated. See [demo evidence](demos/evidence.md). |
 | Contact mailer Worker | Fixed sender and recipient; current source declares a native limiter, an enforcing mode, and a SQLite Durable Object for the shared email budget and one-time challenge claims. Logs use fixed events/request IDs. | Cloudflare's live Worker lists only its email binding and its sole deployment is from November 8. The current Pages handler calls the challenge-claim route added later. The production pair is unverified and should be treated as not ready. No real request or email was sent. |
 | Express API service | The owner clarified this service is intended for the JAWN mobile app. In this workspace it currently exposes only `/api/healthz`. | No mobile client, account/data route, or client authorization contract is present here to verify. Do not infer a broader mobile API. |
-| Personal portfolio | Cloudflare currently builds the original static site under `apps/portfolio`. | The separate interactive portfolio is under `artifacts/personal-portfolio`; which version should be published remains unresolved. |
-| Logs and retention | Contact and AI handlers avoid logging message/file contents; operational events use request IDs. The Privacy page says contact email is kept up to 90 days after closure. | Application code does not enforce mailbox deletion. The owner said Gmail cleanup automation is not required; do not claim that the application performs it. |
+| Personal portfolio | Cloudflare currently builds the original static site under `apps/portfolio`. It has static pages, no tracking, and a `mailto:` contact link rather than an app submission endpoint. | The separate interactive portfolio is under `artifacts/personal-portfolio`; which version should be published remains unresolved. |
+| Logs and retention | Contact and AI handlers avoid logging message/file contents; application events use fixed names and request IDs. Cloudflare request logs can include IP address and path. The Privacy page says there is no analytics/tracking and contact email is kept up to 90 days after closure. | Application code does not enforce mailbox deletion. The owner said Gmail cleanup automation is not required; do not claim that the application performs it. |
+| Transport, storage and location | Public requests and Gemini API calls use HTTPS; contact delivery goes through a Cloudflare service binding. The website does not persist submitted contact or AI input in an application database. | Gemini terms allow paid-service data to be processed or stored in any country. Cloudflare request-log retention/location, provider at-rest controls and mailbox deletion are not verified here; do not claim them. |
 
 ### Control applicability and evidence
 
@@ -33,7 +36,8 @@ Pages build. Keep the source private; add no Replit runtime or CI dependency.
 | OWASP MASVS | Not currently applicable to code in this workspace | No native mobile app is present here; the Express service alone does not establish a mobile client or its controls. [OWASP MASVS](https://mas.owasp.org/MASVS/) |
 | WCAG 2.2 AA | Public-facing target; partial verification | Existing responsive, keyboard and contrast checks are evidence, not a complete assistive-technology audit or conformance claim. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) |
 | Section 508 | Conditional, not established | Applicability depends on a federal ICT procurement or other governing requirement; no such contract was verified. [Section 508](https://www.section508.gov/manage/laws-and-policies/) |
-| IRS Publication 4557 and FTC Safeguards Rule | Conditional, unresolved before real client tax-data intake | Current public demos use synthetic records. Whether the business is acting as a tax preparer or covered financial institution must be assessed before it collects or stores client tax records. [IRS 4557](https://www.irs.gov/pub/irs-pdf/p4557.pdf) · [FTC Safeguards Rule](https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know) |
+| FedRAMP | Not applicable to the verified deployment | This workspace uses Cloudflare Pages and Workers for public websites; no federal cloud service authorization or agency contract was established. Reassess before serving a federal agency workload. [FedRAMP](https://www.fedramp.gov/) |
+| IRS Publication 4557 and FTC Safeguards Rule | Conditional, unresolved before real client tax-data intake | Current public demos use synthetic records. FTC guidance specifically lists tax-preparation firms among examples of covered financial institutions; assess APS's actual services, jurisdiction and data flow before real client records are collected. [IRS 4557](https://www.irs.gov/pub/irs-pdf/p4557.pdf) · [FTC Safeguards Rule](https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know) |
 | IRS Publication 1075 | Not applicable to the verified public demo; reassess if triggered | No federal tax information or agency/contract access was found in this workspace. [IRS 1075](https://www.irs.gov/pub/irs-pdf/p1075.pdf) |
 | HIPAA | Not applicable to the verified public demo; reassess if triggered | No covered-entity/business-associate relationship or protected health information flow was established. [HHS covered entities](https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html) |
 | Gemini API data terms | Service tier unresolved; sensitive uploads blocked by policy | Unpaid service terms permit use of prompts/files to improve products and human review. Paid service terms exclude that product-improvement use but allow limited abuse-monitoring retention. The deployed key's billing status was not verified. [Gemini API terms](https://ai.google.dev/gemini-api/terms) |
@@ -51,7 +55,9 @@ Pages build. Keep the source private; add no Replit runtime or CI dependency.
   environment refreshes after reload; the editor's newly opened shell was not
   directly observed in this review.
 - Semaphore's latest `main` pipeline passed on `e56864b`, but that does not
-  validate the three local commits ahead of GitHub. The local checks above do.
+  validate the four local commits ahead of GitHub. Local checks passed before
+  the generated-output cleanup commit, which contains no application-code
+  changes; the documentation test and diff checks passed afterward.
 - Cloudflare's newest record for `e56864b` is idle at the queued stage and has
   the explicit skip marker; it is not evidence of an active build. APS
   production last succeeded at `3e3509d`; the portfolio last succeeded at
