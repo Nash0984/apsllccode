@@ -105,3 +105,19 @@ packages = ["nodejs-26_x", "pnpm"]
 
 [objectStorage]
 defaultBucketID = "replit-objstore-0b8ead5b-83d5-4280-8293-f3a06c6a3afe"
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 8081
+externalPort = 80
+
+[[ports]]
+localPort = 20176
+externalPort = 3001
+
+[[ports]]
+localPort = 21102
+externalPort = 3000
