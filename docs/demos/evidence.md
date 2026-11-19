@@ -21,6 +21,29 @@ their capabilities from the portfolio. A faithful public journey for those
 products needs its own source-specific scope and safety design. Retain all
 three original APS experiments; they are not substitutes for those products.
 
+## Current SNAP rule-period check — November 19, 2026
+
+The APS browser calculator at
+`artifacts/applied-policy-systems/src/demos/snapCalculation.ts` uses FY2026
+tables, effective October 1, 2025 through September 30, 2026, and defaults to
+January 15, 2026. That period has ended. The current date is outside the
+calculator's supported range, so its result must not be described as a current
+benefit estimate.
+
+The USDA FNS [SNAP eligibility page](https://www.fns.usda.gov/snap/recipient/eligibility),
+updated November 3, 2026, identifies FY2027 as October 1, 2026 through September
+30, 2027. For a one-person household it lists monthly gross income of $1,729,
+the standard deduction as $217, and maximum allotment as $306. The current demo
+uses $1,696, $209 and $298 for those corresponding FY2026 values. The USDA COLA
+page could not be retrieved during the source check, so the eligibility page was
+used for these facts.
+
+This comparison does not validate the full FY2027 schedule, deductions,
+jurisdiction-specific rules or eligibility criteria. No rule code was changed.
+Before presenting a current result, verify the complete authoritative table and
+its effective date, update deterministic tests, and retain the limits that this
+is not an official agency decision.
+
 ## Income journey mapping
 
 Pinned revision: `0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b`.
