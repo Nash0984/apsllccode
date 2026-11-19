@@ -7,7 +7,7 @@ id = "artifacts/applied-policy-systems"
 router = "path"
 
 [[services]]
-name = "web"
+name = "Applied Policy Systems"
 paths = [ "/" ]
 localPort = 21102
 
