@@ -1,6 +1,85 @@
 # Repository verification
 
-## Branch reconciliation and synchronization — November 17, 2026
+## Current baseline — November 19, 2026 (America/New_York)
+
+**Bottom line:** local `main` is three commits ahead of refreshed `origin/main`; the
+working tree also contains an uncommitted generated-file cleanup. Fourteen remote
+branches remain. No branch was merged, deleted, or pushed during this review.
+The production Pages and mailer versions do not yet match the current contact
+flow, so do not release the pending local commits or send a live test email.
+
+### Git and branch dispositions
+
+`origin/main` is `e56864b`. Local `main` is `df7a6c0`, with these three commits
+not on GitHub: `929eb43` (documentation and quality standards), `1dcc0c7`
+(Applied Policy Systems components and ontology configuration), and `df7a6c0`
+(Replit environment settings). The last two include application/runtime changes;
+a push to a watched path could start a production Pages build.
+
+The staged work removes 740 generated `.site-dev` files from Git tracking and
+adds ignore rules; all files remain on disk. `.replit` is also modified. These
+changes are not committed. `git diff --check` and the current full test/build
+checks passed.
+
+Patch-unique counts below compare current remote refs with refreshed
+`origin/main`. A unique commit is not automatically worth merging; paths and
+current use were checked against the earlier rename-aware ledger below.
+
+| Remote branch | Unique commits | Current disposition |
+| --- | ---: | --- |
+| `origin/agent/contact-gate-no-alert-monitor` | 3 | Preserve without merging. Its contact-monitor changes overlap active mailer work, and a replay-barrier removal conflicts with the accepted one-time protection. |
+| `origin/ci/portable-browser-test` | 2 | Preserve for separate review. It contains 976 evidence-corpus files absent from `main` plus unrelated runtime/CI changes. |
+| `origin/ci/semaphore-status-verification` | 0 | No unique patch to preserve; current Semaphore status verification is already in `main`. |
+| `origin/claude/contact-email-addresses-k7htgq` | 0 | No unique patch; its contact-address change is already represented in `main`. |
+| `origin/cleanup-remove-unused-loader2-import-10228479334298876644` | 1 | Do not merge: the target is the retired root-level `ContactForm`, not either active site. |
+| `origin/fix-sensitive-data-logging-server-4354405929712987355` | 1 | Do not merge: the target is the retired root server; current API logging is handled separately. |
+| `origin/jules-18360010567828322121-0e261ff8` | 1 | No active target; the current health tests cover more, while its update-check helper only fetches and prints Git status. |
+| `origin/jules-7082215905881836608-04acbf68` | 1 | The five PR 42 source files are already preserved under `.migration-backup`; no merge or deletion. |
+| `origin/jules-8227949978481018772-03c5c19e` | 2 | No active target; its missing-key test covers the retired chat route. |
+| `origin/jules-982111295384837896-b3e84964` | 3 | No active target; current workspace already declares the Gemini package, and the branch includes an obsolete root npm lockfile. |
+| `origin/perf-optimize-formal-logic-cache-15890600313216583908` | 1 | Cache protections are already present in the active service; do not port a second copy. |
+| `origin/perf-optimize-platform-pillars-12498513308291906297` | 1 | Targets the retired Platform page; current public routes use Services. |
+| `origin/review/sync-after-task-merges` | 28 | Preserve for a separate review. It contains mixed code, tests, and records and is not safe to merge wholesale. |
+| `origin/security-fix-info-disclosure-api-5091002194190268189` | 1 | No active target; the branch addresses retired root endpoints. |
+
+Local `replit-agent` has a different history (131 commits and 26 patch-unique
+commits), but its current file tree is identical to `main`; it contains no
+different files to port. Local `subrepl-9w361uv1` has no unique commits and is
+an older tree. Neither reference was deleted. Local
+`review/sync-after-task-merges` has 31 commits not on `main`, including three
+commits not on its GitHub counterpart; its tree differs substantially. It
+remains unmerged and unpushed. These references should not be treated as clean
+or redundant solely from their names.
+
+### Current checks and release state
+
+- `pnpm audit --audit-level=high` passed on November 19 with no known
+  vulnerabilities. The previously reported Picomatch advisory is withdrawn and
+  no longer appears in the current audit feed.
+- Local Node-guarded typecheck, lint, tests (389 passed), site/API builds, and
+  dependency check all passed on November 19. Semaphore's latest `main` run
+  passed on `e56864b`; it does not test the three unpushed local commits.
+- The configured project shell hook and command wrapper select Node
+  `26.13.1` and pnpm `10.26.1`. The outer agent command shell reports Node
+  `24.22.3` when it does not load the project hook; that is not evidence of the
+  Replit editor shell after reload. See [deployment](deployment.md).
+- Cloudflare's latest records for `e56864b` are idle at the queued stage and
+  carry the documented `[CF-Pages-Skip]` marker; they are not running builds.
+  Portfolio production last succeeded at `027aa7e`. LLC production last
+  succeeded at `3e3509d`. The Pages `MAILER` binding points production and
+  preview to the same Worker. Its live bindings do not match the current source
+  contract; see [the rollout record](contact-budget-rollout.md).
+- The APS watch list uses `artifacts/applied-policy-systems/**`. Cloudflare's
+  current build-watch documentation describes `*` matching across path
+  separators; it does not establish the behavior of this `**` pattern. This
+  review did not change the live setting or infer that it caused a skipped
+  build.
+- The personal domain is attached to the original static `apps/portfolio`
+  project. The separate interactive portfolio under
+  `artifacts/personal-portfolio` is not the current Cloudflare build source.
+  That source choice remains unresolved; no root was changed.
+
+## Historical branch reconciliation and synchronization — November 17, 2026
 
 **Bottom line:** the earlier path-only review was not reliable. Git history
 shows the root LLC source moved during migration and was later retained in a

@@ -8,6 +8,24 @@ location resolves that same name in the same namespace. No user-controlled
 recipient, IP, reply-to, request ID, or content can select a different budget.
 The existing `MAILER` service binding and sender/receiver restrictions are unchanged.
 
+## Live provider state checked — November 19, 2026
+
+Cloudflare reports the APS Pages production deployment last succeeded at
+`3e3509d` on Nov 17. That Pages version calls the private
+`/_contact/challenge/claim` route before sending. The `aps-mailer` Worker has
+one deployment record from Nov 8, and its current settings list only the
+`EMAIL` binding. The route and persistent budget resources were added to the
+repository after the Worker deployment. The older mailer handler treats the
+claim request as an email submission, rejects its missing email fields, and
+returns `400`; the Pages handler converts that into a safe unavailable response.
+This is a fail-closed mismatch, not proof that a new mailer release is ready.
+
+Production and preview Pages both bind to that same Worker. Do not use either
+site to send a test email. The owner reports that Replit is already working on
+the contact-email code, so this review did not edit, deploy or test that flow.
+After those changes land, recheck the live Worker and Pages versions and follow
+the owner-approved rollout below.
+
 The object atomically reserves **20 delivery attempts per rolling 60 seconds**,
 before `EMAIL.send`. At most 20 timestamps are stored under one key, with no
 form contents or personal identifiers. A rolling window avoids the double burst
@@ -105,17 +123,18 @@ Origin, or header bypass in the production Pages handler. Disabled delivery stil
 returns `503` on a valid submission, never a false success. No Turnstile secrets
 need to be forwarded into this development path.
 
-## Bot verification decision and owner-approved activation
+## Bot verification implementation and deployed Pages status
 
-**Implemented and configured; not deployed by this work.** A managed widget named
-`APS Contact Form` accepts `appliedpolicysystems.com`,
+The managed widget named `APS Contact Form` accepts `appliedpolicysystems.com`,
 `www.appliedpolicysystems.com`, and `apsllccode.pages.dev`. Its production site key,
 exact hostname list and secret are registered on the `apsllccode` Pages project;
 the secret is stored as a Cloudflare secret and is not present in source or Replit
 environment variables. We verified the widget settings, public values and secret
-type without reading the secret. No code was deployed, no live contact submission
-was made, and no email was sent. Until an approved release deploys this code,
-current production behavior is unchanged.
+type without reading the secret. The successful Nov 17 Pages deployment includes
+the verifier and challenge-claim call, but the route and persistence resources
+are not present in the currently deployed Worker. No live contact submission
+was made, and no email was sent. The current Pages/Worker pair is not ready for
+live contact use until the mismatch is resolved through an approved rollout.
 
 Managed Turnstile is preferred to visual CAPTCHA puzzles or site-wide challenge
 pages: it normally completes without interaction, can request a checkbox when
@@ -144,11 +163,12 @@ browser script/iframe only on the contact page; no new npm dependency is needed.
    missing configuration, provider outage, malformed response or server-secret
    failure returns `503`. Both retain direct-email guidance. No provider body,
    token, exception, message, IP, or secret is logged by this verifier.
-5. The private mailer claim route is part of the new Pages flow. For a future
-   owner-approved release, update the mailer first, then Pages; Pages intentionally
-   fails closed if the claim route is missing or unavailable. No new Pages binding
-   or Durable Object namespace is required. Approve a Pages release only after
-   fake-only verification. The CSP permits
+5. The private mailer claim route is already required by the published Pages
+   handler. The mailer must be provisioned first, then its private readiness
+   route checked, before enforcing the worldwide budget. The Pages handler fails
+   closed if the claim route is missing or unavailable. No new Pages binding or
+   manually created Durable Object namespace is required. Approve any new Pages
+   release only after fake-only verification. The CSP permits
    script, frame, and connection access to exactly `https://challenges.cloudflare.com` while
    keeping `object-src 'none'`, `frame-ancestors 'none'`, and no inline-script
    exception. No CSP changes are made to the legacy portfolio.

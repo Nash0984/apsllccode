@@ -1,25 +1,85 @@
 # Engineering quality review
 
-## Current status
+## Current baseline — November 19, 2026
 
-The [repository verification record](repository-verification.md) is the
-authoritative current status; the observations and counts below are historical.
-The repository now targets Node 26. The owner approved Semaphore as the
-replacement for GitHub Actions and separately authorized disabling the
-non-operational Actions quality workflow. That workflow is now disabled, not
-deleted. Semaphore project creation, YAML validation and artifact-retention
-configuration succeeded through the connected API. Actual execution and any
-remaining activation limits must be checked in the verification record; setup
-success alone is not proof that CI works. Local verification is not a blanket
-release approval.
+**Bottom line:** the local engineering checks pass, but the workspace is not
+ready for a new production contact-email release. The live APS Pages handler
+calls a mailer route that the deployed Worker does not provide. The owner says
+Replit is currently working on contact emails, so this review made no contact
+code, Cloudflare, push, or deployment changes.
+
+The [repository verification record](repository-verification.md) has the current
+Git/branch ledger. Local `main` is three commits ahead of GitHub, and the
+generated `.site-dev` cleanup is staged but uncommitted. A push could trigger a
+Pages build. Keep the source private; add no Replit runtime or CI dependency.
+
+### Current data flows
+
+| System | Verified behavior and data | Current boundary |
+| --- | --- | --- |
+| Applied Policy Systems Pages site | Public contact fields go through validation and Turnstile; accepted requests call the private mailer. The application has no contact database. AI experiment text and supported document files are sent to Gemini; the site does not persist those inputs. | The Privacy page says use sample data only. Production Gemini billing/service tier was not verified; do not send real tax, benefits, health, or confidential records. |
+| Public policy experiments | The SNAP calculator is a browser-side deterministic simulation. Document evaluation is generative Gemini extraction, not the integrated deterministic eligibility/rules engine. | Current SNAP tables are FY2026 and expired September 30, 2026. Do not present its benefit result as current; the complete FY2027 schedule and jurisdiction behavior have not been validated. See [demo evidence](demos/evidence.md). |
+| Contact mailer Worker | Fixed sender and recipient; current source declares a native limiter, an enforcing mode, and a SQLite Durable Object for the shared email budget and one-time challenge claims. Logs use fixed events/request IDs. | Cloudflare's live Worker lists only its email binding and its sole deployment is from November 8. The current Pages handler calls the challenge-claim route added later. The production pair is unverified and should be treated as not ready. No real request or email was sent. |
+| Express API service | The owner clarified this service is intended for the JAWN mobile app. In this workspace it currently exposes only `/api/healthz`. | No mobile client, account/data route, or client authorization contract is present here to verify. Do not infer a broader mobile API. |
+| Personal portfolio | Cloudflare currently builds the original static site under `apps/portfolio`. | The separate interactive portfolio is under `artifacts/personal-portfolio`; which version should be published remains unresolved. |
+| Logs and retention | Contact and AI handlers avoid logging message/file contents; operational events use request IDs. The Privacy page says contact email is kept up to 90 days after closure. | Application code does not enforce mailbox deletion. The owner said Gmail cleanup automation is not required; do not claim that the application performs it. |
+
+### Control applicability and evidence
+
+| Control or obligation | Current disposition | Evidence and limit |
+| --- | --- | --- |
+| NIST SSDF, SP 800-218 | Engineering reference; partial evidence | Runtime checks, CI, code review practices and tests exist. No complete SSDF practice-by-practice assessment or certification is claimed. [NIST SSDF](https://csrc.nist.gov/Projects/ssdf) |
+| OWASP ASVS | Web/API security reference; partial evidence | Input validation, safe errors, origin controls and regression tests were reviewed. No complete ASVS verification is claimed. [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) |
+| OWASP MASVS | Not currently applicable to code in this workspace | No native mobile app is present here; the Express service alone does not establish a mobile client or its controls. [OWASP MASVS](https://mas.owasp.org/MASVS/) |
+| WCAG 2.2 AA | Public-facing target; partial verification | Existing responsive, keyboard and contrast checks are evidence, not a complete assistive-technology audit or conformance claim. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) |
+| Section 508 | Conditional, not established | Applicability depends on a federal ICT procurement or other governing requirement; no such contract was verified. [Section 508](https://www.section508.gov/manage/laws-and-policies/) |
+| IRS Publication 4557 and FTC Safeguards Rule | Conditional, unresolved before real client tax-data intake | Current public demos use synthetic records. Whether the business is acting as a tax preparer or covered financial institution must be assessed before it collects or stores client tax records. [IRS 4557](https://www.irs.gov/pub/irs-pdf/p4557.pdf) · [FTC Safeguards Rule](https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know) |
+| IRS Publication 1075 | Not applicable to the verified public demo; reassess if triggered | No federal tax information or agency/contract access was found in this workspace. [IRS 1075](https://www.irs.gov/pub/irs-pdf/p1075.pdf) |
+| HIPAA | Not applicable to the verified public demo; reassess if triggered | No covered-entity/business-associate relationship or protected health information flow was established. [HHS covered entities](https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html) |
+| Gemini API data terms | Service tier unresolved; sensitive uploads blocked by policy | Unpaid service terms permit use of prompts/files to improve products and human review. Paid service terms exclude that product-improvement use but allow limited abuse-monitoring retention. The deployed key's billing status was not verified. [Gemini API terms](https://ai.google.dev/gemini-api/terms) |
+
+### Fresh checks and release gates
+
+- On November 19, Node-guarded typecheck, lint, all 389 tests, both site builds,
+  API build, and dependency checks passed. `pnpm audit --audit-level=high`
+  reported no known vulnerabilities. The test suite also confirmed active
+  manifests, lockfile, code, tests, and CI do not require Replit packages, SDKs,
+  CLI, identity, or browser paths.
+- The current project shell startup and command wrapper selected Node 26.13.1
+  and pnpm 10.26.1. A bare outer agent shell reports Node 24.22.3 because it
+  does not load the project startup hook. Replit documentation says the shell
+  environment refreshes after reload; the editor's newly opened shell was not
+  directly observed in this review.
+- Semaphore's latest `main` pipeline passed on `e56864b`, but that does not
+  validate the three local commits ahead of GitHub. The local checks above do.
+- Cloudflare's newest record for `e56864b` is idle at the queued stage and has
+  the explicit skip marker; it is not evidence of an active build. APS
+  production last succeeded at `3e3509d`; the portfolio last succeeded at
+  `027aa7e`. The APS watch-list `**` syntax was not confirmed by Cloudflare's
+  published watch-path examples, which document `*`; no live setting was
+  changed.
+- The APS production Pages code calls `/_contact/challenge/claim`, but the
+  deployed `aps-mailer` has one November 8 deployment and only the `EMAIL`
+  binding. The current Worker source adds the claim route and budget resources
+  after that date. This is a confirmed release mismatch; no live send was
+  attempted. Wait for the active contact-email work, then review both deployed
+  versions and use the documented two-stage, owner-approved rollout.
+- Production and preview Pages both bind to the same mailer Worker. Preview
+  isolation remains unresolved; do not use a real submission to test it.
+- The `grahamoneill` Pages project still publishes the original static
+  portfolio, not the interactive artifact. Do not change its root until the
+  owner confirms the intended visitor experience.
+- No deployment, push, merge, branch deletion, real document upload, model call,
+  or real email test was performed.
 
 ## Historical review record
 
-The following records the earlier review and its then-current evidence. In
-particular, earlier statements about absent hosting or unpushed CI must not be
-used as current status. Historical results are retained rather than discarded.
+The following records earlier reviews and their then-current evidence. Statements
+about absent hosting, deployment, package counts, contact activation, or unpushed
+CI are historical and must not be used as current status. Historical results are
+retained rather than discarded.
 
-## Bottom line
+### Historical bottom line
 
 The technical checks are now reproducible in the repository, but this is **not
 a blanket launch approval**. The project owner confirms that no production
@@ -28,7 +88,7 @@ license decisions and contact-form edge-limit activation need separate
 evidence. No application credentials were copied into CI and nothing was
 deployed.
 
-## Verified service facts
+### Historical service facts
 
 - GitHub's API reports Actions enabled for this private repository. Its existing
   workflow list contained a dynamic Copilot review workflow, not a repository
@@ -47,7 +107,7 @@ deployed.
   The existing configuration is retained, but its live integration and continuous
   SAST enforcement are unverified.
 
-## Review and scans
+### Historical review and scans
 
 An independent engineering reviewer examined quality scripts, API boundaries,
 test portability, contact/AI handling and documentation. Findings:
@@ -76,7 +136,7 @@ Fresh Replit dependency, static-code and privacy-dataflow scans returned zero
 findings, and `pnpm audit --audit-level=high` returned no known vulnerabilities.
 Those results do not dismiss the review's logic-level abuse finding.
 
-## License decisions still required
+### Historical license decisions
 
 The current inventory contains 620 packages. Eight package entries had required
 review; their current uses have since been explicitly approved by the project
@@ -93,7 +153,7 @@ versions, use or distribution needs a fresh review. Per the owner's direction,
 the license review is not a blocking routine validation. Release decisions
 still require the appropriate license review.
 
-## Operating procedure
+### Historical operating procedure
 
 1. Run the registered typecheck, test, build and dependency validations. Review
    the non-blocking license inventory separately.
@@ -115,7 +175,7 @@ This review does not reopen the separate repository-evidence investigation.
 It also does not require connecting unrelated email, calendar, maps, design or
 AI-observability services to a website quality pipeline.
 
-## Local verification results
+### Historical local verification results
 
 - The full CI entrypoint passed typechecking, then-current lint, all 266
   tests, both website builds and the API build.
@@ -141,7 +201,7 @@ The GitHub workflow, scheduled checks, Trivy action and Dependabot configuration
 have not yet been executed remotely from these workspace changes. Local passing
 results must not be reported as a remotely passing or enforced pipeline.
 
-## Contact abuse-control evidence
+### Historical contact abuse-control evidence
 
 - The contact handler reserves a budget before each delivery attempt: three valid
   submissions per client and twenty overall in a sixty-second fixed window.
