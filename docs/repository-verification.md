@@ -2,24 +2,29 @@
 
 ## Current baseline — November 19, 2026 (America/New_York)
 
-**Bottom line:** local `main` is three commits ahead of refreshed `origin/main`; the
-working tree also contains an uncommitted generated-file cleanup. Fourteen remote
-branches remain. No branch was merged, deleted, or pushed during this review.
+**Bottom line:** local `main` is four commits ahead of refreshed `origin/main`;
+four documentation files are modified but uncommitted. The refreshed remote has
+15 named branches (main plus 14 non-main); `origin/HEAD` is only a pointer. No
+branch was merged, deleted, or pushed during this review.
 The production Pages and mailer versions do not yet match the current contact
 flow, so do not release the pending local commits or send a live test email.
 
 ### Git and branch dispositions
 
-`origin/main` is `e56864b`. Local `main` is `df7a6c0`, with these three commits
-not on GitHub: `929eb43` (documentation and quality standards), `1dcc0c7`
-(Applied Policy Systems components and ontology configuration), and `df7a6c0`
-(Replit environment settings). The last two include application/runtime changes;
-a push to a watched path could start a production Pages build.
+`origin/main` is `e56864b`. Local `main` is `1e00ee1`, with four commits not on
+GitHub: `929eb43` (documentation and quality standards), `1dcc0c7` (Applied
+Policy Systems components and ontology configuration), `df7a6c0` (Replit
+environment settings), and `1e00ee1` (generated-output cleanup and ignore
+rules). The cleanup commit is locally authored as Replit Agent; it is not pushed.
+The two earlier code/runtime commits can trigger a Pages build if pushed.
 
-The staged work removes 740 generated `.site-dev` files from Git tracking and
-adds ignore rules; all files remain on disk. `.replit` is also modified. These
-changes are not committed. `git diff --check` and the current full test/build
-checks passed.
+Commit `1e00ee1` removed 740 generated `.site-dev` files from the repository and
+workspace and added ignore rules. The generated copies are no longer present on
+disk but can be rebuilt; application source is unchanged by this cleanup.
+Four documentation files have additional uncommitted edits. The full local
+typecheck, lint, tests and builds passed before the cleanup commit; the commit
+contains no application-code changes. The documentation-specific test and diff
+checks passed after the later edits.
 
 Patch-unique counts below compare current remote refs with refreshed
 `origin/main`. A unique commit is not automatically worth merging; paths and

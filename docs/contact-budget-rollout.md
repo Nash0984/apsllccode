@@ -15,10 +15,12 @@ Cloudflare reports the APS Pages production deployment last succeeded at
 `/_contact/challenge/claim` route before sending. The `aps-mailer` Worker has
 one deployment record from Nov 8, and its current settings list only the
 `EMAIL` binding. The route and persistent budget resources were added to the
-repository after the Worker deployment. The older mailer handler treats the
-claim request as an email submission, rejects its missing email fields, and
-returns `400`; the Pages handler converts that into a safe unavailable response.
-This is a fail-closed mismatch, not proof that a new mailer release is ready.
+repository after the Worker deployment. The repository's Nov 8 mailer source
+accepts POST as an email request and requires subject, HTML and text; it has no
+claim route. Cloudflare's API did not expose the deployed JavaScript, so the
+exact live response was not observed. The current Pages code treats any
+non-claim response as unavailable and fails closed. This is a release mismatch,
+not proof that a new mailer release is ready.
 
 Production and preview Pages both bind to that same Worker. Do not use either
 site to send a test email. The owner reports that Replit is already working on
@@ -64,8 +66,9 @@ email or exceed the ceiling. Recovery uses the same namespace and stored window.
 
 ## Provision before requiring the resource
 
-**No deployment or real test email is authorized by this document.** The commands
-below are instructions for a future owner-approved release, not completed work.
+**No further deployment or real test email is authorized by this document.** The
+commands below are instructions for a future owner-approved rollout, not
+completed work.
 Do not change Google Workspace MX records or enable inbound Email Routing.
 
 1. Obtain explicit release approval and verify the target Cloudflare account,
@@ -150,7 +153,9 @@ browser script/iframe only on the contact page; no new npm dependency is needed.
 2. Production Pages variables are configured as public `TURNSTILE_SITE_KEY`,
    `TURNSTILE_HOSTNAMES` (comma-separated exact hostnames), and secret
    `TURNSTILE_SECRET_KEY`. Preview and local development have no verification
-   credentials; the approved local Gmail gateway explicitly skips Turnstile.
+   credentials; the development-only contact adapter injects a no-op verifier
+   and optionally uses the Cloudflare mailer binding. It is not production replay
+   protection.
 3. `GET /api/contact` returns only public mode/site-key configuration with
    `Cache-Control: no-store`; a missing setting returns `503`. The browser loads
    the explicit-render Turnstile script and submits `turnstileToken` with action
