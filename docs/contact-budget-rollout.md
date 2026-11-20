@@ -23,9 +23,8 @@ non-claim response as unavailable and fails closed. This is a release mismatch,
 not proof that a new mailer release is ready.
 
 Production and preview Pages both bind to that same Worker. Do not use either
-site to send a test email. The owner reports that Replit is already working on
-the contact-email code, so this review did not edit, deploy or test that flow.
-After those changes land, recheck the live Worker and Pages versions and follow
+site to send a test email. This review did not edit, deploy or test the
+contact-email flow. After contact changes land, recheck the live Worker and Pages versions and follow
 the owner-approved rollout below.
 
 The object atomically reserves **20 delivery attempts per rolling 60 seconds**,
@@ -131,7 +130,7 @@ need to be forwarded into this development path.
 The managed widget named `APS Contact Form` accepts `appliedpolicysystems.com`,
 `www.appliedpolicysystems.com`, and `apsllccode.pages.dev`. Its production site key,
 exact hostname list and secret are registered on the `apsllccode` Pages project;
-the secret is stored as a Cloudflare secret and is not present in source or Replit
+the secret is stored as a Cloudflare secret and is not present in source or local
 environment variables. We verified the widget settings, public values and secret
 type without reading the secret. The successful Nov 17 Pages deployment includes
 the verifier and challenge-claim call, but the route and persistence resources

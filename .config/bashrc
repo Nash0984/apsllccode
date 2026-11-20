@@ -1,5 +1,0 @@
-# Replit's interactive startup loads this project file after its base environment.
-# Do not replace ~/.bashrc or modify platform-managed files.
-if ! . "${BASH_SOURCE[0]%/*}/../scripts/activate-node-runtime.sh"; then
-  printf '%s\n' 'Workspace Node activation failed; see the error above. The shell remains open.' >&2
-fi
