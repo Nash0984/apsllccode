@@ -4,7 +4,11 @@ import { defineConfig } from 'vite';
 
 const uswds = path.resolve(import.meta.dirname, 'node_modules/@uswds/uswds');
 
-// Cloudflare builds still work without Replit-specific environment variables.
+// Local development: the API gateway (pnpm --filter @workspace/api-server run dev)
+// listens on API_PORT, default 5000. Vite forwards /api to it and keeps the
+// browser's Host header, so the gateway's same-origin check sees this server.
+const apiPort = Number(process.env.API_PORT || 5000);
+
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
   plugins: [react()],
@@ -20,7 +24,7 @@ export default defineConfig({
       scss: {
         loadPaths: [path.join(uswds, 'packages')],
         quietDeps: true,
-        silenceDeprecations: ['mixed-decls', 'global-builtin', 'import'],
+        silenceDeprecations: ['global-builtin', 'import'],
       },
     },
   },
@@ -30,6 +34,7 @@ export default defineConfig({
     port: Number(process.env.PORT || 5173),
     strictPort: true,
     allowedHosts: true,
+    proxy: { '/api': `http://127.0.0.1:${apiPort}` },
   },
   preview: { host: '0.0.0.0', port: Number(process.env.PORT || 5173), allowedHosts: true },
 });

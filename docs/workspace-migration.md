@@ -28,36 +28,11 @@ Pages projects select major 26, accepting later Node 26 patch releases. Full CI
 has passed on the official Node 26.13.1 runtime; a subsequent hosted Pages build
 has not been verified.
 
-**Replit runtime setup:** the base module still provides Node 24, but the
-managed development and validation workflows now select official Node 26
-through `scripts/with-node-runtime.sh`. The earlier deferral has been superseded.
-The module catalog and configured Nix channel could not supply 26; that was
-not evidence that Node 26 itself was unavailable.
-
-On a fresh environment, run `bash scripts/setup-node-runtime.sh`. It uses the
-upstream MIT-licensed nvm version manager recommended by Node.js, installs the
-latest binary patch of the major in `.nvmrc`, and verifies the archive's SHA-256
-against nodejs.org. Run it again deliberately to take later patch updates.
-Toolchain downloads remain in ignored `generated-artifacts/toolchains/`, not
-Git or deployed website assets. Installation requires upstream HTTPS access.
-
-New ordinary Replit Shells automatically activate Node 26 through the project's
-`.config/bashrc`; bare `node` and `pnpm` commands use it without a manual prefix.
-Reopen an existing shell to pick up the startup change. A fresh interactive
-shell was verified to select Node 26.13.1 and run pnpm itself under that runtime.
-
-Replit skips this interactive startup hook for agent/workflow contexts. Those
-entrypoints retain the launcher, for example
-`bash scripts/with-node-runtime.sh pnpm run ci`. Both paths source the same
-activation logic. On CI or another machine already running Node 26 the launcher
-uses that native runtime without downloading anything.
-
-The launcher exposes only the installed Nix `libatomic` library when required,
-not an entire older GCC library directory. It also runs the existing pnpm
-JavaScript entrypoint under the selected Node, avoiding its Nix Node-24 shebang.
-It never silently downgrades, downloads on workflow startup, changes credentials
-or weakens the package preflight guard. If a required runtime/library is missing,
-it stops with an error rather than using an unverified fallback.
+On a new computer, install Node with `nvm install` (it reads `.nvmrc`) and run
+`corepack enable` so pnpm matches `packageManager`. The Windows with WSL 2 steps
+are in [getting started](getting-started.md#set-up-a-computer-windows-with-wsl-2).
+Every package script starts with `scripts/check-node-runtime.mjs --preflight`,
+which stops with an error on any other Node major.
 
 - `pnpm run lint`: LLC/mailer checks, portfolio type checks and security lint.
 - `pnpm test`: application, browser, gateway and repository-tooling regressions.
@@ -67,11 +42,9 @@ it stops with an error rather than using an unverified fallback.
 - `pnpm run build:portfolio`: interactive portfolio build for the public domain.
 - `pnpm run build:static-gfo`: local reference build of the historical static portfolio.
 
-Start the managed **Applied Policy Systems**, **API Server**, and
-**Graham O’Neill — Portfolio** workflows for Replit preview. The LLC frontend
-uses Vite at `/`; the API artifact owns `/api`, and the portfolio owns
-`/personal-portfolio/`.
-There is no Vite API proxy. Ports are supplied by the managed workflows.
+For local previews, run `pnpm run dev:llc`, `pnpm --filter @workspace/api-server run dev`
+and `pnpm run dev:portfolio` in separate terminals (ports 5173, 5000 and 5174).
+The LLC's Vite server forwards `/api` to the gateway.
 The API artifact's development command runs the original gateway and a private
 Wrangler Pages runtime for the LLC; this is separate from the Express service.
 The Express service currently exposes only its health route, and this workspace
@@ -86,11 +59,6 @@ the API remains available and submissions report an honest unavailable response.
 Production mailer bindings are unchanged.
 No migration verification sends real email. Gemini secrets are forwarded using
 the existing environment allow-list, never logged or written into files.
-
-Post-merge setup uses a frozen pnpm lockfile, checks and tests before building.
-It uses pnpm's incremental, versioned dependency store rather than wiping
-`node_modules` or rejecting dependency updates while previews are active.
-Workflow reconciliation follows installation; failures must not be ignored.
 
 ## Explicit scaffold differences and Cloudflare configuration
 
@@ -127,7 +95,6 @@ deployments and automatic deployment on watched pushes. This supersedes the
 earlier absence-of-hosting assumption, not the requirement for an owner-approved
 release process. See [current verification](repository-verification.md) for
 the historical runtime observations and remote CI blocker. The Node 26 target
-and deferred Replit exception above supersede the earlier Node 24 target.
+above supersedes the earlier Node 24 target.
 Do not enable Cloudflare inbound Email Routing: the domain uses Google Workspace
-MX records. Replit's generic static publish target is not a replacement for
-Cloudflare Pages Functions and the mail Worker.
+MX records.
