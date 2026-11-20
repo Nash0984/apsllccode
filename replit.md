@@ -31,9 +31,9 @@ Read the root `AGENTS.md` for portable project instructions and `.agents/memory/
 - Portfolio: interactive app in `artifacts/personal-portfolio`, managed web
   workflow, preview `/personal-portfolio/`. The user explicitly requested an
   interactive, well-designed app rather than only a static-site port.
-- Legacy portfolio: keep `apps/portfolio` and its generator, CSS filters and
-  script-free CSP available for the existing Cloudflare build. The interactive
-  artifact may run its own JavaScript; do not loosen the legacy site's CSP.
+- `staticGFO`: keep `apps/staticGFO` and its generator, CSS filters and
+  script-free CSP for local reference only. Publish the interactive portfolio
+  built by `pnpm run build:portfolio` instead.
 - Mailer: `apps/mailer`; validation: `packages/shared`.
 
 Use the managed workflows rather than root `pnpm dev`. Frontend changes
