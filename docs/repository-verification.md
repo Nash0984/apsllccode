@@ -79,7 +79,7 @@ or redundant solely from their names.
   separators; it does not establish the behavior of this `**` pattern. This
   review did not change the live setting or infer that it caused a skipped
   build.
-- The personal domain is attached to the original static `apps/portfolio`
+- At the time of this check, the personal domain was attached to the original static `apps/staticGFO`
   project. The separate interactive portfolio under
   `artifacts/personal-portfolio` is not the current Cloudflare build source.
   That source choice remains unresolved; no root was changed.
@@ -660,7 +660,7 @@ the summary above remain available if that generated output is removed later.
   those triggers as part of the approved configuration change.
 - Automatic production deployment is enabled. A push to watched paths on
   `main` can publish changes; no push was made during this reconciliation.
-- The Cloudflare portfolio project still targets `apps/portfolio`, not the
+- At the time of this check, the Cloudflare portfolio project targeted the original static build, not the
   interactive artifact. A change of hosting target needs its own decision.
 - Live contact delivery, deployed mailer controls and paid AI behavior were
   not exercised. Local mocks and build success do not verify them.
