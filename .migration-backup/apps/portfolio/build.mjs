@@ -83,7 +83,7 @@ ${body.trimEnd()}
     <div class="wrap">
       <p class="footer-line">Graham O’Neill connects tax filing with safety-net eligibility.</p>
       <ul class="footer-links">
-        <li><a href="mailto:graham.oneill@gmail.com">graham.oneill@gmail.com</a></li>
+        <li><a href="mailto:[address removed]">[address removed]</a></li>
         <li><a href="https://www.linkedin.com/in/grahamoneill1">LinkedIn</a></li>
       </ul>
       <p>No tracking, no cookies.</p>
