@@ -1,5 +1,0 @@
-# Copy to .dev.vars for local development with `npm run dev:api`.
-# In production, set these in Cloudflare Pages > apsllccode > Settings > Variables and Secrets.
-GEMINI_API_KEY=
-# GEMINI_MODEL=gemini-3.5-flash
-# Contact form email needs no variables. It goes through the aps-mailer Worker service binding.
