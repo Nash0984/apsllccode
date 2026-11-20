@@ -1,8 +1,8 @@
 # Gmail contact-email retention setup
 
 This automation is prepared but is **not active** until you install and authorize
-it in your Google account. The connected Replit Gmail integration can read and
-send mail, but it does not have the permissions needed to create filters or move
+it in your Google account. Gmail connections used by coding agents can read and
+send mail, but they do not have the permissions needed to create filters or move
 messages to Trash. No mailbox messages have been changed.
 
 ## What it does

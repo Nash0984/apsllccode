@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import { mockupPreviewPlugin } from "./mockupPreviewPlugin";
 
-const rawPort = process.env.PORT || "5173";
+const rawPort = process.env.PORT || "5175";
 const port = Number(rawPort);
 
 if (Number.isNaN(port) || port <= 0) {
