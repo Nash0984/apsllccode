@@ -14,9 +14,9 @@ The interactive personal portfolio is a separate web artifact in
 `/personal-portfolio/`, with its own managed workflow. It retains the original
 professional content and brand assets, with client-side browsing interactions.
 The user expanded the port-only scope to request a well-designed interactive app.
-The original static portfolio remains in `apps/portfolio`, including its generator,
-pages, tests, self-hosted fonts, CSS filters and script-free CSP, so its existing
-Cloudflare build still works. The mail Worker remains in `apps/mailer`; shared
+The original static portfolio is preserved in `apps/staticGFO`, including its
+generator, pages, tests, self-hosted fonts, CSS filters and script-free CSP. It
+is a local reference, not a publishing target. The mail Worker remains in `apps/mailer`; shared
 validation remains in `packages/shared`.
 Legacy `@aps/*` names are retained for these packages to preserve consumers.
 
@@ -64,9 +64,8 @@ it stops with an error rather than using an unverified fallback.
 - `pnpm run ci`: full type checks, lint, tests and current application builds.
 - `pnpm run coverage`: original coverage reporting.
 - `pnpm run build:llc`: Cloudflare-compatible `dist` build.
-- `pnpm run build:portfolio`: original static generator.
-- `pnpm run build:portfolio:app`: interactive portfolio build, using its managed
-  artifact's build environment.
+- `pnpm run build:portfolio`: interactive portfolio build for the public domain.
+- `pnpm run build:static-gfo`: local reference build of the historical static portfolio.
 
 Start the managed **Applied Policy Systems**, **API Server**, and
 **Graham O’Neill — Portfolio** workflows for Replit preview. The LLC frontend

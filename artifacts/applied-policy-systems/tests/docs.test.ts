@@ -43,7 +43,7 @@ test('docs/', async (t) => {
 
   await t.test('every npm script the docs name exists', () => {
     const rootScripts = scripts('.');
-    const workspace: Record<string, string> = { '@aps/mailer': 'apps/mailer', '@aps/portfolio': 'apps/portfolio' };
+    const workspace: Record<string, string> = { '@aps/mailer': 'apps/mailer', '@aps/static-gfo': 'apps/staticGFO' };
     for (const f of docs) {
       for (const [, name, ws] of read(f).matchAll(/npm run ([\w:-]+)(?: -w (@aps\/[\w-]+))?/g)) {
         const available = ws ? scripts(workspace[ws]) : rootScripts;
