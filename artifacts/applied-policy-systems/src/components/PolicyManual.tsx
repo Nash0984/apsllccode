@@ -66,7 +66,7 @@ export function PolicyManual() {
   };
 
   const renderSystemResponse = (content: RouteResult) => {
-    if (content.error) return <p role="alert">The request failed: {content.message} No rule match was determined.</p>;
+    if (content.error) return <p role="alert">{content.message} No match was returned.</p>;
     if (!content || content.message === 'UNKNOWN') {
       return (
         <div className="usa-alert usa-alert--warning usa-alert--slim margin-0">
@@ -91,9 +91,9 @@ export function PolicyManual() {
             </h4>
           </div>
           <div className="usa-card__body">
-            <p className="text-bold">{t('simulators.aiDraft')}</p>
+            <p className="text-bold">Suggested match. Check the source before applying it.</p>
             <p className="sys-note">
-              <strong>Neural-to-rule trace:</strong> Gemini suggested <code>{node.ruleId}</code>.
+              <strong>How the match was picked:</strong> Gemini suggested <code>{node.ruleId}</code>.
               The server checked its response structure and allowed ID. The explanation below is a preset lookup,
               not generated reasoning or solver verification. A person must check whether this rule actually applies.
             </p>

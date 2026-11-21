@@ -6,7 +6,6 @@ import { useCase } from '../context/CaseContext';
 import { UNIFIED_VERIFICATION_ONTOLOGY, VERIFICATION_RULES, ExtractedField } from '../config/ontology';
 import { trackInteraction } from '../services/analytics';
 import { CaseNote } from './CaseNote';
-import { useStrings } from '../content/strings';
 
 type Persona = 'client' | 'worker';
 
@@ -23,7 +22,6 @@ const MAX_FILE_MB = 5;
 const MAX_FILE_BYTES = MAX_FILE_MB * BYTES_PER_MB;
 
 export function Sandbox() {
-  const { t } = useStrings();
   const { showToast } = useToast();
   const { activeCaseId, addEvent } = useCase();
   const [persona, setPersona] = useState<Persona>('worker');
@@ -148,7 +146,7 @@ export function Sandbox() {
           </optgroup>
         ))}
       </select>
-        <p id="sandbox-coverage">Five of nine topics have targeted extraction prompts. Unearned income, medical exemption, shelter/utilities and dependent care are unavailable here. The topic notes are simplified and unverified, not current program guidance. This experiment extracts visible details; it does not assess legal sufficiency, compliance or eligibility. Results may be incomplete or wrong.</p>
+      <p id="sandbox-coverage">Unavailable topics are marked in the list. The topic notes are simplified examples, not current program guidance. This experiment extracts visible details; it does not assess legal sufficiency, compliance or eligibility.</p>
 
       <div className="usa-summary-box margin-top-3" role="region" aria-labelledby="sandbox-source-title">
         <div className="usa-summary-box__body">
@@ -167,6 +165,7 @@ export function Sandbox() {
         </label>
         <span className="usa-hint" id="sandbox-file-hint">
           JPG, PNG or PDF, smaller than {MAX_FILE_MB} MB.
+          Use fictional information only. Selecting a file does not send it; choosing Analyze does.
         </span>
         <FileInput
           ref={fileInputRef}
@@ -209,7 +208,8 @@ export function Sandbox() {
             <h3 id="sandbox-results-title" className="font-heading-md margin-bottom-1">
               AI draft for {label(activeProtocol)}
             </h3>
-            <p className="text-bold margin-top-0">{t('simulators.aiDraft')}</p>
+            <p className="text-bold margin-top-0">Suggested values, not verified evidence.</p>
+            <p>Compare each value with your original. If it’s missing or wrong, don’t use it as a confirmed fact. This experiment doesn’t save corrections or decide whether the document is sufficient.</p>
             <ul className="usa-card-group">
               {extractedVariables.map((variable, idx) => {
                 return (

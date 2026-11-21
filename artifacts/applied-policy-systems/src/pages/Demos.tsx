@@ -21,19 +21,19 @@ const SYSTEMS = [
   {
     id: 'income-verification',
     roles: 'Applicant, caseworker, supervisor',
-    fixture: 'FY2026 SNAP calculation fixture, MD and PA only',
-    title: 'Income verification, end to end',
+    fixture: 'Fixed FY2026 SNAP rules; Maryland and Pennsylvania only',
+    title: 'Follow a SNAP income check',
     description:
-      'Follow one fictional SNAP application from applicant to caseworker to supervisor. Every calculation step shows its rule and citation. Runs entirely in your browser with fixed synthetic data.',
+      'As the applicant, choose sample income evidence and submit the case. As the caseworker, confirm the amount shown on the sample pay stub and review the calculation. Escalate to see how the supervisor returns the case for review.',
     component: <IncomeVerificationDemo />,
   },
   {
     id: 'snap-qc-review',
     roles: 'Reviewer, supervisor, director',
     fixture: 'One fictional active case, condensed review stages',
-    title: 'SNAP quality control review, end to end',
+    title: 'Review a fictional SNAP case',
     description:
-      'A separate quality control journey on a fictional active case: reviewer, supervisor and director, each with their own allowed actions. Runs entirely in your browser; nothing is transmitted.',
+      'Compare the certified and reviewed benefit amounts, record a finding, then switch roles to review and finalize it. This example covers one case where the amounts match.',
     component: <SnapQcDemo />,
   },
 ];
@@ -41,23 +41,23 @@ const SYSTEMS = [
 const DEMOS = [
   {
     id: 'document-check',
-    title: 'Document analysis',
+    title: 'Extract details from a sample document',
     description:
-      'Upload a sample document and choose a verification topic. The model extracts facts and drafts evidence notes for review beside the source; it does not verify compliance.',
+      'Choose a topic and upload a fictional document. Compare the suggested values with the original; treat missing or incorrect details as unresolved. The draft does not verify the document or send values to an eligibility calculation.',
     component: <Sandbox />,
   },
   {
     id: 'policy-questions',
     title: 'Policy questions',
     description:
-      'Ask a plain-language question about a program rule. The demo suggests a rule from a limited set and shows its source for review. It sends the question to Google’s Gemini API to make that suggestion.',
+      'Ask a sample question. Gemini suggests a match from a small set, and the site displays the saved explanation and source for that match. Read the source before relying on it.',
     component: <PolicyManual />,
   },
   {
     id: 'rule-to-logic',
-    title: 'Rule to logic',
+    title: 'Draft logic from rule text',
     description:
-      'Paste rule text for an AI draft in formal logic and a structured definition. The selected statute is a reference label only; it does not change the draft.',
+      'Paste sample rule text to get draft logic and a structured definition. The statute you select labels the draft; it does not guide the model. The site does not execute the draft.',
     component: <ExtractionEngine />,
   },
   {
@@ -164,24 +164,23 @@ export default function Demos() {
     <>
       <Seo
         title="Demos: sample workflows and AI experiments"
-        description="We show dated, synthetic simulations of SNAP income verification and quality-control workflows. Our separate AI experiments are limited and non-decisional."
+        description="Try our fictional SNAP income and quality-control workflows, or explore separate AI drafts that don’t make program decisions."
         path="/demos"
       />
       <div className="site-page-head demos-head" id="demos-overview">
         <GridContainer>
           <h1 className="font-heading-2xl margin-y-0">Demos</h1>
           <p className="usa-intro measure-5 margin-y-1">
-            Follow a rule from policy to calculation to a person&apos;s recorded decision.
+            Try a fictional case as an applicant or staff member, or try an AI draft and see what it leaves for a person to check.
           </p>
           <p className="demos-limits" aria-label="Limits that apply to every demo">
-            <strong>Fictional data only.</strong> No real household data, no official decisions, no live systems.
-            A person decides every outcome.
+            <strong>Fictional data only.</strong> The simulations don’t connect to agency systems or give official decisions.
           </p>
 
           <nav aria-label="Demos on this page" className="demos-chooser">
             <div className="demos-chooser__group">
               <h2 className="font-heading-md margin-y-0">Start a system simulation</h2>
-              <p className="demos-chooser__note">Dated synthetic fixtures. Runs in your browser; nothing is sent.</p>
+              <p className="demos-chooser__note">Work through a sample case in your browser. The case data isn’t sent anywhere.</p>
               <ul className="demos-chooser__list">
                 {SYSTEMS.map((demo) => (
                   <li key={demo.id}>
@@ -196,7 +195,7 @@ export default function Demos() {
             </div>
             <div className="demos-chooser__group demos-chooser__group--ai">
               <h2 className="font-heading-md margin-y-0">Focused AI experiments</h2>
-              <p className="demos-chooser__note">Isolated and non-decisional. Submissions go to Gemini.</p>
+              <p className="demos-chooser__note">Try drafts, not decisions. Submitted samples go to Google’s Gemini API.</p>
               <ul className="demos-chooser__list demos-chooser__list--compact">
                 {DEMOS.map((demo) => (
                   <li key={demo.id}>
@@ -223,7 +222,7 @@ export default function Demos() {
             <dl className="demos-facts">
               <div><dt>Roles</dt><dd>{demo.roles}</dd></div>
               <div><dt>Data</dt><dd>{demo.fixture}</dd></div>
-              <div><dt>Network</dt><dd>None; reset and download stay on this device</dd></div>
+              <div><dt>Case data</dt><dd>Stays in this browser; downloads stay on this device</dd></div>
             </dl>
             <div className="demo-panel margin-top-3">{demo.component}</div>
             <p className="margin-bottom-0"><a className="usa-link" href="#demos-overview">Back to all demos</a></p>
@@ -239,13 +238,11 @@ export default function Demos() {
 
       <section className="padding-y-6 border-top-1px border-base-lighter" aria-labelledby="ai-experiments-title">
         <GridContainer>
-          <p className="site-eyebrow site-eyebrow--dark">Isolated, limited, non-decisional</p>
+          <p className="site-eyebrow site-eyebrow--dark">Separate from the simulations</p>
           <h2 id="ai-experiments-title" className="font-heading-xl margin-top-1">Focused AI experiments</h2>
           <p className="measure-5">
-            Narrow experiments, not systems. Try document analysis, a limited rule suggestion, a draft that turns policy
-            text into logic, or a review of your session log. Each is an AI-supported starting point for review, not an
-            eligibility or tax decision. The examples use simplified content from free tax filing, tax credits, SNAP,
-            Medicaid and LIHEAP.
+            Each experiment does one task and leaves the result for you to check. Choose an example below or
+            start by setting a fictional case ID so you can download what the session recorded.
           </p>
           <DemoNotice />
           <div className="demos-setup">

@@ -14,7 +14,7 @@ const STRINGS = {
     "caseNote": {
       "before": "To use this demo,",
       "link": "enter a sample case ID",
-      "after": "at the top of the page."
+      "after": "in the experiment setup."
     },
     "aiDraft": "AI draft. Check it against the cited rule.",
     "policyManual": {
@@ -25,17 +25,17 @@ const STRINGS = {
       "processing": {
         "analyzing": "Reading your question…",
         "querying": "Looking for the rule…",
-        "verifying": "Finding the rule source…"
+        "verifying": "Waiting for a suggested match…"
       },
       "chat": {
         "userRole": "Your question",
-        "systemRole": "Answer",
+        "systemRole": "Suggested match",
         "activeCase": "Case",
         "authoritativeRetrieval": "Rule",
         "statutoryAuthority": "Legal source",
         "policyParameters": "What the rule says",
         "systemLogic": "Steps to apply it",
-        "unknownResponse": "No likely rule matched your question. Try other words, or ask a policy expert."
+        "unknownResponse": "No likely rule matched your question. Try asking about one of the three example topics."
       }
     }
   }

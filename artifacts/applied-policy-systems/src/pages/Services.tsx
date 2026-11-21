@@ -3,7 +3,6 @@ import { GridContainer } from '@trussworks/react-uswds';
 import { Seo } from '../components/Seo';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
-import { claimText } from '@workspace/website-claims';
 
 /** Every other service section gets a light background, so sections read as separate bands. */
 const isShadedBand = (index: number) => index % 2 === 1;
@@ -15,20 +14,20 @@ export default function Services() {
         <GridContainer>
           <Seo
             title="Services"
-            description="We map program workflows, write source-linked requirements and test selected tax and benefit rules with small prototypes."
+            description="We map service handoffs, write requirements tied to policy and build small prototypes. See what each engagement can deliver."
             path="/services"
           />
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
           <h1 id="services-title" className="font-heading-2xl margin-top-1">
-            Connect program rules to operations and software
+            Choose what your team needs to review or build
           </h1>
           <p className="usa-intro measure-5">
-            A program rule can affect a form, referral, case review or software result. We help teams map those steps,
-            write requirements they can check and identify questions that need a program decision.
+            You might need to redesign a referral, prepare requirements for a vendor or see whether a rule works
+            in software. Start with the decision your team needs to make and what would help it make that decision.
           </p>
           <p className="measure-5">
-            Founder {claimText('identity.founder-name')} has {claimText('career.experience-years')} of experience in benefits and tax programs, including directing the
-            Office of Benefits Access at the Maryland Department of Human Services.
+            We agree on which rules, handoffs and sample cases to cover, who will review the work and what’s
+            outside the engagement.
           </p>
           <nav aria-label="Services on this page">
             <ul className="site-jumplinks">
@@ -92,7 +91,7 @@ export default function Services() {
       <section className="padding-y-6 bg-base-lightest" aria-labelledby="grounded-title">
         <GridContainer>
           <h2 id="grounded-title" className="font-heading-xl margin-top-0">
-            Clear sources. Tested rules. Human judgment.
+            What your team can check before accepting the work
           </h2>
           <ul className="usa-list measure-7">
             <li>Trace requirements to the policy source, jurisdiction and effective date.</li>
@@ -105,13 +104,17 @@ export default function Services() {
       <section className="site-cta padding-y-6" aria-labelledby="start-title">
         <GridContainer>
           <h2 id="start-title" className="font-heading-lg margin-top-0">
-            Not sure which fits?
+            Not sure where to start?
           </h2>
           <p className="measure-5">
-            Tell us the program, the system and the problem. We’ll say plainly if we can help.
+            Send us a short description of the problem and the decision or deadline ahead. Or look through the
+            simulations to see how we explain what software does and what staff still need to check.
           </p>
           <Link className="usa-button usa-button--big" to="/contact">
             Talk about your project
+          </Link>
+          <Link className="usa-button usa-button--outline" to="/demos">
+            Try the sample workflows
           </Link>
         </GridContainer>
       </section>

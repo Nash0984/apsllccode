@@ -9,7 +9,7 @@ const CAREER = [
     years: claimText("career.maryland-range", "years"),
     org: claimText("career.maryland-company"),
     role: claimText("career.maryland-title", "short"),
-    note: "Led a new office for benefits outreach, renewals and free tax help.",
+    note: `Led a new office for benefits outreach, renewals and free tax help. He designed the benefit navigator model and wrote the application for ${claimText("results.navigator-cash-match")} in state matching funds, a figure he reported separately from the published cohort results.`,
   },
   {
     years: claimText("career.prosperity-range", "years"),
@@ -21,7 +21,7 @@ const CAREER = [
     years: claimText("career.cwf-range", "years"),
     org: claimText("career.cwf-company"),
     role: claimText("career.cwf-title"),
-    note: "Moved free tax filing online when COVID-19 closed tax sites.",
+    note: "Worked with site managers and partners to move free tax filing online when COVID-19 closed tax sites.",
   },
   {
     years: claimText("career.philadelphia-revenue-range", "years"),
@@ -50,17 +50,17 @@ export default function About() {
         <GridContainer>
           <Seo
             title="About"
-            description="We connect tax and benefit program rules to workflows, source-linked requirements and small prototypes."
+            description="We draw on experience in benefits access, free tax preparation and public administration. Meet our founder and see how we work."
             path="/about"
           />
           <p className="site-eyebrow site-eyebrow--dark">About</p>
           <h1 id="about-title" className="font-heading-2xl margin-top-1">
-            Experience inside tax and benefits programs
+            The program experience behind the firm
           </h1>
           <p className="usa-intro measure-5">
-            Applied Policy Systems LLC was founded in Pennsylvania in {claimText("career.aps-founded")}. We work with agencies and vendors on
-            tax-filing and public-benefit systems, drawing on examples from free tax filing, tax credits, SNAP,
-            Medicaid and LIHEAP.
+            Applied Policy Systems LLC was founded in Pennsylvania in {claimText("career.aps-founded")}. We bring
+            experience with the way programs run to decisions about how their tools should work: from helping
+            families claim tax credits to handling a benefits renewal.
           </p>
         </GridContainer>
       </section>
@@ -94,7 +94,7 @@ export default function About() {
 
         <section className="margin-top-6" aria-labelledby="career-title">
           <h2 id="career-title" className="font-heading-xl">
-            Career
+            Graham’s work before APS
           </h2>
           <ul className="usa-list usa-list--unstyled">
             {CAREER.map((item) => (
@@ -119,8 +119,9 @@ export default function About() {
             How we work
           </h2>
           <p className="measure-5">
-            We trace requirements to their sources and test them with sample cases. Prototypes help teams inspect the
-            logic; they do not make program decisions.
+            We make it clear what a team can verify in a sample case and what still needs a program decision.
+            A prototype can show how a calculation responds to a corrected fact; it doesn’t decide whether a
+            person qualifies.
           </p>
         </section>
 

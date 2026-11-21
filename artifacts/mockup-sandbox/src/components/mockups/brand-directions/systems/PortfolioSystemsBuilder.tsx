@@ -59,9 +59,9 @@ export default function PortfolioSystemsBuilder() {
             <div className="bb-hero-layout">
               <div className="bb-hero-copy">
                 <p className="bb-kicker">Proposed · BRAND-PORT-2 · Systems Builder</p>
-                <span className="bb-status">Proposed direction</span>
+                <span className="bb-status">Proposed direction · Copy review v2 · November 21, 2026</span>
                 <h1>{brand.voice.headline}</h1>
-                <p className="bb-lede">A personal identity for the person who can trace a public program from policy language to the point where someone has to use it—and show how the software was built along the way.</p>
+                <p className="bb-lede">I follow a rule from the policy to the form, the calculation and the staff decision. I show where I made a choice and what you can check in the code.</p>
                 <div className="bb-downloads" aria-label="Download proposed direction files">
                   <a href={jsonDownload(brand)} download="brand-port-2-tokens.json">Download palette JSON</a>
                   <a href={cssDownload(brand)} download="brand-port-2-palette.css">Download palette CSS</a>
@@ -78,7 +78,7 @@ export default function PortfolioSystemsBuilder() {
           <section className="bb-section" id="port2-direction">
             <div className="bb-section-head">
               <p className="bb-kicker">01 / Identity rationale</p>
-              <h2>Make the system understandable, then make the work inspectable.</h2>
+              <h2>Show what the software does with a rule.</h2>
               <p>“Systems Builder” foregrounds the bridge between public-program judgment and hands-on engineering. It is not a claim about a particular software product or production outcome.</p>
             </div>
             <div className="bb-rail">
@@ -96,14 +96,14 @@ export default function PortfolioSystemsBuilder() {
             </div>
             <div className="bb-panel bb-project">
               <div className="bb-project-top">
-                <h3 className="bb-project-title">From rule language to a reviewable path</h3>
+                <h3 className="bb-project-title">What happens when the same case crosses a rule change?</h3>
                 <span className="bb-project-label">Illustrative specimen · no project facts</span>
               </div>
-              <p className="bb-lede">A reader should be able to see the public-service question, what I contributed, and where the record can be checked.</p>
+              <p className="bb-lede">For a dated calculation, I’d show which facts stayed the same, where the code selected a different rule and what the result leaves for staff to verify.</p>
               <ol className="bb-project-flow">
                 <li><strong>Program question</strong> What was hard to understand, operate or maintain?</li>
                 <li><strong>My contribution</strong> Name the decisions, artifacts and shared team work separately.</li>
-                <li><strong>Evidence &amp; boundary</strong> Link source, period, geography and what the source does not establish.</li>
+                <li><strong>Source and limits</strong> Link to the dated rule, the calculation and the test. Say what wasn’t run or verified.</li>
               </ol>
               <p className="bb-meta">Source note belongs beside the claim · role attribution stays explicit · no unsupported result figure.</p>
             </div>

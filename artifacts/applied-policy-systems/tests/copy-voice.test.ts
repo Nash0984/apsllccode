@@ -21,16 +21,13 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   const extractionEngine = readFileSync(new URL("../src/components/ExtractionEngine.tsx", import.meta.url), "utf8");
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const guide = readFileSync(new URL("../../../docs/website-voice.md", import.meta.url), "utf8");
-  assert.match(home, /We help agencies and vendors trace program rules through the workflows and software that apply them/);
-  assert.match(home, /small prototypes make the logic available for\s+review, not production use/);
-  assert.match(home, /Make tax and benefit rules easier to inspect/);
-  assert.match(servicesPage, /Connect program rules to operations and software/);
-  assert.doesNotMatch(`${home}\n${servicesPage}`, /Three ways we help/);
-  assert.match(home, /Building or improving a public-service system/);
-  assert.match(home, /From policy to tools people can use/);
+  assert.match(home, /We help teams map those changes/);
+  assert.match(home, /not APS engagements/);
+  assert.doesNotMatch(`${home}\n${servicesPage}`, /Graham|identity\.founder-name|career\.experience-years/);
+  assert.doesNotMatch(`${home}\n${servicesPage}`, /Three ways we help/i);
   assert.match(about, /founded in Pennsylvania in \{claimText\("career\.aps-founded"\)\}/);
   assert.match(about, /He directed the Office of Benefits Access at the Maryland Department of Human Services/);
-  assert.match(about, /Prototypes help teams inspect the\s+logic; they do not make program decisions/);
+  assert.match(about, /it doesn’t decide whether a\s+person qualifies/);
   assert.match(about, /width-full height-auto radius-lg shadow-2/);
   assert.deepStrictEqual(
     SERVICES.map(({ title }) => title),
@@ -40,9 +37,8 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
       "Prototype traceable rules and tools",
     ],
   );
-  assert.match(servicesPage, /Clear sources\. Tested rules\. Human judgment\./);
   assert.match(servicesPage, /jurisdiction and effective date/);
-  assert.match(home, /sample cases to compare expected and observed results/);
+  assert.match(home, /compare expected and observed results/);
   assert.match(servicesPage, /sample scenarios/);
   assert.match(demos, /These are prototypes\. Use fictional data only/);
   assert.match(demos, /Documents, questions, rule text/);
@@ -51,8 +47,8 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(demos, /sends event contents, but not the case\s+ID, to Gemini/);
   assert.doesNotMatch(demos, /anything you enter or upload is sent to Google/);
   assert.match(demos, /not tax or eligibility decisions/);
-  assert.match(demos, /Google’s Gemini API to make that suggestion/);
-  assert.match(demos, /it does not verify compliance/);
+  assert.match(demos, /Gemini suggests a match from a small set/);
+  assert.match(demos, /does not verify the document or send values to an eligibility calculation/);
   assert.match(demos, /Download your session log/i);
   assert.doesNotMatch(demos, /session log is ready to review/);
   assert.match(sandbox, /Model-extracted value/);
@@ -79,14 +75,12 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(contact, /required/);
   assert.match(contact, /Delivery not confirmed/);
   assert.doesNotMatch(contact, /Eligibility and quality control expertise/);
-  assert.match(html, /description" content="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes\./);
-  assert.match(html, /og:description" content="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes\./);
-  assert.match(html, /twitter:description" content="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes\./);
+  const homeDescription = home.match(/<Seo\b[\s\S]*?\bdescription="([^"]+)"/)?.[1];
+  assert.ok(homeDescription);
+  for (const key of ['description', 'og:description', 'twitter:description']) {
+    assert.equal(html.match(new RegExp(`(?:property|name)="${key}" content="([^"]+)"`))?.[1], homeDescription);
+  }
   assert.doesNotMatch(html, /Benefits eligibility and policy expertise/);
-  assert.match(servicesPage, /description="We map program workflows/);
-  assert.match(about, /description="We connect tax and benefit program rules/);
-  assert.match(demos, /description="We show dated, synthetic simulations/);
-  assert.match(contact, /description="Contact us to discuss program workflows/);
   assert.match(privacy, /description="What information this website collects/);
   assert.match(terms, /description="Terms for using the Applied Policy Systems website/);
   assert.match(notFound, /<title>Page not found \| Applied Policy Systems<\/title>/);
@@ -120,11 +114,11 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
 
   assert.match(descriptions.home, /^We help\b/);
   assert.match(descriptions.services, /^We map\b/);
-  assert.match(descriptions.about, /^We connect tax and benefit program rules\b/);
-  assert.match(descriptions.contact, /^Contact us to discuss program workflows\b/);
+  assert.match(descriptions.about, /^We draw on experience\b/);
+  assert.match(descriptions.contact, /\bTell us\b/);
   assert.match(descriptions.privacy, /^What information\b/);
   assert.match(descriptions.terms, /^Terms for using\b/);
-  assert.match(descriptions.demos, /^We show dated, synthetic simulations\b/);
+  assert.match(descriptions.demos, /our fictional SNAP.*separate AI drafts/);
   assert.equal(
     new Set(Object.values(descriptions)).size,
     Object.keys(descriptions).length,
@@ -160,9 +154,10 @@ test("APS results are linked to public sources and prototypes stay bounded", () 
   assert.match(prototypes.deliverables.join(" "), /limits and decisions that need a person/);
 });
 
-test("system demo copy keeps human decisions and canonical engine requirements explicit", () => {
+test("system demo copy distinguishes human decisions, drafts and separate source checks", () => {
   const guide = readFileSync(new URL("../src/components/demos/NeurosymbolicGuide.tsx", import.meta.url), "utf8");
   const demos = readFileSync(new URL("../src/pages/Demos.tsx", import.meta.url), "utf8");
+  const income = readFileSync(new URL("../src/components/demos/IncomeVerificationDemo.tsx", import.meta.url), "utf8");
   assert.match(guide, /We require a person to review every eligibility determination/);
   assert.match(guide, /same versioned deterministic engine and governing rule set as the whole system/);
   assert.match(guide, /not a separate prompt-based copy/);
@@ -171,5 +166,10 @@ test("system demo copy keeps human decisions and canonical engine requirements e
   assert.match(guide, /This page does not run that integrated application/);
   assert.match(guide, /not safeguards all implemented by this demo/);
   assert.match(demos, /not connected to the integrated eligibility engine/);
+  assert.match(demos, /Fixed FY2026 SNAP rules; Maryland and Pennsylvania only/);
+  assert.match(income, /doesn’t run the separately tested/);
+  assert.match(income, /FY2026\/FY2027 reference calculator/);
+  assert.match(guide, /does not execute a solver\s+in that step/);
+  assert.match(guide, /It is not the Policy questions experiment or a live service/);
   assert.doesNotMatch(guide, /\bI (?:build|require|help|make|use)\b/);
 });

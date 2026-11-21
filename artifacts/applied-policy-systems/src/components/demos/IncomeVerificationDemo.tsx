@@ -259,7 +259,7 @@ export function IncomeVerificationDemo() {
         <summary>Source boundaries and what this simulation does not do</summary>
         <ul className="usa-list">
           <li>Rule dates are the FY2026 fixture: {RULE_PERIOD.from} through {RULE_PERIOD.to}. Other dates stop with an error.</li>
-          <li>The source uses federal tables for the 48 states and DC; this demo has only MD and PA fixtures. Other states stop with an error.</li>
+          <li>This browser simulation accepts Maryland and Pennsylvania only. It doesn’t run the separately tested FY2026/FY2027 reference calculator, which uses federal tables for the 48 states and DC. That source check was not a state determination or a live demo.</li>
           <li>State rounding is simplified to the source's whole-dollar rules.</li>
           <li>Citations show which rule each step follows. They are not legal validation.</li>
           <li>No nonfinancial eligibility (identity, residency, work rules, citizenship) is checked.</li>

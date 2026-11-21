@@ -8,6 +8,9 @@ import { ToastProvider } from './context/ToastContext';
 import { CaseProvider } from './context/CaseContext';
 import App from './App.tsx';
 
+// React supplies the active route's metadata once the client app starts.
+document.head.querySelectorAll('[data-site-metadata-fallback]').forEach((tag) => tag.remove());
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HelmetProvider>

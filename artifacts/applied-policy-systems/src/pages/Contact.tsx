@@ -151,13 +151,13 @@ export default function Contact() {
 
   return (
     <GridContainer className="padding-y-6">
-      <Seo title="Contact" description="Contact us to discuss program workflows, source-linked requirements or tax and benefit system prototypes." path="/contact" />
+      <Seo title="Contact" description="Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces." path="/contact" />
       <h1 className="font-heading-2xl margin-top-0">Contact</h1>
       <p className="usa-intro measure-5">
-        Tell us about the program, the system and the deadline.
+        Tell us who you serve, what isn’t working and what decision or deadline you’re facing. A short description is enough to start.
       </p>
       <p className="measure-5">
-        You can also email{' '}
+        Please don’t include tax returns, case files or other sensitive records. You can also email{' '}
         <a className="usa-link" href={`mailto:${CONTACT_EMAIL}`}>
           {CONTACT_EMAIL}
         </a>

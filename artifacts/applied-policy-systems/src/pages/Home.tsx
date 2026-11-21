@@ -4,28 +4,26 @@ import { Seo } from '../components/Seo';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
 import { PROOF } from '../content/proof';
-import { claimText } from '@workspace/website-claims';
 
 export default function Home() {
   return (
     <>
       <Seo
-        description="We help agencies and vendors trace tax and benefit rules into workflows, source-linked requirements, sample-case tests and small prototypes."
+        description="We help public-service teams map how people get help, write requirements tied to policy and test selected rules before a build."
         path="/"
       />
 
       <section className="site-hero" aria-labelledby="hero-title">
         <GridContainer>
           <div className="tablet-lg:grid-col-9">
-            <p className="site-eyebrow">For teams building tax and public-benefit systems</p>
+            <p className="site-eyebrow">For agencies, service partners and vendors</p>
             <h1 id="hero-title" className="site-hero__title">
-              Make tax and benefit rules easier to inspect.
+              Make public services easier to deliver.
             </h1>
             <p className="site-hero__lede">
-              We help agencies and vendors trace program rules through the workflows and software that apply them. We
-              tie requirements to their sources and test selected cases; small prototypes make the logic available for
-              review, not production use. Founder {claimText('identity.founder-name')} brings {claimText('career.experience-years')} of experience across free tax filing,
-              tax credits, SNAP, Medicaid and LIHEAP.
+              A new rule may change what a resident fills out, what staff need to check or what software calculates.
+              We help teams map those changes, write requirements they can verify and try small prototypes before
+              committing to a build.
             </p>
             <div className="site-hero__actions">
               <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">
@@ -43,7 +41,7 @@ export default function Home() {
         <GridContainer>
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
           <h2 id="services-title" className="font-heading-xl margin-top-1">
-            How we help connect policy and services
+            What you can ask us to work on
           </h2>
           <ul className="site-cards" aria-label="Services">
             {SERVICES.map((service) => (
@@ -59,12 +57,13 @@ export default function Home() {
 
       <section className="site-proof padding-y-8" aria-labelledby="proof-title">
         <GridContainer>
-          <p className="site-eyebrow site-eyebrow--dark">Track record</p>
+          <p className="site-eyebrow site-eyebrow--dark">Public-program examples</p>
           <h2 id="proof-title" className="font-heading-xl margin-top-1">
-            Results from inside the programs
+            What outreach and service delivery can achieve
           </h2>
           <p className="measure-5 font-body-md">
-            {claimText('identity.founder-name')} ran benefits and tax programs for {claimText('career.experience-years')}. Each linked report supports its cited program result; owner-reported context is labeled separately.
+            These are results reported by public agencies and their partners, not APS engagements. They illustrate
+            different paths to getting help: outreach, local navigation and free tax preparation.
           </p>
           <ul className="site-proof__list">
             {PROOF.map((point) => (
@@ -85,30 +84,29 @@ export default function Home() {
         <GridContainer>
           <div className="grid-row grid-gap-lg">
             <div className="tablet-lg:grid-col-5">
-              <p className="site-eyebrow site-eyebrow--dark">How it works</p>
+              <p className="site-eyebrow site-eyebrow--dark">How we work</p>
               <h2 id="process-title" className="font-heading-xl margin-top-1">
-                From policy to tools people can use
+                Follow the rule through the service
               </h2>
               <p className="font-body-md">
-                We start with the law, program rules and tax-filing guidance. Then we trace each requirement and test
-                back to its source—whether the example is a filing workflow, SNAP, Medicaid or LIHEAP.
+                Start with one place people get stuck, such as a filing referral that goes cold or a benefits
+                application staff send back for missing evidence.
               </p>
             </div>
             <div className="tablet-lg:grid-col-7">
               <ol className="usa-process-list">
                 <li className="usa-process-list__item">
-                  <h3 className="usa-process-list__heading">Read the rules and the system together</h3>
-                  <p className="margin-top-05">We map how your system applies each rule today, and where it drifts.</p>
+                  <h3 className="usa-process-list__heading">Find where the handoff breaks down</h3>
+                  <p className="margin-top-05">We map what the resident, staff and software do, and where they need better information.</p>
                 </li>
                 <li className="usa-process-list__item">
                   <h3 className="usa-process-list__heading">Write requirements and tests tied to the rule</h3>
-                  <p className="margin-top-05">Each one cites its source, so policy staff and engineers check the same thing.</p>
+                  <p className="margin-top-05">Policy staff can check the interpretation; engineers can check whether the system applies it.</p>
                 </li>
                 <li className="usa-process-list__item">
-                  <h3 className="usa-process-list__heading">Check the build, case by case</h3>
+                  <h3 className="usa-process-list__heading">Check what happens in sample cases</h3>
                   <p className="margin-top-05">
-                    We use sample cases to compare expected and observed results, and flag questions that need a
-                    program decision.
+                    We compare expected and observed results, and flag questions that still need a program decision.
                   </p>
                 </li>
               </ol>
@@ -122,11 +120,11 @@ export default function Home() {
           <div className="grid-row grid-gap flex-align-center">
             <div className="tablet-lg:grid-col-8">
               <h2 id="cta-title" className="font-heading-lg margin-0">
-                Building or improving a public-service system?
+                What needs to work differently?
               </h2>
               <p className="margin-bottom-0">
-                Tell us what the system needs to do, who it serves and what you need next. We’ll say plainly if we
-                can help.
+                Tell us who the service is for and where the work is getting stuck. We’ll say whether we can help
+                and suggest a starting point.
               </p>
             </div>
             <div className="tablet-lg:grid-col-4 tablet-lg:text-right margin-top-2 tablet-lg:margin-top-0">
