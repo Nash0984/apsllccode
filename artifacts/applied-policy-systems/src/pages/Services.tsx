@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
-import { Seo } from '../components/Seo';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
 
@@ -12,11 +11,6 @@ export default function Services() {
     <>
       <section className="site-page-head" aria-labelledby="services-title">
         <GridContainer>
-          <Seo
-            title="Services"
-            description="We map service handoffs, write requirements tied to policy and build small prototypes. See what each engagement can deliver."
-            path="/services"
-          />
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
           <h1 id="services-title" className="font-heading-2xl margin-top-1">
             Choose what your team needs to review or build

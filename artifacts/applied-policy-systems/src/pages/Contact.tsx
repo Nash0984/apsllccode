@@ -1,7 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CharacterCount, GridContainer } from '@trussworks/react-uswds';
-import { Seo } from '../components/Seo';
 import { CONTACT_EMAIL } from '../components/Layout';
 import { CONTACT_LIMITS, topicPrefix } from '../../server/contactLimits.ts';
 import { ContactVerification, type VerificationState } from '../components/ContactVerification';
@@ -151,7 +150,6 @@ export default function Contact() {
 
   return (
     <GridContainer className="padding-y-6">
-      <Seo title="Contact" description="Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces." path="/contact" />
       <h1 className="font-heading-2xl margin-top-0">Contact</h1>
       <p className="usa-intro measure-5">
         Tell us who you serve, what isn’t working and what decision or deadline you’re facing. A short description is enough to start.

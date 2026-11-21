@@ -3,23 +3,19 @@ import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import { PROOF } from "../src/content/proof.ts";
 import { SERVICES } from "../src/content/services.ts";
+import { APS_METADATA } from "../src/content/page-metadata.ts";
 import { t } from "../src/content/strings.ts";
 
 test("APS copy uses a company voice and keeps its service themes distinct", () => {
   const home = readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8");
   const about = readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8");
   const servicesPage = readFileSync(new URL("../src/pages/Services.tsx", import.meta.url), "utf8");
-  const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
-  const terms = readFileSync(new URL("../src/pages/Terms.tsx", import.meta.url), "utf8");
-  const notFound = readFileSync(new URL("../src/pages/NotFound.tsx", import.meta.url), "utf8");
-  const seo = readFileSync(new URL("../src/components/Seo.tsx", import.meta.url), "utf8");
   const contact = readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8");
   const demos = readFileSync(new URL("../src/pages/Demos.tsx", import.meta.url), "utf8");
   const contactRequest = readFileSync(new URL("../src/components/contactRequest.ts", import.meta.url), "utf8");
   const sandbox = readFileSync(new URL("../src/components/Sandbox.tsx", import.meta.url), "utf8");
   const policyManual = readFileSync(new URL("../src/components/PolicyManual.tsx", import.meta.url), "utf8");
   const extractionEngine = readFileSync(new URL("../src/components/ExtractionEngine.tsx", import.meta.url), "utf8");
-  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const guide = readFileSync(new URL("../../../docs/website-voice.md", import.meta.url), "utf8");
   assert.match(home, /We help teams map those changes/);
   assert.match(home, /not APS engagements/);
@@ -75,57 +71,28 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(contact, /required/);
   assert.match(contact, /Delivery not confirmed/);
   assert.doesNotMatch(contact, /Eligibility and quality control expertise/);
-  const homeDescription = home.match(/<Seo\b[\s\S]*?\bdescription="([^"]+)"/)?.[1];
-  assert.ok(homeDescription);
-  for (const key of ['description', 'og:description', 'twitter:description']) {
-    assert.equal(html.match(new RegExp(`(?:property|name)="${key}" content="([^"]+)"`))?.[1], homeDescription);
-  }
-  assert.doesNotMatch(html, /Benefits eligibility and policy expertise/);
-  assert.match(privacy, /description="What information this website collects/);
-  assert.match(terms, /description="Terms for using the Applied Policy Systems website/);
-  assert.match(notFound, /<title>Page not found \| Applied Policy Systems<\/title>/);
-  assert.match(notFound, /name="description"/);
-  assert.match(notFound, /property="og:description"/);
-  assert.match(notFound, /name="twitter:description"/);
-  assert.match(seo, /name="twitter:title" content=\{fullTitle\}/);
-  assert.match(seo, /name="twitter:description" content=\{description\}/);
   assert.match(t("simulators.policyManual.header.subtitle"), /suggests a rule from a limited set/);
   assert.match(t("simulators.policyManual.chat.unknownResponse"), /No likely rule matched/);
 });
 
 test("APS SEO descriptions use company voice where natural and stay page-specific", () => {
-  const pageSources = {
-    home: readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8"),
-    services: readFileSync(new URL("../src/pages/Services.tsx", import.meta.url), "utf8"),
-    about: readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8"),
-    contact: readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8"),
-    demos: readFileSync(new URL("../src/pages/Demos.tsx", import.meta.url), "utf8"),
-    privacy: readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8"),
-    terms: readFileSync(new URL("../src/pages/Terms.tsx", import.meta.url), "utf8"),
-  };
-  const descriptions = Object.fromEntries(
-    Object.entries(pageSources).map(([page, source]) => {
-      const match = source.match(/<Seo\b[\s\S]*?\bdescription="([^"]+)"/);
-      assert.ok(match, `${page} should provide an SEO description`);
-      return [page, match[1]];
-    }),
-  );
-  const seo = readFileSync(new URL("../src/components/Seo.tsx", import.meta.url), "utf8");
-
-  assert.match(descriptions.home, /^We help\b/);
-  assert.match(descriptions.services, /^We map\b/);
-  assert.match(descriptions.about, /^We draw on experience\b/);
-  assert.match(descriptions.contact, /\bTell us\b/);
-  assert.match(descriptions.privacy, /^What information\b/);
-  assert.match(descriptions.terms, /^Terms for using\b/);
-  assert.match(descriptions.demos, /our fictional SNAP.*separate AI drafts/);
+  const { pages, notFound } = APS_METADATA;
+  assert.match(pages["/"].description, /^We help\b/);
+  assert.doesNotMatch(pages["/"].description, /Benefits eligibility and policy expertise/);
+  assert.match(pages["/services"].description, /^We map\b/);
+  assert.match(pages["/about"].description, /^We draw on experience\b/);
+  assert.match(pages["/contact"].description, /\bTell us\b/);
+  assert.match(pages["/privacy"].description, /^What information this website collects/);
+  assert.match(pages["/terms"].description, /^Terms for using the Applied Policy Systems website/);
+  assert.match(pages["/demos"].description, /our fictional SNAP.*separate AI drafts/);
+  assert.equal(notFound.title, "Page not found | Applied Policy Systems");
+  assert.match(notFound.description, /could not be found/);
+  const descriptions = [...Object.values(pages), notFound].map(({ description }) => description);
   assert.equal(
-    new Set(Object.values(descriptions)).size,
-    Object.keys(descriptions).length,
+    new Set(descriptions).size,
+    descriptions.length,
     "SEO descriptions should reflect their own pages rather than reuse one template",
   );
-  assert.match(seo, /<meta name="description" content=\{description\}/);
-  assert.match(seo, /<meta property="og:description" content=\{description\}/);
 });
 
 test("APS contact feedback uses company voice without forcing it into form errors", () => {

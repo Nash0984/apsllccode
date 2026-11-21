@@ -1,6 +1,8 @@
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { defineConfig } from 'vite';
+import { staticPageMetadata } from '../../lib/website-metadata/vite-page-metadata.ts';
+import { APS_METADATA, REDIRECTS } from './src/content/page-metadata.ts';
 
 const uswds = path.resolve(import.meta.dirname, 'node_modules/@uswds/uswds');
 
@@ -11,7 +13,7 @@ const apiPort = Number(process.env.API_PORT || 5000);
 
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
-  plugins: [react()],
+  plugins: [react(), staticPageMetadata(APS_METADATA, REDIRECTS)],
   resolve: {
     alias: {
       '@': import.meta.dirname,

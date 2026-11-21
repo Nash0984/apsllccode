@@ -1,11 +1,9 @@
 import { GridContainer } from '@trussworks/react-uswds';
-import { Seo } from '../components/Seo';
 import { CONTACT_EMAIL } from '../components/Layout';
 
 export default function Privacy() {
   return (
     <GridContainer className="padding-y-6">
-      <Seo title="Privacy" description="What information this website collects and how it is used." path="/privacy" />
       <div className="usa-prose">
         <h1>Privacy</h1>
         <p className="text-base-dark">Last updated November 2026</p>

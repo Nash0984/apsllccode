@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { GridContainer } from "@trussworks/react-uswds";
-import { Seo } from "../components/Seo";
 import { claimText } from "@workspace/website-claims";
 
 /** Roles from the Career Fact Base. Titles and dates match the confirmed records. */
@@ -48,11 +47,6 @@ export default function About() {
     <>
       <section className="site-page-head" aria-labelledby="about-title">
         <GridContainer>
-          <Seo
-            title="About"
-            description="We draw on experience in benefits access, free tax preparation and public administration. Meet our founder and see how we work."
-            path="/about"
-          />
           <p className="site-eyebrow site-eyebrow--dark">About</p>
           <h1 id="about-title" className="font-heading-2xl margin-top-1">
             The program experience behind the firm

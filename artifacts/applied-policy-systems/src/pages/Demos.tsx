@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react';
 import { GridContainer } from '@trussworks/react-uswds';
-import { Seo } from '../components/Seo';
 import { Sandbox } from '../components/Sandbox';
 import { PolicyManual } from '../components/PolicyManual';
 import { ExtractionEngine } from '../components/ExtractionEngine';
@@ -162,11 +161,6 @@ export default function Demos() {
 
   return (
     <>
-      <Seo
-        title="Demos: sample workflows and AI experiments"
-        description="Try our fictional SNAP income and quality-control workflows, or explore separate AI drafts that don’t make program decisions."
-        path="/demos"
-      />
       <div className="site-page-head demos-head" id="demos-overview">
         <GridContainer>
           <h1 className="font-heading-2xl margin-y-0">Demos</h1>

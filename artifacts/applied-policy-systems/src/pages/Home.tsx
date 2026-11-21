@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
-import { Seo } from '../components/Seo';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
 import { PROOF } from '../content/proof';
@@ -8,11 +7,6 @@ import { PROOF } from '../content/proof';
 export default function Home() {
   return (
     <>
-      <Seo
-        description="We help public-service teams map how people get help, write requirements tied to policy and test selected rules before a build."
-        path="/"
-      />
-
       <section className="site-hero" aria-labelledby="hero-title">
         <GridContainer>
           <div className="tablet-lg:grid-col-9">
