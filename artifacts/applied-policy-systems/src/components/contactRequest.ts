@@ -16,9 +16,9 @@ export class DeliveryNotConfirmedError extends Error {
 const REQUEST_TIMEOUT_MS = 30_000;
 
 /**
- * Sends one contact request. A timeout, transport failure or server failure is
- * treated as uncertain because the mailer may have accepted the message before
- * the browser lost its response. The caller must not retry automatically.
+ * Sends one contact request. Only the API's explicit acceptance confirms success.
+ * A transport or unexplained server failure is uncertain: the mailer may have
+ * accepted the message before the browser lost its response. Never auto-retry.
  */
 export async function postContactForm(
   endpoint: string,
@@ -27,23 +27,27 @@ export async function postContactForm(
   timeoutMs = REQUEST_TIMEOUT_MS,
 ): Promise<void> {
   const controller = new AbortController();
-  let timeout: ReturnType<typeof setTimeout>;
+  let timeout: ReturnType<typeof setTimeout> | undefined;
   const timedOut = new Promise<never>((_resolve, reject) => {
     timeout = setTimeout(() => {
       controller.abort();
       reject(new DeliveryNotConfirmedError());
     }, timeoutMs);
   });
-  let response: Response;
+  let result: { response: Response; body: unknown };
 
   try {
-    response = await Promise.race([
+    result = await Promise.race([
       fetcher(endpoint, {
         method: 'POST',
+        redirect: 'error',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
         signal: controller.signal,
-      }),
+      }).then(async (response) => ({
+        response,
+        body: await response.json().catch(() => undefined),
+      })),
       timedOut,
     ]);
   } catch (error) {
@@ -53,11 +57,18 @@ export async function postContactForm(
     clearTimeout(timeout);
   }
 
-  if (response.ok) return;
-  if (response.status >= 500) throw new DeliveryNotConfirmedError();
+  const { response, body } = result;
+  const outcome = body && typeof body === 'object'
+    ? body as { success?: unknown; delivery?: unknown; message?: unknown }
+    : undefined;
+  if (response.ok && outcome?.success === true) return;
+  const rejectedBeforeSend = outcome?.success === false && outcome.delivery === 'not_sent';
+  if (response.status < 400 || (response.status >= 500 && !rejectedBeforeSend)) {
+    throw new DeliveryNotConfirmedError();
+  }
 
-  const body = (await response.json().catch(() => ({}))) as { message?: unknown };
   throw new Error(
-    typeof body.message === 'string' ? body.message : 'Your message could not be sent.',
+    outcome?.success === false && typeof outcome.message === 'string'
+      ? outcome.message : 'Your message could not be sent.',
   );
 }

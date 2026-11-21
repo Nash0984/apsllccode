@@ -34,3 +34,9 @@ simple = { limit = 3, period = 60 }
 [[services]]
 binding = "MAILER"
 service = "aps-mailer"
+
+# Pages deployments take public variables from this file. Only production has
+# TURNSTILE_SECRET_KEY, managed separately in Cloudflare Secrets.
+[vars]
+TURNSTILE_SITE_KEY = "0x4AAAAAAF_0Jw3Pe925Q_xH"
+TURNSTILE_HOSTNAMES = "appliedpolicysystems.com,www.appliedpolicysystems.com,apsllccode.pages.dev"
