@@ -5,7 +5,9 @@ export function useFragmentScroll(location: string) {
   useEffect(() => {
     let cancelPending = () => {};
 
-    const alignFragment = () => {
+    // placeNow: a route change needs the target placed; after a same-page
+    // link click the browser has already started its own scroll.
+    const alignFragment = (placeNow: boolean) => {
       cancelPending();
       const hash = window.location.hash;
       let id: string;
@@ -16,13 +18,13 @@ export function useFragmentScroll(location: string) {
 
       let active = true;
       let frame = 0;
-      const align = () => {
+      // The first placement follows the page's CSS scroll-behavior. The
+      // post-font correction is instant so it cannot race a smooth scroll.
+      const align = (behavior: ScrollBehavior | undefined) => {
         window.cancelAnimationFrame(frame);
         frame = window.requestAnimationFrame(() => {
           if (active && window.location.hash === hash && target.isConnected) {
-            // Initial fragment placement and post-font correction must not race
-            // an in-progress native smooth scroll.
-            target.scrollIntoView({ block: 'start', behavior: 'instant' });
+            target.scrollIntoView(behavior ? { block: 'start', behavior } : { block: 'start' });
           }
         });
       };
@@ -39,20 +41,24 @@ export function useFragmentScroll(location: string) {
         for (const event of events) window.removeEventListener(event, cancelAlignment);
       };
 
-      align();
+      if (placeNow) align(undefined);
       // Native fragment scrolling can precede a font swap that changes wrapping
       // and section positions. Correct once fonts settle, unless the visitor has
-      // interacted or navigation has moved elsewhere.
-      void document.fonts.ready.then(() => {
-        if (active) align();
-      });
+      // interacted or navigation has moved elsewhere. Fonts that already loaded
+      // cannot move the section, so no correction is scheduled.
+      if (document.fonts.status === 'loading') {
+        void document.fonts.ready.then(() => {
+          if (active) align('instant');
+        });
+      }
     };
 
-    alignFragment();
-    window.addEventListener('hashchange', alignFragment);
+    const onHashChange = () => alignFragment(false);
+    alignFragment(true);
+    window.addEventListener('hashchange', onHashChange);
     return () => {
       cancelPending();
-      window.removeEventListener('hashchange', alignFragment);
+      window.removeEventListener('hashchange', onHashChange);
     };
   }, [location]);
 }
