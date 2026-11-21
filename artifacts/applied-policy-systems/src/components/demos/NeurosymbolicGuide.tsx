@@ -9,7 +9,7 @@ export function NeurosymbolicGuide() {
         <h3 className="font-heading-sm margin-top-0">What eligibility assistance would require</h3>
         <p className="measure-5">
           We require a person to review every eligibility determination. For integrated eligibility assistance,
-          the LLM must use the same versioned deterministic engine and governing rule set as the whole system,
+          the language model must use the same versioned deterministic engine and governing rule set as the whole system,
           not a separate prompt-based copy. It may suggest facts or draft an explanation; it must not make the determination.
           We would trace each proposal to the rules consulted, the engine result and the person&apos;s recorded action.
           Model failure must not itself become a denial.
@@ -39,7 +39,7 @@ export function NeurosymbolicGuide() {
           <li><strong>Explicit rules without a neural step:</strong> the income calculation uses whole-dollar arithmetic,
             dated tables, conditionals and cited steps. QC uses explicit workflow gates and human findings.
             These two browser simulations do not call a model. They demonstrate rule-based parts, not integrated neural inference.</li>
-          <li><strong>Neural drafts, not verified symbolic execution:</strong> document analysis estimates evidence;
+          <li><strong>Drafts, not verified calculations:</strong> document analysis suggests fields and notes;
             rule-to-logic generates SMT-LIB2 text and JSON. This site does not run a solver over those drafts,
             feed document estimates into the income calculation, or convert AI conflicts into QC findings.</li>
           <li><strong>Different kinds of validation:</strong> a JSON schema checks structure, an allow-list checks membership,
@@ -79,11 +79,21 @@ export function NeurosymbolicGuide() {
           This page does not run that integrated application or claim its complete policy coverage.
         </p>
         <p className="measure-5">
-          Inspect the pinned{' '}
+          Inspect the referenced{' '}
           <a className="usa-link" href="https://github.com/Nash0984/jawnarch/blob/a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L1410-L1605">solver implementation</a>
           {' '}and{' '}
           <a className="usa-link" href="https://github.com/Nash0984/jawnarch/blob/a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicGateway.service.ts#L117-L255">model-facts-to-rules implementation</a>.
           A solver checks the constraints it receives; that does not certify the law, input evidence or every workflow.
+        </p>
+        <p className="measure-5">
+          The source’s document intake checklist checks document type and required fields; it does not execute a solver
+          in that step. For an actual intake workflow, an applicant needs a way to correct a suggested value and staff
+          need to compare it with the document or send unresolved evidence for review. The experiment on this page
+          doesn’t offer that handoff.
+        </p>
+        <p className="measure-5">
+          A separate Living Policy Manual design shows one fictional household at two dates, with sample AI wording
+          and solver output. It is not the Policy questions experiment or a live service.
         </p>
       </details>
     </section>

@@ -85,7 +85,6 @@
   "dependencies": {
     "@trussworks/react-uswds": "^13.0.1",
     "focus-trap-react": "^11.0.6",
-    "react-helmet-async": "^3.0.0",
     "react-router-dom": "^7.18.5"
   }
 }

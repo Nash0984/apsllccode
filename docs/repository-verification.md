@@ -175,6 +175,24 @@ new portfolio test helper, so these changes do not trigger a site deployment.
 No Cloudflare setting or queued deployment was changed. The portfolio and LLC
 production projects remain configured as before.
 
+## Branch reconciliation — November 21, 2026
+
+Reviewed against GitHub `main` at `c5a3a60`. Compare file content and the
+current implementation before merging or removing a source branch; commit
+counts alone do not show which work is missing.
+
+| Source | Disposition |
+| --- | --- |
+| `review/sync-after-task-merges` | Preserve the [original-software review records](website-review/README.md#preserved-original-software-review) and adapt the build/CI prerequisite regression to the current commands. Do not wholesale merge: the branch also changes the portfolio archive, API generation, contact flow and published design. Keep both tips for the changes not selected here. |
+| `jules-8227949978481018772-03c5c19e`, `jules-982111295384837896-b3e84964` | Apply the useful test intent to all five current APS AI handlers: missing credentials return a generic 503 with a request ID, and no upstream request is sent. Do not restore the retired root API or its 500 response that named the missing credential. |
+| `agent/contact-gate-no-alert-monitor` | Monitor removal is already in `main`. Keep the current one-time protection on contact submissions. |
+| `ci/portable-browser-test` | The portable browser helper is already in `main`. Do not restore the old CI configuration as a side effect. The old branch also holds large research exports; a blob comparison found nonmatching copies among them. They remain on that branch and are not claimed to be duplicates or restored here. |
+| `jules-7082215905881836608-04acbf68` | The research patch remains recoverable in Git. Do not re-create the historical import folder removed in `f3c699f`. |
+| Local `replit-agent`, `subrepl-9w361uv1`; GitHub `claude/contact-email-addresses-k7htgq`, `claude/project-thread-3j44sr`, `claude/project-thread-nir9vr` | Exact `main` tree (`replit-agent`) or already ancestors of the reviewed `main`. No code to carry over. |
+| Open Dependabot pull requests | Separate dependency upgrades. Keep them out of the historical-branch merge. |
+
+No contact, model, website, or dependency behavior was changed by this recovery.
+
 ## Semaphore branch-check verification — November 17, 2026
 
 ### Access route

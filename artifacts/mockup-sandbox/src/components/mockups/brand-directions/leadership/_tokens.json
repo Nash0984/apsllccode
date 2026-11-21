@@ -31,10 +31,10 @@
       ],
       "voice": {
         "headline":"I make complex public programs easier to use—and easier to run.",
-        "welcome":"Start with the work that matters to you: public-program leadership, practical tools, or the evidence behind a project.",
-        "error":"That page didn’t load. Try again, or return to the work index.",
-        "empty":"No projects match this view yet. Clear the filters to see the full record.",
-        "cta":"Read the project notes"
+        "welcome":"Start with a case study. I explain what I led, what partners did and where you can check the result.",
+        "error":"That page didn’t load. Try again or go back to my case studies.",
+        "empty":"Try another topic or clear the filters to see all my case studies.",
+        "cta":"See what I led"
       },
       "guidance":["Lead with public-service purpose and Graham’s accountable role; make engineering evidence visible in the same reading path.","Pair each claim with contribution, evidence or source, and an honest boundary.","Use the supplied portrait as a human introduction, not a decorative headshot tile.","The exact approved headline stays verbatim; supporting copy can clarify leadership and hands-on work."]
     },
@@ -66,11 +66,11 @@
         {"foreground":"#718580","background":"#1E302F","use":"Dark UI boundary","minimum":3}
       ],
       "voice":{
-        "headline":"Make policy practical for the people who have to use it.",
-        "welcome":"We help public-program teams connect policy intent to day-to-day operations, build-ready requirements, and carefully bounded prototypes.",
-        "error":"We couldn’t load this material. Please try again, or contact us about the document you need.",
-        "empty":"There are no materials in this collection yet. Ask us what documentation is available.",
-        "cta":"Discuss a project"
+        "headline":"Fix the handoffs that make services hard to use.",
+        "welcome":"We help you map what residents and staff do today, then identify who needs to be involved in a change.",
+        "error":"We couldn’t open this example. Try again or tell us what you were looking for.",
+        "empty":"We haven’t shared a sample for this service. Tell us what your team needs to see.",
+        "cta":"Tell us where service gets stuck"
       },
       "guidance":["Lead with the client’s service challenge, our possible deliverable, its limits, and a clear next step.","Keep company voice in “we”; reserve founder biography and attributed prior-work evidence for the appropriate context.","Describe prototypes as illustrative, using sample or fabricated data; people make program decisions.","Use USWDS as a design reference for familiar, accessible public-service patterns. This is not a government affiliation or certification."]
     }

@@ -58,10 +58,10 @@
       ],
       "voice": {
         "headline": "I make complex public programs easier to use—and easier to run.",
-        "welcome": "Start with the program problem. I’ll show my role, the work I can point to, and what still needs review.",
-        "error": "That source didn’t open. The project summary is still here; try the source link again or use the contact details below.",
-        "empty": "No project notes are available in this view yet. Browse the writing samples for the source material I can share.",
-        "cta": "Talk with me about a role or a collaboration."
+        "welcome": "Pick a calculation or staff workflow. I’ll show what I built, where the source rule enters and what the tests cover.",
+        "error": "That source didn’t open. You can still read my project notes or try the link again.",
+        "empty": "I haven’t shared a code example on this topic. Browse the other projects to see my implementation notes.",
+        "cta": "Inspect the code and tests"
       },
       "guidance": [
         "Lead with the exact approved headline, then make the systems problem legible before introducing biography.",
@@ -126,11 +126,11 @@
         { "foreground": "#ffd166", "background": "#112c38", "use": "Dark · focus/control outline", "minimum": 3 }
       ],
       "voice": {
-        "headline": "We turn policy into requirements teams can examine and build from.",
-        "welcome": "Bring the program question, the current rules and the people who use them. We’ll make the work and its limits visible.",
-        "error": "This reference isn’t available. The proposal remains readable; contact us if you need an accessible copy.",
-        "empty": "No example is published for this topic. We’ll describe the relevant scope before proposing a deliverable.",
-        "cta": "Discuss a program or prototype question with us."
+        "headline": "Review the rule before you build it.",
+        "welcome": "Bring us a rule or result your team needs to check. We’ll identify the source, expected behavior and questions a program owner needs to settle.",
+        "error": "The source didn’t open. The scope note is still available; ask us for a copy of the reference.",
+        "empty": "We haven’t published a test case for this rule. Tell us which result you need to check.",
+        "cta": "Discuss a rule or result to verify"
       },
       "guidance": [
         "Lead with a client’s question, then show a reviewable deliverable and its boundary before asking for a conversation.",

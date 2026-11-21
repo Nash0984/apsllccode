@@ -1,8 +1,7 @@
 import { claimText, getClaim } from '@workspace/website-claims';
 
 /**
- * Results from the founder's public-sector work before Applied Policy Systems.
- * Figures are source-verified; any owner-reported context is labeled.
+ * Published results from public agencies and their partners, not firm engagements.
  * Do not add a result without a matching shared claim.
  */
 export interface ProofPoint {
@@ -18,7 +17,7 @@ export const PROOF: ProofPoint[] = [
     figure: claimText('results.sunbucks-enrolled'),
     label: 'Maryland families enrolled in SNAP',
     context:
-      `Maryland DHS, 2025. Graham moved a text campaign to the day summer grocery benefits were issued. It reached ${claimText('results.sunbucks-households')} households in all ${claimText('results.sunbucks-jurisdictions')} jurisdictions.`,
+      `Maryland DHS and mRelief, 2025. Texts reached ${claimText('results.sunbucks-households')} households in all ${claimText('results.sunbucks-jurisdictions')} jurisdictions. A text, a completed application and an enrollment tell you different things.`,
     sourceLabel: getClaim('results.sunbucks-households').sources[0].label,
     source: getClaim('results.sunbucks-households').sources[0].url!,
   },
@@ -26,7 +25,7 @@ export const PROOF: ProofPoint[] = [
     figure: claimText('results.navigator-count'),
     label: 'benefit navigators placed at free tax sites',
     context:
-      `Maryland DHS, 2025. Graham designed the model and wrote the application for the owner-reported ${claimText('results.navigator-cash-match')} in state matching funds. The first cohort served ${claimText('results.navigator-jurisdictions')} jurisdictions.`,
+      `Maryland DHS’s first cohort served ${claimText('results.navigator-jurisdictions')} jurisdictions in ${claimText('results.navigator-cohort-year')}. Tax sites gave families a place to ask about other benefits.`,
     sourceLabel: getClaim('results.navigator-count').sources[0].label,
     source: getClaim('results.navigator-count').sources[0].url!,
   },
@@ -34,7 +33,7 @@ export const PROOF: ProofPoint[] = [
     figure: claimText('results.yepi-refunds', 'compact'),
     label: 'in federal refunds in one Philadelphia tax season',
     context:
-      `City of Philadelphia, tax year 2017. Graham ran the You Earned It Philly EITC campaign: ${claimText('results.yepi-returns')} returns at ${claimText('results.yepi-sites')} City sites.`,
+      `Philadelphia, tax year ${claimText('results.yepi-tax-year')}: ${claimText('results.yepi-returns')} returns at ${claimText('results.yepi-sites')} City-sponsored sites. Federal refunds totaled ${claimText('results.yepi-refunds', 'exact')}, including ${claimText('results.yepi-eitc-refunds')} in Earned Income Tax Credit refunds.`,
     sourceLabel: getClaim('results.yepi-refunds').sources[0].label,
     source: getClaim('results.yepi-refunds').sources[0].url!,
   },

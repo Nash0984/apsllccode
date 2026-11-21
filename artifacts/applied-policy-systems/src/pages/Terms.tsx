@@ -1,10 +1,8 @@
 import { GridContainer } from '@trussworks/react-uswds';
-import { Seo } from '../components/Seo';
 
 export default function Terms() {
   return (
     <GridContainer className="padding-y-6">
-      <Seo title="Terms" description="Terms for using the Applied Policy Systems website and its demos." path="/terms" />
       <div className="usa-prose">
         <h1>Terms of use</h1>
         <p className="text-base-dark">Last updated November 2026</p>

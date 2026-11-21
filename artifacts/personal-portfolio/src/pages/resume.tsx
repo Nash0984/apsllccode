@@ -2,18 +2,15 @@ import { Download, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
 import resume from "@/data/resume-data.json";
 import { resolveClaimReferences } from "@workspace/website-claims";
-import { usePageMeta } from "@/hooks/use-page-meta";
-import { META } from "@/data/site";
 
 const baseUrl = import.meta.env.BASE_URL;
 const resumeContent = resolveClaimReferences(resume);
 
 export default function Resume() {
-  usePageMeta(META.resume);
   return (
     <>
       <header className="page-head resume-head">
-        <p className="eyebrow">Resume</p>
+        <p className="eyebrow">Résumé</p>
         <h1>{resumeContent.name}</h1>
         <p className="resume-role">{resumeContent.headline}</p>
         <p className="meta resume-contact">
@@ -27,11 +24,11 @@ export default function Resume() {
 
       <p className="summary">{resumeContent.summary}</p>
       <p>
-        My <Link href="/work">work portfolio</Link> connects that experience to source-backed software examples
-        and interactive walkthroughs. Program results and software demonstrations are identified separately.
+        Read my <Link href="/work">case studies and software notes</Link> for the decisions behind these roles,
+        links to the source material and examples you can try.
       </p>
 
-      <nav className="resume-downloads" aria-label="Resume downloads">
+      <nav className="resume-downloads" aria-label="Résumé downloads">
         <a
           className="button"
           href={`${baseUrl}downloads/graham-oneill-resume.pdf`}
@@ -39,7 +36,7 @@ export default function Resume() {
           target="_blank"
           rel="noreferrer"
         >
-          <Download size={17} aria-hidden="true" /> Download PDF resume
+          <Download size={17} aria-hidden="true" /> Download résumé (PDF)
         </a>
         <a
           className="button secondary"
@@ -48,7 +45,7 @@ export default function Resume() {
           target="_blank"
           rel="noreferrer"
         >
-          <Download size={17} aria-hidden="true" /> Download Word resume
+          <Download size={17} aria-hidden="true" /> Download résumé (Word)
         </a>
       </nav>
 

@@ -28,17 +28,17 @@ export default function PortfolioLeadership() {
   return <article data-brand-board data-reference="BRAND-PORT-1" style={palette(brand.colors)}>
     <div className="bb-shell">
       <header className="bb-top" id="port1-top">
-        <div className="bb-meta"><span>Identity study · Personal portfolio</span><span className="bb-proposed">Proposed direction 01</span></div>
+        <div className="bb-meta"><span>Identity study · Personal portfolio · Copy review v2 · November 21, 2026</span><span className="bb-proposed">Proposed direction 01</span></div>
         <div className="bb-intro-grid">
           <div><p className="bb-kicker">BRAND-PORT-1 / Public leadership</p><h1>{brand.voice.headline}</h1>
-            <p className="bb-lede">A personal identity for the experienced public-service leader who also builds useful software: approachable, grounded, quietly confident.</p>
-            <p>Leadership and practical outcomes lead. Engineering remains tangible in the same story—not a footnote and not a claim without evidence.</p>
+            <p className="bb-lede">I’ve helped teams bring free tax filing and benefits within reach. I write about the choices we made, and I build tools for problems I’ve seen staff and families face.</p>
+            <p>Public Leadership puts the people, partnerships and decisions first. Link to the software where it helps explain a decision.</p>
             <nav className="bb-jump" aria-label="Board sections"><a href="#port1-palette">Color</a><a href="#port1-type">Type</a><a href="#port1-applications">Applications</a><a href="#port1-voice">Voice &amp; standards</a></nav>
           </div>
           <figure><img className="bb-portrait" src="/__mockup/images/graham-oneill.jpg" alt="Portrait of Graham O’Neill" /><figcaption className="bb-fontlabel">Human introduction · supplied portrait</figcaption></figure>
         </div>
       </header>
-      <section className="bb-section" id="port1-rationale"><p className="bb-kicker">The central idea</p><h2>Public work, made legible.</h2>
+      <section className="bb-section" id="port1-rationale"><p className="bb-kicker">The central idea</p><h2>Show the decisions behind the work.</h2>
         <div className="bb-split"><div><h3>Why this direction</h3><p>Readers meet a leader who understands both program operations and the tools people encounter. Warm editorial typography signals reflection; an earthy green foundation keeps the tone grounded in public service.</p></div>
           <div><h3>Distinct from the firm</h3><p>This is Graham’s first-person account of contribution, judgment and evidence. A hiring executive or collaborator should be able to follow the work to its sources, then choose a résumé, writing or conversation path.</p></div></div>
       </section>
@@ -58,10 +58,10 @@ export default function PortfolioLeadership() {
       </section>
       <section className="bb-section" id="port1-applications"><p className="bb-kicker">Illustrative application · not a live page</p><h2>Project sheet / proposal insert</h2>
         <div className="bb-doc"><div className="bb-dochead"><div><span className="bb-doclabel">Selected work · illustrative layout</span><h3>From program intent to usable tools</h3></div><span className="bb-doclabel">01 / Field note</span></div>
-          <div className="bb-docgrid"><div><h3>What I brought</h3><p>I connect public-program leadership with hands-on software work. A project account should say what I owned, what partners contributed, and where the source record can be checked.</p><h3>How to read the evidence</h3><p>Each case begins with the service context, then my role and the work product. Evidence and attribution sit next to any reported outcome; no unsupported result figures are added here.</p></div>
+          <div className="bb-docgrid"><div><h3>What I was responsible for</h3><p>I start with what people needed and the decision I was responsible for. Then I show what the team and its partners delivered.</p><h3>How to read the evidence</h3><p>Start with the source beside a program result. It may establish what the team achieved without showing who did each part of the work.</p></div>
             <aside><p className="bb-doclabel">Reading sequence</p><ol className="bb-rulelist"><li>Contribution</li><li>Inspect the evidence</li><li>Read the limits</li><li>Choose a next step</li></ol><a className="bb-button" href="#port1-voice">Read the project notes</a></aside></div></div>
         <div className="bb-split" style={{marginTop:24}}><div className="bb-ui"><p className="bb-kicker">Component specimen · source cue</p><h3>Evidence near the claim</h3><p>Role, source, and context appear together so a reader can assess what the evidence supports.</p><a href="#port1-rationale">View contribution and context</a></div>
-          <div className="bb-ui"><p className="bb-kicker">Component specimen · empty state</p><h3>No matching work</h3><p>No projects match this view yet. Clear the filters to see the full record.</p><a className="bb-button alt" href="#port1-top">Return to board overview</a></div></div>
+          <div className="bb-ui"><p className="bb-kicker">Component specimen · empty state</p><h3>No matching case studies</h3><p>{brand.voice.empty}</p><a className="bb-button alt" href="#port1-top">Return to board overview</a></div></div>
       </section>
       <section className="bb-section" id="port1-voice"><p className="bb-kicker">Writing examples · proposed use</p><h2>Direct, personal, accountable.</h2>
         <div className="bb-copygrid">{Object.entries({Headline:brand.voice.headline,Welcome:brand.voice.welcome,Error:brand.voice.error,"Empty state":brand.voice.empty,"Call to action":brand.voice.cta}).map(([label,text])=><div className="bb-copy" key={label}><strong>{label} · first person</strong>{text as string}</div>)}</div>

@@ -17,17 +17,17 @@ export default function ApsCivicDelivery() {
   return <article data-brand-board data-reference="BRAND-APS-1" className="is-aps" style={style(brand.colors)}>
     <div className="bb-shell">
       <header className="bb-top" id="aps1-start">
-        <div className="bb-meta"><span>Identity study · Applied Policy Systems LLC</span><span className="bb-proposed">Proposed direction 01</span></div>
+        <div className="bb-meta"><span>Identity study · Applied Policy Systems LLC · Copy review v2 · November 21, 2026</span><span className="bb-proposed">Proposed direction 01</span></div>
         <div className="bb-intro-grid">
           <div><p className="bb-kicker">BRAND-APS-1 / Civic delivery</p><h1>{brand.voice.headline}</h1>
-            <p className="bb-lede">A capable, accountable collaborator turning policy questions into work public-program teams can examine, use, and maintain.</p>
-            <p>Clarity about deliverables and limits is part of the service—not fine print after a promise.</p>
+            <p className="bb-lede">Tell us where residents or staff get stuck. We’ll help you work out what needs to change, who needs to be involved and what you can try first.</p>
+            <p>Civic Delivery starts with the service and the people responsible for it, whether the work involves a referral or a new tool.</p>
             <nav className="bb-jump" aria-label="Board sections"><a href="#aps1-idea">Position</a><a href="#aps1-palette">Palette</a><a href="#aps1-type">Type</a><a href="#aps1-specimens">Applications</a><a href="#aps1-voice">Voice</a></nav>
           </div>
           <div className="bb-ui"><div className="bb-mark-row"><img className="bb-mark" src="/__mockup/images/aps-cube.svg" alt="Applied Policy Systems custom cube mark" /><span>Applied Policy<br/>Systems LLC</span></div><p className="bb-fontlabel">Exact existing custom mark · paired with readable wordmark</p><p>Mark stays intact; do not redraw, crop, distort, or add text inside it.</p></div>
         </div>
       </header>
-      <section className="bb-section" id="aps1-idea"><p className="bb-kicker">Position before decoration</p><h2>Make the public program practical.</h2>
+      <section className="bb-section" id="aps1-idea"><p className="bb-kicker">Proposed positioning</p><h2>Start where the service gets stuck.</h2>
         <div className="bb-split"><div><h3>What prospects need to know</h3><p>We help connect policy to program operations, write build-ready requirements, and prototype traceable rules and tools. Those are flexible themes—not a fixed service count or universal promise.</p></div>
           <div><h3>Where trust comes from</h3><p>Show the client problem, possible work product, assumptions and boundaries, then the next conversation. Attribute prior career evidence to the founder’s earlier work rather than implying it was an LLC engagement.</p></div></div>
         <details><summary>How this differs from Graham’s personal identity</summary><p>APS uses “we” for the firm’s approach and services. The portfolio uses “I” for Graham’s own work and judgment. Shared standards of clarity and accountability remain; audience, attribution, and purpose differ.</p></details>
@@ -49,11 +49,11 @@ export default function ApsCivicDelivery() {
       </section>
       <section className="bb-section" id="aps1-specimens"><p className="bb-kicker">Illustrative application · not a live page or product</p><h2>Engagement brief / proposal cover</h2>
         <div className="bb-doc"><div className="bb-dochead"><div className="bb-mark-row"><img className="bb-mark" src="/__mockup/images/aps-cube.svg" alt="" /><span>Applied Policy<br/>Systems LLC</span></div><span className="bb-doclabel">Illustrative engagement note<br/>01 / proposed format</span></div>
-          <h3>Clarify the path from policy to operations</h3><p className="bb-lede">A working outline for a public-program team assessing where rules, tools, and service experience meet.</p>
+          <h3>Help more referrals turn into appointments</h3><p className="bb-lede">For example, a free tax program might ask us to map who follows up after a referral and what staff can do when the first option doesn’t fit.</p>
           <div className="bb-docgrid"><div><h3>Possible work product</h3><ul className="bb-rulelist"><li>A map of policy questions and operational handoffs.</li><li>Build-ready requirements tied to the team’s confirmed needs.</li><li>A small, traceable prototype where useful, clearly labeled as illustrative.</li></ul></div>
             <aside className="bb-alert"><h3>Boundaries to make explicit</h3><p>Scope, data, assumptions, decision authority, review responsibilities, and what remains outside the engagement are agreed with the client. A prototype is not a production service or official eligibility determination.</p><a className="bb-button" href="#aps1-voice">See proposed CTA language</a></aside></div></div>
         <div className="bb-split" style={{marginTop:24}}><div className="bb-ui"><p className="bb-kicker">Component / status and scope</p><h3>Illustrative material</h3><p>This example uses no program data. Model-generated drafts require review; people make program decisions.</p><span className="bb-proposed">Sample / fabricated data only</span></div>
-          <div className="bb-ui"><p className="bb-kicker">Component / empty collection</p><h3>No materials listed</h3><p>There are no materials in this collection yet. Ask us what documentation is available.</p><a className="bb-button alt" href="#aps1-voice">Ask about available documentation</a></div></div>
+          <div className="bb-ui"><p className="bb-kicker">Component / empty collection</p><h3>No samples for this service</h3><p>{brand.voice.empty}</p><a className="bb-button alt" href="#aps1-voice">See proposed contact wording</a></div></div>
       </section>
       <section className="bb-section" id="aps1-voice"><p className="bb-kicker">Writing examples · company voice</p><h2>Capable, specific, measured.</h2>
         <div className="bb-copygrid">{Object.entries({Headline:brand.voice.headline,Welcome:brand.voice.welcome,Error:brand.voice.error,"Empty state":brand.voice.empty,"Call to action":brand.voice.cta}).map(([label,text])=><div className="bb-copy" key={label}><strong>{label} · company “we”</strong>{text as string}</div>)}</div>

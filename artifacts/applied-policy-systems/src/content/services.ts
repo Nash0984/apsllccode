@@ -20,10 +20,10 @@ export const SERVICES: Service[] = [
     icon: 'expert',
     title: 'Connect policy to program operations',
     summary:
-      'Map how a change to SNAP, Medicaid, LIHEAP, free tax filing or tax credits affects the work agencies and service partners do.',
+      'See where residents or staff get stuck, from an income check for food or energy assistance to a referral for free tax help.',
     details: [
-      'Map how rules affect intake, verification, referrals, casework and tax-filing workflows.',
-      'Find gaps between policy, software, agencies, vendors and community service partners.',
+      'Map what happens at intake, at each handoff and when a case comes back for correction.',
+      'For free tax filing, distinguish referrals to in-person, remote or assisted self-preparation from completed returns.',
     ],
     deliverables: [
       'A workflow map with handoffs and decision points',
@@ -37,10 +37,10 @@ export const SERVICES: Service[] = [
     icon: 'requirements',
     title: 'Turn policy into build-ready requirements',
     summary:
-      'Turn a law, policy guide or tax rule into source-linked requirements that program staff can review and engineers can test.',
+      'Give program staff and engineers the same written account of what a form, workflow or calculation must do.',
     details: [
       'Link each requirement to its source, jurisdiction and effective date.',
-      'Test ordinary cases, edge cases and changes to benefit or tax rules.',
+      'Specify expected results for ordinary cases, missing information and rule changes.',
     ],
     deliverables: [
       'Source-linked, build-ready requirements',
@@ -56,8 +56,8 @@ export const SERVICES: Service[] = [
     summary:
       'Build small prototypes around selected rules so teams can inspect and test the logic before planning production software.',
     details: [
-      'Use made-up scenarios to demonstrate how selected rules behave.',
-      'Link rules to dated sources, test expected outcomes and flag human judgments.',
+      'Use fictional cases to show what changes when a fact is corrected or a different rule is in effect.',
+      'Link the calculation to dated sources and identify when staff must confirm evidence or review an exception.',
     ],
     deliverables: [
       'A working prototype using fabricated data',

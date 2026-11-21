@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import { claimText, getClaim, validateOutcomeClaimFreshness } from '@workspace/website-claims';
 import { PROOF } from '../src/content/proof.ts';
 
@@ -21,10 +22,13 @@ test('APS proof uses the shared register values and source links', () => {
   assert.ok(PROOF[0].context.includes(claimText('results.sunbucks-households')));
   assert.equal(PROOF[0].source, getClaim('results.sunbucks-households').sources[0].url);
   assert.equal(PROOF[1].figure, claimText('results.navigator-count'));
-  assert.ok(PROOF[1].context.includes(claimText('results.navigator-cash-match')));
+  assert.ok(PROOF[1].context.includes(claimText('results.navigator-cohort-year')));
+  assert.equal(PROOF[1].source, getClaim('results.navigator-count').sources[0].url);
   assert.equal(PROOF[2].figure, claimText('results.yepi-refunds', 'compact'));
   assert.ok(PROOF[2].context.includes(claimText('results.yepi-returns')));
-  assert.ok(PROOF[2].context.includes(`${claimText('results.yepi-sites')} City sites`));
+  assert.ok(PROOF[2].context.includes(`${claimText('results.yepi-sites')} City-sponsored sites`));
+  assert.ok(PROOF[2].context.includes(claimText('results.yepi-refunds', 'exact')));
+  assert.ok(PROOF[2].context.includes(claimText('results.yepi-eitc-refunds')));
 
   assert.equal(PROOF[3].figure, claimText('results.yepi-cwf-eitc-refunds'));
   assert.ok(PROOF[3].context.includes(`${claimText('results.yepi-cwf-sites')} of the 20 City sites`));
@@ -38,9 +42,11 @@ test('APS proof uses the shared register values and source links', () => {
 });
 
 test('APS labels owner-reported context separately from source-verified outcomes', () => {
+  const about = readFileSync(new URL('../src/pages/About.tsx', import.meta.url), 'utf8');
   assert.equal(getClaim('results.navigator-count').status, 'source_verified');
   assert.equal(getClaim('results.navigator-cash-match').status, 'user_reported');
-  assert.match(PROOF[1].context, /owner-reported/);
+  assert.ok(!PROOF[1].context.includes(claimText('results.navigator-cash-match')));
+  assert.match(about, /claimText\("results\.navigator-cash-match"\).*he reported separately from the published cohort results/);
 });
 
 test('Philadelphia citywide and provider claims keep their source scopes', () => {

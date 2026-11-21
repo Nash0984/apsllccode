@@ -65,9 +65,9 @@ export default function ApsVerifiableSystems() {
             <div className="bb-hero-layout">
               <div>
                 <p className="bb-kicker">Proposed · BRAND-APS-2 · Verifiable Systems</p>
-                <span className="bb-status">Proposed direction</span>
+                <span className="bb-status">Proposed direction · Copy review v2 · November 21, 2026</span>
                 <h1>{brand.voice.headline}</h1>
-                <p className="bb-lede">A consultancy identity organized like a reviewable working document: what the firm can examine, what it can produce, and where judgment or further verification remains with people.</p>
+                <p className="bb-lede">We help your team check how a rule is applied before you commit to a build. See the source, the expected result and what still needs a program decision.</p>
                 <div className="bb-downloads" aria-label="Download proposed direction files">
                   <a href={jsonDownload(brand)} download="brand-aps-2-tokens.json">Download palette JSON</a>
                   <a href={cssDownload(brand)} download="brand-aps-2-palette.css">Download palette CSS</a>
@@ -84,8 +84,8 @@ export default function ApsVerifiableSystems() {
           <section className="bb-section" id="aps2-direction">
             <div className="bb-section-head">
               <p className="bb-kicker">01 / Identity rationale</p>
-              <h2>Make the work inspectable before asking for trust.</h2>
-              <p>“Verifiable Systems” puts scrutiny and scope on the page. The firm’s voice is “we”; founder-specific history belongs in an About context, not in a service pitch.</p>
+              <h2>Give program staff and engineers the same evidence.</h2>
+              <p>Verifiable Systems leads with what a client can review: the source, the requirement, a test and who owns any open decision.</p>
             </div>
             <dl className="bb-ledger">
               <div className="bb-ledger-row"><dt>Approach</dt><dd>Connect policy language to program operations and the people who have to use the resulting process.</dd></div>
@@ -108,12 +108,12 @@ export default function ApsVerifiableSystems() {
               <div className="bb-proposal-body">
                 <div>
                   <p className="bb-kicker">Program question</p>
-                  <h3>Where do written rules become hard to apply consistently?</h3>
-                  <p>We can help make the current process, requirements and review questions visible before a team decides what to change or build.</p>
+                  <h3>How should the system handle an unconfirmed income amount?</h3>
+                  <p>We can help write a requirement that separates missing income from confirmed zero and shows what the applicant or reviewer needs to do next.</p>
                   <ol className="bb-project-flow">
                     <li><strong>Clarify the rule</strong> Identify source material and unresolved interpretation.</li>
                     <li><strong>Map the operating path</strong> Surface roles, handoffs and information needs for review.</li>
-                    <li><strong>Document a next artifact</strong> Agree what can be specified or prototyped and who must review it.</li>
+                    <li><strong>Agree on a test</strong> Write down which fictional inputs to use, what to expect and who checks the result.</li>
                   </ol>
                 </div>
                 <aside className="bb-limit">

@@ -82,6 +82,27 @@ const jsonEndpoints = [
   },
 ];
 
+test("AI handlers return a safe 503 without contacting Gemini when credentials are absent", async (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", () => {
+    throw new Error("Unconfigured handlers must not call any upstream service");
+  });
+  const handlers = [
+    ...jsonEndpoints,
+    { name: "route", mod: route, valid: { message: "Where can I find help?" } },
+    { name: "chat-detailed", mod: chatDetailed, valid: { message: "Where can I find help?" } },
+  ];
+
+  for (const { name, mod, valid } of handlers) {
+    await t.test(`POST /api/ai/${name}`, async () => {
+      const response = await mod.onRequestPost({ request: post(`/api/ai/${name}`, valid), env: {} });
+      assert.strictEqual(response.status, 503);
+      assert.deepStrictEqual(await response.json(), { error: "AI service not configured" });
+      assert.ok(response.headers.get("x-request-id"));
+      assert.strictEqual(fetch.mock.callCount(), 0);
+    });
+  }
+});
+
 jsonEndpoints.forEach(({ name, mod, valid, output, error }) => {
   test(`POST /api/ai/${name} with Gemini`, async (t) => {
     t.afterEach(() => {
