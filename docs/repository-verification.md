@@ -39,7 +39,7 @@ current use were checked against the earlier rename-aware ledger below.
 | `origin/cleanup-remove-unused-loader2-import-10228479334298876644` | 1 | Do not merge: the target is the retired root-level `ContactForm`, not either active site. |
 | `origin/fix-sensitive-data-logging-server-4354405929712987355` | 1 | Do not merge: the target is the retired root server; current API logging is handled separately. |
 | `origin/jules-18360010567828322121-0e261ff8` | 1 | No active target; the current health tests cover more, while its update-check helper only fetches and prints Git status. |
-| `origin/jules-7082215905881836608-04acbf68` | 1 | The five PR 42 source files are already preserved under `.migration-backup`; no merge or deletion. |
+| `origin/jules-7082215905881836608-04acbf68` | 1 | The five PR 42 source files were preserved under `.migration-backup`, removed 2026-11-20 and still in Git history at `f72490c`; no merge or deletion. |
 | `origin/jules-8227949978481018772-03c5c19e` | 2 | No active target; its missing-key test covers the retired chat route. |
 | `origin/jules-982111295384837896-b3e84964` | 3 | No active target; current workspace already declares the Gemini package, and the branch includes an obsolete root npm lockfile. |
 | `origin/perf-optimize-formal-logic-cache-15890600313216583908` | 1 | Cache protections are already present in the active service; do not port a second copy. |
@@ -138,11 +138,11 @@ current list of remote refs.
 | `fix-sensitive-data-logging-server-4354405929712987355` | The old root `server.ts` is no longer an active service. Current API failure logs use fixed event names and request IDs, not contact form contents. |
 | `fix/test-chat-missing-api-key-16226093371960455631` | The old `/api/chat` test is superseded; active AI endpoint tests verify a generic 503 when configuration is missing. |
 | `jules-10210180320825238870-30d9d1b2` | The Gemini cache and client-error test work was ported in `1ca6a4a` and improved in the active service; its npm lockfile changes are not part of this pnpm workspace. |
-| `jules-14090200744271550525-3a3386e6` | Its additional ResearchPage optimization is archived as a non-live source file under `.migration-backup/branch-archives/pr-13-research-performance/`; the remote branch reference has since been removed. |
+| `jules-14090200744271550525-3a3386e6` | Its additional ResearchPage optimization was archived under `.migration-backup/branch-archives/pr-13-research-performance/`, removed 2026-11-20 and still in Git history at `f72490c`; the remote branch reference has since been removed. |
 | `jules-16483231916620770712-94679f06` | Closed PR 41 targeted the retired chat route and replaced `_redirects` with the different `_routes.json` mechanism. It was not ported; current redirects and active AI-boundary tests remain, and the remote ref has since been removed. |
 | `jules-18360010567828322121-0e261ff8` | The active health test covers more cases. Its unused `update-check.cjs` only fetches `main` and prints Git status, so it was not made an application or CI dependency. |
 | `jules-6505043592417936693-8c69cf83` | The active Pages middleware has an explicit origin allowlist, blocks untrusted state-changing requests and has regression tests; the branch's old root server is gone. |
-| `jules-7082215905881836608-04acbf68` | The exact five changed files from PR 42 are archived under `.migration-backup/branch-archives/pr-42-research-refactor/`, outside the active build. PR 42 was closed without merging; its remote branch remains. |
+| `jules-7082215905881836608-04acbf68` | The exact five changed files from PR 42 were archived under `.migration-backup/branch-archives/pr-42-research-refactor/`, removed 2026-11-20 and still in Git history at `f72490c`. PR 42 was closed without merging; its remote branch remains. |
 | `jules-8227949978481018772-03c5c19e` | Its missing-key test targets the retired chat route; the active AI tests cover the current 503 behavior. |
 | `jules-8643412578970933680-42cb5bb5` | The health-test patch is equivalent to code already on main; the exact-duplicate remote branch reference was removed. |
 | `jules-982111295384837896-b3e84964` | The current workspace already declares `@google/genai` at `^1.52.0`; its missing-key test is covered by active tests. Its root npm lockfile is obsolete. |
