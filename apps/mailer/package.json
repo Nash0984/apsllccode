@@ -9,11 +9,11 @@
     "test": "node ../../scripts/check-node-runtime.mjs --preflight && node --test --experimental-strip-types \"tests/**/*.test.ts\""
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261109.1",
+    "@cloudflare/workers-types": "5.20261118.1",
     "@types/node": "catalog:",
     "esbuild": "0.28.2",
     "miniflare": "5.20261109.0-beta",
     "typescript": "~5.8.2",
-    "wrangler": "^4.81.0"
+    "wrangler": "^4.164.0"
   }
 }
