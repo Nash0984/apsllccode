@@ -76,6 +76,15 @@ of truth; Cloudflare Pages builds and hosts; local work uses Windows with WSL 2.
 **Why:** The Replit workspace files, workflows and Node launcher scripts were
 removed from the repository in the same change.
 
-**How to apply:** Do not restore `.replit`, `replit.md`, `.replit-artifact`
-folders or Replit workflows. `scripts/platform-portability.test.mjs` fails if
-they return.
+**How to apply:** Keep `.replit`, `replit.md`, `.replit-artifact` folders and
+Replit workflows out of the tracked repository. The portability test rejects
+tracked platform configuration. If the owner specifically asks for workspace
+previews, keep the registration local and do not change hosting or application
+dependencies.
+
+**Why:** This workspace stopped listing the two Website artifacts when their
+registration folders were added to the local Git exclude file, even though
+the files remained on disk.
+
+**How to apply:** Leave the registered manifests visible as untracked files.
+Do not hide them with an ignore rule or stage them with application changes.

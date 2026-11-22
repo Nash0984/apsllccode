@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Applied Policy Systems"
+description = "Workspace preview of the existing Applied Policy Systems website. The public domain is appliedpolicysystems.com."
+version = "1.0.0"
+id = "artifacts/applied-policy-systems"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21102
+
+[services.development]
+run = '''base="$(git rev-parse --show-toplevel)/generated-artifacts/toolchains"; export PATH="$base/nvm/versions/node/v26.13.1/bin:$PATH" LD_LIBRARY_PATH="$base/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"; exec env -u GEMINI_API_KEY node "$(command -v pnpm)" --filter @workspace/applied-policy-systems run dev'''
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/applied-policy-systems", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/applied-policy-systems/dist"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21102"
+BASE_PATH = "/"
