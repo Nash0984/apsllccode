@@ -82,9 +82,12 @@ tracked platform configuration. If the owner specifically asks for workspace
 previews, keep the registration local and do not change hosting or application
 dependencies.
 
-**Why:** This workspace stopped listing the two Website artifacts when their
-registration folders were added to the local Git exclude file, even though
-the files remained on disk.
+Keep editor-only preview registrations on a local preview branch, separate
+from the branch used for handoff and releases.
 
-**How to apply:** Leave the registered manifests visible as untracked files.
-Do not hide them with an ignore rule or stage them with application changes.
+**Why:** Ignoring the registrations made the Website artifacts disappear
+from the workspace. Leaving them visible but untracked let an automatic
+checkpoint commit them.
+
+**How to apply:** Do not push or merge the local preview branch. Use a clean
+checkout of GitHub `main` for other coding tools and portability checks.
