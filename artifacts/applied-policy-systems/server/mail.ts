@@ -26,7 +26,12 @@ export async function sendSiteEmail(
       headers: { "content-type": "application/json" },
       body: JSON.stringify(message),
     });
-    if (response.ok) return { ok: true };
+    if (response.ok) {
+      const receipt: unknown = await response.json().catch(() => undefined);
+      if (receipt && typeof receipt === "object" && "ok" in receipt && receipt.ok === true) {
+        return { ok: true };
+      }
+    }
     if (response.status === 429) {
       console.warn(JSON.stringify({ event: "contact.rate_limited" }));
       return { ok: false, status: 429, error: "Email rate limit exceeded" };

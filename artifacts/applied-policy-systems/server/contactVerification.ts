@@ -11,6 +11,13 @@ const rejected = (): Verification => ({
   ok: false, status: 400, message: `Please complete a fresh bot verification and try again. ${FALLBACK}`,
 });
 
+export function getTurnstileConfig(env: Env) {
+  const siteKey = env.TURNSTILE_SITE_KEY?.trim();
+  const secret = env.TURNSTILE_SECRET_KEY?.trim();
+  const hosts = env.TURNSTILE_HOSTNAMES?.split(",").map((host) => host.trim()).filter(Boolean);
+  return siteKey && secret && hosts?.length ? { siteKey, secret, hosts } : undefined;
+}
+
 /** Keep only a one-way fingerprint after the provider accepts the challenge. */
 async function hashContactToken(token: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", encoder.encode(token));
@@ -20,14 +27,14 @@ async function hashContactToken(token: string): Promise<string> {
 /** No request-controlled bypass, provider-body logging, or automatic retry. */
 export function createContactVerifier(providerFetch: typeof fetch = fetch): ContactVerifier {
   return async (env, token) => {
-    const hosts = env.TURNSTILE_HOSTNAMES?.split(",").map((host) => host.trim()).filter(Boolean);
-    if (!env.TURNSTILE_SECRET_KEY || !env.TURNSTILE_SITE_KEY || !hosts?.length) return unavailable();
+    const config = getTurnstileConfig(env);
+    if (!config) return unavailable();
     if (typeof token !== "string" || !token.trim() || token.length > 2048) return rejected();
     try {
       const response = await providerFetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token }),
+        body: JSON.stringify({ secret: config.secret, response: token }),
         signal: AbortSignal.timeout(5000),
       });
       if (!response.ok) return unavailable();
@@ -43,7 +50,7 @@ export function createContactVerifier(providerFetch: typeof fetch = fetch): Cont
         return rejected();
       }
       if (result.success !== true) return unavailable();
-      if (typeof result.hostname !== "string" || !hosts.includes(result.hostname) || result.action !== "contact") {
+      if (typeof result.hostname !== "string" || !config.hosts.includes(result.hostname) || result.action !== "contact") {
         return rejected();
       }
       return { ok: true, tokenHash: await hashContactToken(token) };

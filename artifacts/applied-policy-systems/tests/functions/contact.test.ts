@@ -72,13 +72,30 @@ test("POST /api/contact", async (t) => {
     const m = mailer(() => new Response(JSON.stringify({ ok: false }), { status: 502 }));
     const res = await quietly(() => onRequestPost({ request: post("/api/contact", valid), env: { MAILER: m.binding } }));
     assert.strictEqual(res.status, 502);
-    assert.strictEqual((await res.json()).success, false);
+    assert.deepStrictEqual(await res.json(), {
+      success: false,
+      message: "We could not confirm delivery. Please email contact@appliedpolicysystems.com directly.",
+    });
   });
 
   await t.test("returns 502 when the mailer cannot be reached", async () => {
     const m = mailer(() => { throw new Error("unreachable"); });
     const res = await quietly(() => onRequestPost({ request: post("/api/contact", valid), env: { MAILER: m.binding } }));
     assert.strictEqual(res.status, 502);
+  });
+
+  await t.test("does not report acceptance if the mailer returns an unrelated 2xx response", async () => {
+    for (const response of [
+      new Response("<html>Not the mailer</html>"),
+      new Response(null, { status: 204 }),
+      Response.json({ ok: false }),
+    ]) {
+      const m = mailer(() => response);
+      const res = await quietly(() => onRequestPost({ request: post("/api/contact", valid), env: { MAILER: m.binding } }));
+      assert.strictEqual(res.status, 502);
+      assert.strictEqual((await res.json()).success, false);
+      assert.strictEqual(m.calls.length, 1);
+    }
   });
 
   await t.test("accepts a message at the shared limit and rejects one character more", async () => {

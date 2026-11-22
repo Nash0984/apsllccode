@@ -51,7 +51,11 @@ test("default production handlers fail closed without config and cannot be bypas
   req.headers.set("x-development", "true");
   const response = await onRequestPost({ request: req, env });
   assert.equal(response.status, 503);
-  assert.equal((await response.json()).success, false);
+  assert.deepEqual(await response.json(), {
+    success: false,
+    delivery: "not_sent",
+    message: "Bot verification is unavailable. Please email contact@appliedpolicysystems.com directly.",
+  });
   assert.equal(sends, 0);
 });
 
@@ -61,6 +65,18 @@ test("public config exposes only the site key, never the secret; missing config 
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.deepEqual(await response.json(), { mode: "turnstile", siteKey: configured.TURNSTILE_SITE_KEY });
   assert.equal(onRequestGet({ request, env: {} }).status, 503);
+  for (const env of [
+    { ...configured, TURNSTILE_SITE_KEY: "  " },
+    { ...configured, TURNSTILE_SECRET_KEY: "  " },
+    { ...configured, TURNSTILE_HOSTNAMES: ", , " },
+  ]) {
+    assert.equal(onRequestGet({ request, env }).status, 503);
+    const verify = createContactVerifier(fakeFetch(() => assert.fail("Invalid configuration must not call Siteverify")));
+    assert.deepEqual(await verify(env, "test"), {
+      ok: false, status: 503,
+      message: "Bot verification is unavailable. Please email contact@appliedpolicysystems.com directly.",
+    });
+  }
 });
 
 test("missing, blank, oversized or non-string tokens do not call the provider", async () => {
@@ -136,7 +152,9 @@ test("provider failures, invalid config and malformed responses return safe 503 
       } } },
     });
     assert.equal(response.status, 503);
-    assert.match((await response.json()).message, /unavailable.*email contact@appliedpolicysystems\.com/);
+    const body = await response.json();
+    assert.equal(body.delivery, "not_sent");
+    assert.match(body.message, /unavailable.*email contact@appliedpolicysystems\.com/);
     assert.equal(calls, 1);
     assert.equal(sends, 0);
   }
@@ -206,5 +224,6 @@ test("challenge claim outages fail closed before mail dispatch", async () => {
     },
   });
   assert.equal(response.status, 503);
+  assert.equal((await response.json()).delivery, "not_sent");
   assert.equal(sends, 0);
 });
