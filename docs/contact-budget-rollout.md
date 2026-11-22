@@ -128,15 +128,13 @@ need to be forwarded into this development path.
 ## Bot verification implementation and deployed Pages status
 
 The managed widget named `APS Contact Form` accepts `appliedpolicysystems.com`,
-`www.appliedpolicysystems.com`, and `apsllccode.pages.dev`. Its production site key,
-exact hostname list and secret are registered on the `apsllccode` Pages project;
-the secret is stored as a Cloudflare secret and is not present in source or local
-environment variables. We verified the widget settings, public values and secret
-type without reading the secret. The successful Nov 17 Pages deployment includes
-the verifier and challenge-claim call, but the route and persistence resources
-are not present in the currently deployed Worker. No live contact submission
-was made, and no email was sent. The current Pages/Worker pair is not ready for
-live contact use until the mismatch is resolved through an approved rollout.
+`www.appliedpolicysystems.com`, and `apsllccode.pages.dev`. The site key and
+exact hostname list belong in the APS Pages Wrangler file, which governs
+public deployment variables; the production secret stays in Cloudflare Secrets.
+The Nov 21 live check found the public variables missing and the deployed mailer
+still on the version without the required claim and persistent budget resources.
+See [the live deployment check](deployment.md#live-contact-deployment-check--november-21-2026)
+for the evidence and what must be verified before live use.
 
 Managed Turnstile is preferred to visual CAPTCHA puzzles or site-wide challenge
 pages: it normally completes without interaction, can request a checkbox when
@@ -149,12 +147,11 @@ browser script/iframe only on the contact page; no new npm dependency is needed.
    production widget has an explicit hostname allow-list, managed mode, and
    pre-clearance disabled. No DNS, MX, mailer, regional limiter, or Durable
    Object setting was changed.
-2. Production Pages variables are configured as public `TURNSTILE_SITE_KEY`,
-   `TURNSTILE_HOSTNAMES` (comma-separated exact hostnames), and secret
-   `TURNSTILE_SECRET_KEY`. Preview and local development have no verification
-   credentials; the development-only contact adapter injects a no-op verifier
-   and optionally uses the Cloudflare mailer binding. It is not production replay
-   protection.
+2. `TURNSTILE_SITE_KEY` and `TURNSTILE_HOSTNAMES` (comma-separated exact
+   hostnames) are checked-in public variables. `TURNSTILE_SECRET_KEY` is a
+   production-only Cloudflare secret. Preview and local Pages have no secret;
+   the development-only contact adapter injects a no-op verifier and optionally
+   uses the Cloudflare mailer binding. It is not production replay protection.
 3. `GET /api/contact` returns only public mode/site-key configuration with
    `Cache-Control: no-store`; a missing setting returns `503`. The browser loads
    the explicit-render Turnstile script and submits `turnstileToken` with action
@@ -184,6 +181,12 @@ ambiguous email failures. Typed fields survive errors; only successful sends
 clear them. Loading/config/script/timeouts have explicit unavailable states.
 Direct email remains available without passing verification. Privacy copy links
 Cloudflare's Turnstile Privacy Addendum.
+
+The form reports acceptance only when the contact API explicitly confirms it,
+not when a server returns an unrelated successful page or when the connection
+times out. Verification and claim failures that stop before mail dispatch
+report that the message was not sent. An uncertain mail failure keeps the form
+filled and warns the visitor to check by email before trying again.
 
 Cloudflare documents eventually consistent token-reuse detection, so Siteverify by
 itself is not an atomic replay barrier. The Pages handler now hashes each accepted
