@@ -44,3 +44,20 @@ test('home-page body, CTA and light-surface brand text retain AA token contrast'
     assert.ok(contrast(foreground, background) >= 4.5, `${foreground} on ${background}`);
   }
 });
+
+test('the main area stays at least one screen tall so on-demand pages do not move the footer', () => {
+  // Pages other than Home load after a short loading message. Without this reserve,
+  // the footer starts in view on phones and jumps down when the page arrives.
+  assert.match(css, /#main-content\s*\{\s*min-height:\s*100vh;\s*\}/);
+});
+
+test('the page template carries valid Organization structured data with only the public address', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(match, 'index.html should include JSON-LD');
+  const organization = JSON.parse(match[1]);
+  assert.equal(organization['@type'], 'Organization');
+  assert.equal(organization.url, 'https://appliedpolicysystems.com/');
+  assert.equal(organization.email, 'contact@appliedpolicysystems.com');
+  assert.doesNotMatch(match[1], /@gmail\.com|graham@appliedpolicysystems\.com/);
+});

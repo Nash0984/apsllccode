@@ -69,7 +69,7 @@ const moreWork = [
   { lead: 'Prison Prep, 2021.', body: 'I conceived it and wrote the process plan with the Philadelphia Department of Prisons, then ran it unfunded on GetYourRefund as drop-off free tax preparation with local low-income taxpayer clinics.' },
   { lead: 'IRS Direct File, at Prosperity Now.', body: 'I sat on both national stakeholder committees, subject matter experts and outreach, and brought together United Way, Code for America, ideas42 and others for the IRS Direct File briefing in June 2023.' },
 ];
-const nav = [['Home', '/'], ['Work', '/work'], ['Writing', '/writing'], ['Résumé', '/resume'], ['Contact', '/contact']];
+const nav = [['Home', '/'], ['Work', '/work'], ['Writing', '/writing'], ['Resume', '/resume'], ['Contact', '/contact']];
 
 function Mark({ text, query }: { text: string; query: string }) {
   if (!query) return <>{text}</>;

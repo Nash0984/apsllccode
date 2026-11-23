@@ -5,7 +5,7 @@
 ## The distinction
 
 - **Graham O’Neill — Systems Builder:** speak to the reader through the person who understands how policy, operations and software meet in practice. Put engineering judgment and contribution before biography. The approved headline remains exact. A reader should find contribution, evidence/attribution and a useful next step in that order.
-- **Applied Policy Systems LLC — Verifiable Systems:** present work as something a client can inspect, question and scope. Lead with deliverables, review boundaries and next steps—not a founder résumé or a fixed service-count pitch. A prospect should understand service, deliverable, limits and next step.
+- **Applied Policy Systems LLC — Verifiable Systems:** present work as something a client can inspect, question and scope. Lead with deliverables, review boundaries and next steps—not a founder resume or a fixed service-count pitch. A prospect should understand service, deliverable, limits and next step.
 - The shared standard is practical, clear and accountable; the purpose and attribution change. Portfolio uses “I”; APS uses “we.”
 
 ## Visual system and use
