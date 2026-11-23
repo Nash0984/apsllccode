@@ -67,7 +67,7 @@ export default function About() {
                 alt={`Portrait of ${claimText("identity.founder-name")}`}
                 width={385}
                 height={385}
-                className="width-full height-auto radius-lg shadow-2"
+                className="founder-photo width-full height-auto radius-lg shadow-2"
               />
             </div>
             <div className="tablet:grid-col-9">

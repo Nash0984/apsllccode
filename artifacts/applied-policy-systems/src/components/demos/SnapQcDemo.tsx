@@ -7,8 +7,8 @@ const FINDINGS = [
   { value: 'no_error' as const, label: 'No error', rationale: 'Certified and reviewed amounts match in the fixed fixture ($144 and $144).' },
 ];
 const ASSEMBLY_CHECKLIST = [
-  'Field investigation narrative (fixed synthetic): household composition and income sources confirmed against the case file summary.',
-  'Determination narrative (fixed synthetic): reviewed allotment of $144 equals certified allotment of $144; finding recorded as no error.',
+  'Field investigation narrative (fixed sample text): household composition and income sources confirmed against the case file summary.',
+  'Determination narrative (fixed sample text): reviewed allotment of $144 equals certified allotment of $144; finding recorded as no error.',
   'Document checklist: pay stub summaries (4 weeks), lease summary ($850 rent), utility bill summary, comparison worksheet.',
 ];
 const RETURN_COMMENTS = [
@@ -39,7 +39,7 @@ export function SnapQcDemo() {
     setState(newQc()); setRole('reviewer'); setComment(''); setFresh(false);
     setError(null); setStatus('SNAP QC demo reset.');
   };
-  const transmittal = { synthetic: true, notTransmitted: true, case: 'SYN-QC-001', finding: state.finding, certifiedAmount: 144, reviewedAmount: 144, stage: QC_STAGES[state.stage], supervisorComment: state.comment || null };
+  const transmittal = { sample: true, notTransmitted: true, case: 'SYN-QC-001', finding: state.finding, certifiedAmount: 144, reviewedAmount: 144, stage: QC_STAGES[state.stage], supervisorComment: state.comment || null };
   const r = role === 'reviewer', s = role === 'supervisor', d = role === 'director';
 
   return (
@@ -64,7 +64,7 @@ export function SnapQcDemo() {
       <ErrorAlert id={`${P}-error`} message={error} />
 
       <details className="sys-details" open>
-        <summary>Synthetic case file</summary>
+        <summary>Sample case file</summary>
         <ul className="usa-list">
           <li>Active SNAP case, household of 2 (fictional), sample month January 2026.</li>
           <li>Document summary: fictional pay stubs for 4 weeks; lease showing $850 rent; utility bill.</li>
@@ -151,12 +151,12 @@ export function SnapQcDemo() {
       {state.draft && (
         <section aria-labelledby={`${P}-tx`} className="margin-top-3">
           <h4 id={`${P}-tx`} className="margin-y-1">Transmittal preview (never sent)</h4>
-          <pre className="demo-code" tabIndex={0} role="region" aria-label="Synthetic transmittal preview, never sent">{JSON.stringify(transmittal, null, 2)}</pre>
+          <pre className="demo-code" tabIndex={0} role="region" aria-label="Sample transmittal preview, never sent">{JSON.stringify(transmittal, null, 2)}</pre>
         </section>
       )}
       <RecordList id={`${P}-records`} records={state.records} />
       <div className="sys-actions">
-        <button type="button" className="usa-button usa-button--outline" onClick={() => { downloadJson('synthetic-qc-review.json', { ...transmittal, records: state.records }); }}>Download synthetic records and transmittal</button>
+        <button type="button" className="usa-button usa-button--outline" onClick={() => { downloadJson('sample-qc-review.json', { ...transmittal, records: state.records }); }}>Download sample records and transmittal</button>
         <button type="button" className="usa-button usa-button--unstyled sys-reset" onClick={reset}>Reset this demo only</button>
       </div>
 

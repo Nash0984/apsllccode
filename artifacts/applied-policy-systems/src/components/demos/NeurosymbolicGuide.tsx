@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 /** Distinguishes the implemented hybrid handoff from stronger research claims. */
 export function NeurosymbolicGuide() {
   return (
@@ -50,7 +51,7 @@ export function NeurosymbolicGuide() {
         <ul className="usa-list">
           <li><code className="sys-code">functions/api/ai/route.ts</code>: model request, response schema and allowed-node validation.</li>
           <li><code className="sys-code">src/config/ontology.ts</code> and <code className="sys-code">src/components/PolicyManual.tsx</code>: curated rule entries and deterministic lookup.</li>
-          <li><code className="sys-code">src/demos/snapCalculation.ts</code> and <code className="sys-code">src/demos/workflows.ts</code>: synthetic calculations and role/stage gates.</li>
+          <li><code className="sys-code">src/demos/snapCalculation.ts</code> and <code className="sys-code">src/demos/workflows.ts</code>: sample calculations and role/stage gates.</li>
           <li><code className="sys-code">functions/api/ai/extract-logic.ts</code>: draft generation only, with no solver invocation.</li>
         </ul>
         <h3 className="font-heading-md">How this relates to the wider field</h3>
@@ -79,10 +80,8 @@ export function NeurosymbolicGuide() {
           This page does not run that integrated application or claim its complete policy coverage.
         </p>
         <p className="measure-5">
-          Inspect the referenced{' '}
-          <a className="usa-link" href="https://github.com/Nash0984/jawnarch/blob/a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89/artifacts/jawn-iee/source/engine/z3/z3Solver.service.ts#L1410-L1605">solver implementation</a>
-          {' '}and{' '}
-          <a className="usa-link" href="https://github.com/Nash0984/jawnarch/blob/a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89/artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicGateway.service.ts#L117-L255">model-facts-to-rules implementation</a>.
+          The solver implementation and the model-facts-to-rules implementation are in a private repository, available on
+          request through our <Link className="usa-link" to="/contact">contact page</Link>.
           A solver checks the constraints it receives; that does not certify the law, input evidence or every workflow.
         </p>
         <p className="measure-5">
