@@ -40,7 +40,7 @@ export default function PortfolioLeadership() {
       </header>
       <section className="bb-section" id="port1-rationale"><p className="bb-kicker">The central idea</p><h2>Show the decisions behind the work.</h2>
         <div className="bb-split"><div><h3>Why this direction</h3><p>Readers meet a leader who understands both program operations and the tools people encounter. Warm editorial typography signals reflection; an earthy green foundation keeps the tone grounded in public service.</p></div>
-          <div><h3>Distinct from the firm</h3><p>This is Graham’s first-person account of contribution, judgment and evidence. A hiring executive or collaborator should be able to follow the work to its sources, then choose a résumé, writing or conversation path.</p></div></div>
+          <div><h3>Distinct from the firm</h3><p>This is Graham’s first-person account of contribution, judgment and evidence. A hiring executive or collaborator should be able to follow the work to its sources, then choose a resume, writing or conversation path.</p></div></div>
       </section>
       <section className="bb-section" id="port1-palette"><p className="bb-kicker">Role-based color</p><h2>Warm paper, field-green, measured clay.</h2>
         <p>Use paper as the reading surface, evergreen as the anchor, and clay for purposeful emphasis. Ochre is annotation—not body text. Selectable values are embedded directly in each swatch.</p>

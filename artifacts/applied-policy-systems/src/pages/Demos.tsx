@@ -167,7 +167,7 @@ export default function Demos() {
           <p className="usa-intro measure-5 margin-y-1">
             Try a fictional case as an applicant or staff member, or try an AI draft and see what it leaves for a person to check.
           </p>
-          <p className="demos-limits" aria-label="Limits that apply to every demo">
+          <p className="demos-limits">
             <strong>Fictional data only.</strong> The simulations don’t connect to agency systems or give official decisions.
           </p>
 
