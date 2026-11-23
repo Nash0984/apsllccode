@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
 import type { DemoRecord } from '../../demos/workflows';
 
-/** Saves synthetic demo data to the visitor's device. Nothing is sent over the network. */
+/** Saves sample demo data to the visitor's device. Nothing is sent over the network. */
 export function downloadJson(filename: string, data: unknown) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -14,6 +15,9 @@ export function downloadJson(filename: string, data: unknown) {
 }
 
 export interface SourceLink { id: string; label: string; href: string }
+
+/** The source repositories are private. While false, demos list the reviewed files without linking to them. */
+export const CODE_IS_PUBLIC = false;
 
 export const INCOME_REV = '0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b';
 export const QC_REV = 'd605b31cdedf801409908c7721b84c933fe98e2f';
@@ -32,7 +36,7 @@ export const INCOME_SOURCES: SourceLink[] = [
 export const QC_SOURCES: SourceLink[] = [
   { id: 'S14', label: 'Review suggestions, unavailable states and comparison worklist (second_look_service.ts)', href: qc('server/domain/second_look_service.ts#L1-L545') },
   { id: 'S15', label: 'Readable learned rules, later-period confirmation and model cards (second_look_train.ts)', href: qc('server/domain/second_look_train.ts#L1-L401') },
-  { id: 'S16', label: 'Newer source-check record and synthetic-only restrictions (REAL_DATA_READINESS.md)', href: qc('docs/REAL_DATA_READINESS.md#L1-L116') },
+  { id: 'S16', label: 'Newer source-check record and sample-data-only restrictions (REAL_DATA_READINESS.md)', href: qc('docs/REAL_DATA_READINESS.md#L1-L116') },
   { id: 'S17', label: 'Reviewer, supervisor and director workflow assertions (workflow.test.ts)', href: qc('test/workflow.test.ts#L1') },
 ];
 
@@ -41,11 +45,14 @@ export function SourceList({ title, sources, revision }: { title: string; source
     <div className="sys-sources">
       <h4 className="margin-top-0 margin-bottom-1">{title}</h4>
       <p className="margin-top-0">Pinned to revision <code className="sys-code">{revision}</code>. Evidence IDs match docs/software-capability-review/sources.md.</p>
+      {!CODE_IS_PUBLIC && <p className="margin-top-0">The code is in a private repository. It’s available on request through our <Link className="usa-link" to="/contact">contact page</Link>.</p>}
       <ul className="usa-list">
         {sources.map((s) => (
           <li key={s.id}>
             <strong>{s.id}:</strong>{' '}
-            <a className="usa-link" href={s.href} target="_blank" rel="noreferrer">{s.label}<span className="usa-sr-only"> (opens in a new tab)</span></a>
+            {CODE_IS_PUBLIC
+              ? <a className="usa-link" href={s.href} target="_blank" rel="noreferrer">{s.label}<span className="usa-sr-only"> (opens in a new tab)</span></a>
+              : s.label}
           </li>
         ))}
       </ul>
