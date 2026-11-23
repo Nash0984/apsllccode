@@ -8,8 +8,8 @@ longer part of building, editing or hosting either site.
 
 1. Make the change on a branch: in a Claude Code session or a local clone
    ([Windows with WSL 2 setup](getting-started.md#set-up-a-computer-windows-with-wsl-2)).
-2. Open a pull request into `main` on `Nash0984/apsllccode`. Semaphore runs the
-   checks in [Code quality](code-quality.md).
+2. Open a pull request into `main` on `Nash0984/apsllccode`. The Cloudflare
+   preview build runs the checks in [Code quality](code-quality.md).
 3. The owner merges. Cloudflare Pages sees the push to `main` and builds each
    project whose watch paths changed.
 4. Check the Cloudflare dashboard (Workers & Pages, then the project, then
@@ -19,7 +19,7 @@ longer part of building, editing or hosting either site.
 | Job | Where it runs |
 | --- | --- |
 | Source of truth and code review | GitHub `Nash0984/apsllccode`, branch `main` |
-| Checks on every pull request | Semaphore (`.semaphore/semaphore.yml`) |
+| Checks on every pull request | Cloudflare Pages build (`pnpm run ci:cloudflare`) |
 | Website builds and hosting | Cloudflare Pages project `apsllccode` |
 | Contact mail | Cloudflare Worker `aps-mailer` (`apps/mailer`) |
 | Secrets | Cloudflare Pages and Worker settings; never in Git |
@@ -39,7 +39,7 @@ commit.
 | Setting | Current configuration |
 | --- | --- |
 | Root directory | `artifacts/applied-policy-systems` |
-| Build command | `cd ../.. && pnpm install --frozen-lockfile && pnpm run build:llc` |
+| Build command | `cd ../.. && pnpm install --frozen-lockfile && pnpm run ci:cloudflare` |
 | Build output directory | `dist`, relative to the configured root |
 | Dependency installation | `SKIP_DEPENDENCY_INSTALL=1` disables Cloudflare's automatic install; the build command runs one frozen workspace install |
 | Supported repository runtime | Node 26, pnpm 10.26.1 |
@@ -52,7 +52,7 @@ commit.
 **Runtime alignment:** the repository targets Node `>=26 <27`. Both Pages
 projects' production and preview settings select Node 26 (`NODE_VERSION=26`)
 and set `SKIP_DEPENDENCY_INSTALL=1`, so the build command runs the one frozen
-pnpm install. Semaphore installs the same Node major from nodejs.org. Local
+pnpm install. Local
 computers use `nvm install` and `corepack enable`.
 
 The watch list above is observed configuration, not a completeness guarantee.

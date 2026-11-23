@@ -2,13 +2,12 @@
 
 ## Bottom line
 
-Both sites have repeatable checks, including browser regressions. Semaphore is
-the approved replacement for GitHub Actions. The obsolete `Engineering quality`
-Actions workflow is removed from the current tree; its prior definition remains
-in Git history. The replacement definition is `.semaphore/semaphore.yml`; its
-latest execution and activation limits are recorded in
-[repository verification](repository-verification.md). A pipeline definition is
-not proof of a successful run or an enforced merge restriction.
+The site has repeatable checks, including browser regressions. The Cloudflare
+Pages build runs them: its build command is `pnpm run ci:cloudflare`, which
+downloads the test browser, then runs type checks, lint, all tests and the
+site build. A failed check stops the build, so pull requests show a pass or
+fail and a failing `main` never publishes. Semaphore and GitHub Actions are no
+longer used (Actions stopped when the account's free minutes ran out).
 
 ## Run the same checks locally and in CI
 
@@ -58,40 +57,24 @@ quota, or exercise destructive operations.
 
 ## CI and security
 
-`.semaphore/semaphore.yml` defines three independent blocks, a 30-minute
-execution limit and cancellation of superseded queued runs. It uses native
-Semaphore checkout and artifact handling, receives no application credentials,
-and has no deployment commands. `scripts/ci/run.sh` dispatches its jobs. The
-bootstrap downloads the latest patch of the declared Node major from the
-official distribution, verifies its SHA-256 checksum, selects the repository's
-exact pnpm version outside the workspace, and enforces the existing runtime
-guard before a frozen install.
-Its blocks check:
+The Cloudflare Pages build (free plan: 500 builds a month, one at a time,
+20-minute limit) runs `pnpm run ci:cloudflare`:
 
-- Typechecks, tests and builds, with Chromium provisioned before browser tests.
+- Typechecks, tests and builds, with Chromium downloaded before browser tests.
 - Source-security lint against the shipped application code; its rules have a
   regression test that deliberately supplies unsafe code and checks rejection.
-- Dependency advisories (high/critical fail). A license inventory is attached
-  for review but does not block CI.
-- Trivy filesystem vulnerability, secret and configuration scans (high/critical
-  fail, including unfixed advisories). This scans the checked-out tree, **not**
-  historical commits or deployed environments; it is not a full SAST/dataflow
-  analysis.
 
-The scanner binary is the reviewed Trivy 0.70.0 release (Apache-2.0), verified
-against its official release checksums. Logs contain finding identifiers,
-severity and file locations, not raw secret matches or source snippets. Raw
-scan results are not uploaded. The license inventory is retained as a native
-Semaphore job artifact for two weeks; it remains non-blocking, matching the
-previous workflow's behavior.
+Not run on every build: the dependency audit (`pnpm run check:dependencies`),
+the license inventory (`pnpm run licenses:report`) and a Trivy filesystem
+scan. Run the first two locally before a release. Dependabot keeps opening
+update pull requests.
 
 Branches matching `ci/*` are excluded from previews on both Cloudflare Pages
 projects; production `main` and previews for other branches are unchanged.
 Do not push unpublished local application changes to `main` just to enable CI.
 The owner separately authorized a CI-only merge: its isolated main-based branch
 contains only the pipeline, CI helpers, Node validator and CI documentation.
-The merge retains Cloudflare's specific deployment-skip marker, not Semaphore's
-CI-skip marker. See the verification record for main-run and weekly-task status.
+See the verification record for earlier run history.
 
 GitHub's protection/ruleset APIs currently return a private-repository plan
 restriction even with repository administrator access. Reported CI statuses
@@ -102,8 +85,8 @@ Dependabot is configured for weekly package and action update pull requests.
 Updates still require review and passing tests; they are not automatically merged.
 
 Earlier dependency, SAST and privacy-dataflow scans ran in Replit; their results
-stay in the engineering review record. Semaphore's Trivy scan is the current
-repository scan. A clean scan is not proof of security or compliance.
+stay in the engineering review record. No repository scan runs automatically now. A clean scan is not proof of security
+or compliance.
 
 The existing `.codacy/codacy.config.json` specifies ESLint9, Stylelint,
 Opengrep, Trivy, Checkov, complexity and documentation checks. Local configuration

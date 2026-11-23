@@ -498,7 +498,7 @@ exactly six added files:
 - `scripts/ci/run.sh`
 - `scripts/ci/scan.sh`
 - `scripts/check-node-runtime.mjs`
-- `docs/semaphore-ci.md`
+- docs/semaphore-ci.md (removed November 23, 2026)
 
 The bootstrap invokes the Node validator directly, so no package-manifest
 change or unpublished npm script is required. The isolated candidate
