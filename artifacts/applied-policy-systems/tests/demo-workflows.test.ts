@@ -52,7 +52,7 @@ test('income dates, jurisdictions and malformed facts fail explicitly', () => {
 const submit = (source: 'pay_stub' | 'employer_record', amount = 1350): IncomeAction => ({
   type: 'submit', source, facts: { ...DEFAULT_FACTS, earnedIncome: amount }, date: '2026-01-15', jurisdiction: 'MD',
 });
-test('employer workflow is fixed synthetic evidence, then worker decision and reopen', () => {
+test('employer workflow is fixed sample evidence, then worker decision and reopen', () => {
   const start = newIncome();
   const ready = incomeTransition(start, 'applicant', submit('employer_record', 1350));
   assert.equal(start.records.length, 1);

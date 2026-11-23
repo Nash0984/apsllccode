@@ -22,9 +22,9 @@ const JURISDICTIONS = [
   { value: 'VA', label: 'Virginia (unsupported: no fixture)' },
 ];
 const REASONS: Record<string, string> = {
-  escalate: 'Fixed synthetic reason: worker requests a second look at the synthetic evidence before deciding.',
-  return: 'Fixed synthetic reason: supervisor reviewed the evidence and returns the case to the worker to finish.',
-  reopen: 'Fixed synthetic reason: worker reopens the fictional case for another review of the recorded decision.',
+  escalate: 'Fixed sample reason: worker requests a second look at the sample evidence before deciding.',
+  return: 'Fixed sample reason: supervisor reviewed the evidence and returns the case to the worker to finish.',
+  reopen: 'Fixed sample reason: worker reopens the fictional case for another review of the recorded decision.',
 };
 const STATUS_LABEL: Record<string, string> = {
   awaiting_applicant: 'Awaiting applicant', needs_confirmation: 'Needs worker confirmation of income',
@@ -114,7 +114,7 @@ export function IncomeVerificationDemo() {
             </div>
             <div className="usa-radio">
               <input className="usa-radio__input" id={`${P}-src-stub`} type="radio" name={`${P}-src`} checked={source === 'pay_stub'} onChange={() => { setSource('pay_stub'); }} />
-              <label className="usa-radio__label" htmlFor={`${P}-src-stub`}>Synthetic pay stub fixture (a worker must confirm the monthly amount)</label>
+              <label className="usa-radio__label" htmlFor={`${P}-src-stub`}>Sample pay stub (a worker must confirm the monthly amount)</label>
             </div>
             {source === 'pay_stub' && (
               <div className="usa-form-group">
@@ -189,7 +189,7 @@ export function IncomeVerificationDemo() {
                 <summary>Inspect fixed fictional evidence</summary>
                 {state.source === 'employer_record'
                   ? <p>Employer record fixture: Harbor Point Logistics (fictional), monthly gross wages $1,200. Fixed value, not a live employer or agency lookup.</p>
-                  : <p>Synthetic pay stub fixture: Linden Street Bakery (fictional), monthly gross {money(state.evidenceMonthly!)}. The worker must confirm the whole monthly amount before a decision.</p>}
+                  : <p>Sample pay stub: Linden Street Bakery (fictional), monthly gross {money(state.evidenceMonthly!)}. The worker must confirm the whole monthly amount before a decision.</p>}
               </details>
               {state.status === 'needs_confirmation' && (
                 <div className="usa-form-group">
@@ -245,13 +245,13 @@ export function IncomeVerificationDemo() {
 
       {reasons.length > 0 && (
         <section aria-labelledby={`${P}-reasons`} className="margin-top-3">
-          <h4 id={`${P}-reasons`} className="margin-y-1">Recorded reasons (fixed synthetic text)</h4>
+          <h4 id={`${P}-reasons`} className="margin-y-1">Recorded reasons (fixed sample text)</h4>
           <ul className="usa-list">{reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>
         </section>
       )}
       <RecordList id={`${P}-records`} records={state.records} />
       <div className="sys-actions">
-        <button type="button" className="usa-button usa-button--outline" onClick={() => { downloadJson('synthetic-income-case.json', { synthetic: true, case: 'SYN-INCOME-001', state, reasons }); }}>Download synthetic case JSON</button>
+        <button type="button" className="usa-button usa-button--outline" onClick={() => { downloadJson('sample-income-case.json', { sample: true, case: 'SYN-INCOME-001', state, reasons }); }}>Download sample case JSON</button>
         <button type="button" className="usa-button usa-button--unstyled sys-reset" onClick={reset}>Reset this demo only</button>
       </div>
 

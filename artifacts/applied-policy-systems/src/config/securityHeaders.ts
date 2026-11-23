@@ -18,6 +18,8 @@ export const CONTENT_SECURITY_POLICY = [
 ].join("; ");
 
 export const SECURITY_HEADERS: Record<string, string> = {
+  // Six months, the first step Mozilla's guidance recommends before any longer value or preload.
+  "Strict-Transport-Security": "max-age=15552000",
   "Content-Security-Policy": CONTENT_SECURITY_POLICY,
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",

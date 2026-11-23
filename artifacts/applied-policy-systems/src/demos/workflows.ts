@@ -65,9 +65,9 @@ export function incomeTransition(state: IncomeState, role: IncomeRole, action: I
     if ((action.type === 'approve') !== result.eligible) throw new Error('The decision must agree with this fixture calculation.');
     next.status = 'decided'; next.decision = action.type;
   }
-  const reason = action.type === 'escalate' ? 'Worker requests a second look at the synthetic evidence before deciding.' :
+  const reason = action.type === 'escalate' ? 'Worker requests a second look at the sample evidence before deciding.' :
     action.type === 'reopen' ? 'Worker reopens the fictional case for another review of the recorded decision.' :
-    action.type === 'return' ? 'Supervisor reviewed the synthetic evidence; return to caseworker.' : '';
+    action.type === 'return' ? 'Supervisor reviewed the sample evidence; return to caseworker.' : '';
   next.records.push({ role, action: `${action.type}: ${next.status}${next.source ? ` (${next.source})` : ''}.${reason ? ` ${reason}` : ''}`,
     details: { caseId: 'SYN-INCOME-001', source: next.source, facts: { ...next.facts }, date: next.date, jurisdiction: next.jurisdiction,
       reportedMonthly: next.reportedMonthly, evidenceMonthly: next.evidenceMonthly, confirmed: next.confirmed,
