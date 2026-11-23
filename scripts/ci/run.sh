@@ -11,7 +11,7 @@ case "${1:-}" in
       # Install them on the ephemeral Ubuntu runner, never in the shipped app.
       sudo apt-get update
       sudo apt-get install --yes --no-install-recommends poppler-utils unzip
-      pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps chromium
+      pnpm --filter @workspace/applied-policy-systems exec playwright install --with-deps chromium
       pnpm run ci
     else
       # Keep the inventory even if the vulnerability audit fails.

@@ -1,7 +1,7 @@
 # Deployment
 
 **Bottom line:** GitHub holds the code, and Cloudflare Pages builds and serves
-both sites. Merging a pull request into `main` can publish a site. Replit is no
+the Applied Policy Systems site. Merging a pull request into `main` can publish it. Replit is no
 longer part of building, editing or hosting either site.
 
 ## How a change reaches a site
@@ -20,7 +20,7 @@ longer part of building, editing or hosting either site.
 | --- | --- |
 | Source of truth and code review | GitHub `Nash0984/apsllccode`, branch `main` |
 | Checks on every pull request | Semaphore (`.semaphore/semaphore.yml`) |
-| Website builds and hosting | Cloudflare Pages projects `apsllccode` and `grahamoneill` |
+| Website builds and hosting | Cloudflare Pages project `apsllccode` |
 | Contact mail | Cloudflare Worker `aps-mailer` (`apps/mailer`) |
 | Secrets | Cloudflare Pages and Worker settings; never in Git |
 | Dependency updates | Dependabot pull requests |
@@ -147,37 +147,9 @@ Do not enable inbound Email Routing on `appliedpolicysystems.com`. It replaces
 the Google Workspace MX records and stops mail to the Google inboxes.
 {% endhint %}
 
-## Portfolio: Pages project `grahamoneill`
+## grahamoneill.com
 
-| Setting | Interactive portfolio release target |
-| --- | --- |
-| Root directory | `artifacts/personal-portfolio` |
-| Build command | `cd ../.. && pnpm install --frozen-lockfile && BASE_PATH=/ pnpm --filter @workspace/personal-portfolio run build` |
-| Build output directory | `dist/public`, relative to the configured root |
-| Watch paths | Interactive portfolio, shared libraries, workspace/build inputs including `.npmrc`; not `staticGFO` |
-| Supported repository runtime | Node 26, pnpm 10.26.1 |
-| Build environment variables | `NODE_VERSION=26`; `SKIP_DEPENDENCY_INSTALL=1` in production and preview |
-| Custom domain | Keep `grahamoneill.com` on this Pages project; no DNS change is required |
-
-**staticGFO — Archived Portfolio** (`apps/staticGFO`) is a local historical
-reference, not a public build target. The workspace app is labeled **Graham
-O’Neill Portfolio — Interactive Preview** and retains its `/personal-portfolio/`
-path.
-
-The interactive build is live on `grahamoneill.com` from commit `4ca5411`.
-Direct requests to the project and deployment `pages.dev` URLs serve the
-interactive app consistently. The custom domain intermittently serves old
-static HTML at `/work/`, `/writing/`, `/resume/`, and `/contact/`, despite the
-active production alias and a successful targeted cache purge. No custom Cache
-Rules, Page Rules, or Worker routes were found. Do not add a static fallback or
-compatibility layer; see the dated [Cloudflare incident record](cloudflare-pages-stale-routes.md).
-
-The prior November 19 check correctly recorded that the old static build was
-still live before cutover. The November 20 deployment replaced it with the
-interactive build; the remaining issue is inconsistent custom-domain delivery,
-not the repository build target. The latest `main` commit `11fae1d` changes
-documentation only and has not triggered another Pages deployment. Keep the
-successful interactive deployment available while Cloudflare investigates.
+grahamoneill.com moved to its own repository, [`Nash0984/graham-oneill-website`](https://github.com/Nash0984/graham-oneill-website), on November 23, 2026, with its history. Its Pages settings, release checks and stale-route incident record live there.
 
 ## Release checks
 
@@ -193,19 +165,17 @@ successful interactive deployment available while Cloudflare investigates.
    **Deployments** tab, confirm the deployed commit and copy its public,
    deployment-specific URL (not the project or branch alias). Once the owner
    approves checking both the deployment and its custom domain, run the
-   command below from the repository root, replacing `PORTFOLIO_URL` and
-   `APS_URL` with those full HTTPS URLs. If only one site was approved, omit the
-   other site's two `--approved-target` arguments and their values.
+   command below from the repository root, replacing `APS_URL` with that full
+   HTTPS URL.
 
    ```sh
    pnpm run smoke:release-link-previews \
-     --approved-target https://grahamoneill.com --approved-target PORTFOLIO_URL \
      --approved-target https://appliedpolicysystems.com --approved-target APS_URL
    ```
 
    The command makes anonymous, read-only HTML requests; it does not deploy,
-   follow redirects, bypass the cache, or run JavaScript. It expects `/work`
-   (portfolio) and `/services` (APS) to return HTTP 200 with exactly one copy
+   follow redirects, bypass the cache, or run JavaScript. It expects `/services`
+   to return HTTP 200 with exactly one copy
    of each expected metadata tag. The trailing-slash form must either return
    the same metadata (including the slash-free public URL) or permanently
    redirect there on the same host. A missing path must return HTTP 404 with

@@ -18,7 +18,7 @@ Use this file for project-level guidance. Do not place private, cross-project pr
 
 ## Where Work Happens
 
-GitHub (`Nash0984/apsllccode`, branch `main`) is the single source of truth. Code changes are made on a branch, by a pull request, from a Claude Code session or a local clone (Windows with WSL 2 is the owner's setup). Cloudflare Pages builds both sites from `main`. Replit is retired: do not add Replit files, workflows, packages or environment variables. See [docs/getting-started.md](docs/getting-started.md) and [docs/deployment.md](docs/deployment.md).
+GitHub (`Nash0984/apsllccode`, branch `main`) is the single source of truth. Code changes are made on a branch, by a pull request, from a Claude Code session or a local clone (Windows with WSL 2 is the owner's setup). Cloudflare Pages builds the site from `main`. grahamoneill.com lives in `Nash0984/graham-oneill-website`. Replit is retired: do not add Replit files, workflows, packages or environment variables. See [docs/getting-started.md](docs/getting-started.md) and [docs/deployment.md](docs/deployment.md).
 
 ## Service And Release Safety
 
@@ -27,6 +27,7 @@ GitHub (`Nash0984/apsllccode`, branch `main`) is the single source of truth. Cod
 - Contact delivery uses the private `aps-mailer` Worker. Keep the fixed sender and recipient, no automatic send retries, validation, Origin policy and safe failures. Do not send real test email without approval, and do not log submissions, provider bodies or credentials.
 - Do not enable inbound Cloudflare Email Routing on `appliedpolicysystems.com`: it would replace the domain's Google Workspace MX records.
 - Merging into `main` can publish a site. Do not merge, publish, purchase domains, change DNS or create production credentials without the owner's decision.
+- Career facts live in `lib/website-claims`. The portfolio repository keeps its own copy of the facts it shows; when a shared fact changes, change both copies.
 - The sites use no database; do not add database dependencies or run a schema push.
 - Known imported behavior: Wrangler warns about the existing catch-all redirect. Neither it nor a local-preview analytics beacon failure is a regression.
 

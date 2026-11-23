@@ -22,7 +22,7 @@ pnpm install --frozen-lockfile
 # Ubuntu runner prerequisites for existing PDF/archive tests:
 # sudo apt-get update && sudo apt-get install --yes poppler-utils unzip
 # On a fresh Linux CI runner, install the browser matching the locked Playwright:
-pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps chromium
+pnpm --filter @workspace/applied-policy-systems exec playwright install --with-deps chromium
 pnpm run ci
 pnpm run check:dependencies
 pnpm run licenses:report
@@ -31,7 +31,7 @@ pnpm run licenses:report
 `pnpm run ci` runs the full workspace typecheck, the existing lint command,
 tests, both current website builds, and the shared API build. `lint` combines
 TypeScript checking with `lint:security`: a focused ESLint security baseline
-covering both sites, their servers, the shared API, mailer and shared helpers.
+covering the site, its server, the shared API, mailer and shared helpers.
 It rejects dynamic execution, unsafe regular expressions and unsafe legacy
 buffer operations, with zero warnings allowed. It is not a full style or
 accessibility lint configuration.
@@ -40,8 +40,6 @@ accessibility lint configuration.
 | --- | --- |
 | `artifacts/applied-policy-systems` | Pages Functions, validation, origin/security headers, AI budgets, mocked model/email failures, demo logic, copy and documentation |
 | `apps/mailer` | Private mail Worker validation and send behavior |
-| `apps/staticGFO` | Local-only script-free HTML build and separation from LLC branding |
-| `artifacts/personal-portfolio` | Software filtering, evidence/copy rules, résumé exports, keyboard navigation, clipboard and downloads |
 | LLC browser smoke | Real public routes at 390px and 1280px, one main/title, runtime errors and horizontal overflow |
 | `artifacts/api-server` | Built service startup, `/api/healthz` contract and absent routes |
 | Root scripts | Documentation sync, retention script safety, development wiring, memory rules and dependency-license policy |
