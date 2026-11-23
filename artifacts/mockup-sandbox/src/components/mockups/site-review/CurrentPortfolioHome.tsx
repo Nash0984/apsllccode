@@ -66,7 +66,7 @@ function PortfolioHeader() {
             <span className="menu-bars" aria-hidden="true" data-open={open} />{open ? 'Close' : 'Menu'}
           </button>
           <nav id="portfolio-home-nav" className={`site-nav${open ? ' is-open' : ''}`} aria-label="Main"><ul>
-            <li><a aria-current="page" href="/">Home</a></li><li><a href="/work">Work</a></li><li><a href="/writing">Writing</a></li><li><a href="/resume">Résumé</a></li><li><a href="/contact">Contact</a></li>
+            <li><a aria-current="page" href="/">Home</a></li><li><a href="/work">Work</a></li><li><a href="/writing">Writing</a></li><li><a href="/resume">Resume</a></li><li><a href="/contact">Contact</a></li>
           </ul></nav>
         </div>
       </header>

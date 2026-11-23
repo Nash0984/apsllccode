@@ -170,7 +170,7 @@ export default function PortfolioSystemsBuilder() {
             <details>
               <summary>Open expert walkthrough questions (not participant research)</summary>
               <div className="bb-examples">
-                <p><strong>Hiring executive:</strong> Can I locate Graham’s contribution, evidence and a résumé/next step?</p>
+                <p><strong>Hiring executive:</strong> Can I locate Graham’s contribution, evidence and a resume/next step?</p>
                 <p><strong>Technical reviewer:</strong> Can I inspect the software evidence without reading a fabricated product demo?</p>
                 <p><strong>Public-program practitioner:</strong> Does the account include real entry, help, correction and staff handoffs—or state what is not known?</p>
               </div>

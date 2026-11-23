@@ -185,7 +185,7 @@ for (const viewport of [
         { label: 'PDF', name: 'graham-oneill-resume.pdf', signature: '%PDF' },
         { label: 'Word', name: 'graham-oneill-resume.docx', signature: 'PK' },
       ]) {
-        const link = page.getByRole('link', { name: `Download résumé (${file.label})` });
+        const link = page.getByRole('link', { name: `Download resume (${file.label})` });
         assert.equal(await link.isVisible(), true);
         assert.equal(await link.getAttribute('download'), file.name);
 

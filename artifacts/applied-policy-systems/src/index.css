@@ -1,5 +1,13 @@
 /* Brand and layout styles on top of the U.S. Web Design System (imported in main.tsx). */
 
+/* Every page but Home loads after the shell, so a short loading message shows first.
+   Holding the main area at least one screen tall keeps the footer below the first
+   view, so the page arriving does not move it (Lighthouse measured 0.51 to 0.62
+   layout shift on phones without this). */
+#main-content {
+  min-height: 100vh;
+}
+
 /* Keep the demo panels from overflowing narrow screens. */
 .demo-panel {
   max-width: 100%;
