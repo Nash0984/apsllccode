@@ -4,8 +4,8 @@
 
 The site has repeatable checks, including browser regressions. The Cloudflare
 Pages build runs them: its build command is `pnpm run ci:cloudflare`, which
-downloads the test browser, then runs type checks, lint, all tests and the
-site build. A failed check stops the build, so pull requests show a pass or
+downloads the test browser, then runs type checks, lint, all tests, the site
+build, the dependency audit and a Trivy security scan. A failed check stops the build, so pull requests show a pass or
 fail and a failing `main` never publishes. Semaphore and GitHub Actions are no
 longer used (Actions stopped when the account's free minutes ran out).
 
@@ -63,11 +63,18 @@ The Cloudflare Pages build (free plan: 500 builds a month, one at a time,
 - Typechecks, tests and builds, with Chromium downloaded before browser tests.
 - Source-security lint against the shipped application code; its rules have a
   regression test that deliberately supplies unsafe code and checks rejection.
+- Dependency advisories (`pnpm run check:dependencies`; high/critical fail).
+- Trivy filesystem vulnerability, secret and configuration scans
+  (`scripts/ci/scan.sh`; high/critical fail, including unfixed advisories).
+  This scans the checked-out tree, **not** historical commits or deployed
+  environments. The scanner is Trivy 0.70.0 (Apache-2.0), verified against its
+  official release checksums. Logs show finding identifiers, severity and
+  file, not raw secret matches.
 
-Not run on every build: the dependency audit (`pnpm run check:dependencies`),
-the license inventory (`pnpm run licenses:report`) and a Trivy filesystem
-scan. Run the first two locally before a release. Dependabot keeps opening
-update pull requests.
+A failed check stops the build, so a new high advisory also blocks publishing
+until it is fixed. The license inventory (`pnpm run licenses:report`) is not
+part of the build; run it before a release. Dependabot keeps opening update
+pull requests.
 
 Branches matching `ci/*` are excluded from previews on both Cloudflare Pages
 projects; production `main` and previews for other branches are unchanged.
@@ -85,8 +92,8 @@ Dependabot is configured for weekly package and action update pull requests.
 Updates still require review and passing tests; they are not automatically merged.
 
 Earlier dependency, SAST and privacy-dataflow scans ran in Replit; their results
-stay in the engineering review record. No repository scan runs automatically now. A clean scan is not proof of security
-or compliance.
+stay in the engineering review record. The Trivy scan in the Cloudflare build is the current repository scan. A clean
+scan is not proof of security or compliance.
 
 The existing `.codacy/codacy.config.json` specifies ESLint9, Stylelint,
 Opengrep, Trivy, Checkov, complexity and documentation checks. Local configuration
