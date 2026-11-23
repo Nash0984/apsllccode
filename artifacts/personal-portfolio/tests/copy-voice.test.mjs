@@ -91,7 +91,7 @@ test('portfolio source spells Resume without accent marks', async () => {
     if (statSync(path).isDirectory()) {
       for (const name of readdirSync(path)) pending.push(join(path, name).slice(root.length));
     } else if (/\.(tsx?|mjs|json|html|css|md)$/.test(path)) {
-      assert.doesNotMatch(readFileSync(path, 'utf8'), /résumé/i, `${path} spells Resume with accents`);
+      assert.doesNotMatch(readFileSync(path, 'utf8'), /r\u00e9sum\u00e9/i, `${path} spells Resume with accents`);
     }
   }
 });
