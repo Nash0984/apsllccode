@@ -5,7 +5,6 @@ import { fileURLToPath } from "node:url";
 export const NODE_VERSION_FILES = [
   ".nvmrc",
   "artifacts/applied-policy-systems/.nvmrc",
-  "apps/staticGFO/.nvmrc",
 ];
 
 function parseRangeBound(bound) {

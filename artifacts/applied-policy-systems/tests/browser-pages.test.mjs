@@ -6,9 +6,8 @@ import test from 'node:test';
 import { chromium } from 'playwright';
 import { chromiumExecutablePath } from './chromium-path.mjs';
 
-// Keep browser tooling in the existing workspace that already owns Playwright.
-// Exercise the other site's real app, not a copied or mocked component.
-const llcRoot = fileURLToPath(new URL('../../applied-policy-systems/', import.meta.url));
+// Exercise the real app through Vite, not a copied or mocked component.
+const llcRoot = fileURLToPath(new URL('../', import.meta.url));
 
 test('APS public pages render with unique page metadata on phone and desktop', async () => {
   const reservation = createServer();

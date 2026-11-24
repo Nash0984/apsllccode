@@ -16,10 +16,8 @@ const manifests = [
   "package.json",
   "artifacts/api-server/package.json",
   "artifacts/applied-policy-systems/package.json",
-  "artifacts/personal-portfolio/package.json",
   "artifacts/mockup-sandbox/package.json",
   "apps/mailer/package.json",
-  "apps/staticGFO/package.json",
   "lib/api-spec/package.json",
   "scripts/package.json",
 ];
@@ -80,11 +78,11 @@ test("reports an engine range that does not cover the full expected major", (t) 
 
 test("reports a version file on a different major", (t) => {
   const rootDir = makeFixture(t, {
-    versions: { "apps/staticGFO/.nvmrc": "26" },
+    versions: { "artifacts/applied-policy-systems/.nvmrc": "26" },
   });
   assert.match(
     validateNodeRuntime(rootDir).join("\n"),
-    /apps\/staticGFO\/\.nvmrc must specify Node 24/u,
+    /artifacts\/applied-policy-systems\/\.nvmrc must specify Node 24/u,
   );
 });
 
@@ -187,8 +185,7 @@ test("pnpm root and filtered commands reject an unsupported active Node before s
     ["test"],
     ["run", "build"],
     ["--filter", "@workspace/api-server", "run", "dev"],
-    ["--filter", "@workspace/personal-portfolio", "test"],
-    ["--filter", "@aps/static-gfo", "run", "build"],
+    ["--filter", "@workspace/applied-policy-systems", "test"],
     ...checkCommands.map(({ args }) => args),
   ];
   for (const args of commands) {
@@ -241,7 +238,7 @@ test("root build and CI stop at a failed prerequisite and run in order on succes
       typecheck: "node scripts/record-stage.mjs typecheck",
       lint: "node scripts/record-stage.mjs lint",
       test: "node scripts/record-stage.mjs test",
-      "build:sites": "node scripts/record-stage.mjs build-sites",
+      "build:llc": "node scripts/record-stage.mjs build-llc",
     },
   }));
 
@@ -250,9 +247,9 @@ test("root build and CI stop at a failed prerequisite and run in order on succes
     ["ci", "typecheck", ["typecheck"]],
     ["ci", "lint", ["typecheck", "lint"]],
     ["ci", "test", ["typecheck", "lint", "test"]],
-    ["ci", "build-sites", ["typecheck", "lint", "test", "build-sites"]],
+    ["ci", "build-llc", ["typecheck", "lint", "test", "build-llc"]],
     ["build", "", ["typecheck", "api-build"]],
-    ["ci", "", ["typecheck", "lint", "test", "build-sites", "api-build"]],
+    ["ci", "", ["typecheck", "lint", "test", "build-llc", "api-build"]],
   ];
   for (const [index, [command, failStage, expectedStages]] of cases.entries()) {
     const marker = path.join(fixture, `stages-${index}.log`);
