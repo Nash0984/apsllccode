@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { defineConfig } from 'vite';
+import { publicClaimsOnly } from '../../lib/website-claims/vite-public-claims.ts';
 import { staticPageMetadata } from '../../lib/website-metadata/vite-page-metadata.ts';
 import { APS_METADATA, REDIRECTS } from './src/content/page-metadata.ts';
 
@@ -13,7 +14,7 @@ const apiPort = Number(process.env.API_PORT || 5000);
 
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
-  plugins: [react(), staticPageMetadata(APS_METADATA, REDIRECTS)],
+  plugins: [react(), publicClaimsOnly(), staticPageMetadata(APS_METADATA, REDIRECTS)],
   resolve: {
     alias: {
       '@': import.meta.dirname,
