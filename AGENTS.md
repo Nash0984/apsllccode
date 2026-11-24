@@ -28,6 +28,7 @@ GitHub (`Nash0984/apsllccode`, branch `main`) is the single source of truth. Cod
 - Do not enable inbound Cloudflare Email Routing on `appliedpolicysystems.com`: it would replace the domain's Google Workspace MX records.
 - Merging into `main` can publish a site. Do not merge, publish, purchase domains, change DNS or create production credentials without the owner's decision.
 - Career facts live in `lib/website-claims`. The portfolio repository keeps its own copy of the facts it shows; when a shared fact changes, change both copies.
+- Do not link to the owner's Google Drive (Drive, Docs, Sheets or file downloads) from any file in this repository. `scripts/no-google-drive-links.test.mjs` fails the tests if one appears.
 - The sites use no database; do not add database dependencies or run a schema push.
 - Known imported behavior: Wrangler warns about the existing catch-all redirect. Neither it nor a local-preview analytics beacon failure is a regression.
 

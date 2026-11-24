@@ -72,3 +72,7 @@ replit.nix
 /docs/software-evidence-corpus/*/records/
 /docs/software-evidence-corpus/08-original-paths/
 
+
+# Python bytecode
+__pycache__/
+*.pyc
