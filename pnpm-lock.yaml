@@ -607,6 +607,8 @@ importers:
 
   lib/website-claims: {}
 
+  lib/website-metadata: {}
+
   packages/shared:
     devDependencies:
       zod:
