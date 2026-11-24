@@ -2,13 +2,12 @@
 
 ## Bottom line
 
-Both sites have repeatable checks, including browser regressions. Semaphore is
-the approved replacement for GitHub Actions. The obsolete `Engineering quality`
-Actions workflow is removed from the current tree; its prior definition remains
-in Git history. The replacement definition is `.semaphore/semaphore.yml`; its
-latest execution and activation limits are recorded in
-[repository verification](repository-verification.md). A pipeline definition is
-not proof of a successful run or an enforced merge restriction.
+The site has repeatable checks, including browser regressions. The Cloudflare
+Pages build runs them: its build command is `pnpm run ci:cloudflare`, which
+downloads the test browser, then runs type checks, lint, all tests, the site
+build, the dependency audit and a Trivy security scan. A failed check stops the build, so pull requests show a pass or
+fail and a failing `main` never publishes. Semaphore and GitHub Actions are no
+longer used (Actions stopped when the account's free minutes ran out).
 
 ## Run the same checks locally and in CI
 
@@ -22,7 +21,7 @@ pnpm install --frozen-lockfile
 # Ubuntu runner prerequisites for existing PDF/archive tests:
 # sudo apt-get update && sudo apt-get install --yes poppler-utils unzip
 # On a fresh Linux CI runner, install the browser matching the locked Playwright:
-pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps chromium
+pnpm --filter @workspace/applied-policy-systems exec playwright install --with-deps chromium
 pnpm run ci
 pnpm run check:dependencies
 pnpm run licenses:report
@@ -31,7 +30,7 @@ pnpm run licenses:report
 `pnpm run ci` runs the full workspace typecheck, the existing lint command,
 tests, both current website builds, and the shared API build. `lint` combines
 TypeScript checking with `lint:security`: a focused ESLint security baseline
-covering both sites, their servers, the shared API, mailer and shared helpers.
+covering the site, its server, the shared API, mailer and shared helpers.
 It rejects dynamic execution, unsafe regular expressions and unsafe legacy
 buffer operations, with zero warnings allowed. It is not a full style or
 accessibility lint configuration.
@@ -40,8 +39,6 @@ accessibility lint configuration.
 | --- | --- |
 | `artifacts/applied-policy-systems` | Pages Functions, validation, origin/security headers, AI budgets, mocked model/email failures, demo logic, copy and documentation |
 | `apps/mailer` | Private mail Worker validation and send behavior |
-| `apps/staticGFO` | Local-only script-free HTML build and separation from LLC branding |
-| `artifacts/personal-portfolio` | Software filtering, evidence/copy rules, résumé exports, keyboard navigation, clipboard and downloads |
 | LLC browser smoke | Real public routes at 390px and 1280px, one main/title, runtime errors and horizontal overflow |
 | `artifacts/api-server` | Built service startup, `/api/healthz` contract and absent routes |
 | Root scripts | Documentation sync, retention script safety, development wiring, memory rules and dependency-license policy |
@@ -60,40 +57,31 @@ quota, or exercise destructive operations.
 
 ## CI and security
 
-`.semaphore/semaphore.yml` defines three independent blocks, a 30-minute
-execution limit and cancellation of superseded queued runs. It uses native
-Semaphore checkout and artifact handling, receives no application credentials,
-and has no deployment commands. `scripts/ci/run.sh` dispatches its jobs. The
-bootstrap downloads the latest patch of the declared Node major from the
-official distribution, verifies its SHA-256 checksum, selects the repository's
-exact pnpm version outside the workspace, and enforces the existing runtime
-guard before a frozen install.
-Its blocks check:
+The Cloudflare Pages build (free plan: 500 builds a month, one at a time,
+20-minute limit) runs `pnpm run ci:cloudflare`:
 
-- Typechecks, tests and builds, with Chromium provisioned before browser tests.
+- Typechecks, tests and builds, with Chromium downloaded before browser tests.
 - Source-security lint against the shipped application code; its rules have a
   regression test that deliberately supplies unsafe code and checks rejection.
-- Dependency advisories (high/critical fail). A license inventory is attached
-  for review but does not block CI.
-- Trivy filesystem vulnerability, secret and configuration scans (high/critical
-  fail, including unfixed advisories). This scans the checked-out tree, **not**
-  historical commits or deployed environments; it is not a full SAST/dataflow
-  analysis.
+- Dependency advisories (`pnpm run check:dependencies`; high/critical fail).
+- Trivy filesystem vulnerability, secret and configuration scans
+  (`scripts/ci/scan.sh`; high/critical fail, including unfixed advisories).
+  This scans the checked-out tree, **not** historical commits or deployed
+  environments. The scanner is Trivy 0.70.0 (Apache-2.0), verified against its
+  official release checksums. Logs show finding identifiers, severity and
+  file, not raw secret matches.
 
-The scanner binary is the reviewed Trivy 0.70.0 release (Apache-2.0), verified
-against its official release checksums. Logs contain finding identifiers,
-severity and file locations, not raw secret matches or source snippets. Raw
-scan results are not uploaded. The license inventory is retained as a native
-Semaphore job artifact for two weeks; it remains non-blocking, matching the
-previous workflow's behavior.
+A failed check stops the build, so a new high advisory also blocks publishing
+until it is fixed. The license inventory (`pnpm run licenses:report`) is not
+part of the build; run it before a release. Dependabot keeps opening update
+pull requests.
 
 Branches matching `ci/*` are excluded from previews on both Cloudflare Pages
 projects; production `main` and previews for other branches are unchanged.
 Do not push unpublished local application changes to `main` just to enable CI.
 The owner separately authorized a CI-only merge: its isolated main-based branch
 contains only the pipeline, CI helpers, Node validator and CI documentation.
-The merge retains Cloudflare's specific deployment-skip marker, not Semaphore's
-CI-skip marker. See the verification record for main-run and weekly-task status.
+See the verification record for earlier run history.
 
 GitHub's protection/ruleset APIs currently return a private-repository plan
 restriction even with repository administrator access. Reported CI statuses
@@ -104,8 +92,8 @@ Dependabot is configured for weekly package and action update pull requests.
 Updates still require review and passing tests; they are not automatically merged.
 
 Earlier dependency, SAST and privacy-dataflow scans ran in Replit; their results
-stay in the engineering review record. Semaphore's Trivy scan is the current
-repository scan. A clean scan is not proof of security or compliance.
+stay in the engineering review record. The Trivy scan in the Cloudflare build is the current repository scan. A clean
+scan is not proof of security or compliance.
 
 The existing `.codacy/codacy.config.json` specifies ESLint9, Stylelint,
 Opengrep, Trivy, Checkov, complexity and documentation checks. Local configuration

@@ -10,11 +10,11 @@ Scripts, tests, docs and Cloudflare Pages use this canonical source directory
 directly; there is no duplicate app or compatibility symlink.
 
 The interactive personal portfolio is a separate web artifact in
-`artifacts/personal-portfolio`, package `@workspace/personal-portfolio`, preview
+`graham-oneill-website/artifacts/personal-portfolio`, package `@workspace/personal-portfolio`, preview
 `/personal-portfolio/`, with its own managed workflow. It retains the original
 professional content and brand assets, with client-side browsing interactions.
 The user expanded the port-only scope to request a well-designed interactive app.
-The original static portfolio is preserved in `apps/staticGFO`, including its
+The original static portfolio is preserved in `graham-oneill-website/apps/staticGFO`, including its
 generator, pages, tests, self-hosted fonts, CSS filters and script-free CSP. It
 is a local reference, not a publishing target. The mail Worker remains in `apps/mailer`; shared
 validation remains in `packages/shared`.
@@ -39,11 +39,10 @@ which stops with an error on any other Node major.
 - `pnpm run ci`: full type checks, lint, tests and current application builds.
 - `pnpm run coverage`: original coverage reporting.
 - `pnpm run build:llc`: Cloudflare-compatible `dist` build.
-- `pnpm run build:portfolio`: interactive portfolio build for the public domain.
-- `pnpm run build:static-gfo`: local reference build of the historical static portfolio.
+- The portfolio and the historical static portfolio moved to the `graham-oneill-website` repository on November 23, 2026, with their build commands.
 
-For local previews, run `pnpm run dev:llc`, `pnpm --filter @workspace/api-server run dev`
-and `pnpm run dev:portfolio` in separate terminals (ports 5173, 5000 and 5174).
+For local previews, run `pnpm run dev:llc` and `pnpm --filter @workspace/api-server run dev`
+in separate terminals (ports 5173 and 5000).
 The LLC's Vite server forwards `/api` to the gateway.
 The API artifact's development command runs the original gateway and a private
 Wrangler Pages runtime for the LLC; this is separate from the Express service.

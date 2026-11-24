@@ -8,14 +8,8 @@ import {
   validatePublicClaim,
   validateClaimRegister,
 } from "@workspace/website-claims";
-import { validateResumeEvidence } from "./resume-evidence.mjs";
-import { writeResumeEvidenceReport } from "./resume-evidence-report.mjs";
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const resumePath = path.join(workspaceRoot, "artifacts/personal-portfolio/src/data/resume-data.json");
-const evidencePath = path.join(workspaceRoot, "artifacts/personal-portfolio/src/data/resume-evidence.json");
-const resume = JSON.parse(fs.readFileSync(resumePath, "utf8"));
-const evidence = JSON.parse(fs.readFileSync(evidencePath, "utf8"));
 
 function listSourceFiles(directory) {
   return fs.readdirSync(path.join(workspaceRoot, directory), { withFileTypes: true })
@@ -23,20 +17,14 @@ function listSourceFiles(directory) {
       const relativePath = path.posix.join(directory, entry.name);
       if (entry.isDirectory()) return listSourceFiles(relativePath);
       if (!/\.(?:ts|tsx|json)$/.test(entry.name)) return [];
-      if (relativePath.endsWith("/resume-evidence.json")) return [];
       return [relativePath];
     });
 }
 
 const copyPaths = [
-  ...listSourceFiles("artifacts/personal-portfolio/src"),
   ...listSourceFiles("artifacts/applied-policy-systems/src"),
 ].sort();
 const outcomeCopyPaths = new Set([
-  "artifacts/personal-portfolio/src/data/home.ts",
-  "artifacts/personal-portfolio/src/data/cases.ts",
-  "artifacts/personal-portfolio/src/data/resume-data.json",
-  "artifacts/personal-portfolio/src/pages/home.tsx",
   "artifacts/applied-policy-systems/src/content/proof.ts",
   "artifacts/applied-policy-systems/src/pages/About.tsx",
   "artifacts/applied-policy-systems/src/pages/Home.tsx",
@@ -45,7 +33,6 @@ const outcomeCopyPaths = new Set([
 
 const errors = [
   ...validateClaimRegister(),
-  ...validateResumeEvidence(resume, evidence),
 ];
 const referencedClaims = new Set();
 const files = copyPaths.map((relativePath) => ({
@@ -62,9 +49,6 @@ for (const { relativePath, text } of files) {
     }
   }
 
-  const allowPlaceholder =
-    relativePath.endsWith("/resume-data.json") || relativePath.endsWith("/resume.ts");
-
   function checkReference(id, format) {
     referencedClaims.add(id);
     const record = CLAIMS[id];
@@ -77,7 +61,7 @@ for (const { relativePath, text } of files) {
     }
     if (id.startsWith("results.")) {
       errors.push(
-        ...validatePublicClaim(id, { allowPlaceholder }).map(
+        ...validatePublicClaim(id).map(
           (error) => `${relativePath}: ${error}`,
         ),
       );
@@ -119,11 +103,5 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log(`Website claim check passed across ${files.length} copy files and ${Object.keys(CLAIMS).length} registered facts.`);
-  const reportPath = writeResumeEvidenceReport(
-    resume,
-    evidence,
-    path.join(workspaceRoot, "generated-artifacts/resume-evidence.html"),
-  );
-  console.log(`Refreshed private resume evidence report at ${reportPath}.`);
   console.log(`Source-verified outcomes must be manually reviewed within ${OUTCOME_REVIEW_WINDOW_DAYS} days. This checks recorded dates, not live sources.`);
 }
