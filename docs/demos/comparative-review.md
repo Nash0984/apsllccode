@@ -64,9 +64,9 @@ Select complete journeys from verified existing code before adding any new funct
 
 Local source inspection covered:
 
-- `artifacts/personal-portfolio/src/components/software-demos.tsx`
-- `artifacts/personal-portfolio/src/components/software-atlas.tsx`
-- `artifacts/personal-portfolio/src/pages/work.tsx`
+- `graham-oneill-website/artifacts/personal-portfolio/src/components/software-demos.tsx`
+- `graham-oneill-website/artifacts/personal-portfolio/src/components/software-atlas.tsx`
+- `graham-oneill-website/artifacts/personal-portfolio/src/pages/work.tsx`
 - `artifacts/applied-policy-systems/src/pages/Demos.tsx`
 - `artifacts/applied-policy-systems/src/demos/workflows.ts`
 - `artifacts/applied-policy-systems/src/demos/snapCalculation.ts`

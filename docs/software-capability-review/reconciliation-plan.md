@@ -65,7 +65,7 @@ The mandatory stop-and-confirm rule above overrides the remaining steps. Pause a
 - `.agents/memory/integration-access.md`
 - `.agents/outputs/portfolio-repository-review.md`
 - `docs/portfolio-software-design-record.md`
-- `artifacts/personal-portfolio/src/data/builds.ts`
-- `artifacts/personal-portfolio/src/pages/work.tsx`
+- `graham-oneill-website/artifacts/personal-portfolio/src/data/builds.ts`
+- `graham-oneill-website/artifacts/personal-portfolio/src/pages/work.tsx`
 - `artifacts/applied-policy-systems/src/pages/Demos.tsx`
 

@@ -79,9 +79,9 @@ or redundant solely from their names.
   separators; it does not establish the behavior of this `**` pattern. This
   review did not change the live setting or infer that it caused a skipped
   build.
-- At the time of this check, the personal domain was attached to the original static `apps/staticGFO`
+- At the time of this check, the personal domain was attached to the original static `graham-oneill-website/apps/staticGFO`
   project. The separate interactive portfolio under
-  `artifacts/personal-portfolio` is not the current Cloudflare build source.
+  `graham-oneill-website/artifacts/personal-portfolio` is not the current Cloudflare build source.
   That source choice remains unresolved; no root was changed.
 
 ## Historical branch reconciliation and synchronization — November 17, 2026
@@ -498,7 +498,7 @@ exactly six added files:
 - `scripts/ci/run.sh`
 - `scripts/ci/scan.sh`
 - `scripts/check-node-runtime.mjs`
-- `docs/semaphore-ci.md`
+- docs/semaphore-ci.md (removed November 23, 2026)
 
 The bootstrap invokes the Node validator directly, so no package-manifest
 change or unpublished npm script is required. The isolated candidate

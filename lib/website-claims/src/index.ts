@@ -124,20 +124,6 @@ function placeholderClaim(id: string, display: string, reviewQuestion: string): 
  * This is a public-copy evidence register, not a software-project register.
  */
 export const CLAIMS = {
-  "publication.vita-outreach-credit": publicClaim(
-    "publication.vita-outreach-credit",
-    "Justin Chu, author; Graham O’Neill, acknowledged contributor",
-    {
-      type: "public_source",
-      label: "Prosperity Now, Examining Outreach Strategies for VITA Programs, January 2023",
-      url: "https://prosperitynow.org/wp-content/uploads/2023/03/Citi_Report_022823.pdf",
-    },
-    {
-      status: "source_verified",
-      sourceScope: "The author line credits Justin Chu. The acknowledgments on page 2 name Graham O’Neill but do not specify his contribution.",
-      reviewedAt: "2026-11-21",
-    },
-  ),
   "identity.founder-name": ownerClaim("identity.founder-name", "Graham O’Neill", {
     formats: { firstName: "Graham" },
   }),
@@ -145,11 +131,6 @@ export const CLAIMS = {
     numericValue: 15,
   }),
   "career.aps-founded": ownerClaim("career.aps-founded", "March 2026"),
-  "career.aps-range": ownerClaim("career.aps-range", "Mar 2026–Present", {
-    formats: { years: "2026 to present" },
-  }),
-  "career.aps-company": ownerClaim("career.aps-company", "Applied Policy Systems LLC"),
-  "career.aps-title": ownerClaim("career.aps-title", "Founder"),
   "career.maryland-range": ownerClaim("career.maryland-range", "Jan 2025–Mar 2026", {
     formats: { years: "2025 to 2026" },
   }),
@@ -210,45 +191,12 @@ export const CLAIMS = {
   "career.practitioner-network": ownerClaim("career.practitioner-network", "10,000+", {
     numericValue: 10000,
   }),
-  "career.direct-file-committees": ownerClaim("career.direct-file-committees", "both", {
-  }),
-  "career.vita-petition": ownerClaim("career.vita-petition", "$45 million", {
-    numericValue: 45000000,
-  }),
-  "career.grant-total": ownerClaim("career.grant-total", "$2.2 million+", {
-    numericValue: 2200000,
-  }),
   "career.etac-start": publicClaim("career.etac-start", "September 2024", irsEtaacAppointmentSource, {
     status: "source_verified",
   }),
-  "career.etac-term-end": publicClaim(
-    "career.etac-term-end",
-    "September 2027",
-    irsEtaacAppointmentSource,
-    { status: "source_verified" },
-  ),
-  "career.etac-years": publicClaim("career.etac-years", "2024–2027", irsEtaacAppointmentSource, {
-    status: "source_verified",
-  }),
-  "career.etac-service-label": ownerClaim(
-    "career.etac-service-label",
-    "IRS Electronic Tax Administration Advisory Committee (ETAAC), State/Government Subgroup",
-  ),
   "career.education": ownerClaim("career.education", "B.A. in History, Dickinson College", {
     formats: { sentence: "Bachelor of Arts in History from Dickinson College" },
   }),
-  "career.vita-certification": ownerClaim(
-    "career.vita-certification",
-    "Current IRS VITA/TCE Advanced certification; first certified in 2016",
-  ),
-  "career.ntuf-board": ownerClaim(
-    "career.ntuf-board",
-    "National Taxpayers Union Foundation, Taxpayers First advisory board (since 2023)",
-  ),
-  "career.nkcdc-board": ownerClaim(
-    "career.nkcdc-board",
-    "New Kensington Community Development Corporation, board president (since 2017)",
-  ),
   "results.sunbucks-households": publicClaim(
     "results.sunbucks-households",
     "170,700",
@@ -265,24 +213,6 @@ export const CLAIMS = {
     {
       status: "source_verified",
       numericValue: 2700,
-    },
-  ),
-  "results.sunbucks-benefits": publicClaim(
-    "results.sunbucks-benefits",
-    "about $5.5 million",
-    mdhsSnapSource,
-    {
-      status: "source_verified",
-      numericValue: 5500000,
-    },
-  ),
-  "results.sunbucks-campaign-period": publicClaim(
-    "results.sunbucks-campaign-period",
-    "September 9 to 17, 2025",
-    mdhsSnapSource,
-    {
-      status: "source_verified",
-      formats: { year: "2025" },
     },
   ),
   "results.sunbucks-jurisdictions": publicClaim(
@@ -357,15 +287,6 @@ export const CLAIMS = {
       reviewedAt: "2026-11-21",
     },
   ),
-  "results.yepi-fees-avoided": publicClaim(
-    "results.yepi-fees-avoided",
-    "$7.2 million",
-    cityEitcSource,
-    {
-      status: "source_verified",
-      numericValue: 7200000,
-    },
-  ),
   "results.yepi-sites": publicClaim(
     "results.yepi-sites",
     "20",
@@ -438,105 +359,6 @@ export const CLAIMS = {
       reviewedAt: "2026-11-13",
     },
   ),
-  "results.yepi-mailings": publicClaim(
-    "results.yepi-mailings",
-    "27,615",
-    cityEitcSource,
-    {
-      numericValue: 27615,
-      status: "source_verified",
-      sourceScope:
-        "The report states that 27,615 likely EITC-eligible residents received direct mail; it separately notes over 1,000 letters based on IRS data.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.virtual-launch-time": {
-    ...ownerClaim("results.virtual-launch-time", "within four weeks", {
-      numericValue: 4,
-      formats: { title: "four weeks" },
-    }),
-    sources: [
-      ownerSource,
-      {
-        type: "public_source",
-        label: "GetYourRefund archived partner list",
-        url: "https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us",
-        scope: "Confirms partnership only; full-operations timing is owner-confirmed.",
-      },
-    ],
-  },
-  "results.virtual-partnership-time": {
-    ...ownerClaim("results.virtual-partnership-time", "within two weeks", {
-      numericValue: 2,
-      formats: { title: "two weeks" },
-    }),
-    sources: [
-      ownerSource,
-      {
-        type: "public_source",
-        label: "GetYourRefund archived partner list",
-        url: "https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us",
-        scope: "Confirms the CWF partnership only; the two-week timing is owner-confirmed.",
-      },
-    ],
-  },
-  "results.virtual-return-count": {
-    ...ownerClaim("results.virtual-return-count", "about 6,000", { numericValue: 6000 }),
-    sources: [
-      ownerSource,
-      {
-        type: "public_source",
-        label: "GetYourRefund archived partner list",
-        url: "https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us",
-        scope: "Confirms partnership only; the return count is owner-confirmed.",
-      },
-    ],
-  },
-  "results.virtual-seasons": ownerClaim("results.virtual-seasons", "two seasons", {
-    numericValue: 2,
-    formats: { filing: "two filing seasons" },
-  }),
-  "results.virtual-season-year": ownerClaim("results.virtual-season-year", "2020", {
-    numericValue: 2020,
-  }),
-  "results.chop-return-count": publicClaim(
-    "results.chop-return-count",
-    "337",
-    chopSource,
-    {
-      status: "source_verified",
-      numericValue: 337,
-    },
-  ),
-  "results.chop-refunds": publicClaim(
-    "results.chop-refunds",
-    "nearly $700,000",
-    chopSource,
-    {
-      status: "source_verified",
-      numericValue: 700000,
-    },
-  ),
-  "results.chop-years": ownerClaim("results.chop-years", "2", { numericValue: 2 }),
-  "results.chop-publication-year": publicClaim(
-    "results.chop-publication-year",
-    "2021",
-    chopSource,
-    {
-      numericValue: 2021,
-      status: "source_verified",
-      sourceScope: "NEJM Catalyst lists the article as published online and in its March 17, 2021 issue.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.bdt-benefit-programs": ownerClaim("results.bdt-benefit-programs", "20+", {
-    numericValue: 20,
-    reviewedAt: "2026-11-13",
-  }),
-  "results.bdt-outreach-specialists": ownerClaim("results.bdt-outreach-specialists", "10+", {
-    numericValue: 10,
-    reviewedAt: "2026-11-13",
-  }),
 } satisfies Record<string, ClaimRecord>;
 
 export type ClaimId = keyof typeof CLAIMS;
