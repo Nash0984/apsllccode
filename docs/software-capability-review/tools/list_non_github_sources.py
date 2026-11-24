@@ -5,7 +5,6 @@ import hashlib
 import io
 import json
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "docs/software-capability-review"
@@ -35,11 +34,8 @@ add("User-identified Replit project", identity_gap["exact_replit_project_title"]
 
 archives = json.loads((OUT / "drive-archive-register.json").read_text())
 for archive in archives["archives"]:
-    parsed = urlsplit(archive["url"])
-    assert parsed.scheme == "https" and parsed.netloc in {"drive.google.com", "docs.google.com"}
-    assert archive["id"] in parsed.path.split("/")
-    public_reference = urlunsplit((parsed.scheme, parsed.netloc, parsed.path, "", ""))
-    add("Google Drive archive record", f'Drive file ID: {archive["id"]}', public_reference,
+    assert "url" not in archive, "Drive links are not stored in this repository"
+    add("Google Drive archive record", f'Drive file ID: {archive["id"]}', "Google Drive (link removed)",
         archive["content_inspection_status"],
         "Archive origin/version inventory and prior-review reconciliation",
         "Filename not reproduced in shared index; original name remains in the private source register. "
@@ -92,7 +88,7 @@ add("User-provided provenance", "Explanations and corrections in this conversati
 
 context_links = [
     ("Earlier Drive supporting document",
-     "https://drive.google.com/file/d/19i7wGlsYxSq0n-s9_-vuye6khT17fEjY/view",
+     "Google Drive (link removed)",
      "Copy described in docs/portfolio-software-design-record.md; not freshly re-read or independent implementation evidence"),
     ("Existing Miro design board",
      "https://miro.com/app/board/uXjVEO26WAo=/",
@@ -140,8 +136,8 @@ record = dict(
     scope="Retained non-GitHub-repository inputs and context used by the software review",
     interpretation="Not a claim that every source body was reviewed. Derived analysis, "
                    "metadata, design context, user provenance and failed lookups are distinguished.",
-    archive_privacy="The 631 archive records are identified by exact Drive IDs and links, "
-                    "not potentially personal filenames. Original filenames remain in the existing private index.",
+    archive_privacy="The 631 archive records are identified by exact Drive IDs, not links or "
+                    "potentially personal filenames. Original filenames remain in the existing private index.",
     github_derived_material="Prior notes may summarize GitHub code; retaining those notes does not create an independent source.",
     scope_limits=["No new account-wide Replit list obtained", "No fresh bulk Drive archive-body review",
                   "ogqc1 excluded from further review", "Main content-review task remains incomplete"],
