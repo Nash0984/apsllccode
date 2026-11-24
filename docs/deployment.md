@@ -41,27 +41,24 @@ commit.
 | Root directory | `artifacts/applied-policy-systems` |
 | Build command | `cd ../.. && pnpm install --frozen-lockfile && pnpm run ci:cloudflare` |
 | Build output directory | `dist`, relative to the configured root |
-| Dependency installation | `SKIP_DEPENDENCY_INSTALL=1` disables Cloudflare's automatic install; the build command runs one frozen workspace install |
+| Dependency installation | Cloudflare runs its own `pnpm install`, then the build command runs one frozen workspace install |
 | Supported repository runtime | Node 26, pnpm 10.26.1 |
-| Node selection | `NODE_VERSION=26` in production and preview; the app `.nvmrc` also targets Node 26 |
-| Watch paths | LLC source, mailer, shared `lib`/`packages`, build scripts, workspace/package manifests, lockfile and Node config |
+| Node selection | The app `.nvmrc` selects Node 26; no `NODE_VERSION` variable is set |
+| Watch paths | None (`*`); every push builds, because this repository holds only this site |
 | Required AI secret | `GEMINI_API_KEY` |
 | Optional model override | `GEMINI_MODEL` |
 | Contact service | `MAILER` to `aps-mailer`, declared in the LLC Wrangler config |
 
-**Runtime alignment:** the repository targets Node `>=26 <27`. Both Pages
-projects' production and preview settings select Node 26 (`NODE_VERSION=26`)
-and set `SKIP_DEPENDENCY_INSTALL=1`, so the build command runs the one frozen
-pnpm install. Local
-computers use `nvm install` and `corepack enable`.
+**Runtime alignment:** the repository targets Node `>=26 <27`. The Pages
+project picks Node 26 from `artifacts/applied-policy-systems/.nvmrc` (Node
+26.13.1 in the November 24, 2026 build log). Local computers use
+`nvm install` and `corepack enable`.
 
-The watch list above is observed configuration, not a completeness guarantee.
-Shared inputs such as `pnpm-workspace.yaml` and `lib/website-claims/**` also
-affect builds and must be considered when reviewing future build triggers. The
-APS list currently uses `artifacts/applied-policy-systems/**`; Cloudflare's
-current documentation describes `*` as matching across path separators but
-does not confirm this `**` form. The exact effect was not tested and the live
-setting was not changed.
+**Checks on every build:** since November 24, 2026 the build command runs
+`ci:cloudflare` and the project has no watch paths, so every push to `main`
+and every pull request branch runs type checks, lint, tests, the build, the
+dependency audit and the Trivy scan. A failed check stops the build, so a
+failing `main` never publishes and the last good deployment stays live.
 
 AI endpoints return an explicit unavailable response when required secrets or
 limiter bindings are missing. Their inputs must be synthetic; a successful
