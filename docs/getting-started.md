@@ -53,14 +53,11 @@ reach WSL 2 servers at `localhost`.
 | --- | --- | --- | --- |
 | Applied Policy Systems LLC — Business Website | `pnpm run dev:llc` | `http://localhost:5173/` | LLC site; forwards `/api` to the gateway below |
 | Applied Policy Systems Development API | `pnpm --filter @workspace/api-server run dev` | `http://localhost:5000/api/health` | Runs the LLC Pages Functions locally; needed for AI demos and the contact form |
-| Graham O’Neill Portfolio — Interactive Preview | `pnpm run dev:portfolio` | `http://localhost:5174/` | Interactive personal site; live on `grahamoneill.com`. The custom domain intermittently serves stale HTML; see the [Cloudflare incident record](cloudflare-pages-stale-routes.md) |
 | Canvas Design Previews | `pnpm --filter @workspace/mockup-sandbox run dev` | `http://localhost:5175/preview/<component>` | Proposed and historical design previews; see the [design index](website-review/brand-directions.md#canvas-design-index) |
 
 `PORT` overrides a site's port. `API_PORT` tells the LLC site where the gateway
 listens when its `PORT` is changed. Local previews are separate from the
-[public Cloudflare deployments](deployment.md). **staticGFO — Archived Portfolio**
-is kept in `apps/staticGFO` for local reference only. It is not a third app
-or the build target for the next public release.
+[public Cloudflare deployment](deployment.md).
 
 The LLC API development entrypoint is not the separately compiled Express
 service: it runs the Pages Functions locally. Those functions remain in
@@ -96,7 +93,7 @@ conversation database or AI credential is required to run the rest of either sit
 For a fresh machine, provision the browser matching the locked Playwright version:
 
 ```sh
-pnpm --filter @workspace/personal-portfolio exec playwright install --with-deps chromium
+pnpm --filter @workspace/applied-policy-systems exec playwright install --with-deps chromium
 ```
 
 Then:
@@ -118,11 +115,6 @@ or deployed service bindings.
 | Command | Output |
 | --- | --- |
 | `pnpm run build:llc` | `artifacts/applied-policy-systems/dist` |
-| `pnpm run build:portfolio` | `artifacts/personal-portfolio/dist/public` (public domain root) |
-| `pnpm run build:static-gfo` | `apps/staticGFO/dist` (local reference only) |
-
-The interactive app's workspace preview continues to use `/personal-portfolio/`.
-The public build uses `/` so that direct links and assets resolve at the domain root.
 
 See the root repository README, [quality guide](code-quality.md) and
 [deployment precautions](deployment.md) for the remaining boundaries.

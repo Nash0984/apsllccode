@@ -5,14 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "node ../../scripts/check-node-runtime.mjs --preflight && vite --config vite.config.ts --host 0.0.0.0",
-    "build": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types ../personal-portfolio/scripts/check-website-claims.mjs && vite build --config vite.config.ts",
+    "build": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types scripts/check-website-claims.mjs && vite build --config vite.config.ts",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "node ../../scripts/check-node-runtime.mjs --preflight && tsc -p tsconfig.json --noEmit",
     "lint": "node ../../scripts/check-node-runtime.mjs --preflight && tsc -p tsconfig.json --noEmit",
-    "test": "node ../../scripts/check-node-runtime.mjs --preflight && node --test --experimental-strip-types \"tests/**/*.test.ts\"",
+    "test": "node ../../scripts/check-node-runtime.mjs --preflight && node --test --experimental-strip-types \"tests/**/*.test.ts\" \"tests/**/*.test.mjs\" && node --experimental-strip-types scripts/check-website-claims.mjs",
     "dev:api": "node ../../scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/api-server run dev",
     "preview": "vite preview",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "claims:check": "node --experimental-strip-types scripts/check-website-claims.mjs"
   },
   "devDependencies": {
     "@aps/shared": "workspace:*",
@@ -64,6 +65,7 @@
     "input-otp": "^1.4.2",
     "lucide-react": "catalog:",
     "next-themes": "^0.4.6",
+    "playwright": "^1.65.1",
     "react": "catalog:",
     "react-day-picker": "^9.11.1",
     "react-dom": "catalog:",

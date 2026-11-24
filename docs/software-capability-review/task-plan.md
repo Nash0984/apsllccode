@@ -266,9 +266,9 @@ The earlier completed-work register above is a historical resumption baseline; i
 - `generated-artifacts/repository-review/summaries/portal-2.md`
 - `generated-artifacts/repository-review/summaries/portal-3.md`
 - `generated-artifacts/repository-review/jawnarch/governance/jawn-capability-catalog.json`
-- `artifacts/personal-portfolio/src/data/builds.ts`
-- `artifacts/personal-portfolio/src/pages/home.tsx`
-- `artifacts/personal-portfolio/src/pages/work.tsx`
+- `graham-oneill-website/artifacts/personal-portfolio/src/data/builds.ts`
+- `graham-oneill-website/artifacts/personal-portfolio/src/pages/home.tsx`
+- `graham-oneill-website/artifacts/personal-portfolio/src/pages/work.tsx`
 - `artifacts/applied-policy-systems/src/pages/Home.tsx`
 - `artifacts/applied-policy-systems/src/pages/About.tsx`
 - `artifacts/applied-policy-systems/src/pages/Services.tsx`
