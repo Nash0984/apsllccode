@@ -123,12 +123,22 @@ Use a local mail sink for rehearsal, then verify the private mailer readiness
 route and the live public configuration before any owner-approved delivery
 test. Neither site nor mailer was deployed for this check.
 
-The installed standalone `wrangler pages functions build` accepts the function
-code, but enabling deployment-metadata validation rejects the pre-existing
-Pages `secrets` and `ratelimits` fields. That CLI check is not the same as the
-Cloudflare Git build, which recorded the matching configuration hash. Do not
-remove the existing restrictions or switch release paths to work around this
-without independently checking how the replacement preserves them.
+## AI rate limits: Worker `aps-ai-rate-limits`
+
+Cloudflare Pages does not support `[[ratelimits]]` bindings: the Pages build
+log warned "Unexpected fields found in top-level field: ratelimits" and the
+project had no limiter bindings, so the AI middleware answered 503 to every AI
+request. Since November 24, 2026 the three limits (shared 10 per minute,
+lightweight route 10 per minute, costly routes 3 per minute, per visitor IP)
+live in the private Worker `aps-ai-rate-limits` (`apps/ai-rate-limits`). The
+LLC Wrangler config binds its three entrypoints as `AI_RATE_LIMITER`,
+`AI_LIGHTWEIGHT_RATE_LIMITER` and `AI_EXPENSIVE_RATE_LIMITER`, so the
+middleware code is unchanged. The Worker has no public or `workers.dev` URL.
+Deploy it before any Pages build that binds it:
+
+```sh
+pnpm --filter @aps/ai-rate-limits run deploy
+```
 
 The Worker reference command is:
 

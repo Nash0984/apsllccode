@@ -33,6 +33,7 @@ packages:
   - lib/integrations/*
   - scripts
   - apps/mailer
+  - apps/ai-rate-limits
   - packages/*
 
 catalog:
