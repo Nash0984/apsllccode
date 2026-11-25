@@ -25,13 +25,13 @@ test("AI rate-limit middleware", async (t) => {
       request: postRequest({ "CF-Connecting-IP": "203.0.113.24" }),
       env: rateLimitEnv({
         AI_RATE_LIMITER: {
-          limit: async ({ key }) => {
+          limit: async ({ key }: { key: string }) => {
             receivedKey = key;
             return { success: true };
           },
         },
         AI_LIGHTWEIGHT_RATE_LIMITER: {
-          limit: async ({ key }) => {
+          limit: async ({ key }: { key: string }) => {
             lightweightCalled = true;
             assert.strictEqual(key, "203.0.113.24");
             return { success: true };
@@ -81,7 +81,7 @@ test("AI rate-limit middleware", async (t) => {
       }),
       env: rateLimitEnv({
         AI_RATE_LIMITER: {
-          limit: async ({ key }) => {
+          limit: async ({ key }: { key: string }) => {
             receivedKey = key;
             return { success: true };
           },
@@ -145,7 +145,7 @@ test("AI rate-limit middleware", async (t) => {
           },
         },
         AI_EXPENSIVE_RATE_LIMITER: {
-          limit: async ({ key }) => {
+          limit: async ({ key }: { key: string }) => {
             expensiveCalled = true;
             assert.strictEqual(key, "203.0.113.27");
             return { success: false };

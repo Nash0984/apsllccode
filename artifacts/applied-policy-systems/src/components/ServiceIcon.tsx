@@ -1,8 +1,8 @@
-import type { ComponentType, SVGProps } from 'react';
-import { Icon } from '@trussworks/react-uswds';
+import type { ComponentType } from 'react';
+import { Icon, type IconProps } from '@trussworks/react-uswds';
 import type { ServiceIcon as IconName } from '../content/services';
 
-type UswdsIcon = ComponentType<SVGProps<SVGSVGElement> & { size?: 3 | 4 | 5 | 6 | 7 | 8 | 9 }>;
+type UswdsIcon = ComponentType<IconProps>;
 
 const ICONS: Record<IconName, UswdsIcon> = {
   expert: Icon.VerifiedUser,
