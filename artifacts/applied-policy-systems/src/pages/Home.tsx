@@ -16,7 +16,7 @@ export default function Home() {
             </h1>
             <p className="site-hero__lede">
               Benefit and tax rules keep changing: a new work requirement, a new deduction limit, a new tax form.
-              Each change lands on a form, a caseworker’s checklist and a line of code. We work on all three.
+              Each change lands on a form, a caseworker’s checklist and the system staff use. We work on all three.
             </p>
             <div className="site-hero__actions">
               <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">

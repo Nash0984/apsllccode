@@ -30,7 +30,7 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.doesNotMatch(`${home}\n${servicesPage}`, /Three ways we help/i);
   assert.match(about, /started in Philadelphia in \{claimText\("career\.aps-founded"\)\}/);
   assert.match(about, /most recently directed the Office of Benefits Access at the Maryland Department of Human Services/);
-  // Nov 27, 2026: each fact has one home. The people-decide rule lives on the software service card.
+  // Nov 27, 2026: each fact has one home. The software service returns with the first working tool.
   assert.doesNotMatch(about, /principles-title/);
   assert.match(about, /width-full height-auto radius-lg shadow-2/);
   assert.deepStrictEqual(
@@ -38,7 +38,6 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
     [
       "Fit the rule to how the office works",
       "Write requirements a vendor can build and you can check",
-      "Build working software tied to the rule",
     ],
   );
   assert.match(SERVICES[1].deliverables.join(" "), /jurisdiction and effective date/);
@@ -77,7 +76,7 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(guide, /designsystem\.digital\.gov\/design-principles/);
   assert.match(contact, /'Fit a rule to how the office works'/);
   assert.match(contact, /'Requirements a vendor can build'/);
-  assert.match(contact, /'Working software tied to a rule'/);
+  assert.doesNotMatch(contact, /Working software tied to a rule/);
   assert.doesNotMatch(contact, /Traceable rules|Build-ready requirements/);
   assert.match(contact, /required/);
   assert.match(contact, /Delivery not confirmed/);
@@ -122,22 +121,18 @@ test("APS contact feedback uses company voice without forcing it into form error
   assert.doesNotMatch(validation, /\b(?:we|our|us)\b/i, "short validation instructions may stay neutral");
 });
 
-test("APS software claims stay bounded", () => {
-  const software = SERVICES.find(({ id }) => id === "prototypes");
-  assert.ok(software);
-  assert.match(software.summary, /Each result shows the rule and citation behind it/);
-  assert.match(software.summary, /People make every decision/);
-  assert.match(software.details.join(" "), /no one loses benefits on an AI result alone/);
-  assert.match(software.deliverables.join(" "), /written list of its limits/);
-  // The owner's wording for the software: working software built on agency rules, never a
-  // prototype, demo or toy, and never a claim that an agency runs it today.
+test("APS claims no software building until a working tool is linked", () => {
+  // Owner, Nov 27, 2026: "Applied policy systems can't say things about building software until
+  // we're actually linking to some kind of working software."
+  assert.ok(!SERVICES.some(({ id }) => id === "prototypes"));
   const nonToolCopy = [
     // The section ids stay as they are: they are page anchors, not visible copy.
     JSON.stringify(SERVICES.map(({ id: _anchor, ...copy }) => copy)),
     JSON.stringify(Object.values(APS_METADATA.pages).filter((page) => !page.title.startsWith("Demos"))),
-    ...["Home", "Services", "About"].map((name) =>
+    ...["Home", "Services", "About", "Contact"].map((name) =>
       readFileSync(new URL(`../src/pages/${name}.tsx`, import.meta.url), "utf8")),
   ].join("\n");
+  assert.doesNotMatch(nonToolCopy, /working software|build(?:s|ing)? (?:the )?(?:software|tools?)|line of code/i);
   assert.doesNotMatch(nonToolCopy, /\b(?:prototypes?|toys?|synthetic|tenants?)\b/i);
   assert.doesNotMatch(nonToolCopy, /[\u2013\u2014]/, "new copy uses no en or em dashes");
   assert.doesNotMatch(nonToolCopy, /\bstates?\b/, "say jurisdiction, agency or Maryland, not state");
