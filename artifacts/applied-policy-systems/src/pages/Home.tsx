@@ -101,7 +101,7 @@ export default function Home() {
             </Link>{' '}
             or{' '}
             <a className="usa-link" href="https://grahamoneill.com/work">
-              see his case studies on grahamoneill.com
+              see his work on grahamoneill.com
             </a>
             .
           </p>
