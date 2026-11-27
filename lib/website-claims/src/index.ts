@@ -140,19 +140,7 @@ export const CLAIMS = {
     "Director, Office of Benefits Access, Family Investment Administration",
     { formats: { short: "Director, Office of Benefits Access" } },
   ),
-  "career.prosperity-range": ownerClaim("career.prosperity-range", "Jan 2022–Aug 2024", {
-    formats: { years: "2022 to 2024" },
-  }),
-  "career.prosperity-company": ownerClaim("career.prosperity-company", "Prosperity Now"),
-  "career.prosperity-title": ownerClaim(
-    "career.prosperity-title",
-    "Tax Policy Strategist, Taxpayer Opportunity Network",
-  ),
-  "career.cwf-range": ownerClaim("career.cwf-range", "Oct 2018–Dec 2021", {
-    formats: { years: "2018 to 2021" },
-  }),
   "career.cwf-company": ownerClaim("career.cwf-company", "Campaign for Working Families, Philadelphia"),
-  "career.cwf-title": ownerClaim("career.cwf-title", "Director of Partnerships"),
   "career.philadelphia-revenue-range": ownerClaim(
     "career.philadelphia-revenue-range",
     "Sep 2016–Aug 2018",
@@ -164,32 +152,29 @@ export const CLAIMS = {
   ),
   "career.philadelphia-revenue-title": ownerClaim(
     "career.philadelphia-revenue-title",
-    "Director of Taxpayer Assistance & Credit Programs",
+    "Administrator, then Director, of Taxpayer Assistance & Credit Programs",
+    { reviewedAt: "2026-11-27" },
   ),
-  "career.philadelphia-mayor-range": ownerClaim(
-    "career.philadelphia-mayor-range",
-    "Aug 2015–Sep 2016",
-    { formats: { years: "2015 to 2016" } },
-  ),
-  "career.philadelphia-mayor-company": ownerClaim(
-    "career.philadelphia-mayor-company",
-    "City of Philadelphia, Mayor’s Office of Community Empowerment and Opportunity",
-  ),
-  "career.philadelphia-mayor-title": ownerClaim(
-    "career.philadelphia-mayor-title",
-    "Benefits Access Coordinator",
-  ),
-  "career.bdt-range": ownerClaim("career.bdt-range", "Mar 2013–2015", {
-    formats: { years: "2013 to 2015" },
-  }),
   "career.bdt-company": ownerClaim("career.bdt-company", "Benefits Data Trust"),
-  "career.bdt-title": ownerClaim(
-    "career.bdt-title",
-    "Outreach, enrollment, quality and policy roles",
-    { formats: { short: "Outreach Specialist to Policy Coordinator" } },
-  ),
   "career.practitioner-network": ownerClaim("career.practitioner-network", "10,000+", {
     numericValue: 10000,
+  }),
+  "career.practitioner-network-ownership": ownerClaim(
+    "career.practitioner-network-ownership",
+    "took on the Taxpayer Opportunity Network when Prosperity Now stepped back from it, and still owns and runs it, with its Free Tax Preparation Roundtable list",
+    {
+      formats: {
+        network: "Taxpayer Opportunity Network",
+        list: "Free Tax Preparation Roundtable list",
+        listSince: "at least 2011",
+      },
+      reviewedAt: "2026-11-24",
+    },
+  ),
+  "career.vita-sites-growth": ownerClaim("career.vita-sites-growth", "from two to four", {
+    numericValue: 4,
+    formats: { digits: "from 2 to 4" },
+    reviewedAt: "2026-11-24",
   }),
   "career.etac-start": publicClaim("career.etac-start", "September 2024", irsEtaacAppointmentSource, {
     status: "source_verified",
@@ -287,6 +272,15 @@ export const CLAIMS = {
       reviewedAt: "2026-11-21",
     },
   ),
+  "results.yepi-fees-avoided": publicClaim(
+    "results.yepi-fees-avoided",
+    "$7.2 million",
+    cityEitcSource,
+    {
+      status: "source_verified",
+      numericValue: 7200000,
+    },
+  ),
   "results.yepi-sites": publicClaim(
     "results.yepi-sites",
     "20",
@@ -299,30 +293,6 @@ export const CLAIMS = {
       reviewedAt: "2026-11-13",
     },
   ),
-  "results.yepi-cwf-sites": publicClaim(
-    "results.yepi-cwf-sites",
-    "19",
-    cityEitcSource,
-    {
-      numericValue: 19,
-      status: "source_verified",
-      sourceScope:
-        "The report identifies Campaign for Working Families as the operator of 19 of the 20 City-sponsored sites in the tax-year 2017 campaign.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.yepi-pathways-sites": publicClaim(
-    "results.yepi-pathways-sites",
-    "1",
-    cityEitcSource,
-    {
-      numericValue: 1,
-      status: "source_verified",
-      sourceScope:
-        "The report identifies Pathways PA as the operator of one of the 20 City-sponsored sites in the tax-year 2017 campaign.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
   "results.yepi-eitc-refunds": publicClaim(
     "results.yepi-eitc-refunds",
     "$10.6 million",
@@ -332,30 +302,6 @@ export const CLAIMS = {
       status: "source_verified",
       sourceScope:
         "The report gives $614,019 in Pathways PA EITC refunds and $10,028,938 for Campaign for Working Families, totaling about $10.6 million.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.yepi-cwf-eitc-refunds": publicClaim(
-    "results.yepi-cwf-eitc-refunds",
-    "$10,028,938",
-    cityEitcSource,
-    {
-      numericValue: 10028938,
-      status: "source_verified",
-      sourceScope:
-        "The report attributes $10,028,938 in tax-year 2017 EITC refunds to Campaign for Working Families, which operated 19 of the 20 City-sponsored sites.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.yepi-pathways-eitc-refunds": publicClaim(
-    "results.yepi-pathways-eitc-refunds",
-    "$614,019",
-    cityEitcSource,
-    {
-      numericValue: 614019,
-      status: "source_verified",
-      sourceScope:
-        "The report attributes $614,019 in tax-year 2017 EITC refunds to Pathways PA, which operated one of the 20 City-sponsored sites.",
       reviewedAt: "2026-11-13",
     },
   ),
