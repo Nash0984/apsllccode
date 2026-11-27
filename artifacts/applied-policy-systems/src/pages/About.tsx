@@ -8,37 +8,37 @@ const CAREER = [
     years: claimText("career.maryland-range", "years"),
     org: claimText("career.maryland-company"),
     role: claimText("career.maryland-title", "short"),
-    note: `Led a new office for benefits outreach, renewals and free tax help. He designed the benefit navigator model and wrote the application for ${claimText("results.navigator-cash-match")} in state matching funds, a figure he reported separately from the published cohort results.`,
+    note: `Built a new office for benefits outreach, renewals and free tax help. Grew its VITA sites ${claimText("career.vita-sites-growth")} and designed the benefit navigator model, writing the application for up to ${claimText("results.navigator-cash-match")} in Maryland cash match.`,
   },
   {
     years: claimText("career.prosperity-range", "years"),
     org: claimText("career.prosperity-company"),
     role: claimText("career.prosperity-title"),
-    note: `Ran a national network of ${claimText("career.practitioner-network")} free tax preparers.`,
+    note: `Directed the ${claimText("career.practitioner-network-ownership", "network")}, a national network of ${claimText("career.practitioner-network")} free tax practitioners. He ${claimText("career.practitioner-network-ownership")}.`,
   },
   {
     years: claimText("career.cwf-range", "years"),
     org: claimText("career.cwf-company"),
     role: claimText("career.cwf-title"),
-    note: "Worked with site managers and partners to move free tax filing online when COVID-19 closed tax sites.",
+    note: "Secured the GetYourRefund partnership within two weeks of COVID-19 closing the tax sites, and had free tax filing online within four.",
   },
   {
     years: claimText("career.philadelphia-revenue-range", "years"),
     org: claimText("career.philadelphia-revenue-company"),
     role: claimText("career.philadelphia-revenue-title"),
-    note: "Ran You Earned It Philly, a campaign for the Earned Income Tax Credit.",
+    note: "Ran the second and third seasons of You Earned It Philly, the City’s Earned Income Tax Credit campaign.",
   },
   {
     years: claimText("career.philadelphia-mayor-range", "years"),
     org: claimText("career.philadelphia-mayor-company"),
     role: claimText("career.philadelphia-mayor-title"),
-    note: "Measured how many people lost benefits at renewal.",
+    note: "Managed the 45-member partnership that built the City’s baseline count of people losing benefits at renewal.",
   },
   {
     years: claimText("career.bdt-range", "years"),
     org: claimText("career.bdt-company"),
     role: claimText("career.bdt-title", "short"),
-    note: "Enrolled people in benefits in Pennsylvania, Maryland and New York City.",
+    note: "Enrolled callers in benefits programs in Pennsylvania, Maryland and New York City.",
   },
 ];
 
@@ -49,12 +49,12 @@ export default function About() {
         <GridContainer>
           <p className="site-eyebrow site-eyebrow--dark">About</p>
           <h1 id="about-title" className="font-heading-2xl margin-top-1">
-            The program experience behind the firm
+            Who we are
           </h1>
           <p className="usa-intro measure-5">
-            Applied Policy Systems LLC was founded in Pennsylvania in {claimText("career.aps-founded")}. We bring
-            experience with the way programs run to decisions about how their tools should work: from helping
-            families claim tax credits to handling a benefits renewal.
+            Applied Policy Systems LLC started in Philadelphia in {claimText("career.aps-founded")}.{" "}
+            {claimText("identity.founder-name")} founded it to keep working on benefits access, payment accuracy
+            and the effects of H.R. 1 on the people who use these programs.
           </p>
         </GridContainer>
       </section>
@@ -75,9 +75,10 @@ export default function About() {
                 {claimText("identity.founder-name")}, founder
               </h2>
               <p className="measure-5">
-                {claimText("identity.founder-name", "firstName")} has worked in benefits and free tax help for {claimText("career.experience-years")}.
-                He directed the Office of Benefits Access at the Maryland Department of Human Services. He has served on the IRS Electronic
-                Tax Administration Advisory Committee since {claimText("career.etac-start")}.
+                {claimText("identity.founder-name", "firstName")} has worked in public benefits and free tax help for{" "}
+                {claimText("career.experience-years")}. He started on the benefits phones at Benefits Data Trust in 2013 and
+                most recently directed the Office of Benefits Access at the Maryland Department of Human Services. He has
+                served on the IRS Electronic Tax Administration Advisory Committee since {claimText("career.etac-start")}.
               </p>
               <p className="measure-5">
                 He holds a {claimText("career.education", "sentence")}.
@@ -90,6 +91,10 @@ export default function About() {
           <h2 id="career-title" className="font-heading-xl">
             Graham’s work before APS
           </h2>
+          <p className="measure-5 margin-bottom-3">
+            Each service on this site comes from these jobs: the office mapping from Maryland, the requirements
+            work from the Revenue campaign and the free tax sites, and the software from all of them.
+          </p>
           <ul className="usa-list usa-list--unstyled">
             {CAREER.map((item) => (
               <li
@@ -114,8 +119,8 @@ export default function About() {
           </h2>
           <p className="measure-5">
             We make it clear what a team can verify in a sample case and what still needs a program decision.
-            A prototype can show how a calculation responds to a corrected fact; it doesn’t decide whether a
-            person qualifies.
+            Our software shows how a calculation responds to a corrected fact, but it doesn’t decide whether a
+            person qualifies. People do.
           </p>
         </section>
 

@@ -17,25 +17,32 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   const policyManual = readFileSync(new URL("../src/components/PolicyManual.tsx", import.meta.url), "utf8");
   const extractionEngine = readFileSync(new URL("../src/components/ExtractionEngine.tsx", import.meta.url), "utf8");
   const guide = readFileSync(new URL("../../../docs/website-voice.md", import.meta.url), "utf8");
-  assert.match(home, /We help teams map those changes/);
+  assert.match(home, /We help agencies put new benefit and tax rules into practice\./);
   assert.match(home, /not APS engagements/);
-  assert.doesNotMatch(`${home}\n${servicesPage}`, /Graham|identity\.founder-name|career\.experience-years/);
+  // Founder biography stays off the top of Home: the hero and service cards come before the results band.
+  const resultsBand = home.indexOf('aria-labelledby="proof-title"');
+  assert.ok(resultsBand > 0, "Home has a results band");
+  const homeTop = home.slice(0, resultsBand);
+  assert.doesNotMatch(homeTop, /Graham|founder|identity\.founder-name|career\.experience-years/i);
+  assert.doesNotMatch(`${home}\n${servicesPage}`, /Graham|identity\.founder-name/);
+  assert.doesNotMatch(servicesPage, /career\.experience-years/);
+  assert.match(home, /to="\/about">\s*Read about our founder/);
   assert.doesNotMatch(`${home}\n${servicesPage}`, /Three ways we help/i);
-  assert.match(about, /founded in Pennsylvania in \{claimText\("career\.aps-founded"\)\}/);
-  assert.match(about, /He directed the Office of Benefits Access at the Maryland Department of Human Services/);
+  assert.match(about, /started in Philadelphia in \{claimText\("career\.aps-founded"\)\}/);
+  assert.match(about, /most recently directed the Office of Benefits Access at the Maryland Department of Human Services/);
   assert.match(about, /it doesn’t decide whether a\s+person qualifies/);
   assert.match(about, /width-full height-auto radius-lg shadow-2/);
   assert.deepStrictEqual(
     SERVICES.map(({ title }) => title),
     [
-      "Connect policy to program operations",
-      "Turn policy into build-ready requirements",
-      "Prototype traceable rules and tools",
+      "Fit the rule to how the office works",
+      "Write requirements a vendor can build and you can check",
+      "Build working software tied to the rule",
     ],
   );
   assert.match(servicesPage, /jurisdiction and effective date/);
   assert.match(home, /compare expected and observed results/);
-  assert.match(servicesPage, /sample scenarios/);
+  assert.match(servicesPage, /on the sample cases/);
   assert.match(demos, /These are prototypes\. Use fictional data only/);
   assert.match(demos, /Documents, questions, rule text/);
   assert.match(demos, /Your sample case ID stays in this browser/);
@@ -57,7 +64,8 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(extractionEngine, /This selection labels the session log and output only/);
   assert.match(extractionEngine, /not sent to the model/);
   assert.match(guide, /Portfolio and APS copy should use varied, page-specific wording/);
-  assert.match(guide, /Do not present a prototype as a production system/);
+  assert.match(guide, /working software built on the rules agencies use/);
+  assert.match(guide, /do not claim that an agency runs it today/);
   assert.match(guide, /The portfolio speaks in Graham's first person\. APS uses a company voice\./);
   assert.match(guide, /developers\.google\.com\/search\/docs\/fundamentals\/using-gen-ai-content/);
   assert.match(guide, /guidelines\.raterhub\.com\/searchqualityevaluatorguidelines\.pdf/);
@@ -65,9 +73,10 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(guide, /review the entire affected page as one experience/);
   assert.match(guide, /w3\.org\/TR\/WCAG22/);
   assert.match(guide, /designsystem\.digital\.gov\/design-principles/);
-  assert.match(contact, /Tax and benefit program operations/);
-  assert.match(contact, /Build-ready requirements from policy/);
-  assert.match(contact, /Traceable rules and software prototypes/);
+  assert.match(contact, /'Fit a rule to how the office works'/);
+  assert.match(contact, /'Requirements a vendor can build'/);
+  assert.match(contact, /'Working software tied to a rule'/);
+  assert.doesNotMatch(contact, /Traceable rules|Build-ready requirements/);
   assert.match(contact, /required/);
   assert.match(contact, /Delivery not confirmed/);
   assert.doesNotMatch(contact, /Eligibility and quality control expertise/);
@@ -111,14 +120,27 @@ test("APS contact feedback uses company voice without forcing it into form error
   assert.doesNotMatch(validation, /\b(?:we|our|us)\b/i, "short validation instructions may stay neutral");
 });
 
-test("APS results are linked to public sources and prototypes stay bounded", () => {
+test("APS results are linked to public sources and the software claims stay bounded", () => {
   assert.ok(PROOF.every((point) => point.source.startsWith("https://")));
-  const prototypes = SERVICES.find(({ id }) => id === "prototypes");
-  assert.ok(prototypes);
-  assert.match(prototypes.summary, /small prototypes/);
-  assert.match(prototypes.summary, /inspect and test the logic/);
-  assert.ok(prototypes.deliverables.some((deliverable) => /fabricated data/.test(deliverable)));
-  assert.match(prototypes.deliverables.join(" "), /limits and decisions that need a person/);
+  const software = SERVICES.find(({ id }) => id === "prototypes");
+  assert.ok(software);
+  assert.match(software.summary, /Each result shows the rule and citation behind it/);
+  assert.match(software.summary, /People make every decision/);
+  assert.match(software.details.join(" "), /no one loses benefits on an AI result alone/);
+  assert.match(software.deliverables.join(" "), /written list of its limits/);
+  // The owner's wording for the software: working software built on agency rules, never a
+  // prototype, demo or toy, and never a claim that an agency runs it today.
+  const nonToolCopy = [
+    // The section ids stay as they are: they are page anchors, not visible copy.
+    JSON.stringify(SERVICES.map(({ id: _anchor, ...copy }) => copy)),
+    JSON.stringify(PROOF),
+    JSON.stringify(Object.values(APS_METADATA.pages).filter((page) => !page.title.startsWith("Demos"))),
+    ...["Home", "Services", "About"].map((name) =>
+      readFileSync(new URL(`../src/pages/${name}.tsx`, import.meta.url), "utf8")),
+  ].join("\n");
+  assert.doesNotMatch(nonToolCopy, /\b(?:prototypes?|toys?|synthetic|tenants?)\b/i);
+  assert.doesNotMatch(nonToolCopy, /[\u2013\u2014]/, "new copy uses no en or em dashes");
+  assert.doesNotMatch(nonToolCopy, /\bstates?\b/, "say jurisdiction, agency or Maryland, not state");
 });
 
 test("system demo copy distinguishes human decisions, drafts and separate source checks", () => {
