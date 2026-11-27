@@ -29,26 +29,6 @@ const ownerSource: ClaimSource = {
   type: "owner_reported",
   label: "Resume owner-provided information; no primary record is stored here.",
 };
-const mdhsSnapSource: ClaimSource = {
-  type: "public_source",
-  label: "Maryland DHS and mRelief, Impact Report: MD SUN Bucks to SNAP Cross Enrollment Campaign",
-  url: "https://dhs.maryland.gov/documents/Public%20Assistance/SUN%20Bucks/Impact-Report-MD-SUN-Bucks.pdf",
-};
-const mdhsNavigatorSource: ClaimSource = {
-  type: "public_source",
-  label: "Maryland DHS Benefit Navigator Corps, September 11, 2026",
-  url: "https://dhs.maryland.gov/six-new-counties-join-maryland-department-of-human-services-benefit-navigator-corps-under-maryland-service-year-program/",
-};
-const cityEitcSource: ClaimSource = {
-  type: "public_source",
-  label: "City of Philadelphia, 2018 EITC implementation report",
-  url: "https://www.phila.gov/media/20181128100255/2018-EITC-implementation-report.pdf",
-};
-const chopSource: ClaimSource = {
-  type: "public_source",
-  label: "NEJM Catalyst, March 17, 2021",
-  url: "https://doi.org/10.1056/CAT.20.0594",
-};
 const irsEtaacAppointmentSource: ClaimSource = {
   type: "public_source",
   label: "IRS ETAAC appointment announcement, IR-2024-238",
@@ -182,127 +162,11 @@ export const CLAIMS = {
   "career.education": ownerClaim("career.education", "B.A. in History, Dickinson College", {
     formats: { sentence: "Bachelor of Arts in History from Dickinson College" },
   }),
-  "results.sunbucks-households": publicClaim(
-    "results.sunbucks-households",
-    "170,700",
-    mdhsSnapSource,
-    {
-      status: "source_verified",
-      numericValue: 170700,
-    },
-  ),
-  "results.sunbucks-enrolled": publicClaim(
-    "results.sunbucks-enrolled",
-    "2,700+",
-    mdhsSnapSource,
-    {
-      status: "source_verified",
-      numericValue: 2700,
-    },
-  ),
-  "results.sunbucks-jurisdictions": publicClaim(
-    "results.sunbucks-jurisdictions",
-    "24",
-    mdhsSnapSource,
-    {
-      status: "source_verified",
-      numericValue: 24,
-    },
-  ),
-  "results.navigator-count": publicClaim(
-    "results.navigator-count",
-    "15",
-    mdhsNavigatorSource,
-    {
-      status: "source_verified",
-      numericValue: 15,
-    },
-  ),
-  "results.navigator-jurisdictions": publicClaim(
-    "results.navigator-jurisdictions",
-    "4",
-    mdhsNavigatorSource,
-    {
-      status: "source_verified",
-      numericValue: 4,
-      formats: { word: "four" },
-    },
-  ),
   "results.navigator-cash-match": ownerClaim(
     "results.navigator-cash-match",
     "$400,000",
     {
       numericValue: 400000,
-    },
-  ),
-  "results.navigator-cohort-year": publicClaim(
-    "results.navigator-cohort-year",
-    "2025",
-    mdhsNavigatorSource,
-    {
-      numericValue: 2025,
-      status: "source_verified",
-      sourceScope:
-        "The September 2026 release identifies the prior year's initial cohort of 15 navigators across four jurisdictions as the 2025 cohort.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.yepi-tax-year": publicClaim("results.yepi-tax-year", "2017", cityEitcSource, {
-    status: "source_verified",
-    numericValue: 2017,
-  }),
-  "results.yepi-returns": publicClaim(
-    "results.yepi-returns",
-    "26,000+",
-    cityEitcSource,
-    {
-      status: "source_verified",
-      numericValue: 26000,
-    },
-  ),
-  "results.yepi-refunds": publicClaim(
-    "results.yepi-refunds",
-    "$36 million",
-    cityEitcSource,
-    {
-      status: "source_verified",
-      numericValue: 36,
-      formats: { compact: "$36M", exact: "$36.2 million" },
-      sourceScope: "The report gives $36.2 million in federal refunds, including $10.6 million in EITC refunds. The short formats round total federal refunds.",
-      reviewedAt: "2026-11-21",
-    },
-  ),
-  "results.yepi-fees-avoided": publicClaim(
-    "results.yepi-fees-avoided",
-    "$7.2 million",
-    cityEitcSource,
-    {
-      status: "source_verified",
-      numericValue: 7200000,
-    },
-  ),
-  "results.yepi-sites": publicClaim(
-    "results.yepi-sites",
-    "20",
-    cityEitcSource,
-    {
-      numericValue: 20,
-      status: "source_verified",
-      sourceScope:
-        "The report says 20 City-sponsored sites served the overall tax-year 2017 campaign; Campaign for Working Families operated 19 and Pathways PA operated one.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.yepi-eitc-refunds": publicClaim(
-    "results.yepi-eitc-refunds",
-    "$10.6 million",
-    cityEitcSource,
-    {
-      numericValue: 10600000,
-      status: "source_verified",
-      sourceScope:
-        "The report gives $614,019 in Pathways PA EITC refunds and $10,028,938 for Campaign for Working Families, totaling about $10.6 million.",
-      reviewedAt: "2026-11-13",
     },
   ),
 } satisfies Record<string, ClaimRecord>;

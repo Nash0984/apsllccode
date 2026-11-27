@@ -2,6 +2,7 @@
  * The firm's services. Home shows each title and summary as a card; the services page shows
  * the example, audience, work and deliverables, so the two pages don't repeat each other.
  * Claims about past work must match the confirmed facts in the Career Fact Base.
+ * No service says the firm builds software until the site links to a working tool (owner, Nov 27, 2026).
  */
 export type ServiceIcon = 'expert' | 'requirements' | 'code';
 
@@ -25,7 +26,7 @@ export const SERVICES: Service[] = [
     icon: 'expert',
     title: 'Fit the rule to how the office works',
     summary:
-      'We sit with caseworkers, quality control reviewers and VITA preparers, trace where a case stalls, and show what to change in forms, notices and handoffs.',
+      'We sit with caseworkers, quality control reviewers and VITA preparers and show what to change in forms, notices and handoffs.',
     example:
       'The Medicaid work requirement starts January 1, 2027. We map each exemption to the documents a caseworker can actually get, and to the notice the person receives.',
     details: [
@@ -58,24 +59,5 @@ export const SERVICES: Service[] = [
       'A list of what changes when the rule changes',
     ],
     forWhom: 'Agency IT and procurement staff, and the vendors they hire.',
-  },
-  {
-    id: 'prototypes',
-    icon: 'code',
-    title: 'Build working software tied to the rule',
-    summary:
-      'We build tools for income checks, quality control review and free tax preparation. Each result shows the rule and citation behind it. People make every decision; AI only drafts.',
-    example:
-      'A free tax site that screens for benefits at tax time, with the client’s consent under IRC 7216.',
-    details: [
-      'Run your test cases through software built on the rules agencies use, and show each result with its rule and citation.',
-      'Mark where staff must confirm evidence or review an exception. AI drafts, people decide, and no one loses benefits on an AI result alone.',
-    ],
-    deliverables: [
-      'Working software run on your test cases',
-      'Each result shown with its rule and citation',
-      'A written list of its limits',
-    ],
-    forWhom: 'Agencies, service partners and VITA programs that want to see a tool on their own cases first.',
   },
 ];
