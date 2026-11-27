@@ -24,8 +24,14 @@ test('APS proof uses the shared register values and source links', () => {
   assert.equal(PROOF[1].figure, claimText('results.navigator-count'));
   assert.ok(PROOF[1].context.includes(claimText('results.navigator-cohort-year')));
   assert.equal(PROOF[1].source, getClaim('results.navigator-count').sources[0].url);
-  // grahamoneill.com leads with the Philadelphia refunds; APS shows the two results its services draw on most.
-  assert.equal(PROOF.length, 2);
+  assert.equal(PROOF[2].figure, claimText('results.yepi-refunds', 'compact'));
+  assert.ok(PROOF[2].context.includes(claimText('results.yepi-returns')));
+  assert.ok(PROOF[2].context.includes(`${claimText('results.yepi-sites')} City-sponsored sites`));
+  assert.ok(PROOF[2].context.includes(claimText('results.yepi-refunds', 'exact')));
+  assert.ok(PROOF[2].context.includes(claimText('results.yepi-eitc-refunds')));
+  assert.ok(PROOF[2].context.includes(claimText('results.yepi-fees-avoided')));
+  // The two provider splits repeated the Philadelphia tile, so Home shows three results.
+  assert.equal(PROOF.length, 3);
 });
 
 test('APS labels owner-reported context separately from source-verified outcomes', () => {
@@ -55,10 +61,9 @@ test('Philadelphia citywide and provider claims keep their source scopes', () =>
 
 test('facts shared with the portfolio hold the values both sites agreed on', () => {
   // AGENTS.md: the portfolio keeps its own copy of these facts. Change both copies together.
+  // APS keeps only the facts its own pages use; the full career and its titles live on grahamoneill.com.
   const shared = {
-    'career.cwf-title': 'Director of Partnerships & Virtual Tax Operations',
     'career.philadelphia-revenue-title': 'Administrator, then Director, of Taxpayer Assistance & Credit Programs',
-    'career.philadelphia-mayor-title': 'Benefits Access Coordinator',
     'career.vita-sites-growth': 'from two to four',
     'career.practitioner-network-ownership':
       'took on the Taxpayer Opportunity Network when Prosperity Now stepped back from it, and still owns and runs it, with its Free Tax Preparation Roundtable list',

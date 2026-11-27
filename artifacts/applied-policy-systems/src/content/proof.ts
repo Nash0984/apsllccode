@@ -29,4 +29,12 @@ export const PROOF: ProofPoint[] = [
     sourceLabel: getClaim('results.navigator-count').sources[0].label,
     source: getClaim('results.navigator-count').sources[0].url!,
   },
+  {
+    figure: claimText('results.yepi-refunds', 'compact'),
+    label: 'in federal refunds through You Earned It Philly',
+    context:
+      `Philadelphia, tax year ${claimText('results.yepi-tax-year')}: ${claimText('results.yepi-returns')} returns at ${claimText('results.yepi-sites')} City-sponsored sites. Federal refunds totaled ${claimText('results.yepi-refunds', 'exact')}, including ${claimText('results.yepi-eitc-refunds')} in Earned Income Tax Credit refunds, and filers saved ${claimText('results.yepi-fees-avoided')} in preparation fees.`,
+    sourceLabel: getClaim('results.yepi-refunds').sources[0].label,
+    source: getClaim('results.yepi-refunds').sources[0].url!,
+  },
 ];

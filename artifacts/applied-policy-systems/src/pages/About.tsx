@@ -6,15 +6,15 @@ import { claimText } from "@workspace/website-claims";
 const ORIGINS = [
   {
     service: "Fit the rule to how the office works",
-    origin: `From directing Maryland’s Office of Benefits Access, where Graham grew the VITA sites ${claimText("career.vita-sites-growth")} and designed the benefit navigator model, writing the application for up to ${claimText("results.navigator-cash-match")} in Maryland cash match.`,
+    origin: `As ${claimText("career.maryland-title", "short")} at the ${claimText("career.maryland-company")} (${claimText("career.maryland-range", "years")}), Graham grew the VITA sites ${claimText("career.vita-sites-growth")} and designed the benefit navigator model, writing the application for up to ${claimText("results.navigator-cash-match")} in Maryland cash match.`,
   },
   {
     service: "Write requirements a vendor can build and you can check",
-    origin: "From writing the request for proposals for Philadelphia’s EITC campaign and monitoring Maryland’s SNAP text outreach contract.",
+    origin: `As ${claimText("career.philadelphia-revenue-title")} at the ${claimText("career.philadelphia-revenue-company")} (${claimText("career.philadelphia-revenue-range", "years")}), he wrote the request for proposals for the City’s EITC campaign. In Maryland he monitored the SNAP text outreach contract.`,
   },
   {
     service: "Build working software tied to the rule",
-    origin: "From years at the benefits phones and free tax sites, where staff and families needed to see why a number changed.",
+    origin: `Graham worked the benefits phones at ${claimText("career.bdt-company")}, directed the ${claimText("career.practitioner-network-ownership", "network")} of ${claimText("career.practitioner-network")} free tax practitioners and ran free tax sites at ${claimText("career.cwf-company")}. In each job, staff and families needed to see why a number changed.`,
   },
 ];
 

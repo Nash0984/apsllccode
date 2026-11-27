@@ -140,21 +140,7 @@ export const CLAIMS = {
     "Director, Office of Benefits Access, Family Investment Administration",
     { formats: { short: "Director, Office of Benefits Access" } },
   ),
-  "career.prosperity-range": ownerClaim("career.prosperity-range", "Jan 2022–Aug 2024", {
-    formats: { years: "2022 to 2024" },
-  }),
-  "career.prosperity-company": ownerClaim("career.prosperity-company", "Prosperity Now"),
-  "career.prosperity-title": ownerClaim(
-    "career.prosperity-title",
-    "Tax Policy Strategist, Taxpayer Opportunity Network",
-  ),
-  "career.cwf-range": ownerClaim("career.cwf-range", "Oct 2018–Dec 2021", {
-    formats: { years: "2018 to 2021" },
-  }),
   "career.cwf-company": ownerClaim("career.cwf-company", "Campaign for Working Families, Philadelphia"),
-  "career.cwf-title": ownerClaim("career.cwf-title", "Director of Partnerships & Virtual Tax Operations", {
-    reviewedAt: "2026-11-27",
-  }),
   "career.philadelphia-revenue-range": ownerClaim(
     "career.philadelphia-revenue-range",
     "Sep 2016–Aug 2018",
@@ -169,28 +155,7 @@ export const CLAIMS = {
     "Administrator, then Director, of Taxpayer Assistance & Credit Programs",
     { reviewedAt: "2026-11-27" },
   ),
-  "career.philadelphia-mayor-range": ownerClaim(
-    "career.philadelphia-mayor-range",
-    "Aug 2015–Sep 2016",
-    { formats: { years: "2015 to 2016" } },
-  ),
-  "career.philadelphia-mayor-company": ownerClaim(
-    "career.philadelphia-mayor-company",
-    "City of Philadelphia, Mayor’s Office of Community Empowerment and Opportunity",
-  ),
-  "career.philadelphia-mayor-title": ownerClaim(
-    "career.philadelphia-mayor-title",
-    "Benefits Access Coordinator",
-  ),
-  "career.bdt-range": ownerClaim("career.bdt-range", "Mar 2013–2015", {
-    formats: { years: "2013 to 2015" },
-  }),
   "career.bdt-company": ownerClaim("career.bdt-company", "Benefits Data Trust"),
-  "career.bdt-title": ownerClaim(
-    "career.bdt-title",
-    "Outreach, enrollment, quality and policy roles",
-    { formats: { short: "Outreach Specialist to Policy Coordinator" } },
-  ),
   "career.practitioner-network": ownerClaim("career.practitioner-network", "10,000+", {
     numericValue: 10000,
   }),
