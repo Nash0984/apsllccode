@@ -24,14 +24,8 @@ test('APS proof uses the shared register values and source links', () => {
   assert.equal(PROOF[1].figure, claimText('results.navigator-count'));
   assert.ok(PROOF[1].context.includes(claimText('results.navigator-cohort-year')));
   assert.equal(PROOF[1].source, getClaim('results.navigator-count').sources[0].url);
-  assert.equal(PROOF[2].figure, claimText('results.yepi-refunds', 'compact'));
-  assert.ok(PROOF[2].context.includes(claimText('results.yepi-returns')));
-  assert.ok(PROOF[2].context.includes(`${claimText('results.yepi-sites')} City-sponsored sites`));
-  assert.ok(PROOF[2].context.includes(claimText('results.yepi-refunds', 'exact')));
-  assert.ok(PROOF[2].context.includes(claimText('results.yepi-eitc-refunds')));
-  assert.ok(PROOF[2].context.includes(claimText('results.yepi-fees-avoided')));
-  // The two provider splits repeated the Philadelphia tile, so Home shows three results.
-  assert.equal(PROOF.length, 3);
+  // grahamoneill.com leads with the Philadelphia refunds; APS shows the two results its services draw on most.
+  assert.equal(PROOF.length, 2);
 });
 
 test('APS labels owner-reported context separately from source-verified outcomes', () => {

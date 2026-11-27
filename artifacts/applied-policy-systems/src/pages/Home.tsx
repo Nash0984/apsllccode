@@ -55,19 +55,21 @@ export default function Home() {
         <GridContainer>
           <p className="site-eyebrow site-eyebrow--dark">Where our work comes from</p>
           <h2 id="proof-title" className="font-heading-xl margin-top-1">
-            Results from earlier public work
+            Results from the programs our methods come from
           </h2>
           <p className="measure-5 font-body-md">
-            Our work draws on our founder’s {claimText('career.experience-years')} inside these programs: the
-            benefits phones, a city EITC campaign, free tax sites, a national network of free tax practitioners
-            and Maryland’s Office of Benefits Access.{' '}
-            <Link className="usa-link" to="/about">
-              Read about our founder
-            </Link>
+            Our founder helped run these programs before starting the firm. Public agencies and partners reported
+            these results. They are not APS engagements.
           </p>
           <p className="measure-5">
-            Public agencies and partners reported these results from that earlier work.
-            They are not APS engagements.
+            <Link className="usa-link" to="/about">
+              Read about our founder
+            </Link>{' '}
+            or{' '}
+            <a className="usa-link" href="https://grahamoneill.com/work">
+              read his case studies on grahamoneill.com
+            </a>
+            .
           </p>
           <ul className="site-proof__list">
             {PROOF.map((point) => (
