@@ -196,7 +196,7 @@ export const CLAIMS = {
   }),
   "career.practitioner-network-ownership": ownerClaim(
     "career.practitioner-network-ownership",
-    "took on the network’s Free Tax Preparation Roundtable list when Prosperity Now stepped back, and still owns and runs it",
+    "took on the Taxpayer Opportunity Network when Prosperity Now stepped back from it, and still owns and runs it, with its Free Tax Preparation Roundtable list",
     {
       formats: {
         network: "Taxpayer Opportunity Network",

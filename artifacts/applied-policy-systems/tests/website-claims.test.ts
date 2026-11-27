@@ -67,7 +67,7 @@ test('facts shared with the portfolio hold the values both sites agreed on', () 
     'career.philadelphia-mayor-title': 'Benefits Access Coordinator',
     'career.vita-sites-growth': 'from two to four',
     'career.practitioner-network-ownership':
-      'took on the network’s Free Tax Preparation Roundtable list when Prosperity Now stepped back, and still owns and runs it',
+      'took on the Taxpayer Opportunity Network when Prosperity Now stepped back from it, and still owns and runs it, with its Free Tax Preparation Roundtable list',
     'results.yepi-fees-avoided': '$7.2 million',
   } as const;
   for (const [id, display] of Object.entries(shared)) {
