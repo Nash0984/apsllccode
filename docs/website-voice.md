@@ -18,8 +18,8 @@ These decisions come from Graham's prior feedback and project notes, not from ed
 - Apply the relevant site's profile to all generated website copy, including warnings, demo instructions, technical explanations and metadata.
 - Portfolio and APS copy should use varied, page-specific wording rather than repeat whole sentences.
 - The portfolio homepage headline, “I make complex public programs easier to use—and easier to run,” is approved.
-- APS may describe its work through flexible themes: fitting the rule to how the office works and writing requirements a vendor can build and the agency can check. Do not describe these as a permanent or exhaustive service count.
-- APS does not say it builds software until the page links to a working tool. (Owner, November 27, 2026: “Applied policy systems can't say things about building software until we're actually linking to some kind of working software.”) A software theme returns with the first working tool and names it.
+- APS may describe its work through flexible themes: fitting the rule to how the office works, writing requirements a vendor can build and the agency can check, and building working software tied to the rule. Do not describe these as a permanent or exhaustive service count.
+- APS says it builds software only where the page names and links a working tool, and claims no more than that tool does. (Owner, November 27, 2026: “Applied policy systems can't say things about building software until we're actually linking to some kind of working software.”) The first such tool is the work hours and income check at /tools/work-hours-and-income-check.
 - Keep claims tied to evidence. Describe the software as working software built on the rules agencies use. Do not call it a prototype, demo or toy, do not claim that an agency runs it today, and do not present a result as an official eligibility decision or a verified outcome. The Demos page and its Privacy and Terms sections keep their current wording until the tools rebuild replaces them. (Owner, November 23, 2026: “real world stand-in systems that real states could buy, not toys or prototypes.”)
 
 ### Cross-site purpose and final stress test

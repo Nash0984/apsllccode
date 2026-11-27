@@ -8,6 +8,8 @@ import Home from './pages/Home';
 const Services = lazy(() => import('./pages/Services'));
 const About = lazy(() => import('./pages/About'));
 const Demos = lazy(() => import('./pages/Demos'));
+const Tools = lazy(() => import('./pages/Tools'));
+const WorkHoursAndIncomeCheck = lazy(() => import('./pages/WorkHoursAndIncomeCheck'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -19,6 +21,8 @@ const pages = {
   '/': Home,
   '/services': Services,
   '/about': About,
+  '/tools': Tools,
+  '/tools/work-hours-and-income-check': WorkHoursAndIncomeCheck,
   '/demos': Demos,
   '/contact': Contact,
   '/privacy': Privacy,

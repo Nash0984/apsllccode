@@ -19,6 +19,9 @@ export default defineConfig({
     alias: {
       '@': import.meta.dirname,
       '@uswds-dist': path.join(uswds, 'dist'),
+      // The copied rules engine imports node:fs and node:path; the browser build gets stand-ins (src/tools/rules-engine).
+      'node:fs': path.resolve(import.meta.dirname, 'src/tools/rules-engine/browser-file-system.js'),
+      'node:path': path.resolve(import.meta.dirname, 'src/tools/rules-engine/browser-path.js'),
     },
     dedupe: ['react', 'react-dom'],
   },

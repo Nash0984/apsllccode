@@ -90,8 +90,8 @@ export default function Services() {
           <Link className="usa-button usa-button--big" to="/contact">
             Talk about your project
           </Link>
-          <Link className="usa-button usa-button--outline" to="/demos">
-            Try the sample workflows
+          <Link className="usa-button usa-button--outline" to="/tools/work-hours-and-income-check">
+            Try the work hours and income check
           </Link>
         </GridContainer>
       </section>

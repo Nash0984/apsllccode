@@ -28,7 +28,13 @@ export default function Privacy() {
           If you cannot use the check, you can email us directly instead.
         </p>
 
-        <h2>Demos</h2>
+        <h2>Tools</h2>
+        <p>
+          The tools run in your browser on fictional sample cases. What you choose and confirm is not sent to a
+          server; refreshing or leaving the page clears it. A decision record you download stays on your device.
+        </p>
+
+        <h2>Earlier experiments</h2>
         <p>
           The income-verification and SNAP quality-control simulations use fictional fixtures in your browser.
           Their selections and records are not sent to a server; refreshing or leaving the page clears them.

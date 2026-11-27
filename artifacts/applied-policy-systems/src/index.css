@@ -412,3 +412,23 @@
 .ns-guide__rule--limit { border-left-color: var(--aps-gold); }
 .demos-setup { display: grid; gap: 1.5rem; align-items: start; }
 @media (width >= 64em) { .demos-setup { grid-template-columns: 1fr 1fr; } }
+
+/* Tools: work hours and income check. */
+.tool-screen { margin-top: 2rem; }
+.tool-screen h2:focus { outline: 0.25rem solid var(--aps-gold); outline-offset: 0.25rem; }
+.tool-status { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; }
+.tool-status__dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid currentColor; }
+.tool-status--good { color: #00703c; }
+.tool-status--good .tool-status__dot { background: #00703c; }
+.tool-status--bad { color: #b50909; }
+.tool-status--bad .tool-status__dot { background: #b50909; }
+.tool-status--warn { color: #7a4d00; }
+.tool-status--warn .tool-status__dot { background: #ffbe2e; }
+.tool-status--neutral { color: #3d4551; }
+.tool-status--neutral .tool-status__dot { background: #fff; }
+.tool-trace { margin-top: 1.5rem; padding: 1rem; border-radius: 0.5rem; background: var(--aps-ink); color: #fff; }
+.tool-trace summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.tool-trace code { color: var(--aps-gold-light); overflow-wrap: anywhere; }
+.tool-record { padding-left: 1.5rem; }
+.tool-record li { margin-bottom: 0.75rem; overflow-wrap: anywhere; }
+.tool-screen .usa-button { min-height: 44px; }

@@ -14,7 +14,7 @@ const sites = [
     root: fileURLToPath(new URL('..', import.meta.url)),
     name: 'APS',
     metadata: APS_METADATA,
-    paths: ['/', '/services', '/about', '/demos', '/contact', '/privacy', '/terms'],
+    paths: ['/', '/services', '/about', '/tools', '/tools/work-hours-and-income-check', '/demos', '/contact', '/privacy', '/terms'],
     navigationPath: '/services',
   },
 ];
