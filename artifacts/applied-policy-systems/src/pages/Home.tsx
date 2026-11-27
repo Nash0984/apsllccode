@@ -3,7 +3,6 @@ import { GridContainer } from '@trussworks/react-uswds';
 import { claimText } from '@workspace/website-claims';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
-import { PROOF } from '../content/proof';
 
 export default function Home() {
   return (
@@ -51,40 +50,6 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="site-proof padding-y-8" aria-labelledby="proof-title">
-        <GridContainer>
-          <p className="site-eyebrow site-eyebrow--dark">Where our work comes from</p>
-          <h2 id="proof-title" className="font-heading-xl margin-top-1">
-            Results from the programs our methods come from
-          </h2>
-          <p className="measure-5 font-body-md">
-            Our founder helped run these programs before starting the firm. Public agencies and partners reported
-            these results. They are not APS engagements.
-          </p>
-          <p className="measure-5">
-            <Link className="usa-link" to="/about">
-              Read about our founder
-            </Link>{' '}
-            or{' '}
-            <a className="usa-link" href="https://grahamoneill.com/work">
-              read his case studies on grahamoneill.com
-            </a>
-            .
-          </p>
-          <ul className="site-proof__list">
-            {PROOF.map((point) => (
-              <li key={point.figure} className="site-proof__item">
-                <p className="site-proof__figure">{point.figure}</p>
-                <p className="site-proof__label">{point.label}</p>
-                <p className="site-proof__context">{point.context}</p>
-                <a className="usa-link" href={point.source}>
-                  Source: {point.sourceLabel}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </GridContainer>
-      </section>
 
       <section className="padding-y-8" aria-labelledby="process-title">
         <GridContainer>
@@ -118,6 +83,28 @@ export default function Home() {
               </ol>
             </div>
           </div>
+        </GridContainer>
+      </section>
+
+      <section className="padding-y-6 bg-base-lightest" aria-labelledby="founder-title">
+        <GridContainer>
+          <h2 id="founder-title" className="font-heading-lg margin-top-0">
+            Who does the work
+          </h2>
+          <p className="measure-5">
+            Our founder spent {claimText('career.experience-years')} running benefits and free tax programs before starting the
+            firm. His results from those programs are on his own site.
+          </p>
+          <p className="measure-5 margin-bottom-0">
+            <Link className="usa-link" to="/about">
+              Read about our founder
+            </Link>{' '}
+            or{' '}
+            <a className="usa-link" href="https://grahamoneill.com/work">
+              see his case studies on grahamoneill.com
+            </a>
+            .
+          </p>
         </GridContainer>
       </section>
 

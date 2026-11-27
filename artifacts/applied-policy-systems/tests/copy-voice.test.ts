@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
-import { PROOF } from "../src/content/proof.ts";
 import { SERVICES } from "../src/content/services.ts";
 import { APS_METADATA } from "../src/content/page-metadata.ts";
 import { t } from "../src/content/strings.ts";
@@ -18,11 +17,12 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   const extractionEngine = readFileSync(new URL("../src/components/ExtractionEngine.tsx", import.meta.url), "utf8");
   const guide = readFileSync(new URL("../../../docs/website-voice.md", import.meta.url), "utf8");
   assert.match(home, /We help agencies put new benefit and tax rules into practice\./);
-  assert.match(home, /not APS engagements/);
-  // Founder biography stays off the top of Home: the hero and service cards come before the results band.
-  const resultsBand = home.indexOf('aria-labelledby="proof-title"');
-  assert.ok(resultsBand > 0, "Home has a results band");
-  const homeTop = home.slice(0, resultsBand);
+  // Nov 27, 2026: the founder's past results live on grahamoneill.com, not on the firm's Home page.
+  assert.doesNotMatch(home, /proof-title|PROOF/);
+  // Founder biography stays off the top of Home: the hero, services and method come before the founder band.
+  const founderBand = home.indexOf('aria-labelledby="founder-title"');
+  assert.ok(founderBand > 0, "Home has a founder band");
+  const homeTop = home.slice(0, founderBand);
   assert.doesNotMatch(homeTop, /Graham|founder|identity\.founder-name|career\.experience-years/i);
   assert.doesNotMatch(`${home}\n${servicesPage}`, /Graham|identity\.founder-name/);
   assert.doesNotMatch(servicesPage, /career\.experience-years/);
@@ -122,8 +122,7 @@ test("APS contact feedback uses company voice without forcing it into form error
   assert.doesNotMatch(validation, /\b(?:we|our|us)\b/i, "short validation instructions may stay neutral");
 });
 
-test("APS results are linked to public sources and the software claims stay bounded", () => {
-  assert.ok(PROOF.every((point) => point.source.startsWith("https://")));
+test("APS software claims stay bounded", () => {
   const software = SERVICES.find(({ id }) => id === "prototypes");
   assert.ok(software);
   assert.match(software.summary, /Each result shows the rule and citation behind it/);
@@ -135,7 +134,6 @@ test("APS results are linked to public sources and the software claims stay boun
   const nonToolCopy = [
     // The section ids stay as they are: they are page anchors, not visible copy.
     JSON.stringify(SERVICES.map(({ id: _anchor, ...copy }) => copy)),
-    JSON.stringify(PROOF),
     JSON.stringify(Object.values(APS_METADATA.pages).filter((page) => !page.title.startsWith("Demos"))),
     ...["Home", "Services", "About"].map((name) =>
       readFileSync(new URL(`../src/pages/${name}.tsx`, import.meta.url), "utf8")),
