@@ -30,7 +30,8 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.doesNotMatch(`${home}\n${servicesPage}`, /Three ways we help/i);
   assert.match(about, /started in Philadelphia in \{claimText\("career\.aps-founded"\)\}/);
   assert.match(about, /most recently directed the Office of Benefits Access at the Maryland Department of Human Services/);
-  assert.match(about, /it doesn’t decide whether a\s+person qualifies/);
+  // Nov 27, 2026: each fact has one home. The people-decide rule lives on the software service card.
+  assert.doesNotMatch(about, /principles-title/);
   assert.match(about, /width-full height-auto radius-lg shadow-2/);
   assert.deepStrictEqual(
     SERVICES.map(({ title }) => title),
@@ -40,9 +41,10 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
       "Build working software tied to the rule",
     ],
   );
-  assert.match(servicesPage, /jurisdiction and effective date/);
+  assert.match(SERVICES[1].deliverables.join(" "), /jurisdiction and effective date/);
   assert.match(home, /compare expected and observed results/);
-  assert.match(servicesPage, /on the sample cases/);
+  assert.match(servicesPage, /sample cases we cover/);
+  assert.doesNotMatch(servicesPage, /grounded-title/);
   assert.match(demos, /These are prototypes\. Use fictional data only/);
   assert.match(demos, /Documents, questions, rule text/);
   assert.match(demos, /Your sample case ID stays in this browser/);

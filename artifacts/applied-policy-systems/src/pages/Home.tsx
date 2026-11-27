@@ -17,9 +17,7 @@ export default function Home() {
             </h1>
             <p className="site-hero__lede">
               Benefit and tax rules keep changing: a new work requirement, a new deduction limit, a new tax form.
-              Each change lands on a form, a caseworker’s checklist and a line of code. We find
-              where it lands, write the requirements your vendor builds from, and build working software that shows
-              every figure next to the rule behind it.
+              Each change lands on a form, a caseworker’s checklist and a line of code. We work on all three.
             </p>
             <div className="site-hero__actions">
               <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">
@@ -43,7 +41,9 @@ export default function Home() {
             {SERVICES.map((service) => (
               <li key={service.id} className="site-card">
                 <ServiceIcon name={service.icon} />
-                <h3 className="font-heading-md margin-top-2 margin-bottom-1">{service.title}</h3>
+                <h3 className="font-heading-md margin-top-2 margin-bottom-1">
+                  <Link className="usa-link" to={`/services#${service.id}`}>{service.title}</Link>
+                </h3>
                 <p className="margin-y-0">{service.summary}</p>
               </li>
             ))}
@@ -110,9 +110,9 @@ export default function Home() {
                   <p className="margin-top-05">Policy staff check how we read the rule. Engineers check that the system applies it.</p>
                 </li>
                 <li className="usa-process-list__item">
-                  <h3 className="usa-process-list__heading">Run sample cases and show the results next to the rules</h3>
+                  <h3 className="usa-process-list__heading">Run sample cases and flag what needs a decision</h3>
                   <p className="margin-top-05">
-                    We compare expected and observed results, and flag what still needs a program decision.
+                    We compare expected and observed results and flag what still needs a program decision.
                   </p>
                 </li>
               </ol>
@@ -128,10 +128,6 @@ export default function Home() {
               <h2 id="cta-title" className="font-heading-lg margin-0">
                 What needs to work differently?
               </h2>
-              <p className="margin-bottom-0">
-                Tell us who the service is for and where the work gets stuck. We’ll tell you whether we can help
-                and where we’d start.
-              </p>
             </div>
             <div className="tablet-lg:grid-col-4 tablet-lg:text-right margin-top-2 tablet-lg:margin-top-0">
               <Link className="usa-button usa-button--big" to="/contact">

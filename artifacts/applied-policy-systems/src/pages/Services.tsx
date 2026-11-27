@@ -81,28 +81,12 @@ export default function Services() {
         </section>
       ))}
 
-      <section className="padding-y-6 bg-base-lightest" aria-labelledby="grounded-title">
-        <GridContainer>
-          <h2 id="grounded-title" className="font-heading-xl margin-top-0">
-            What your team checks before accepting the work
-          </h2>
-          <ul className="usa-list measure-7">
-            <li>Every requirement traces to its rule, jurisdiction and effective date.</li>
-            <li>Expected and observed results match on the sample cases.</li>
-            <li>The limits, and the decisions that need a person, are written down.</li>
-          </ul>
-        </GridContainer>
-      </section>
 
       <section className="site-cta padding-y-6" aria-labelledby="start-title">
         <GridContainer>
           <h2 id="start-title" className="font-heading-lg margin-top-0">
             Not sure where to start?
           </h2>
-          <p className="measure-5">
-            Send us a short description of the problem and the decision or deadline ahead. Or try the sample
-            workflows to see how we show what the software does and what staff still check.
-          </p>
           <Link className="usa-button usa-button--big" to="/contact">
             Talk about your project
           </Link>
