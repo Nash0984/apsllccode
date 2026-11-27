@@ -16,8 +16,8 @@ export default function Home() {
               We help agencies put new benefit and tax rules into practice.
             </h1>
             <p className="site-hero__lede">
-              H.R. 1 changes Medicaid renewals and work rules in January 2027 and starts the SNAP cost share in
-              fiscal year 2028. Each change lands on a form, a caseworker’s checklist and a line of code. We find
+              Benefit and tax rules keep changing: a new work requirement, a new deduction limit, a new tax form.
+              Each change lands on a form, a caseworker’s checklist and a line of code. We find
               where it lands, write the requirements your vendor builds from, and build working software that shows
               every figure next to the rule behind it.
             </p>
