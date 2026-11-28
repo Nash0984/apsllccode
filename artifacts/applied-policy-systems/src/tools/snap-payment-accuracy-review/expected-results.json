@@ -1,0 +1,22 @@
+{
+  "note": "Worked by hand from the FY2027 federal figures (FNS COLA memo of Aug 21, 2026: $808 maximum for 3, $217 standard deduction, $769 shelter cap; PM 26-05: $59 tolerance), not produced by the code. Money in cents.",
+  "agencyBenefitCents": 58700,
+  "reviews": [
+    { "reviewerPayCents": 230000, "correctBenefitCents": 40700, "errorCents": 18000, "item8": 2, "counts": true,
+      "work": "$2,300 - 20% ($460) - $217 = $1,623; half is $811.50; rent $1,100 - $811.50 = $288.50 shelter; net $1,334.50, rounded to $1,335; 30% is $400.50, rounded up to $401; $808 - $401 = $407. $587 - $407 = $180 overpaid, more than $59." },
+    { "reviewerPayCents": 182000, "correctBenefitCents": 58000, "errorCents": 700, "item8": 2, "counts": false,
+      "work": "$1,820 - $364 - $217 = $1,239; half $619.50; shelter $480.50; net $758.50, rounded to $759; 30% $227.70, rounded up to $228; $808 - $228 = $580. $7 overpaid, $59 or less." },
+    { "reviewerPayCents": 160000, "correctBenefitCents": 65900, "errorCents": 7200, "item8": 3, "counts": true,
+      "work": "$1,600 - $320 - $217 = $1,063; half $531.50; shelter $568.50; net $494.50, rounded to $495; 30% $148.50, rounded up to $149; $808 - $149 = $659. $72 underpaid, more than $59." },
+    { "reviewerPayCents": 300000, "correctBenefitCents": 0, "errorCents": 58700, "item8": 4, "counts": true,
+      "work": "$3,000 is over the $2,960 gross income limit for 3 people, so the household was not eligible; the whole $587 was paid in error." },
+    { "reviewerPayCents": 180000, "correctBenefitCents": 58700, "errorCents": 0, "item8": 1, "counts": false,
+      "work": "The stubs match what the agency counted." }
+  ],
+  "agencyBill": [
+    { "errorRatePercent": 5.9, "yearlyBenefitCents": 100000000000, "sharePct": 0, "stateCost": 0 },
+    { "errorRatePercent": 6, "yearlyBenefitCents": 100000000000, "sharePct": 5, "stateCost": 5000000000 },
+    { "errorRatePercent": 9, "yearlyBenefitCents": 100000000000, "sharePct": 10, "stateCost": 10000000000 },
+    { "errorRatePercent": 11, "yearlyBenefitCents": 150000000000, "sharePct": 15, "stateCost": 22500000000 }
+  ]
+}
