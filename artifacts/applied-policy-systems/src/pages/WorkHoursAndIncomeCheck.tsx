@@ -124,8 +124,8 @@ export default function WorkHoursAndIncomeCheck() {
                   <li key={item.id} className="site-card">
                     <h3 className="font-heading-md margin-top-0 margin-bottom-1">{item.title}</h3>
                     <p className="margin-top-0">{item.summary}</p>
-                    <button className="usa-button" type="button" onClick={() => { void check.chooseCase(item.id); }}>
-                      Use this case<span className="usa-sr-only">: {item.title}</span>
+                    <button className="usa-button" type="button" aria-label={`Use this case: ${item.title}`} onClick={() => { void check.chooseCase(item.id); }}>
+                      Use this case
                     </button>
                   </li>
                 ))}
