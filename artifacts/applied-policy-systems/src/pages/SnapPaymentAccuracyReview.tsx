@@ -27,10 +27,10 @@ const bigMoney = (cents: number) => {
 const plainCitation = (citation: string | null) => (citation ?? '').replace(/\s*\([^)]*\)/g, '').trim();
 const percentOf = (part: number, whole: number) => `${Math.max(0, Math.min(FULL_WIDTH, (part / whole) * FULL_WIDTH))}%`;
 
-const STEPS = ['The agency’s decision', 'The reviewer’s check', 'Does the error count?', 'What it costs the agency'];
+const STEPS = ['The agency’s decision', 'The reviewer’s check', 'Does the error count?', 'Why the error rate matters'];
 
-/** Yearly SNAP benefits a visitor can pick for the cost-share example, in cents. */
-const YEARLY_BENEFITS = [0.5, 1, 1.5, 2].map((billions) => billions * BILLION_CENTS);
+/** Yearly SNAP benefits the cost-share step works from, in cents. */
+const YEARLY_BENEFITS_CENTS = BILLION_CENTS;
 /** Tier colors, from no share to the highest share. */
 const TIER_TONES = ['tier-0', 'tier-1', 'tier-2', 'tier-3'];
 const RATE_SCALE_TOP = 15;
@@ -45,8 +45,8 @@ const YEAR_DIGITS = 4;
 
 function StepHeading({ number, children }: { number: number; children: string }) {
   return (
-    <h2 className="review-step__heading font-heading-lg">
-      <span className="review-step__number" aria-hidden="true">{number}</span>
+    <h2 className="tool-step__heading font-heading-lg">
+      <span className="tool-step__number" aria-hidden="true">{number}</span>
       <span className="usa-sr-only">Step {number}: </span>
       {children}
     </h2>
@@ -55,12 +55,12 @@ function StepHeading({ number, children }: { number: number; children: string })
 
 function BenefitBar({ label, cents, top, tone }: { label: string; cents: number; top: number; tone: string }) {
   return (
-    <div className="review-bar">
-      <div className="review-bar__label">{label}</div>
-      <div className="review-bar__track" aria-hidden="true">
-        <div className={`review-bar__fill review-bar__fill--${tone}`} style={{ width: percentOf(cents, top) }} />
+    <div className="tool-bar">
+      <div className="tool-bar__label">{label}</div>
+      <div className="tool-bar__track" aria-hidden="true">
+        <div className={`tool-bar__fill tool-bar__fill--${tone}`} style={{ width: percentOf(cents, top) }} />
       </div>
-      <div className="review-bar__value">{money(cents)}</div>
+      <div className="tool-bar__value">{money(cents)}</div>
     </div>
   );
 }
@@ -68,13 +68,11 @@ function BenefitBar({ label, cents, top, tone }: { label: string; cents: number;
 export default function SnapPaymentAccuracyReview() {
   const payId = useId();
   const rateId = useId();
-  const benefitsId = useId();
   const [payCents, setPayCents] = useState(SAMPLE_CASE.reviewerPayCents);
   const [ratePercent, setRatePercent] = useState(STARTING_RATE);
-  const [yearlyCents, setYearlyCents] = useState(YEARLY_BENEFITS[1]);
 
   const review = useMemo(() => reviewCase(payCents), [payCents]);
-  const bill = useMemo(() => agencyBill(ratePercent, yearlyCents), [ratePercent, yearlyCents]);
+  const bill = useMemo(() => agencyBill(ratePercent, YEARLY_BENEFITS_CENTS), [ratePercent]);
   const tolerance = review.toleranceCents ?? 0;
   const errorScaleTop = Math.max(ERROR_SCALE_MIN_CENTS, review.errorCents + ERROR_SCALE_ROOM_CENTS);
   const startYear = Number(bill.startsOn.slice(0, YEAR_DIGITS));
@@ -98,8 +96,8 @@ export default function SnapPaymentAccuracyReview() {
           <p className="site-eyebrow site-eyebrow--dark"><Link className="usa-link" to="/tools">Tools</Link></p>
           <h1 id="review-title" className="font-heading-2xl margin-top-1">SNAP payment accuracy review</h1>
           <p className="usa-intro measure-5">
-            Follow one sample case through a federal quality control review, and see how errors like it set what the
-            agency pays toward SNAP benefits from October {startYear}.
+            Follow one sample case through a federal quality control review: the agency’s decision, the reviewer’s
+            check, and whether the error counts toward the agency’s payment error rate.
           </p>
           <section className="usa-alert usa-alert--info usa-alert--slim" aria-label="About this tool">
             <div className="usa-alert__body">
@@ -113,38 +111,39 @@ export default function SnapPaymentAccuracyReview() {
       </section>
 
       <GridContainer className="padding-y-4">
-        <ol className="review-path" aria-label="The four steps of a review">
+        <ol className="tool-path" aria-label="The four steps of a review">
           {STEPS.map((step, index) => (
-            <li key={step} className="review-path__step">
-              <span className="review-path__number" aria-hidden="true">{index + 1}</span>
+            <li key={step} className="tool-path__step">
+              <span className="tool-path__number" aria-hidden="true">{index + 1}</span>
               {step}
             </li>
           ))}
         </ol>
 
-        <section className="review-step" aria-labelledby="step-1">
+        <section className="tool-step" aria-labelledby="step-1">
           <div id="step-1"><StepHeading number={1}>The agency’s decision</StepHeading></div>
-          <div className="review-case">
-            <dl className="review-case__facts">
-              <div><dt>Household</dt><dd>{SAMPLE_CASE.householdSize} people in {SAMPLE_CASE.jurisdictionName}</dd></div>
+          <div className="tool-case">
+            <dl className="tool-case__facts">
+              <div><dt>Household</dt><dd>{SAMPLE_CASE.householdSize} people</dd></div>
+              <div><dt>Rules</dt><dd>{SAMPLE_CASE.rulesArea}</dd></div>
               <div><dt>Month reviewed</dt><dd>{SAMPLE_CASE.sampleMonthName}</dd></div>
               <div><dt>Rent</dt><dd>{money(SAMPLE_CASE.rentCents)} a month</dd></div>
               <div><dt>Pay the agency counted</dt><dd>{money(SAMPLE_CASE.agencyPayCents)} a month</dd></div>
             </dl>
-            <p className="review-case__result">
+            <p className="tool-case__result">
               The agency paid <strong>{money(review.agencyBenefitCents)}</strong> in SNAP for the month.
             </p>
           </div>
           <p className="measure-5">Each month, federal rules have the agency pick a random sample of cases like this one for a full review.</p>
         </section>
 
-        <section className="review-step" aria-labelledby="step-2">
+        <section className="tool-step" aria-labelledby="step-2">
           <div id="step-2"><StepHeading number={2}>The reviewer’s check</StepHeading></div>
           <p className="measure-5">
             The reviewer gets the household’s pay stubs for {SAMPLE_CASE.sampleMonthName} and works the benefit out
             again. Choose what the stubs show.
           </p>
-          <div className="review-choices" role="group" aria-label="Pay the stubs show">
+          <div className="tool-choices" role="group" aria-label="Pay the stubs show">
             {REVIEWER_PAY_CHOICES.map((choice) => (
               <button
                 key={choice.cents}
@@ -154,11 +153,11 @@ export default function SnapPaymentAccuracyReview() {
                 onClick={() => { setPayCents(choice.cents); }}
               >
                 {choice.label}
-                <span className="review-choices__note">{choice.note}</span>
+                <span className="tool-choices__note">{choice.note}</span>
               </button>
             ))}
           </div>
-          <div className="review-slider">
+          <div className="tool-slider">
             <label className="usa-label" htmlFor={payId}>Or set the monthly pay on the stubs</label>
             <input
               id={payId}
@@ -171,17 +170,17 @@ export default function SnapPaymentAccuracyReview() {
               aria-valuetext={money(payCents)}
               onChange={(event) => { setPayCents(Number(event.target.value)); }}
             />
-            <p className="review-slider__value" aria-hidden="true">{money(payCents)} a month</p>
+            <p className="tool-slider__value" aria-hidden="true">{money(payCents)} a month</p>
           </div>
 
-          <figure className="review-figure" aria-labelledby="benefit-caption">
-            <figcaption id="benefit-caption" className="review-figure__caption">SNAP benefit for {SAMPLE_CASE.sampleMonthName}</figcaption>
+          <figure className="tool-figure" aria-labelledby="benefit-caption">
+            <figcaption id="benefit-caption" className="tool-figure__caption">SNAP benefit for {SAMPLE_CASE.sampleMonthName}</figcaption>
             <BenefitBar label="The agency paid" cents={review.agencyBenefitCents} top={review.maximumBenefitCents} tone="agency" />
             <BenefitBar label="The right amount" cents={review.correctBenefitCents} top={review.maximumBenefitCents} tone="correct" />
-            <p className="review-figure__note">Bars run up to the {money(review.maximumBenefitCents)} maximum for 3 people.</p>
+            <p className="tool-figure__note">Bars run up to the {money(review.maximumBenefitCents)} maximum for 3 people.</p>
           </figure>
 
-          <details className="review-worksheet">
+          <details className="tool-worksheet">
             <summary>See how each amount was worked out</summary>
             <table className="usa-table usa-table--borderless usa-table--stacked">
               <caption className="usa-sr-only">FNS-380 worksheet lines for the agency and the reviewer</caption>
@@ -208,23 +207,23 @@ export default function SnapPaymentAccuracyReview() {
           </details>
         </section>
 
-        <section className="review-step" aria-labelledby="step-3">
+        <section className="tool-step" aria-labelledby="step-3">
           <div id="step-3"><StepHeading number={3}>Does the error count?</StepHeading></div>
           <p className="measure-5">
             Errors of {money(tolerance)} or less are recorded but left out of the agency’s payment error rate. Larger
             errors, and any payment to a household that was not eligible, count.
           </p>
-          <figure className="review-figure" aria-labelledby="error-caption">
-            <figcaption id="error-caption" className="review-figure__caption">Size of the error</figcaption>
-            <div className="review-scale" aria-hidden="true">
-              <div className="review-scale__safe" style={{ width: percentOf(tolerance, errorScaleTop) }}>
+          <figure className="tool-figure" aria-labelledby="error-caption">
+            <figcaption id="error-caption" className="tool-figure__caption">Size of the error</figcaption>
+            <div className="tool-scale" aria-hidden="true">
+              <div className="tool-scale__safe" style={{ width: percentOf(tolerance, errorScaleTop) }}>
                 <span>Does not count</span>
               </div>
-              <div className="review-scale__line" style={{ left: percentOf(tolerance, errorScaleTop) }}>
+              <div className="tool-scale__line" style={{ left: percentOf(tolerance, errorScaleTop) }}>
                 <span>{money(tolerance)}</span>
               </div>
               <div
-                className={`review-scale__marker ${review.counts ? 'review-scale__marker--counts' : ''}`}
+                className={`tool-scale__marker ${review.counts ? 'tool-scale__marker--counts' : ''}`}
                 style={{ left: percentOf(review.errorCents, errorScaleTop) }}
               >
                 <span>{money(review.errorCents)}</span>
@@ -237,14 +236,14 @@ export default function SnapPaymentAccuracyReview() {
           <p className="text-base-dark">Sources: {plainCitation(review.toleranceCitation)}; {plainCitation(review.countsCitation)}.</p>
         </section>
 
-        <section className="review-step" aria-labelledby="step-4">
-          <div id="step-4"><StepHeading number={4}>What it costs the agency</StepHeading></div>
+        <section className="tool-step" aria-labelledby="step-4">
+          <div id="step-4"><StepHeading number={4}>Why the error rate matters</StepHeading></div>
           <p className="measure-5">
-            Counted errors across the year’s sample make the payment error rate. From October 1, {startYear}, a
-            jurisdiction with a rate of 6% or more pays part of its SNAP benefit costs, which federal funds cover in
-            full today.
+            Counted errors across the year’s sample make the agency’s payment error rate. FNS publishes the rate each
+            June. From October 1, {startYear}, a rate of 6% or more also means the jurisdiction pays part of its SNAP
+            benefit costs. Move the rate to see the share.
           </p>
-          <div className="review-bill__controls">
+          <div className="tool-bill__controls">
             <div>
               <label className="usa-label" htmlFor={rateId}>Payment error rate: {ratePercent.toFixed(1)}%</label>
               <input
@@ -259,55 +258,42 @@ export default function SnapPaymentAccuracyReview() {
                 onChange={(event) => { setRatePercent(Number(event.target.value)); }}
               />
             </div>
-            <div>
-              <label className="usa-label" htmlFor={benefitsId}>SNAP benefits paid in a year</label>
-              <select
-                id={benefitsId}
-                className="usa-select"
-                value={yearlyCents}
-                onChange={(event) => { setYearlyCents(Number(event.target.value)); }}
-              >
-                {YEARLY_BENEFITS.map((cents) => <option key={cents} value={cents}>{bigMoney(cents)}</option>)}
-              </select>
-            </div>
           </div>
-          <figure className="review-figure" aria-labelledby="tier-caption">
-            <figcaption id="tier-caption" className="review-figure__caption">Share of benefit costs the agency pays, by error rate</figcaption>
-            <div className="review-tiers" aria-hidden="true">
+          <figure className="tool-figure" aria-labelledby="tier-caption">
+            <figcaption id="tier-caption" className="tool-figure__caption">Share of benefit costs the agency pays, by error rate</figcaption>
+            <div className="tool-tiers" aria-hidden="true">
               {bill.tiers.map((tier, index) => {
                 const next = bill.tiers[index + 1]?.minPer ?? RATE_SCALE_TOP;
                 const active = tier.sharePct === bill.sharePct;
                 return (
                   <div
                     key={tier.minPer}
-                    className={`review-tiers__band review-tiers__band--${TIER_TONES[index]} ${active ? 'review-tiers__band--active' : ''}`}
+                    className={`tool-tiers__band tool-tiers__band--${TIER_TONES[index]} ${active ? 'tool-tiers__band--active' : ''}`}
                     style={{ width: percentOf(next - tier.minPer, RATE_SCALE_TOP) }}
                   >
                     <strong>{tier.sharePct}%</strong>
                   </div>
                 );
               })}
-              <div className="review-tiers__marker" style={{ left: percentOf(ratePercent, RATE_SCALE_TOP) }} />
+              <div className="tool-tiers__marker" style={{ left: percentOf(ratePercent, RATE_SCALE_TOP) }} />
             </div>
-            <div className="review-tiers__axis" aria-hidden="true">
+            <div className="tool-tiers__axis" aria-hidden="true">
               {bill.tiers.map((tier) => (
                 <span key={tier.minPer} style={{ left: percentOf(tier.minPer, RATE_SCALE_TOP) }}>{tier.minPer}%</span>
               ))}
               <span style={{ left: '100%' }}>{RATE_SCALE_TOP}%</span>
             </div>
-            <p className="review-figure__note">Error rate along the bottom; the agency’s share in each band.</p>
+            <p className="tool-figure__note">Error rate along the bottom; the agency’s share in each band.</p>
           </figure>
-          <div className="review-bill__answer" aria-live="polite">
-            <p className="review-bill__amount">{bigMoney(bill.stateCost)} a year</p>
-            <p className="margin-top-0">
-              At a {ratePercent.toFixed(1)}% error rate, the agency pays {bill.sharePct}% of {bigMoney(bill.benefitCosts)} in
-              benefits.
-            </p>
-          </div>
+          <p className="tool-bill__share" aria-live="polite">
+            {bill.sharePct === 0
+              ? `At a ${ratePercent.toFixed(1)}% error rate, federal funds keep paying all of the agency’s SNAP benefit costs.`
+              : `At a ${ratePercent.toFixed(1)}% error rate, the agency pays ${bill.sharePct}% of its SNAP benefit costs: ${bigMoney(bill.stateCost)} a year for every ${bigMoney(bill.benefitCosts)} in benefits.`}
+          </p>
           <p className="text-base-dark">Source: {plainCitation(bill.citation)}. The share starts with fiscal year {startYear + 1}.</p>
         </section>
 
-        <section className="review-step" aria-labelledby="review-next">
+        <section className="tool-step" aria-labelledby="review-next">
           <h2 id="review-next" className="font-heading-lg">What else the platform does</h2>
           <p className="measure-5">
             The full platform runs the whole review: the monthly sample, the reviewer’s findings with their federal

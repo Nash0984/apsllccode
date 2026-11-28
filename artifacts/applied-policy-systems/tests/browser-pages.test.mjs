@@ -51,7 +51,7 @@ test('APS public pages render with unique page metadata on phone and desktop', a
       page.on('pageerror', (error) => errors.push(error.message));
       const descriptions = new Set();
       try {
-        for (const route of ['/', '/services', '/about', '/tools', '/tools/snap-payment-accuracy-review', '/tools/work-hours-and-income-check', '/contact', '/privacy', '/terms', '/not-a-page']) {
+        for (const route of ['/', '/services', '/about', '/tools', '/tools/snap-payment-accuracy-review', '/tools/tax-credits-and-benefits-screening', '/contact', '/privacy', '/terms', '/not-a-page']) {
           await page.goto(`${base}${route}`);
           await page.getByRole('heading', { level: 1 }).waitFor();
           assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
@@ -84,37 +84,31 @@ test('APS public pages render with unique page metadata on phone and desktop', a
       await review.getByText('$7 overpaid. That is $59 or less, so it is recorded but does not count.').waitFor();
       await review.getByRole('button', { name: /\$3,000/ }).click();
       await review.getByText(/over the income limit, so all \$587 was paid in error/).waitFor();
-      await review.getByText('$100 million a year').waitFor();
-      await review.getByLabel('SNAP benefits paid in a year').selectOption({ label: '$1.5 billion' });
-      await review.getByText('$150 million a year').waitFor();
+      await review.getByText('At a 9.0% error rate, the agency pays 10% of its SNAP benefit costs: $100 million a year for every $1 billion in benefits.').waitFor();
       assert.ok(await review.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the review overflows at 390px');
       assert.deepEqual(reviewErrors, [], 'No runtime errors in the review');
     } finally {
       await review.close();
     }
-    // Walk the work hours and income check on a phone, keyboard first, with the real rules engine.
+    // Walk the tax credits and benefits screening on a phone.
     const tool = await browser.newPage({ viewport: { width: 390, height: 900 } });
     const toolErrors = [];
     tool.on('pageerror', (error) => toolErrors.push(error.message));
     try {
-      await tool.goto(`${base}/tools/work-hours-and-income-check`);
-      await tool.getByRole('button', { name: /Use this case: Parent of two children/ }).click();
-      await tool.getByRole('button', { name: 'Use my pay stubs' }).click();
-      await tool.getByText('Unknown', { exact: true }).first().waitFor();
-      await tool.getByRole('button', { name: 'Switch to the caseworker' }).click();
-      assert.equal(await tool.getByLabel('Monthly income to use, in whole dollars').inputValue(), '2000');
-      await tool.getByRole('button', { name: 'Confirm and run the rules' }).click();
-      await tool.getByRole('heading', { name: 'SNAP time limit' }).waitFor();
-      assert.equal(await tool.getByText('Excluded', { exact: true }).count(), 1, 'the parent is excluded from the Medicaid rule');
-      await tool.getByRole('button', { name: 'See the SNAP benefit' }).click();
-      await tool.getByText('Monthly SNAP benefit: $635').waitFor();
-      await tool.getByRole('button', { name: 'See the case record' }).click();
-      await tool.getByRole('button', { name: 'Check this record' }).click();
-      await tool.getByText('Record intact').waitFor();
-      await tool.getByRole('button', { name: 'Change a past row' }).click();
-      await tool.getByText('Record changed').waitFor();
-      assert.ok(await tool.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the tool overflows at 390px');
-      assert.deepEqual(toolErrors, [], 'No runtime errors in the tool');
+      await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
+      await tool.getByText('$10,271', { exact: true }).first().waitFor();
+      await tool.getByText('Earned Income Tax Credit: $7,316').waitFor();
+      await tool.getByRole('button', { name: 'Yes, check for SNAP' }).click();
+      await tool.getByText('$539', { exact: true }).waitFor();
+      await tool.getByRole('button', { name: /\$30,000/ }).click();
+      await tool.getByText('Earned Income Tax Credit: $6,024').waitFor();
+      await tool.getByText('$305', { exact: true }).waitFor();
+      await tool.getByRole('button', { name: /\$45,000/ }).click();
+      await tool.getByText(/over the \$2,960 gross income limit for 3 people/).waitFor();
+      await tool.getByRole('button', { name: 'No, thanks' }).click();
+      await tool.getByText('No screen is run. The return is filed the same way, on the same day.').waitFor();
+      assert.ok(await tool.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the screening overflows at 390px');
+      assert.deepEqual(toolErrors, [], 'No runtime errors in the screening');
     } finally {
       await tool.close();
     }

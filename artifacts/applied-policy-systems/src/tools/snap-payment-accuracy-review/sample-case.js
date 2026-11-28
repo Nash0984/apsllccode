@@ -1,10 +1,12 @@
 // The fictional case the SNAP payment accuracy review walks through. Money is whole cents, as
 // qc_platform's calc.ts takes it. The agency's figures are what it budgeted; the reviewer's choices are
-// what the pay stubs could show. Everything else about the household stays the same in both.
+// what the pay stubs could show. Everything else about the household stays the same in both. The case
+// names no State: it uses the federal figures every agency in the 48 States and DC applies (scope 'US'),
+// with no broad-based categorical eligibility, so the federal gross income limit applies.
 export const SAMPLE_CASE = {
-  id: 'md-household-of-3-november-2026',
-  jurisdiction: 'MD',
-  jurisdictionName: 'Maryland',
+  id: 'household-of-3-november-2026',
+  jurisdiction: 'US',
+  rulesArea: 'Federal figures for the 48 States and DC',
   sampleMonth: '2026-11',
   sampleMonthName: 'November 2026',
   rulesInForceOn: '2026-11-01',
