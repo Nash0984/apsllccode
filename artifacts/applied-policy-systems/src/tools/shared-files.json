@@ -1,11 +1,20 @@
 {
-  "source": {
-    "repository": "Nash0984/jawn_the_younger",
-    "commit": "3f436656db76ac87b1912d9710f29a8b9d536f92",
-    "testsPassed": 106
+  "sources": {
+    "rules-engine/jawn-the-younger": {
+      "repository": "Nash0984/jawn_the_younger",
+      "commit": "3f436656db76ac87b1912d9710f29a8b9d536f92",
+      "testsPassed": 106
+    },
+    "rules-engine/qc-platform": {
+      "repository": "Nash0984/qc_platform",
+      "commit": "c78550543b2becd9c9deddbe436b5a1818afbfaf",
+      "testsPassed": 163,
+      "testsRun": "test/calc*.test.ts, variance, costshare, eligibility and jurisdictions tests in qc_platform at this commit"
+    }
   },
   "files": {
-    "README.md": "9c7f205d2756469be9aa256f496e53d6d80602105154a04ec7e1820501a555ec",
+    "README.md": "68e85a1992b9e7761f1ff544f86d2a07a35331a19ade67bf02aa9bdceb41b738",
+    "rules-engine/browser-crypto.js": "73fcae82c26faf3074ec0b27ec61cbe0a34dce928ab986146f26a4fdf3e779ea",
     "rules-engine/browser-file-system.js": "e103a57cd112184eee2aca87b165756c6b90681a26a094c249baefddb1562557",
     "rules-engine/browser-path.js": "95ac87d09dbd67264696967dee30c474947b7381fd9686e261a0d8ddc5e77e92",
     "rules-engine/jawn-the-younger/rules/abawd/abawd-pl118-5.json": "8471cf69d26e4203c0c8221acd4d581f63a78f81cc9e44d284be2cf287e79815",
@@ -35,7 +44,30 @@
     "rules-engine/jawn-the-younger/tests/incomeEvidence.test.js": "48a3990ef1bf8740fb050b176b5cf3b947b59e4359b395532d6972ef2bf733e2",
     "rules-engine/jawn-the-younger/tests/mcp.test.js": "2fe39d0e6120d9bd7132adace65edbccc78efef3944c589d7495a77badc25847",
     "rules-engine/jawn-the-younger/tests/medicaidCommunityEngagement.test.js": "3a8a23c78649e9fd8c68268357e1ab1bdcc29c1216bb8b1b9999d788c52708c8",
+    "rules-engine/qc-platform-rules.d.ts": "2ddeee3db00a01e6887e73dc6aedfa54f69254915cc3ed14fbcb60369f4888bc",
+    "rules-engine/qc-platform-rules.js": "676897861e399ae5c9b8f668e53377a2e003df4fd3828d4b18c027a3f928ed09",
+    "rules-engine/qc-platform/reference_data/jurisdictions.json": "94d3c126671d8e8abe448c9ba4e189711aebcc32a7f3abf48f66ad2c3ab0c708",
+    "rules-engine/qc-platform/server/domain/calc.ts": "3dffbd1958889a2432d31c2191397ab495ceda88e68565816513087aab6b659e",
+    "rules-engine/qc-platform/server/domain/costshare.ts": "cc00d4af1e1db17aab6f78ea51629990179b0ce7d0190a6c43de3d1a3fbd3ddc",
+    "rules-engine/qc-platform/server/domain/eligibility.ts": "8d9bf40841291b9e35d9a5838bd407f001beb18f335e9694f0251aeddc4f7cc4",
+    "rules-engine/qc-platform/server/domain/errors.ts": "ade33eb26b4bf951f83250aa63f9df47e998cea14ab6f2b099384009b06f7077",
+    "rules-engine/qc-platform/server/rules/evaluate.ts": "303f3cf996b9105efcfdc01d9172fd36f6880a70dc8c94e0298d725c9e0ab2e1",
+    "rules-engine/qc-platform/server/rules/expr.ts": "8272eca877dceec8c0dd7543ca2249942a98f4be620319251b9c548309111009",
+    "rules-engine/qc-platform/server/rules/governing.ts": "1e59481ffd2cd1bcbd47fc5f97ab84c23e51fac263a57a69fd830b2216885448",
+    "rules-engine/qc-platform/server/rules/integrity.ts": "14c7dabd83b4dfef52217906efd67ddc7f5d24ac66d87798f4e97a352802a112",
+    "rules-engine/qc-platform/server/rules/jurisdictions.ts": "685c40c1ebfc3b1b708e0ba6fdd517d8c4ded62ecb5c6f0353698052a875b354",
+    "rules-engine/qc-platform/server/rules/ruleset.ts": "dd82190044954a9770e3b44330975365f413a474c2b493a87de14dff918bf0d2",
+    "rules-engine/qc-platform/server/rules/smt.ts": "1964c0ee5b1cb09c938fefc814c7ca6015bd0be8beee8d4a39984bd543bc2e5b",
+    "rules-engine/qc-platform/server/rules/solve.ts": "376389b557b3497754e173b041731abe144fad1484d24ea9861f7d97d9cd0105",
+    "rules-engine/qc-platform/server/rules/types.ts": "30abaccf2eaaf602c6d01bdcba4e03823366eb1d929c157dc3cd65a573abc8f8",
+    "rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "72caea7bdc7807fc640802e9132cb57649237fe49b47eeafd02f2edfd962661f",
+    "rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
     "rules-engine/rule-context.js": "86e94a48c949538ce743da13a7f38bd13aefc25233ee467178f5d8103b47be49",
+    "rules-engine/z3-solver-stand-in.js": "a5b2a84f18586598d02a0e25ce16f4d799f774452b19515da1cfb9fc764c4a84",
+    "snap-payment-accuracy-review/expected-results.json": "1dc5462b5f358ca85332d600d331c3ad9beb077012944c4174eafec4b3faffad",
+    "snap-payment-accuracy-review/run-review.d.ts": "051a8119d7caf02bf3dfbb14af3db2c62a86b39a44cbae6c9203cb95bf0641b1",
+    "snap-payment-accuracy-review/run-review.js": "73c32aa84b5f37030fe78515c2eea13f2a51121896eb8aed8192623e63e7e5e4",
+    "snap-payment-accuracy-review/sample-case.js": "1fd984201c1d94c82fd31b069746909eebdc74a21ebd9fecd7e61561120e3f3a",
     "work-hours-and-income-check/case-record.js": "00014afb72dbf7a760475c28c74045ef28125f5a8e19f94c3dd8bfe453e2292a",
     "work-hours-and-income-check/expected-results.json": "5d688b6733b1febaa3e9475ec03ea8bc7666664ae6639285d7435525cba33e0f",
     "work-hours-and-income-check/result-text.js": "ca78a966b2a7bd90c7b59fb81f89a1bda68c35bd9d56f257d8328429685fda04",

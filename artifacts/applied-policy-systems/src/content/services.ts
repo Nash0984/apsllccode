@@ -2,7 +2,7 @@
  * The firm's services. Home shows each title and summary as a card; the services page shows
  * the example, audience, work and deliverables, so the two pages don't repeat each other.
  * Claims about past work must match the confirmed facts in the Career Fact Base.
- * The software service names a tool the site links to, and claims no more than that tool does (owner, Nov 27, 2026).
+ * No service says the firm builds software until the site links to a working tool (owner, Nov 27, 2026).
  */
 export type ServiceIcon = 'expert' | 'requirements' | 'code';
 
@@ -59,23 +59,5 @@ export const SERVICES: Service[] = [
       'A list of what changes when the rule changes',
     ],
     forWhom: 'Agency IT and procurement staff, and the vendors they hire.',
-  },
-  {
-    id: 'prototypes',
-    icon: 'code',
-    title: 'Build working software tied to the rule',
-    summary:
-      'Our work hours and income check runs the SNAP time limit, the Medicaid work rule and the SNAP benefit on sample cases. Each result shows the rule and citation behind it. A caseworker confirms the income before the rules run.',
-    example:
-      'The Medicaid work rule starts in Maryland on January 1, 2027. The check shows each month as met, not met or unknown, with the start date and the hold-harmless period.',
-    details: [
-      'Run your test cases through software built on the rules agencies use.',
-      'Mark where staff must confirm evidence, so no one loses benefits on an unconfirmed amount.',
-    ],
-    deliverables: [
-      'Working software run on your test cases',
-      'A written list of its limits',
-    ],
-    forWhom: 'Agencies and the vendors who build their systems, who want to see a tool on their own cases first.',
   },
 ];

@@ -51,7 +51,7 @@ test('APS public pages render with unique page metadata on phone and desktop', a
       page.on('pageerror', (error) => errors.push(error.message));
       const descriptions = new Set();
       try {
-        for (const route of ['/', '/services', '/about', '/tools', '/tools/work-hours-and-income-check', '/demos', '/contact', '/privacy', '/terms', '/not-a-page']) {
+        for (const route of ['/', '/services', '/about', '/tools', '/tools/snap-payment-accuracy-review', '/tools/work-hours-and-income-check', '/contact', '/privacy', '/terms', '/not-a-page']) {
           await page.goto(`${base}${route}`);
           await page.getByRole('heading', { level: 1 }).waitFor();
           assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
@@ -71,6 +71,26 @@ test('APS public pages render with unique page metadata on phone and desktop', a
       } finally {
         await page.close();
       }
+    }
+    // Walk the SNAP payment accuracy review on a phone with qc_platform's review code.
+    const review = await browser.newPage({ viewport: { width: 390, height: 900 } });
+    const reviewErrors = [];
+    review.on('pageerror', (error) => reviewErrors.push(error.message));
+    try {
+      await review.goto(`${base}/tools/snap-payment-accuracy-review`);
+      await review.getByText('$587', { exact: true }).first().waitFor();
+      await review.getByText('$180 overpaid. That is more than $59, so it counts as a payment error.').waitFor();
+      await review.getByRole('button', { name: /\$1,820/ }).click();
+      await review.getByText('$7 overpaid. That is $59 or less, so it is recorded but does not count.').waitFor();
+      await review.getByRole('button', { name: /\$3,000/ }).click();
+      await review.getByText(/over the income limit, so all \$587 was paid in error/).waitFor();
+      await review.getByText('$100 million a year').waitFor();
+      await review.getByLabel('SNAP benefits paid in a year').selectOption({ label: '$1,500 million' });
+      await review.getByText('$150 million a year').waitFor();
+      assert.ok(await review.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the review overflows at 390px');
+      assert.deepEqual(reviewErrors, [], 'No runtime errors in the review');
+    } finally {
+      await review.close();
     }
     // Walk the work hours and income check on a phone, keyboard first, with the real rules engine.
     const tool = await browser.newPage({ viewport: { width: 390, height: 900 } });

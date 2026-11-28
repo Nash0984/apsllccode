@@ -19,12 +19,6 @@ export default function Terms() {
           decisions and must not be used to decide anyone’s eligibility for a program.
         </p>
 
-        <h2>Earlier experiments</h2>
-        <p>
-          The demos are prototypes provided as they are. Their results may be wrong and must not be used to decide
-          anyone’s eligibility for a program.
-        </p>
-
         <h2>Engagements</h2>
         <p>The terms of any paid work are set in a signed agreement between Applied Policy Systems LLC and the client.</p>
       </div>

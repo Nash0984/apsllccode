@@ -62,14 +62,6 @@ test('the page template carries valid Organization structured data with only the
   assert.doesNotMatch(match[1], /@gmail\.com|graham@appliedpolicysystems\.com/);
 });
 
-test('demos list private code without links and never call the data synthetic', () => {
-  const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
-  const demos = ['IncomeVerificationDemo', 'SnapQcDemo', 'NeurosymbolicGuide', 'shared']
-    .map((name) => read(`../src/components/demos/${name}.tsx`)).join('\n');
-  assert.doesNotMatch(demos, /synthetic/i);
-  assert.doesNotMatch(read('../src/components/demos/NeurosymbolicGuide.tsx'), /github\.com/);
-  assert.match(read('../src/components/demos/shared.tsx'), /export const CODE_IS_PUBLIC = false;/);
-});
 
 test('the 385-pixel founder photo is never shown wider than it can stay sharp', () => {
   assert.match(css, /\.founder-photo\s*\{\s*max-width:\s*12rem;\s*\}/);

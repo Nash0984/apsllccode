@@ -1,4 +1,4 @@
-// The tools run jawn_the_younger's rules engine, copied unchanged into src/tools/rules-engine/jawn-the-younger.
+// The tools run jawn_the_younger's rules engine and qc_platform's review code, copied unchanged into src/tools/rules-engine.
 // appliedpolicysystems.com and grahamoneill.com carry byte-identical copies of everything under src/tools, so a
 // sample case gives the same answer on both sites. These tests fail when a copy drifts from the manifest.
 // The engine's own tests run from the package test command (src/tools/rules-engine/jawn-the-younger/tests).
@@ -25,7 +25,10 @@ test('every file under src/tools matches the shared manifest both sites carry', 
   }
 });
 
-test('the copied engine names its source repository and commit', () => {
-  assert.equal(MANIFEST.source.repository, 'Nash0984/jawn_the_younger');
-  assert.match(MANIFEST.source.commit, /^[0-9a-f]{40}$/);
+test('each copied engine names its source repository and commit', () => {
+  assert.deepEqual(
+    Object.fromEntries(Object.entries(MANIFEST.sources).map(([folder, source]) => [folder, source.repository])),
+    { 'rules-engine/jawn-the-younger': 'Nash0984/jawn_the_younger', 'rules-engine/qc-platform': 'Nash0984/qc_platform' },
+  );
+  for (const source of Object.values(MANIFEST.sources)) assert.match(source.commit, /^[0-9a-f]{40}$/);
 });
