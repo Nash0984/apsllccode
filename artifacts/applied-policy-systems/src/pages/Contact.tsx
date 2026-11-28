@@ -9,7 +9,6 @@ import { DeliveryNotConfirmedError, postContactForm } from '../components/contac
 const TOPICS = [
   'Fit a rule to how the office works',
   'Requirements a vendor can build',
-  'Working software tied to a rule',
   'Something else',
 ];
 

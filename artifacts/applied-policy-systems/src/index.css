@@ -231,45 +231,17 @@
   border-radius: 50%;
 }
 
-.site-proof {
-  background: var(--aps-mist);
-}
 
-.site-proof__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1.5rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
-}
 
-.site-proof__item {
-  max-width: none;
-  padding: 1.5rem;
-  background: #fff;
-  border-radius: 0.5rem;
-  border-left: 4px solid var(--aps-gold);
-}
 
-.site-proof__figure {
-  margin: 0;
-  font-family: "Merriweather Web", Georgia, serif;
-  font-size: 2.5rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--aps-ink);
-}
 
-.site-proof__label {
-  margin: 0.25rem 0 0.75rem;
-  font-weight: 700;
-}
 
-.site-proof__context {
-  margin: 0 0 0.75rem;
-  color: #3d4551;
-}
+
+
+
+
+
+
 
 .site-cta {
   background: var(--aps-ink);

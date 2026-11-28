@@ -1,20 +1,19 @@
 import { Link } from "react-router-dom";
 import { GridContainer } from "@trussworks/react-uswds";
 import { claimText } from "@workspace/website-claims";
+import { SERVICES } from "../content/services";
 
-/** Where each service comes from. The full career, with titles and dates, is on grahamoneill.com. */
+/** Where each service comes from, in SERVICES order. The full career, with titles and dates, is on grahamoneill.com. */
 const ORIGINS = [
   {
-    service: "Fit the rule to how the office works",
-    origin: `As ${claimText("career.maryland-title", "short")} at the ${claimText("career.maryland-company")} (${claimText("career.maryland-range", "years")}), Graham grew the VITA sites ${claimText("career.vita-sites-growth")} and designed the benefit navigator model, writing the application for up to ${claimText("results.navigator-cash-match")} in Maryland cash match.`,
+    id: SERVICES[0].id,
+    service: SERVICES[0].title,
+    origin: `As ${claimText("career.maryland-title", "short")} at the ${claimText("career.maryland-company")} (${claimText("career.maryland-range", "years")}), Graham grew the VITA sites ${claimText("career.vita-sites-growth")} and designed the benefit navigator model, writing the application for up to ${claimText("results.navigator-cash-match")} in Maryland cash match. Before that, he worked the benefits phones at ${claimText("career.bdt-company")}, directed the ${claimText("career.practitioner-network-ownership", "network")} of ${claimText("career.practitioner-network")} free tax practitioners and ran free tax sites at ${claimText("career.cwf-company")}.`,
   },
   {
-    service: "Write requirements a vendor can build and you can check",
+    id: SERVICES[1].id,
+    service: SERVICES[1].title,
     origin: `As ${claimText("career.philadelphia-revenue-title")} at the ${claimText("career.philadelphia-revenue-company")} (${claimText("career.philadelphia-revenue-range", "years")}), he wrote the request for proposals for the City’s EITC campaign. In Maryland he monitored the SNAP text outreach contract.`,
-  },
-  {
-    service: "Build working software tied to the rule",
-    origin: `Graham worked the benefits phones at ${claimText("career.bdt-company")}, directed the ${claimText("career.practitioner-network-ownership", "network")} of ${claimText("career.practitioner-network")} free tax practitioners and ran free tax sites at ${claimText("career.cwf-company")}. In each job, staff and families needed to see why a number changed.`,
   },
 ];
 
@@ -73,7 +72,9 @@ export default function About() {
                 key={item.service}
                 className="border-top-1px border-base-lighter padding-y-2"
               >
-                <p className="margin-0 text-bold">{item.service}</p>
+                <p className="margin-0 text-bold">
+                  <Link className="usa-link" to={`/services#${item.id}`}>{item.service}</Link>
+                </p>
                 <p className="margin-top-05 margin-bottom-0 text-base-dark measure-5">
                   {item.origin}
                 </p>
@@ -87,16 +88,6 @@ export default function About() {
           </p>
         </section>
 
-        <section className="margin-top-6" aria-labelledby="principles-title">
-          <h2 id="principles-title" className="font-heading-xl">
-            How we work
-          </h2>
-          <p className="measure-5">
-            We make it clear what a team can verify in a sample case and what still needs a program decision.
-            Our software shows how a calculation responds to a corrected fact, but it doesn’t decide whether a
-            person qualifies. People do.
-          </p>
-        </section>
 
         <p className="margin-top-4">
           <Link className="usa-button" to="/contact">

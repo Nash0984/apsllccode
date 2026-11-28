@@ -15,7 +15,7 @@ export const APS_METADATA = {
       title: `${SITE} | Tax filing and public-benefit systems`,
       description: 'We help agencies put new benefit and tax rules into practice, with every figure tied to the rule behind it.',
     },
-    '/services': page('Services', 'We map where a case stalls, write requirements your vendor can build and you can check, and build working software tied to the rule.'),
+    '/services': page('Services', 'We map where a case stalls and write requirements your vendor can build and you can check.'),
     '/about': page('About', 'We draw on experience in public benefits and free tax help. Meet our founder, Graham O’Neill, and see the work behind each service.'),
     '/demos': page('Demos: sample workflows and AI experiments', 'Try our fictional SNAP income and quality-control workflows, or explore separate AI drafts that don’t make program decisions.'),
     '/contact': page('Contact', 'Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces.'),
