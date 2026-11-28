@@ -85,7 +85,7 @@ test('APS public pages render with unique page metadata on phone and desktop', a
       await review.getByRole('button', { name: /\$3,000/ }).click();
       await review.getByText(/over the income limit, so all \$587 was paid in error/).waitFor();
       await review.getByText('$100 million a year').waitFor();
-      await review.getByLabel('SNAP benefits paid in a year').selectOption({ label: '$1,500 million' });
+      await review.getByLabel('SNAP benefits paid in a year').selectOption({ label: '$1.5 billion' });
       await review.getByText('$150 million a year').waitFor();
       assert.ok(await review.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the review overflows at 390px');
       assert.deepEqual(reviewErrors, [], 'No runtime errors in the review');

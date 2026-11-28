@@ -16,10 +16,15 @@ const money = (cents: number) =>
     currency: 'USD',
     maximumFractionDigits: cents % CENTS_PER_DOLLAR === 0 ? 0 : CENT_DIGITS,
   });
-const millions = (cents: number) => {
-  const value = cents / CENTS_PER_DOLLAR / ONE_MILLION;
-  return `$${value.toLocaleString('en-US', { maximumFractionDigits: 1 })} million`;
+const ONE_THOUSAND = 1_000;
+/** Large dollar amounts in words: "$100 million", "$1.5 billion". */
+const bigMoney = (cents: number) => {
+  const inMillions = cents / CENTS_PER_DOLLAR / ONE_MILLION;
+  const [value, unit] = inMillions >= ONE_THOUSAND ? [inMillions / ONE_THOUSAND, 'billion'] : [inMillions, 'million'];
+  return `$${value.toLocaleString('en-US', { maximumFractionDigits: 1 })} ${unit}`;
 };
+/** A rule's citation without the notes in brackets that follow it (where the copy is stored, the web address). */
+const plainCitation = (citation: string | null) => (citation ?? '').replace(/\s*\([^)]*\)/g, '').trim();
 const percentOf = (part: number, whole: number) => `${Math.max(0, Math.min(FULL_WIDTH, (part / whole) * FULL_WIDTH))}%`;
 
 const STEPS = ['The agency’s decision', 'The reviewer’s check', 'Does the error count?', 'What it costs the agency'];
@@ -139,7 +144,7 @@ export default function SnapPaymentAccuracyReview() {
             The reviewer gets the household’s pay stubs for {SAMPLE_CASE.sampleMonthName} and works the benefit out
             again. Choose what the stubs show.
           </p>
-          <div className="usa-button-group review-choices" role="group" aria-label="Pay the stubs show">
+          <div className="review-choices" role="group" aria-label="Pay the stubs show">
             {REVIEWER_PAY_CHOICES.map((choice) => (
               <button
                 key={choice.cents}
@@ -229,7 +234,7 @@ export default function SnapPaymentAccuracyReview() {
           <div className={`usa-alert usa-alert--${verdict.tone} usa-alert--slim`} aria-live="polite">
             <div className="usa-alert__body"><p className="usa-alert__text">{verdict.text}</p></div>
           </div>
-          <p className="text-base-dark">Source: {review.toleranceCitation}; {review.countsCitation}.</p>
+          <p className="text-base-dark">Sources: {plainCitation(review.toleranceCitation)}; {plainCitation(review.countsCitation)}.</p>
         </section>
 
         <section className="review-step" aria-labelledby="step-4">
@@ -262,7 +267,7 @@ export default function SnapPaymentAccuracyReview() {
                 value={yearlyCents}
                 onChange={(event) => { setYearlyCents(Number(event.target.value)); }}
               >
-                {YEARLY_BENEFITS.map((cents) => <option key={cents} value={cents}>{millions(cents)}</option>)}
+                {YEARLY_BENEFITS.map((cents) => <option key={cents} value={cents}>{bigMoney(cents)}</option>)}
               </select>
             </div>
           </div>
@@ -279,21 +284,27 @@ export default function SnapPaymentAccuracyReview() {
                     style={{ width: percentOf(next - tier.minPer, RATE_SCALE_TOP) }}
                   >
                     <strong>{tier.sharePct}%</strong>
-                    <span>{next === RATE_SCALE_TOP ? `${tier.minPer}% and up` : `${tier.minPer}% to ${next}%`}</span>
                   </div>
                 );
               })}
               <div className="review-tiers__marker" style={{ left: percentOf(ratePercent, RATE_SCALE_TOP) }} />
             </div>
+            <div className="review-tiers__axis" aria-hidden="true">
+              {bill.tiers.map((tier) => (
+                <span key={tier.minPer} style={{ left: percentOf(tier.minPer, RATE_SCALE_TOP) }}>{tier.minPer}%</span>
+              ))}
+              <span style={{ left: '100%' }}>{RATE_SCALE_TOP}%</span>
+            </div>
+            <p className="review-figure__note">Error rate along the bottom; the agency’s share in each band.</p>
           </figure>
           <div className="review-bill__answer" aria-live="polite">
-            <p className="review-bill__amount">{millions(bill.stateCost)} a year</p>
+            <p className="review-bill__amount">{bigMoney(bill.stateCost)} a year</p>
             <p className="margin-top-0">
-              At a {ratePercent.toFixed(1)}% error rate, the agency pays {bill.sharePct}% of {millions(bill.benefitCosts)} in
+              At a {ratePercent.toFixed(1)}% error rate, the agency pays {bill.sharePct}% of {bigMoney(bill.benefitCosts)} in
               benefits.
             </p>
           </div>
-          <p className="text-base-dark">Source: {bill.citation}. The share starts with fiscal year {startYear + 1}.</p>
+          <p className="text-base-dark">Source: {plainCitation(bill.citation)}. The share starts with fiscal year {startYear + 1}.</p>
         </section>
 
         <section className="review-step" aria-labelledby="review-next">
