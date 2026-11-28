@@ -2,6 +2,7 @@
  * The firm's services. Home shows each title and summary as a card; the services page shows
  * the example, audience, work and deliverables, so the two pages don't repeat each other.
  * Claims about past work must match the confirmed facts in the Career Fact Base.
+ * The software service names a tool the site links to, and claims no more than that tool does (owner, Nov 27, 2026).
  */
 export type ServiceIcon = 'expert' | 'requirements' | 'code';
 
@@ -25,7 +26,7 @@ export const SERVICES: Service[] = [
     icon: 'expert',
     title: 'Fit the rule to how the office works',
     summary:
-      'We sit with caseworkers, quality control reviewers and VITA preparers, trace where a case stalls, and show what to change in forms, notices and handoffs.',
+      'We sit with caseworkers, quality control reviewers and VITA preparers and show what to change in forms, notices and handoffs.',
     example:
       'The Medicaid work requirement starts January 1, 2027. We map each exemption to the documents a caseworker can actually get, and to the notice the person receives.',
     details: [
@@ -64,18 +65,17 @@ export const SERVICES: Service[] = [
     icon: 'code',
     title: 'Build working software tied to the rule',
     summary:
-      'We build tools for income checks, quality control review and free tax preparation. Each result shows the rule and citation behind it. People make every decision; AI only drafts.',
+      'Our work hours and income check runs the SNAP time limit, the Medicaid work rule and the SNAP benefit on sample cases. Each result shows the rule and citation behind it. A caseworker confirms the income before the rules run.',
     example:
-      'A free tax site that screens for benefits at tax time, with the client’s consent under IRC 7216.',
+      'The Medicaid work rule starts in Maryland on January 1, 2027. The check shows each month as met, not met or unknown, with the start date and the hold-harmless period.',
     details: [
-      'Run your test cases through software built on the rules agencies use, and show each result with its rule and citation.',
-      'Mark where staff must confirm evidence or review an exception. AI drafts, people decide, and no one loses benefits on an AI result alone.',
+      'Run your test cases through software built on the rules agencies use.',
+      'Mark where staff must confirm evidence, so no one loses benefits on an unconfirmed amount.',
     ],
     deliverables: [
       'Working software run on your test cases',
-      'Each result shown with its rule and citation',
       'A written list of its limits',
     ],
-    forWhom: 'Agencies, service partners and VITA programs that want to see a tool on their own cases first.',
+    forWhom: 'Agencies and the vendors who build their systems, who want to see a tool on their own cases first.',
   },
 ];

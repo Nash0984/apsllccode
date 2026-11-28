@@ -13,7 +13,13 @@ export default function Terms() {
           create a client relationship.
         </p>
 
-        <h2>Demos</h2>
+        <h2>Tools</h2>
+        <p>
+          The tools run sample cases through software built on the rules agencies use. Their results are not benefit
+          decisions and must not be used to decide anyone’s eligibility for a program.
+        </p>
+
+        <h2>Earlier experiments</h2>
         <p>
           The demos are prototypes provided as they are. Their results may be wrong and must not be used to decide
           anyone’s eligibility for a program.

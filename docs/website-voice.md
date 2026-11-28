@@ -18,7 +18,8 @@ These decisions come from Graham's prior feedback and project notes, not from ed
 - Apply the relevant site's profile to all generated website copy, including warnings, demo instructions, technical explanations and metadata.
 - Portfolio and APS copy should use varied, page-specific wording rather than repeat whole sentences.
 - The portfolio homepage headline, “I make complex public programs easier to use—and easier to run,” is approved.
-- APS may describe its work through three flexible themes: fitting the rule to how the office works, writing requirements a vendor can build and the agency can check, and building working software tied to the rule. Do not describe these as a permanent or exhaustive service count.
+- APS may describe its work through flexible themes: fitting the rule to how the office works, writing requirements a vendor can build and the agency can check, and building working software tied to the rule. Do not describe these as a permanent or exhaustive service count.
+- APS says it builds software only where the page names and links a working tool, and claims no more than that tool does. (Owner, November 27, 2026: “Applied policy systems can't say things about building software until we're actually linking to some kind of working software.”) The first such tool is the work hours and income check at /tools/work-hours-and-income-check.
 - Keep claims tied to evidence. Describe the software as working software built on the rules agencies use. Do not call it a prototype, demo or toy, do not claim that an agency runs it today, and do not present a result as an official eligibility decision or a verified outcome. The Demos page and its Privacy and Terms sections keep their current wording until the tools rebuild replaces them. (Owner, November 23, 2026: “real world stand-in systems that real states could buy, not toys or prototypes.”)
 
 ### Cross-site purpose and final stress test
@@ -45,7 +46,7 @@ Use first person in portfolio page descriptions as well as visible narrative whe
 
 Write as the firm: use “we” for the firm's approach and services, and “the firm” or “Graham O'Neill” for company facts and founder biography. Keep founder biography out of the homepage hero and service cards; use the About page for that context. The results band may open with one firm-voice line on the founder's experience that links to About. Explain what the team can examine or produce, for whom, and with what limits.
 
-Describe the software as working software built on the rules agencies use, shown on sample cases or an agency's own test cases. Make clear that a model-generated draft needs review and that people make program decisions. Do not imply guaranteed outcomes, universal expertise, use by an agency today, or official determinations. Publish no accuracy figure until the tools have passed their fixes and benchmark.
+Once a working tool is linked, describe the software as working software built on the rules agencies use, shown on sample cases or an agency's own test cases. Make clear that a model-generated draft needs review and that people make program decisions. Do not imply guaranteed outcomes, universal expertise, use by an agency today, or official determinations. Publish no accuracy figure until the tools have passed their fixes and benchmark.
 
 ## Shared writing principles
 

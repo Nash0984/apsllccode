@@ -231,45 +231,17 @@
   border-radius: 50%;
 }
 
-.site-proof {
-  background: var(--aps-mist);
-}
 
-.site-proof__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1.5rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
-}
 
-.site-proof__item {
-  max-width: none;
-  padding: 1.5rem;
-  background: #fff;
-  border-radius: 0.5rem;
-  border-left: 4px solid var(--aps-gold);
-}
 
-.site-proof__figure {
-  margin: 0;
-  font-family: "Merriweather Web", Georgia, serif;
-  font-size: 2.5rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--aps-ink);
-}
 
-.site-proof__label {
-  margin: 0.25rem 0 0.75rem;
-  font-weight: 700;
-}
 
-.site-proof__context {
-  margin: 0 0 0.75rem;
-  color: #3d4551;
-}
+
+
+
+
+
+
 
 .site-cta {
   background: var(--aps-ink);
@@ -440,3 +412,23 @@
 .ns-guide__rule--limit { border-left-color: var(--aps-gold); }
 .demos-setup { display: grid; gap: 1.5rem; align-items: start; }
 @media (width >= 64em) { .demos-setup { grid-template-columns: 1fr 1fr; } }
+
+/* Tools: work hours and income check. */
+.tool-screen { margin-top: 2rem; }
+.tool-screen h2:focus { outline: 0.25rem solid var(--aps-gold); outline-offset: 0.25rem; }
+.tool-status { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; }
+.tool-status__dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid currentColor; }
+.tool-status--good { color: #00703c; }
+.tool-status--good .tool-status__dot { background: #00703c; }
+.tool-status--bad { color: #b50909; }
+.tool-status--bad .tool-status__dot { background: #b50909; }
+.tool-status--warn { color: #7a4d00; }
+.tool-status--warn .tool-status__dot { background: #ffbe2e; }
+.tool-status--neutral { color: #3d4551; }
+.tool-status--neutral .tool-status__dot { background: #fff; }
+.tool-trace { margin-top: 1.5rem; padding: 1rem; border-radius: 0.5rem; background: var(--aps-ink); color: #fff; }
+.tool-trace summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.tool-trace code { color: var(--aps-gold-light); overflow-wrap: anywhere; }
+.tool-record { padding-left: 1.5rem; }
+.tool-record li { margin-bottom: 0.75rem; overflow-wrap: anywhere; }
+.tool-screen .usa-button { min-height: 44px; }
