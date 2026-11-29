@@ -7,7 +7,9 @@ import Home from './pages/Home';
 
 const Services = lazy(() => import('./pages/Services'));
 const About = lazy(() => import('./pages/About'));
-const Demos = lazy(() => import('./pages/Demos'));
+const Tools = lazy(() => import('./pages/Tools'));
+const SnapPaymentAccuracyReview = lazy(() => import('./pages/SnapPaymentAccuracyReview'));
+const TaxCreditsAndBenefitsScreening = lazy(() => import('./pages/TaxCreditsAndBenefitsScreening'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -19,7 +21,9 @@ const pages = {
   '/': Home,
   '/services': Services,
   '/about': About,
-  '/demos': Demos,
+  '/tools': Tools,
+  '/tools/snap-payment-accuracy-review': SnapPaymentAccuracyReview,
+  '/tools/tax-credits-and-benefits-screening': TaxCreditsAndBenefitsScreening,
   '/contact': Contact,
   '/privacy': Privacy,
   '/terms': Terms,

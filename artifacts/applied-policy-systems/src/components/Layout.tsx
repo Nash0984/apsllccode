@@ -6,7 +6,7 @@ import { BrandMark } from './BrandMark';
 
 export const NAV_ITEMS = [
   { to: '/services', label: 'Services' },
-  { to: '/demos', label: 'Demos' },
+  { to: '/tools', label: 'Tools' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -185,7 +185,7 @@ export function Layout() {
       </Header>
 
       <main id="main-content" ref={mainRef} tabIndex={-1}>
-        {/* Every page except Home loads on demand, so the demos' code is not in the main bundle. */}
+        {/* Every page except Home loads on demand, so the tools' code is not in the main bundle. */}
         <Suspense fallback={<PageLoading />}>
           <Outlet />
         </Suspense>

@@ -7,9 +7,8 @@ import { ContactVerification, type VerificationState } from '../components/Conta
 import { DeliveryNotConfirmedError, postContactForm } from '../components/contactRequest';
 
 const TOPICS = [
-  'Tax and benefit program operations',
-  'Build-ready requirements from policy',
-  'Traceable rules and software prototypes',
+  'Fit a rule to how the office works',
+  'Requirements a vendor can build',
   'Something else',
 ];
 

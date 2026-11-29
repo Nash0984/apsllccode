@@ -1,44 +1,19 @@
 import { Link } from "react-router-dom";
 import { GridContainer } from "@trussworks/react-uswds";
 import { claimText } from "@workspace/website-claims";
+import { SERVICES } from "../content/services";
 
-/** Roles from the Career Fact Base. Titles and dates match the confirmed records. */
-const CAREER = [
+/** Where each service comes from, in SERVICES order. The full career, with titles and dates, is on grahamoneill.com. */
+const ORIGINS = [
   {
-    years: claimText("career.maryland-range", "years"),
-    org: claimText("career.maryland-company"),
-    role: claimText("career.maryland-title", "short"),
-    note: `Led a new office for benefits outreach, renewals and free tax help. He designed the benefit navigator model and wrote the application for ${claimText("results.navigator-cash-match")} in state matching funds, a figure he reported separately from the published cohort results.`,
+    id: SERVICES[0].id,
+    service: SERVICES[0].title,
+    origin: `As ${claimText("career.maryland-title", "short")} at the ${claimText("career.maryland-company")} (${claimText("career.maryland-range", "years")}), Graham grew the VITA sites ${claimText("career.vita-sites-growth")} and designed the benefit navigator model, writing the application for up to ${claimText("results.navigator-cash-match")} in Maryland cash match. Before that, he worked the benefits phones at ${claimText("career.bdt-company")}, directed the ${claimText("career.practitioner-network-ownership", "network")} of ${claimText("career.practitioner-network")} free tax practitioners and ran free tax sites at ${claimText("career.cwf-company")}.`,
   },
   {
-    years: claimText("career.prosperity-range", "years"),
-    org: claimText("career.prosperity-company"),
-    role: claimText("career.prosperity-title"),
-    note: `Ran a national network of ${claimText("career.practitioner-network")} free tax preparers.`,
-  },
-  {
-    years: claimText("career.cwf-range", "years"),
-    org: claimText("career.cwf-company"),
-    role: claimText("career.cwf-title"),
-    note: "Worked with site managers and partners to move free tax filing online when COVID-19 closed tax sites.",
-  },
-  {
-    years: claimText("career.philadelphia-revenue-range", "years"),
-    org: claimText("career.philadelphia-revenue-company"),
-    role: claimText("career.philadelphia-revenue-title"),
-    note: "Ran You Earned It Philly, a campaign for the Earned Income Tax Credit.",
-  },
-  {
-    years: claimText("career.philadelphia-mayor-range", "years"),
-    org: claimText("career.philadelphia-mayor-company"),
-    role: claimText("career.philadelphia-mayor-title"),
-    note: "Measured how many people lost benefits at renewal.",
-  },
-  {
-    years: claimText("career.bdt-range", "years"),
-    org: claimText("career.bdt-company"),
-    role: claimText("career.bdt-title", "short"),
-    note: "Enrolled people in benefits in Pennsylvania, Maryland and New York City.",
+    id: SERVICES[1].id,
+    service: SERVICES[1].title,
+    origin: `As ${claimText("career.philadelphia-revenue-title")} at the ${claimText("career.philadelphia-revenue-company")} (${claimText("career.philadelphia-revenue-range", "years")}), he wrote the request for proposals for the City’s EITC campaign. In Maryland he monitored the SNAP text outreach contract.`,
   },
 ];
 
@@ -49,12 +24,14 @@ export default function About() {
         <GridContainer>
           <p className="site-eyebrow site-eyebrow--dark">About</p>
           <h1 id="about-title" className="font-heading-2xl margin-top-1">
-            The program experience behind the firm
+            Who we are
           </h1>
           <p className="usa-intro measure-5">
-            Applied Policy Systems LLC was founded in Pennsylvania in {claimText("career.aps-founded")}. We bring
-            experience with the way programs run to decisions about how their tools should work: from helping
-            families claim tax credits to handling a benefits renewal.
+            Applied Policy Systems LLC started in Philadelphia in {claimText("career.aps-founded")}.{" "}
+            {claimText("identity.founder-name")} founded it to keep doing the work he had done for{" "}
+            {claimText("career.experience-years")}: helping people get the benefits and tax credits they qualify for,
+            and helping agencies pay benefits accurately. Putting new rules into practice, including those in H.R. 1,
+            is one part of that work.
           </p>
         </GridContainer>
       </section>
@@ -75,9 +52,8 @@ export default function About() {
                 {claimText("identity.founder-name")}, founder
               </h2>
               <p className="measure-5">
-                {claimText("identity.founder-name", "firstName")} has worked in benefits and free tax help for {claimText("career.experience-years")}.
-                He directed the Office of Benefits Access at the Maryland Department of Human Services. He has served on the IRS Electronic
-                Tax Administration Advisory Committee since {claimText("career.etac-start")}.
+                {claimText("identity.founder-name", "firstName")} most recently directed the Office of Benefits Access at the Maryland Department of Human Services. He has served on the IRS Electronic Tax Administration
+                Advisory Committee since {claimText("career.etac-start")}.
               </p>
               <p className="measure-5">
                 He holds a {claimText("career.education", "sentence")}.
@@ -88,36 +64,30 @@ export default function About() {
 
         <section className="margin-top-6" aria-labelledby="career-title">
           <h2 id="career-title" className="font-heading-xl">
-            Graham’s work before APS
+            Where each service comes from
           </h2>
           <ul className="usa-list usa-list--unstyled">
-            {CAREER.map((item) => (
+            {ORIGINS.map((item) => (
               <li
-                key={item.org}
+                key={item.service}
                 className="border-top-1px border-base-lighter padding-y-2"
               >
-                <p className="margin-0 text-bold">{item.org}</p>
-                <p className="margin-0">
-                  {item.role} · {item.years}
+                <p className="margin-0 text-bold">
+                  <Link className="usa-link" to={`/services#${item.id}`}>{item.service}</Link>
                 </p>
                 <p className="margin-top-05 margin-bottom-0 text-base-dark measure-5">
-                  {item.note}
+                  {item.origin}
                 </p>
               </li>
             ))}
           </ul>
-        </section>
-
-        <section className="margin-top-6" aria-labelledby="principles-title">
-          <h2 id="principles-title" className="font-heading-xl">
-            How we work
-          </h2>
-          <p className="measure-5">
-            We make it clear what a team can verify in a sample case and what still needs a program decision.
-            A prototype can show how a calculation responds to a corrected fact; it doesn’t decide whether a
-            person qualifies.
+          <p className="measure-5 margin-top-3">
+            <a className="usa-link" href="https://grahamoneill.com/resume">
+              See Graham’s full career and resume on grahamoneill.com
+            </a>
           </p>
         </section>
+
 
         <p className="margin-top-4">
           <Link className="usa-button" to="/contact">

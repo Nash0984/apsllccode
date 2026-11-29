@@ -29,26 +29,6 @@ const ownerSource: ClaimSource = {
   type: "owner_reported",
   label: "Resume owner-provided information; no primary record is stored here.",
 };
-const mdhsSnapSource: ClaimSource = {
-  type: "public_source",
-  label: "Maryland DHS and mRelief, Impact Report: MD SUN Bucks to SNAP Cross Enrollment Campaign",
-  url: "https://dhs.maryland.gov/documents/Public%20Assistance/SUN%20Bucks/Impact-Report-MD-SUN-Bucks.pdf",
-};
-const mdhsNavigatorSource: ClaimSource = {
-  type: "public_source",
-  label: "Maryland DHS Benefit Navigator Corps, September 11, 2026",
-  url: "https://dhs.maryland.gov/six-new-counties-join-maryland-department-of-human-services-benefit-navigator-corps-under-maryland-service-year-program/",
-};
-const cityEitcSource: ClaimSource = {
-  type: "public_source",
-  label: "City of Philadelphia, 2018 EITC implementation report",
-  url: "https://www.phila.gov/media/20181128100255/2018-EITC-implementation-report.pdf",
-};
-const chopSource: ClaimSource = {
-  type: "public_source",
-  label: "NEJM Catalyst, March 17, 2021",
-  url: "https://doi.org/10.1056/CAT.20.0594",
-};
 const irsEtaacAppointmentSource: ClaimSource = {
   type: "public_source",
   label: "IRS ETAAC appointment announcement, IR-2024-238",
@@ -140,19 +120,7 @@ export const CLAIMS = {
     "Director, Office of Benefits Access, Family Investment Administration",
     { formats: { short: "Director, Office of Benefits Access" } },
   ),
-  "career.prosperity-range": ownerClaim("career.prosperity-range", "Jan 2022–Aug 2024", {
-    formats: { years: "2022 to 2024" },
-  }),
-  "career.prosperity-company": ownerClaim("career.prosperity-company", "Prosperity Now"),
-  "career.prosperity-title": ownerClaim(
-    "career.prosperity-title",
-    "Tax Policy Strategist, Taxpayer Opportunity Network",
-  ),
-  "career.cwf-range": ownerClaim("career.cwf-range", "Oct 2018–Dec 2021", {
-    formats: { years: "2018 to 2021" },
-  }),
   "career.cwf-company": ownerClaim("career.cwf-company", "Campaign for Working Families, Philadelphia"),
-  "career.cwf-title": ownerClaim("career.cwf-title", "Director of Partnerships"),
   "career.philadelphia-revenue-range": ownerClaim(
     "career.philadelphia-revenue-range",
     "Sep 2016–Aug 2018",
@@ -164,32 +132,29 @@ export const CLAIMS = {
   ),
   "career.philadelphia-revenue-title": ownerClaim(
     "career.philadelphia-revenue-title",
-    "Director of Taxpayer Assistance & Credit Programs",
+    "Administrator, then Director, of Taxpayer Assistance & Credit Programs",
+    { reviewedAt: "2026-11-27" },
   ),
-  "career.philadelphia-mayor-range": ownerClaim(
-    "career.philadelphia-mayor-range",
-    "Aug 2015–Sep 2016",
-    { formats: { years: "2015 to 2016" } },
-  ),
-  "career.philadelphia-mayor-company": ownerClaim(
-    "career.philadelphia-mayor-company",
-    "City of Philadelphia, Mayor’s Office of Community Empowerment and Opportunity",
-  ),
-  "career.philadelphia-mayor-title": ownerClaim(
-    "career.philadelphia-mayor-title",
-    "Benefits Access Coordinator",
-  ),
-  "career.bdt-range": ownerClaim("career.bdt-range", "Mar 2013–2015", {
-    formats: { years: "2013 to 2015" },
-  }),
   "career.bdt-company": ownerClaim("career.bdt-company", "Benefits Data Trust"),
-  "career.bdt-title": ownerClaim(
-    "career.bdt-title",
-    "Outreach, enrollment, quality and policy roles",
-    { formats: { short: "Outreach Specialist to Policy Coordinator" } },
-  ),
   "career.practitioner-network": ownerClaim("career.practitioner-network", "10,000+", {
     numericValue: 10000,
+  }),
+  "career.practitioner-network-ownership": ownerClaim(
+    "career.practitioner-network-ownership",
+    "took on the Taxpayer Opportunity Network when Prosperity Now stepped back from it, and still owns and runs it, with its Free Tax Preparation Roundtable list",
+    {
+      formats: {
+        network: "Taxpayer Opportunity Network",
+        list: "Free Tax Preparation Roundtable list",
+        listSince: "at least 2011",
+      },
+      reviewedAt: "2026-11-24",
+    },
+  ),
+  "career.vita-sites-growth": ownerClaim("career.vita-sites-growth", "from two to four", {
+    numericValue: 4,
+    formats: { digits: "from 2 to 4" },
+    reviewedAt: "2026-11-24",
   }),
   "career.etac-start": publicClaim("career.etac-start", "September 2024", irsEtaacAppointmentSource, {
     status: "source_verified",
@@ -197,166 +162,11 @@ export const CLAIMS = {
   "career.education": ownerClaim("career.education", "B.A. in History, Dickinson College", {
     formats: { sentence: "Bachelor of Arts in History from Dickinson College" },
   }),
-  "results.sunbucks-households": publicClaim(
-    "results.sunbucks-households",
-    "170,700",
-    mdhsSnapSource,
-    {
-      status: "source_verified",
-      numericValue: 170700,
-    },
-  ),
-  "results.sunbucks-enrolled": publicClaim(
-    "results.sunbucks-enrolled",
-    "2,700+",
-    mdhsSnapSource,
-    {
-      status: "source_verified",
-      numericValue: 2700,
-    },
-  ),
-  "results.sunbucks-jurisdictions": publicClaim(
-    "results.sunbucks-jurisdictions",
-    "24",
-    mdhsSnapSource,
-    {
-      status: "source_verified",
-      numericValue: 24,
-    },
-  ),
-  "results.navigator-count": publicClaim(
-    "results.navigator-count",
-    "15",
-    mdhsNavigatorSource,
-    {
-      status: "source_verified",
-      numericValue: 15,
-    },
-  ),
-  "results.navigator-jurisdictions": publicClaim(
-    "results.navigator-jurisdictions",
-    "4",
-    mdhsNavigatorSource,
-    {
-      status: "source_verified",
-      numericValue: 4,
-      formats: { word: "four" },
-    },
-  ),
   "results.navigator-cash-match": ownerClaim(
     "results.navigator-cash-match",
     "$400,000",
     {
       numericValue: 400000,
-    },
-  ),
-  "results.navigator-cohort-year": publicClaim(
-    "results.navigator-cohort-year",
-    "2025",
-    mdhsNavigatorSource,
-    {
-      numericValue: 2025,
-      status: "source_verified",
-      sourceScope:
-        "The September 2026 release identifies the prior year's initial cohort of 15 navigators across four jurisdictions as the 2025 cohort.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.yepi-tax-year": publicClaim("results.yepi-tax-year", "2017", cityEitcSource, {
-    status: "source_verified",
-    numericValue: 2017,
-  }),
-  "results.yepi-returns": publicClaim(
-    "results.yepi-returns",
-    "26,000+",
-    cityEitcSource,
-    {
-      status: "source_verified",
-      numericValue: 26000,
-    },
-  ),
-  "results.yepi-refunds": publicClaim(
-    "results.yepi-refunds",
-    "$36 million",
-    cityEitcSource,
-    {
-      status: "source_verified",
-      numericValue: 36,
-      formats: { compact: "$36M", exact: "$36.2 million" },
-      sourceScope: "The report gives $36.2 million in federal refunds, including $10.6 million in EITC refunds. The short formats round total federal refunds.",
-      reviewedAt: "2026-11-21",
-    },
-  ),
-  "results.yepi-sites": publicClaim(
-    "results.yepi-sites",
-    "20",
-    cityEitcSource,
-    {
-      numericValue: 20,
-      status: "source_verified",
-      sourceScope:
-        "The report says 20 City-sponsored sites served the overall tax-year 2017 campaign; Campaign for Working Families operated 19 and Pathways PA operated one.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.yepi-cwf-sites": publicClaim(
-    "results.yepi-cwf-sites",
-    "19",
-    cityEitcSource,
-    {
-      numericValue: 19,
-      status: "source_verified",
-      sourceScope:
-        "The report identifies Campaign for Working Families as the operator of 19 of the 20 City-sponsored sites in the tax-year 2017 campaign.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.yepi-pathways-sites": publicClaim(
-    "results.yepi-pathways-sites",
-    "1",
-    cityEitcSource,
-    {
-      numericValue: 1,
-      status: "source_verified",
-      sourceScope:
-        "The report identifies Pathways PA as the operator of one of the 20 City-sponsored sites in the tax-year 2017 campaign.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.yepi-eitc-refunds": publicClaim(
-    "results.yepi-eitc-refunds",
-    "$10.6 million",
-    cityEitcSource,
-    {
-      numericValue: 10600000,
-      status: "source_verified",
-      sourceScope:
-        "The report gives $614,019 in Pathways PA EITC refunds and $10,028,938 for Campaign for Working Families, totaling about $10.6 million.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.yepi-cwf-eitc-refunds": publicClaim(
-    "results.yepi-cwf-eitc-refunds",
-    "$10,028,938",
-    cityEitcSource,
-    {
-      numericValue: 10028938,
-      status: "source_verified",
-      sourceScope:
-        "The report attributes $10,028,938 in tax-year 2017 EITC refunds to Campaign for Working Families, which operated 19 of the 20 City-sponsored sites.",
-      reviewedAt: "2026-11-13",
-    },
-  ),
-  "results.yepi-pathways-eitc-refunds": publicClaim(
-    "results.yepi-pathways-eitc-refunds",
-    "$614,019",
-    cityEitcSource,
-    {
-      numericValue: 614019,
-      status: "source_verified",
-      sourceScope:
-        "The report attributes $614,019 in tax-year 2017 EITC refunds to Pathways PA, which operated one of the 20 City-sponsored sites.",
-      reviewedAt: "2026-11-13",
     },
   ),
 } satisfies Record<string, ClaimRecord>;

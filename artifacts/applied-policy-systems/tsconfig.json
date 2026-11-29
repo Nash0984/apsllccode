@@ -27,5 +27,13 @@
     {
       "path": "../../lib/website-claims"
     }
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/tools/rules-engine/qc-platform",
+    "src/tools/rules-engine/qc-platform-rules.js",
+    "src/tools/snap-payment-accuracy-review/run-review.js",
+    "src/tools/tax-credits-and-benefits-screening/run-screening.js"
   ]
 }

@@ -5,6 +5,8 @@
 /research / 301
 /research/* / 301
 /insights / 301
-/prototypes /demos 301
-/field /demos 301
+/prototypes /tools 301
+/field /tools 301
+/demos /tools 301
+/tools/work-hours-and-income-check /tools 301
 /* /index.html 200

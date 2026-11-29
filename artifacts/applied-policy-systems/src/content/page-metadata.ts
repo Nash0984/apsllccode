@@ -13,14 +13,16 @@ export const APS_METADATA = {
   pages: {
     '/': {
       title: `${SITE} | Tax filing and public-benefit systems`,
-      description: 'We help public-service teams map how people get help, write requirements tied to policy and test selected rules before a build.',
+      description: 'We help agencies put new benefit and tax rules into practice, with every figure tied to the rule behind it.',
     },
-    '/services': page('Services', 'We map service handoffs, write requirements tied to policy and build small prototypes. See what each engagement can deliver.'),
-    '/about': page('About', 'We draw on experience in benefits access, free tax preparation and public administration. Meet our founder and see how we work.'),
-    '/demos': page('Demos: sample workflows and AI experiments', 'Try our fictional SNAP income and quality-control workflows, or explore separate AI drafts that don’t make program decisions.'),
+    '/services': page('Services', 'We map where a case stalls and write requirements your vendor can build and you can check.'),
+    '/about': page('About', 'We draw on experience in public benefits and free tax help. Meet our founder, Graham O’Neill, and see the work behind each service.'),
+    '/tools': page('Tools', 'Run our code on fictional SNAP and tax cases. Every figure shows the rule and citation behind it.'),
+    '/tools/snap-payment-accuracy-review': page('SNAP payment accuracy review', 'Follow one sample SNAP case through a quality control review and see whether its payment error counts toward the error rate.'),
+    '/tools/tax-credits-and-benefits-screening': page('Tax credits and benefits screening', 'Follow one family through a free tax site visit: their tax credits, why the refund does not count against benefits, and a SNAP screen.'),
     '/contact': page('Contact', 'Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces.'),
     '/privacy': page('Privacy', 'What information this website collects and how it is used.'),
-    '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its demos.'),
+    '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its tools.'),
   },
   notFound: page('Page not found', 'The page you requested could not be found. Return to Applied Policy Systems home.'),
 } satisfies SiteMetadata;
@@ -33,6 +35,8 @@ export const REDIRECTS = {
   '/research': '/',
   '/research/*': '/',
   '/insights': '/',
-  '/prototypes': '/demos',
-  '/field': '/demos',
+  '/prototypes': '/tools',
+  '/field': '/tools',
+  '/demos': '/tools',
+  '/tools/work-hours-and-income-check': '/tools',
 } satisfies Readonly<Record<string, keyof typeof APS_METADATA.pages>>;

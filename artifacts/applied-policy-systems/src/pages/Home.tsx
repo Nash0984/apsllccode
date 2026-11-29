@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
+import { claimText } from '@workspace/website-claims';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
-import { PROOF } from '../content/proof';
 
 export default function Home() {
   return (
@@ -10,14 +10,13 @@ export default function Home() {
       <section className="site-hero" aria-labelledby="hero-title">
         <GridContainer>
           <div className="tablet-lg:grid-col-9">
-            <p className="site-eyebrow">For agencies, service partners and vendors</p>
+            <p className="site-eyebrow">For agencies and the partners who build their services</p>
             <h1 id="hero-title" className="site-hero__title">
-              Make public services easier to deliver.
+              We help agencies put new benefit and tax rules into practice.
             </h1>
             <p className="site-hero__lede">
-              A new rule may change what a resident fills out, what staff need to check or what software calculates.
-              We help teams map those changes, write requirements they can verify and try small prototypes before
-              committing to a build.
+              Benefit and tax rules keep changing: a new work requirement, a new deduction limit, a new tax form.
+              Each change lands on a form, a caseworker’s checklist and the system staff use. We work on all three.
             </p>
             <div className="site-hero__actions">
               <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">
@@ -35,13 +34,15 @@ export default function Home() {
         <GridContainer>
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
           <h2 id="services-title" className="font-heading-xl margin-top-1">
-            What you can ask us to work on
+            What we work on
           </h2>
           <ul className="site-cards" aria-label="Services">
             {SERVICES.map((service) => (
               <li key={service.id} className="site-card">
                 <ServiceIcon name={service.icon} />
-                <h3 className="font-heading-md margin-top-2 margin-bottom-1">{service.title}</h3>
+                <h3 className="font-heading-md margin-top-2 margin-bottom-1">
+                  <Link className="usa-link" to={`/services#${service.id}`}>{service.title}</Link>
+                </h3>
                 <p className="margin-y-0">{service.summary}</p>
               </li>
             ))}
@@ -49,30 +50,6 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="site-proof padding-y-8" aria-labelledby="proof-title">
-        <GridContainer>
-          <p className="site-eyebrow site-eyebrow--dark">Public-program examples</p>
-          <h2 id="proof-title" className="font-heading-xl margin-top-1">
-            What outreach and service delivery can achieve
-          </h2>
-          <p className="measure-5 font-body-md">
-            These are results reported by public agencies and their partners, not APS engagements. They illustrate
-            different paths to getting help: outreach, local navigation and free tax preparation.
-          </p>
-          <ul className="site-proof__list">
-            {PROOF.map((point) => (
-              <li key={point.figure} className="site-proof__item">
-                <p className="site-proof__figure">{point.figure}</p>
-                <p className="site-proof__label">{point.label}</p>
-                <p className="site-proof__context">{point.context}</p>
-                <a className="usa-link" href={point.source}>
-                  Source: {point.sourceLabel}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </GridContainer>
-      </section>
 
       <section className="padding-y-8" aria-labelledby="process-title">
         <GridContainer>
@@ -83,29 +60,51 @@ export default function Home() {
                 Follow the rule through the service
               </h2>
               <p className="font-body-md">
-                Start with one place people get stuck, such as a filing referral that goes cold or a benefits
+                We start with one place people get stuck, such as a filing referral that goes cold or a benefits
                 application staff send back for missing evidence.
               </p>
             </div>
             <div className="tablet-lg:grid-col-7">
               <ol className="usa-process-list">
                 <li className="usa-process-list__item">
-                  <h3 className="usa-process-list__heading">Find where the handoff breaks down</h3>
-                  <p className="margin-top-05">We map what the resident, staff and software do, and where they need better information.</p>
+                  <h3 className="usa-process-list__heading">Find where the case stalls</h3>
+                  <p className="margin-top-05">We trace what the applicant, staff and software each do, and where the case stops.</p>
                 </li>
                 <li className="usa-process-list__item">
-                  <h3 className="usa-process-list__heading">Write requirements and tests tied to the rule</h3>
-                  <p className="margin-top-05">Policy staff can check the interpretation; engineers can check whether the system applies it.</p>
+                  <h3 className="usa-process-list__heading">Write the requirements and the tests together</h3>
+                  <p className="margin-top-05">Policy staff check how we read the rule. Engineers check that the system applies it.</p>
                 </li>
                 <li className="usa-process-list__item">
-                  <h3 className="usa-process-list__heading">Check what happens in sample cases</h3>
+                  <h3 className="usa-process-list__heading">Run sample cases and flag what needs a decision</h3>
                   <p className="margin-top-05">
-                    We compare expected and observed results, and flag questions that still need a program decision.
+                    We compare expected and observed results and flag what still needs a program decision.
                   </p>
                 </li>
               </ol>
             </div>
           </div>
+        </GridContainer>
+      </section>
+
+      <section className="padding-y-6 bg-base-lightest" aria-labelledby="founder-title">
+        <GridContainer>
+          <h2 id="founder-title" className="font-heading-lg margin-top-0">
+            Who does the work
+          </h2>
+          <p className="measure-5">
+            Our founder spent {claimText('career.experience-years')} running benefits and free tax programs before starting the
+            firm. His results from those programs are on his own site.
+          </p>
+          <p className="measure-5 margin-bottom-0">
+            <Link className="usa-link" to="/about">
+              Read about our founder
+            </Link>{' '}
+            or{' '}
+            <a className="usa-link" href="https://grahamoneill.com/work">
+              see his work on grahamoneill.com
+            </a>
+            .
+          </p>
         </GridContainer>
       </section>
 
@@ -116,10 +115,6 @@ export default function Home() {
               <h2 id="cta-title" className="font-heading-lg margin-0">
                 What needs to work differently?
               </h2>
-              <p className="margin-bottom-0">
-                Tell us who the service is for and where the work is getting stuck. We’ll say whether we can help
-                and suggest a starting point.
-              </p>
             </div>
             <div className="tablet-lg:grid-col-4 tablet-lg:text-right margin-top-2 tablet-lg:margin-top-0">
               <Link className="usa-button usa-button--big" to="/contact">

@@ -1,0 +1,43 @@
+{
+  "sources": {
+    "rules-engine/qc-platform": {
+      "repository": "Nash0984/qc_platform",
+      "commit": "c78550543b2becd9c9deddbe436b5a1818afbfaf",
+      "testsPassed": 163,
+      "testsRun": "test/calc*.test.ts, variance, costshare, eligibility and jurisdictions tests in qc_platform at this commit"
+    }
+  },
+  "files": {
+    "README.md": "94745bdc66bd40ed5a7e4e8ce6e7a520d63c217ee6db7c314497cff6d56063bf",
+    "rules-engine/browser-crypto.js": "73fcae82c26faf3074ec0b27ec61cbe0a34dce928ab986146f26a4fdf3e779ea",
+    "rules-engine/browser-file-system.js": "208093986c78b3dfaa29a6ffa973932437d3fbbac31baffa16ca6df3ce8bcbc5",
+    "rules-engine/qc-platform-rules.d.ts": "2ddeee3db00a01e6887e73dc6aedfa54f69254915cc3ed14fbcb60369f4888bc",
+    "rules-engine/qc-platform-rules.js": "676897861e399ae5c9b8f668e53377a2e003df4fd3828d4b18c027a3f928ed09",
+    "rules-engine/qc-platform/reference_data/jurisdictions.json": "94d3c126671d8e8abe448c9ba4e189711aebcc32a7f3abf48f66ad2c3ab0c708",
+    "rules-engine/qc-platform/server/domain/calc.ts": "3dffbd1958889a2432d31c2191397ab495ceda88e68565816513087aab6b659e",
+    "rules-engine/qc-platform/server/domain/costshare.ts": "cc00d4af1e1db17aab6f78ea51629990179b0ce7d0190a6c43de3d1a3fbd3ddc",
+    "rules-engine/qc-platform/server/domain/eligibility.ts": "8d9bf40841291b9e35d9a5838bd407f001beb18f335e9694f0251aeddc4f7cc4",
+    "rules-engine/qc-platform/server/domain/errors.ts": "ade33eb26b4bf951f83250aa63f9df47e998cea14ab6f2b099384009b06f7077",
+    "rules-engine/qc-platform/server/rules/evaluate.ts": "303f3cf996b9105efcfdc01d9172fd36f6880a70dc8c94e0298d725c9e0ab2e1",
+    "rules-engine/qc-platform/server/rules/expr.ts": "8272eca877dceec8c0dd7543ca2249942a98f4be620319251b9c548309111009",
+    "rules-engine/qc-platform/server/rules/governing.ts": "1e59481ffd2cd1bcbd47fc5f97ab84c23e51fac263a57a69fd830b2216885448",
+    "rules-engine/qc-platform/server/rules/integrity.ts": "14c7dabd83b4dfef52217906efd67ddc7f5d24ac66d87798f4e97a352802a112",
+    "rules-engine/qc-platform/server/rules/jurisdictions.ts": "685c40c1ebfc3b1b708e0ba6fdd517d8c4ded62ecb5c6f0353698052a875b354",
+    "rules-engine/qc-platform/server/rules/ruleset.ts": "dd82190044954a9770e3b44330975365f413a474c2b493a87de14dff918bf0d2",
+    "rules-engine/qc-platform/server/rules/smt.ts": "1964c0ee5b1cb09c938fefc814c7ca6015bd0be8beee8d4a39984bd543bc2e5b",
+    "rules-engine/qc-platform/server/rules/solve.ts": "376389b557b3497754e173b041731abe144fad1484d24ea9861f7d97d9cd0105",
+    "rules-engine/qc-platform/server/rules/types.ts": "30abaccf2eaaf602c6d01bdcba4e03823366eb1d929c157dc3cd65a573abc8f8",
+    "rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "72caea7bdc7807fc640802e9132cb57649237fe49b47eeafd02f2edfd962661f",
+    "rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
+    "rules-engine/z3-solver-stand-in.js": "a5b2a84f18586598d02a0e25ce16f4d799f774452b19515da1cfb9fc764c4a84",
+    "snap-payment-accuracy-review/expected-results.json": "1dc5462b5f358ca85332d600d331c3ad9beb077012944c4174eafec4b3faffad",
+    "snap-payment-accuracy-review/run-review.d.ts": "051a8119d7caf02bf3dfbb14af3db2c62a86b39a44cbae6c9203cb95bf0641b1",
+    "snap-payment-accuracy-review/run-review.js": "73c32aa84b5f37030fe78515c2eea13f2a51121896eb8aed8192623e63e7e5e4",
+    "snap-payment-accuracy-review/sample-case.js": "5cc4adc814e2f9a71cdea2b49d2537ec16b131c84d1371df47ef4d4b36c99721",
+    "tax-credits-and-benefits-screening/expected-results.json": "9658c0ab1595b001c9e49586d1fac88426ae79bce9a898e5a94f2d6e3ca78b43",
+    "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "1a1263308056a2c71cbc7be58e541ea9f6021da9d4504c07f43b2da3beea950b",
+    "tax-credits-and-benefits-screening/run-screening.d.ts": "c46f12a2a521a3dd791fc6bc4a17ecad0595531c209c94f65de5e8b2340505b9",
+    "tax-credits-and-benefits-screening/run-screening.js": "8d8d77b8adf4df8532e5a05dd0d8f339afd1d520f12e618f8ddf96cca1b5c7ef",
+    "tax-credits-and-benefits-screening/sample-family.js": "93a664da403ba51af95758e827ff6969eb860f017af4ca7308238241ab49df15"
+  }
+}
