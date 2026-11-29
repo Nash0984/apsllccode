@@ -12,7 +12,7 @@
  */
 const RETENTION_CONFIG = Object.freeze({
   closedLabel: "APS-Contact-Closed",
-  sender: "noreply@appliedpolicysystems.com",
+  sender: "contact@appliedpolicysystems.com",
   recipient: "graham@appliedpolicysystems.com",
   subjectPrefix: "New inquiry:",
   trashAfterDays: 58,

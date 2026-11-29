@@ -35,7 +35,7 @@ export interface MailRequest {
   replyTo?: string;
 }
 
-export const SENDER = { email: "noreply@appliedpolicysystems.com", name: "Applied Policy Systems" };
+export const SENDER = { email: "contact@appliedpolicysystems.com", name: "Applied Policy Systems" };
 export const RECEIVER = "graham@appliedpolicysystems.com";
 
 const LIMITS = { subject: 200, html: 50_000, text: 20_000, replyTo: 320 };

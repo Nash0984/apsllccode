@@ -37,4 +37,4 @@ simple = { limit = 20, period = 60 }
 [[send_email]]
 name = "EMAIL"
 destination_address = "graham@appliedpolicysystems.com"
-allowed_sender_addresses = ["noreply@appliedpolicysystems.com"]
+allowed_sender_addresses = ["contact@appliedpolicysystems.com"]
