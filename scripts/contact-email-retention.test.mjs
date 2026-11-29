@@ -63,7 +63,7 @@ test('Gmail retention trashes only eligible, verified contact threads', () => {
     due: {
       messages: [
         message({
-          from: 'Applied Policy Systems <noreply@appliedpolicysystems.com>',
+          from: 'Applied Policy Systems <contact@appliedpolicysystems.com>',
           to: 'graham@appliedpolicysystems.com',
           subject: 'New inquiry: Benefits',
           internalDate: now - 70 * DAY_MS,
@@ -83,14 +83,14 @@ test('Gmail retention trashes only eligible, verified contact threads', () => {
     recent: {
       messages: [
         message({
-          from: 'noreply@appliedpolicysystems.com',
+          from: 'contact@appliedpolicysystems.com',
           to: 'Graham <graham@appliedpolicysystems.com>',
           subject: 'New inquiry: Benefits',
           internalDate: now - 60 * DAY_MS,
         }),
         message({
           from: 'Graham <graham@appliedpolicysystems.com>',
-          to: 'noreply@appliedpolicysystems.com',
+          to: 'contact@appliedpolicysystems.com',
           subject: 'Re: New inquiry: Benefits',
           internalDate: now - 2 * DAY_MS,
         }),
