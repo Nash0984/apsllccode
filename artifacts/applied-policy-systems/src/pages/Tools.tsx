@@ -6,15 +6,15 @@ const TOOLS = [
     to: '/tools/snap-payment-accuracy-review',
     title: 'SNAP payment accuracy review',
     summary:
-      'Follow one sample case through a quality control review: the agency’s benefit, the reviewer’s recompute, whether the error counts, and what the error rate costs the agency from October 2027.',
+      'Follow one sample case through a quality control review: the agency’s benefit, the reviewer’s recompute, and whether the error counts toward the payment error rate.',
     forWhom: 'For SNAP directors and quality control managers.',
   },
   {
-    to: '/tools/work-hours-and-income-check',
-    title: 'Work hours and income check',
+    to: '/tools/tax-credits-and-benefits-screening',
+    title: 'Tax credits and benefits screening',
     summary:
-      'Check a fictional person’s pay and hours against the SNAP time limit and the Medicaid work rule, month by month, then work out the SNAP benefit.',
-    forWhom: 'For eligibility leaders and the vendors who build their systems.',
+      'Follow one family through a free tax site visit: their Earned Income and Child Tax Credits, why the refund does not count against benefits, and a SNAP screen at the same table.',
+    forWhom: 'For free tax help programs and the benefits agencies that work with them.',
   },
 ];
 
@@ -28,7 +28,7 @@ export default function Tools() {
             Tools you can run on sample cases
           </h1>
           <p className="usa-intro measure-5">
-            Each tool runs our code in your browser on fictional cases. Every figure shows the rule and citation behind
+            Each tool runs our code in your browser on a fictional case. Every figure shows the rule and citation behind
             it.
           </p>
         </GridContainer>

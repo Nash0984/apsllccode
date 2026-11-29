@@ -17,9 +17,9 @@ export const APS_METADATA = {
     },
     '/services': page('Services', 'We map where a case stalls and write requirements your vendor can build and you can check.'),
     '/about': page('About', 'We draw on experience in public benefits and free tax help. Meet our founder, Graham O’Neill, and see the work behind each service.'),
-    '/tools': page('Tools', 'Run our code on fictional SNAP and Medicaid cases. Every figure shows the rule and citation behind it.'),
-    '/tools/snap-payment-accuracy-review': page('SNAP payment accuracy review', 'Follow one sample SNAP case through a quality control review and see what errors like it cost the agency from October 2027.'),
-    '/tools/work-hours-and-income-check': page('Work hours and income check', 'Check a fictional person’s pay and hours against the SNAP time limit and the Medicaid work rule, month by month, with a citation on every step.'),
+    '/tools': page('Tools', 'Run our code on fictional SNAP and tax cases. Every figure shows the rule and citation behind it.'),
+    '/tools/snap-payment-accuracy-review': page('SNAP payment accuracy review', 'Follow one sample SNAP case through a quality control review and see whether its payment error counts toward the error rate.'),
+    '/tools/tax-credits-and-benefits-screening': page('Tax credits and benefits screening', 'Follow one family through a free tax site visit: their tax credits, why the refund does not count against benefits, and a SNAP screen.'),
     '/contact': page('Contact', 'Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces.'),
     '/privacy': page('Privacy', 'What information this website collects and how it is used.'),
     '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its tools.'),
@@ -38,4 +38,5 @@ export const REDIRECTS = {
   '/prototypes': '/tools',
   '/field': '/tools',
   '/demos': '/tools',
+  '/tools/work-hours-and-income-check': '/tools',
 } satisfies Readonly<Record<string, keyof typeof APS_METADATA.pages>>;
