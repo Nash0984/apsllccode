@@ -30,15 +30,8 @@ export default function Privacy() {
 
         <h2>Tools</h2>
         <p>
-          The SNAP payment accuracy review and the tax credits and benefits screening run in your browser on
-          fictional sample cases. What you choose and confirm there is not sent to a server; refreshing or leaving
-          the page clears it. A decision record you download stays on your device.
-        </p>
-        <p>
-          The SNAP quality control software runs on a server hosted by Render. It holds only fictional cases and
-          sample sign-ins, so do not enter personal information. Everything entered there is erased when the
-          software restarts. As the host, Render receives standard request details such as your IP address and
-          browser type.
+          The tools run in your browser on fictional sample cases. What you choose and confirm is not sent to a
+          server; refreshing or leaving the page clears it. A decision record you download stays on your device.
         </p>
 
         <h2>Questions</h2>
