@@ -18,9 +18,9 @@ test('source-verified outcomes require manual review within the shared window', 
 
 test('APS labels owner-reported context separately from source-verified outcomes', () => {
   const about = readFileSync(new URL('../src/pages/About.tsx', import.meta.url), 'utf8');
-  assert.equal(getClaim('results.navigator-cash-match').status, 'user_reported');
-  // The owner-reported cash match appears only as the application he wrote, never as a cohort result.
-  assert.match(about, /writing the application for up to \$\{claimText\("results\.navigator-cash-match"\)\} in Maryland cash match/);
+  assert.equal(getClaim('results.navigator-cash-award').status, 'user_reported');
+  // The owner-reported cash award appears only as the application he wrote, never as a cohort result.
+  assert.match(about, /writing the application for a \$\{claimText\("results\.navigator-cash-award"\)\} Maryland cash award\./);
 });
 
 test('facts shared with the portfolio hold the values both sites agreed on', () => {

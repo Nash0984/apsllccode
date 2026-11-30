@@ -35,7 +35,7 @@ const proof = [
     figure: '15',
     label: 'benefit navigators placed at free tax sites',
     context:
-      'Maryland DHS, 2025. Graham designed the model and wrote the application for up to $400,000 in state matching funds. The first cohort served 4 jurisdictions.',
+      'Maryland DHS, 2025. Graham designed the model and wrote the application for a $400,000 Maryland cash award. The first cohort served 4 jurisdictions.',
     sourceLabel: 'Maryland DHS, Benefit Navigator Corps',
     source:
       'https://dhs.maryland.gov/six-new-counties-join-maryland-department-of-human-services-benefit-navigator-corps-under-maryland-service-year-program/',

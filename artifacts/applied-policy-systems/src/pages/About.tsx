@@ -8,7 +8,7 @@ const ORIGINS = [
   {
     id: SERVICES[0].id,
     service: SERVICES[0].title,
-    origin: `As ${claimText("career.maryland-title", "short")} at the ${claimText("career.maryland-company")} (${claimText("career.maryland-range", "years")}), Graham grew the VITA sites ${claimText("career.vita-sites-growth")} and designed the benefit navigator model, writing the application for up to ${claimText("results.navigator-cash-match")} in Maryland cash match. Before that, he worked the benefits phones at ${claimText("career.bdt-company")}, directed the ${claimText("career.practitioner-network-ownership", "network")} of ${claimText("career.practitioner-network")} free tax practitioners and ran free tax sites at ${claimText("career.cwf-company")}.`,
+    origin: `As ${claimText("career.maryland-title", "short")} at the ${claimText("career.maryland-company")} (${claimText("career.maryland-range", "years")}), Graham grew the VITA sites ${claimText("career.vita-sites-growth")} and designed the benefit navigator model, writing the application for a ${claimText("results.navigator-cash-award")} Maryland cash award. Before that, he worked the benefits phones at ${claimText("career.bdt-company")}, directed the ${claimText("career.practitioner-network-ownership", "network")} of ${claimText("career.practitioner-network")} free tax practitioners and ran free tax sites at ${claimText("career.cwf-company")}.`,
   },
   {
     id: SERVICES[1].id,

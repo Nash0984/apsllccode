@@ -50,7 +50,7 @@ const strengths = [
   },
   {
     title: 'Policy writing and funding',
-    body: 'I wrote the application for up to $400,000 in Maryland state cash match and the proposals behind $2.2 million+ in grants at Campaign for Working Families. I co-wrote an NEJM Catalyst article.',
+    body: 'I wrote the application for a $400,000 Maryland cash award and the proposals behind $2.2 million+ in grants at Campaign for Working Families. I co-wrote an NEJM Catalyst article.',
   },
 ];
 
