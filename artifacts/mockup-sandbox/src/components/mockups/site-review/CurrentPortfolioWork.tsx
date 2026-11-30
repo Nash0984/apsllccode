@@ -34,7 +34,7 @@ const cases: CaseStudy[] = [
     id: 'navigators', accent: 'green', topics: ['benefits', 'tax'], kicker: 'Maryland Department of Human Services · 2025',
     title: 'Benefit navigators at free tax sites', figure: { num: '15', label: 'navigators in 4 jurisdictions in the first cohort' },
     context: 'Free tax sites and benefits offices served the same families, but separately.',
-    did: ['Designed the model that places benefit navigators at Volunteer Income Tax Assistance sites, and led the build.', 'Wrote the application through which the state approved up to $400,000 in cash-match funding.', 'Wrote the navigators’ training material.'],
+    did: ['Designed the model that places benefit navigators at Volunteer Income Tax Assistance sites, and led the build.', 'Wrote the application for a $400,000 Maryland cash award.', 'Wrote the navigators’ training material.'],
     outcome: '15 navigators served in Baltimore City, Baltimore County, Prince George’s County and Washington County in the 2025 cohort.',
     source: { label: 'Maryland DHS, Benefit Navigator Corps, September 11, 2026', href: 'https://dhs.maryland.gov/six-new-counties-join-maryland-department-of-human-services-benefit-navigator-corps-under-maryland-service-year-program/' },
   },

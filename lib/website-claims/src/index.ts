@@ -162,8 +162,8 @@ export const CLAIMS = {
   "career.education": ownerClaim("career.education", "B.A. in History, Dickinson College", {
     formats: { sentence: "Bachelor of Arts in History from Dickinson College" },
   }),
-  "results.navigator-cash-match": ownerClaim(
-    "results.navigator-cash-match",
+  "results.navigator-cash-award": ownerClaim(
+    "results.navigator-cash-award",
     "$400,000",
     {
       numericValue: 400000,
@@ -182,7 +182,7 @@ export function getClaim(id: ClaimId): (typeof CLAIMS)[ClaimId] {
 export const { claimText, resolveClaimText, resolveClaimReferences } = claimReader;
 
 const OUTCOME_FIGURE =
-  /(?:\$\s*)?\d[\d,]*(?:\.\d+)?(?:\s*\+)?(?:\s+(?:million|billion|thousand)(?:\s+in\s+(?:(?:federal|state)\s+)?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match))?|\s+(?:households?|returns?|refunds?|jurisdictions?|navigators?|programs?|weeks?|months?|seasons?|sites?|people|families|clients|staff|specialists|practitioners|enrollments?|awards?|dollars?|grants?|petitions?|years?|employees?|applications?|members?|taxpayers?|transactions?|in\s+(?:(?:federal|state)\s+)?(?:benefits?|refunds?|grants?|funding|fees|cash[- ]match|SNAP))|\s*%)/gi;
+  /(?:\$\s*)?\d[\d,]*(?:\.\d+)?(?:\s*\+)?(?:\s+(?:million|billion|thousand)(?:\s+in\s+(?:(?:federal|state)\s+)?(?:benefits?|refunds?|grants?|funding|fees|cash[- ](?:match|awards?)))?|\s+(?:households?|returns?|refunds?|jurisdictions?|navigators?|programs?|weeks?|months?|seasons?|sites?|people|families|clients|staff|specialists|practitioners|enrollments?|awards?|cash[- ]awards?|dollars?|grants?|petitions?|years?|employees?|applications?|members?|taxpayers?|transactions?|in\s+(?:(?:federal|state)\s+)?(?:benefits?|refunds?|grants?|funding|fees|cash[- ](?:match|awards?)|SNAP))|\s*%)/gi;
 
 export function claimReferences(text: string): string[] {
   return [...text.matchAll(CLAIM_TOKEN)].map((match) => match[1]);
