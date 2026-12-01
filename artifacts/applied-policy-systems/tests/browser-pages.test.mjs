@@ -36,7 +36,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
     try {
-      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/snap-medical-exemption-form-checker', '/contact', '/privacy', '/terms', '/not-a-page']) {
+      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/snap-medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/contact', '/privacy', '/terms', '/not-a-page']) {
         await page.goto(`${base}${route}`);
         await page.getByRole('heading', { level: 1 }).waitFor();
         assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
@@ -98,6 +98,20 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     const offline = await tool.request.get(`${base}/downloads/snap-medical-exemption-form-checker.html`);
     assert.equal(offline.status(), 200, 'the offline copy is built');
     assert.ok(await fits(), 'the form checker overflows at 390px');
+
+    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary`);
+    await tool.getByTestId('input-lookup-search').fill('food stamps');
+    await tool.getByTestId('term-snap-program').waitFor();
+    await tool.getByTestId('tab-lookup').focus();
+    await tool.keyboard.press('ArrowRight');
+    await tool.waitForURL(/\?view=check$/);
+    await tool.getByTestId('button-sample-notice').click();
+    await tool.getByTestId('list-check-findings').waitFor();
+    await tool.goBack();
+    await tool.getByTestId('input-lookup-search').waitFor();
+    const glossaryCopy = await tool.request.get(`${base}/downloads/plain-language-public-benefits-glossary.html`);
+    assert.equal(glossaryCopy.status(), 200, 'the glossary copy is served');
+    assert.ok(await fits(), 'the glossary overflows at 390px');
 
     await tool.goto(`${base}/tools/snap-payment-accuracy-review`);
     await tool.getByRole('heading', { level: 1, name: 'Tools' }).waitFor();

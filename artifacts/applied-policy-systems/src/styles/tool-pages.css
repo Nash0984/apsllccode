@@ -54,7 +54,31 @@ html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
 .tool-page .btn-arrow { transition: transform .18s ease; }
 .tool-page .button:hover .btn-arrow { transform: translateX(3px); }
 .tool-page .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-@media print {   .no-print { display: none !important; } }
+@media print { .no-print { display: none !important; } }
+/* Tools page: each tool is a row in a list, split by rules, with what it answers, who it is for and how to start. */
+.tools-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
+.tools-item { max-width: none; display: grid; gap: .35rem 2.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+@media (min-width: 56em) { .tools-item { grid-template-columns: minmax(0, 1fr) auto; } .tools-item > :not(.tools-action) { grid-column: 1; } .tools-action { grid-column: 2; grid-row: 1 / span 4; align-self: center; } }
+.tools-item h2 { margin: 0; font-size: var(--text-lg); }
+.tools-item h2 a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.tools-item h2 a:hover { color: var(--link); }
+.tools-item p { margin: 0; max-width: var(--measure-narrow); }
+.tools-for { color: var(--muted); font-size: var(--text-md); }
+.tools-for span { font-weight: 700; color: var(--text); }
+.tools-item .tools-action { margin-top: .6rem; }
+.tools-more { max-width: 48rem; }
+.tools-recording { margin: 1rem 0 0; }
+.tools-item .tool-video-note { margin-top: .5rem; }
+.tool-video { display: block; width: 100%; height: auto; margin: 0 0 .5rem; background: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
+.tool-video-note { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.tool-table { width: 100%; margin: 1rem 0; border-collapse: collapse; }
+.tool-table th, .tool-table td { padding: .6rem .5rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+@media (max-width: 40em) {
+  .tool-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tool-table tr { display: block; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+  .tool-table td { display: block; border: 0; padding: .2rem 0; }
+  .tool-table td::before { content: attr(data-label) ": "; font-weight: 700; }
+}
 /* Disclosures follow the GOV.UK details pattern: a link-colored summary, and the opened text set in from a grey rule. */
 .tool-trace, .tool-about details { margin: 1.25rem 0; }
 .tool-trace summary, .tool-about summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; list-style: none; }
@@ -143,34 +167,5 @@ html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
 
 
 
-.page-head + .screen-step { border-top: 0; }
-.page-head + .tools-group > h2 { margin-top: 0; }
-/* Tools page: each tool is a row in a list, split by rules, with what it answers, who it is for and how to start. */
-.tools-group { padding-top: .5rem; }
-.tools-group > h2 { margin: 2.5rem 0 .4rem; font-size: clamp(1.5rem, 3vw, 1.9rem); }
-.tools-group-note { margin: 0 0 .5rem; color: var(--muted); }
-.tools-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
-.tools-item { max-width: none; display: grid; gap: .35rem 2.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
-@media (min-width: 56em) { .tools-item { grid-template-columns: minmax(0, 1fr) auto; } .tools-item > :not(.tools-action) { grid-column: 1; } .tools-action { grid-column: 2; grid-row: 1 / span 3; align-self: center; } }
-.tools-item h3 { margin: 0; font-size: var(--text-lg); }
-.tools-item h3 a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.tools-item h3 a:hover { color: var(--link); }
-.tools-item p { margin: 0; max-width: var(--measure-narrow); }
-.tools-for { color: var(--muted); font-size: var(--text-md); }
-.tools-for span { font-weight: 700; color: var(--text); }
-.tools-item .tools-action { margin-top: .6rem; }
-.tools-item .tool-video-note { margin-top: .5rem; }
-.tools-recording { display: grid; gap: 1rem 2.5rem; padding-top: 1.2rem; border-top: 2px solid var(--text); }
-@media (min-width: 56em) { .tools-recording { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
-.tools-recording p { margin: 0 0 .75rem; }
-.tools-recording figure { margin: 0; }
-.tool-video { display: block; width: 100%; height: auto; margin: 0 0 .5rem; background: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
-.tool-video-note { margin: 0; color: var(--muted); font-size: var(--text-sm); }
-.tool-table { width: 100%; margin: 1rem 0; border-collapse: collapse; }
-.tool-table th, .tool-table td { padding: .6rem .5rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-@media (max-width: 40em) {
-  .tool-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .tool-table tr { display: block; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
-  .tool-table td { display: block; border: 0; padding: .2rem 0; }
-  .tool-table td::before { content: attr(data-label) ": "; font-weight: 700; }
-}
+.page-head + .screen-step, .page-head + .tools-list { border-top: 0; }
+.tool-walkthrough { margin: 0 0 1.5rem; max-width: 48rem; }

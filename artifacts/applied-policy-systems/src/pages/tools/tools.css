@@ -6,12 +6,6 @@
 .tools-tip > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .tools-tip > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tools-tip > p { margin: .5rem 0 0; padding-left: 1rem; border-left: 4px solid var(--rule); max-width: var(--measure-narrow); }
-.tools-recording .tools-tip { margin-bottom: .5rem; }
 /* The row actions match the tools' own primary button: 48px tall with a 6px radius. */
 .tools-action .button { min-height: 48px; padding: 0 1.5rem; border-radius: 6px; }
 .tools-action .button:hover { transform: none; }
-/* One list of every tool; each row says where it runs, so no group heading has to. */
-.tools-where { color: var(--muted); font-size: var(--text-md); }
-.tools-item.tools-recording { border-top: 0; padding-top: 1.4rem; }
-.tools-recording h3 { margin: 0 0 .35rem; }
-@media (min-width: 56em) { .tools-item.tools-recording > figure { grid-column: 2; grid-row: 1; } }

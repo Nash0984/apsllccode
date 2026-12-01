@@ -30,10 +30,11 @@ export default function Privacy() {
 
         <h2>Tools</h2>
         <p>
-          The tax credits and SNAP screening, the benefits by immigration status lookup and the SNAP medical
-          exemption form checker run in your browser. What you enter there is not sent to a server. It stays in that
-          browser tab, so a reload keeps it, and it clears when you close the tab. The form checker’s one-file copy
-          and anything you print stay on your device.
+          The tax credits and SNAP screening, the benefits by immigration status lookup, the SNAP medical
+          exemption form checker and the plain language benefits glossary run in your browser. What you enter there is not sent to a server. The screening, the
+          lookup and the form checker keep it in that browser tab, so a reload keeps it, and it clears when you
+          close the tab. The glossary keeps nothing. The one-file copies of the form checker
+          and the glossary, and anything you print, stay on your device.
         </p>
         <p>
           The Living Policy Manual runs on its own site, hosted by Render, and is read-only. The SNAP quality

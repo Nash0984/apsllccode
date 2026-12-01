@@ -7,6 +7,23 @@ import { APS_METADATA, REDIRECTS } from './src/content/page-metadata.ts';
 import { OFFLINE_FILE } from './src/tools/snap-medical-exemption-form-checker/form-checker.ts';
 import { offlinePage } from './src/tools/snap-medical-exemption-form-checker/offline-page.ts';
 
+/**
+ * The glossary engine (src/tools/plain-language-public-benefits-glossary/lint_engine.js) is a copied script that
+ * sets globalThis.GlossaryEngineV3 unless a CommonJS `module` exists. Vite 8's bundler wraps any file that names
+ * `module` as CommonJS, so the engine would export to a wrapper and the page would find no engine. Declaring
+ * `module` in the file for the build keeps it a plain script, as Vite 7 builds it on grahamoneill.com; the copied
+ * file itself stays unchanged.
+ */
+function glossaryEngineAsScript(): Plugin {
+  return {
+    name: 'glossary-engine-as-script',
+    transform(code, id) {
+      if (!id.endsWith('/plain-language-public-benefits-glossary/lint_engine.js')) return null;
+      return { code: `var module;\n${code}`, map: null };
+    },
+  };
+}
+
 /** Builds the form checker's offline copy, one HTML file, from the same data as its page (as grahamoneill.com does). */
 function offlineFormChecker(): Plugin {
   return {
@@ -32,7 +49,7 @@ const apiPort = Number(process.env.API_PORT || 5000);
 
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
-  plugins: [react(), publicClaimsOnly(), staticPageMetadata(APS_METADATA, REDIRECTS), offlineFormChecker()],
+  plugins: [react(), publicClaimsOnly(), staticPageMetadata(APS_METADATA, REDIRECTS), offlineFormChecker(), glossaryEngineAsScript()],
   resolve: {
     alias: {
       '@': import.meta.dirname,
