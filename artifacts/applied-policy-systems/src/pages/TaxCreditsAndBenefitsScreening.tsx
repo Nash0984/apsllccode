@@ -1,26 +1,20 @@
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { GridContainer } from '@trussworks/react-uswds';
+import { MoneyInput, ToolFrame } from '../components/ToolFrame';
+import { centsFromTyped, money, percentOf, plainCitation, typedFromCents } from '../components/toolFormat';
 import { SAMPLE_FAMILY, WAGE_CHOICES } from '../tools/tax-credits-and-benefits-screening/sample-family.js';
 import { CITATIONS, EIC_CURVE, snapScreen, taxReturn } from '../tools/tax-credits-and-benefits-screening/run-screening.js';
 
 const CENTS_PER_DOLLAR = 100;
-const FULL_WIDTH = 100;
-const CENT_DIGITS = 2;
-const STEPS = ['The family', 'The tax credits', 'The refund and benefits', 'Benefits screening'];
+/** Wages the return covers: the tax engine stops at the top of the 12% rate, so the box takes $0 to $90,000. */
+const MAX_WAGES_DOLLARS = 90_000;
+const MAX_WAGES_CENTS = MAX_WAGES_DOLLARS * CENTS_PER_DOLLAR;
 
-const money = (cents: number) =>
-  (cents / CENTS_PER_DOLLAR).toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: cents % CENTS_PER_DOLLAR === 0 ? 0 : CENT_DIGITS,
-  });
-const percentOf = (part: number, whole: number) => `${Math.max(0, Math.min(FULL_WIDTH, (part / whole) * FULL_WIDTH))}%`;
-/** A citation without the notes in brackets that follow it: "7 CFR 273.10 (FY 2027 COLA)" becomes "7 CFR 273.10";
- * text with no brackets, such as "26 U.S.C. 6409", is left as it is. */
-const plainCitation = (citation: string | null) => (citation ?? '').replace(/\s*\([^)]*\)/g, '').trim();
+/** The sections of the return, in the order a preparer works them, like the menu in VITA tax software. */
+const SECTIONS = ['Basic information', 'Income', 'Credits', 'Summary', 'Benefits check'] as const;
+const [BASIC, INCOME, CREDITS, SUMMARY, BENEFITS] = SECTIONS.map((_, index) => index);
 
-/** The step 2 picture: the two-child credit as it rises, levels off and falls with pay. */
+/** The credit chart: the two-child Earned Income Tax Credit as it rises, levels off and falls with pay. */
 const CHART_WIDTH = 600;
 const CHART_HEIGHT = 220;
 const CHART_SIDE_ROOM = 16;
@@ -32,33 +26,20 @@ const AXIS_TOP_THOUSANDS = 60;
 const AXIS_STEP_THOUSANDS = 20;
 const CHART_TOP_CENTS = AXIS_TOP_THOUSANDS * CENTS_PER_THOUSAND;
 const AXIS_TICKS = Array.from({ length: AXIS_TOP_THOUSANDS / AXIS_STEP_THOUSANDS + 1 }, (_, index) => index * AXIS_STEP_THOUSANDS * CENTS_PER_THOUSAND);
-/** Room between the axis labels and the bottom edge, the dot's radius, and how far the pay line rises above the curve. */
 const TICK_LIFT = 6;
 const DOT_RADIUS = 8;
 const MARKER_OVERHANG = 12;
-/** First and last axis labels sit inside the chart; the rest center on their tick. */
 type TextAnchor = 'start' | 'middle' | 'end';
 const EDGE_ANCHORS: Record<number, TextAnchor> = { 0: 'start', [CHART_TOP_CENTS]: 'end' };
 const tickAnchor = (tick: number): TextAnchor => EDGE_ANCHORS[tick] ?? 'middle';
-
 const chartX = (cents: number) => CHART.left + (cents / CHART_TOP_CENTS) * (CHART.width - CHART.left - CHART.right);
 const chartY = (cents: number) => CHART.top + (1 - cents / EIC_CURVE.maximumCents) * (CHART.height - CHART.top - CHART.bottom);
 
-/** The twelve months after the refund arrives, as "Mar 2027" labels. */
+/** The months after the refund arrives, as "Mar 2027" labels. */
 function monthsFrom(yearMonth: string, count: number) {
   const [year, month] = yearMonth.split('-').map(Number);
   return Array.from({ length: count }, (_, index) => new Date(Date.UTC(year, month - 1 + index, 1)))
     .map((date) => date.toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }));
-}
-
-function StepHeading({ number, children }: { number: number; children: string }) {
-  return (
-    <h2 className="tool-step__heading font-heading-lg">
-      <span className="tool-step__number" aria-hidden="true">{number}</span>
-      <span className="usa-sr-only">Step {number}: </span>
-      {children}
-    </h2>
-  );
 }
 
 function CreditCurve({ wagesCents, creditCents }: { wagesCents: number; creditCents: number }) {
@@ -91,207 +72,249 @@ function CreditCurve({ wagesCents, creditCents }: { wagesCents: number; creditCe
 
 export default function TaxCreditsAndBenefitsScreening() {
   const wagesId = useId();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+  const [section, setSection] = useState(BASIC);
+  const [wagesTyped, setWagesTyped] = useState(typedFromCents(SAMPLE_FAMILY.wagesCents));
   const [wagesCents, setWagesCents] = useState(SAMPLE_FAMILY.wagesCents);
   const [consent, setConsent] = useState<'yes' | 'no' | null>(null);
   const tax = useMemo(() => taxReturn(wagesCents), [wagesCents]);
   const snap = useMemo(() => snapScreen(wagesCents), [wagesCents]);
   const months = monthsFrom(SAMPLE_FAMILY.refundMonth, CITATIONS.refundNotCountedMonths);
 
+  const typedWages = centsFromTyped(wagesTyped);
+  const wagesError = typedWages === null || typedWages > MAX_WAGES_CENTS ? 'Enter wages from $0 to $90,000, like 22,200.' : null;
+  const typeWages = (typed: string) => {
+    setWagesTyped(typed);
+    const cents = centsFromTyped(typed);
+    if (cents !== null && cents <= MAX_WAGES_CENTS) setWagesCents(cents);
+  };
+  const chooseWages = (cents: number) => { setWagesCents(cents); setWagesTyped(typedFromCents(cents)); };
+  const goTo = (index: number) => { moved.current = true; setSection(index); };
+
+  // Moving between sections puts focus on the new section's heading, so a screen reader starts there.
+  useEffect(() => {
+    if (moved.current) headingRef.current?.focus();
+  }, [section]);
+
+  const refundLabel = tax.refundCents >= 0 ? 'Federal refund' : 'Federal balance due';
+  const refundFigure = money(Math.abs(tax.refundCents));
+
   return (
-    <>
-      <section className="site-page-head" aria-labelledby="screening-title">
-        <GridContainer>
-          <p className="site-eyebrow site-eyebrow--dark"><Link className="usa-link" to="/tools">Tools</Link></p>
-          <h1 id="screening-title" className="font-heading-2xl margin-top-1">Tax credits and benefits screening</h1>
-          <p className="usa-intro measure-5">
-            Follow one family through a visit to a free tax site: the credits on their return, why the refund does not
-            count against their benefits, and a SNAP screen at the same table.
-          </p>
-          <section className="usa-alert usa-alert--info usa-alert--slim" aria-label="About this tool">
-            <div className="usa-alert__body">
-              <p className="usa-alert__text">
-                A fictional family. The figures come from our code running in your browser on the federal rules for tax
-                year {SAMPLE_FAMILY.taxYear} and the SNAP rules in force in {SAMPLE_FAMILY.filedMonthName}. It is not a
-                tax return or a benefits decision.
-              </p>
-            </div>
-          </section>
-        </GridContainer>
-      </section>
+    <ToolFrame
+      title="Tax credits and benefits screening"
+      titleId="screening-title"
+      parts={[]}
+      about={<ScreeningAbout />}
+    >
+      <dl className="tool-strip tool-strip--monitor" aria-label="Return summary">
+        <div><dt>Tax year</dt><dd>{SAMPLE_FAMILY.taxYear}</dd></div>
+        <div><dt>Filing status</dt><dd>{SAMPLE_FAMILY.filingStatus}</dd></div>
+        <div><dt>Federal AGI</dt><dd>{money(tax.wagesCents)}</dd></div>
+        <div className="tool-strip__total"><dt>{refundLabel}</dt><dd>{refundFigure}</dd></div>
+      </dl>
 
-      <GridContainer className="padding-y-4">
-        <ol className="tool-path" aria-label="The four steps of the visit">
-          {STEPS.map((step, index) => (
-            <li key={step} className="tool-path__step">
-              <span className="tool-path__number" aria-hidden="true">{index + 1}</span>
-              {step}
-            </li>
-          ))}
-        </ol>
-
-        <section className="tool-step" aria-labelledby="step-1">
-          <div id="step-1"><StepHeading number={1}>The family</StepHeading></div>
-          <div className="tool-case">
-            <dl className="tool-case__facts">
-              <div><dt>Household</dt><dd>{SAMPLE_FAMILY.people}</dd></div>
-              <div><dt>Filing status</dt><dd>{SAMPLE_FAMILY.filingStatus}</dd></div>
-              <div><dt>Rent</dt><dd>{money(SAMPLE_FAMILY.rentCents)} a month, utilities included</dd></div>
-              <div><dt>Federal tax withheld</dt><dd>None</dd></div>
-            </dl>
-            <p className="tool-case__result">
-              They file their {SAMPLE_FAMILY.taxYear} return in {SAMPLE_FAMILY.filedMonthName}. Their refund:{' '}
-              <strong>{money(tax.refundCents)}</strong>.
-            </p>
-          </div>
-          <p className="measure-5" id={wagesId}>Choose the parent’s W-2 wages for the year.</p>
-          <div className="tool-choices" role="group" aria-labelledby={wagesId}>
-            {WAGE_CHOICES.map((choice) => (
-              <button
-                key={choice.cents}
-                type="button"
-                className={`usa-button ${wagesCents === choice.cents ? '' : 'usa-button--outline'}`}
-                aria-pressed={wagesCents === choice.cents}
-                onClick={() => { setWagesCents(choice.cents); }}
-              >
-                {choice.label}
-                <span className="tool-choices__note">{choice.note}</span>
-              </button>
+      <div className="tool-app">
+        <nav className="tool-app__menu" aria-label="Sections of the return">
+          <ol>
+            {SECTIONS.map((name, index) => (
+              <li key={name}>
+                <button
+                  type="button"
+                  aria-current={section === index ? 'step' : undefined}
+                  onClick={() => { goTo(index); }}
+                >
+                  <span className="tool-app__menu-number" aria-hidden="true">{index + 1}</span>
+                  {name}
+                </button>
+              </li>
             ))}
-          </div>
-        </section>
+          </ol>
+        </nav>
 
-        <section className="tool-step" aria-labelledby="step-2">
-          <div id="step-2"><StepHeading number={2}>The tax credits</StepHeading></div>
-          <p className="measure-5">
-            Two refundable credits make most of the refund. The Earned Income Tax Credit rises with pay, levels off,
-            then falls. Part of the Child Tax Credit is paid even when the family owes no tax.
-          </p>
-          <figure className="tool-figure" aria-labelledby="curve-caption">
-            <figcaption id="curve-caption" className="tool-figure__caption">
-              Earned Income Tax Credit with two children, by yearly pay
-            </figcaption>
-            <CreditCurve wagesCents={wagesCents} creditCents={tax.eitcCents} />
-            <p className="tool-figure__note">The line marks {money(wagesCents)} in wages: a credit of {money(tax.eitcCents)}.</p>
-          </figure>
-          <figure className="tool-figure" aria-labelledby="refund-caption">
-            <figcaption id="refund-caption" className="tool-figure__caption">What the refund is made of</figcaption>
-            <div className="tool-stack" aria-hidden="true">
-              <div className="tool-stack__part tool-stack__part--eitc" style={{ width: percentOf(tax.eitcCents, tax.refundCents) }} />
-              <div className="tool-stack__part tool-stack__part--ctc" style={{ width: percentOf(tax.refundableChildCreditCents, tax.refundCents) }} />
-            </div>
-            <ul className="tool-stack__key">
-              <li><span className="tool-stack__swatch tool-stack__part--eitc" aria-hidden="true" />Earned Income Tax Credit: {money(tax.eitcCents)}</li>
-              <li><span className="tool-stack__swatch tool-stack__part--ctc" aria-hidden="true" />Child Tax Credit paid as a refund: {money(tax.refundableChildCreditCents)}</li>
-            </ul>
-            {tax.taxCents > 0 && (
-              <p className="tool-figure__note">
-                The Child Tax Credit first covers the {money(tax.taxCents)} in income tax, so the family owes nothing.
-              </p>
-            )}
-          </figure>
-          <details className="tool-worksheet">
-            <summary>See how each amount was worked out</summary>
-            <table className="usa-table usa-table--borderless usa-table--stacked">
-              <caption className="usa-sr-only">Lines of the family’s federal return</caption>
+        <div className="tool-app__page">
+          <h2 ref={headingRef} tabIndex={-1} className="tool-section-title">{SECTIONS[section]}</h2>
+
+          {section === BASIC && (
+            <>
+              <p className="tool-lead">From the family’s intake sheet, Form 13614-C.</p>
+              <dl className="tool-fields">
+                <div><dt>Household</dt><dd>{SAMPLE_FAMILY.people}</dd></div>
+                <div><dt>Filing status</dt><dd>{SAMPLE_FAMILY.filingStatus}</dd></div>
+                <div><dt>Dependents who lived with the parent all year</dt><dd>2</dd></div>
+                <div><dt>Rent</dt><dd>{money(SAMPLE_FAMILY.rentCents)} a month, utilities included</dd></div>
+                <div><dt>Filing in</dt><dd>{SAMPLE_FAMILY.filedMonthName}, at a free tax site</dd></div>
+              </dl>
+            </>
+          )}
+
+          {section === INCOME && (
+            <>
+              <p className="tool-lead">Form W-2 from the parent’s employer.</p>
+              <div className="tool-w2">
+                <MoneyInput id={wagesId} label="Box 1. Wages, tips, other compensation" value={wagesTyped} error={wagesError} onChange={typeWages} />
+                <dl className="tool-fields tool-fields--single">
+                  <div><dt>Box 2. Federal income tax withheld</dt><dd>{money(SAMPLE_FAMILY.withheldCents)}</dd></div>
+                </dl>
+              </div>
+              <div className="tool-quick" role="group" aria-label="Fill in wages">
+                <span className="tool-quick__label" aria-hidden="true">Fill in:</span>
+                {WAGE_CHOICES.map((choice) => (
+                  <button
+                    key={choice.cents}
+                    type="button"
+                    className="tool-quick__button"
+                    aria-pressed={wagesCents === choice.cents && wagesError === null}
+                    onClick={() => { chooseWages(choice.cents); }}
+                  >
+                    {choice.label} <span className="tool-quick__note">{choice.note}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+
+          {section === CREDITS && (
+            <>
+              <table className="usa-table usa-table--borderless tool-sheet">
+                <caption className="usa-sr-only">Refundable credits on the return</caption>
+                <thead><tr><th scope="col">Credit</th><th scope="col" className="tool-sheet__number">Amount</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Earned Income Tax Credit</th><td className="tool-sheet__number">{money(tax.eitcCents)}</td></tr>
+                  <tr><th scope="row">Child Tax Credit used against the tax</th><td className="tool-sheet__number">{money(tax.childCreditUsedCents)}</td></tr>
+                  <tr><th scope="row">Child Tax Credit paid as a refund</th><td className="tool-sheet__number">{money(tax.refundableChildCreditCents)}</td></tr>
+                </tbody>
+              </table>
+              <figure className="tool-chart" aria-labelledby="curve-caption">
+                <figcaption id="curve-caption" className="tool-caption">Earned Income Tax Credit with two children, by yearly pay</figcaption>
+                <CreditCurve wagesCents={wagesCents} creditCents={tax.eitcCents} />
+                <p className="tool-note">The line marks {money(wagesCents)} in wages: Earned Income Tax Credit: {money(tax.eitcCents)}.</p>
+              </figure>
+            </>
+          )}
+
+          {section === SUMMARY && (
+            <table className="usa-table usa-table--borderless tool-sheet">
+              <caption className="usa-sr-only">Lines of the federal return</caption>
               <thead>
-                <tr>
-                  <th scope="col">Line</th>
-                  <th scope="col">Amount</th>
-                  <th scope="col">Source</th>
-                </tr>
+                <tr><th scope="col">Line</th><th scope="col" className="tool-sheet__number">Amount</th></tr>
               </thead>
               <tbody>
                 {tax.lines.map((line) => (
                   <tr key={line.label}>
-                    <th scope="row" data-label="Line">{line.label}</th>
-                    <td data-label="Amount">{money(line.cents)}</td>
-                    <td data-label="Source">{line.citation ?? 'Worked out from the lines above'}</td>
+                    <th scope="row">
+                      {line.label}
+                      <span className="tool-sheet__source">{line.citation ? plainCitation(line.citation) : 'Worked out from the lines above'}</span>
+                    </th>
+                    <td className="tool-sheet__number">{line.cents < 0 ? `${money(-line.cents)} due` : money(line.cents)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </details>
-        </section>
+          )}
 
-        <section className="tool-step" aria-labelledby="step-3">
-          <div id="step-3"><StepHeading number={3}>The refund and benefits</StepHeading></div>
-          <p className="measure-5">
-            Families often worry that a large refund will cost them their benefits. It cannot. Federal law bars any
-            federal or federally funded program from counting the refund as income, or as savings for 12 months.
-          </p>
-          <figure className="tool-figure" aria-labelledby="months-caption">
-            <figcaption id="months-caption" className="tool-figure__caption">
-              The {money(tax.refundCents)} refund arrives in {months[0]}. It is not counted through {months.at(-1)}.
-            </figcaption>
-            <ol className="tool-months" aria-label="Months the refund is not counted">
-              {months.map((month) => <li key={month}>{month}</li>)}
-            </ol>
-          </figure>
-          <p className="text-base-dark">Source: {CITATIONS.refundNotCounted}.</p>
-        </section>
-
-        <section className="tool-step" aria-labelledby="step-4">
-          <div id="step-4"><StepHeading number={4}>Benefits screening</StepHeading></div>
-          <p className="measure-5">
-            The site asks before it uses anything from the return for a benefits screen. Saying no never changes or
-            delays the family’s tax help.
-          </p>
-          <div className="tool-consent">
-            <p className="tool-consent__question">May we use your pay and household from this return to check for SNAP?</p>
-            <div className="tool-consent__buttons" role="group" aria-label="The family’s answer">
-              <button type="button" className={`usa-button ${consent === 'yes' ? '' : 'usa-button--outline'}`} aria-pressed={consent === 'yes'} onClick={() => { setConsent('yes'); }}>
-                Yes, check for SNAP
-              </button>
-              <button type="button" className={`usa-button ${consent === 'no' ? '' : 'usa-button--outline'}`} aria-pressed={consent === 'no'} onClick={() => { setConsent('no'); }}>
-                No, thanks
-              </button>
-            </div>
-          </div>
-          <div aria-live="polite">
-            {consent === 'no' && (
-              <p className="tool-figure">No screen is run. The return is filed the same way, on the same day.</p>
-            )}
-            {consent === 'yes' && (
-              <figure className="tool-figure" aria-labelledby="snap-caption">
-                <figcaption id="snap-caption" className="tool-figure__caption">
-                  Estimated SNAP a month, on {money(snap.monthlyPayCents)} of monthly pay
-                </figcaption>
-                {snap.eligible ? (
-                  <>
-                    <div className="tool-bar">
-                      <div className="tool-bar__label">Estimate</div>
-                      <div className="tool-bar__track" aria-hidden="true">
-                        <div className="tool-bar__fill tool-bar__fill--correct" style={{ width: percentOf(snap.benefitCents, snap.maximumBenefitCents) }} />
-                      </div>
-                      <div className="tool-bar__value">{money(snap.benefitCents)}</div>
-                    </div>
-                    <p className="tool-figure__note">
-                      Bar runs up to the {money(snap.maximumBenefitCents)} maximum for 3 people. With the family’s yes,
-                      the site refers them to the benefits agency, which decides.
-                    </p>
-                  </>
-                ) : (
-                  <p className="margin-y-0">
-                    {money(snap.monthlyPayCents)} a month is over the {money(snap.grossLimitCents ?? 0)} gross income
-                    limit for 3 people, so the screen does not refer the family for SNAP.
+          {section === BENEFITS && (
+            <>
+              {tax.refundCents > 0 && (
+                <div className="tool-protect">
+                  <p className="tool-protect__text">
+                    The {money(tax.refundCents)} refund arrives in {months[0]}. It is not counted through {months.at(-1)}.
                   </p>
+                  <ol className="tool-months" aria-label="Months the refund is not counted">
+                    {months.map((month) => <li key={month}>{month}</li>)}
+                  </ol>
+                  <p className="tool-source">Source: {plainCitation(CITATIONS.refundNotCounted)}.</p>
+                </div>
+              )}
+              <fieldset className="usa-fieldset tool-consent">
+                <legend className="tool-consent__question">May we use your pay and household from this return to check for SNAP?</legend>
+                <p className="tool-note">Saying no never changes or delays the family’s tax help.</p>
+                <div className="tool-consent__buttons">
+                  <button type="button" className={`usa-button ${consent === 'yes' ? '' : 'usa-button--outline'}`} aria-pressed={consent === 'yes'} onClick={() => { setConsent('yes'); }}>
+                    Yes, check for SNAP
+                  </button>
+                  <button type="button" className={`usa-button ${consent === 'no' ? '' : 'usa-button--outline'}`} aria-pressed={consent === 'no'} onClick={() => { setConsent('no'); }}>
+                    No, thanks
+                  </button>
+                </div>
+              </fieldset>
+              <div aria-live="polite">
+                {consent === 'no' && <p className="tool-result">No screen is run. The return is filed the same way, on the same day.</p>}
+                {consent === 'yes' && (
+                  <div className="tool-result">
+                    {snap.eligible ? (
+                      <>
+                        <p className="tool-total__label">Estimated SNAP a month, on {money(snap.monthlyPayCents)} of monthly pay</p>
+                        <p className="tool-total__figure">{money(snap.benefitCents)}</p>
+                        <div className="tool-meter" aria-hidden="true">
+                          <div className="tool-meter__fill" style={{ width: percentOf(snap.benefitCents, snap.maximumBenefitCents) }} />
+                        </div>
+                        <p className="tool-note">
+                          Out of the {money(snap.maximumBenefitCents)} maximum for 3 people. With the family’s yes, the site
+                          refers them to the benefits agency, which decides.
+                        </p>
+                      </>
+                    ) : (
+                      <p className="margin-y-0">
+                        {money(snap.monthlyPayCents)} a month is over the {money(snap.grossLimitCents ?? 0)} gross income
+                        limit for 3 people, so the screen does not refer the family for SNAP.
+                      </p>
+                    )}
+                  </div>
                 )}
-              </figure>
+              </div>
+              <p className="tool-source">
+                Sources: {[...new Set([plainCitation(CITATIONS.consentToShare), plainCitation(snap.maximumCitation), plainCitation(snap.grossLimitCitation)])].join('; ')}.
+              </p>
+            </>
+          )}
+
+          <div className="tool-app__pager">
+            {section > BASIC && (
+              <button type="button" className="usa-button usa-button--unstyled" onClick={() => { goTo(section - 1); }}>
+                Back to {SECTIONS[section - 1]}
+              </button>
+            )}
+            {section < BENEFITS && (
+              <button type="button" className="usa-button" onClick={() => { goTo(section + 1); }}>
+                Continue to {SECTIONS[section + 1]}
+              </button>
             )}
           </div>
-          <p className="text-base-dark">
-            Sources: {[...new Set([CITATIONS.consentToShare, plainCitation(snap.maximumCitation), plainCitation(snap.grossLimitCitation)])].join('; ')}.
-          </p>
-        </section>
+        </div>
+      </div>
+    </ToolFrame>
+  );
+}
 
-        <section className="tool-step" aria-labelledby="screening-next">
-          <h2 id="screening-next" className="font-heading-lg">Bringing benefits screening to tax sites</h2>
-          <p className="measure-5">
-            We help free tax programs and benefits agencies plan screening like this: the consent, the hand-off and
-            the rules behind every figure. <Link className="usa-link" to="/contact">Ask us about it</Link>.
-          </p>
-        </section>
-      </GridContainer>
-    </>
+function ScreeningAbout() {
+  return (
+    <div className="tool-about__grid">
+      <div>
+        <h3 className="font-heading-sm">Who it is for</h3>
+        <p>Free tax help programs and the benefits agencies that work with them.</p>
+        <h3 className="font-heading-sm">What it does</h3>
+        <p>
+          It follows a return the way a volunteer works it at a free tax site: the intake sheet, the W-2, the credits
+          and the summary, with the refund always in view. After the return, it asks the family before it uses
+          anything from the return for a SNAP screen, as federal rules on sharing return information require.
+        </p>
+      </div>
+      <div>
+        <h3 className="font-heading-sm">What runs</h3>
+        <p>
+          Our code works a tax year {SAMPLE_FAMILY.taxYear} federal return from the IRS figures for a head of
+          household with two children. The SNAP screen runs the review code from our quality control platform on
+          the federal figures for the 48 States and DC in force in {SAMPLE_FAMILY.filedMonthName}. Each line names
+          the rule behind it.
+        </p>
+        <h3 className="font-heading-sm">What it does not do</h3>
+        <p>
+          The family is fictional. It is not a tax return or a benefits decision, and it does not file anything.
+          Wages are the only figure you can change. We help programs plan screening like this: the consent, the
+          hand-off and the rules behind every figure. <Link className="usa-link" to="/contact">Ask us about it</Link>.
+        </p>
+      </div>
+    </div>
   );
 }

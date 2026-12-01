@@ -29,6 +29,9 @@ test('APS public pages render with unique page metadata on phone and desktop', {
   t.after(() => browser.close());
   for (const width of [390, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
+    // Vite's preview server has no contact API behind it, so the contact page's settings request gets the
+    // answer the local development contact server gives, in place of a refused proxy connection.
+    await page.route('**/api/contact', (route) => route.fulfill({ json: { mode: 'development' } }));
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
@@ -54,41 +57,63 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await page.close();
     }
   }
-  // Walk the SNAP payment accuracy review on a phone with qc_platform's review code.
+  // Work the SNAP payment accuracy review on a phone with qc_platform's review code.
   const review = await browser.newPage({ viewport: { width: 390, height: 900 } });
   const reviewErrors = [];
   review.on('pageerror', (error) => reviewErrors.push(error.message));
   try {
     await review.goto(`${base}/tools/snap-payment-accuracy-review`);
+    await review.getByRole('heading', { level: 1, name: 'SNAP payment accuracy review' }).waitFor();
     await review.getByText('$587', { exact: true }).first().waitFor();
+    await review.getByText('2 Overissuance').waitFor();
     await review.getByText('$180 overpaid. That is more than $59, so it counts as a payment error.').waitFor();
     await review.getByRole('button', { name: /\$1,820/ }).click();
     await review.getByText('$7 overpaid. That is $59 or less, so it is recorded but does not count.').waitFor();
-    await review.getByRole('button', { name: /\$3,000/ }).click();
+    const pay = review.getByLabel('Line 1. Monthly pay the reviewer verified');
+    await pay.fill('3,000');
     await review.getByText(/over the income limit, so all \$587 was paid in error/).waitFor();
+    await review.getByText('4 Ineligible').waitFor();
+    await pay.fill('two thousand');
+    await review.getByText('Enter monthly pay from $0 to $10,000, like 2,300.').waitFor();
     await review.getByText('At a 9.0% error rate, the agency pays 10% of its SNAP benefit costs: $100 million a year for every $1 billion in benefits.').waitFor();
+    await review.getByLabel('Payment error rate', { exact: true }).fill('5');
+    await review.getByText('At a 5.0% error rate, federal funds keep paying all of the agency’s SNAP benefit costs.').waitFor();
+    await review.getByLabel('Payment error rate', { exact: true }).fill('11');
+    await review.getByLabel('Yearly SNAP benefits, in millions').fill('1,200');
+    await review.getByText('At a 11.0% error rate, the agency pays 15% of its SNAP benefit costs: $180 million a year for every $1.2 billion in benefits.').waitFor();
     assert.ok(await review.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the review overflows at 390px');
     assert.deepEqual(reviewErrors, [], 'No runtime errors in the review');
   } finally {
     await review.close();
   }
-  // Walk the tax credits and benefits screening on a phone.
+  // Work the tax credits and benefits screening on a phone, section by section.
   const tool = await browser.newPage({ viewport: { width: 390, height: 900 } });
   const toolErrors = [];
   tool.on('pageerror', (error) => toolErrors.push(error.message));
   try {
     await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
     await tool.getByText('$10,271', { exact: true }).first().waitFor();
-    await tool.getByText('Earned Income Tax Credit: $7,316').waitFor();
+    await tool.getByRole('button', { name: 'Continue to Income' }).click();
+    assert.equal(await tool.evaluate(() => document.activeElement?.textContent), 'Income', 'focus moves to the new section');
+    const wages = tool.getByLabel('Box 1. Wages, tips, other compensation');
+    await tool.getByRole('button', { name: /\$30,000/ }).click();
+    await tool.getByRole('button', { name: 'Credits', exact: true }).click();
+    await tool.getByText('The line marks $30,000 in wages: Earned Income Tax Credit: $6,024.').waitFor();
+    await tool.getByRole('button', { name: 'Income', exact: true }).click();
+    await wages.fill('22,200');
+    await tool.getByRole('button', { name: 'Benefits check', exact: true }).click();
+    await tool.getByText('The $10,271 refund arrives in Mar 2027. It is not counted through Feb 2028.').waitFor();
     await tool.getByRole('button', { name: 'Yes, check for SNAP' }).click();
     await tool.getByText('$539', { exact: true }).waitFor();
-    await tool.getByRole('button', { name: /\$30,000/ }).click();
-    await tool.getByText('Earned Income Tax Credit: $6,024').waitFor();
-    await tool.getByText('$305', { exact: true }).waitFor();
-    await tool.getByRole('button', { name: /\$45,000/ }).click();
+    await tool.getByRole('button', { name: 'Income', exact: true }).click();
+    await tool.getByLabel('Box 1. Wages, tips, other compensation').fill('45000');
+    await tool.getByRole('button', { name: 'Benefits check', exact: true }).click();
     await tool.getByText(/over the \$2,960 gross income limit for 3 people/).waitFor();
     await tool.getByRole('button', { name: 'No, thanks' }).click();
     await tool.getByText('No screen is run. The return is filed the same way, on the same day.').waitFor();
+    await tool.getByRole('button', { name: 'Income', exact: true }).click();
+    await tool.getByLabel('Box 1. Wages, tips, other compensation').fill('90,000');
+    await tool.getByText('Federal balance due').waitFor();
     assert.ok(await tool.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the screening overflows at 390px');
     assert.deepEqual(toolErrors, [], 'No runtime errors in the screening');
   } finally {
