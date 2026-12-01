@@ -14,7 +14,7 @@ const sites = [
     root: fileURLToPath(new URL('..', import.meta.url)),
     name: 'APS',
     metadata: APS_METADATA,
-    paths: ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/snap-medical-exemption-form-checker', '/contact', '/privacy', '/terms'],
+    paths: ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/snap-medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/contact', '/privacy', '/terms'],
     navigationPath: '/services',
   },
 ];

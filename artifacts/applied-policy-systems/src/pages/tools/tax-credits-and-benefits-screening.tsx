@@ -1,7 +1,8 @@
 import './tax-credits-and-benefits-screening.css';
 import { Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
-import { ToolAbout, ToolBar, ToolFacts, money } from '../../components/tool-parts';
+import { ToolAbout, ToolBar, ToolFacts, money, ToolWalkthrough } from '../../components/tool-parts';
+import { TOOL_VIDEOS } from '../../content/tool-videos';
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD } from '../../tools/tax-credits-and-benefits-screening/sample-family.js';
 import type { FilingStatus, Household } from '../../tools/tax-credits-and-benefits-screening/run-screening.js';
 import { FILING_STATUSES, LIMITS } from './tax-credits-and-benefits-screening-questions.js';
@@ -557,6 +558,7 @@ export default function TaxCreditsAndBenefitsScreening() {
 
       {(screen === 'start' || screen === 'results') && (
         <ToolAbout>
+          <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} />
           <ToolFacts
             facts={[
               { term: 'Rules', detail: `Federal tax year ${SAMPLE_FAMILY.taxYear}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}.` },
@@ -594,7 +596,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       <p className="eyebrow"><Link to="/tools" data-testid="link-tool-back">Tools</Link></p>
       <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
       <p className="screener-lede">See what a family may get back at tax time, and whether they may get SNAP.</p>
-      <p>4 questions. Have their W-2s and rent at hand. Nothing is sent anywhere.</p>
+      <p>4 questions. Have their W-2s and rent at hand. Nothing you type is sent.</p>
       <button type="button" className="screener-primary screener-start-button" onClick={onStart}>
         Start now
         <svg className="screener-start-arrow" aria-hidden="true" focusable="false" viewBox="0 0 33 40" width="17" height="19"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" /></svg>
