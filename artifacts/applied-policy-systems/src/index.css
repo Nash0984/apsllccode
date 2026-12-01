@@ -266,58 +266,126 @@
   font-size: 1rem;
 }
 
-/* Tools: the step pages both tools use. Every picture repeats its numbers in text beside it (WCAG 1.1.1, 1.4.1). */
-.tool-path { display: grid; gap: 0.75rem; padding: 0; margin: 0 0 1rem; list-style: none; counter-reset: none; }
-@media (width >= 40em) { .tool-path { grid-template-columns: repeat(4, 1fr); } }
-.tool-path__step { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--aps-mist); color: var(--aps-ink); font-weight: 700; }
-.tool-path__number, .tool-step__number { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--aps-ink); color: #fff; font-weight: 700; }
-.tool-step { padding: 2rem 0; border-top: 1px solid #dfe1e2; }
-.tool-step__heading { display: flex; align-items: center; gap: 0.75rem; margin-top: 0; }
-.tool-case { padding: 1.25rem; border-left: 0.5rem solid var(--aps-teal); border-radius: 0.5rem; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 15%); max-width: 44rem; }
-.tool-case__facts { display: grid; gap: 0.75rem; margin: 0; }
-@media (width >= 30em) { .tool-case__facts { grid-template-columns: 1fr 1fr; } }
-.tool-case__facts dt { color: #565c65; font-size: 0.95rem; }
-.tool-case__facts dd { margin: 0; font-weight: 700; font-size: 1.1rem; }
-.tool-case__result { margin: 1rem 0 0; font-size: 1.25rem; }
-.tool-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-width: 44rem; }
-@media (width >= 40em) { .tool-choices { grid-template-columns: repeat(4, 1fr); } }
-.tool-choices .usa-button { display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-height: 44px; margin: 0; }
-.tool-choices__note { font-size: 0.875rem; font-weight: 400; }
-.tool-slider { max-width: 30rem; margin-top: 1rem; }
-.tool-slider__value { margin: 0.25rem 0 0; font-weight: 700; }
-.tool-figure { margin: 1.5rem 0; padding: 1.25rem; border-radius: 0.5rem; background: #f7f9fa; max-width: 44rem; }
-.tool-figure__caption { margin-bottom: 1rem; font-weight: 700; color: var(--aps-ink); }
-.tool-figure__note { margin: 0.75rem 0 0; color: #565c65; font-size: 0.95rem; }
-.tool-bar { display: grid; grid-template-columns: 8.5rem 1fr 4.5rem; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; }
-.tool-bar__label { font-weight: 700; }
-.tool-bar__track { height: 2rem; border-radius: 0.25rem; background: #dfe1e2; overflow: hidden; }
-.tool-bar__fill { height: 100%; transition: width 0.25s ease; }
-.tool-bar__fill--agency { background: var(--aps-teal); }
-.tool-bar__fill--correct { background: var(--aps-ink); }
-.tool-bar__value { font-weight: 700; text-align: right; font-size: 1.1rem; }
-.tool-scale { position: relative; height: 3rem; margin: 2.5rem 0 1.75rem; border-radius: 0.25rem; background: #f4cfd0; }
-.tool-scale__safe { display: flex; align-items: center; height: 100%; padding-left: 0.5rem; border-radius: 0.25rem 0 0 0.25rem; background: #b8e1c7; font-size: 0.875rem; font-weight: 700; white-space: nowrap; overflow: hidden; }
-.tool-scale__line { position: absolute; top: -0.5rem; bottom: -0.5rem; width: 0; border-left: 3px dashed var(--aps-ink); }
-.tool-scale__line span { position: absolute; top: 100%; left: -1.5rem; margin-top: 0.25rem; font-size: 0.875rem; font-weight: 700; }
-.tool-scale__marker { position: absolute; top: 50%; width: 1.25rem; height: 1.25rem; margin: -0.625rem 0 0 -0.625rem; border: 3px solid #fff; border-radius: 50%; background: #00703c; box-shadow: 0 0 0 2px var(--aps-ink); transition: left 0.25s ease; }
-.tool-scale__marker--counts { background: #b50909; }
-.tool-scale__marker span { position: absolute; bottom: 150%; left: 50%; transform: translateX(-50%); padding: 0.1rem 0.4rem; border-radius: 0.25rem; background: var(--aps-ink); color: #fff; font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
-.tool-bill__controls { max-width: 28rem; }
-.tool-tiers { position: relative; display: flex; height: 3.5rem; border-radius: 0.25rem; overflow: visible; }
-.tool-tiers__band { display: flex; align-items: center; justify-content: center; border-right: 2px solid #fff; overflow: hidden; opacity: 0.55; }
-.tool-tiers__band strong { font-size: 1.1rem; }
-.tool-tiers__band--active { opacity: 1; outline: 3px solid var(--aps-ink); outline-offset: -3px; }
-.tool-tiers__band--tier-0 { background: #b8e1c7; }
-.tool-tiers__band--tier-1 { background: #ffe396; }
-.tool-tiers__band--tier-2 { background: #ffbc78; }
-.tool-tiers__band--tier-3 { background: #f4a6a8; }
-.tool-tiers__marker { position: absolute; top: -0.5rem; bottom: -0.5rem; width: 0; margin-left: -2px; border-left: 4px solid var(--aps-ink); transition: left 0.15s ease; }
-.tool-tiers__axis { position: relative; height: 1.5rem; margin: 0.5rem 0.75rem 0; font-size: 0.875rem; font-weight: 700; }
-.tool-tiers__axis span { position: absolute; transform: translateX(-50%); }
-.tool-bill__share { max-width: 44rem; }
-.tool-worksheet { max-width: 60rem; }
-.tool-worksheet summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; color: var(--aps-teal-dark); }
-.tool-worksheet th[scope='row'] { font-weight: 400; }
+/* Tools. Each tool page is laid out like the working tool it stands for: no cards, no shadows. Parts are
+   split by rules and spacing, as GOV.UK and USWDS forms are. Every picture repeats its numbers in text
+   (WCAG 1.1.1, 1.4.1). */
+
+/* The service bar under the site menu: the tool's name and its parts (GOV.UK service navigation). */
+.tool-bar-top { padding: 1rem 0 0; background: var(--aps-ink); color: #fff; }
+.tool-bar-top a { color: #fff; }
+.tool-bar-top a:visited { color: #fff; }
+.tool-bar-top__back { margin: 0; font-size: 0.95rem; }
+.tool-bar-top__back a { color: var(--aps-gold-light); }
+.tool-bar-top__title { margin: 0.25rem 0 0.75rem; font-size: 1.75rem; line-height: 1.2; }
+.tool-bar-top__parts { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+.tool-bar-top__parts a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.tool-body { padding-top: 1.5rem; padding-bottom: 2.5rem; }
+
+/* A strip of case or return facts across the top of the tool. */
+.tool-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0 0 1.5rem; border-top: 3px solid var(--aps-ink); border-bottom: 1px solid #a9aeb1; }
+@media (width >= 40em) { .tool-strip { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); } }
+.tool-strip > div { padding: 0.6rem 0.75rem 0.6rem 0; }
+.tool-strip dt { color: #565c65; font-size: 0.875rem; }
+.tool-strip dd { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.tool-strip--monitor { position: sticky; top: 0; z-index: 2; background: #fff; }
+.tool-strip__total dd { font-size: 1.5rem; color: var(--aps-teal); }
+
+.tool-section-title { margin: 0 0 0.75rem; font-size: 1.35rem; }
+.tool-section-title:focus { outline: 0.25rem solid #2491ff; outline-offset: 0.25rem; }
+.tool-form-number { margin-left: 0.5rem; color: #565c65; font-size: 0.95rem; font-weight: 400; }
+.tool-lead { max-width: 44rem; margin: 0 0 1rem; }
+.tool-note { margin: 0.5rem 0 0; color: #3d4551; font-size: 0.95rem; }
+.tool-source { margin: 0.75rem 0 0; color: #565c65; font-size: 0.875rem; }
+.tool-caption { margin-bottom: 0.5rem; text-align: left; font-weight: 700; }
+
+/* Two columns on a wide screen: the work on the left, the answer kept in view on the right. */
+.tool-split { display: grid; gap: 2rem; }
+@media (width >= 64em) {
+  .tool-split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+  .tool-split__side { position: sticky; top: 1rem; }
+  .tool-split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.tool-panel { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 3px solid var(--aps-ink); }
+
+/* Entry boxes and the quick fill row under them. */
+.tool-entry { max-width: 36rem; margin-bottom: 1rem; }
+.tool-money, .tool-percent { max-width: 14rem; }
+.tool-inputs { display: grid; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+@media (width >= 40em) { .tool-inputs { grid-template-columns: repeat(2, minmax(0, 18rem)); } }
+.tool-range { max-width: 18rem; margin-top: 0.75rem; }
+.tool-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
+.tool-quick__label { font-size: 0.95rem; color: #3d4551; }
+.tool-quick__button { min-height: 44px; padding: 0.35rem 0.75rem; border: 1px solid #71767a; border-radius: 0.25rem; background: #fff; color: var(--aps-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.tool-quick__button:hover { border-color: var(--aps-ink); background: #f0f0f0; }
+.tool-quick__button:focus-visible { outline: 0.25rem solid #2491ff; outline-offset: 0.1rem; }
+.tool-quick__button[aria-pressed='true'] { border-color: var(--aps-ink); background: var(--aps-ink); color: #fff; }
+.tool-quick__note { font-weight: 400; }
+
+/* Worksheet tables: line numbers, items with their source under them, figures right-aligned. */
+.tool-table-scroll { overflow-x: auto; }
+.tool-sheet { width: 100%; margin: 0; font-size: 1rem; }
+.tool-sheet th, .tool-sheet td { padding: 0.55rem 0.5rem; vertical-align: top; }
+.tool-sheet thead th { border-bottom: 2px solid var(--aps-ink); font-size: 0.875rem; }
+.tool-sheet tbody th { font-weight: 400; }
+.tool-sheet__line { width: 2.5rem; color: #565c65; font-variant-numeric: tabular-nums; }
+.tool-sheet__number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tool-sheet__source { display: block; margin-top: 0.15rem; color: #565c65; font-size: 0.8rem; }
+.tool-sheet__entered { background: var(--aps-mist); }
+.tool-sheet__changed { font-weight: 700; color: #b50909; }
+.tool-sheet__stopped { color: #565c65; font-size: 0.875rem; }
+
+/* The review summary and its finding. */
+.tool-summary { margin: 0; border-top: 1px solid #a9aeb1; }
+.tool-summary > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #dfe1e2; }
+.tool-summary dt { color: #3d4551; }
+.tool-summary dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.tool-finding { margin-top: 1rem; padding: 0.75rem 0 0.75rem 1rem; border-left: 0.35rem solid; }
+.tool-finding--counts { border-color: #b50909; }
+.tool-finding--clear { border-color: #00703c; }
+.tool-finding__tag { margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; font-size: 0.875rem; }
+.tool-finding--counts .tool-finding__tag { color: #b50909; }
+.tool-finding--clear .tool-finding__tag { color: #00703c; }
+.tool-finding__text { margin: 0.25rem 0 0; font-size: 1.1rem; }
+
+/* Cost share: the tier table beside the yearly figure. */
+.tool-tiers { width: 100%; margin: 0; }
+.tool-tiers th, .tool-tiers td { padding: 0.55rem 0.5rem; }
+.tool-tiers thead th { border-bottom: 2px solid var(--aps-ink); font-size: 0.875rem; }
+.tool-tiers tbody th { font-weight: 400; }
+.tool-tiers__active th, .tool-tiers__active td { background: var(--aps-mist); font-weight: 700; }
+.tool-tiers__here { margin-left: 0.5rem; color: var(--aps-teal); font-size: 0.875rem; }
+.tool-total__label { margin: 0; color: #3d4551; }
+.tool-total__figure { margin: 0.15rem 0 0.5rem; font-size: 2.5rem; font-weight: 700; line-height: 1.1; color: var(--aps-ink); font-variant-numeric: tabular-nums; }
+.tool-total__text { margin: 0.75rem 0 0; max-width: 32rem; }
+.tool-meter { height: 0.75rem; max-width: 24rem; background: #dfe1e2; }
+.tool-meter__fill { height: 100%; background: var(--aps-teal); transition: width 0.25s ease; }
+
+/* The return: a section menu beside the page, like the menu in VITA tax software. */
+.tool-app { display: grid; gap: 1.5rem; }
+@media (width >= 48em) { .tool-app { grid-template-columns: 14rem minmax(0, 1fr); align-items: start; } }
+.tool-app__menu ol { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0 0 0.25rem; list-style: none; border-bottom: 1px solid #dfe1e2; }
+@media (width >= 48em) { .tool-app__menu ol { flex-direction: column; flex-wrap: nowrap; border-bottom: 0; border-right: 1px solid #dfe1e2; padding: 0 1rem 0 0; } }
+.tool-app__menu button { display: flex; align-items: center; gap: 0.5rem; width: auto; min-height: 44px; padding: 0.4rem 0.6rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--aps-ink); font: inherit; text-align: left; cursor: pointer; }
+@media (width >= 48em) { .tool-app__menu button { border-bottom: 0; border-left: 4px solid transparent; } }
+.tool-app__menu button:hover { background: #f0f0f0; }
+.tool-app__menu button:focus-visible { outline: 0.25rem solid #2491ff; outline-offset: -0.25rem; }
+.tool-app__menu button[aria-current='step'] { border-color: var(--aps-teal); background: var(--aps-mist); font-weight: 700; }
+.tool-app__menu-number { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #dfe1e2; font-size: 0.875rem; font-weight: 700; }
+.tool-app__menu button[aria-current='step'] .tool-app__menu-number { background: var(--aps-ink); color: #fff; }
+.tool-app__page { min-width: 0; }
+.tool-app__pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #dfe1e2; }
+.tool-app__pager .usa-button { margin: 0; min-height: 44px; }
+.tool-app__pager .usa-button:only-child:not(.usa-button--unstyled) { margin-left: auto; }
+
+.tool-fields { display: grid; gap: 0; margin: 0; max-width: 40rem; border-top: 1px solid #a9aeb1; }
+.tool-fields > div { display: grid; gap: 0.15rem; padding: 0.6rem 0; border-bottom: 1px solid #dfe1e2; }
+@media (width >= 40em) { .tool-fields > div { grid-template-columns: 16rem 1fr; gap: 1rem; } }
+.tool-fields dt { color: #3d4551; }
+.tool-fields dd { margin: 0; font-weight: 700; }
+.tool-fields--single { margin-top: 1rem; }
+.tool-w2 { max-width: 40rem; padding: 1rem 0; border-top: 3px solid var(--aps-ink); }
+.tool-chart { margin: 1.5rem 0 0; max-width: 40rem; }
+
 .tool-curve { display: block; width: 100%; height: auto; }
 .tool-curve__area { fill: #b8e1c7; }
 .tool-curve__line { fill: none; stroke: var(--aps-teal-dark); stroke-width: 3; }
@@ -326,16 +394,42 @@
 @media (width >= 40em) { .tool-curve__tick { font-size: 16px; } }
 .tool-curve__marker { stroke: var(--aps-ink); stroke-width: 3; stroke-dasharray: 6 4; transition: x1 0.25s ease, x2 0.25s ease; }
 .tool-curve__dot { fill: var(--aps-ink); stroke: #fff; stroke-width: 3; transition: cx 0.25s ease, cy 0.25s ease; }
-.tool-stack { display: flex; height: 2rem; border-radius: 0.25rem; overflow: hidden; background: #dfe1e2; }
-.tool-stack__part { height: 100%; transition: width 0.25s ease; }
-.tool-stack__part--eitc { background: var(--aps-teal); }
-.tool-stack__part--ctc { background: var(--aps-ink); }
-.tool-stack__key { display: grid; gap: 0.5rem; padding: 0; margin: 0.75rem 0 0; list-style: none; font-weight: 700; }
-.tool-stack__swatch { display: inline-block; width: 1rem; height: 1rem; margin-right: 0.5rem; border-radius: 0.2rem; vertical-align: -0.15rem; }
-.tool-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; padding: 0; margin: 0; list-style: none; }
+
+.tool-protect { max-width: 44rem; margin-bottom: 1.5rem; }
+.tool-protect__text { margin: 0 0 0.5rem; font-weight: 700; }
+.tool-months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 0; margin: 0; list-style: none; }
 @media (width >= 40em) { .tool-months { grid-template-columns: repeat(6, 1fr); } }
-.tool-months li { padding: 0.5rem 0.25rem; border-radius: 0.25rem; background: #b8e1c7; color: var(--aps-ink); font-weight: 700; text-align: center; }
-.tool-consent { padding: 1.25rem; border-left: 0.5rem solid var(--aps-gold); border-radius: 0.5rem; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 15%); max-width: 44rem; }
-.tool-consent__question { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 700; }
-.tool-consent__buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tool-months li { padding: 0.4rem 0.25rem; background: #b8e1c7; color: var(--aps-ink); font-size: 0.875rem; font-weight: 700; text-align: center; }
+
+.tool-consent { max-width: 44rem; margin: 0; padding: 1rem 0 0; border-top: 3px solid var(--aps-ink); }
+.tool-consent__question { margin: 0; padding: 0; font-size: 1.15rem; font-weight: 700; }
+.tool-consent__buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .tool-consent__buttons .usa-button { min-height: 44px; margin: 0; }
+.tool-result { max-width: 44rem; margin: 1.5rem 0 0; padding-left: 1rem; border-left: 0.35rem solid var(--aps-teal); }
+
+/* "How this tool works": after the tool, in two columns on a wide screen. */
+.tool-about { padding: 2rem 0 3rem; background: #f7f9fa; border-top: 1px solid #dfe1e2; }
+.tool-about__grid { display: grid; gap: 0 3rem; }
+@media (width >= 48em) { .tool-about__grid { grid-template-columns: 1fr 1fr; } }
+.tool-about__grid p { max-width: 36rem; }
+.tool-about__grid h3 { margin-bottom: 0.25rem; }
+
+/* The Tools page: one row per tool, split by rules. */
+.tool-list { margin: 0; padding: 0; list-style: none; border-top: 3px solid var(--aps-ink); }
+.tool-list__row { display: grid; gap: 0.5rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid #a9aeb1; }
+@media (width >= 48em) { .tool-list__row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.tool-list__works { margin: 0.35rem 0 0; color: #3d4551; }
+.tool-list__for { margin: 0.75rem 0 0; }
+.tool-list__label { font-weight: 700; }
+.tool-list__note { margin: 0.35rem 0 0; color: #565c65; font-size: 0.95rem; }
+.tool-split > *, .tool-inputs > * { min-width: 0; }
+.tool-app > * { min-width: 0; }
+@media (width >= 48em) { .tool-app__menu button { width: 100%; } }
+.tool-narrow { display: none; }
+@media (width < 40em) {
+  .tool-wide { display: none; }
+  .tool-narrow { display: inline; }
+  .tool-sheet { font-size: 0.95rem; }
+  .tool-sheet th, .tool-sheet td { padding: 0.5rem 0.25rem; }
+  .tool-sheet__line { width: 1.75rem; }
+}
