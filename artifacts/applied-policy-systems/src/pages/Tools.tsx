@@ -8,7 +8,7 @@ const POSTER = `${import.meta.env.BASE_URL}videos/snap-quality-control-review-po
 const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://snap-review.appliedpolicysystems.com';
 
-/** The three tools that run on this site: each row is its name, one line on what it answers, who it is for and the action. */
+/** The three tools that run in the browser: each row is its name, one line on what it answers, who it is for and the action. */
 const IN_BROWSER = [
   {
     id: 'tool-screening',
@@ -51,30 +51,25 @@ export default function Tools() {
           </p>
         </header>
 
-        <section className="tools-group" aria-labelledby="tools-in-browser">
-          <h2 id="tools-in-browser">Run them here</h2>
-          <p className="tools-group-note">They run in your browser. Nothing you type is sent.</p>
+        <section className="tools-group" aria-labelledby="tools-all">
+          <h2 id="tools-all" className="sr-only">All tools</h2>
           <ul className="tools-list">
             {IN_BROWSER.map((tool) => (
               <li key={tool.id} className="tools-item">
                 <h3 id={tool.id}><Link to={tool.to}>{tool.name}</Link></h3>
                 <p>{tool.answers}</p>
                 <p className="tools-for"><span>For</span> {tool.forWhom}</p>
+                <p className="tools-where">Runs in your browser. Nothing you type is sent.</p>
                 <p className="tools-action">
                   <Link className="button" to={tool.to} data-testid={tool.testId}>{tool.action}</Link>
                 </p>
               </li>
             ))}
-          </ul>
-        </section>
-
-        <section className="tools-group" aria-labelledby="tools-elsewhere">
-          <h2 id="tools-elsewhere">On its own site</h2>
-          <ul className="tools-list">
             <li className="tools-item">
               <h3 id="tool-policy-manual"><a href={POLICY_MANUAL}>Living Policy Manual</a></h3>
               <p>Look up tax and benefit rules across 14 programs, each with its source’s exact words.</p>
               <p className="tools-for"><span>For</span> Benefits navigators, outreach groups and policy staff</p>
+              <p className="tools-where">Opens at tax-benefits-policy-system.onrender.com.</p>
               <p className="tools-action">
                 <a className="button" href={POLICY_MANUAL} data-testid="link-tool-policy-manual-run">Open the manual</a>
               </p>
@@ -87,52 +82,50 @@ export default function Tools() {
                 </p>
               </details>
             </li>
+            <li className="tools-item tools-recording">
+              <div>
+                <h3 id="tool-qc-review">SNAP quality control review</h3>
+                <p>Our SNAP quality control review platform, from a sampled case to the supervisor’s sign-off.</p>
+                <p className="tools-for"><span>For</span> State quality control reviewers, supervisors and payment accuracy teams</p>
+                <p className="tools-where">Opens at snap-review.appliedpolicysystems.com.</p>
+                <p className="tools-action">
+                  <a className="button" href={QC_PLATFORM} data-testid="link-tool-qc-platform-run">Open the review platform</a>
+                </p>
+                <details className="tools-tip">
+                  <summary>Before you open it</summary>
+                  <p id="tool-qc-platform-note">
+                    The cases are fictional, in Example State. Sign in as a QC reviewer, QC manager, QC director or policy
+                    staff. It runs on a free host that sleeps when no one is using it, so the first load can take a minute.
+                  </p>
+                </details>
+                <details className="tools-tip">
+                  <summary>What happens in the recording</summary>
+                  <p>
+                    A reviewer verifies a household’s wages, the platform recomputes the benefit and finds a $162
+                    overissuance over the $59 error threshold, and a supervisor clears the case.
+                  </p>
+                </details>
+              </div>
+              <figure>
+                <video
+                  className="tool-video"
+                  controls
+                  preload="metadata"
+                  playsInline
+                  poster={POSTER}
+                  width={1280}
+                  height={800}
+                  aria-describedby="tool-qc-review-recording"
+                  data-testid="video-qc-review"
+                >
+                  <source src={VIDEO} type="video/mp4" />
+                </video>
+                <figcaption id="tool-qc-review-recording" className="tool-video-note">
+                  About 2 minutes, no sound. A fictional Example State case, recorded in a training copy of the platform.
+                </figcaption>
+              </figure>
+            </li>
           </ul>
-        </section>
-
-        <section className="tools-group" aria-labelledby="tool-qc-review">
-          <h2 id="tool-qc-review">SNAP quality control review</h2>
-          <div className="tools-recording">
-            <div>
-              <p>Our SNAP quality control review platform, from a sampled case to the supervisor’s sign-off.</p>
-              <p className="tools-for"><span>For</span> State quality control reviewers, supervisors and payment accuracy teams</p>
-              <p className="tools-action">
-                <a className="button" href={QC_PLATFORM} data-testid="link-tool-qc-platform-run">Open the review platform</a>
-              </p>
-              <details className="tools-tip">
-                <summary>Before you open it</summary>
-                <p id="tool-qc-platform-note">
-                  The cases are fictional, in Example State. Sign in as a QC reviewer, QC manager, QC director or policy
-                  staff. It runs on a free host that sleeps when no one is using it, so the first load can take a minute.
-                </p>
-              </details>
-              <details className="tools-tip">
-                <summary>What happens in the recording</summary>
-                <p>
-                  A reviewer verifies a household’s wages, the platform recomputes the benefit and finds a $162
-                  overissuance over the $59 error threshold, and a supervisor clears the case.
-                </p>
-              </details>
-            </div>
-            <figure>
-              <video
-                className="tool-video"
-                controls
-                preload="metadata"
-                playsInline
-                poster={POSTER}
-                width={1280}
-                height={800}
-                aria-describedby="tool-qc-review-recording"
-                data-testid="video-qc-review"
-              >
-                <source src={VIDEO} type="video/mp4" />
-              </video>
-              <figcaption id="tool-qc-review-recording" className="tool-video-note">
-                About 2 minutes, no sound. A fictional Example State case, recorded in a training copy of the platform.
-              </figcaption>
-            </figure>
-          </div>
         </section>
       </div>
     </GridContainer>
