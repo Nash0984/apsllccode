@@ -88,6 +88,8 @@ overrides:
   "qs": "6.16.1"
   "undici@^7": "7.30.1"
   "brace-expansion@^5": "^5.0.12"
+  # ESLint selects cross-spawn 7.0.6, affected by GHSA-ghv9-86vm-4v8m; 7.1.0 is the fix.
+  "cross-spawn@^7": "^7.1.0"
   # drizzle-kit uses esbuild internally on an older version that's vulnerable, this overrides it
   "@esbuild-kit/esm-loader": "npm:tsx@^4.21.0"
   esbuild: "0.28.2"
