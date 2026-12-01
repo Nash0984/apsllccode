@@ -36,7 +36,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
     try {
-      for (const route of ['/', '/services', '/about', '/tools', '/tools/snap-payment-accuracy-review', '/tools/tax-credits-and-benefits-screening', '/contact', '/privacy', '/terms', '/not-a-page']) {
+      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/snap-medical-exemption-form-checker', '/contact', '/privacy', '/terms', '/not-a-page']) {
         await page.goto(`${base}${route}`);
         await page.getByRole('heading', { level: 1 }).waitFor();
         assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
@@ -57,65 +57,51 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await page.close();
     }
   }
-  // Work the SNAP payment accuracy review on a phone with qc_platform's review code.
-  const review = await browser.newPage({ viewport: { width: 390, height: 900 } });
-  const reviewErrors = [];
-  review.on('pageerror', (error) => reviewErrors.push(error.message));
-  try {
-    await review.goto(`${base}/tools/snap-payment-accuracy-review`);
-    await review.getByRole('heading', { level: 1, name: 'SNAP payment accuracy review' }).waitFor();
-    await review.getByText('$587', { exact: true }).first().waitFor();
-    await review.getByText('2 Overissuance').waitFor();
-    await review.getByText('$180 overpaid. That is more than $59, so it counts as a payment error.').waitFor();
-    await review.getByRole('button', { name: /\$1,820/ }).click();
-    await review.getByText('$7 overpaid. That is $59 or less, so it is recorded but does not count.').waitFor();
-    const pay = review.getByLabel('Line 1. Monthly pay the reviewer verified');
-    await pay.fill('3,000');
-    await review.getByText(/over the income limit, so all \$587 was paid in error/).waitFor();
-    await review.getByText('4 Ineligible').waitFor();
-    await pay.fill('two thousand');
-    await review.getByText('Enter monthly pay from $0 to $10,000, like 2,300.').waitFor();
-    await review.getByText('At a 9.0% error rate, the agency pays 10% of its SNAP benefit costs: $100 million a year for every $1 billion in benefits.').waitFor();
-    await review.getByLabel('Payment error rate', { exact: true }).fill('5');
-    await review.getByText('At a 5.0% error rate, federal funds keep paying all of the agency’s SNAP benefit costs.').waitFor();
-    await review.getByLabel('Payment error rate', { exact: true }).fill('11');
-    await review.getByLabel('Yearly SNAP benefits, in millions').fill('1,200');
-    await review.getByText('At a 11.0% error rate, the agency pays 15% of its SNAP benefit costs: $180 million a year for every $1.2 billion in benefits.').waitFor();
-    assert.ok(await review.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the review overflows at 390px');
-    assert.deepEqual(reviewErrors, [], 'No runtime errors in the review');
-  } finally {
-    await review.close();
-  }
-  // Work the tax credits and benefits screening on a phone, section by section.
+  // The three tools are the same code as grahamoneill.com's. Walk each on a phone inside this site's router,
+  // including the browser's Back button, which the tools drive with their own history entries.
   const tool = await browser.newPage({ viewport: { width: 390, height: 900 } });
   const toolErrors = [];
   tool.on('pageerror', (error) => toolErrors.push(error.message));
+  const fits = () => tool.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   try {
     await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
-    await tool.getByText('$10,271', { exact: true }).first().waitFor();
-    await tool.getByRole('button', { name: 'Continue to Income' }).click();
-    assert.equal(await tool.evaluate(() => document.activeElement?.textContent), 'Income', 'focus moves to the new section');
-    const wages = tool.getByLabel('Box 1. Wages, tips, other compensation');
-    await tool.getByRole('button', { name: /\$30,000/ }).click();
-    await tool.getByRole('button', { name: 'Credits', exact: true }).click();
-    await tool.getByText('The line marks $30,000 in wages: Earned Income Tax Credit: $6,024.').waitFor();
-    await tool.getByRole('button', { name: 'Income', exact: true }).click();
-    await wages.fill('22,200');
-    await tool.getByRole('button', { name: 'Benefits check', exact: true }).click();
-    await tool.getByText('The $10,271 refund arrives in Mar 2027. It is not counted through Feb 2028.').waitFor();
+    await tool.getByTestId('button-wages-2220000').click();
+    await tool.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
     await tool.getByRole('button', { name: 'Yes, check for SNAP' }).click();
-    await tool.getByText('$539', { exact: true }).waitFor();
-    await tool.getByRole('button', { name: 'Income', exact: true }).click();
-    await tool.getByLabel('Box 1. Wages, tips, other compensation').fill('45000');
-    await tool.getByRole('button', { name: 'Benefits check', exact: true }).click();
-    await tool.getByText(/over the \$2,960 gross income limit for 3 people/).waitFor();
-    await tool.getByRole('button', { name: 'No, thanks' }).click();
-    await tool.getByText('No screen is run. The return is filed the same way, on the same day.').waitFor();
-    await tool.getByRole('button', { name: 'Income', exact: true }).click();
-    await tool.getByLabel('Box 1. Wages, tips, other compensation').fill('90,000');
-    await tool.getByText('Federal balance due').waitFor();
-    assert.ok(await tool.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'the screening overflows at 390px');
-    assert.deepEqual(toolErrors, [], 'No runtime errors in the screening');
+    await tool.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
+    await tool.getByRole('button', { name: 'Start again' }).click();
+    await tool.getByRole('button', { name: 'Start now', exact: true }).click();
+    await tool.getByTestId('button-children-3').check();
+    await tool.getByRole('button', { name: 'Continue' }).click();
+    await tool.getByTestId('button-filing-status-married_filing_jointly').waitFor();
+    await tool.goBack();
+    assert.equal(await tool.getByTestId('button-children-3').isChecked(), true, 'Back keeps the screening answer');
+    assert.ok(await fits(), 'the screening overflows at 390px');
+
+    await tool.goto(`${base}/tools/benefits-by-immigration-status`);
+    await tool.getByTestId('radio-document-i766').check();
+    await tool.getByTestId('button-continue').click();
+    await tool.getByTestId('input-code').fill('a5');
+    await tool.getByTestId('button-code-lookup').click();
+    await tool.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
+    assert.match(await tool.getByTestId('text-lead').innerText(), /^14 of 18\s+federal programs they can get now$/);
+    await tool.goBack();
+    await tool.getByTestId('input-code').waitFor();
+    assert.ok(await fits(), 'the immigration lookup overflows at 390px');
+
+    await tool.goto(`${base}/tools/snap-medical-exemption-form-checker`);
+    await tool.getByTestId('button-start').click();
+    await tool.waitForURL(/\?step=signers$/);
+    await tool.getByTestId('answer-signers-physician').check();
+    await tool.getByTestId('link-back').click();
+    await tool.getByTestId('button-start').waitFor();
+    const offline = await tool.request.get(`${base}/downloads/snap-medical-exemption-form-checker.html`);
+    assert.equal(offline.status(), 200, 'the offline copy is built');
+    assert.ok(await fits(), 'the form checker overflows at 390px');
+
+    await tool.goto(`${base}/tools/snap-payment-accuracy-review`);
+    await tool.getByRole('heading', { level: 1, name: 'Tools' }).waitFor();
+    assert.deepEqual(toolErrors, [], 'No runtime errors in the tools');
   } finally {
     await tool.close();
   }

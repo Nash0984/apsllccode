@@ -69,7 +69,7 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
   assert.match(pages["/contact"].description, /\bTell us\b/);
   assert.match(pages["/privacy"].description, /^What information this website collects/);
   assert.match(pages["/terms"].description, /^Terms for using the Applied Policy Systems website/);
-  assert.match(pages["/tools"].description, /^Run our code on fictional SNAP and tax cases/);
+  assert.match(pages["/tools"].description, /^Run the tax credits and SNAP screening/);
   assert.equal("/demos" in pages, false, "the Tools page replaced the Demos page");
   assert.equal(notFound.title, "Page not found | Applied Policy Systems");
   assert.match(notFound.description, /could not be found/);
@@ -106,7 +106,8 @@ test("APS has no software service and never says it builds working software", ()
     // The section ids stay as they are: they are page anchors, not visible copy.
     JSON.stringify(SERVICES.map(({ id: _anchor, ...copy }) => copy)),
     JSON.stringify(Object.values(APS_METADATA.pages)),
-    ...["Home", "Services", "About", "Contact", "Tools", "SnapPaymentAccuracyReview", "TaxCreditsAndBenefitsScreening"].map((name) =>
+    // The tool pages under pages/tools are the same code as grahamoneill.com's, checked by their own tests.
+    ...["Home", "Services", "About", "Contact", "Tools"].map((name) =>
       readFileSync(new URL(`../src/pages/${name}.tsx`, import.meta.url), "utf8")),
   ].join("\n");
   assert.doesNotMatch(nonToolCopy, /working software|build(?:s|ing)? (?:the )?(?:software|tools?)|line of code/i);

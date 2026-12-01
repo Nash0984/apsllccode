@@ -1,4 +1,4 @@
-// The tools run qc_platform's review code, copied unchanged into src/tools/rules-engine. These tests fail when a
+// The tools run qc_platform's review code and JAWN's screening calculator, copied unchanged into src/tools/rules-engine. These tests fail when a
 // file under src/tools drifts from the manifest, so a copied file cannot change without the manifest saying so.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

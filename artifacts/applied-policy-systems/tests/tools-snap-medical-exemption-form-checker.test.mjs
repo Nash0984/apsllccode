@@ -1,0 +1,127 @@
+// The SNAP medical exemption form checker reads form-checks.json. These tests check that every question has a
+// result for each answer, that each link goes to an official page, that each answer gives the result its rule
+// calls for, that no State is named, and that the offline copy is one file with no script and every check in it.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
+
+const checker = await import('../src/tools/snap-medical-exemption-form-checker/form-checker.ts');
+const { offlinePage } = await import('../src/tools/snap-medical-exemption-form-checker/offline-page.ts');
+const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, SOURCES, checkData, countVerdicts, evaluate, summarize } = checker;
+
+// Flesch-Kincaid grade level: 0.39 x words per sentence + 11.8 x syllables per word - 15.59. Syllables are
+// counted as vowel groups, less a silent final e, which is the usual approximation for English.
+const syllables = (word) => {
+  const letters = word.toLowerCase().replace(/[^a-z]/g, '');
+  if (letters.length <= 3) return 1;
+  // Drops a silent ending: "rule" becomes "rul", "asked" becomes "ask"; "free" keeps its "ee".
+  // Tester: https://regex101.com/?regex=(%3F%3A%5B%5Elaeiouy%5Des%7Ced%7C%5B%5Elaeiouy%5De)%24&testString=rule
+  const trimmed = letters.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+  // Counts vowel groups: "nurse" has one, "physician" has three; "rhythm" falls back to one.
+  // Tester: https://regex101.com/?regex=%5Baeiouy%5D%7B1%2C2%7D&testString=physician
+  return Math.max(1, (trimmed.match(/[aeiouy]{1,2}/g) ?? []).length);
+};
+const gradeLevel = (text) => {
+  // Splits sentences at . ! or ? followed by a space or the end: "One. Two?" gives two; "7 CFR 273.24" gives one.
+  // Tester: https://regex101.com/?regex=%5B.!%3F%5D%2B(%3F%3A%5Cs%7C%24)&testString=One.%20Two%3F
+  const sentences = text.split(/[.!?]+(?:\s|$)/).filter((sentence) => /[a-z]/i.test(sentence)).length || 1;
+  const words = text.match(/[A-Za-z’']+/g) ?? [];
+  const syllableCount = words.reduce((sum, word) => sum + syllables(word), 0);
+  return 0.39 * (words.length / sentences) + 11.8 * (syllableCount / words.length) - 15.59;
+};
+
+// Official hosts only: federal law and regulation.
+const OFFICIAL = /^https:\/\/(www\.ecfr\.gov|www\.congress\.gov)\//;
+// The agency forms the checker used to compare. Graham asked that no State be named, so none may come back.
+const OLD_PLACES = /Texas|Rhode Island|Vermont|Pennsylvania|New York|Erie|Wisconsin|North Carolina/;
+const pick = (id, ...answers) => evaluate(CHECKS.find((check) => check.id === id), answers);
+
+test('every check has a question, a Not sure answer and a result for each answer', () => {
+  assert.equal(checkData(), true);
+  assert.deepEqual(CHECKS.map((check) => check.id), ['signers', 'diagnosis', 'question', 'obvious', 'records-first', 'release']);
+});
+
+test('every link goes to the official page', () => {
+  const links = [...Object.values(SOURCES)];
+  links.forEach(({ label, url }) => assert.match(url, OFFICIAL, label));
+});
+
+test('each answer gives the result the rule calls for', () => {
+  const signers = CHECKS.find((check) => check.id === 'signers').ask.answers.filter((answer) => answer.required).map((answer) => answer.id);
+  assert.equal(signers.length, 7, 'the rule names seven kinds of signer');
+  assert.equal(pick('signers', ...signers).verdict, 'follows');
+  assert.equal(pick('signers', ...signers, 'others').finding, 'The form names all 7 kinds of signer the rule lists. It adds others, which the rule allows.');
+  assert.deepEqual(pick('signers', 'physician', 'physician-assistant', 'psychologist'), { verdict: 'leaves-out', finding: 'The form leaves off nurse, nurse practitioner, someone from the doctor’s office and social worker.' });
+  assert.equal(pick('signers', 'no-limit').verdict, 'follows');
+  assert.equal(pick('signers', 'unsure').verdict, 'unsure');
+  assert.equal(pick('signers'), null, 'no answer, no result');
+  assert.equal(pick('diagnosis', 'required').verdict, 'asks-more');
+  assert.equal(pick('diagnosis', 'optional').verdict, 'follows');
+  assert.equal(pick('question', 'plus-more').verdict, 'mixed');
+  assert.equal(pick('obvious', 'no').verdict, 'leaves-out');
+  assert.equal(pick('records-first', 'yes').verdict, 'asks-more');
+  assert.equal(pick('release', 'same-page').verdict, 'mixed');
+  assert.match(CHECKS.find((check) => check.id === 'signers').rule, /physician, physician’s assistant, nurse, nurse practitioner, designated representative of the physician’s office, a licensed or certified psychologist, a social worker/);
+});
+
+test('the review sums up the form in one line', () => {
+  const findings = [pick('signers', 'physician'), pick('diagnosis', 'required'), pick('question', 'unfit'), pick('obvious', 'yes'), pick('records-first', 'yes'), pick('release', 'no')];
+  assert.deepEqual(countVerdicts(findings), { follows: 3, 'asks-more': 2, 'leaves-out': 1, mixed: 0, unsure: 0 });
+  assert.equal(summarize(findings), 'Out of 6 checks, your form asks for more than the rule on 2 and leaves something out on 1.');
+  assert.equal(summarize(CHECKS.map((check) => pick(check.id, check.ask.type === 'radio' ? check.ask.answers.find((answer) => answer.status === 'follows').id : 'no-limit'))), 'Your form follows the rule on all 6 checks.');
+  assert.equal(summarize([...findings.slice(0, 5), pick('release', 'unsure')]), 'Out of 6 checks, your form asks for more than the rule on 2 and leaves something out on 1. Check 1 part on the form again.');
+});
+
+test('the model form keeps every signer the rule names and asks no diagnosis', () => {
+  assert.equal(MODEL_FORM.signers.length, 7);
+  assert.match(MODEL_FORM.conditionHint, /A diagnosis is not required/);
+  assert.equal(MODEL_FORM.frailCategories.length, 5);
+  assert.doesNotMatch(MODEL_FORM.question, /diagnos/i);
+});
+
+test('the offline copy is one file with no script, every check and the model form', () => {
+  const html = offlinePage();
+  assert.match(html, /^<!doctype html>/);
+  assert.doesNotMatch(html, /<script|<link |src=/i, 'nothing loads from outside the file');
+  assert.match(html, /prefers-color-scheme: dark/);
+  CHECKS.forEach((check) => assert.ok(html.includes(`id="check-${check.id}"`), check.id));
+  CHECKS.forEach((check) => assert.ok(html.includes(check.rule.replace(/"/g, '&quot;').replace(/'/g, '&#39;')), `${check.id} rule text`));
+  assert.ok(html.includes(MODEL_FORM.title));
+  assert.equal((html.match(/<label>/g) ?? []).length > 20, true, 'every field has a label');
+  assert.equal((html.match(/<input /g) ?? []).length, (html.match(/<label><input /g) ?? []).length + (html.match(/<label>[^<]+<input /g) ?? []).length, 'every input sits in its label');
+});
+
+test('the checker names no State, no Maryland example and no personal email', () => {
+  const page = readFileSync(new URL('../src/pages/tools/snap-medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
+  const data = readFileSync(new URL('../src/tools/snap-medical-exemption-form-checker/form-checks.json', import.meta.url), 'utf8');
+  const tools = readFileSync(new URL('../src/pages/Tools.tsx', import.meta.url), 'utf8');
+  const row = tools.slice(tools.indexOf("id: 'tool-form-checker'"), tools.indexOf('},', tools.indexOf("id: 'tool-form-checker'")));
+  for (const [name, text] of [['page', page], ['data', data], ['offline copy', offlinePage()], ['Tools row', row], ['audience answers', JSON.stringify(AUDIENCES)]]) {
+    assert.doesNotMatch(text, OLD_PLACES, name);
+    assert.doesNotMatch(text, /maryland/i, name);
+    assert.doesNotMatch(text, /@(gmail|appliedpolicysystems)\./i, name);
+    assert.doesNotMatch(text, /synthetic/i, name);
+  }
+});
+
+test('the plain-language copy reads at a 6th to 8th grade level', () => {
+  const copy = [
+    ...AUDIENCES.map((audience) => [audience.id, `${audience.who}. ${audience.answer}`]),
+    ...CHECKS.map((check) => [check.id, check.plain]),
+    ...GLOSSARY.map((entry) => [entry.term, entry.meaning]),
+    ['model form note', MODEL_FORM.note],
+    ['model form question', MODEL_FORM.question],
+  ];
+  copy.forEach(([name, text]) => assert.ok(gradeLevel(text) <= 9, `${name} reads at grade ${gradeLevel(text).toFixed(1)}`));
+  assert.ok(gradeLevel(copy.map(([, text]) => text).join(' ')) <= 8, 'the copy as a whole reads at grade 8 or below');
+});
+
+test('each kind of visitor gets an answer and a way in', () => {
+  assert.deepEqual(AUDIENCES.map((audience) => audience.id), ['applicant', 'provider', 'agency', 'advocate']);
+  AUDIENCES.forEach((audience) => assert.match(audience.target, /^(check|model-form)$/, audience.id));
+  assert.match(AUDIENCES[0].answer, /You may not need it/);
+  assert.match(AUDIENCES[1].answer, /does not ask for a diagnosis/);
+  const html = offlinePage();
+  AUDIENCES.forEach((audience) => assert.ok(html.includes(audience.who.replace(/’/g, '&#39;')) || html.includes(audience.who), audience.id));
+  ['check', 'model-form'].forEach((id) => assert.ok(html.includes(`id="${id}"`), id));
+});

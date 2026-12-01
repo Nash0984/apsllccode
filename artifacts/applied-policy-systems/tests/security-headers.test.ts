@@ -29,3 +29,11 @@ test("the content security policy blocks framing and other origins", () => {
   );
   assert.ok(!csp.includes("unsafe-inline"));
 });
+
+test("the form checker's offline copy may use its own style block and nothing else", () => {
+  const headers = readFileSync(new URL("../public/_headers", import.meta.url), "utf8");
+  const block = headers.slice(headers.indexOf("/downloads/snap-medical-exemption-form-checker.html"));
+  assert.match(block, /! Content-Security-Policy/);
+  assert.match(block, /Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline';/);
+  assert.doesNotMatch(block, /script-src/);
+});
