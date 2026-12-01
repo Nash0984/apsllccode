@@ -1,5 +1,6 @@
 import { lazy, type ComponentType } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { GridContainer } from '@trussworks/react-uswds';
 import { Layout } from './components/Layout';
 import { Seo } from './components/Seo';
 import { REDIRECTS, type APS_METADATA } from './content/page-metadata';
@@ -8,8 +9,11 @@ import Home from './pages/Home';
 const Services = lazy(() => import('./pages/Services'));
 const About = lazy(() => import('./pages/About'));
 const Tools = lazy(() => import('./pages/Tools'));
-const SnapPaymentAccuracyReview = lazy(() => import('./pages/SnapPaymentAccuracyReview'));
-const TaxCreditsAndBenefitsScreening = lazy(() => import('./pages/TaxCreditsAndBenefitsScreening'));
+// The tools are the same code as on grahamoneill.com. Each carries its rules and data, so each loads in
+// its own chunk when a visitor opens it.
+const TaxCreditsAndBenefitsScreening = lazy(() => import('./pages/tools/tax-credits-and-benefits-screening'));
+const BenefitsByImmigrationStatus = lazy(() => import('./pages/tools/benefits-by-immigration-status'));
+const SnapMedicalExemptionFormChecker = lazy(() => import('./pages/tools/snap-medical-exemption-form-checker'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -22,8 +26,9 @@ const pages = {
   '/services': Services,
   '/about': About,
   '/tools': Tools,
-  '/tools/snap-payment-accuracy-review': SnapPaymentAccuracyReview,
   '/tools/tax-credits-and-benefits-screening': TaxCreditsAndBenefitsScreening,
+  '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
+  '/tools/snap-medical-exemption-form-checker': SnapMedicalExemptionFormChecker,
   '/contact': Contact,
   '/privacy': Privacy,
   '/terms': Terms,
@@ -37,7 +42,9 @@ export default function App() {
           <Route index element={<><Seo path="/" /><Home /></>} />
           {(Object.keys(pages) as PublicPath[]).filter((path) => path !== '/').map((path) => {
             const Page = pages[path];
-            return <Route key={path} path={path.slice(1)} element={<><Seo path={path} /><Page /></>} />;
+            // A tool page fills the site's content column, as it does on grahamoneill.com.
+            const page = path.startsWith('/tools/') ? <GridContainer><Page /></GridContainer> : <Page />;
+            return <Route key={path} path={path.slice(1)} element={<><Seo path={path} />{page}</>} />;
           })}
           {Object.entries(REDIRECTS).map(([from, to]) => (
             <Route key={from} path={from.slice(1)} element={<Navigate to={to} replace />} />

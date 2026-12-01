@@ -1,0 +1,107 @@
+// The SNAP medical exemption form checker. form-checks.json holds the federal rule's text for each check
+// (7 CFR 273.24(c)(2) and (l)), read on its official page on the date in `checkedOn`, and for each check a
+// question about the form in front of the visitor, with the result each answer gives under that check's rule.
+// The site page and the offline file both draw from this module.
+import DATA from './form-checks.json' with { type: 'json' };
+
+export type Status = 'follows' | 'asks-more' | 'leaves-out' | 'mixed';
+/** A result, or `unsure` when the visitor could not tell what the form says. */
+export type Verdict = Status | 'unsure';
+export type SourceKey = keyof typeof DATA.sources;
+export interface Link { label: string; url: string }
+export interface Answer {
+  id: string;
+  label: string;
+  /** The result this answer gives. Signer boxes have none: the boxes ticked together give the result. */
+  status?: Verdict;
+  finding?: string;
+  /** A signer the rule names. Leaving one unticked leaves it off the form. */
+  required?: boolean;
+  /** Ticking it clears the other boxes, as GOV.UK's "or" checkbox does. */
+  exclusive?: boolean;
+}
+export interface Ask { question: string; hint: string; type: 'radio' | 'checkbox'; answers: Answer[] }
+export interface Check { id: string; name: string; paragraph: string; rule: string; plain: string; ask: Ask }
+export interface Audience { id: string; who: string; answer: string; link: string; target: string }
+export interface Term { term: string; meaning: string; source?: string }
+export interface Finding { verdict: Verdict; finding: string }
+
+export const STATUSES: Status[] = ['follows', 'asks-more', 'leaves-out', 'mixed'];
+export const VERDICTS: Verdict[] = [...STATUSES, 'unsure'];
+export const STATUS_LABELS = DATA.statuses as Record<Verdict, string>;
+export const CHECKS = DATA.checks as Check[];
+export const SOURCES: Record<SourceKey, Link> = DATA.sources;
+export const MODEL_FORM = DATA.modelForm;
+export const AUDIENCES: Audience[] = DATA.audiences;
+export const GLOSSARY: Term[] = DATA.glossary;
+export const CHECKED_ON = DATA.checkedOn;
+export const OFFLINE_FILE = 'downloads/snap-medical-exemption-form-checker.html';
+
+/** November 30, 2026, from 2026-11-30. */
+export const longDate = (isoDate: string) =>
+  new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+/** The rule's link with the paragraph a check relies on, as "7 CFR 273.24(c)(2)(iii)". */
+export const ruleCitation = (check: Check): Link => ({ label: `${SOURCES.rule.label}${check.paragraph}`, url: SOURCES.rule.url });
+
+/** "a", "a and b", "a, b and c". */
+const listOf = (items: string[]) => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
+
+/**
+ * The result for one check from the answers picked. A radio answer carries its own result. For who can sign,
+ * the form follows the rule when it names every signer the rule lists, and leaves something out when it drops
+ * any of them; others it adds are allowed, since the rule lets an agency add signers.
+ */
+export function evaluate(check: Check, picked: string[]): Finding | null {
+  const chosen = check.ask.answers.filter((answer) => picked.includes(answer.id));
+  if (chosen.length === 0) return null;
+  const single = chosen.find((answer) => answer.status !== undefined);
+  if (single?.status && single.finding) return { verdict: single.status, finding: single.finding };
+  const required = check.ask.answers.filter((answer) => answer.required);
+  const missing = required.filter((answer) => !picked.includes(answer.id)).map((answer) => answer.label.toLowerCase());
+  const adds = chosen.some((answer) => !answer.required) ? ' It adds others, which the rule allows.' : '';
+  if (missing.length === 0) return { verdict: 'follows', finding: `The form names all ${required.length} kinds of signer the rule lists.${adds}` };
+  return { verdict: 'leaves-out', finding: `The form leaves off ${listOf(missing)}.${adds}` };
+}
+
+/** How many checks landed on each result. */
+export function countVerdicts(findings: (Finding | null)[]): Record<Verdict, number> {
+  const counts: Record<Verdict, number> = { follows: 0, 'asks-more': 0, 'leaves-out': 0, mixed: 0, unsure: 0 };
+  findings.forEach((finding) => { if (finding) counts[finding.verdict] += 1; });
+  return counts;
+}
+
+/** One sentence on where the form parts from the rule, in the words of the result labels, then any parts left to check. */
+export function summarize(findings: (Finding | null)[]): string {
+  const counts = countVerdicts(findings);
+  const parts = [
+    counts['asks-more'] > 0 ? `asks for more than the rule on ${counts['asks-more']}` : '',
+    counts['leaves-out'] > 0 ? `leaves something out on ${counts['leaves-out']}` : '',
+    counts.mixed > 0 ? `partly follows the rule on ${counts.mixed}` : '',
+  ].filter(Boolean);
+  const total = CHECKS.length;
+  const open = counts.unsure + findings.filter((finding) => finding === null).length;
+  let main = `Out of ${total} checks, your form ${listOf(parts)}.`;
+  if (parts.length === 0) main = counts.follows === total ? `Your form follows the rule on all ${total} checks.` : `Your form follows the rule on ${counts.follows} of ${total} checks.`;
+  if (open === 0) return main;
+  return `${main} Check ${open === 1 ? '1 part' : `${open} parts`} on the form again.`;
+}
+
+/** A question needs at least a real answer and Not sure. */
+const MINIMUM_ANSWERS = 2;
+
+/** Throws when the data has a gap: a check with no question, an answer with no result, or a link that is not https. */
+export function checkData() {
+  const problems = [
+    ...Object.values(SOURCES).filter((source) => !source.url.startsWith('https://')).map((source) => `Not an https link: ${source.url}`),
+    ...CHECKS.filter((check) => !check.ask.question || check.ask.answers.length < MINIMUM_ANSWERS).map((check) => `${check.id} has no question`),
+    ...CHECKS.flatMap((check) => check.ask.answers
+      .filter((answer) => (answer.status === undefined ? check.ask.type === 'radio' : !VERDICTS.includes(answer.status) || !answer.finding))
+      .map((answer) => `${check.id}: ${answer.id} has no result`)),
+    ...CHECKS.filter((check) => !check.ask.answers.some((answer) => answer.status === 'unsure')).map((check) => `${check.id} has no Not sure answer`),
+    ...MODEL_FORM.why.filter((item) => 'source' in item && !(String(item.source) in SOURCES)).map((item) => `Unknown source for ${item.field}`),
+    ...GLOSSARY.filter((item) => item.source !== undefined && !(item.source in SOURCES)).map((item) => `Unknown source for ${item.term}`),
+  ];
+  if (problems.length > 0) throw new RangeError(problems.join('; '));
+  return true;
+}

@@ -17,9 +17,10 @@ export const APS_METADATA = {
     },
     '/services': page('Services', 'We map where a case stalls and write requirements your vendor can build and you can check.'),
     '/about': page('About', 'We draw on experience in public benefits and free tax help. Meet our founder, Graham O’Neill, and see the work behind each service.'),
-    '/tools': page('Tools', 'Run our code on fictional SNAP and tax cases. Every figure shows the rule and citation behind it.'),
-    '/tools/snap-payment-accuracy-review': page('SNAP payment accuracy review', 'Work a sample SNAP case on the federal QC computation sheet: enter the verified pay and see whether the error counts toward the payment error rate.'),
-    '/tools/tax-credits-and-benefits-screening': page('Tax credits and benefits screening', 'Work a family’s return the way a free tax site does: their tax credits, a refund that does not count against benefits, and a SNAP screen with their yes.'),
+    '/tools': page('Tools', 'Run the tax credits and SNAP screening, look up benefits by immigration status, check SNAP medical exemption forms against the federal rule, look up tax and benefit rules with their sources, and open our SNAP quality control software.'),
+    '/tools/tax-credits-and-benefits-screening': page('Tax credits and SNAP screening', 'Set a household and see its 2026 tax credits, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.'),
+    '/tools/benefits-by-immigration-status': page('Benefits by immigration status', 'Find the code on a green card, I-94 or work permit and see which of 18 federal benefits that status opens since H.R. 1, each answer linked to its law.'),
+    '/tools/snap-medical-exemption-form-checker': page('SNAP medical exemption form checker', 'Check a SNAP medical exemption form against the federal rule, one part at a time, and see a one-page model form that follows it.'),
     '/contact': page('Contact', 'Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces.'),
     '/privacy': page('Privacy', 'What information this website collects and how it is used.'),
     '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its tools.'),
@@ -39,4 +40,6 @@ export const REDIRECTS = {
   '/field': '/tools',
   '/demos': '/tools',
   '/tools/work-hours-and-income-check': '/tools',
+  // The payment accuracy review gave way to the SNAP quality control software on the Tools page (Dec 1, 2026).
+  '/tools/snap-payment-accuracy-review': '/tools',
 } satisfies Readonly<Record<string, keyof typeof APS_METADATA.pages>>;
