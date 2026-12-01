@@ -30,12 +30,14 @@ export default function Privacy() {
 
         <h2>Tools</h2>
         <p>
-          The SNAP payment accuracy review and the tax credits and benefits screening run in your browser on
-          fictional sample cases. What you choose and confirm there is not sent to a server; refreshing or leaving
-          the page clears it. A decision record you download stays on your device.
+          The tax credits and SNAP screening, the benefits by immigration status lookup and the SNAP medical
+          exemption form checker run in your browser. What you enter there is not sent to a server. It stays in that
+          browser tab, so a reload keeps it, and it clears when you close the tab. The form checker’s one-file copy
+          and anything you print stay on your device.
         </p>
         <p>
-          The SNAP quality control software runs on a server hosted by Render, with its data in a database hosted by
+          The Living Policy Manual runs on its own site, hosted by Render, and is read-only. The SNAP quality
+          control software runs on a server hosted by Render, with its data in a database hosted by
           Neon. It holds only fictional cases and sample sign-ins, so do not enter personal information. Other
           visitors can see what you enter, and the sample data is reset regularly. As the host, Render receives
           standard request details such as your IP address and browser type.

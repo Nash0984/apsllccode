@@ -1,67 +1,140 @@
 import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
+import './tools/tools.css';
 
-type Tool = { title: string; works: string; answers: string; forWhom: string; note?: string } & ({ to: string } | { href: string });
+// The same tools, in the same rows, as the Tools page on grahamoneill.com. Only the voice differs.
+const VIDEO = `${import.meta.env.BASE_URL}videos/snap-quality-control-review.mp4`;
+const POSTER = `${import.meta.env.BASE_URL}videos/snap-quality-control-review-poster.jpg`;
+const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
+const QC_PLATFORM = 'https://snap-review.appliedpolicysystems.com';
 
-/** One row per tool: what it works like, the question it answers and who it is for. */
-const TOOLS: Tool[] = [
+/** The three tools that run on this site: each row is its name, one line on what it answers, who it is for and the action. */
+const IN_BROWSER = [
   {
-    to: '/tools/snap-payment-accuracy-review',
-    title: 'SNAP payment accuracy review',
-    works: 'The federal QC computation sheet and review schedule, with a cost share estimate.',
-    answers: 'Enter the pay a reviewer verified. See the correct allotment, the Item 8 finding and whether the error counts toward the payment error rate.',
-    forWhom: 'SNAP quality control reviewers, supervisors and directors',
-  },
-  {
+    id: 'tool-screening',
+    name: 'Tax credits and SNAP screening',
     to: '/tools/tax-credits-and-benefits-screening',
-    title: 'Tax credits and benefits screening',
-    works: 'A free tax site return, section by section, with the refund always in view.',
-    answers: 'Enter a family’s W-2 wages. See their Earned Income and Child Tax Credits, the refund, and a SNAP screen run only with their yes.',
-    forWhom: 'Free tax help programs and the benefits agencies that work with them',
+    action: 'Run the screening',
+    testId: 'link-tool-tax-credits-run',
+    answers: 'What a family gets back at tax time, and what SNAP they may get.',
+    forWhom: 'Families, tax site volunteers and SNAP outreach workers',
   },
   {
-    href: 'https://snap-review.appliedpolicysystems.com',
-    title: 'SNAP quality control software',
-    works: 'Our quality control software, signed in as a QC reviewer, manager, director or policy staff member.',
-    answers: 'Work the error rate forecast, the unit work list, and the rules and citations behind each finding in a fictional jurisdiction.',
-    forWhom: 'SNAP directors and quality control managers',
-    note: 'Opens snap-review.appliedpolicysystems.com. It may take a minute to start.',
+    id: 'tool-immigration-status',
+    name: 'Benefits by immigration status',
+    to: '/tools/benefits-by-immigration-status',
+    action: 'Look up a card',
+    testId: 'link-tool-immigration-status-run',
+    answers: 'Which of 18 federal benefits a person can get since H.R. 1, from the code on their card.',
+    forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
+  },
+  {
+    id: 'tool-form-checker',
+    name: 'SNAP medical exemption form checker',
+    to: '/tools/snap-medical-exemption-form-checker',
+    action: 'Check a form',
+    testId: 'link-tool-form-checker-run',
+    answers: 'Whether a SNAP medical exemption form asks for more than the federal rule.',
+    forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
   },
 ];
 
 export default function Tools() {
   return (
-    <>
-      <section className="site-page-head" aria-labelledby="tools-title">
-        <GridContainer>
-          <h1 id="tools-title" className="font-heading-2xl margin-top-0">Tools</h1>
-          <p className="usa-intro measure-5">Each tool runs our code on fictional cases and names the rule behind every figure.</p>
-        </GridContainer>
-      </section>
+    <GridContainer>
+      <div className="tool-page">
+        <header className="page-head">
+          <p className="eyebrow">Tools</p>
+          <h1>Tools</h1>
+          <p className="lede">
+            Tools for people who use public programs and the people who help them. Each answer links to its source.
+          </p>
+        </header>
 
-      <GridContainer className="padding-y-4">
-        <ul className="tool-list" aria-label="Tools">
-          {TOOLS.map((tool) => (
-            <li key={tool.title} className="tool-list__row">
-              <div className="tool-list__name">
-                <h2 className="font-heading-md margin-y-0">
-                  {'to' in tool ? (
-                    <Link className="usa-link" to={tool.to}>{tool.title}</Link>
-                  ) : (
-                    <a className="usa-link" href={tool.href}>{tool.title}</a>
-                  )}
-                </h2>
-                <p className="tool-list__works">{tool.works}</p>
-              </div>
-              <div className="tool-list__detail">
-                <p className="margin-y-0">{tool.answers}</p>
-                <p className="tool-list__for"><span className="tool-list__label">For</span> {tool.forWhom}</p>
-                {tool.note && <p className="tool-list__note">{tool.note}</p>}
-              </div>
+        <section className="tools-group" aria-labelledby="tools-in-browser">
+          <h2 id="tools-in-browser">Run them here</h2>
+          <p className="tools-group-note">They run in your browser. Nothing you type is sent.</p>
+          <ul className="tools-list">
+            {IN_BROWSER.map((tool) => (
+              <li key={tool.id} className="tools-item">
+                <h3 id={tool.id}><Link to={tool.to}>{tool.name}</Link></h3>
+                <p>{tool.answers}</p>
+                <p className="tools-for"><span>For</span> {tool.forWhom}</p>
+                <p className="tools-action">
+                  <Link className="button" to={tool.to} data-testid={tool.testId}>{tool.action}</Link>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="tools-group" aria-labelledby="tools-elsewhere">
+          <h2 id="tools-elsewhere">On its own site</h2>
+          <ul className="tools-list">
+            <li className="tools-item">
+              <h3 id="tool-policy-manual"><a href={POLICY_MANUAL}>Living Policy Manual</a></h3>
+              <p>Look up tax and benefit rules across 14 programs, each with its source’s exact words.</p>
+              <p className="tools-for"><span>For</span> Benefits navigators, outreach groups and policy staff</p>
+              <p className="tools-action">
+                <a className="button" href={POLICY_MANUAL} data-testid="link-tool-policy-manual-run">Open the manual</a>
+              </p>
+              <details className="tools-tip">
+                <summary>Before you open it</summary>
+                <p id="tool-policy-manual-note">
+                  It checks what a household may qualify for, looks up a rule, or compares two dates, for federal rules
+                  and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
+                  quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
+                </p>
+              </details>
             </li>
-          ))}
-        </ul>
-      </GridContainer>
-    </>
+          </ul>
+        </section>
+
+        <section className="tools-group" aria-labelledby="tool-qc-review">
+          <h2 id="tool-qc-review">SNAP quality control review</h2>
+          <div className="tools-recording">
+            <div>
+              <p>Our SNAP quality control review platform, from a sampled case to the supervisor’s sign-off.</p>
+              <p className="tools-for"><span>For</span> State quality control reviewers, supervisors and payment accuracy teams</p>
+              <p className="tools-action">
+                <a className="button" href={QC_PLATFORM} data-testid="link-tool-qc-platform-run">Open the review platform</a>
+              </p>
+              <details className="tools-tip">
+                <summary>Before you open it</summary>
+                <p id="tool-qc-platform-note">
+                  The cases are fictional, in Example State. Sign in as a QC reviewer, QC manager, QC director or policy
+                  staff. It runs on a free host that sleeps when no one is using it, so the first load can take a minute.
+                </p>
+              </details>
+              <details className="tools-tip">
+                <summary>What happens in the recording</summary>
+                <p>
+                  A reviewer verifies a household’s wages, the platform recomputes the benefit and finds a $162
+                  overissuance over the $59 error threshold, and a supervisor clears the case.
+                </p>
+              </details>
+            </div>
+            <figure>
+              <video
+                className="tool-video"
+                controls
+                preload="metadata"
+                playsInline
+                poster={POSTER}
+                width={1280}
+                height={800}
+                aria-describedby="tool-qc-review-recording"
+                data-testid="video-qc-review"
+              >
+                <source src={VIDEO} type="video/mp4" />
+              </video>
+              <figcaption id="tool-qc-review-recording" className="tool-video-note">
+                About 2 minutes, no sound. A fictional Example State case, recorded in a training copy of the platform.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </GridContainer>
   );
 }

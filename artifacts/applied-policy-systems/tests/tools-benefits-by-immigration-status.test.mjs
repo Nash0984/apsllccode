@@ -1,0 +1,148 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync, statSync } from 'node:fs';
+
+const crosswalk = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/crosswalk.json', import.meta.url), 'utf8'));
+const page = readFileSync(new URL('../src/pages/tools/benefits-by-immigration-status.tsx', import.meta.url), 'utf8');
+const tools = readFileSync(new URL('../src/pages/Tools.tsx', import.meta.url), 'utf8');
+const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+
+test('every status has one answer for every program, from the key', () => {
+  assert.equal(crosswalk.programs.length, 18);
+  assert.equal(crosswalk.statuses.length, 22);
+  const codes = new Set(Object.keys(crosswalk.answers));
+  for (const status of crosswalk.statuses) {
+    assert.equal(status.answers.length, crosswalk.programs.length, `${status.id} answers`);
+    for (const code of status.answers) assert.ok(codes.has(code), `${status.id} uses unknown answer ${code}`);
+    assert.ok(status.documents.length > 0, `${status.id} names what to look for`);
+  }
+  const grouped = crosswalk.groups.flatMap((group) => group.programs);
+  assert.deepEqual(grouped, crosswalk.programs.map((program) => program.id), 'groups list the programs in table order');
+});
+
+test('every program links its rule to a primary source', () => {
+  for (const program of crosswalk.programs) {
+    assert.ok(program.rule.length > 0, `${program.id} rule`);
+    assert.ok(program.sources.length > 0, `${program.id} sources`);
+    for (const source of program.sources) {
+      const url = new URL(source.url);
+      assert.equal(url.protocol, 'https:', `${program.id} ${source.label}`);
+      assert.match(url.hostname, /(\.gov|law\.cornell\.edu|courtlistener\.com)$/, `${program.id} ${source.label} is a primary source`);
+    }
+  }
+});
+
+test('answers that rest on the 2025 and 2026 changes stay as checked on November 30, 2026', () => {
+  const at = (statusId, programId) => {
+    const status = crosswalk.statuses.find((entry) => entry.id === statusId);
+    return status.answers[crosswalk.programs.findIndex((program) => program.id === programId)];
+  };
+  assert.equal(crosswalk.asOf, '2026-11-30');
+  assert.equal(at('ref', 'snap'), 'N', 'refugees without a green card lost SNAP (P.L. 119-21, sec. 10108)');
+  assert.equal(at('lprh', 'snap'), 'Y', 'LPRs who were refugees have no wait');
+  assert.equal(at('lpr', 'snap'), 'W');
+  assert.equal(at('ref', 'ptc'), 'E', 'the Marketplace credit ends for refugees in 2027');
+  assert.equal(at('tps', 'l8'), 'N');
+  assert.equal(at('t', 'l8'), 'U', 'line 8 for trafficking survivors is not settled');
+  for (const id of ['emc', 'wic', 'meals', 'hs']) {
+    assert.ok(crosswalk.statuses.every((status) => status.answers[crosswalk.programs.findIndex((program) => program.id === id)] === 'Y'), `${id} has no status test`);
+  }
+});
+
+test('the page labels the proposed rule, credits the USCIS samples and is listed on Tools and the sitemap', () => {
+  assert.match(page, /proposed IRS rule, not a final/);
+  assert.match(page, /Handbook for Employers \(M-274\), section 13\.1/);
+  assert.match(page, /not legal advice or a benefits decision/);
+  assert.match(tools, /(?:href|to): '\/tools\/benefits-by-immigration-status'/);
+  assert.match(sitemap, /tools\/benefits-by-immigration-status/);
+  assert.ok(statSync(new URL('../src/tools/benefits-by-immigration-status/sample-documents.jpg', import.meta.url)).size < 200_000);
+  assert.doesNotMatch(JSON.stringify(crosswalk) + page, /Maryland|synthetic/i);
+});
+
+test('the codes a visitor can type are the ones each status tells them to look for', () => {
+  for (const status of crosswalk.statuses) {
+    for (const code of [...status.codes, ...status.codeFamilies]) {
+      assert.ok(status.documents.includes(code) || (status.id === 'u' && status.documents.includes('U1 to U5')), `${status.id} lists ${code} in what to look for`);
+    }
+  }
+  const codeOwners = (code) => crosswalk.statuses.filter((status) => status.codes.includes(code)).map((status) => status.id);
+  assert.deepEqual(codeOwners('C11'), ['par', 'hp'], 'C11 fits two statuses, so the page asks which');
+  assert.deepEqual(codeOwners('A05'), ['asy']);
+  assert.ok(crosswalk.statuses.every((status) => !/^LPR\b/.test(status.name)), 'status names spell out green card holder');
+});
+
+const jurisdictionRules = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/jurisdiction-rules.json', import.meta.url), 'utf8'));
+// PA DHS serves its own eligibility handbooks only over http on this host; every other source must be https.
+const HTTP_ONLY_AGENCY_HOSTS = new Set(['services.dpw.state.pa.us']);
+const ruleSources = (place) => [...place.rules.flatMap((rule) => rule.sources), ...(place.matchesFederal ?? []).flatMap((entry) => entry.sources)];
+
+test('every jurisdiction answer quotes a government source with the day it was read', () => {
+  assert.equal(jurisdictionRules.asOf, '2026-11-30');
+  const sources = [...jurisdictionRules.federalOptions, ...jurisdictionRules.jurisdictions.filter((place) => place.rules).flatMap(ruleSources)];
+  assert.ok(sources.length > 20);
+  for (const source of sources) {
+    const url = new URL(source.url);
+    assert.ok(url.protocol === 'https:' || HTTP_ONLY_AGENCY_HOSTS.has(url.hostname), `${source.label} uses https`);
+    assert.match(url.hostname, /(\.gov|\.state\.pa\.us|law\.cornell\.edu)$/, `${source.label} is a government or official law host`);
+    assert.ok(source.quote.trim().length > 20, `${source.label} has the source's own words`);
+    assert.match(source.read, /^\d{4}-\d{2}-\d{2}$/, `${source.label} has the day it was read`);
+    assert.ok(source.read <= jurisdictionRules.asOf, `${source.label} was read by the as-of date`);
+  }
+  for (const source of jurisdictionRules.federalOptions) {
+    assert.ok(/law\.cornell\.edu|ssa\.gov/.test(source.url), `${source.label} is the federal statute`);
+  }
+});
+
+test('jurisdiction rules name real statuses, change only Medicaid, SNAP and TANF, and never answer twice', () => {
+  const statusIds = new Set(crosswalk.statuses.map((status) => status.id));
+  const codes = new Set(Object.keys(crosswalk.answers));
+  const names = jurisdictionRules.jurisdictions.map((place) => place.name);
+  assert.deepEqual(names, ['California', 'District of Columbia', 'New Mexico', 'New York', 'New York City', 'Pennsylvania', 'Philadelphia', 'Texas', 'Virginia']);
+  assert.deepEqual(jurisdictionRules.leftOut.map((place) => place.name), ['Puerto Rico']);
+  for (const place of jurisdictionRules.jurisdictions) {
+    if (place.follows) {
+      assert.ok(jurisdictionRules.jurisdictions.some((other) => other.id === place.follows && other.rules), `${place.name} follows a jurisdiction with rules`);
+      continue;
+    }
+    const seen = new Set();
+    for (const entry of [...place.rules, ...place.notConfirmed]) {
+      assert.ok(jurisdictionRules.programs.includes(entry.program), `${place.name} changes only ${jurisdictionRules.programs}`);
+      for (const id of entry.statuses) {
+        assert.ok(statusIds.has(id), `${place.name} names status ${id}`);
+        assert.ok(!seen.has(`${entry.program}/${id}`), `${place.name} answers ${entry.program} for ${id} once`);
+        seen.add(`${entry.program}/${id}`);
+      }
+    }
+    for (const rule of place.rules) {
+      assert.ok(codes.has(rule.answer), `${place.name} ${rule.program} uses a known answer`);
+      assert.ok(rule.word && rule.rule && rule.sources.length > 0, `${place.name} ${rule.program} has words, a rule and a source`);
+    }
+    for (const open of place.notConfirmed) assert.ok(open.reason.length > 20, `${place.name} says why ${open.program} is not confirmed`);
+    for (const same of place.matchesFederal ?? []) {
+      assert.ok(jurisdictionRules.programs.includes(same.program), `${place.name} matches federal ${same.program}`);
+      assert.ok(!place.rules.some((rule) => rule.program === same.program), `${place.name} ${same.program} is either the same as federal or changed, not both`);
+      assert.ok(same.reason.length > 20 && same.sources.length > 0, `${place.name} says why ${same.program} matches the federal rule`);
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(jurisdictionRules), /Maryland|synthetic/i);
+});
+
+test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on November 30, 2026', () => {
+  const rule = (placeId, program, status) => jurisdictionRules.jurisdictions.find((place) => place.id === placeId).rules.find((entry) => entry.program === program && entry.statuses.includes(status));
+  assert.equal(rule('ca', 'mcd', 'ref').answer, 'E', 'California pays for refugees’ Medi-Cal until June 30, 2027');
+  assert.equal(rule('ca', 'snap', 'lpr').answer, 'Y', 'CFAP covers green card holders in the five-year wait');
+  assert.equal(rule('ca', 'snap', 'ref'), undefined, 'refugees who lost CalFresh under H.R. 1 do not get CFAP');
+  assert.equal(rule('ny', 'mcd', 'daca').answer, 'Y', 'New York pays for Medicaid for DACA recipients');
+  assert.equal(rule('tx', 'mcd', 'lpr').answer, 'S', 'Texas requires 40 quarters of adult green card holders');
+  assert.equal(rule('va', 'mcd', 'none').answer, 'S', 'FAMIS Prenatal covers pregnancy whatever the status');
+  assert.equal(rule('dc', 'mcd', 'none').answer, 'Y', 'the DC Health Care Alliance covers residents who cannot get Medicaid');
+  assert.equal(rule('ca', 'mcd', 'daca').answer, 'Y', 'the 2026 Medi-Cal enrollment freeze leaves out DACA recipients');
+  assert.equal(rule('ca', 'snap', 'par').answer, 'S', 'CDSS ACIN I-29-26: adult parolees in the five-year wait get CFAP');
+  assert.equal(rule('ca', 'snap', 'hp'), undefined, 'CDSS ACIN I-29-26: Afghan and Ukrainian parolees who lost CalFresh do not get CFAP');
+  assert.equal(rule('nm', 'tanf', 'lpr').answer, 'Y', '8.102.410.10(E)(8) NMAC: state-funded TANF during the five-year wait');
+  assert.equal(rule('ny', 'tanf', 'pasy').answer, 'Y', 'GIS 23 TA/DC039: asylum applicants with or without a work permit');
+  for (const id of ['dc', 'va']) {
+    assert.ok(jurisdictionRules.jurisdictions.find((place) => place.id === id).matchesFederal.some((entry) => entry.program === 'tanf'), `${id} TANF follows the federal rule`);
+  }
+  assert.equal(jurisdictionRules.jurisdictions.flatMap((place) => place.notConfirmed ?? []).length, 0, 'every jurisdiction rule is settled by a source');
+});
