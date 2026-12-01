@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
 
-const TOOLS = [
+type Tool = { title: string; summary: string; forWhom: string } & ({ to: string } | { href: string });
+
+const TOOLS: Tool[] = [
   {
     to: '/tools/snap-payment-accuracy-review',
     title: 'SNAP payment accuracy review',
@@ -16,6 +18,13 @@ const TOOLS = [
       'Follow one family through a free tax site visit: their Earned Income and Child Tax Credits, why the refund does not count against benefits, and a SNAP screen at the same table.',
     forWhom: 'For free tax help programs and the benefits agencies that work with them.',
   },
+  {
+    href: 'https://snap-review.appliedpolicysystems.com',
+    title: 'SNAP quality control software',
+    summary:
+      'Sign in to our quality control software as a QC reviewer, manager, director or policy staff member in a fictional jurisdiction. See the error rate forecast, the unit work list, and the rules and citations behind each finding.',
+    forWhom: 'For SNAP directors and quality control managers. It may take a minute to start.',
+  },
 ];
 
 export default function Tools() {
@@ -28,8 +37,7 @@ export default function Tools() {
             Tools you can run on sample cases
           </h1>
           <p className="usa-intro measure-5">
-            Each tool runs our code in your browser on a fictional case. Every figure shows the rule and citation behind
-            it.
+            Each tool runs our code on fictional cases. Every figure shows the rule and citation behind it.
           </p>
         </GridContainer>
       </section>
@@ -37,9 +45,13 @@ export default function Tools() {
       <GridContainer className="padding-y-6">
         <ul className="site-cards" aria-label="Tools">
           {TOOLS.map((tool) => (
-            <li key={tool.to} className="site-card">
+            <li key={tool.title} className="site-card">
               <h2 className="font-heading-md margin-top-0 margin-bottom-1">
-                <Link className="usa-link" to={tool.to}>{tool.title}</Link>
+                {'to' in tool ? (
+                  <Link className="usa-link" to={tool.to}>{tool.title}</Link>
+                ) : (
+                  <a className="usa-link" href={tool.href}>{tool.title}</a>
+                )}
               </h2>
               <p className="margin-y-0">{tool.summary}</p>
               <p className="margin-bottom-0 text-base-dark">{tool.forWhom}</p>
