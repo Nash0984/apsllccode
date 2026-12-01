@@ -94,8 +94,8 @@ export default function Tools() {
                 <details className="tools-tip">
                   <summary>Before you open it</summary>
                   <p id="tool-qc-platform-note">
-                    The cases are fictional, in Example State. Sign in as a QC reviewer, QC manager, QC director or policy
-                    staff. It runs on a free host that sleeps when no one is using it, so the first load can take a minute.
+                    The cases are fictional, in Example State. Sign in as a QC reviewer, QC manager or policy staff. It
+                    runs on a free host that sleeps when no one is using it, so the first load can take a minute.
                   </p>
                 </details>
                 <details className="tools-tip">
