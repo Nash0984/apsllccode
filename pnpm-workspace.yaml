@@ -77,6 +77,8 @@ allowBuilds:
   workerd: false
 
 overrides:
+  # Wrangler/Miniflare still pins ws below the GHSA-37g9-w4hg-h9qr fix.
+  "ws@>=8.0.0 <8.23.0": "8.23.0"
   # The latest ESLint/parser graph still selects minimatch 10, affected by
   # GHSA-g3hv-75wg-m249. Scope to that major; verify lint and its rule tests.
   "minimatch@^10": "^11.0.1"
