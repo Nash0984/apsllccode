@@ -25,6 +25,7 @@ import {
   type Report,
   type Term,
 } from '../../tools/plain-language-public-benefits-glossary/glossary.ts';
+import { groupByArea } from './glossary-areas';
 
 // Two jobs on one page, as two tabs: look up a term, or check text. Each tab has its own address (?view=check),
 // so a link or the browser's Back button opens the right one. Everything runs in the browser; nothing is sent.
@@ -92,12 +93,13 @@ function CopyButton({ text, name }: { text: string; name: string }) {
   );
 }
 
-function TermEntry({ term, jurisdiction, asOf }: { term: Term; jurisdiction: string; asOf: string }) {
+function TermEntry({ term, jurisdiction, asOf, level = 3 }: { term: Term; jurisdiction: string; asOf: string; level?: 3 | 4 }) {
   const rules = ruleValues(term, jurisdiction, asOf);
   const headingId = `term-${term.id}`;
+  const Heading = level === 4 ? 'h4' : 'h3';
   return (
     <article className="glossary-term" aria-labelledby={headingId} data-testid={`term-${term.id}`}>
-      <h3 id={headingId} lang={term.nameLang === 'en' ? undefined : term.nameLang}>{term.name}</h3>
+      <Heading id={headingId} lang={term.nameLang === 'en' ? undefined : term.nameLang}>{term.name}</Heading>
       <p className="glossary-meta">{programLabel(term.program)} · {jurisdictionName(term.jurisdiction)}</p>
       <p className="glossary-say">
         <span className="glossary-label">{term.isStyle ? 'Use instead' : 'Say'}</span>{' '}
@@ -120,11 +122,11 @@ function TermEntry({ term, jurisdiction, asOf }: { term: Term; jurisdiction: str
         </dl>
       )}
       {rules.notes.map((note) => <p key={note} className="glossary-note">{note}</p>)}
-      <Sources heading={term.sourceHeading} citations={term.citations} />
-      <Sources heading="Jurisdiction law" citations={term.statuteCitations} />
-      <Sources heading="Federal law" citations={term.federalCitations} />
       <details className="glossary-staff">
-        <summary>For staff<span className="sr-only">: {term.name}</span></summary>
+        <summary>Sources and notes for staff<span className="sr-only">: {term.name}</span></summary>
+        <Sources heading={term.sourceHeading} citations={term.citations} />
+        <Sources heading="Jurisdiction law" citations={term.statuteCitations} />
+        <Sources heading="Federal law" citations={term.federalCitations} />
         <p>{term.staffNote}</p>
         <p><span className="glossary-label">On screens</span> {term.screenRule}</p>
       </details>
@@ -182,6 +184,7 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
   const groups = PROGRAMS
     .map((name) => ({ name, terms: found.terms.filter((term) => term.program === name) }))
     .filter((group) => group.terms.length > 0);
+  const areas = groupByArea(groups);
   const reset = () => { setQuery(''); setProgram('ALL'); setJurisdiction('ALL'); setAsOf(todayIso()); };
   const hint = notCoveredHint(query);
 
@@ -207,16 +210,30 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
       <>
         {groups.length > 1 && (
           <nav className="glossary-jump" aria-labelledby="glossary-jump-title">
-            <h2 id="glossary-jump-title" className="sr-only">Programs</h2>
+            <h2 id="glossary-jump-title" className="sr-only">Areas and programs</h2>
             <ul>
-              {groups.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`}>{programLabel(group.name)} ({group.terms.length})</a></li>)}
+              {areas.map(({ area, groups: inArea }) => (
+                <li key={area.id}>
+                  <a href={`#area-${area.id}`}>{area.label} ({inArea.reduce((total, group) => total + group.terms.length, 0)})</a>
+                  {inArea.length > 1 && (
+                    <ul>
+                      {inArea.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`}>{programLabel(group.name)} ({group.terms.length})</a></li>)}
+                    </ul>
+                  )}
+                </li>
+              ))}
             </ul>
           </nav>
         )}
-        {groups.map((group) => (
-          <section key={group.name} aria-labelledby={`program-${PROGRAMS.indexOf(group.name)}`}>
-            <h2 id={`program-${PROGRAMS.indexOf(group.name)}`} className="glossary-group-title" tabIndex={-1}>{programLabel(group.name)}</h2>
-            {group.terms.map((term) => <TermEntry key={term.id} term={term} jurisdiction={jurisdiction} asOf={asOf} />)}
+        {areas.map(({ area, groups: inArea }) => (
+          <section key={area.id} aria-labelledby={`area-${area.id}`}>
+            <h2 id={`area-${area.id}`} className="glossary-group-title" tabIndex={-1}>{area.label}</h2>
+            {inArea.map((group) => (
+              <section key={group.name} aria-labelledby={`program-${PROGRAMS.indexOf(group.name)}`}>
+                <h3 id={`program-${PROGRAMS.indexOf(group.name)}`} className="glossary-program-title" tabIndex={-1}>{programLabel(group.name)}</h3>
+                {group.terms.map((term) => <TermEntry key={term.id} term={term} jurisdiction={jurisdiction} asOf={asOf} level={4} />)}
+              </section>
+            ))}
           </section>
         ))}
       </>
