@@ -222,3 +222,5 @@ Older brainstorm/readiness statements conflict with later product documentation 
 The portfolio artifact's structure was mapped, but its full visitor review has not been performed in this pass. No application copy/theme/demo rewrite, dependency change, migration, release, DNS change, live email or live AI submission was made. The overall two-site task remains open and unaccepted.
 
 **Note:** `docs/software-capability-review/`, cited above, removed from the working tree in December 2026; recover any file with `git show 9b0cb4f:docs/software-capability-review/<file>` or `git checkout 9b0cb4f -- docs/software-capability-review`.
+
+**Note:** `docs/software-evidence-corpus/`, cited above, removed from the working tree in December 2026; recover any file with `git show 3436e74:docs/software-evidence-corpus/<file>` or `git checkout 3436e74 -- docs/software-evidence-corpus`.
