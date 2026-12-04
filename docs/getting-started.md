@@ -53,7 +53,6 @@ reach WSL 2 servers at `localhost`.
 | --- | --- | --- | --- |
 | Applied Policy Systems LLC — Business Website | `pnpm run dev:llc` | `http://localhost:5173/` | LLC site; forwards `/api` to the gateway below |
 | Applied Policy Systems Development API | `pnpm --filter @workspace/api-server run dev` | `http://localhost:5000/api/health` | Runs the LLC Pages Functions locally; needed for AI demos and the contact form |
-| Canvas Design Previews | `pnpm --filter @workspace/mockup-sandbox run dev` | `http://localhost:5175/preview/<component>` | Proposed and historical design previews; see the [design index](website-review/brand-directions.md#canvas-design-index) |
 
 `PORT` overrides a site's port. `API_PORT` tells the LLC site where the gateway
 listens when its `PORT` is changed. Local previews are separate from the
