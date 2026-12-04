@@ -13,8 +13,8 @@ This repository builds appliedpolicysystems.com, the Applied Policy Systems LLC 
 - [Deployment](docs/deployment.md): Cloudflare settings and release precautions.
 - [Current verification record](docs/repository-verification.md): merged work,
   verified checks and external blockers.
-- [Software research](docs/software-capability-review/): retained source evidence
-  for software descriptions. Research completeness is separate from site health.
+- Software research (`docs/software-capability-review/`): retained source evidence
+  for software descriptions. Removed from the working tree in December 2026; recover any file with `git show 9b0cb4f:docs/software-capability-review/<file>` or `git checkout 9b0cb4f -- docs/software-capability-review`. Research completeness is separate from site health.
 
 ## Repository map
 

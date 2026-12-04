@@ -8,6 +8,8 @@ Start with the [collected assessment](00-start-here/assessment.md) and [scope/st
 
 **To obtain the actual files:** use the complete-folder download attached in this task's chat. See [access instructions](00-start-here/get-the-files.md). The archive contains the bodies, not merely this navigation. Main-project file visibility separately requires applying this task's changes.
 
+**Note:** links to `docs/software-capability-review/` in this corpus no longer resolve. Removed from the working tree in December 2026; recover any file with `git show 9b0cb4f:docs/software-capability-review/<file>` or `git checkout 9b0cb4f -- docs/software-capability-review`.
+
 ## Scope of this assembly
 
 Include the full retained body of work: earlier and recent findings, complete parent analyses, application/component maps, comparison work, assessments, inventories, source identities, archive provenance, catalogue records, plans/amendments, owner directions, decisions, methods, verification, limitations and interrupted-work records.
