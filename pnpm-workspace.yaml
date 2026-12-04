@@ -91,8 +91,7 @@ overrides:
   "brace-expansion@^5": "^5.0.12"
   # ESLint selects cross-spawn 7.0.6, affected by GHSA-ghv9-86vm-4v8m; 7.1.0 is the fix.
   "cross-spawn@^7": "^7.1.0"
-  # drizzle-kit uses esbuild internally on an older version that's vulnerable, this overrides it
-  "@esbuild-kit/esm-loader": "npm:tsx@^4.21.0"
+  # Keep one patched esbuild across the dependency graph.
   esbuild: "0.28.2"
   # orval pins js-yaml to an exact version older than the CVE fix (>=4.3.2)
   js-yaml: '4.3.2'

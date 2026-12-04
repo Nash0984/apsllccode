@@ -65,7 +65,7 @@ The automatic migration scripts did not detect the nested Cloudflare layout.
 The app has no application database, so no database schema push was performed.
 The existing fetch clients and hand-written validation contracts were kept:
 generated hooks or Express rewrites would alter this runtime unnecessarily.
-The database scaffolding remains available. The separate Express service
+The database scaffolding (`lib/db`) was removed in December 2026. The separate Express service
 currently exposes only its health route; do not treat it as a substitute for
 the LLC Pages Functions or as a mobile backend without a linked client contract.
 
