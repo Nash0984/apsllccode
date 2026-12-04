@@ -4,10 +4,15 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    # Rebasing every open PR after each merge to main queues a Cloudflare Pages
+    # build per PR, and builds run one at a time. Rebase by hand when needed.
+    rebase-strategy: disabled
     groups:
       compatible-updates:
         update-types: [minor, patch]
+      major-updates:
+        update-types: [major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
