@@ -8,10 +8,6 @@ Before starting repository work, including a review, read [the project memory in
 
 The detailed project context lives in `.agents/memory/` topic files. Keep each durable fact in its relevant topic rather than duplicating it in another instruction file. See [.agents/memory/README.md](.agents/memory/README.md) for provenance, privacy, correction, and review conventions.
 
-## Use Retained Website Evidence
-
-Before proposing or changing either site's design, public copy, or demos, use the [website review index](docs/website-review/README.md) and the [generated evidence scan](docs/website-review/generated-evidence-scan-2026-11-21.md) to find relevant records. In the recommendation or pull request, name the specific evidence you used, what it supports keeping or changing, and what you verified against today's code or live behavior. If missing evidence affects the decision, report the gap before proceeding. Do not treat an archived screen, proposal, or prior test as proof of current behavior.
-
 ## Find The Right Source
 
 For planning, implementation, verification and review, read the [project workflow guide](docs/agent-engineering.md). It maps each concern to its current owner and records which practices are adopted.

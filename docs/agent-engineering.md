@@ -11,7 +11,6 @@ It is not listed in `docs/SUMMARY.md`, so the GitBook sync does not publish it.
 | --- | --- | --- |
 | Instructions and release safety | Every task | [`AGENTS.md`](../AGENTS.md) (imported by [`CLAUDE.md`](../CLAUDE.md)) |
 | Project memory | Before any repository work, including review | [Memory index](../.agents/memory/MEMORY.md), [conventions](../.agents/memory/README.md) |
-| Website design, copy, demos | Before proposing or changing either | [Website review index](website-review/README.md), [evidence scan](website-review/generated-evidence-scan-2026-11-21.md) |
 | Packages and responsibilities | Choosing where a change belongs | [Docs overview](README.md) (apps, artifacts, lib, packages tables) |
 | Engineering standards | Changing behavior, security, AI or data flow | [Code quality](code-quality.md), [engineering quality review](engineering-quality-review.md), [engineering review lessons](../.agents/memory/engineering-review-lessons.md) |
 | Checks | Verifying a change; working directory is the repository root | [`package.json`](../package.json) scripts (`ci`, `ci:cloudflare`, `test`, `lint`, `typecheck`), [Code quality](code-quality.md) |
