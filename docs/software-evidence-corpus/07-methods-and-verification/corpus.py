@@ -181,6 +181,12 @@ def materialize(entry, data):
 
 
 def assemble():
+    if not (ROOT / REVIEW).exists():
+        raise SystemExit(
+            "assemble needs the removed " + REVIEW + " folder. Restore it first with: "
+            "git checkout 9b0cb4f -- docs/software-capability-review "
+            "(all operations also need the Replit object-storage sidecar at " + SIDECAR + ")"
+        )
     inputs, references = gather()
     private = os.environ.get("PRIVATE_OBJECT_DIR", "").strip("/")
     if not private or "/" not in private:
