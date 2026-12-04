@@ -17,7 +17,7 @@ It is not listed in `docs/SUMMARY.md`, so the GitBook sync does not publish it.
 | Checks | Verifying a change; working directory is the repository root | [`package.json`](../package.json) scripts (`ci`, `ci:cloudflare`, `test`, `lint`, `typecheck`), [Code quality](code-quality.md) |
 | Environment | Setting up a computer or session | [Getting started](getting-started.md), [`.nvmrc`](../.nvmrc), root `packageManager` and `engines` |
 | Release and deployment | Anything that could reach `main` | [Deployment](deployment.md), [merge and release readiness](../.agents/memory/merge-release-readiness.md) |
-| Pull requests | Opening or reviewing one | [PR template](../.github/pull_request_template.md) |
+| Pull requests and naming | Opening or reviewing one | [PR template](../.github/pull_request_template.md), adoption record below |
 | Current repository state | Before trusting branch or release claims | [Repository verification](repository-verification.md) (dated; re-check live state) |
 
 ## Adoption record
@@ -36,8 +36,9 @@ The approach does not accept any proposal below.
 | Stable rule IDs and a standards index | Proposed | No adoption decision | Rules sit in several documents; an index would help if they become hard to find. Blocks nothing |
 | ADR folder | Proposed | No adoption decision | No ADRs exist. Add one only for a real tradeoff worth recording. Blocks nothing |
 | Glossary | Proposed | No adoption decision | Domain terms (JAWN, QC, VITA) live in memory and review docs. Blocks nothing |
-| Requirements tracker | Pending | None found in the repository | Work is tracked through pull requests only. Name the tracker if one exists |
-| Commit and branch naming | Pending | None found in the repository | Recent history mixes `claude/...`, `fix/...` and `Merge pull request` styles. Blocks nothing |
+| Requirements tracker | Accepted | User choice, 2026-12-04 | No issue tracker; work and requirements are tracked in pull requests on `Nash0984/apsllccode` |
+| Commit and branch naming | Accepted | User choice, 2026-12-04 | Commit subject: short, present-tense, imperative (for example "Remove artifacts/mockup-sandbox"). Branches: `claude/<topic>` for Claude sessions, `fix/<topic>` for the owner's fixes. Conventional-commit prefixes are not used |
+| Dead links in dated records | Declined | User choice, 2026-12-04 | Links into removed folders stay as written; the main indexes carry recovery notes for commit `9b0cb4f` |
 
 ## Coverage
 
