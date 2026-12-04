@@ -69,8 +69,6 @@ replit.nix
 
 # Private research payloads stay out of Git; keep the corpus navigation,
 # manifest and restore tool in Git.
-/docs/software-evidence-corpus/*/records/
-/docs/software-evidence-corpus/08-original-paths/
 
 
 # Python bytecode
