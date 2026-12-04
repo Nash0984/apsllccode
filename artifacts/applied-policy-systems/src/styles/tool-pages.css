@@ -169,3 +169,14 @@ html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
 
 .page-head + .screen-step, .page-head + .tools-list { border-top: 0; }
 .tool-walkthrough { margin: 0 0 1.5rem; max-width: 48rem; }
+
+/* WCAG 2.2 SC 2.5.8: links that stand alone (the breadcrumb, filter lists, definition links) get a 24px target.
+   Links inside a sentence are exempt and keep their text flow. */
+.tool-page .eyebrow a,
+.tool-page li > a:only-child,
+.tool-page li > a:has(+ ul),
+.tool-page dd > a:only-child {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}

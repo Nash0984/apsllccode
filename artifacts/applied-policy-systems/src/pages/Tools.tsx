@@ -11,7 +11,7 @@ const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
-const OWN_SITE = 'Opens on its own site, on a free host.';
+const OWN_SITE = 'Opens on its own site. The first visit can load slowly.';
 
 type Tool = {
   id: string;
