@@ -35,7 +35,7 @@ function Recording({ id, title, overview = false }: { id: string; title: string;
         <a href={`${ROOT}${id}.mp4`}>Download {title}</a>
       </video>
       <figcaption id={caption} className="tool-video-note">{title}. No sound; explanatory captions appear in the video.</figcaption>
-      <p><a href={`${ROOT}${id}.txt`}>Read the scene descriptions</a></p>
+      <p><a href={`${ROOT}${id}.txt`} aria-label={`Read the scene descriptions: ${title}`}>Read the scene descriptions</a></p>
     </figure>
   );
 }

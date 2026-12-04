@@ -90,7 +90,7 @@ export default function Services() {
           <Link className="usa-button usa-button--big" to="/contact">
             Talk about your project
           </Link>
-          <Link className="usa-button usa-button--outline" to="/tools">
+          <Link className="usa-button usa-button--big usa-button--outline" to="/tools">
             Try our tools
           </Link>
         </GridContainer>
