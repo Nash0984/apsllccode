@@ -15,7 +15,7 @@ export const AREAS: Area[] = [
   {
     id: 'agencies',
     label: 'How agencies work',
-    programs: ['Government Technology & Systems', 'Procurement & Contracts', 'Budget, Cost & Audit', 'Data Matching & Verification'],
+    programs: ['Government Technology & Systems', 'State Benefit Systems', 'Procurement & Contracts', 'Budget, Cost & Audit', 'Data Matching & Verification'],
   },
   { id: 'writing', label: 'Plain writing', programs: ['Plain Writing Style'] },
 ];
