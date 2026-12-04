@@ -605,7 +605,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <button type="button" className="screener-link-button" onClick={onSample} data-testid="button-wages-2220000">See an example family</button>
       </p>
       <p className="screener-byline">
-        We built this from the same-visit tax and benefits help our founder trained staff to give at Campaign for Working Families.
+        We built this from the same-visit tax and benefits help that our founder trained staff to give at Campaign for Working Families.
       </p>
     </div>
   );
