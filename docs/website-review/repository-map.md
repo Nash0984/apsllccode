@@ -20,10 +20,9 @@ The map was checked against tracked paths, the workspace manifest, package/build
 | `graham-oneill-website/apps/staticGFO/` | Preserved static portfolio generator: `build.mjs`, HTML page inputs, static assets and its own tests. Build locally with `pnpm run build:static-gfo`. | Genuinely different code, not a redundant alias. Preserve its script-free build and content security policy. Do not deploy it. |
 | `artifacts/api-server/` | Its managed development command runs `dev.mjs`, which imports `scripts/dev-llc.mjs`: a Pages-development gateway with the approved development contact adapter. Its separate Express service currently exposes only a health route; no client relationship is established in this workspace. | The Express health check does not verify the managed Pages/contact runtime or a mobile client contract. |
 | `apps/mailer/` | Contact-delivery Worker, budget/replay enforcement and monitoring support, with separate tests. | Shared contact infrastructure, not another website. No real delivery was authorized for this review. |
-| `artifacts/mockup-sandbox/` | Component/design previews. | Not the LLC's customer-facing application. Do not mistake a mockup for implemented behavior. |
 | `packages/shared/` | Shared HTTP/input/encoding helpers used by the API implementation. | Follow actual imports when assessing validation; do not duplicate helpers in each app. |
 | `lib/website-claims/` | Shared factual claims and their qualifications. | Preserve factual consistency while company and personal narrative voices differ. |
-| Other `lib/` packages | API specification, generated clients/schema utilities and database scaffolding. | Their presence does not establish that either website stores contact forms in a database. Do not add or migrate a database on that assumption. |
+| Other `lib/` packages | API specification and generated schema utilities. The database scaffolding and generated React client were removed in December 2026. | Do not add or migrate a database on the assumption that either website stores contact forms. |
 
 ### Within the current LLC artifact
 
