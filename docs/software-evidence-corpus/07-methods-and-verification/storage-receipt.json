@@ -1,7 +1,0 @@
-{
-  "manifest_sha256": "7e451d93b6eaaed336c3e6327e12a8de3ab22f6297f9bac6b3c37bb3f7ff2782",
-  "manifest_private_object_uri": "gs://replit-objstore-0b8ead5b-83d5-4280-8293-f3a06c6a3afe/.private/software-evidence-corpus/sha256/7e451d93b6eaaed336c3e6327e12a8de3ab22f6297f9bac6b3c37bb3f7ff2782",
-  "payload_verification": "Every distinct payload was uploaded and downloaded again; SHA-256 matched.",
-  "public_access": "Not granted; no public route or ACL was created.",
-  "restore": "python docs/software-evidence-corpus/07-methods-and-verification/corpus.py restore"
-}
