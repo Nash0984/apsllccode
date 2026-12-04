@@ -32,7 +32,19 @@
   $theme-style-body-element: true,
   $theme-global-link-styles: true,
   $theme-global-paragraph-styles: true,
-  $theme-global-content-styles: true
+  $theme-global-content-styles: true,
+  // Home and Services lay out with tablet-lg:grid-col-*; USWDS leaves that breakpoint off by default.
+  $theme-utility-breakpoints: (
+    "card": false,
+    "card-lg": false,
+    "mobile": false,
+    "mobile-lg": true,
+    "tablet": true,
+    "tablet-lg": true,
+    "desktop": true,
+    "desktop-lg": false,
+    "widescreen": false
+  )
 );
 
 @forward "uswds";
