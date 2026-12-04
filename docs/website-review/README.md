@@ -220,3 +220,5 @@ The retained product documents describe a substantially broader application than
 Older brainstorm/readiness statements conflict with later product documentation in places; do not carry forward claims such as “no sign-in” when later source describes staff authentication. Quantitative engine-test-kit claims appear in a draft offer and differ in precision from the README's rounding discussion; no new benchmark was executed or independently reproduced. Do not publish those figures as newly verified results.
 
 The portfolio artifact's structure was mapped, but its full visitor review has not been performed in this pass. No application copy/theme/demo rewrite, dependency change, migration, release, DNS change, live email or live AI submission was made. The overall two-site task remains open and unaccepted.
+
+**Note:** `docs/software-capability-review/`, cited above, removed from the working tree in December 2026; recover any file with `git show 9b0cb4f:docs/software-capability-review/<file>` or `git checkout 9b0cb4f -- docs/software-capability-review`.
