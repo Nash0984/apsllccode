@@ -6,6 +6,6 @@
     "codegen": "node ../../scripts/check-node-runtime.mjs --preflight && orval --config ./orval.config.ts && pnpm -w run typecheck:libs"
   },
   "devDependencies": {
-    "orval": "^8.49.0"
+    "orval": "^8.51.0"
   }
 }
