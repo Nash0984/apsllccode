@@ -28,20 +28,20 @@
   },
   {
     "name": "lightningcss",
-    "versions": ["1.32.0"],
+    "versions": ["1.33.0"],
     "reportedLicense": "MPL-2.0",
     "decision": "owner_approved",
-    "reviewedAt": "2026-11-12",
+    "reviewedAt": "2026-12-04",
     "reviewedBy": "project owner",
-    "basis": "Project owner explicitly reviewed and approved this package's current use under the reported license."
+    "basis": "Project owner explicitly reviewed and approved version 1.33.0 for the same use as the earlier 1.32.0 approval, under the reported license."
   },
   {
     "name": "lightningcss-linux-x64-gnu",
-    "versions": ["1.32.0"],
+    "versions": ["1.33.0"],
     "reportedLicense": "MPL-2.0",
     "decision": "owner_approved",
-    "reviewedAt": "2026-11-12",
+    "reviewedAt": "2026-12-04",
     "reviewedBy": "project owner",
-    "basis": "Project owner explicitly reviewed and approved this package's current use under the reported license."
+    "basis": "Project owner explicitly reviewed and approved version 1.33.0 for the same use as the earlier 1.32.0 approval, under the reported license."
   }
 ]
