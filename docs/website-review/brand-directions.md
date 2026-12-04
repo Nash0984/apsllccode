@@ -70,8 +70,8 @@ Keep body copy readable, use semantic reading order and visible keyboard focus, 
 
 - Shared voice: `docs/website-voice.md`.
 - [Recursive scan of retained design and software evidence](generated-evidence-scan-2026-11-21.md): dated findings, proposal implications, and what was not verified.
-- Direction 1 components, tokens and guidance: `artifacts/mockup-sandbox/src/components/mockups/brand-directions/leadership/`.
-- Direction 2 components, tokens and guidance: `artifacts/mockup-sandbox/src/components/mockups/brand-directions/systems/`.
+- Direction 1 components, tokens and guidance: `artifacts/mockup-sandbox/src/components/mockups/brand-directions/leadership/`, removed from the working tree in December 2026; recover with `git show 9b0cb4f:<path>` or `git checkout 9b0cb4f -- <path>`.
+- Direction 2 components, tokens and guidance: `artifacts/mockup-sandbox/src/components/mockups/brand-directions/systems/`, removed and recoverable the same way.
 - Generated offline guide, captures, token downloads, source-preservation record, notices and verification: `generated-artifacts/branding/`. This directory is excluded from Git history and deployment output.
 - Drive preservation folder: kept privately in Google Drive; no link is stored here.
 

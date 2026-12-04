@@ -16,7 +16,6 @@ const manifests = [
   "package.json",
   "artifacts/api-server/package.json",
   "artifacts/applied-policy-systems/package.json",
-  "artifacts/mockup-sandbox/package.json",
   "apps/mailer/package.json",
   "lib/api-spec/package.json",
   "scripts/package.json",
