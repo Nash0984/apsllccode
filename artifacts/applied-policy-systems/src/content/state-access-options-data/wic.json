@@ -449,6 +449,7 @@
     "quote": "Tribal Organizations Acoma, Canoncito & Laguna (ACL)",
     "read": "2026-12-05"
   },
+  "note": "The waiver columns follow FNA's list of ARPA waivers, which ran until Sept. 30, 2026 or until FNA ends its evaluation. The page does not say which still apply.",
   "options": [
     {
       "id": "physical-presence-waiver",
@@ -7872,8 +7873,8 @@
     },
     {
       "id": "chip-adjunct",
-      "label": "Public health coverage accepted as proof of income (state rule)",
-      "definition": "Whether the agency accepts enrollment in the state child health program, or in the New Mexico managed care program, in place of an income test. Each value is a rule with its legal citation; the official page is not yet quoted. Agencies without a rule in the set show Not verified.",
+      "label": "Public health coverage accepted as proof of income (jurisdiction rule)",
+      "definition": "Whether the agency accepts enrollment in the jurisdiction child health program, or in the New Mexico managed care program, in place of an income test. Each value is a rule with its legal citation; the official page is not yet quoted. Agencies without a rule in the set show Not verified.",
       "values": [
         {
           "jurisdiction": "tribal-acl",

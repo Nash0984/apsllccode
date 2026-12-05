@@ -76,6 +76,8 @@ export interface Program {
   roster: RosterEntry[];
   rosterSource: Source;
   notRun?: NotRun[];
+  /** What the table leaves out or where its data is dated, shown above the table. */
+  note?: string;
   options: Option[];
 }
 

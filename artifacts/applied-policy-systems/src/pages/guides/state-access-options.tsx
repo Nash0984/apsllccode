@@ -94,9 +94,10 @@ function ProgramTable({ program }: { program: Program }) {
     <section aria-labelledby={`${program.id}-heading`}>
       <h2 id={`${program.id}-heading`}>{program.label}</h2>
       <p>
-        {program.roster.length} jurisdictions run this program, as listed on{' '}
+        {program.roster.length} jurisdictions are in this table, as listed on{' '}
         <Cite href={program.rosterSource.url}>{pageName(program.rosterSource.url)}</Cite>.
       </p>
+      {program.note && <p>{program.note}</p>}
       {(program.notRun ?? []).map((item) => (
         <p key={item.name}>
           Not in this table: {item.name}. {item.reason}{' '}
@@ -133,6 +134,12 @@ export default function StateAccessOptions() {
     return () => { current = false; };
   }, [selected]);
 
+  useEffect(() => {
+    const follow = () => setSelected(programFromAddress());
+    window.addEventListener('hashchange', follow);
+    return () => window.removeEventListener('hashchange', follow);
+  }, []);
+
   const choose = (id: ProgramId) => {
     window.history.replaceState(null, '', `#${id}`);
     setSelected(id);
@@ -141,7 +148,8 @@ export default function StateAccessOptions() {
   return (
     <GuidePage
       slug="state-access-options"
-      lede="Each jurisdiction makes its own choices inside the federal programs. This guide lists each choice next to the exact words of the official page it comes from."
+      lede="Each jurisdiction makes its own choices inside the federal programs. This guide lists each choice with its source. Where we quoted the official page, the exact words are shown."
+      checked={`Quoted values were checked against their official pages on ${GUIDES_CHECKED_ON}. Cited rules were not.`}
       sources={program ? pagesBehind(program).map((url) => <Cite key={url} href={url}>{pageName(url)}</Cite>) : []}
     >
       <p>
@@ -156,7 +164,7 @@ export default function StateAccessOptions() {
         <li>A value with a group in brackets applies to that group. Other households follow the line without brackets.</li>
         <li>A value marked <em>cited rule</em> comes from a rule and its legal citation. We have not yet quoted the official page for it.</li>
         <li>Some columns, such as most LIHEAP columns, give a federal figure for each grantee, not a choice the grantee made. The column notes say which.</li>
-        <li>A jurisdiction missing from a table does not run that program, or runs it under another name.</li>
+        <li>A jurisdiction missing from a table is not covered by that table. The note above each table says what it leaves out.</li>
       </ul>
       <nav aria-label="Programs on this page">
         <ul className="usa-list usa-list--unstyled">

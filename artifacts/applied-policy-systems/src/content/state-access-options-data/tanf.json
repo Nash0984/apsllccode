@@ -284,11 +284,12 @@
     "quote": "State means the 50 States of the United States, the District of Columbia, the Commonwealth of Puerto Rico, the United States Virgin Islands, Guam, and American Samoa, unless otherwise specified.",
     "read": "2026-12-05"
   },
+  "note": "Tribal TANF programs and the Northern Mariana Islands are not in this table. A jurisdiction with no rule in our set shows Not verified, which does not mean it has no limit.",
   "options": [
     {
       "id": "tanf-time-limit",
       "label": "Time limit on cash assistance",
-      "definition": "Months of cash assistance a family can receive. A state time limit can be shorter than the federal 60-month lifetime limit. Each value is a rule with its legal citation; the official page is not yet quoted.",
+      "definition": "Months of cash assistance a family can receive. A jurisdiction's own time limit can be shorter than the federal 60-month lifetime limit. Each value is a rule with its legal citation; the official page is not yet quoted.",
       "values": [
         {
           "jurisdiction": "al",
@@ -322,7 +323,7 @@
           "jurisdiction": "az",
           "value": "12 months",
           "status": "cited",
-          "scope": "state lifetime limit",
+          "scope": "jurisdiction lifetime limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -336,7 +337,7 @@
           "jurisdiction": "az",
           "value": "24 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -350,7 +351,7 @@
           "jurisdiction": "ar",
           "value": "24 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -392,7 +393,7 @@
           "jurisdiction": "co",
           "value": "48 months",
           "status": "cited",
-          "scope": "state lifetime limit",
+          "scope": "jurisdiction lifetime limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -406,7 +407,7 @@
           "jurisdiction": "ct",
           "value": "21 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -420,7 +421,7 @@
           "jurisdiction": "de",
           "value": "48 months",
           "status": "cited",
-          "scope": "state lifetime limit",
+          "scope": "jurisdiction lifetime limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -434,7 +435,7 @@
           "jurisdiction": "de",
           "value": "48 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -462,7 +463,7 @@
           "jurisdiction": "fl",
           "value": "48 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -490,7 +491,7 @@
           "jurisdiction": "ga",
           "value": "48 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -526,7 +527,7 @@
           "jurisdiction": "id",
           "value": "24 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -604,7 +605,7 @@
           "jurisdiction": "la",
           "value": "24 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -646,7 +647,7 @@
           "jurisdiction": "ma",
           "value": "24 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -686,7 +687,7 @@
           "jurisdiction": "ms",
           "value": "24 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -824,7 +825,7 @@
           "jurisdiction": "nc",
           "value": "24 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -852,7 +853,7 @@
           "jurisdiction": "oh",
           "value": "36 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -908,7 +909,7 @@
           "jurisdiction": "ri",
           "value": "48 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [
@@ -922,7 +923,7 @@
           "jurisdiction": "sc",
           "value": "24 months",
           "status": "cited",
-          "scope": "state time limit",
+          "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
           "citations": [

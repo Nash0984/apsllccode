@@ -43,7 +43,7 @@ export const GUIDES = [
     slug: 'state-access-options',
     title: 'Jurisdiction choices in public benefits',
     summary:
-      'Which choices and federal figures each jurisdiction has in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, listed with the exact words of the official source.',
+      'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.',
     forWhom: 'Policy staff, eligibility supervisors and program managers',
   },
 ] as const satisfies readonly Guide[];
