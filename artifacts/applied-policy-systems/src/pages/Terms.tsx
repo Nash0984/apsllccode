@@ -18,20 +18,20 @@ export default function Terms() {
         <h2>Tools</h2>
         <p>
           The tools run sample cases through software built on the rules agencies use. Their results are not benefit
-          decisions and must not be used to decide anyone’s eligibility for a program. Program rules change, so check
+          decisions and must not be used to decide anyone's eligibility for a program. Program rules change, so check
           the source each answer links to and ask the agency that runs the program.
         </p>
 
         <h2>Using the site</h2>
         <p>
-          Sending the contact form means you agree to these terms. Please don’t enter tax returns, case files or other
-          sensitive records into the tools or the contact form, and don’t use the site to disrupt it or to reach
-          anything that isn’t yours.
+          Sending the contact form means you agree to these terms. Please don't enter tax returns, case files or other
+          sensitive records into the tools or the contact form, and don't use the site to disrupt it or to reach
+          anything that isn't yours.
         </p>
 
         <h2>Links to other sites</h2>
         <p>
-          Some pages link to sites we don’t run, including grahamoneill.com and tools that open on their own hosts.
+          Some pages link to sites we don't run, including grahamoneill.com and tools that open on their own hosts.
           Their terms and privacy practices are their own.
         </p>
 
@@ -40,14 +40,14 @@ export default function Terms() {
 
         <h2>No warranty</h2>
         <p>
-          This site and its tools are provided as they are. We work to keep them accurate, but we don’t promise that
+          This site and its tools are provided as they are. We work to keep them accurate, but we don't promise that
           they are complete, current or free of errors.
         </p>
 
         <h2>Limits on liability</h2>
         <p>
           To the extent the law allows, Applied Policy Systems LLC is not liable for losses that come from using this
-          site or relying on a tool’s result. This does not limit liability for reckless or intentional misconduct or
+          site or relying on a tool's result. This does not limit liability for reckless or intentional misconduct or
           any other liability the law does not allow to be limited, and it does not change the terms of a signed
           engagement.
         </p>

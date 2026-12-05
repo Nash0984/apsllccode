@@ -99,7 +99,7 @@ function placeholderClaim(id: string, display: string, reviewQuestion: string): 
  * This is a public-copy evidence register, not a software-project register.
  */
 export const CLAIMS = {
-  "identity.founder-name": ownerClaim("identity.founder-name", "Graham O’Neill", {
+  "identity.founder-name": ownerClaim("identity.founder-name", "Graham O'Neill", {
     formats: { firstName: "Graham" },
   }),
   "career.experience-years": ownerClaim("career.experience-years", "15 years", {

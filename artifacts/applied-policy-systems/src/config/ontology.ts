@@ -69,9 +69,9 @@ export const UNIFIED_VERIFICATION_ONTOLOGY: VerificationDomain[] = [
 ];
 
 export const LOGIC_PIPELINES = [
-  { id: "financial", label: "Financial Means Testing", statute: "7 CFR § 273.9", status: "online" },
-  { id: "work", label: "ABAWD Work Compliance", statute: "7 CFR § 273.24", status: "online" },
-  { id: "tax", label: "IRS 1075 Privacy Isolation", statute: "IRC § 7216", status: "standby" }
+  { id: "financial", label: "Financial Means Testing", statute: "7 CFR 273.9", status: "online" },
+  { id: "work", label: "ABAWD Work Compliance", statute: "7 CFR 273.24", status: "online" },
+  { id: "tax", label: "IRS 1075 Privacy Isolation", statute: "IRC section 7216", status: "standby" }
 ];
 
 // ============================================================================
