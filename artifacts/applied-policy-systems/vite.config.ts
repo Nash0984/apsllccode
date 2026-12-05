@@ -24,6 +24,17 @@ function glossaryEngineAsScript(): Plugin {
   };
 }
 
+/**
+ * The offline copy's page title names the company. The shared tool code titles it for grahamoneill.com and stays
+ * unchanged here, so the title is swapped at build time; a build fails if that title ever moves.
+ */
+function apsOfflinePage() {
+  const page = offlinePage();
+  const sharedTitle = '<title>Medical exemption form checker | Graham O’Neill</title>';
+  if (!page.includes(sharedTitle)) throw new Error('The offline form checker title changed; update apsOfflinePage in vite.config.ts.');
+  return page.replace(sharedTitle, '<title>Medical exemption form checker | Applied Policy Systems</title>');
+}
+
 /** Builds the form checker's offline copy, one HTML file, from the same data as its page (as grahamoneill.com does). */
 function offlineFormChecker(): Plugin {
   return {
@@ -31,11 +42,11 @@ function offlineFormChecker(): Plugin {
     configureServer(server) {
       server.middlewares.use(`/${OFFLINE_FILE}`, (_request, response) => {
         response.setHeader('Content-Type', 'text/html; charset=utf-8');
-        response.end(offlinePage());
+        response.end(apsOfflinePage());
       });
     },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: OFFLINE_FILE, source: offlinePage() });
+      this.emitFile({ type: 'asset', fileName: OFFLINE_FILE, source: apsOfflinePage() });
     },
   };
 }

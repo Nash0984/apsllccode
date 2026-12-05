@@ -71,14 +71,20 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
     await tool.getByRole('button', { name: 'Start again' }).click();
     await tool.getByRole('button', { name: 'Start now', exact: true }).click();
-    await tool.getByTestId('button-children-3').check();
+    await tool.getByTestId('button-marital-married').check();
+    await tool.getByLabel('The filer’s age').fill('35');
+    await tool.getByLabel('The filer’s taxpayer ID number').selectOption('ssn_work');
+    await tool.getByLabel('The spouse’s age').fill('34');
+    await tool.getByLabel('The spouse’s taxpayer ID number').selectOption('ssn_work');
     await tool.getByRole('button', { name: 'Continue' }).click();
     await tool.getByTestId('button-filing-status-married_filing_jointly').waitFor();
     await tool.goBack();
-    assert.equal(await tool.getByTestId('button-children-3').isChecked(), true, 'Back keeps the screening answer');
+    assert.equal(await tool.getByTestId('button-marital-married').isChecked(), true, 'Back keeps the screening answer');
     assert.ok(await fits(), 'the screening overflows at 390px');
 
     await tool.goto(`${base}/tools/benefits-by-immigration-status`);
+    await tool.getByTestId('button-start').click();
+    await tool.waitForURL(/\?step=document$/);
     await tool.getByTestId('radio-document-i766').check();
     await tool.getByTestId('button-continue').click();
     await tool.getByTestId('input-code').fill('a5');
@@ -102,6 +108,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('button-start').waitFor();
     const offline = await tool.request.get(`${base}/downloads/snap-medical-exemption-form-checker.html`);
     assert.equal(offline.status(), 200, 'the offline copy is built');
+    assert.match(await offline.text(), /<title>Medical exemption form checker \| Applied Policy Systems<\/title>/, 'the offline copy names the company');
     assert.ok(await fits(), 'the form checker overflows at 390px');
 
     // The browse list starts as five closed areas, so the page is short; a link to a program opens its area and

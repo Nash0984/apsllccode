@@ -39,7 +39,9 @@
   color: var(--text);
 }
 .tool-page a { color: var(--link); }
-.tool-page a.button, .tool-page .button a { color: var(--on-accent); }
+/* A link drawn as a primary button keeps its button text color in every state, over the site-wide link colors. */
+.tool-page a.button, .tool-page .button a,
+.tool-page a.status-primary, .tool-page a.status-primary:is(:visited, :hover, :focus) { color: var(--on-accent); }
 .tool-page .tool-bar a, .tool-page .tool-bar a:visited { color: var(--paper-on-ink); }
 html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
 .tool-page .eyebrow { margin: 0 0 .7rem; color: var(--accent); font-size: var(--text-sm); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }

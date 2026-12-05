@@ -116,3 +116,14 @@ test("APS has no software service and never says it builds working software", ()
   assert.doesNotMatch(nonToolCopy, /\bstates?\b/, "say jurisdiction, agency or Maryland, not state");
 });
 
+
+test("APS tool pages speak about the tools and the company, not the founder", () => {
+  // Dec 5, 2026: the founder's own story lives on grahamoneill.com; the APS tool pages say much less about him.
+  const pages = ["Tools.tsx", ...["benefits-by-immigration-status", "plain-language-public-benefits-glossary", "snap-medical-exemption-form-checker",
+    "tax-credits-and-benefits-screening", "tax-credits-and-benefits-screening-results", "tax-credits-and-benefits-screening-household"].map((name) => `tools/${name}.tsx`)];
+  for (const page of pages) {
+    const source = readFileSync(new URL(`../src/pages/${page}`, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /founder|Graham|O’Neill|Campaign for Working Families/, `${page} talks about the founder`);
+    assert.doesNotMatch(source, /\b(?:I built|I checked|I read|I trained|Why I)\b|\bmy (?:SNAP|tool|platform)/, `${page} uses the first person singular`);
+  }
+});
