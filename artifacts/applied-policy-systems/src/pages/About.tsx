@@ -13,7 +13,7 @@ const ORIGINS = [
   {
     id: SERVICES[1].id,
     service: SERVICES[1].title,
-    origin: `As ${claimText("career.philadelphia-revenue-title")} at the ${claimText("career.philadelphia-revenue-company")} (${claimText("career.philadelphia-revenue-range", "years")}), he wrote the request for proposals for the City’s EITC campaign. In Maryland he monitored the SNAP text outreach contract.`,
+    origin: `As ${claimText("career.philadelphia-revenue-title")} at the ${claimText("career.philadelphia-revenue-company")} (${claimText("career.philadelphia-revenue-range", "years")}), he ran the City’s EITC awareness contract from the request for proposals through vendor monitoring. In Maryland he monitored the SNAP text outreach contract.`,
   },
 ];
 
