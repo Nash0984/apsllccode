@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { SERVICES } from "../src/content/services.ts";
 import { APS_METADATA } from "../src/content/page-metadata.ts";
 
@@ -139,4 +139,18 @@ test("Tools gives every tool a plain purpose line, and the form checker centers 
   assert.match(tools, /<p className="tools-purpose">\{tool\.purpose\}<\/p>/);
   assert.match(tools, /This shows the least paperwork the federal rules require, with a model form and a short letter/);
   assert.match(APS_METADATA.pages["/tools/medical-exemption-form-checker"].description, /needs a SNAP or Medicaid medical exemption form/);
+});
+
+test("The policy tool goes by its new name, Tax and Benefits Policy System", () => {
+  // Dec 5, 2026: "Living Policy Manual" was renamed "Tax and Benefits Policy System".
+  const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
+  const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
+  assert.match(tools, /name: 'Tax and Benefits Policy System',/);
+  assert.match(privacy, /The Tax and Benefits Policy System runs on its own site/);
+  const sourceFiles = (readdirSync(new URL("../src", import.meta.url), { recursive: true }) as string[])
+    .filter((name) => /\.(?:tsx?|json|css|html)$/.test(name));
+  for (const name of [...sourceFiles.map((file) => `../src/${file}`), "../index.html"]) {
+    const text = readFileSync(new URL(name, import.meta.url), "utf8");
+    assert.doesNotMatch(text, /Living Policy Manual|tool-policy-manual/i, `${name} still uses the old name`);
+  }
 });
