@@ -1,0 +1,140 @@
+/**
+ * The choices each jurisdiction makes in SNAP, Medicaid and CHIP, TANF and WIC, each value cited with the exact
+ * words of its source. Every program has its own roster because the programs do not cover the same jurisdictions.
+ */
+import DATA from './state-access-options.json' with { type: 'json' };
+
+export type Status = 'verified' | 'not_verified';
+
+export interface Source {
+  label: string;
+  url: string;
+  /** The source's exact words. */
+  quote: string;
+  /** The day the page was read, as YYYY-MM-DD. */
+  read: string;
+}
+
+export interface Exception {
+  scope: string;
+  value: string;
+  sources: Source[];
+}
+
+export interface OptionValue {
+  jurisdiction: string;
+  /** Null exactly when status is not_verified. */
+  value: string | null;
+  status: Status;
+  /** 'statewide', or the county, population group, program arm or date range the value covers. */
+  scope: string;
+  exceptions: Exception[];
+  sources: Source[];
+}
+
+export interface Option {
+  id: string;
+  label: string;
+  definition: string;
+  values: OptionValue[];
+}
+
+export interface RosterEntry {
+  id: string;
+  name: string;
+  kind: 'state' | 'district' | 'territory' | 'tribal';
+}
+
+export interface Program {
+  id: 'snap' | 'mcd' | 'tanf' | 'wic';
+  label: string;
+  roster: RosterEntry[];
+  rosterSource: Source;
+  options: Option[];
+}
+
+export interface Dataset {
+  asOf: string;
+  programs: Program[];
+}
+
+export const STATE_ACCESS_OPTIONS = DATA as Dataset;
+
+const TRIBAL_PREFIX = 'tribal-';
+const ISO_DATE_LENGTH = 'YYYY-MM-DD'.length;
+export const STATEWIDE = 'statewide';
+
+/** Federal and state agency sites end in .gov or .us. */
+export function isOfficialHost(hostname: string): boolean {
+  return hostname.endsWith('.gov') || hostname.endsWith('.us');
+}
+
+function isIsoDate(text: string): boolean {
+  const parsed = new Date(`${text}T00:00:00Z`);
+  return text.length === ISO_DATE_LENGTH && !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(text);
+}
+
+function sourceErrors(where: string, source: Source, official: (hostname: string) => boolean): string[] {
+  const errors: string[] = [];
+  let url: URL | null = null;
+  try {
+    url = new URL(source.url);
+  } catch {
+    url = null;
+  }
+  if (!url || url.protocol !== 'https:' || !official(url.hostname)) {
+    errors.push(`${where}: ${source.url} is not an https page on an official host`);
+  }
+  if (source.quote.trim() === '') errors.push(`${where}: the source has an empty quote`);
+  if (source.label.trim() === '') errors.push(`${where}: the source has no label`);
+  if (!isIsoDate(source.read)) errors.push(`${where}: the read date "${source.read}" is not YYYY-MM-DD`);
+  return errors;
+}
+
+function rosterErrors(program: Program): string[] {
+  return program.roster.flatMap((entry, index) => {
+    const where = `${program.id} roster id ${entry.id}`;
+    const repeated = program.roster.findIndex((other) => other.id === entry.id) !== index;
+    const wrongPrefix = (entry.kind === 'tribal') !== entry.id.startsWith(TRIBAL_PREFIX);
+    return [
+      ...(repeated ? [`${where}: duplicate`] : []),
+      ...(wrongPrefix ? [`${where}: tribal agencies, and only they, use the ${TRIBAL_PREFIX} prefix`] : []),
+    ];
+  });
+}
+
+function valueErrors(
+  program: Program,
+  option: Option,
+  item: OptionValue,
+  index: number,
+  official: (hostname: string) => boolean,
+): string[] {
+  const where = `${program.id}/${option.id}/${item.jurisdiction}`;
+  const onRoster = program.roster.some((entry) => entry.id === item.jurisdiction);
+  const repeated =
+    option.values.findIndex((other) => other.jurisdiction === item.jurisdiction && other.scope === item.scope) !== index;
+  const needsCitation = item.status === 'verified' && (item.value === null || item.sources.length === 0);
+  return [
+    ...(onRoster ? [] : [`${where}: not on the ${program.id} roster`]),
+    ...(repeated ? [`${where}: duplicate value for scope "${item.scope}"`] : []),
+    ...(item.status === 'not_verified' && item.value !== null ? [`${where}: a not_verified value must be null`] : []),
+    ...(needsCitation ? [`${where}: a verified value needs a value and at least one source (no source found)`] : []),
+    ...item.sources.flatMap((source) => sourceErrors(where, source, official)),
+    ...item.exceptions.flatMap((exception) => [
+      ...(exception.sources.length === 0 ? [`${where}: exception "${exception.scope}" has no source`] : []),
+      ...exception.sources.flatMap((source) => sourceErrors(where, source, official)),
+    ]),
+  ];
+}
+
+/** Returns one message per problem; an empty list means every value is cited and sits on its program's roster. */
+export function validateDataset(dataset: Dataset, official: (hostname: string) => boolean): string[] {
+  return dataset.programs.flatMap((program) => [
+    ...rosterErrors(program),
+    ...sourceErrors(`${program.id} roster source`, program.rosterSource, official),
+    ...program.options.flatMap((option) =>
+      option.values.flatMap((item, index) => valueErrors(program, option, item, index, official)),
+    ),
+  ]);
+}
