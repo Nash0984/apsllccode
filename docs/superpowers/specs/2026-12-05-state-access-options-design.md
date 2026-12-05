@@ -8,7 +8,7 @@ Visitors and agency staff cannot see in one place which state choices raise or l
 
 ## Goals
 
-- Cover 53 SNAP agencies (50 states, DC, Guam, US Virgin Islands) and, for non-SNAP programs, the same list with Puerto Rico added where its program exists.
+- Give each program its own roster of jurisdictions, taken from that program's official source. The rosters do not match. Examples: SNAP has 53 agencies and no Puerto Rico; Medicaid and CHIP include Puerto Rico and the other territories; WIC and TANF also have tribal agencies and LIHEAP has tribal grantees.
 - Cover about 8 to 10 options per agency across SNAP, Medicaid and CHIP, TANF and WIC.
 - Cite every value with label, URL, exact quote and read date, in the shape used by `benefits-by-immigration-status/jurisdiction-rules.json`.
 - Publish a guide page in company voice with a table, a filter by program and a source link per row.
@@ -30,7 +30,8 @@ Visitors and agency staff cannot see in one place which state choices raise or l
 
 - Repository rules in `AGENTS.md`: no database, no Google Drive links, no Replit files, career facts untouched, no merge or publish without the owner.
 - Sources are official: USDA FNS BBCE state table as the SNAP baseline, CMS and state Medicaid manuals, state agency policy pages. Each value is read on its page and dated.
-- Puerto Rico runs the Nutrition Assistance Program, not SNAP, so it takes no SNAP rows.
+- Puerto Rico runs the Nutrition Assistance Program, not SNAP, so it takes no SNAP rows. Each roster is justified by its own source and recorded with a read date.
+- The same jurisdiction can differ inside one program: by county administration, by population group, by Medicaid versus CHIP, or by effective date. The data keeps those cases as scoped exceptions and never flattens them into one value.
 
 ## Approaches considered
 
@@ -40,10 +41,11 @@ Visitors and agency staff cannot see in one place which state choices raise or l
 
 ## Design
 
-- Data file: `src/content/state-access-options.json`, one record per agency, each with a list of options: `program`, `option`, `value`, `status` (`verified` or `not_verified`), `sources[]` (label, url, quote, read).
+- Data file: `src/content/state-access-options.json`, grouped by program. Each program has its own `roster` (jurisdictions with a source) and a list of `options`. Each option has per-jurisdiction `values`: `value`, `status` (`verified` or `not_verified`), `scope` (statewide by default, or a named county, population group, program arm or date range), `exceptions[]` and `sources[]` (label, url, quote, read).
+- A jurisdiction absent from a program's roster has no row for that program, so the page shows "does not run this program" instead of an empty cell.
 - Loader and types: `src/content/state-access-options.ts`, validating the file at load.
 - Guide: slug `state-access-options`, registered in `src/content/guides.ts`, page in `src/pages/guides/`, using the existing guide parts.
-- Test: a script checks that each verified value has at least one source with a non-empty quote and a read date, and that each URL passes the existing citation link check.
+- Test: a script also fails when a value names a jurisdiction missing from its program's roster. A script checks that each verified value has at least one source with a non-empty quote and a read date, and that each URL passes the existing citation link check.
 - Research pass: fetch the sources per program, record quotes verbatim, mark every gap `not_verified`.
 
 ## Left to the builder
