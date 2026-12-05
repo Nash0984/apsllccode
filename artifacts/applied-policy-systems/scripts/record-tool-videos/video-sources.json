@@ -1,0 +1,39 @@
+{
+  "maxAgeDays": 90,
+  "ignore": [
+    "artifacts/applied-policy-systems/src/tools/shared-files.json"
+  ],
+  "shared": [
+    "artifacts/applied-policy-systems/src/main.tsx",
+    "artifacts/applied-policy-systems/src/App.tsx",
+    "artifacts/applied-policy-systems/src/components/Layout.tsx",
+    "artifacts/applied-policy-systems/src/components/tool-parts.tsx",
+    "artifacts/applied-policy-systems/src/styles/*",
+    "artifacts/applied-policy-systems/src/pages/Tools.tsx",
+    "artifacts/applied-policy-systems/src/pages/tools/tools.css",
+    "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs"
+  ],
+  "videos": {
+    "tax-credits-and-benefits-screening": [
+      "artifacts/applied-policy-systems/src/tools/tax-credits-and-benefits-screening/*",
+      "artifacts/applied-policy-systems/src/pages/tools/tax-credits-and-benefits-screening*",
+      "artifacts/applied-policy-systems/scripts/record-tool-videos/tax-credits-and-benefits-screening.mjs",
+      "artifacts/applied-policy-systems/src/tools/rules-engine/*"
+    ],
+    "benefits-by-immigration-status": [
+      "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/*",
+      "artifacts/applied-policy-systems/src/pages/tools/benefits-by-immigration-status*",
+      "artifacts/applied-policy-systems/scripts/record-tool-videos/benefits-by-immigration-status.mjs"
+    ],
+    "snap-medical-exemption-form-checker": [
+      "artifacts/applied-policy-systems/src/tools/snap-medical-exemption-form-checker/*",
+      "artifacts/applied-policy-systems/src/pages/tools/snap-medical-exemption-form-checker*",
+      "artifacts/applied-policy-systems/scripts/record-tool-videos/snap-medical-exemption-form-checker.mjs"
+    ],
+    "plain-language-public-benefits-glossary": [
+      "artifacts/applied-policy-systems/src/tools/plain-language-public-benefits-glossary/*",
+      "artifacts/applied-policy-systems/src/pages/tools/plain-language-public-benefits-glossary*",
+      "artifacts/applied-policy-systems/scripts/record-tool-videos/plain-language-public-benefits-glossary.mjs"
+    ]
+  }
+}
