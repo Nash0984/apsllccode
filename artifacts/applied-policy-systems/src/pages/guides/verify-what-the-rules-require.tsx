@@ -34,21 +34,21 @@ export default function VerifyWhatTheRulesRequire() {
         </li>
         <li>
           <strong>Optional items</strong> under <Cite href={cfr7('273.2', '(f)(3)')}>(f)(3)</Cite>. An agency may require
-          proof of other factors, but only “Statewide or throughout a project area,” never “on a selective, case-by-case
-          basis on particular households,” and its standards must not allow for inadvertent discrimination.
+          proof of other factors, but only "Statewide or throughout a project area," never "on a selective, case-by-case
+          basis on particular households," and its standards must not allow for inadvertent discrimination.
         </li>
       </ul>
       <p>
-        The household has primary responsibility for proof, and the agency “must assist the household in obtaining this
-        verification provided the household is cooperating” (<Cite href={cfr7('273.2', '(f)(5)(i)')}>7 CFR 273.2(f)(5)(i)</Cite>).
+        The household has primary responsibility for proof, and the agency "must assist the household in obtaining this
+        verification provided the household is cooperating" (<Cite href={cfr7('273.2', '(f)(5)(i)')}>7 CFR 273.2(f)(5)(i)</Cite>).
       </p>
       <p>
-        <strong>Medicaid</strong> puts data first. A person “must not be required to provide additional information or
-        documentation unless information needed by the agency” cannot be obtained electronically or does not match (
+        <strong>Medicaid</strong> puts data first. A person "must not be required to provide additional information or
+        documentation unless information needed by the agency" cannot be obtained electronically or does not match (
         <Cite href={cfr42('435.952', '(c)')}>42 CFR 435.952(c)</Cite>). Renewals start from information the agency already
         has (<Cite href={cfr42('435.916', '(a)(2)')}>42 CFR 435.916(a)(2)</Cite>). For the new work requirement, CMS says
-        states should “use available reliable data and, wherever possible, automated processes to verify qualifying
-        activities” (<Cite href={SOURCES.cmsSmd26006}>CMS SMD #26-006</Cite>).
+        states should "use available reliable data and, wherever possible, automated processes to verify qualifying
+        activities" (<Cite href={SOURCES.cmsSmd26006}>CMS SMD #26-006</Cite>).
       </p>
 
       <h2>The order to verify in</h2>
@@ -74,8 +74,8 @@ export default function VerifyWhatTheRulesRequire() {
         ]}
       />
       <Rule>
-        “Prior to taking action to terminate, deny, or reduce benefits based on information obtained through the IEVS
-        which is considered unverified upon receipt, State agencies shall independently verify the information” (
+        "Prior to taking action to terminate, deny, or reduce benefits based on information obtained through the IEVS
+        which is considered unverified upon receipt, State agencies shall independently verify the information" (
         <Cite href={cfr7('273.2', '(f)(9)(iv)')}>7 CFR 273.2(f)(9)(iii) and (iv)</Cite>).
       </Rule>
 

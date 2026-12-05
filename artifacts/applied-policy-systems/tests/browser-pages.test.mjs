@@ -90,10 +90,10 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByRole('button', { name: 'Start again' }).click();
     await tool.getByRole('button', { name: 'Start now', exact: true }).click();
     await tool.getByTestId('button-marital-married').check();
-    await tool.getByLabel('The filer’s age').fill('35');
-    await tool.getByLabel('The filer’s taxpayer ID number').selectOption('ssn_work');
-    await tool.getByLabel('The spouse’s age').fill('34');
-    await tool.getByLabel('The spouse’s taxpayer ID number').selectOption('ssn_work');
+    await tool.getByLabel('The filer\'s age').fill('35');
+    await tool.getByLabel('The filer\'s taxpayer ID number').selectOption('ssn_work');
+    await tool.getByLabel('The spouse\'s age').fill('34');
+    await tool.getByLabel('The spouse\'s taxpayer ID number').selectOption('ssn_work');
     await tool.getByRole('button', { name: 'Continue' }).click();
     await tool.getByTestId('button-filing-status-married_filing_jointly').waitFor();
     await tool.goBack();

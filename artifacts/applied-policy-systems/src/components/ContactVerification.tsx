@@ -49,7 +49,7 @@ export interface VerificationState { ready: boolean; token: string }
 export function ContactVerification({ onChange }: { onChange(state: VerificationState): void }) {
   const container = useRef<HTMLDivElement>(null);
   const [attempt, setAttempt] = useState(0);
-  const [status, setStatus] = useState('Loading bot verification…');
+  const [status, setStatus] = useState('Loading bot verification...');
   const [retry, setRetry] = useState(false);
   useEffect(() => {
     let active = true;
@@ -67,7 +67,7 @@ export function ContactVerification({ onChange }: { onChange(state: Verification
       setRetry(true);
     }
     onChange({ ready: false, token: '' });
-    setStatus('Loading bot verification…');
+    setStatus('Loading bot verification...');
     setRetry(false);
     void (async () => {
       try {

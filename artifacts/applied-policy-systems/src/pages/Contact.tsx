@@ -151,10 +151,10 @@ export default function Contact() {
     <GridContainer className="padding-y-6">
       <h1 className="font-heading-2xl margin-top-0">Contact</h1>
       <p className="usa-intro measure-5">
-        Tell us who you serve, what isn’t working and what decision or deadline you’re facing. A short description is enough to start.
+        Tell us who you serve, what isn't working and what decision or deadline you're facing. A short description is enough to start.
       </p>
       <p className="measure-5">
-        Please don’t include tax returns, case files or other sensitive records. You can also email{' '}
+        Please don't include tax returns, case files or other sensitive records. You can also email{' '}
         <a className="usa-link" href={`mailto:${CONTACT_EMAIL}`}>
           {CONTACT_EMAIL}
         </a>
@@ -166,7 +166,7 @@ export default function Contact() {
           <div className="usa-alert usa-alert--success margin-y-3">
             <div className="usa-alert__body">
               <h2 className="usa-alert__heading">Message submitted</h2>
-              <p className="usa-alert__text">Our email service accepted your message. Thank you. We’ll reply by email.</p>
+              <p className="usa-alert__text">Our email service accepted your message. Thank you. We'll reply by email.</p>
             </div>
           </div>
         )}
@@ -295,7 +295,7 @@ export default function Contact() {
         <ContactVerification key={verificationKey} onChange={setVerification} />
 
         <button className="usa-button margin-top-3" type="submit" disabled={status.kind === 'sending' || !verification.ready}>
-          {status.kind === 'sending' ? 'Sending…' : 'Send message'}
+          {status.kind === 'sending' ? 'Sending...' : 'Send message'}
         </button>
         <p className="margin-top-2">
           By sending this message you agree to the <Link className="usa-link" to="/terms">terms of use</Link>.{' '}
