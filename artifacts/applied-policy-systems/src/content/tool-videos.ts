@@ -13,9 +13,9 @@ export const TOOL_VIDEOS = {
   },
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',
-    seconds: 30,
+    seconds: 33,
     shows:
-      'From the Tools page, a green card is picked and its category code IR1 is typed from the sample card. The answer lists the federal programs the person can get, then changes when Pennsylvania is picked as where they live. The SNAP row opens to show the rule and its primary sources.',
+      'From the Tools page, the tool opens on its start screen and “Look up a card” is pressed. A green card is picked and its category code IR1 is typed from the sample card. The answer lists the federal programs the person can get, then changes when Pennsylvania is picked as where they live. The SNAP row opens to show the rule and its primary sources.',
   },
   'snap-medical-exemption-form-checker': {
     file: 'snap-medical-exemption-form-checker',
@@ -25,7 +25,7 @@ export const TOOL_VIDEOS = {
   },
   'plain-language-public-benefits-glossary': {
     file: 'plain-language-public-benefits-glossary',
-    seconds: 43,
+    seconds: 42,
     shows:
       'From the Tools page, “fair hearing” is searched with Pennsylvania picked, showing the plain words, an example and the primary source, then Pennsylvania’s eCIS benefit system from the new State Benefit Systems terms. Then the sample notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',
   },

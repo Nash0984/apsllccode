@@ -13,7 +13,8 @@
     "dev:api": "node ../../scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/api-server run dev",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "claims:check": "node --experimental-strip-types scripts/check-website-claims.mjs"
+    "claims:check": "node --experimental-strip-types scripts/check-website-claims.mjs",
+    "videos:record": "node scripts/record-tool-videos/record-tool-videos.mjs"
   },
   "devDependencies": {
     "@aps/shared": "workspace:*",

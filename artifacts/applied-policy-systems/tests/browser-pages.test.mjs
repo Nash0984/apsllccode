@@ -108,6 +108,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('button-start').waitFor();
     const offline = await tool.request.get(`${base}/downloads/snap-medical-exemption-form-checker.html`);
     assert.equal(offline.status(), 200, 'the offline copy is built');
+    assert.match(await offline.text(), /<title>Medical exemption form checker \| Applied Policy Systems<\/title>/, 'the offline copy names the company');
     assert.ok(await fits(), 'the form checker overflows at 390px');
 
     // The browse list starts as five closed areas, so the page is short; a link to a program opens its area and

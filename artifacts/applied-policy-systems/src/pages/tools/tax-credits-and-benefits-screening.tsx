@@ -578,8 +578,8 @@ export default function TaxCreditsAndBenefitsScreening() {
           </ul>
           <h3>Why we built it and how it is checked</h3>
           <p>
-            Our founder, Graham O’Neill, trained staff at Campaign for Working Families to prepare returns and enroll
-            people in benefits in the same visit. This tool walks that visit with the rules behind each figure.
+            A free tax site can prepare a return and enroll a family in benefits in the same visit. This tool walks
+            that visit with the rules behind each figure.
           </p>
           <ul>
             <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {SAMPLE_FAMILY.taxYear}. Each line links to its source under “How is this worked out?”</li>
@@ -608,7 +608,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <button type="button" className="screener-link-button" onClick={onSample} data-testid="button-wages-2220000">See an example family</button>
       </p>
       <p className="screener-byline">
-        We built this from the same-visit tax and benefits help that our founder trained staff to give at Campaign for Working Families.
+        We built this to walk the tax and benefits help a free tax site can give in one visit.
       </p>
     </div>
   );
