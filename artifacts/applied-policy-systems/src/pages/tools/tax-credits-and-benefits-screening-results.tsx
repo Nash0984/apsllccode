@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState, type ReactNode, type RefObject } from 'react';
 import { LinesTable, SourceLink, money, peopleIn } from '../../components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
+import { WhoCounts } from './tax-credits-and-benefits-screening-household';
+import type { HouseholdEvaluation } from '../../tools/tax-credits-and-benefits-screening/household.js';
 import { SAMPLE_FAMILY, WAGE_CHOICES } from '../../tools/tax-credits-and-benefits-screening/sample-family.js';
 import {
   FILING_STATUSES,
@@ -95,10 +97,10 @@ function PayChart({ points, wagesCents, children }: { points: PayPoint[]; wagesC
 
 /** The chart is worked out only when the visitor opens it: it runs the return and the SNAP screen 101 times. */
 function PayLevels({ household, householdSize, eitcAndChildCents, snapCents }: { household: Household; householdSize: number; eitcAndChildCents: number; snapCents: number }) {
-  const { filingStatus, children, rentCents, childCareCents, wagesCents } = household;
+  const { filingStatus, children, rentCents, childCareCents, wagesCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen } = household;
   const points = useMemo(
-    () => payCurve({ filingStatus, children, rentCents, childCareCents, wagesCents: 0, withheldCents: 0 }),
-    [filingStatus, children, rentCents, childCareCents],
+    () => payCurve({ filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen, wagesCents: 0, withheldCents: 0 }),
+    [filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen],
   );
   const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
   return (
@@ -125,8 +127,10 @@ function snapNextStep(eligible: boolean) {
     : 'They can still apply with the SNAP agency where they live. The agency decides.';
 }
 
-export default function Results({ household: input, headingRef, isSample, consent, onConsent, onSample, onShown, onChangeAnswers, onStartAgain }: {
+export default function Results({ household: input, who, headingRef, isSample, consent, onConsent, onSample, onShown, onChangeAnswers, onStartAgain }: {
   household: Household;
+  /** What each person in the household means for the credits, or null when there is no household table. */
+  who: HouseholdEvaluation | null;
   headingRef: RefObject<HTMLHeadingElement | null>;
   isSample: boolean;
   consent: Consent;
@@ -173,7 +177,7 @@ export default function Results({ household: input, headingRef, isSample, consen
         <dl className="screener-rows">
           <div data-testid="row-eitc"><dt>Earned Income Tax Credit</dt><dd>{money(tax.eitcCents)}</dd></div>
           <div data-testid="row-child-credit"><dt>Child Tax Credit paid as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
-          <div data-testid="row-withheld"><dt>Tax already taken out of pay</dt><dd>{money(tax.withheldCents)}</dd></div>
+          <div data-testid="row-withheld"><dt>Federal tax taken out</dt><dd>{money(tax.withheldCents)}</dd></div>
           {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>−{money(tax.taxOwedCents)}</dd></div>}
         </dl>
         <Tip summary="How is this worked out?" testId="tip-refund" onOpen={() => { setChartOpen(true); }}>
@@ -204,13 +208,15 @@ export default function Results({ household: input, headingRef, isSample, consen
         </Tip>
       </section>
 
+      {who && <WhoCounts evaluation={who} />}
+
       <section aria-labelledby="next-steps">
         <h2 id="next-steps">What to do next</h2>
         <p>
           <a href={FREE_TAX_HELP.url}>Find a free tax site</a> run by IRS-certified volunteers.
         </p>
         {owes ? (
-          <p>They owe {money(Math.abs(tax.refundCents))}, so no refund comes.</p>
+          <p>They may owe about {money(Math.abs(tax.refundCents))}, so no refund is expected.</p>
         ) : (
           <>
             <p>The refund should arrive in {months[0]}.</p>
@@ -266,7 +272,7 @@ export default function Results({ household: input, headingRef, isSample, consen
                     <div className="screener-bar-track" aria-hidden="true">
                       <div className="screener-bar-fill" style={{ width: percentOf(snap.benefitCents, snap.maximumBenefitCents) }} />
                     </div>
-                    <p>{money(snap.benefitCents)} of the {money(snap.maximumBenefitCents)} most for {peopleIn(snap.householdSize)}.</p>
+                    <p>{money(snap.benefitCents)} of the {money(snap.maximumBenefitCents)} maximum for {peopleIn(snap.householdSize)}.</p>
                   </div>
                 )}
                 <LinesTable caption="Lines of the SNAP screen" lines={snap.lines} />

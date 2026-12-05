@@ -38,7 +38,8 @@
   padding-bottom: 4rem;
   color: var(--text);
 }
-.tool-page a { color: var(--link); }
+/* Zero specificity, so a tool's own link classes (its primary button, its Back link) set their color as on grahamoneill.com. */
+:where(.tool-page) a { color: var(--link); }
 .tool-page a.button, .tool-page .button a { color: var(--on-accent); }
 .tool-page .tool-bar a, .tool-page .tool-bar a:visited { color: var(--paper-on-ink); }
 html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
