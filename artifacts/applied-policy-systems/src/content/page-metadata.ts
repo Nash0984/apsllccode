@@ -21,7 +21,7 @@ export const APS_METADATA = {
     '/tools/tax-credits-and-benefits-screening': page('Tax credits and SNAP screening', 'Set a household and see its 2026 tax credits, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.'),
     '/tools/benefits-by-immigration-status': page('Benefits by immigration status', 'Find the code on a green card, I-94 or work permit and see which of 18 federal benefits that status opens since H.R. 1, each answer linked to its law.'),
     '/tools/plain-language-public-benefits-glossary': page('Plain language benefits glossary', 'Find the plain words for a public benefits term and the rule behind it, or check a notice or screen for plain language, each term linked to its source.'),
-    '/tools/snap-medical-exemption-form-checker': page('SNAP medical exemption form checker', 'Check a SNAP medical exemption form against the federal rule, one part at a time, and see a one-page model form that follows it.'),
+    '/tools/snap-medical-exemption-form-checker': page('Medical exemption form checker', 'Check a SNAP or Medicaid medical exemption form against the federal work rules, one part at a time, and see a one-page model form that follows them.'),
     '/contact': page('Contact', 'Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces.'),
     '/privacy': page('Privacy', 'What information this website collects and how it is used.'),
     '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its tools.'),
