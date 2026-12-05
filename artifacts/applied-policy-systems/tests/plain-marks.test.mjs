@@ -8,8 +8,7 @@ import { fileURLToPath } from 'node:url';
 // apostrophes, en and em dashes, ellipses, middle dots, bullets, arrows, section and copyright signs and
 // the minus sign. This test fails on any character outside ASCII in site text, so a mark that returns is
 // caught, in video captions and the link-preview image source too. The link-preview PNG is rendered from
-// src/assets/og-image.svg, so change both together. One folder stays out of scope: src/tools/rules-engine is
-// copied unchanged from Nash0984/qc_platform at the commit in src/tools/shared-files.json.
+// src/assets/og-image.svg, so change both together.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const repo = path.resolve(root, '..', '..');
@@ -19,7 +18,7 @@ const scanned = [
   path.join(root, 'public', 'videos'),
   path.join(repo, 'lib', 'website-claims', 'src'),
 ];
-const skipped = [path.join(root, 'src', 'tools', 'rules-engine')];
+const skipped = [];
 const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.json', '.html', '.css', '.svg', '.vtt', '.txt']);
 const marks = /[^\x00-\x7f]/u;
 
