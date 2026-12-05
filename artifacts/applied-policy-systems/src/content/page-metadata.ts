@@ -28,8 +28,8 @@ export const APS_METADATA = {
     '/guides/questions-to-ask-an-ai-vendor': page('Questions to ask an AI vendor', '14 questions an AI vendor should answer in writing before an agency buys a tool for SNAP or Medicaid, and the contract terms to require.'),
     '/guides/verify-what-the-rules-require': page('Verify what the rules require', 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.'),
     '/contact': page('Contact', 'Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces.'),
-    '/privacy': page('Privacy', 'What information this website collects and how it is used.'),
-    '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its tools.'),
+    '/privacy': page('Privacy', 'What information this website collects and how it is used: no tracking cookies, and contact form email kept for up to 90 days, then deleted.'),
+    '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its tools: general information only, and tool results are not benefit decisions.'),
   },
   notFound: page('Page not found', 'The page you requested could not be found. Return to Applied Policy Systems home.'),
 } satisfies SiteMetadata;
