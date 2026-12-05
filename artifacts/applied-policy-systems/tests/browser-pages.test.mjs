@@ -99,6 +99,25 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.equal(offline.status(), 200, 'the offline copy is built');
     assert.ok(await fits(), 'the form checker overflows at 390px');
 
+    // The browse list starts as five closed areas, so the page is short; a link to a program opens its area and
+    // lands on it, an address with a fragment does the same, and printing opens every area.
+    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary`);
+    const areas = tool.locator('details.glossary-area');
+    await areas.first().waitFor({ state: 'attached' });
+    assert.equal(await areas.count(), 5, 'five areas');
+    assert.equal(await tool.locator('details.glossary-area[open]').count(), 0, 'every area starts closed');
+    assert.ok(await tool.evaluate(() => document.documentElement.scrollHeight) < 5000, 'the browse page starts short');
+    await tool.getByRole('link', { name: /^Home Energy Help/ }).click();
+    assert.equal(await tool.locator('details.glossary-area[open]').count(), 1, 'the link opens only its area');
+    assert.ok(await tool.evaluate(() => {
+      const target = document.getElementById(window.location.hash.slice(1));
+      return document.activeElement === target && target.getBoundingClientRect().top >= 0 && target.getBoundingClientRect().top < window.innerHeight;
+    }), 'the link lands on its program');
+    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary#area-tax`);
+    await tool.waitForFunction(() => document.getElementById('area-tax').closest('details').open);
+    await tool.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    assert.equal(await tool.locator('details.glossary-area[open]').count(), 5, 'printing opens every area');
+
     await tool.goto(`${base}/tools/plain-language-public-benefits-glossary`);
     await tool.getByTestId('input-lookup-search').fill('food stamps');
     await tool.getByTestId('term-snap-program').waitFor();

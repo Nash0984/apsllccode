@@ -188,6 +188,54 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
   const reset = () => { setQuery(''); setProgram('ALL'); setJurisdiction('ALL'); setAsOf(todayIso()); };
   const hint = notCoveredHint(query);
 
+  // The browse list is five collapsed areas, so the page starts short. A link to an area or a program opens the
+  // area it sits in and then scrolls there; the browser cannot scroll to text inside a closed area by itself.
+  const [openAreas, setOpenAreas] = useState<ReadonlySet<string>>(new Set());
+  const pendingId = useRef<string | null>(null);
+  const areaOf = (id: string) => {
+    if (id.startsWith('area-')) return id.slice('area-'.length);
+    const program = id.startsWith('program-') ? PROGRAMS[Number(id.slice('program-'.length))] : undefined;
+    return areas.find(({ groups: inArea }) => inArea.some((group) => group.name === program))?.area.id;
+  };
+  const reveal = (id: string) => {
+    const areaId = areaOf(id);
+    if (!areaId) return;
+    pendingId.current = id;
+    setOpenAreas((current) => new Set(current).add(areaId));
+  };
+  const jumpTo = (id: string) => {
+    window.history.pushState(null, '', `${window.location.pathname}${window.location.search}#${id}`);
+    reveal(id);
+  };
+  const syncArea = (areaId: string, open: boolean) => {
+    setOpenAreas((current) => {
+      if (current.has(areaId) === open) return current;
+      const next = new Set(current);
+      if (open) next.add(areaId); else next.delete(areaId);
+      return next;
+    });
+  };
+  useEffect(() => {
+    const id = pendingId.current;
+    if (!id) return;
+    pendingId.current = null;
+    const target = document.getElementById(id);
+    target?.scrollIntoView();
+    target?.focus({ preventScroll: true });
+  });
+  useEffect(() => {
+    const fromAddress = () => { reveal(window.location.hash.slice(1)); };
+    fromAddress();
+    window.addEventListener('hashchange', fromAddress);
+    return () => { window.removeEventListener('hashchange', fromAddress); };
+  }, []);
+  // A printed page must hold every term, so printing opens every area.
+  useEffect(() => {
+    const openAll = () => { document.querySelectorAll<HTMLDetailsElement>('details.glossary-area').forEach((area) => { area.open = true; }); };
+    window.addEventListener('beforeprint', openAll);
+    return () => { window.removeEventListener('beforeprint', openAll); };
+  }, []);
+
   let results: ReactNode;
   if (found.terms.length === 0) {
     results = (
@@ -214,10 +262,10 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
             <ul>
               {areas.map(({ area, groups: inArea }) => (
                 <li key={area.id}>
-                  <a href={`#area-${area.id}`}>{area.label} ({inArea.reduce((total, group) => total + group.terms.length, 0)})</a>
+                  <a href={`#area-${area.id}`} onClick={(event) => { event.preventDefault(); jumpTo(`area-${area.id}`); }}>{area.label} ({inArea.reduce((total, group) => total + group.terms.length, 0)})</a>
                   {inArea.length > 1 && (
                     <ul>
-                      {inArea.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`}>{programLabel(group.name)} ({group.terms.length})</a></li>)}
+                      {inArea.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`} onClick={(event) => { event.preventDefault(); jumpTo(`program-${PROGRAMS.indexOf(group.name)}`); }}>{programLabel(group.name)} ({group.terms.length})</a></li>)}
                     </ul>
                   )}
                 </li>
@@ -227,13 +275,19 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
         )}
         {areas.map(({ area, groups: inArea }) => (
           <section key={area.id} aria-labelledby={`area-${area.id}`}>
-            <h2 id={`area-${area.id}`} className="glossary-group-title" tabIndex={-1}>{area.label}</h2>
-            {inArea.map((group) => (
-              <section key={group.name} aria-labelledby={`program-${PROGRAMS.indexOf(group.name)}`}>
-                <h3 id={`program-${PROGRAMS.indexOf(group.name)}`} className="glossary-program-title" tabIndex={-1}>{programLabel(group.name)}</h3>
-                {group.terms.map((term) => <TermEntry key={term.id} term={term} jurisdiction={jurisdiction} asOf={asOf} level={4} />)}
-              </section>
-            ))}
+            <details className="glossary-area" open={filtered || openAreas.has(area.id)} onToggle={(event) => { syncArea(area.id, event.currentTarget.open); }}>
+              <summary>
+                <h2 id={`area-${area.id}`} className="glossary-group-title" tabIndex={-1}>
+                  {area.label} ({inArea.reduce((total, group) => total + group.terms.length, 0)})
+                </h2>
+              </summary>
+              {inArea.map((group) => (
+                <section key={group.name} aria-labelledby={`program-${PROGRAMS.indexOf(group.name)}`}>
+                  <h3 id={`program-${PROGRAMS.indexOf(group.name)}`} className="glossary-program-title" tabIndex={-1}>{programLabel(group.name)}</h3>
+                  {group.terms.map((term) => <TermEntry key={term.id} term={term} jurisdiction={jurisdiction} asOf={asOf} level={4} />)}
+                </section>
+              ))}
+            </details>
           </section>
         ))}
       </>
