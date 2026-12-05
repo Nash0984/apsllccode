@@ -7,22 +7,21 @@ import { fileURLToPath } from 'node:url';
 // The owner keeps site text free of accented letters and typographic marks: curly quotes and
 // apostrophes, en and em dashes, ellipses, middle dots, bullets, arrows, section and copyright signs and
 // the minus sign. This test fails on any character outside ASCII in site text, so a mark that returns is
-// caught. One folder stays out of scope: src/assets holds the link-preview image source, which needs a
-// re-render and a decision on which headline wins.
+// caught, in video captions and the link-preview image source too. The link-preview PNG is rendered from
+// src/assets/og-image.svg, so change both together.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const repo = path.resolve(root, '..', '..');
 const scanned = [
   path.join(root, 'src'),
   path.join(root, 'index.html'),
+  path.join(root, 'public', 'videos'),
   path.join(repo, 'lib', 'website-claims', 'src'),
 ];
-const skipped = [path.join(root, 'src', 'assets')];
-const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.json', '.html', '.css']);
+const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.json', '.html', '.css', '.svg', '.vtt', '.txt']);
 const marks = /[^\x00-\x7f]/u;
 
 function files(entry) {
-  if (skipped.some((skip) => entry === skip || entry.startsWith(skip + path.sep))) return [];
   const stat = fs.statSync(entry);
   if (stat.isFile()) return extensions.has(path.extname(entry)) ? [entry] : [];
   return fs.readdirSync(entry).flatMap((name) => files(path.join(entry, name)));
