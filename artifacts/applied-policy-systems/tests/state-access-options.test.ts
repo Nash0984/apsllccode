@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   PROGRAMS,
   loadDataset,
@@ -334,7 +335,7 @@ test('Georgia shows its 48 month state limit beside the 60 month federal limit, 
   const georgia = limit?.values.filter((item) => item.jurisdiction === 'ga') ?? [];
   assert.deepEqual(
     georgia.map((item) => [item.value, item.scope]).sort(),
-    [['48 months', 'state time limit'], ['60 months', 'federal lifetime limit']],
+    [['48 months', 'jurisdiction time limit'], ['60 months', 'federal lifetime limit']],
   );
   georgia.forEach((item) => assert.ok((item.citations ?? []).length > 0));
 });
@@ -347,4 +348,22 @@ test('LIHEAP and WIC carry their rule-based options as cited values, with the re
   const adjunct = program('wic').options.find((option) => option.id === 'chip-adjunct');
   const accepted = adjunct?.values.filter((item) => item.status === 'cited').map((item) => item.jurisdiction).sort();
   assert.deepEqual(accepted, ['dc', 'md', 'nm', 'pa', 'va']);
+});
+
+test('programs with dated, partial or non-chosen data say so in a note above the table', () => {
+  const noted = ['mcd', 'tanf', 'wic', 'liheap'];
+  noted.forEach((id) => assert.ok((program(id as 'mcd').note ?? '').length > 0, `${id} has a note`));
+  assert.ok(program('mcd').note?.includes('December 1, 2023'));
+  assert.ok(program('wic').note?.includes('Sept. 30, 2026'));
+  assert.ok(program('tanf').note?.includes('Tribal'));
+  assert.ok(program('liheap').note?.includes('not choices'));
+});
+
+test('the guide does not claim every value is quoted or that a missing jurisdiction runs no program', () => {
+  const page = readFileSync(new URL('../src/pages/guides/state-access-options.tsx', import.meta.url), 'utf8');
+  assert.ok(!page.includes('run this program'));
+  assert.ok(!page.includes('does not run that program'));
+  assert.ok(page.includes('Cited rules were not.'));
+  const guideList = readFileSync(new URL('../src/content/guides.ts', import.meta.url), 'utf8');
+  assert.ok(!guideList.includes('exact words of the official source'));
 });

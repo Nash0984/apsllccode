@@ -95,8 +95,10 @@ export function CheckList({ items }: { items: ReactNode[] }) {
 }
 
 /** Every guide page: its head, its body, the full list of sources, and the other guides. */
-export function GuidePage({ slug, lede, sources, children }: {
+export function GuidePage({ slug, lede, sources, checked, children }: {
   slug: GuideSlug;
+  /** Replaces the sentence on how the rules were checked, for a guide whose values are not all quoted. */
+  checked?: ReactNode;
   /** The answer, first: what the guide tells the reader to do. */
   lede: ReactNode;
   sources: ReactNode[];
@@ -114,7 +116,7 @@ export function GuidePage({ slug, lede, sources, children }: {
           <h1 id={titleId} className="font-heading-2xl margin-top-1">{current.title}</h1>
           <p className="usa-intro measure-5">{lede}</p>
           <p className="text-base-dark margin-bottom-0">
-            <strong>For:</strong> {current.forWhom}. Each rule was checked against its source on {GUIDES_CHECKED_ON}.
+            <strong>For:</strong> {current.forWhom}. {checked ?? `Each rule was checked against its source on ${GUIDES_CHECKED_ON}.`}
           </p>
         </GridContainer>
       </section>
