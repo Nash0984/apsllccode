@@ -125,7 +125,7 @@ export default function StateAccessOptions() {
       sources={program ? pagesBehind(program).map((url) => <Cite key={url} href={url}>{pageName(url)}</Cite>) : []}
     >
       <p>
-        Federal rules set the floor for SNAP and Medicaid and CHIP. Each jurisdiction picks among the options those
+        Federal rules set the floor for SNAP, Medicaid and CHIP, and WIC. Each jurisdiction picks among the options those
         rules allow, so two neighbors can treat the same household differently. The programs do not cover the same
         jurisdictions, so each table has its own list.
       </p>

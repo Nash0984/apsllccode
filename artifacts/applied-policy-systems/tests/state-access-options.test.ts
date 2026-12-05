@@ -229,3 +229,34 @@ test('each program loads from its own file and matches the program list', async 
   assert.deepEqual(loaded.map((item) => item.id), PROGRAMS.map(({ id }) => id));
   assert.deepEqual(loaded.map((item) => item.label), PROGRAMS.map(({ label }) => label));
 });
+
+const WIC_AGENCIES = 88;
+const WIC_OPTIONS = ['physical-presence-waiver', 'remote-issuance-waiver', 'separation-of-duties-waiver', 'online-pin-waiver'];
+
+test('the WIC roster has 88 agencies, with tribal agencies, and differs from the SNAP and Medicaid rosters', () => {
+  const roster = program('wic').roster;
+  assert.equal(roster.length, WIC_AGENCIES);
+  assert.ok(roster.some((entry) => entry.kind === 'tribal' && entry.id.startsWith('tribal-')));
+  assert.ok(roster.some((entry) => entry.id === 'pr'));
+  assert.ok(roster.length > program('mcd').roster.length);
+});
+
+test('every WIC agency has a value in each WIC option', () => {
+  const wic = program('wic');
+  assert.deepEqual(wic.options.map((option) => option.id), WIC_OPTIONS);
+  wic.options.forEach((option) =>
+    wic.roster.forEach((entry) =>
+      assert.ok(option.values.some((item) => item.jurisdiction === entry.id), `${option.id} has ${entry.id}`),
+    ),
+  );
+});
+
+test('a WIC agency missing from a waiver list cites the list heading, not the rule the waiver covers', () => {
+  const missing = program('wic').options.flatMap((option) => option.values).filter((item) => item.value === 'No waiver listed');
+  assert.ok(missing.length > 0);
+  missing.forEach((item) => assert.equal(item.sources[0]?.quote, 'State agencies with approved waivers:'));
+});
+
+test('every WIC option says the waivers ran until September 30, 2026 unless FNA extended them', () => {
+  program('wic').options.forEach((option) => assert.ok(option.definition.includes('Sept. 30, 2026'), option.id));
+});
