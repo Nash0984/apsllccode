@@ -18,12 +18,10 @@ const scanned = [
   path.join(root, 'public', 'videos'),
   path.join(repo, 'lib', 'website-claims', 'src'),
 ];
-const skipped = [];
 const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.json', '.html', '.css', '.svg', '.vtt', '.txt']);
 const marks = /[^\x00-\x7f]/u;
 
 function files(entry) {
-  if (skipped.some((skip) => entry === skip || entry.startsWith(skip + path.sep))) return [];
   const stat = fs.statSync(entry);
   if (stat.isFile()) return extensions.has(path.extname(entry)) ? [entry] : [];
   return fs.readdirSync(entry).flatMap((name) => files(path.join(entry, name)));
