@@ -4,8 +4,8 @@ import { defineConfig, type Plugin } from 'vite';
 import { publicClaimsOnly } from '../../lib/website-claims/vite-public-claims.ts';
 import { staticPageMetadata } from '../../lib/website-metadata/vite-page-metadata.ts';
 import { APS_METADATA, REDIRECTS } from './src/content/page-metadata.ts';
-import { OFFLINE_FILE } from './src/tools/snap-medical-exemption-form-checker/form-checker.ts';
-import { apsOfflinePage } from './src/pages/tools/snap-medical-exemption-form-checker-download.ts';
+import { OFFLINE_FILE } from './src/tools/medical-exemption-form-checker/form-checker.ts';
+import { apsOfflinePage } from './src/pages/tools/medical-exemption-form-checker-download.ts';
 
 /**
  * The glossary engine (src/tools/plain-language-public-benefits-glossary/lint_engine.js) is a copied script that

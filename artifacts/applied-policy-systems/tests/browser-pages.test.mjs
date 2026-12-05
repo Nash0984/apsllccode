@@ -54,7 +54,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
     try {
-      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/snap-medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/verify-what-the-rules-require', '/contact', '/privacy', '/terms', '/not-a-page']) {
+      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/verify-what-the-rules-require', '/contact', '/privacy', '/terms', '/not-a-page']) {
         await page.goto(`${base}${route}`);
         await page.getByRole('heading', { level: 1 }).waitFor();
         assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
@@ -113,7 +113,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('input-code').waitFor();
     assert.ok(await fits(), 'the immigration lookup overflows at 390px');
 
-    await tool.goto(`${base}/tools/snap-medical-exemption-form-checker`);
+    await tool.goto(`${base}/tools/medical-exemption-form-checker`);
     await tool.getByTestId('button-start').click();
     await tool.waitForURL(/\?step=program$/);
     await tool.getByTestId('answer-program-snap').check();
@@ -124,7 +124,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.waitForURL(/\?step=program$/);
     await tool.getByTestId('link-back').click();
     await tool.getByTestId('button-start').waitFor();
-    const offline = await tool.request.get(`${base}/downloads/snap-medical-exemption-form-checker.html`);
+    const offline = await tool.request.get(`${base}/downloads/medical-exemption-form-checker.html`);
     assert.equal(offline.status(), 200, 'the offline copy is built');
     assert.match(await offline.text(), /<title>Medical exemption form checker \| Applied Policy Systems<\/title>/, 'the offline copy names the company');
     assert.ok(await fits(), 'the form checker overflows at 390px');
@@ -165,7 +165,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // WCAG 1.4.10: at 320 CSS px (a 1280 px window at 400% zoom) the tool pages must not scroll sideways. The sticky
     // tool bar's name once kept its full width and pushed two pages out by 17 and 9 px.
     await tool.setViewportSize({ width: 320, height: 700 });
-    for (const route of ['/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/snap-medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary']) {
+    for (const route of ['/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary']) {
       await tool.goto(`${base}${route}`);
       await tool.getByRole('heading', { level: 1 }).waitFor();
       assert.ok(await fits(), `${route} overflows at 320px`);
