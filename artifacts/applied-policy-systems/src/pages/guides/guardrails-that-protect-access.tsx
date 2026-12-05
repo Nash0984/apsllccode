@@ -45,8 +45,9 @@ export default function GuardrailsThatProtectAccess() {
         staff, and how each action the tool takes can be audited for an appeal.
       </p>
       <Rule>
-        <Cite href={SOURCES.fnsAutomation}>FNS, Use of Advanced Automation in SNAP</Cite>. Bots that do work the
-        eligibility system or non-merit staff already do are a major change under 7 CFR 272.15.
+        <Cite href={SOURCES.fnsAutomation}>FNS, Use of Advanced Automation in SNAP</Cite>. Much more automation of
+        work that merit system staff did before, or a change in how applicants interact with SNAP, is a major change under
+        7 CFR 272.15, unless the State documents that it affects under 5% of applicants and participants.
       </Rule>
       <p>
         For Medicaid, CMS encourages automation for verification. Its November 2026 letter on the community engagement
