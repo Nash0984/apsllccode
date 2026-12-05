@@ -46,8 +46,9 @@ export default function Terms() {
         <h2>Limits on liability</h2>
         <p>
           To the extent the law allows, Applied Policy Systems LLC is not liable for losses that come from using this
-          site or relying on a tool’s result. This does not limit liability that the law does not allow to be limited,
-          and it does not change the terms of a signed engagement.
+          site or relying on a tool’s result. This does not limit liability for reckless or intentional misconduct or
+          any other liability the law does not allow to be limited, and it does not change the terms of a signed
+          engagement.
         </p>
 
         <h2>Governing law</h2>
