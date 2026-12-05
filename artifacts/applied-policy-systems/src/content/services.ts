@@ -32,7 +32,7 @@ export const SERVICES: Service[] = [
     summary:
       'We sit with caseworkers, quality control reviewers and VITA preparers and show what to change in forms, notices and handoffs.',
     example:
-      'The federal Medicaid work requirement starts January 1, 2027, unless CMS gives a jurisdiction more time. We map each exemption to the documents a caseworker can actually get, and to the notice the person receives.',
+      'The federal Medicaid work requirement starts January 1, 2027, unless CMS gives a jurisdiction more time, up to December 31, 2028. We map each exemption to the documents a caseworker can actually get, and to the notice the person receives.',
     details: [
       'Follow a case from application to notice, including each handoff and each time it comes back for correction.',
       'For free tax sites, count referrals to in-person, remote or assisted self-preparation separately from completed returns.',

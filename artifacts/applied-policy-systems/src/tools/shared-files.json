@@ -46,7 +46,7 @@
     "rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
     "rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
     "snap-medical-exemption-form-checker/form-checker.ts": "21162dec3f8cb9ba098a93db1faeb5538f0d1991b3e46fb7403e919fdda202e4",
-    "snap-medical-exemption-form-checker/form-checks.json": "1f628c397ced0068b391ff5579903794441f934be56de13b46a33b9044d860f1",
+    "snap-medical-exemption-form-checker/form-checks.json": "508ec99d38c7463173700caeda5bbbaa45c539d34b79a4ab7ba9c4f1dbb34b7c",
     "snap-medical-exemption-form-checker/offline-page.ts": "0e257cd53c67eef38135757a6472a6641cba7330be46f3c3c365009d5dbeede6",
     "tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
     "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "5b4f508538c02c2c7b3380b4c1a24ecf262800d62e54e9a64797802be469c29d",
