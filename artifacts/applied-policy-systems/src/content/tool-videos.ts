@@ -7,7 +7,7 @@ export interface ToolVideo { file: string; seconds: number; shows: string }
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
     file: 'tax-credits-and-benefits-screening',
-    seconds: 77,
+    seconds: 78,
     shows:
       'From the Tools page, a fictional parent and two children, a baby born this year and a 7-year-old, are entered with their ages and Social Security numbers. The baby counts because the home was theirs for more than half the months they were alive. Head of household opens up because a child lived in the home and the parent pays for it. Wages, tax taken out, rent and child care follow, then the answers are checked. The results show what the family could get back credit by credit, who counts for each credit with the law behind each test, how each line is worked out, and then a SNAP check with the monthly estimate.',
   },
@@ -25,7 +25,7 @@ export const TOOL_VIDEOS = {
   },
   'plain-language-public-benefits-glossary': {
     file: 'plain-language-public-benefits-glossary',
-    seconds: 42,
+    seconds: 43,
     shows:
       'From the Tools page, "fair hearing" is searched with Pennsylvania picked, showing the plain words, an example and the primary source, then Pennsylvania\'s eCIS benefit system from the new State Benefit Systems terms. Then the sample notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',
   },
