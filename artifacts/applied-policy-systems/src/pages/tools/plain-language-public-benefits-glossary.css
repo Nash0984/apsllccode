@@ -47,8 +47,8 @@
 /* Each area is a disclosure whose heading is its summary; the marker is drawn here because a block heading
    inside a summary does not share a line with the browser's own marker. */
 .glossary-area > summary { display: flex; align-items: baseline; gap: .5rem; cursor: pointer; }
-.glossary-area > summary::before { content: "\25B8"; flex: none; font-size: 1.25rem; }
-.glossary-area[open] > summary::before { content: "\25BE"; }
+.glossary-area > summary::before { content: "\25B8" / ""; flex: none; font-size: 1.25rem; }
+.glossary-area[open] > summary::before { content: "\25BE" / ""; }
 .glossary-area > summary .glossary-group-title { flex: 1; margin-top: 1.5rem; }
 .glossary-area > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .glossary-program-title { margin: 2rem 0 0; padding-bottom: .25rem; border-bottom: 1px solid var(--rule); font-size: 1.2rem; }
