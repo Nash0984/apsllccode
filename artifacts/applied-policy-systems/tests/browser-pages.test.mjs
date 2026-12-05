@@ -144,6 +144,15 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.equal(glossaryCopy.status(), 200, 'the glossary copy is served');
     assert.ok(await fits(), 'the glossary overflows at 390px');
 
+    // WCAG 1.4.10: at 320 CSS px (a 1280 px window at 400% zoom) the tool pages must not scroll sideways. The sticky
+    // tool bar's name once kept its full width and pushed two pages out by 17 and 9 px.
+    await tool.setViewportSize({ width: 320, height: 700 });
+    for (const route of ['/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/snap-medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary']) {
+      await tool.goto(`${base}${route}`);
+      await tool.getByRole('heading', { level: 1 }).waitFor();
+      assert.ok(await fits(), `${route} overflows at 320px`);
+    }
+
     await tool.goto(`${base}/tools/snap-payment-accuracy-review`);
     await tool.getByRole('heading', { level: 1, name: 'Tools' }).waitFor();
     assert.deepEqual(toolErrors, [], 'No runtime errors in the tools');
