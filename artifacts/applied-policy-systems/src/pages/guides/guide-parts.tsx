@@ -1,0 +1,142 @@
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { GridContainer } from '@trussworks/react-uswds';
+import { GUIDES, GUIDES_CHECKED_ON, guide, guidePath, type GuideSlug } from '../../content/guides';
+
+/** The official pages the guides cite, one address each, so every guide links a rule the same way. */
+export const SOURCES = {
+  fnsAutomation: 'https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-automation-revised-022425.pdf',
+  cmsSmd26006: 'https://www.medicaid.gov/federal-policy-guidance/downloads/smd26006.pdf',
+  ombM2521: 'https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf',
+  ombM2522: 'https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf',
+  nistAiRmf: 'https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf',
+  nistGenAiProfile: 'https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf',
+  hhsPublicBenefitsAi: 'https://www.hhs.gov/sites/default/files/public-benefits-and-ai.pdf',
+  eo14148: 'https://www.federalregister.gov/d/2025-01901',
+  fnsMeasures: 'https://www.fns.usda.gov/snap/qc/efficiency-effectiveness-measures',
+  fnsCaperFy2025: 'https://www.fns.usda.gov/sites/default/files/resource-files/snap-qcfy25-caper.pdf',
+  pl11921: 'https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm',
+} as const;
+
+/** The CFR titles the guides cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */
+const CFR_TITLE = { agriculture: '7', publicHealth: '42', labor: '29' } as const;
+
+/** An eCFR section, or a paragraph in it, so a link opens on the words it cites. */
+function ecfr(title: string, section: string, paragraph: string) {
+  const base = `https://www.ecfr.gov/current/title-${title}/section-${section}`;
+  return paragraph ? `${base}#p-${section}${paragraph}` : base;
+}
+
+/** cfr7('273.2', '(f)(3)') links to 7 CFR 273.2(f)(3), the SNAP rules. */
+export const cfr7 = (section: string, paragraph = '') => ecfr(CFR_TITLE.agriculture, section, paragraph);
+/** cfr42('435.952', '(c)') links to 42 CFR 435.952(c), the Medicaid rules. */
+export const cfr42 = (section: string, paragraph = '') => ecfr(CFR_TITLE.publicHealth, section, paragraph);
+/** cfr29('1607.4') links to 29 CFR 1607.4, the four-fifths rule. */
+export const cfr29 = (section: string, paragraph = '') => ecfr(CFR_TITLE.labor, section, paragraph);
+
+export function Cite({ href, children }: { href: string; children: ReactNode }) {
+  return <a className="usa-link" href={href}>{children}</a>;
+}
+
+/** The rule behind a point, with its source's own words. */
+export function Rule({ children }: { children: ReactNode }) {
+  return (
+    <p className="guide-rule">
+      <span className="guide-rule__label">The rule: </span>
+      {children}
+    </p>
+  );
+}
+
+/**
+ * A table that stacks into labeled rows on a phone (USWDS stacked table), so no column scrolls off screen.
+ * The first column is each row's header.
+ */
+export function GuideTable({ caption, headers, rows }: { caption: string; headers: string[]; rows: ReactNode[][] }) {
+  return (
+    <table className="usa-table usa-table--stacked usa-table--borderless guide-table">
+      <caption>{caption}</caption>
+      <thead>
+        <tr>
+          {headers.map((header) => <th key={header} scope="col">{header}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, rowIndex) => (
+          <tr key={rowIndex}>
+            {row.map((cell, cellIndex) => (
+              cellIndex === 0
+                ? <th key={cellIndex} scope="row" data-label={headers[0]}>{cell}</th>
+                : <td key={cellIndex} data-label={headers[cellIndex]}>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** Steps or terms to put in place, shown with the check mark the Services page uses for deliverables. */
+export function CheckList({ items }: { items: ReactNode[] }) {
+  return (
+    <ul className="usa-icon-list guide-checklist">
+      {items.map((item, index) => (
+        <li key={index} className="usa-icon-list__item">
+          <div className="usa-icon-list__icon text-primary">
+            <svg className="usa-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+          </div>
+          <div className="usa-icon-list__content">{item}</div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Every guide page: its head, its body, the full list of sources, and the other guides. */
+export function GuidePage({ slug, lede, sources, children }: {
+  slug: GuideSlug;
+  /** The answer, first: what the guide tells the reader to do. */
+  lede: ReactNode;
+  sources: ReactNode[];
+  children: ReactNode;
+}) {
+  const current = guide(slug);
+  const titleId = `${slug}-title`;
+  return (
+    <>
+      <section className="site-page-head" aria-labelledby={titleId}>
+        <GridContainer>
+          <p className="site-eyebrow site-eyebrow--dark">
+            <Link className="usa-link" to="/guides">Guides</Link>
+          </p>
+          <h1 id={titleId} className="font-heading-2xl margin-top-1">{current.title}</h1>
+          <p className="usa-intro measure-5">{lede}</p>
+          <p className="text-base-dark margin-bottom-0">
+            <strong>For:</strong> {current.forWhom}. Each rule was checked against its source on {GUIDES_CHECKED_ON}.
+          </p>
+        </GridContainer>
+      </section>
+      <GridContainer className="padding-y-6">
+        <div className="usa-prose guide-body">
+          {children}
+          <h2>Sources</h2>
+          <ul>
+            {sources.map((source, index) => <li key={index}>{source}</li>)}
+          </ul>
+        </div>
+        <nav className="margin-top-6 border-top-1px border-base-lighter padding-top-3" aria-label="Other guides">
+          <h2 className="font-heading-md margin-top-0">Other guides</h2>
+          <ul className="usa-list usa-list--unstyled">
+            {GUIDES.filter((item) => item.slug !== slug).map((item) => (
+              <li key={item.slug} className="margin-bottom-1">
+                <Link className="usa-link" to={guidePath(item.slug)}>{item.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </GridContainer>
+    </>
+  );
+}

@@ -7,6 +7,7 @@ import { BrandMark } from './BrandMark';
 export const NAV_ITEMS = [
   { to: '/services', label: 'Services' },
   { to: '/tools', label: 'Tools' },
+  { to: '/guides', label: 'Guides' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];

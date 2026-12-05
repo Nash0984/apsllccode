@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
+import { guide, guidePath } from '../content/guides';
 
 /** Every other service section gets a light background, so sections read as separate bands. */
 const isShadedBand = (index: number) => index % 2 === 1;
@@ -51,6 +52,10 @@ export default function Services() {
                   {service.title}
                 </h2>
                 <p className="font-body-md">{service.example}</p>
+                <p>
+                  <span className="text-bold">Our guide: </span>
+                  <Link className="usa-link" to={guidePath(service.guide)}>{guide(service.guide).title}</Link>
+                </p>
                 <p className="text-base-dark">
                   <strong>For:</strong> {service.forWhom}
                 </p>
