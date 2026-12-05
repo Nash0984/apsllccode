@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 
 const checker = await import('../src/tools/snap-medical-exemption-form-checker/form-checker.ts');
 const { offlinePage } = await import('../src/tools/snap-medical-exemption-form-checker/offline-page.ts');
+const { apsOfflinePage } = await import('../src/pages/tools/snap-medical-exemption-form-checker-download.ts');
 const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, needCitation, needMatches, ruleCitation, summarize } = checker;
 
 // Flesch-Kincaid grade level: 0.39 x words per sentence + 11.8 x syllables per word - 15.59. Syllables are
@@ -267,4 +268,13 @@ test('the offline copy carries the Do I need a form list and a blank letter, and
   assert.match(html, /id="letter"/);
   NEED_FORM.items.forEach((item) => assert.ok(html.includes(item.label.replace(/'/g, '&#39;')), item.id));
   assert.deepEqual(AUDIENCES.map((audience) => audience.target), ['need', 'letter', 'check', 'check']);
+});
+
+test('the APS download names the company, never the founder or grahamoneill.com', () => {
+  // Dec 5, 2026: the APS site says much less about the founder than grahamoneill.com.
+  const html = apsOfflinePage();
+  assert.match(html, /<title>Medical exemption form checker \| Applied Policy Systems<\/title>/);
+  assert.match(html, /saved from appliedpolicysystems\.com\/tools\/snap-medical-exemption-form-checker\./);
+  assert.doesNotMatch(html, /Graham|grahamoneill|O’Neill/);
+  assert.throws(() => apsOfflinePage('<p>moved</p>'), /update SWAPS/);
 });
