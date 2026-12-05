@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +18,24 @@ test('APS public pages render with unique page metadata on phone and desktop', {
   t.after(() => rm(outDir, { recursive: true, force: true }));
   const config = { root: llcRoot, base: '/', build: { outDir }, logLevel: 'error' };
   await build(config);
+  // The main stylesheet carries only the USWDS pieces the site uses (see styles/uswds-theme.scss). It stayed near
+  // 280 KB raw after dropping the unused components and the responsive utility variants; the full package was 668 KB.
+  // Every USWDS class a component names must still have a rule, or a page would silently lose its styles.
+  const assets = join(outDir, 'assets');
+  const stylesheets = (await readdir(assets)).filter((file) => file.endsWith('.css'));
+  const css = (await Promise.all(stylesheets.map((file) => readFile(join(assets, file), 'utf8')))).join('\n');
+  const mainCss = await readFile(join(assets, stylesheets.find((file) => file.startsWith('index-'))), 'utf8');
+  assert.ok(mainCss.length < 340_000, `the main stylesheet is ${mainCss.length} bytes; the budget is 340000`);
+  const selectors = new Set([...css.matchAll(/\.((?:[\w-]|\\.)+)/g)].map((match) => match[1].replaceAll('\\', '')));
+  const sourceFiles = (await readdir(join(llcRoot, 'src'), { recursive: true })).filter((file) => /\.tsx?$/.test(file));
+  const usedClasses = new Set();
+  for (const file of sourceFiles) {
+    const text = await readFile(join(llcRoot, 'src', file), 'utf8');
+    for (const match of text.matchAll(/(?<![\w-])((?:mobile-lg|tablet-lg|tablet|desktop):[a-z0-9-]+|usa-[a-z0-9_-]+)/g)) usedClasses.add(match[1]);
+  }
+  const unstyled = [...usedClasses].filter((name) => !selectors.has(name) && !(name.endsWith('-') && [...selectors].some((s) => s.startsWith(name))));
+  // usa-character-count is only a hook that react-uswds' CharacterCount styles through its own parts.
+  assert.deepEqual(unstyled.filter((name) => name !== 'usa-character-count'), [], 'every USWDS class used in markup has a rule');
   const server = await preview({ ...config, preview: { host: '127.0.0.1', port: 0 } });
   t.after(() => server.close());
   const base = `http://127.0.0.1:${server.httpServer.address().port}`;
