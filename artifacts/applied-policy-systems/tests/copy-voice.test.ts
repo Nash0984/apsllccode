@@ -134,7 +134,7 @@ test("Tools gives every tool a plain purpose line, and the form checker centers 
   // Dec 5, 2026: each tool on Tools says what problem it solves and how it lowers the burden, as on grahamoneill.com.
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   const rows = tools.match(/^ {4}id: 'tool-/gm) ?? [];
-  const purposes = tools.match(/^ {4}purpose: '[^']+',$/gm) ?? [];
+  const purposes = tools.match(/^ {4}purpose: '(?:[^'\\]|\\.)+',$/gm) ?? [];
   assert.equal(purposes.length, rows.length, "one purpose line for each tool");
   assert.match(tools, /<p className="tools-purpose">\{tool\.purpose\}<\/p>/);
   assert.match(tools, /This shows the least paperwork the federal rules require, with a model form and a short letter/);
