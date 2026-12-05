@@ -78,7 +78,7 @@
       }
     },
     "snap-medical-exemption-form-checker": {
-      "recordedFrom": "7e70a501e56b4b8440b753a6fb0f7e5d8a72b31e",
+      "recordedFrom": "d0dc6b2c688f0cdffacde84e26669e35008532d5",
       "recordedOn": "2026-12-05",
       "files": {
         "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs": "360dc7148ef66ae92dad565492406bb64c428b38b2a59df0bd41ed916df29a7e",
@@ -90,13 +90,13 @@
         "artifacts/applied-policy-systems/src/pages/Tools.tsx": "e96ae85e0422e111bff6ced1029cac655bbaa23c9ac256e1fb4966d5ce4d072f",
         "artifacts/applied-policy-systems/src/pages/tools/snap-medical-exemption-form-checker-download.ts": "60a7fa32b1bf4fb686d381ab8c9c9f2f40c704b004d637405cca76462b9b1f3b",
         "artifacts/applied-policy-systems/src/pages/tools/snap-medical-exemption-form-checker.css": "ed360adf98dc09995600fea608981313bf8011ab8276b6a7638caf8bc7935a37",
-        "artifacts/applied-policy-systems/src/pages/tools/snap-medical-exemption-form-checker.tsx": "9fed4d5b47820f7a3e26df07336c9a3ba5a22810ff0bc0558afdaaff1b8bc610",
+        "artifacts/applied-policy-systems/src/pages/tools/snap-medical-exemption-form-checker.tsx": "22bc678413867c88c8d73e28f7b33208e1c538de51c56abf4e973f1db9d966de",
         "artifacts/applied-policy-systems/src/pages/tools/tools.css": "29bcd39126c2baff216f17e45f0a45827808488cfc16cb5827e93501d7d60927",
         "artifacts/applied-policy-systems/src/styles/responsive-layout.css": "283044ef9e70325e204b5574291c6a9a7db59b599e2f184fea96d50335f01493",
         "artifacts/applied-policy-systems/src/styles/tool-pages.css": "d194d83f24f79f7c4b2c032b71f0aee33aaf6aeba2ae115caec8f537bd809b1b",
         "artifacts/applied-policy-systems/src/styles/uswds-theme.scss": "daa15460212d75cb17ec40bacf80db3a13659c17fb3b6fb654dda20e3ddf45dc",
         "artifacts/applied-policy-systems/src/tools/snap-medical-exemption-form-checker/form-checker.ts": "bc8c284bd3bdd32e4df10aede94e3c39f4681e233efbcae6b84822ea9c4cab2b",
-        "artifacts/applied-policy-systems/src/tools/snap-medical-exemption-form-checker/form-checks.json": "c2cfa47bd3a5d4cb5e48e4b22ec36818874a740ebfc7bc2e88a36d7d97128384",
+        "artifacts/applied-policy-systems/src/tools/snap-medical-exemption-form-checker/form-checks.json": "205a400717ffc0a5b09ae4201f1e942cd914c91013046a706876f43d11cdc2fe",
         "artifacts/applied-policy-systems/src/tools/snap-medical-exemption-form-checker/offline-page.ts": "70e6278bd0f1cd8406eeed52595acbbefafd94394800d2c868e8a1989f115e75"
       }
     },

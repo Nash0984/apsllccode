@@ -19,7 +19,7 @@ export const TOOL_VIDEOS = {
   },
   'snap-medical-exemption-form-checker': {
     file: 'snap-medical-exemption-form-checker',
-    seconds: 80,
+    seconds: 81,
     shows:
       'From the Tools page, "Do I need a form?" shows the ways the federal rules skip a medical form. Then a sample form is checked against the SNAP and Medicaid rules, 8 questions in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review gives one line for each program, opens what the rule says about a diagnosis, with its source, and ends on the model form and a short letter a provider can sign.',
   },
