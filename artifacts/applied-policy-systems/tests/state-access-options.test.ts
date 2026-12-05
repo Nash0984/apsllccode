@@ -231,7 +231,7 @@ test('each program loads from its own file and matches the program list', async 
 });
 
 const WIC_AGENCIES = 88;
-const WIC_OPTIONS = ['physical-presence-waiver', 'remote-issuance-waiver', 'separation-of-duties-waiver', 'online-pin-waiver'];
+const WIC_OPTIONS = ['physical-presence-waiver', 'remote-issuance-waiver', 'separation-of-duties-waiver', 'online-pin-waiver', 'chip-adjunct'];
 
 test('the WIC roster has 88 agencies, with tribal agencies, and differs from the SNAP and Medicaid rosters', () => {
   const roster = program('wic').roster;
@@ -258,7 +258,9 @@ test('a WIC agency missing from a waiver list cites the list heading, not the ru
 });
 
 test('every WIC option says the waivers ran until September 30, 2026 unless FNA extended them', () => {
-  program('wic').options.forEach((option) => assert.ok(option.definition.includes('Sept. 30, 2026'), option.id));
+  program('wic')
+    .options.filter((option) => option.id.endsWith('waiver'))
+    .forEach((option) => assert.ok(option.definition.includes('Sept. 30, 2026'), option.id));
 });
 
 const LIHEAP_GRANTEES = 56;
@@ -272,7 +274,7 @@ test('the LIHEAP roster has 56 grantees: 50 states, DC and 5 territories, with n
 
 test('every LIHEAP grantee has a value in each LIHEAP option', () => {
   const liheap = program('liheap');
-  assert.equal(liheap.options.length, 4);
+  assert.equal(liheap.options.length, 5);
   liheap.options.forEach((option) =>
     liheap.roster.forEach((entry) =>
       assert.ok(option.values.some((item) => item.jurisdiction === entry.id), `${option.id} has ${entry.id}`),
@@ -290,4 +292,59 @@ test('LIHEAP says the poverty figure is a federal ceiling, and shows no state me
     assert.equal(item?.status, 'not_verified');
     assert.equal(item?.value, null);
   });
+});
+
+test('a cited value needs a value and a citation, and may have no source page', () => {
+  const cited = { status: 'cited' as const, sources: [], citations: [{ text: 'COMAR 07.03.03.17', effective: '2025-10-01' }] };
+  assert.deepEqual(errorsOf(dataset(cited)), []);
+  assertMentions(dataset({ ...cited, citations: [] }), 'citation');
+  assertMentions(dataset({ ...cited, value: null }), 'cited');
+  assertMentions(dataset({ ...cited, citations: [{ text: ' ', effective: null }] }), 'citation');
+  assertMentions(dataset({ ...cited, citations: [{ text: 'COMAR', effective: 'October 2025' }] }), 'effective');
+});
+
+test('valueCell marks a cited value', () => {
+  const cited = value({ status: 'cited', value: '60 months', sources: [], citations: [{ text: 'COMAR', effective: null }] });
+  assert.equal(valueCell(cited), '60 months (cited rule)');
+});
+
+const TANF_JURISDICTIONS = 55;
+
+test('the TANF roster has 55 jurisdictions from the TANF definition of State, and excludes the Northern Mariana Islands', () => {
+  const tanf = program('tanf');
+  assert.equal(tanf.roster.length, TANF_JURISDICTIONS);
+  ['pr', 'vi', 'gu', 'as', 'dc'].forEach((id) => assert.ok(tanf.roster.some((entry) => entry.id === id), id));
+  assert.ok(!tanf.roster.some((entry) => entry.id === 'mp'));
+  assert.ok(tanf.rosterSource.quote.startsWith('State means the 50 States'));
+});
+
+test('TANF values are cited rules, never marked verified, and every roster jurisdiction has a value', () => {
+  const tanf = program('tanf');
+  assert.deepEqual(tanf.options.map((option) => option.id), ['tanf-time-limit', 'tanf-income-limit']);
+  tanf.options.forEach((option) => {
+    tanf.roster.forEach((entry) =>
+      assert.ok(option.values.some((item) => item.jurisdiction === entry.id), `${option.id} has ${entry.id}`),
+    );
+    option.values.forEach((item) => assert.notEqual(item.status, 'verified', `${option.id}/${item.jurisdiction}`));
+  });
+});
+
+test('Georgia shows its 48 month state limit beside the 60 month federal limit, each with its citation', () => {
+  const limit = program('tanf').options.find((option) => option.id === 'tanf-time-limit');
+  const georgia = limit?.values.filter((item) => item.jurisdiction === 'ga') ?? [];
+  assert.deepEqual(
+    georgia.map((item) => [item.value, item.scope]).sort(),
+    [['48 months', 'state time limit'], ['60 months', 'federal lifetime limit']],
+  );
+  georgia.forEach((item) => assert.ok((item.citations ?? []).length > 0));
+});
+
+test('LIHEAP and WIC carry their rule-based options as cited values, with the rest Not verified', () => {
+  const income = program('liheap').options.find((option) => option.id === 'income-test-applied');
+  assert.ok(income);
+  assert.equal(income.values.find((item) => item.jurisdiction === 'oh')?.value, '175% of federal poverty guidelines');
+  assert.equal(income.values.find((item) => item.jurisdiction === 'wy')?.status, 'not_verified');
+  const adjunct = program('wic').options.find((option) => option.id === 'chip-adjunct');
+  const accepted = adjunct?.values.filter((item) => item.status === 'cited').map((item) => item.jurisdiction).sort();
+  assert.deepEqual(accepted, ['dc', 'md', 'nm', 'pa', 'va']);
 });

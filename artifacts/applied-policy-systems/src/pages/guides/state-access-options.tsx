@@ -5,6 +5,7 @@ import {
   PROGRAMS,
   cellLines,
   loadProgram,
+  type Citation,
   type Program,
   type ProgramId,
   type RosterEntry,
@@ -17,16 +18,28 @@ const pageName = (url: string) => {
   return `${hostname}${pathname}`;
 };
 
+/** The values of one jurisdiction's row. */
+const rowValues = (program: Program, entry: RosterEntry) =>
+  program.options.flatMap((option) => option.values.filter((item) => item.jurisdiction === entry.id));
+
 /** Every source behind one jurisdiction's row, with a repeated footnote listed once. */
 function rowSources(program: Program, entry: RosterEntry): Source[] {
-  const all = program.options.flatMap((option) =>
-    option.values
-      .filter((item) => item.jurisdiction === entry.id)
-      .flatMap((item) => [...item.sources, ...item.exceptions.flatMap((exception) => exception.sources)]),
-  );
+  const all = rowValues(program, entry).flatMap((item) => [
+    ...item.sources,
+    ...item.exceptions.flatMap((exception) => exception.sources),
+  ]);
   return all.filter(
     (source, index) =>
       all.findIndex((other) => other.label === source.label && other.quote === source.quote) === index,
+  );
+}
+
+/** The legal citations behind one jurisdiction's cited values, each listed once. */
+function rowCitations(program: Program, entry: RosterEntry): Citation[] {
+  const all = rowValues(program, entry).flatMap((item) => item.citations ?? []);
+  return all.filter(
+    (citation, index) =>
+      all.findIndex((other) => other.text === citation.text && other.effective === citation.effective) === index,
   );
 }
 
@@ -49,6 +62,7 @@ function ProgramTable({ program }: { program: Program }) {
   const headers = ['Jurisdiction', ...program.options.map((option) => option.label), 'Exact words'];
   const rows = program.roster.map((entry) => {
     const sources = rowSources(program, entry);
+    const citations = rowCitations(program, entry);
     return [
       entry.name,
       ...program.options.map((option) => (
@@ -59,8 +73,14 @@ function ProgramTable({ program }: { program: Program }) {
         </>
       )),
       <details>
-        <summary>Open the {sources.length} source passages</summary>
+        <summary>Open the sources ({sources.length + citations.length})</summary>
         <ul className="usa-list">
+          {citations.map((citation, index) => (
+            <li key={`citation-${index}`}>
+              Cited rule: {citation.text}
+              {citation.effective ? ` (effective ${citation.effective})` : ''}. The official page is not yet quoted.
+            </li>
+          ))}
           {sources.map((source, index) => (
             <li key={index}>
               <Cite href={source.url}>{source.label}</Cite>: “{source.quote}” (read {source.read})
@@ -125,7 +145,7 @@ export default function StateAccessOptions() {
       sources={program ? pagesBehind(program).map((url) => <Cite key={url} href={url}>{pageName(url)}</Cite>) : []}
     >
       <p>
-        Federal rules set the floor for SNAP, Medicaid and CHIP, WIC and LIHEAP. Each jurisdiction picks among the options those
+        Federal rules set the floor for SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP. Each jurisdiction picks among the options those
         rules allow, so two neighbors can treat the same household differently. The programs do not cover the same
         jurisdictions, so each table has its own list.
       </p>
@@ -134,6 +154,7 @@ export default function StateAccessOptions() {
         <li>Every value sits next to the exact words of its source. Open the passages in the last column to read them.</li>
         <li>“Not verified” means the official page did not confirm the value on {GUIDES_CHECKED_ON}. We show no number.</li>
         <li>A value with a group in brackets applies to that group. Other households follow the line without brackets.</li>
+        <li>A value marked “cited rule” comes from a rule and its legal citation. We have not yet quoted the official page for it.</li>
         <li>Some columns, such as most LIHEAP columns, give a federal figure for each grantee, not a choice the grantee made. The column notes say which.</li>
         <li>A jurisdiction missing from a table does not run that program, or runs it under another name.</li>
       </ul>

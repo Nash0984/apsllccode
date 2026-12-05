@@ -3957,6 +3957,599 @@
           ]
         }
       ]
+    },
+    {
+      "id": "income-test-applied",
+      "label": "Income test the grantee applies",
+      "definition": "The income ceiling the grantee applies, as a share of state median income or of the poverty guidelines. Each value is a rule with its legal citation; the official page is not yet quoted. Grantees without a rule in the set show Not verified.",
+      "values": [
+        {
+          "jurisdiction": "al",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ak",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "as",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "az",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "AZ DES LIHEAP State Plan CY2025; A.R.S. § 46-802; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ca",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Cal. Health & Safety Code § 50710; CA CSD LIHEAP State Plan CY2025; 42 U.S.C. § 8624",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "CO LEAP Program Guidelines FY2026; C.R.S. § 26-1-110; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ct",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "de",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "DE DHSS DSS LIHEAP State Plan CY2025; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "dc",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "D.C. Code § 8-1771.01; DC DHCD LIHEAP State Plan CY2025; 42 U.S.C. § 8624",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "fl",
+          "value": "150% of federal poverty guidelines",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "FL DCF LIHEAP State Plan CY2025; 45 CFR 96.85; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "GA DHS LIHEAP State Plan CY2025; OCGA § 49-4-19; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "gu",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "hi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "id",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "il",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "305 ILCS 20/4; IL DCEO LIHEAP State Plan CY2025; 42 U.S.C. § 8624",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "in",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "470 IAC 1-1-1; 42 U.S.C. § 8624",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ia",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ks",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ky",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "la",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "me",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "md",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "COMAR 07.01.10.07; 42 U.S.C. § 8624",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "MA EOHHS LIHEAP State Plan CY2025; M.G.L. c. 23B § 30; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mi",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Mich. Admin. Code R400.141; MCL § 400.11a; MDHHS HEAP State Plan CY2025; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mn",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ms",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "mo",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "mt",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ne",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "nv",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "nh",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "nj",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "NJ DCA LIHEAP State Plan CY2025; N.J.A.C. 5:71; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nm",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "NMSA § 9-2A-4; NM HSD LIHEAP State Plan CY2025; 42 U.S.C. § 8624",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "N.Y. Soc. Serv. Law § 97; 18 NYCRR Part 393; NY OTDA HEAP State Plan CY2025; 42 U.S.C. § 8624",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "NC DHHS LIEAP State Plan CY2025; NCGS § 108A-55.1; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nd",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "mp",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "oh",
+          "value": "175% of federal poverty guidelines",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "OH HEAP Program Guidelines FFY2026; ORC § 122.85; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ok",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "or",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "55 Pa. Code § 601.1; PA DHS LIHEAP State Plan CY2025; 42 U.S.C. § 8624",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pr",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ri",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "sc",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "sd",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tn",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "TN DHS LIHEAP State Plan CY2025; Tenn. Code Ann. § 71-5-151; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tx",
+          "value": "150% of federal poverty guidelines",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "TX TDHCA Community Affairs Income Guidelines PY2026; 42 U.S.C. § 8624(b)(2); 45 CFR 96.85",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ut",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Utah Admin. Code R986-900; Utah Code Ann. § 35A-3-401; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vt",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "vi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "va",
+          "value": "60% of state median income",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Va. Code Ann. § 63.2-805; VDSS LIHEAP State Plan CY2025; 42 U.S.C. § 8624",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wa",
+          "value": "150% of federal poverty guidelines",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "WA Commerce LIHEAP State Plan CY2026; RCW 70.164; 42 U.S.C. § 8624(b)(2)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wv",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "wi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "wy",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,1873 @@
+{
+  "id": "tanf",
+  "label": "TANF",
+  "roster": [
+    {
+      "id": "al",
+      "name": "Alabama",
+      "kind": "state"
+    },
+    {
+      "id": "ak",
+      "name": "Alaska",
+      "kind": "state"
+    },
+    {
+      "id": "as",
+      "name": "American Samoa",
+      "kind": "territory"
+    },
+    {
+      "id": "az",
+      "name": "Arizona",
+      "kind": "state"
+    },
+    {
+      "id": "ar",
+      "name": "Arkansas",
+      "kind": "state"
+    },
+    {
+      "id": "ca",
+      "name": "California",
+      "kind": "state"
+    },
+    {
+      "id": "co",
+      "name": "Colorado",
+      "kind": "state"
+    },
+    {
+      "id": "ct",
+      "name": "Connecticut",
+      "kind": "state"
+    },
+    {
+      "id": "de",
+      "name": "Delaware",
+      "kind": "state"
+    },
+    {
+      "id": "dc",
+      "name": "District of Columbia",
+      "kind": "district"
+    },
+    {
+      "id": "fl",
+      "name": "Florida",
+      "kind": "state"
+    },
+    {
+      "id": "ga",
+      "name": "Georgia",
+      "kind": "state"
+    },
+    {
+      "id": "gu",
+      "name": "Guam",
+      "kind": "territory"
+    },
+    {
+      "id": "hi",
+      "name": "Hawaii",
+      "kind": "state"
+    },
+    {
+      "id": "id",
+      "name": "Idaho",
+      "kind": "state"
+    },
+    {
+      "id": "il",
+      "name": "Illinois",
+      "kind": "state"
+    },
+    {
+      "id": "in",
+      "name": "Indiana",
+      "kind": "state"
+    },
+    {
+      "id": "ia",
+      "name": "Iowa",
+      "kind": "state"
+    },
+    {
+      "id": "ks",
+      "name": "Kansas",
+      "kind": "state"
+    },
+    {
+      "id": "ky",
+      "name": "Kentucky",
+      "kind": "state"
+    },
+    {
+      "id": "la",
+      "name": "Louisiana",
+      "kind": "state"
+    },
+    {
+      "id": "me",
+      "name": "Maine",
+      "kind": "state"
+    },
+    {
+      "id": "md",
+      "name": "Maryland",
+      "kind": "state"
+    },
+    {
+      "id": "ma",
+      "name": "Massachusetts",
+      "kind": "state"
+    },
+    {
+      "id": "mi",
+      "name": "Michigan",
+      "kind": "state"
+    },
+    {
+      "id": "mn",
+      "name": "Minnesota",
+      "kind": "state"
+    },
+    {
+      "id": "ms",
+      "name": "Mississippi",
+      "kind": "state"
+    },
+    {
+      "id": "mo",
+      "name": "Missouri",
+      "kind": "state"
+    },
+    {
+      "id": "mt",
+      "name": "Montana",
+      "kind": "state"
+    },
+    {
+      "id": "ne",
+      "name": "Nebraska",
+      "kind": "state"
+    },
+    {
+      "id": "nv",
+      "name": "Nevada",
+      "kind": "state"
+    },
+    {
+      "id": "nh",
+      "name": "New Hampshire",
+      "kind": "state"
+    },
+    {
+      "id": "nj",
+      "name": "New Jersey",
+      "kind": "state"
+    },
+    {
+      "id": "nm",
+      "name": "New Mexico",
+      "kind": "state"
+    },
+    {
+      "id": "ny",
+      "name": "New York",
+      "kind": "state"
+    },
+    {
+      "id": "nc",
+      "name": "North Carolina",
+      "kind": "state"
+    },
+    {
+      "id": "nd",
+      "name": "North Dakota",
+      "kind": "state"
+    },
+    {
+      "id": "oh",
+      "name": "Ohio",
+      "kind": "state"
+    },
+    {
+      "id": "ok",
+      "name": "Oklahoma",
+      "kind": "state"
+    },
+    {
+      "id": "or",
+      "name": "Oregon",
+      "kind": "state"
+    },
+    {
+      "id": "pa",
+      "name": "Pennsylvania",
+      "kind": "state"
+    },
+    {
+      "id": "pr",
+      "name": "Puerto Rico",
+      "kind": "territory"
+    },
+    {
+      "id": "ri",
+      "name": "Rhode Island",
+      "kind": "state"
+    },
+    {
+      "id": "sc",
+      "name": "South Carolina",
+      "kind": "state"
+    },
+    {
+      "id": "sd",
+      "name": "South Dakota",
+      "kind": "state"
+    },
+    {
+      "id": "tn",
+      "name": "Tennessee",
+      "kind": "state"
+    },
+    {
+      "id": "tx",
+      "name": "Texas",
+      "kind": "state"
+    },
+    {
+      "id": "ut",
+      "name": "Utah",
+      "kind": "state"
+    },
+    {
+      "id": "vt",
+      "name": "Vermont",
+      "kind": "state"
+    },
+    {
+      "id": "vi",
+      "name": "Virgin Islands",
+      "kind": "territory"
+    },
+    {
+      "id": "va",
+      "name": "Virginia",
+      "kind": "state"
+    },
+    {
+      "id": "wa",
+      "name": "Washington",
+      "kind": "state"
+    },
+    {
+      "id": "wv",
+      "name": "West Virginia",
+      "kind": "state"
+    },
+    {
+      "id": "wi",
+      "name": "Wisconsin",
+      "kind": "state"
+    },
+    {
+      "id": "wy",
+      "name": "Wyoming",
+      "kind": "state"
+    }
+  ],
+  "rosterSource": {
+    "label": "45 CFR 260.30, definition of State",
+    "url": "https://www.ecfr.gov/current/title-45/section-260.30",
+    "quote": "State means the 50 States of the United States, the District of Columbia, the Commonwealth of Puerto Rico, the United States Virgin Islands, Guam, and American Samoa, unless otherwise specified.",
+    "read": "2026-12-05"
+  },
+  "options": [
+    {
+      "id": "tanf-time-limit",
+      "label": "Time limit on cash assistance",
+      "definition": "Months of cash assistance a family can receive. A state time limit can be shorter than the federal 60-month lifetime limit. Each value is a rule with its legal citation; the official page is not yet quoted.",
+      "values": [
+        {
+          "jurisdiction": "al",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Ala. Code § 38-2-6; Ala. Admin. Code r. 660-X-2-.16; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ak",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "AS 47.27.005; 7 AAC 45; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "az",
+          "value": "12 months",
+          "status": "cited",
+          "scope": "state lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "A.R.S. § 46-292(C); AZ DES TANF State Plan; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "az",
+          "value": "24 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "A.R.S. § 46-297; A.R.S. § 46-292; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "24 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Ark. Code Ann. § 20-76-401; Ark. Admin. Code 016.06.4-3400; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ca",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Welf. & Inst. Code § 11454; CDSS ACIN I-68-22; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "C.R.S. § 26-2-706; 9 CCR 2503-6; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "48 months",
+          "status": "cited",
+          "scope": "state lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "CRS § 26-2-714(4); 9 CCR 2503-6 § 3.400; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ct",
+          "value": "21 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "CGS § 17b-112; CGS § 17b-112b; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "de",
+          "value": "48 months",
+          "status": "cited",
+          "scope": "state lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "31 Del. C. § 503; DE DHSS DSS TANF Policy Manual; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "de",
+          "value": "48 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "31 Del. C. § 508; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "dc",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "DCMR 29 § 5204; D.C. Code § 4-205.19; 42 U.S.C. § 608(a)(7)(A)",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "fl",
+          "value": "48 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Fla. Stat. § 414.065; Fla. Admin. Code § 65A-4.201; 42 USC 608(a)(7)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "OCGA § 49-4-185; Georgia DFCS Policy Manual § 2400; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "48 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "O.C.G.A. § 49-4-186; O.C.G.A. § 49-4-183; 42 USC 608(a)(7)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "gu",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "hi",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "HRS § 346-53; HAR § 17-641; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "id",
+          "value": "24 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "IDAPA 16.06.01; I.C. § 56-201; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "il",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "in",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "IC 12-14-28-7; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ia",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Iowa Code § 239B.2; Iowa Admin. Code r. 441-41; 45 CFR 264.0(b)(1); 42 U.S.C. § 608(a)(7)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ks",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "K.S.A. § 39-709; K.S.A. § 39-709c; K.A.R. 30-4-101; 45 CFR 264.0(b)(1); 42 U.S.C. § 608(a)(7)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ky",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "KRS § 205.2005; 921 KAR 2:016; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "la",
+          "value": "24 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "La. R.S. § 46:231; La. Admin. Code tit. 67 § 3365; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "me",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "22 M.R.S. § 3769; 10-144 CMR 601; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "md",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "COMAR 07.03.03.17; Md. Code, Human Services § 5-314; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": "24 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "106 CMR 204.120; M.G.L. c. 18, § 2; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            },
+            {
+              "text": "M.G.L. c. 18 § 2; 106 CMR 704.410; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "mn",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Minn. Stat. § 256J.42; DHS-2987 MFIP Manual; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ms",
+          "value": "24 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Miss. Code Ann. § 43-17-1; Miss. Admin. Code § 23-101; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mo",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Mo. Rev. Stat. § 208.040; 13 CSR 40-26.010; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mt",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "ARM 37.78.101; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ne",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Neb. Rev. Stat. § 68-1721; Neb. Admin. Code Title 473; 45 CFR 264.0(b)(1); 42 U.S.C. § 608(a)(7)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nv",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "NRS § 422.3965; NAC 422.350; 45 CFR 264.0(b)(1); 42 U.S.C. § 608(a)(7)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nh",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "N.H. Rev. Stat. § 167:82; He-W 600; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nj",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "N.J.A.C. 10:90-3.2; N.J.S.A. 44:10-48; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            },
+            {
+              "text": "N.J.S.A. 44:10-54; N.J.A.C. 10:90-3.3; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nm",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "NY SSL § 349-w; NY SSL §§ 349–358; 18 NYCRR § 370.2; 45 CFR 264.0(b)(1); 42 U.S.C. § 608(a)(7)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "NCGS § 108A-27; 10A NCAC 71A; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "24 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "NCGS § 108A-27.7; 10A NCAC 71W .0501; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nd",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "N.D. Admin. Code ch. 75-02-01.2; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "oh",
+          "value": "36 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "ORC § 5107.161; OAC § 5101:1-23-20; 42 USC 608(a)(7)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ok",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "63 O.S. § 5006; OAC 340:10-3-1; 45 CFR 264.0(b)(1); 42 U.S.C. § 608(a)(7)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "or",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "ORS 412.006; OAR 461-135-0070; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "55 Pa. Code § 153.44; 62 Pa. Stat. § 432.17; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ri",
+          "value": "48 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "R.I. Gen. Laws § 40-5.2-12; RI 218 RICR; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sc",
+          "value": "24 months",
+          "status": "cited",
+          "scope": "state time limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "S.C. Code Ann. § 43-5-380; S.C. Code Ann. Regs. 114-4710; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sd",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "S.D. Admin. R. 67:46:01; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tn",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "T.C.A. § 71-3-154; T.C.A. § 71-3-124; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            },
+            {
+              "text": "Tenn. Code Ann. § 71-3-124; TN DHS TANF State Plan; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tx",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "1 Tex. Admin. Code § 372.314; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ut",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "vt",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "33 V.S.A. § 1124; 12-000 Code of Vermont Rules; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "va",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "wa",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "RCW 74.08A.010; WAC 388-478-0006; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            },
+            {
+              "text": "RCW 74.08A.010; WAC 388-478-0020; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wv",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "W. Va. Code § 9-9-1; W. Va. Code R. § 78-6-2; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wi",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Wis. Stat. § 49.141; Wis. Admin. Code DWD § 12.20; 45 CFR 264.0(b)(1)",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wy",
+          "value": "60 months",
+          "status": "cited",
+          "scope": "federal lifetime limit",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "W.S. § 42-2-103; 42 USC 608(a)(7); 45 CFR 264.0",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "as",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "pr",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "tanf-income-limit",
+      "label": "Income limit (percent of the poverty level)",
+      "definition": "The gross income ceiling for cash assistance, as a percentage of the federal poverty level, where the rule states one. Many jurisdictions set the limit as a dollar payment standard; those show Not verified. Each value is a rule with its legal citation.",
+      "values": [
+        {
+          "jurisdiction": "al",
+          "value": "20% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Ala. Code § 38-2-6; Ala. Admin. Code r. 660-X-2-.16; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ak",
+          "value": "46% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "7 AAC 45.010; AS 47.27.005; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "az",
+          "value": "46% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "A.R.S. § 46-292; AZ DES TANF State Plan; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "17% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Ark. Code Ann. § 20-76-401; Ark. Admin. Code 016.06.4-3400; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ca",
+          "value": "55% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Welf. & Inst. Code § 11450; CDSS ACIN I-68-22; MPP § 44-315; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "130% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "CRS § 26-2-714; 9 CCR 2503-6 § 3.400; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "130% of the federal poverty level",
+          "status": "cited",
+          "scope": "income test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "9 CCR 2503-6; C.R.S. § 26-2-703; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ct",
+          "value": "30% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "CGS § 17b-112; CGS §§ 17b-112 through 17b-112b; CT DSS TFA Policy Manual; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "de",
+          "value": "17% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "31 Del. C. § 503; DE DHSS DSS TANF Policy Manual; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "dc",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "fl",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "17% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "OCGA § 49-4-185; Georgia DFCS Policy Manual § 2400; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "18% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "O.C.G.A. § 49-4-183; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "gu",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "hi",
+          "value": "45% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "HAR § 17-641; HRS § 346-53; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "id",
+          "value": "26% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "IDAPA 16.06.01.100; I.C. § 56-201; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "il",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "in",
+          "value": "28% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "470 IAC 9.1-3-4; IC 12-14-28-1; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ia",
+          "value": "21% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Iowa Code § 239B.2; Iowa Admin. Code r. 441-41.22; Iowa HHS FIP Policy Manual; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ks",
+          "value": "38% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "K.S.A. § 39-709; K.A.R. 30-4-101; Kansas DCF HOPE Policy Manual; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ky",
+          "value": "56% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "KRS § 205.2005; 921 KAR 2:016; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "la",
+          "value": "15% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "La. R.S. § 46:231; La. Admin. Code tit. 67 § 3365; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "me",
+          "value": "46% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "10-144 CMR 601; 22 M.R.S. § 3769; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "md",
+          "value": "185% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "COMAR 07.03.03.09B; Md. Code, Human Services § 5-304; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "md",
+          "value": "200% of the federal poverty level",
+          "status": "cited",
+          "scope": "income test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "COMAR 07.02.11.14; 42 U.S.C. § 601; 45 CFR § 261.2",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": "115% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "106 CMR 204.000; M.G.L. c. 18, § 2; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "mn",
+          "value": "74% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Minn. Stat. § 256J.24 subd. 5; Minn. R. 9500.1010; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ms",
+          "value": "22% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Miss. Code Ann. § 43-17-1; Miss. Admin. Code § 23-101; Mississippi MDHS TANF Manual; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mo",
+          "value": "45% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Mo. Rev. Stat. § 208.040; 13 CSR 40-26.010; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mt",
+          "value": "46% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "ARM 37.78.418; ARM 37.78.101; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ne",
+          "value": "51% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Neb. Rev. Stat. § 68-1721; Neb. Admin. Code Title 473; Nebraska DHHS Employment First Manual; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nv",
+          "value": "37% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "NRS § 422.3965; NAC 422.350; Nevada DWSS POWER Policy Manual; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nh",
+          "value": "39% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "He-W 600; N.H. Rev. Stat. § 167:82; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nj",
+          "value": "30% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "N.J.A.C. 10:90-3.2; N.J.S.A. 44:10-48; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nm",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "38% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "NY SSL §§ 349–358; 18 NYCRR § 370; NY OTDA FY2025 Payment Standard Table; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "49% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "NCGS § 108A-27; 10A NCAC 71A; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "49% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "10A NCAC 71W .0501; NCGS § 108A-27; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nd",
+          "value": "40% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "N.D. Admin. Code 75-02-01.2-65; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "oh",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ok",
+          "value": "17% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "63 O.S. § 5006; OAC 340:10-3-1; Oklahoma DHS TANF Policy Manual; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "or",
+          "value": "60% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "ORS 412.006; OAR 461-135-0070; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "185% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "55 Pa. Code § 153.44; Pennsylvania DHS TANF State Plan (FY2024); 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "185% of the federal poverty level",
+          "status": "cited",
+          "scope": "income test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "55 Pa. Code § 141.21; 45 CFR § 261.2; 42 U.S.C. § 601",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ri",
+          "value": "115% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "RI 218 RICR; R.I. Gen. Laws § 40-5.2-12; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sc",
+          "value": "28% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "S.C. Code Ann. § 43-5-380; S.C. Code Ann. Regs. 114-4710; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sd",
+          "value": "52% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "S.D. Admin. R. 67:46:01; SDCL § 28-7A-1; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tn",
+          "value": "17% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Tenn. Code Ann. § 71-3-124; TN DHS TANF State Plan; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tx",
+          "value": "17% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "1 Tex. Admin. Code § 372.303; 42 USC 602; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ut",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "vt",
+          "value": "138% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "33 V.S.A. § 1124; 12-000 Code of Vermont Rules; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "va",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "wa",
+          "value": "30% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "RCW 74.08A; WAC 388-478-0006; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wv",
+          "value": "35% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "W. Va. Code § 9-9-1; W. Va. Code R. § 78-6-2; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wi",
+          "value": "115% of the federal poverty level",
+          "status": "cited",
+          "scope": "gross income screen",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "Wis. Stat. § 49.141; Wis. Admin. Code DWD § 12.20; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wy",
+          "value": "36% of the federal poverty level",
+          "status": "cited",
+          "scope": "payment standard test",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "W.S. § 42-2-103; Wyoming DFS TANF Policy Manual; 45 CFR 260.30",
+              "effective": "2025-10-01"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "as",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "pr",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        }
+      ]
+    }
+  ]
+}

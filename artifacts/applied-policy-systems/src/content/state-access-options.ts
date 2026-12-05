@@ -2,7 +2,14 @@
  * The choices each jurisdiction makes in SNAP, Medicaid and CHIP, TANF and WIC, each value cited with the exact
  * words of its source. Every program has its own roster because the programs do not cover the same jurisdictions.
  */
-export type Status = 'verified' | 'not_verified';
+/** verified: the official page's words are quoted. cited: a rule with its legal citation, page not yet quoted. */
+export type Status = 'verified' | 'cited' | 'not_verified';
+
+export interface Citation {
+  text: string;
+  /** The day the rule took effect, as YYYY-MM-DD, or null when none is recorded. */
+  effective: string | null;
+}
 
 export interface Source {
   label: string;
@@ -28,6 +35,8 @@ export interface OptionValue {
   scope: string;
   exceptions: Exception[];
   sources: Source[];
+  /** The legal citations of a cited value. */
+  citations?: Citation[];
 }
 
 export interface Option {
@@ -54,6 +63,7 @@ export interface NotRun {
 export const PROGRAMS = [
   { id: 'snap', label: 'SNAP: broad-based categorical eligibility' },
   { id: 'mcd', label: 'Medicaid and CHIP' },
+  { id: 'tanf', label: 'TANF' },
   { id: 'wic', label: 'WIC' },
   { id: 'liheap', label: 'LIHEAP' },
 ] as const;
@@ -83,6 +93,7 @@ type Loaded = { default: unknown };
 const LOADERS: Record<ProgramId, () => Promise<Loaded>> = {
   snap: () => import('./state-access-options-data/snap.json', { with: { type: 'json' } }),
   mcd: () => import('./state-access-options-data/mcd.json', { with: { type: 'json' } }),
+  tanf: () => import('./state-access-options-data/tanf.json', { with: { type: 'json' } }),
   wic: () => import('./state-access-options-data/wic.json', { with: { type: 'json' } }),
   liheap: () => import('./state-access-options-data/liheap.json', { with: { type: 'json' } }),
 };
@@ -108,7 +119,8 @@ const NOT_VERIFIED_LINE = 'Not verified';
 export function valueCell(item: OptionValue | undefined): string {
   if (item === undefined) return NOT_RUN_LINE;
   if (item.status === 'not_verified' || item.value === null) return NOT_VERIFIED_LINE;
-  return item.scope === STATEWIDE ? item.value : `${item.value} (${item.scope})`;
+  const shown = item.status === 'cited' ? `${item.value} (cited rule)` : item.value;
+  return item.scope === STATEWIDE ? shown : `${shown} (${item.scope})`;
 }
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -173,10 +185,23 @@ function valueErrors(
   const repeated =
     option.values.findIndex((other) => other.jurisdiction === item.jurisdiction && other.scope === item.scope) !== index;
   const needsCitation = item.status === 'verified' && (item.value === null || item.sources.length === 0);
+  const citations = item.citations ?? [];
+  const badCited =
+    item.status === 'cited' && (item.value === null || citations.length === 0)
+      ? [`${where}: a cited value needs a value and at least one citation`]
+      : [];
+  const citationErrors = citations.flatMap((citation) => [
+    ...(citation.text.trim() === '' ? [`${where}: a citation has no text`] : []),
+    ...(citation.effective !== null && !isIsoDate(citation.effective)
+      ? [`${where}: the effective date "${citation.effective}" is not YYYY-MM-DD`]
+      : []),
+  ]);
   return [
     ...(onRoster ? [] : [`${where}: not on the ${program.id} roster`]),
     ...(repeated ? [`${where}: duplicate value for scope "${item.scope}"`] : []),
     ...(item.status === 'not_verified' && item.value !== null ? [`${where}: a not_verified value must be null`] : []),
+    ...badCited,
+    ...citationErrors,
     ...(needsCitation ? [`${where}: a verified value needs a value and at least one source (no source found)`] : []),
     ...item.sources.flatMap((source) => sourceErrors(where, source, official)),
     ...item.exceptions.flatMap((exception) => [

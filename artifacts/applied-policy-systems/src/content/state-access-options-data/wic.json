@@ -7869,6 +7869,747 @@
           ]
         }
       ]
+    },
+    {
+      "id": "chip-adjunct",
+      "label": "Public health coverage accepted as proof of income (state rule)",
+      "definition": "Whether the agency accepts enrollment in the state child health program, or in the New Mexico managed care program, in place of an income test. Each value is a rule with its legal citation; the official page is not yet quoted. Agencies without a rule in the set show Not verified.",
+      "values": [
+        {
+          "jurisdiction": "tribal-acl",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "al",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ak",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "as",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "az",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ar",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ca",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-cherokee-nation",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-cheyenne-river-sioux",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-chickasaw-nation",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-choctaw-nation-of-oklahoma",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-citizen-potawatomi-nation",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "co",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ct",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "de",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "dc",
+          "value": "Accepted",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "DCMR Title 29 § 6200; DC WIC State Plan; 7 CFR 246.7(d)(2)(vi); 42 U.S.C. § 1397aa",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tribal-eastern-band-cherokee",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-eastern-shoshone",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-eight-northern-pueblos",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-five-sandoval-pueblos",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "fl",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ga",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "gu",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "hi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "id",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "il",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "in",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-itco",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-itca",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-itcn",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ia",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ks",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ky",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "la",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "me",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-mha-nation",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "md",
+          "value": "Accepted",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "COMAR 10.09.05; MD WIC State Plan; 7 CFR 246.7(d)(2)(vi)",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "mi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "mn",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ms",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-mississippi-choctaw",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "mo",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "mt",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-muscogee-creek",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-navajo-nation",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ne",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "nv",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "nh",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "nj",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "nm",
+          "value": "Accepted",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "NMAC 8.291.400; NM WIC State Plan; 7 CFR 246.7(d)(2)(vi)(A)(3); 42 U.S.C. § 1397aa",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "nc",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "nd",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-northern-arapaho",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "mp",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "oh",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ok",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-omaha-nation",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "or",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-osage-nation",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-otoe-missouria",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "Accepted",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "55 Pa. Code § 1101; PA WIC State Plan; 7 CFR 246.7(d)(2)(vi)",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tribal-pleasant-point",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-pueblo-of-isleta",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-pueblo-of-zuni",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "pr",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ri",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-rosebud-sioux",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-san-felipe-pueblo",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-santee-sioux",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-santo-domingo-pueblo",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "sc",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "sd",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-standing-rock-sioux",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tn",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tx",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "ut",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-ute-mountain-ute",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "vt",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "vi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "va",
+          "value": "Accepted",
+          "status": "cited",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [],
+          "citations": [
+            {
+              "text": "12VAC5-195; VA WIC State Plan; 7 CFR 246.7(d)(2)(vi); 42 U.S.C. § 1397aa",
+              "effective": null
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wa",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "wv",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-wcd",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "tribal-winnebago-nebraska",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "wi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "wy",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        }
+      ]
     }
   ]
 }
