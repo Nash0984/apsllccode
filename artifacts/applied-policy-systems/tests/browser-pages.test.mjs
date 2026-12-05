@@ -91,8 +91,13 @@ test('APS public pages render with unique page metadata on phone and desktop', {
 
     await tool.goto(`${base}/tools/snap-medical-exemption-form-checker`);
     await tool.getByTestId('button-start').click();
+    await tool.waitForURL(/\?step=program$/);
+    await tool.getByTestId('answer-program-snap').check();
+    await tool.getByTestId('button-continue').click();
     await tool.waitForURL(/\?step=signers$/);
     await tool.getByTestId('answer-signers-physician').check();
+    await tool.getByTestId('link-back').click();
+    await tool.waitForURL(/\?step=program$/);
     await tool.getByTestId('link-back').click();
     await tool.getByTestId('button-start').waitFor();
     const offline = await tool.request.get(`${base}/downloads/snap-medical-exemption-form-checker.html`);
