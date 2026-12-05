@@ -83,7 +83,7 @@ function ProgramTable({ program }: { program: Program }) {
           ))}
           {sources.map((source, index) => (
             <li key={index}>
-              <Cite href={source.url}>{source.label}</Cite>: “{source.quote}” (read {source.read})
+              <Cite href={source.url}>{source.label}</Cite>: &quot;{source.quote}&quot; (read {source.read})
             </li>
           ))}
         </ul>
@@ -152,9 +152,9 @@ export default function StateAccessOptions() {
       <h2>How to read the tables</h2>
       <ul>
         <li>Every value sits next to the exact words of its source. Open the passages in the last column to read them.</li>
-        <li>“Not verified” means the official page did not confirm the value on {GUIDES_CHECKED_ON}. We show no number.</li>
+        <li><strong>Not verified</strong> means the official page did not confirm the value on {GUIDES_CHECKED_ON}. We show no number.</li>
         <li>A value with a group in brackets applies to that group. Other households follow the line without brackets.</li>
-        <li>A value marked “cited rule” comes from a rule and its legal citation. We have not yet quoted the official page for it.</li>
+        <li>A value marked <em>cited rule</em> comes from a rule and its legal citation. We have not yet quoted the official page for it.</li>
         <li>Some columns, such as most LIHEAP columns, give a federal figure for each grantee, not a choice the grantee made. The column notes say which.</li>
         <li>A jurisdiction missing from a table does not run that program, or runs it under another name.</li>
       </ul>
@@ -175,7 +175,7 @@ export default function StateAccessOptions() {
         </ul>
       </nav>
       <div aria-live="polite">
-        {failed && <p>This program’s table did not load. Reload the page to try again.</p>}
+        {failed && <p>The table for this program did not load. Reload the page to try again.</p>}
         {!failed && !program && <p>Loading the table.</p>}
         {program && <ProgramTable program={program} />}
       </div>

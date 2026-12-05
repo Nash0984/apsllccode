@@ -60,7 +60,7 @@ export const MODEL_FORM = DATA.modelForm;
 export const AUDIENCES: Audience[] = DATA.audiences;
 export const GLOSSARY: Term[] = DATA.glossary;
 export const CHECKED_ON = DATA.checkedOn;
-export const OFFLINE_FILE = 'downloads/snap-medical-exemption-form-checker.html';
+export const OFFLINE_FILE = 'downloads/medical-exemption-form-checker.html';
 
 /** November 30, 2026, from 2026-11-30. */
 export const longDate = (isoDate: string) =>
@@ -78,7 +78,7 @@ export const medicaidCitation = (check: Check): Link | null => {
   return { label: `${source.label}${check.medicaid.paragraph}`, url: source.url };
 };
 
-/** The court order's link for a check whose rule a court changed, as "Commonwealth of Massachusetts v. Oz … , Doc. 148". */
+/** The court order's link for a check whose rule a court changed, as "Commonwealth of Massachusetts v. Oz ... , Doc. 148". */
 export const rulingCitation = (check: Check): Link | null => {
   if (!check.ruling) return null;
   const source = SOURCES[check.ruling.source];

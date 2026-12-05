@@ -1,7 +1,7 @@
 // Medical exemption form checker: from the Tools page through the ways to skip a form, a check of one form against the
 // SNAP and Medicaid rules, the model form and a short letter.
 export const video = {
-  name: 'snap-medical-exemption-form-checker',
+  name: 'medical-exemption-form-checker',
   async run(r) {
     const { page } = r;
     const tool = page.getByTestId('link-tool-form-checker-run');
@@ -50,7 +50,7 @@ export const video = {
     await r.pause(3500);
     await r.click(page.getByRole('link', { name: 'Letter', exact: true }).first(), 'Or a short letter a provider can sign');
     await r.pause(1200);
-    await r.type(page.getByRole('textbox', { name: 'Person’s name' }), 'Sample Person');
+    await r.type(page.getByRole('textbox', { name: 'Person\'s name' }), 'Sample Person');
     await r.check(page.getByRole('checkbox', { name: 'Medicaid', exact: true }));
     await r.check(page.getByRole('checkbox', { name: /^A disabling mental disorder/ }));
     await r.check(page.getByRole('radio', { name: '7 to 12 months' }));

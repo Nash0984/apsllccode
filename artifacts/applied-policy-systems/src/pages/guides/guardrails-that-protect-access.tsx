@@ -51,9 +51,9 @@ export default function GuardrailsThatProtectAccess() {
       </Rule>
       <p>
         For Medicaid, CMS encourages automation for verification. Its November 2026 letter on the community engagement
-        requirement says states should “use available reliable data and, wherever possible, automated processes to
-        verify qualifying activities” (<Cite href={SOURCES.cmsSmd26006}>CMS SMD #26-006</Cite>). Check your own
-        jurisdiction’s AI and procurement laws as well.
+        requirement says states should "use available reliable data and, wherever possible, automated processes to
+        verify qualifying activities" (<Cite href={SOURCES.cmsSmd26006}>CMS SMD #26-006</Cite>). Check your own
+        jurisdiction's AI and procurement laws as well.
       </p>
 
       <h2>Seven guardrails</h2>
@@ -61,16 +61,16 @@ export default function GuardrailsThatProtectAccess() {
         <li>
           <p><strong>A person decides.</strong> AI can prepare the work. A merit system agency employee makes the eligibility decision.</p>
           <Rule>
-            “Volunteers and other non-State agency employees shall not conduct certification interviews or certify SNAP
-            applicants” (<Cite href={cfr7('272.4', '(a)(2)')}>7 CFR 272.4(a)(2)</Cite>).
+            "Volunteers and other non-State agency employees shall not conduct certification interviews or certify SNAP
+            applicants" (<Cite href={cfr7('272.4', '(a)(2)')}>7 CFR 272.4(a)(2)</Cite>).
           </Rule>
         </li>
         <li>
           <p><strong>Data first, then the person.</strong> Check records on hand before asking for paper. Ask only for what data cannot confirm.</p>
           <Rule>
-            The SNAP agency “must assist the household in obtaining this verification” (
-            <Cite href={cfr7('273.2', '(f)(5)(i)')}>7 CFR 273.2(f)(5)(i)</Cite>). In Medicaid, a person “must not be
-            required to provide additional information or documentation” that the agency can get electronically (
+            The SNAP agency "must assist the household in obtaining this verification" (
+            <Cite href={cfr7('273.2', '(f)(5)(i)')}>7 CFR 273.2(f)(5)(i)</Cite>). In Medicaid, a person "must not be
+            required to provide additional information or documentation" that the agency can get electronically (
             <Cite href={cfr42('435.952', '(c)')}>42 CFR 435.952(c)</Cite>), and renewals start from information the
             agency already has (<Cite href={cfr42('435.916', '(a)(2)')}>42 CFR 435.916(a)(2)</Cite>).
           </Rule>
@@ -78,8 +78,8 @@ export default function GuardrailsThatProtectAccess() {
         <li>
           <p><strong>Check a match before acting on it.</strong> A data match that flags a problem is a lead. Confirm it before any denial, cut or closure.</p>
           <Rule>
-            Before acting on data match information that is unverified on receipt, agencies “shall independently verify
-            the information” (<Cite href={cfr7('273.2', '(f)(9)(iv)')}>7 CFR 273.2(f)(9)(iv)</Cite>).
+            Before acting on data match information that is unverified on receipt, agencies "shall independently verify
+            the information" (<Cite href={cfr7('273.2', '(f)(9)(iv)')}>7 CFR 273.2(f)(9)(iv)</Cite>).
           </Rule>
         </li>
         <li>
@@ -88,8 +88,8 @@ export default function GuardrailsThatProtectAccess() {
         <li>
           <p><strong>No targeted extra proof.</strong> A risk score cannot decide which households send more documents.</p>
           <Rule>
-            Extra verification “may be required Statewide or throughout a project area, but shall not be imposed on a
-            selective, case-by-case basis on particular households” (<Cite href={cfr7('273.2', '(f)(3)')}>7 CFR 273.2(f)(3)</Cite>).
+            Extra verification "may be required Statewide or throughout a project area, but shall not be imposed on a
+            selective, case-by-case basis on particular households" (<Cite href={cfr7('273.2', '(f)(3)')}>7 CFR 273.2(f)(3)</Cite>).
           </Rule>
         </li>
         <li>
@@ -112,7 +112,7 @@ export default function GuardrailsThatProtectAccess() {
             one group fares worse. A common screen is the four-fifths rule.
           </p>
           <Rule>
-            A rate for one group under “four-fifths (4/5) (or eighty percent)” of the highest group’s rate is generally
+            A rate for one group under "four-fifths (4/5) (or eighty percent)" of the highest group's rate is generally
             treated as evidence of adverse impact (<Cite href={cfr29('1607.4')}>29 CFR 1607.4(D)</Cite>).
           </Rule>
         </li>
@@ -121,8 +121,8 @@ export default function GuardrailsThatProtectAccess() {
       <h2>Treat it as high impact</h2>
       <p>
         A tool that shapes who gets help deserves the strongest controls, even with a person reviewing its output. The
-        federal standard for its own agencies says a high-impact determination “is possible whether there is or is not
-        human oversight,” and presumes AI that serves as a principal basis for continued eligibility or fraud detection
+        federal standard for its own agencies says a high-impact determination "is possible whether there is or is not
+        human oversight," and presumes AI that serves as a principal basis for continued eligibility or fraud detection
         decisions is high impact (<Cite href={SOURCES.ombM2521}>OMB M-25-21</Cite>). M-25-21 binds federal agencies
         only. Its minimum practices still make a good checklist for a jurisdiction:
       </p>

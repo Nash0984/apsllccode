@@ -16,7 +16,7 @@ export default function QuestionsToAskAnAiVendor() {
       ]}
     >
       <p>
-        The contract terms at the end follow the federal government’s own rules for buying AI (
+        The contract terms at the end follow the federal government's own rules for buying AI (
         <Cite href={SOURCES.ombM2522}>OMB M-25-22</Cite>). They bind federal agencies and make a sound model for any
         jurisdiction.
       </p>
@@ -32,7 +32,7 @@ export default function QuestionsToAskAnAiVendor() {
           ['Can we show every step the tool took on one case at a hearing?', 'Appeals', 'Yes, from a log we own, with the rule and data behind each step'],
           ['Does every policy answer cite the rule it came from?', 'Appeals', 'Yes; with no source, the tool gives no answer'],
           ['Do you check our data before asking people for documents?', 'Data', <>Yes, and the tool never adds a request the rules do not require (<Cite href={cfr42('435.952', '(c)')}>42 CFR 435.952(c)</Cite>)</>],
-          ['Will our data or the tool’s outputs train any model?', 'Data', 'No, in the contract, permanently'],
+          ['Will our data or the tool\'s outputs train any model?', 'Data', 'No, in the contract, permanently'],
           ['Where is our data stored, who can see it, and how is it deleted at the end?', 'Data', 'Named locations, named roles, and a deletion date with proof'],
           ['How did you test the tool, and on whose cases?', 'Testing', 'Tests on our own caseload before launch, with results we can share'],
           ['Will you give us what we need for an impact assessment?', 'Testing', 'Yes, including known limits and failure cases'],
@@ -56,8 +56,8 @@ export default function QuestionsToAskAnAiVendor() {
       />
       <p>
         The first five terms come from <Cite href={SOURCES.ombM2522}>OMB M-25-22</Cite>. It requires contracts that
-        “permanently prohibit the use of non-public inputted agency data and outputted results to further train publicly
-        or commercially available AI algorithms,” unless the agency explicitly consents. The sixth is ours: it ties the
+        "permanently prohibit the use of non-public inputted agency data and outputted results to further train publicly
+        or commercially available AI algorithms," unless the agency explicitly consents. The sixth is ours: it ties the
         contract to the <Link className="usa-link" to={guidePath('access-metrics-for-ai-tools')}>access measures</Link> an
         agency tracks.
       </p>

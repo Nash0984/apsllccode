@@ -11,7 +11,7 @@
 
 # The form checker's one-file offline copy carries its styles inside the file, so a visitor who saves it
 # can open it with no internet. It runs no script; only its own style block is allowed.
-/downloads/snap-medical-exemption-form-checker.html
+/downloads/medical-exemption-form-checker.html
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 

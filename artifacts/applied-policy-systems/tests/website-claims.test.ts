@@ -33,7 +33,7 @@ test('facts shared with the portfolio hold the values both sites agreed on', () 
   // AGENTS.md: the portfolio keeps its own copy of these facts. Change both copies together.
   // APS keeps only the facts its own pages use; the full career and its titles live on grahamoneill.com.
   const shared = {
-    'identity.founder-name': 'Graham O’Neill',
+    'identity.founder-name': 'Graham O\'Neill',
     'career.experience-years': '15 years',
     'career.aps-founded': 'March 2026',
   } as const;
