@@ -127,3 +127,14 @@ test("APS tool pages speak about the tools and the company, not the founder", ()
     assert.doesNotMatch(source, /\b(?:I built|I checked|I read|I trained|Why I)\b|\bmy (?:SNAP|tool|platform)/, `${page} uses the first person singular`);
   }
 });
+
+test("Tools gives every tool a plain purpose line, and the form checker centers on the least paperwork", () => {
+  // Dec 5, 2026: each tool on Tools says what problem it solves and how it lowers the burden, as on grahamoneill.com.
+  const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
+  const rows = tools.match(/^ {4}id: 'tool-/gm) ?? [];
+  const purposes = tools.match(/^ {4}purpose: '[^']+',$/gm) ?? [];
+  assert.equal(purposes.length, rows.length, "one purpose line for each tool");
+  assert.match(tools, /<p className="tools-purpose">\{tool\.purpose\}<\/p>/);
+  assert.match(tools, /This shows the least paperwork the federal rules require, with a model form and a short letter/);
+  assert.match(APS_METADATA.pages["/tools/snap-medical-exemption-form-checker"].description, /needs a SNAP or Medicaid medical exemption form/);
+});
