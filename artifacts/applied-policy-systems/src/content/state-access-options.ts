@@ -2,8 +2,6 @@
  * The choices each jurisdiction makes in SNAP, Medicaid and CHIP, TANF and WIC, each value cited with the exact
  * words of its source. Every program has its own roster because the programs do not cover the same jurisdictions.
  */
-import DATA from './state-access-options.json' with { type: 'json' };
-
 export type Status = 'verified' | 'not_verified';
 
 export interface Source {
@@ -52,8 +50,16 @@ export interface NotRun {
   source: Source;
 }
 
+/** The programs the guide covers, in page order. The labels load with the page; each program's data loads when chosen. */
+export const PROGRAMS = [
+  { id: 'snap', label: 'SNAP: broad-based categorical eligibility' },
+  { id: 'mcd', label: 'Medicaid and CHIP' },
+] as const;
+
+export type ProgramId = (typeof PROGRAMS)[number]['id'];
+
 export interface Program {
-  id: 'snap' | 'mcd' | 'tanf' | 'wic';
+  id: ProgramId;
   label: string;
   roster: RosterEntry[];
   rosterSource: Source;
@@ -66,7 +72,26 @@ export interface Dataset {
   programs: Program[];
 }
 
-export const STATE_ACCESS_OPTIONS = DATA as Dataset;
+/** The day the data was last read from the official pages. */
+export const DATASET_AS_OF = '2026-12-05';
+
+type Loaded = { default: unknown };
+
+/** One file per program, so a visitor downloads only the program they open. */
+const LOADERS: Record<ProgramId, () => Promise<Loaded>> = {
+  snap: () => import('./state-access-options-data/snap.json', { with: { type: 'json' } }),
+  mcd: () => import('./state-access-options-data/mcd.json', { with: { type: 'json' } }),
+};
+
+export async function loadProgram(id: ProgramId): Promise<Program> {
+  const loaded = await LOADERS[id]();
+  return loaded.default as Program;
+}
+
+/** Every program together, for the tests and checks that look at the whole dataset. */
+export async function loadDataset(): Promise<Dataset> {
+  return { asOf: DATASET_AS_OF, programs: await Promise.all(PROGRAMS.map(({ id }) => loadProgram(id))) };
+}
 
 const TRIBAL_PREFIX = 'tribal-';
 const ISO_DATE_LENGTH = 'YYYY-MM-DD'.length;

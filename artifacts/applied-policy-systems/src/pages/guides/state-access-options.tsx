@@ -1,9 +1,12 @@
+import { useEffect, useState } from 'react';
 import { Cite, GuidePage, GuideTable } from './guide-parts';
 import { GUIDES_CHECKED_ON } from '../../content/guides';
 import {
-  STATE_ACCESS_OPTIONS,
+  PROGRAMS,
   cellLines,
+  loadProgram,
   type Program,
+  type ProgramId,
   type RosterEntry,
   type Source,
 } from '../../content/state-access-options';
@@ -91,19 +94,39 @@ function ProgramTable({ program }: { program: Program }) {
   );
 }
 
+/** The program named in the address (#mcd), or the first program. */
+const programFromAddress = (): ProgramId =>
+  PROGRAMS.find(({ id }) => `#${id}` === window.location.hash)?.id ?? PROGRAMS[0].id;
+
 export default function StateAccessOptions() {
-  const { programs } = STATE_ACCESS_OPTIONS;
+  const [selected, setSelected] = useState<ProgramId>(programFromAddress);
+  const [program, setProgram] = useState<Program | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let current = true;
+    setProgram(null);
+    setFailed(false);
+    loadProgram(selected)
+      .then((loaded) => { if (current) setProgram(loaded); })
+      .catch(() => { if (current) setFailed(true); });
+    return () => { current = false; };
+  }, [selected]);
+
+  const choose = (id: ProgramId) => {
+    window.history.replaceState(null, '', `#${id}`);
+    setSelected(id);
+  };
+
   return (
     <GuidePage
       slug="state-access-options"
       lede="Each jurisdiction makes its own choices inside the federal programs. This guide lists each choice next to the exact words of the official page it comes from."
-      sources={programs.flatMap((program) =>
-        pagesBehind(program).map((url) => <Cite key={`${program.id}-${url}`} href={url}>{pageName(url)}</Cite>),
-      )}
+      sources={program ? pagesBehind(program).map((url) => <Cite key={url} href={url}>{pageName(url)}</Cite>) : []}
     >
       <p>
-        Federal rules set the floor for SNAP, Medicaid and CHIP, TANF and WIC. Each jurisdiction picks among the options
-        those rules allow, so two neighbors can treat the same household differently. The programs do not cover the same
+        Federal rules set the floor for SNAP and Medicaid and CHIP. Each jurisdiction picks among the options those
+        rules allow, so two neighbors can treat the same household differently. The programs do not cover the same
         jurisdictions, so each table has its own list.
       </p>
       <h2>How to read the tables</h2>
@@ -114,13 +137,26 @@ export default function StateAccessOptions() {
         <li>A jurisdiction missing from a table does not run that program, or runs it under another name.</li>
       </ul>
       <nav aria-label="Programs on this page">
-        <ul>
-          {programs.map((program) => (
-            <li key={program.id}><a className="usa-link" href={`#${program.id}-heading`}>{program.label}</a></li>
+        <ul className="usa-button-group">
+          {PROGRAMS.map(({ id, label }) => (
+            <li key={id} className="usa-button-group__item">
+              <button
+                type="button"
+                className={id === selected ? 'usa-button' : 'usa-button usa-button--outline'}
+                aria-pressed={id === selected}
+                onClick={() => choose(id)}
+              >
+                {label}
+              </button>
+            </li>
           ))}
         </ul>
       </nav>
-      {programs.map((program) => <ProgramTable key={program.id} program={program} />)}
+      <div aria-live="polite">
+        {failed && <p>This program’s table did not load. Reload the page to try again.</p>}
+        {!failed && !program && <p>Loading the table.</p>}
+        {program && <ProgramTable program={program} />}
+      </div>
     </GuidePage>
   );
 }

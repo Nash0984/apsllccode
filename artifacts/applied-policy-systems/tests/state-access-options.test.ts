@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  STATE_ACCESS_OPTIONS,
+  PROGRAMS,
+  loadDataset,
+  loadProgram,
   cellLines,
   isOfficialHost,
   valueCell,
@@ -10,6 +12,8 @@ import {
   type OptionValue,
   type Source,
 } from '../src/content/state-access-options.ts';
+
+const DATASET = await loadDataset();
 
 const source = (overrides: Partial<Source> = {}): Source => ({
   label: 'USDA FNS, BBCE policy table',
@@ -92,11 +96,11 @@ test('rejects two values for one jurisdiction and scope in the same option', () 
 });
 
 test('the committed dataset is valid', () => {
-  assert.deepEqual(validateDataset(STATE_ACCESS_OPTIONS, isOfficialHost), []);
+  assert.deepEqual(validateDataset(DATASET, isOfficialHost), []);
 });
 
 const program = (id: string) => {
-  const found = STATE_ACCESS_OPTIONS.programs.find((item) => item.id === id);
+  const found = DATASET.programs.find((item) => item.id === id);
   assert.ok(found, `the ${id} program exists`);
   return found;
 };
@@ -218,4 +222,10 @@ test('CHIPRA values keep the marker notes: Virginia uses a demonstration, and ex
   const medicaid = program('mcd').options.find((option) => option.id === 'mcd-chipra-medicaid');
   const virginia = medicaid?.values.find((item) => item.jurisdiction === 'va');
   assert.ok(virginia?.sources.some((source) => source.quote.includes('1115 demonstration')));
+});
+
+test('each program loads from its own file and matches the program list', async () => {
+  const loaded = await Promise.all(PROGRAMS.map(({ id }) => loadProgram(id)));
+  assert.deepEqual(loaded.map((item) => item.id), PROGRAMS.map(({ id }) => id));
+  assert.deepEqual(loaded.map((item) => item.label), PROGRAMS.map(({ label }) => label));
 });

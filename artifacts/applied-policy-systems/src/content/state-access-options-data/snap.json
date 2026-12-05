@@ -1,0 +1,3897 @@
+{
+  "id": "snap",
+  "label": "SNAP: broad-based categorical eligibility",
+  "roster": [
+    {
+      "id": "al",
+      "name": "Alabama",
+      "kind": "state"
+    },
+    {
+      "id": "ak",
+      "name": "Alaska",
+      "kind": "state"
+    },
+    {
+      "id": "az",
+      "name": "Arizona",
+      "kind": "state"
+    },
+    {
+      "id": "ar",
+      "name": "Arkansas",
+      "kind": "state"
+    },
+    {
+      "id": "ca",
+      "name": "California",
+      "kind": "state"
+    },
+    {
+      "id": "co",
+      "name": "Colorado",
+      "kind": "state"
+    },
+    {
+      "id": "ct",
+      "name": "Connecticut",
+      "kind": "state"
+    },
+    {
+      "id": "de",
+      "name": "Delaware",
+      "kind": "state"
+    },
+    {
+      "id": "dc",
+      "name": "District of Columbia",
+      "kind": "district"
+    },
+    {
+      "id": "fl",
+      "name": "Florida",
+      "kind": "state"
+    },
+    {
+      "id": "ga",
+      "name": "Georgia",
+      "kind": "state"
+    },
+    {
+      "id": "gu",
+      "name": "Guam",
+      "kind": "territory"
+    },
+    {
+      "id": "hi",
+      "name": "Hawaii",
+      "kind": "state"
+    },
+    {
+      "id": "id",
+      "name": "Idaho",
+      "kind": "state"
+    },
+    {
+      "id": "il",
+      "name": "Illinois",
+      "kind": "state"
+    },
+    {
+      "id": "in",
+      "name": "Indiana",
+      "kind": "state"
+    },
+    {
+      "id": "ia",
+      "name": "Iowa",
+      "kind": "state"
+    },
+    {
+      "id": "ks",
+      "name": "Kansas",
+      "kind": "state"
+    },
+    {
+      "id": "ky",
+      "name": "Kentucky",
+      "kind": "state"
+    },
+    {
+      "id": "la",
+      "name": "Louisiana",
+      "kind": "state"
+    },
+    {
+      "id": "me",
+      "name": "Maine",
+      "kind": "state"
+    },
+    {
+      "id": "md",
+      "name": "Maryland",
+      "kind": "state"
+    },
+    {
+      "id": "ma",
+      "name": "Massachusetts",
+      "kind": "state"
+    },
+    {
+      "id": "mi",
+      "name": "Michigan",
+      "kind": "state"
+    },
+    {
+      "id": "mn",
+      "name": "Minnesota",
+      "kind": "state"
+    },
+    {
+      "id": "ms",
+      "name": "Mississippi",
+      "kind": "state"
+    },
+    {
+      "id": "mo",
+      "name": "Missouri",
+      "kind": "state"
+    },
+    {
+      "id": "mt",
+      "name": "Montana",
+      "kind": "state"
+    },
+    {
+      "id": "ne",
+      "name": "Nebraska",
+      "kind": "state"
+    },
+    {
+      "id": "nv",
+      "name": "Nevada",
+      "kind": "state"
+    },
+    {
+      "id": "nh",
+      "name": "New Hampshire",
+      "kind": "state"
+    },
+    {
+      "id": "nj",
+      "name": "New Jersey",
+      "kind": "state"
+    },
+    {
+      "id": "nm",
+      "name": "New Mexico",
+      "kind": "state"
+    },
+    {
+      "id": "ny",
+      "name": "New York",
+      "kind": "state"
+    },
+    {
+      "id": "nc",
+      "name": "North Carolina",
+      "kind": "state"
+    },
+    {
+      "id": "nd",
+      "name": "North Dakota",
+      "kind": "state"
+    },
+    {
+      "id": "oh",
+      "name": "Ohio",
+      "kind": "state"
+    },
+    {
+      "id": "ok",
+      "name": "Oklahoma",
+      "kind": "state"
+    },
+    {
+      "id": "or",
+      "name": "Oregon",
+      "kind": "state"
+    },
+    {
+      "id": "pa",
+      "name": "Pennsylvania",
+      "kind": "state"
+    },
+    {
+      "id": "ri",
+      "name": "Rhode Island",
+      "kind": "state"
+    },
+    {
+      "id": "sc",
+      "name": "South Carolina",
+      "kind": "state"
+    },
+    {
+      "id": "sd",
+      "name": "South Dakota",
+      "kind": "state"
+    },
+    {
+      "id": "tn",
+      "name": "Tennessee",
+      "kind": "state"
+    },
+    {
+      "id": "tx",
+      "name": "Texas",
+      "kind": "state"
+    },
+    {
+      "id": "ut",
+      "name": "Utah",
+      "kind": "state"
+    },
+    {
+      "id": "vt",
+      "name": "Vermont",
+      "kind": "state"
+    },
+    {
+      "id": "vi",
+      "name": "Virgin Islands",
+      "kind": "territory"
+    },
+    {
+      "id": "va",
+      "name": "Virginia",
+      "kind": "state"
+    },
+    {
+      "id": "wa",
+      "name": "Washington",
+      "kind": "state"
+    },
+    {
+      "id": "wv",
+      "name": "West Virginia",
+      "kind": "state"
+    },
+    {
+      "id": "wi",
+      "name": "Wisconsin",
+      "kind": "state"
+    },
+    {
+      "id": "wy",
+      "name": "Wyoming",
+      "kind": "state"
+    }
+  ],
+  "rosterSource": {
+    "label": "USDA FNS, SNAP State Directory of Resources",
+    "url": "https://www.fns.usda.gov/snap/state-directory",
+    "quote": "SNAP State Directory of Resources",
+    "read": "2026-12-05"
+  },
+  "notRun": [
+    {
+      "name": "Puerto Rico, American Samoa and the Northern Mariana Islands",
+      "reason": "These territories run a Nutrition Assistance Program block grant in place of SNAP.",
+      "source": {
+        "label": "USDA FNS, Nutrition Assistance Program (NAP) Block Grants",
+        "url": "https://www.fns.usda.gov/nap",
+        "quote": "In lieu of the Supplemental Nutrition Assistance Program (SNAP), the Nutrition Assistance Program (NAP) block grants provide food assistance to low-income households in the U.S. territories of the",
+        "read": "2026-12-05"
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "bbce-status",
+      "label": "Uses BBCE",
+      "definition": "Whether the jurisdiction appears in the FNS chart of jurisdictions that implement broad-based categorical eligibility.",
+      "values": [
+        {
+          "jurisdiction": "ak",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Alaska row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "al",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Alabama row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Arkansas row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "az",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Arizona row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ca",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, California row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Colorado row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ct",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Connecticut row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "dc",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, District of Columbia row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "de",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Delaware row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "fl",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Florida row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Georgia row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "gu",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Guam row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "hi",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Hawaii row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ia",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Iowa row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "id",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Idaho does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "il",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Illinois row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "in",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Indiana does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ks",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Kansas does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ky",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Kentucky row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "la",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Louisiana row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Massachusetts row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "md",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Maryland row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "me",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Maine row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mi",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Michigan row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mn",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Minnesota row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mo",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Missouri does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ms",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Mississippi does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mt",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Montana row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, North Carolina row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nd",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, North Dakota row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ne",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Nebraska row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nh",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Hampshire row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nj",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Jersey row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nm",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Mexico row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nv",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Nevada row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New York row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "oh",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Ohio row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ok",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Oklahoma row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "or",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Oregon row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Pennsylvania row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ri",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Rhode Island row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sc",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, South Carolina row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sd",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: South Dakota does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tn",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Tennessee does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tx",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Texas row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ut",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Utah does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "va",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Virginia row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vi",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Virgin Islands row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vt",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Vermont row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wa",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Washington row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wi",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Wisconsin row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wv",
+          "value": "Implemented",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, West Virginia row",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wy",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Wyoming does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bbce-households",
+      "label": "Households covered",
+      "definition": "Which households become categorically eligible through the TANF or maintenance of effort funded benefit.",
+      "values": [
+        {
+          "jurisdiction": "ak",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Alaska row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (Support for you and your family notice)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "al",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Alabama row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "All elderly or disabled households are eligible",
+          "status": "verified",
+          "scope": "elderly or disabled households",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Arkansas row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All elderly or disabled households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "All non-elderly or disabled households are eligible",
+          "status": "verified",
+          "scope": "non-elderly or disabled households",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Arkansas row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All non-elderly or disabled households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "az",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Arizona row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (referral on application)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ca",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, California row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (pamphlet)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Colorado row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (notice on application)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ct",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Connecticut row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (Help for People in Need brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "dc",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, District of Columbia row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "de",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Delaware row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (application refers to pregnancy prevention hotline)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "fl",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Florida row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (notice)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Georgia row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (TANF Community Outreach Services brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "gu",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Guam row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "hi",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Hawaii row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ia",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Iowa row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (notice of eligibility and brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "id",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Idaho does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "il",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Illinois row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (guide to services brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "in",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Indiana does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ks",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Kansas does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ky",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Kentucky row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (resource guide)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "la",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Louisiana row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (notice)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Massachusetts row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "md",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Maryland row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (referral to services on application)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "me",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Maine row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (resource guide)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mi",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Michigan row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (language on application and notice)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mn",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Minnesota row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (domestic violence brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mo",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Missouri does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ms",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Mississippi does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mt",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Montana row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, North Carolina row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (statement on application/recertification forms)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nd",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, North Dakota row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (Statement on application/ recertification forms and pamphlet)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ne",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Nebraska row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (pamphlet, statement on notices and applications)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nh",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Hampshire row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nj",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Jersey row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nm",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Mexico row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nv",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Nevada row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (pregnancy prevention information on application)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "Households with dependent care expenses are eligible",
+          "status": "verified",
+          "scope": "households with dependent care expenses",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New York row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "Households with dependent care expenses are eligible (“Helping Hands” brochure mailed yearly)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "Households with earned income are eligible",
+          "status": "verified",
+          "scope": "households with earned income",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New York row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "Households with earned income are eligible (“Helping Hands” brochure mailed yearly)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "oh",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Ohio row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (Ohio Benefit Bank info on approval notice)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ok",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Oklahoma row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (2-1-1 number for information and referral to community services)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "or",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Oregon row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (pamphlet)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Pennsylvania row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (pamphlet)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ri",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Rhode Island row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (publication)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sc",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, South Carolina row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (pamphlet)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sd",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: South Dakota does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tn",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Tennessee does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tx",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Texas row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (info on various services provided on application)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ut",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Utah does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "va",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Virginia row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vi",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Virgin Islands row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vt",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Vermont row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (notice with language on website for services)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wa",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Washington row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (Info and Referral Services provided on approval letter)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wi",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Wisconsin row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (Job Net Services language on approval and change notices)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wv",
+          "value": "All households are eligible",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, West Virginia row, program description column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All households are eligible (Information and Referral Services program brochure)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wy",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Wyoming does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bbce-asset-limit",
+      "label": "Asset limit of the conferring program",
+      "definition": "The asset limit of the TANF or maintenance of effort program that confers eligibility.",
+      "values": [
+        {
+          "jurisdiction": "ak",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Alaska row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "al",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Alabama row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "$5,500",
+          "status": "verified",
+          "scope": "elderly or disabled households",
+          "exceptions": [
+            {
+              "scope": "after the first 12 months",
+              "value": "$4,500 for elderly or disabled households; $3,000 for non-elderly and disabled households",
+              "sources": [
+                {
+                  "label": "USDA FNS, BBCE chart, footnote 2",
+                  "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+                  "quote": "Arkansas’ $5,500 resource limit is permitted for a 12-month consecutive period and can only be granted every five years. After the 12-month consecutive period, a $4,500 resource limit applies to elderly or disabled households and a $3,000 resource limit applies to non-elderly and disabled households.",
+                  "read": "2026-12-05"
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Arkansas row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "$5,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "$5,500",
+          "status": "verified",
+          "scope": "non-elderly or disabled households",
+          "exceptions": [
+            {
+              "scope": "after the first 12 months",
+              "value": "$4,500 for elderly or disabled households; $3,000 for non-elderly and disabled households",
+              "sources": [
+                {
+                  "label": "USDA FNS, BBCE chart, footnote 2",
+                  "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+                  "quote": "Arkansas’ $5,500 resource limit is permitted for a 12-month consecutive period and can only be granted every five years. After the 12-month consecutive period, a $4,500 resource limit applies to elderly or disabled households and a $3,000 resource limit applies to non-elderly and disabled households.",
+                  "read": "2026-12-05"
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Arkansas row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "$5,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "az",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Arizona row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ca",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, California row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Colorado row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ct",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Connecticut row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "dc",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, District of Columbia row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "de",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Delaware row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "fl",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Florida row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Georgia row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "gu",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Guam row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "hi",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Hawaii row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ia",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Iowa row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "id",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Idaho does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "il",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Illinois row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "in",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Indiana does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ks",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Kansas does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ky",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Kentucky row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "la",
+          "value": "SNAP asset limit: $3,000 without an elderly or disabled member; $4,750 with one",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Louisiana row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "SNAP asset limit",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 3",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The asset limit is $3,000 for households without an elderly or disabled member. The asset limit is $4,750 if at least one member of the household is age 60 or older or is disabled.",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Massachusetts row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "md",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Maryland row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "me",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Maine row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mi",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Michigan row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mn",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Minnesota row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mo",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Missouri does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ms",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Mississippi does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mt",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Montana row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, North Carolina row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nd",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, North Dakota row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ne",
+          "value": "$25,000 for liquid assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Nebraska row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "$25,000 for liquid assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nh",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Hampshire row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nj",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Jersey row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nm",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Mexico row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nv",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Nevada row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "households with dependent care expenses",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New York row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "households with earned income",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New York row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "oh",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Ohio row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ok",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Oklahoma row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "or",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Oregon row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Pennsylvania row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ri",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Rhode Island row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sc",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, South Carolina row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sd",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: South Dakota does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tn",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Tennessee does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tx",
+          "value": "Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value)",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Texas row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value)",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ut",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Utah does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "va",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Virginia row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vi",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Virgin Islands row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vt",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Vermont row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wa",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Washington row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wi",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Wisconsin row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wv",
+          "value": "No limit on assets",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, West Virginia row, asset limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "No limit on assets",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wy",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Wyoming does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bbce-gross-income-limit",
+      "label": "Gross income limit of the conferring program",
+      "definition": "The gross income limit of that program, as a percentage of the Federal Poverty Guidelines.",
+      "values": [
+        {
+          "jurisdiction": "ak",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Alaska row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "al",
+          "value": "130% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Alabama row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "130%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "165% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "elderly or disabled households",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Arkansas row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "165%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "130% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "non-elderly or disabled households",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Arkansas row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "130%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "az",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Arizona row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ca",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, California row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Colorado row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ct",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Connecticut row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "dc",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, District of Columbia row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "de",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Delaware row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "fl",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Florida row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "130% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Georgia row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "130%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "gu",
+          "value": "165% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Guam row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "165%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "hi",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Hawaii row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ia",
+          "value": "160% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Iowa row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "160%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "id",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Idaho does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "il",
+          "value": "165% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Illinois row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "165%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "in",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Indiana does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ks",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Kansas does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ky",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Kentucky row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "la",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Louisiana row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Massachusetts row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "md",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Maryland row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "me",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Maine row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mi",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Michigan row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mn",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Minnesota row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mo",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Missouri does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ms",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Mississippi does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mt",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Montana row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, North Carolina row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nd",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, North Dakota row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ne",
+          "value": "165% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Nebraska row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "165%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nh",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Hampshire row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nj",
+          "value": "185% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Jersey row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "185%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nm",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New Mexico row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nv",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Nevada row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "households with dependent care expenses",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New York row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "150% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "households with earned income",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, New York row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "150%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "oh",
+          "value": "130% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Ohio row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "130%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ok",
+          "value": "130% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Oklahoma row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "130%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "or",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Oregon row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Pennsylvania row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ri",
+          "value": "185% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Rhode Island row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "185%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sc",
+          "value": "130% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, South Carolina row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "130%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sd",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: South Dakota does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tn",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Tennessee does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tx",
+          "value": "165% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Texas row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "165%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ut",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Utah does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "va",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Virginia row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vi",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Virgin Islands row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vt",
+          "value": "185% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Vermont row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "185%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wa",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Washington row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wi",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, Wisconsin row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wv",
+          "value": "200% of the Federal Poverty Guidelines",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart, West Virginia row, gross income limit column",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "200%",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "USDA FNS, BBCE chart, footnote 1",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "All income limits are percentages of the Federal Poverty Guidelines (FPG).",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wy",
+          "value": "Not listed in the FNS chart",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "USDA FNS, BBCE chart: Wyoming does not appear",
+              "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+              "quote": "The chart below shows which states implement BBCE",
+              "read": "2026-12-05"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
