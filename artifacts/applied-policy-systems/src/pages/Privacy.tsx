@@ -6,7 +6,7 @@ export default function Privacy() {
     <GridContainer className="padding-y-6">
       <div className="usa-prose">
         <h1>Privacy</h1>
-        <p className="text-base-dark">Last updated November 2026</p>
+        <p className="text-base-dark">Last updated December 2026</p>
 
         <h2>What this site collects</h2>
         <p>
