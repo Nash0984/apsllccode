@@ -92,7 +92,7 @@ export default function Home() {
                 What needs to work differently?
               </h2>
             </div>
-            <div className="tablet-lg:grid-col-4 tablet-lg:text-right margin-top-2 tablet-lg:margin-top-0">
+            <div className="tablet-lg:grid-col-4 margin-top-2 tablet-lg:margin-top-0">
               <Link className="usa-button usa-button--big" to="/contact">
                 Talk about your project
               </Link>

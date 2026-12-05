@@ -33,21 +33,49 @@
   $theme-global-link-styles: true,
   $theme-global-paragraph-styles: true,
   $theme-global-content-styles: true,
-  // Home and Services lay out with tablet-lg:grid-col-*; USWDS leaves that breakpoint off by default.
+  // No responsive utility variants (mobile-lg:, tablet:, desktop: and so on): each one repeats every utility at
+  // another breakpoint, about 55 KiB of CSS apiece. The few columns that change at a breakpoint are written by hand
+  // in styles/responsive-layout.css.
   $theme-utility-breakpoints: (
     "card": false,
     "card-lg": false,
     "mobile": false,
-    "mobile-lg": true,
-    "tablet": true,
-    "tablet-lg": true,
-    "desktop": true,
+    "mobile-lg": false,
+    "tablet": false,
+    "tablet-lg": false,
+    "desktop": false,
     "desktop-lg": false,
     "widescreen": false
   )
 );
 
-@forward "uswds";
+// Only the USWDS pieces this site uses. The full package adds about 150 KiB of CSS for components that no
+// page renders (accordion, date picker, combo box, modal, range, search and more), and every page waits for it.
+@forward "uswds-global";
+@forward "uswds-helpers";
+@forward "uswds-typography";
+@forward "usa-accordion/src/styles";
+@forward "usa-alert/src/styles";
+@forward "usa-button/src/styles";
+@forward "usa-footer/src/styles";
+@forward "usa-form/src/styles";
+@forward "usa-header/src/styles";
+@forward "usa-icon-list/src/styles";
+@forward "usa-icon/src/styles";
+@forward "usa-layout-grid/src/styles";
+@forward "usa-nav/src/styles";
+@forward "usa-process-list/src/styles";
+@forward "usa-skipnav/src/styles";
+@forward "usa-table/src/styles";
+@forward "usa-character-count";
+@forward "usa-error-message";
+@forward "usa-form-group";
+@forward "usa-hint";
+@forward "usa-input";
+@forward "usa-label";
+@forward "usa-select";
+@forward "usa-textarea";
+@forward "uswds-utilities/src/styles";
 
 // Aim for 44px-high controls (WCAG 2.2 SC 2.5.5, enhanced/AAA).
 // The AA target-size criterion is SC 2.5.8; height alone does not establish conformance.

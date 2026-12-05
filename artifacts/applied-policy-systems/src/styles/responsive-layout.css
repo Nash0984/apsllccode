@@ -1,0 +1,16 @@
+/* The columns that change at a breakpoint. The USWDS responsive utility variants are switched off in
+   uswds-theme.scss, so these few rules are written by hand with USWDS's breakpoints (mobile-lg 30em, tablet-lg 55em)
+   and its 12-column widths. */
+@media (width >= 30em) {
+  .mobile-lg\:grid-col-auto { flex: 0 auto; width: auto; max-width: 100%; }
+  .mobile-lg\:grid-col-4 { flex: 0 auto; width: 33.3333%; }
+  .mobile-lg\:grid-col-8 { flex: 0 auto; width: 66.6667%; }
+}
+@media (width >= 55em) {
+  .tablet-lg\:grid-col-4 { flex: 0 auto; width: 33.3333%; }
+  .tablet-lg\:grid-col-5 { flex: 0 auto; width: 41.6667%; }
+  .tablet-lg\:grid-col-7 { flex: 0 auto; width: 58.3333%; }
+  .tablet-lg\:grid-col-8 { flex: 0 auto; width: 66.6667%; }
+  .tablet-lg\:grid-col-9 { flex: 0 auto; width: 75%; }
+  .tablet-lg\:margin-top-0 { margin-top: 0; }
+}
