@@ -45,11 +45,19 @@ export interface RosterEntry {
   kind: 'state' | 'district' | 'territory' | 'tribal';
 }
 
+/** A jurisdiction that is not on a program's roster because it runs something else in its place. */
+export interface NotRun {
+  name: string;
+  reason: string;
+  source: Source;
+}
+
 export interface Program {
   id: 'snap' | 'mcd' | 'tanf' | 'wic';
   label: string;
   roster: RosterEntry[];
   rosterSource: Source;
+  notRun?: NotRun[];
   options: Option[];
 }
 
@@ -63,6 +71,27 @@ export const STATE_ACCESS_OPTIONS = DATA as Dataset;
 const TRIBAL_PREFIX = 'tribal-';
 const ISO_DATE_LENGTH = 'YYYY-MM-DD'.length;
 export const STATEWIDE = 'statewide';
+
+export const NOT_RUN_LINE = 'Does not run this program';
+const NOT_VERIFIED_LINE = 'Not verified';
+
+/** One value as shown in a cell: the value, with its scope in brackets unless it covers the whole jurisdiction. */
+export function valueCell(item: OptionValue | undefined): string {
+  if (item === undefined) return NOT_RUN_LINE;
+  if (item.status === 'not_verified' || item.value === null) return NOT_VERIFIED_LINE;
+  return item.scope === STATEWIDE ? item.value : `${item.value} (${item.scope})`;
+}
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** The lines of one table cell: each scoped value, then its exceptions, or the not-run line when there is no value. */
+export function cellLines(values: OptionValue[]): string[] {
+  if (values.length === 0) return [NOT_RUN_LINE];
+  return values.flatMap((item) => [
+    valueCell(item),
+    ...item.exceptions.map((exception) => `${capitalize(exception.scope)}: ${exception.value}`),
+  ]);
+}
 
 /** Federal and state agency sites end in .gov or .us. */
 export function isOfficialHost(hostname: string): boolean {
@@ -133,6 +162,7 @@ export function validateDataset(dataset: Dataset, official: (hostname: string) =
   return dataset.programs.flatMap((program) => [
     ...rosterErrors(program),
     ...sourceErrors(`${program.id} roster source`, program.rosterSource, official),
+    ...(program.notRun ?? []).flatMap((item) => sourceErrors(`${program.id} not run: ${item.name}`, item.source, official)),
     ...program.options.flatMap((option) =>
       option.values.flatMap((item, index) => valueErrors(program, option, item, index, official)),
     ),

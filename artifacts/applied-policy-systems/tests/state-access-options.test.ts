@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   STATE_ACCESS_OPTIONS,
+  cellLines,
   isOfficialHost,
+  valueCell,
   validateDataset,
   type Dataset,
   type OptionValue,
@@ -135,4 +137,33 @@ test('the SNAP roster source is an official page read on a real date', () => {
   const { rosterSource } = program('snap');
   assert.equal(new URL(rosterSource.url).hostname, 'www.fns.usda.gov');
   assert.equal(rosterSource.read, '2026-12-05');
+});
+
+test('valueCell shows Not verified, a missing program, and a scope beside the value', () => {
+  assert.equal(valueCell(value({ status: 'not_verified', value: null })), 'Not verified');
+  assert.equal(valueCell(undefined), 'Does not run this program');
+  assert.equal(valueCell(value({ value: 'Yes', scope: 'Medicaid only' })), 'Yes (Medicaid only)');
+  assert.equal(valueCell(value({ value: 'Yes' })), 'Yes');
+});
+
+test('cellLines gives one line per scoped value, then its exceptions, and a line when the program is not run', () => {
+  assert.deepEqual(cellLines([]), ['Does not run this program']);
+  const withException = value({
+    exceptions: [{ scope: 'after the first 12 months', value: '$4,500', sources: [source()] }],
+  });
+  assert.deepEqual(cellLines([withException]), ['Yes', 'After the first 12 months: $4,500']);
+});
+
+test('Arkansas shows its first-year asset limit, then the lower limit that follows', () => {
+  const asset = program('snap').options.find((option) => option.id === 'bbce-asset-limit');
+  const lines = cellLines(asset?.values.filter((item) => item.jurisdiction === 'ar') ?? []);
+  assert.ok(lines.some((line) => line.startsWith('$5,500')));
+  assert.ok(lines.some((line) => line.startsWith('After the first 12 months: $4,500')));
+});
+
+test('SNAP names the jurisdictions that run a block grant instead, with an official source', () => {
+  const { notRun } = program('snap');
+  assert.ok(notRun && notRun.length > 0, 'the SNAP program lists who is not on the roster');
+  assert.ok(notRun.some((item) => item.name.includes('Puerto Rico')));
+  notRun.forEach((item) => assert.equal(new URL(item.source.url).hostname, 'www.fns.usda.gov'));
 });

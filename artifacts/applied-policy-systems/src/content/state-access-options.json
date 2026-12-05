@@ -6,23 +6,23 @@
       "label": "SNAP: broad-based categorical eligibility",
       "roster": [
         {
-          "id": "ak",
-          "name": "Alaska",
-          "kind": "state"
-        },
-        {
           "id": "al",
           "name": "Alabama",
           "kind": "state"
         },
         {
-          "id": "ar",
-          "name": "Arkansas",
+          "id": "ak",
+          "name": "Alaska",
           "kind": "state"
         },
         {
           "id": "az",
           "name": "Arizona",
+          "kind": "state"
+        },
+        {
+          "id": "ar",
+          "name": "Arkansas",
           "kind": "state"
         },
         {
@@ -41,14 +41,14 @@
           "kind": "state"
         },
         {
-          "id": "dc",
-          "name": "District of Columbia",
-          "kind": "district"
-        },
-        {
           "id": "de",
           "name": "Delaware",
           "kind": "state"
+        },
+        {
+          "id": "dc",
+          "name": "District of Columbia",
+          "kind": "district"
         },
         {
           "id": "fl",
@@ -71,11 +71,6 @@
           "kind": "state"
         },
         {
-          "id": "ia",
-          "name": "Iowa",
-          "kind": "state"
-        },
-        {
           "id": "id",
           "name": "Idaho",
           "kind": "state"
@@ -88,6 +83,11 @@
         {
           "id": "in",
           "name": "Indiana",
+          "kind": "state"
+        },
+        {
+          "id": "ia",
+          "name": "Iowa",
           "kind": "state"
         },
         {
@@ -106,8 +106,8 @@
           "kind": "state"
         },
         {
-          "id": "ma",
-          "name": "Massachusetts",
+          "id": "me",
+          "name": "Maine",
           "kind": "state"
         },
         {
@@ -116,8 +116,8 @@
           "kind": "state"
         },
         {
-          "id": "me",
-          "name": "Maine",
+          "id": "ma",
+          "name": "Massachusetts",
           "kind": "state"
         },
         {
@@ -131,13 +131,13 @@
           "kind": "state"
         },
         {
-          "id": "mo",
-          "name": "Missouri",
+          "id": "ms",
+          "name": "Mississippi",
           "kind": "state"
         },
         {
-          "id": "ms",
-          "name": "Mississippi",
+          "id": "mo",
+          "name": "Missouri",
           "kind": "state"
         },
         {
@@ -146,18 +146,13 @@
           "kind": "state"
         },
         {
-          "id": "nc",
-          "name": "North Carolina",
-          "kind": "state"
-        },
-        {
-          "id": "nd",
-          "name": "North Dakota",
-          "kind": "state"
-        },
-        {
           "id": "ne",
           "name": "Nebraska",
+          "kind": "state"
+        },
+        {
+          "id": "nv",
+          "name": "Nevada",
           "kind": "state"
         },
         {
@@ -176,13 +171,18 @@
           "kind": "state"
         },
         {
-          "id": "nv",
-          "name": "Nevada",
+          "id": "ny",
+          "name": "New York",
           "kind": "state"
         },
         {
-          "id": "ny",
-          "name": "New York",
+          "id": "nc",
+          "name": "North Carolina",
+          "kind": "state"
+        },
+        {
+          "id": "nd",
+          "name": "North Dakota",
           "kind": "state"
         },
         {
@@ -236,8 +236,8 @@
           "kind": "state"
         },
         {
-          "id": "va",
-          "name": "Virginia",
+          "id": "vt",
+          "name": "Vermont",
           "kind": "state"
         },
         {
@@ -246,8 +246,8 @@
           "kind": "territory"
         },
         {
-          "id": "vt",
-          "name": "Vermont",
+          "id": "va",
+          "name": "Virginia",
           "kind": "state"
         },
         {
@@ -256,13 +256,13 @@
           "kind": "state"
         },
         {
-          "id": "wi",
-          "name": "Wisconsin",
+          "id": "wv",
+          "name": "West Virginia",
           "kind": "state"
         },
         {
-          "id": "wv",
-          "name": "West Virginia",
+          "id": "wi",
+          "name": "Wisconsin",
           "kind": "state"
         },
         {
@@ -277,6 +277,18 @@
         "quote": "SNAP State Directory of Resources",
         "read": "2026-12-05"
       },
+      "notRun": [
+        {
+          "name": "Puerto Rico, American Samoa and the Northern Mariana Islands",
+          "reason": "These territories run a Nutrition Assistance Program block grant in place of SNAP.",
+          "source": {
+            "label": "USDA FNS, Nutrition Assistance Program (NAP) Block Grants",
+            "url": "https://www.fns.usda.gov/nap",
+            "quote": "In lieu of the Supplemental Nutrition Assistance Program (SNAP), the Nutrition Assistance Program (NAP) block grants provide food assistance to low-income households in the U.S. territories of the",
+            "read": "2026-12-05"
+          }
+        }
+      ],
       "options": [
         {
           "id": "bbce-status",

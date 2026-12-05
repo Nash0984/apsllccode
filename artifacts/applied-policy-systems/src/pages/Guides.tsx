@@ -13,7 +13,8 @@ export default function Guides() {
           </h1>
           <p className="usa-intro measure-5">
             Short guides for agencies deciding where AI fits in eligibility work, how to buy it and how to tell whether
-            it keeps eligible people enrolled.
+            it keeps eligible people enrolled. One reference guide lists the choices each jurisdiction makes in the
+            programs.
           </p>
           <p className="measure-5 margin-bottom-0">
             Each point links to the federal rule behind it. We checked every rule against its source on{' '}
