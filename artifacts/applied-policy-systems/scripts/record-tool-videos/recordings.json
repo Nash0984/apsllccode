@@ -2,13 +2,13 @@
   "note": "Written by pnpm run videos:record. recordedFrom is the commit the video was recorded from.",
   "videos": {
     "tax-credits-and-benefits-screening": {
-      "recordedFrom": "aafad2d11d5e60ea93307a1f787122f09acef8b6",
+      "recordedFrom": "7e70a501e56b4b8440b753a6fb0f7e5d8a72b31e",
       "recordedOn": "2026-12-05",
       "files": {
         "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs": "360dc7148ef66ae92dad565492406bb64c428b38b2a59df0bd41ed916df29a7e",
         "artifacts/applied-policy-systems/scripts/record-tool-videos/tax-credits-and-benefits-screening.mjs": "af2e4e221bf8c80f2c257c6c71b9a818999a3c2168bef578349f29bb7e0ea6b6",
         "artifacts/applied-policy-systems/src/App.tsx": "a2042871b55e76c41708bb34cdf3469c4fe4d4c7ca7cbbf43dbefe1a1f6de52a",
-        "artifacts/applied-policy-systems/src/components/Layout.tsx": "d63cc23aee384b490acdbfec229cb1b8cea06be9efb25512320d17e55fcb95ef",
+        "artifacts/applied-policy-systems/src/components/Layout.tsx": "7cf8328d9c37f56f2b01667018aa4ec5324da09631a9a83b69faac37255644a6",
         "artifacts/applied-policy-systems/src/components/tool-parts.tsx": "739c1a861b8d84cbbde10f8b30022366686795d93bf302e72db00497477205af",
         "artifacts/applied-policy-systems/src/main.tsx": "037bb0327654e58329527d313ef511ad23db35fa03decd7c4e197d56ce85fa16",
         "artifacts/applied-policy-systems/src/pages/Tools.tsx": "e96ae85e0422e111bff6ced1029cac655bbaa23c9ac256e1fb4966d5ce4d072f",
@@ -53,13 +53,13 @@
       }
     },
     "benefits-by-immigration-status": {
-      "recordedFrom": "aafad2d11d5e60ea93307a1f787122f09acef8b6",
+      "recordedFrom": "7e70a501e56b4b8440b753a6fb0f7e5d8a72b31e",
       "recordedOn": "2026-12-05",
       "files": {
         "artifacts/applied-policy-systems/scripts/record-tool-videos/benefits-by-immigration-status.mjs": "124fe7cb1ec45a53ae85fd214d417169bcceb3f3024b5cb0fba990c1118d2af5",
         "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs": "360dc7148ef66ae92dad565492406bb64c428b38b2a59df0bd41ed916df29a7e",
         "artifacts/applied-policy-systems/src/App.tsx": "a2042871b55e76c41708bb34cdf3469c4fe4d4c7ca7cbbf43dbefe1a1f6de52a",
-        "artifacts/applied-policy-systems/src/components/Layout.tsx": "d63cc23aee384b490acdbfec229cb1b8cea06be9efb25512320d17e55fcb95ef",
+        "artifacts/applied-policy-systems/src/components/Layout.tsx": "7cf8328d9c37f56f2b01667018aa4ec5324da09631a9a83b69faac37255644a6",
         "artifacts/applied-policy-systems/src/components/tool-parts.tsx": "739c1a861b8d84cbbde10f8b30022366686795d93bf302e72db00497477205af",
         "artifacts/applied-policy-systems/src/main.tsx": "037bb0327654e58329527d313ef511ad23db35fa03decd7c4e197d56ce85fa16",
         "artifacts/applied-policy-systems/src/pages/Tools.tsx": "e96ae85e0422e111bff6ced1029cac655bbaa23c9ac256e1fb4966d5ce4d072f",
@@ -78,13 +78,13 @@
       }
     },
     "snap-medical-exemption-form-checker": {
-      "recordedFrom": "aafad2d11d5e60ea93307a1f787122f09acef8b6",
+      "recordedFrom": "7e70a501e56b4b8440b753a6fb0f7e5d8a72b31e",
       "recordedOn": "2026-12-05",
       "files": {
         "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs": "360dc7148ef66ae92dad565492406bb64c428b38b2a59df0bd41ed916df29a7e",
         "artifacts/applied-policy-systems/scripts/record-tool-videos/snap-medical-exemption-form-checker.mjs": "103c1e2444452df6e1b484a296b81996fecfb89d08d6f4200ad9da9d80959ec6",
         "artifacts/applied-policy-systems/src/App.tsx": "a2042871b55e76c41708bb34cdf3469c4fe4d4c7ca7cbbf43dbefe1a1f6de52a",
-        "artifacts/applied-policy-systems/src/components/Layout.tsx": "d63cc23aee384b490acdbfec229cb1b8cea06be9efb25512320d17e55fcb95ef",
+        "artifacts/applied-policy-systems/src/components/Layout.tsx": "7cf8328d9c37f56f2b01667018aa4ec5324da09631a9a83b69faac37255644a6",
         "artifacts/applied-policy-systems/src/components/tool-parts.tsx": "739c1a861b8d84cbbde10f8b30022366686795d93bf302e72db00497477205af",
         "artifacts/applied-policy-systems/src/main.tsx": "037bb0327654e58329527d313ef511ad23db35fa03decd7c4e197d56ce85fa16",
         "artifacts/applied-policy-systems/src/pages/Tools.tsx": "e96ae85e0422e111bff6ced1029cac655bbaa23c9ac256e1fb4966d5ce4d072f",
@@ -101,13 +101,13 @@
       }
     },
     "plain-language-public-benefits-glossary": {
-      "recordedFrom": "aafad2d11d5e60ea93307a1f787122f09acef8b6",
+      "recordedFrom": "7e70a501e56b4b8440b753a6fb0f7e5d8a72b31e",
       "recordedOn": "2026-12-05",
       "files": {
         "artifacts/applied-policy-systems/scripts/record-tool-videos/plain-language-public-benefits-glossary.mjs": "9332b209a289e33d7f5db3c229faeb6fda7e13282404386a8bc80308bab65623",
         "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs": "360dc7148ef66ae92dad565492406bb64c428b38b2a59df0bd41ed916df29a7e",
         "artifacts/applied-policy-systems/src/App.tsx": "a2042871b55e76c41708bb34cdf3469c4fe4d4c7ca7cbbf43dbefe1a1f6de52a",
-        "artifacts/applied-policy-systems/src/components/Layout.tsx": "d63cc23aee384b490acdbfec229cb1b8cea06be9efb25512320d17e55fcb95ef",
+        "artifacts/applied-policy-systems/src/components/Layout.tsx": "7cf8328d9c37f56f2b01667018aa4ec5324da09631a9a83b69faac37255644a6",
         "artifacts/applied-policy-systems/src/components/tool-parts.tsx": "739c1a861b8d84cbbde10f8b30022366686795d93bf302e72db00497477205af",
         "artifacts/applied-policy-systems/src/main.tsx": "037bb0327654e58329527d313ef511ad23db35fa03decd7c4e197d56ce85fa16",
         "artifacts/applied-policy-systems/src/pages/Tools.tsx": "e96ae85e0422e111bff6ced1029cac655bbaa23c9ac256e1fb4966d5ce4d072f",

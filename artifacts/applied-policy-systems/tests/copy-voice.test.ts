@@ -40,7 +40,7 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.doesNotMatch(servicesPage, /grounded-title/);
   assert.match(guide, /Portfolio and APS copy should use varied, page-specific wording/);
   assert.match(guide, /Describe each tool by what it does on its sample case/);
-  assert.match(guide, /Never write “building working software”/);
+  assert.match(guide, /Never write ["\u201c]building working software["\u201d]/);
   assert.match(guide, /The Tools page replaced the Demos page on November 28, 2026/);
   assert.match(guide, /do not claim that an agency runs it today/);
   assert.match(guide, /The portfolio speaks in Graham's first person\. APS uses a company voice\./);
@@ -64,7 +64,7 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
   assert.match(pages["/"].description, /^We help\b/);
   assert.doesNotMatch(pages["/"].description, /Benefits eligibility and policy expertise/);
   assert.match(pages["/services"].description, /^We map\b/);
-  assert.match(pages["/about"].description, /^We’re a Philadelphia firm\b/);
+  assert.match(pages["/about"].description, /^We're a Philadelphia firm\b/);
   assert.doesNotMatch(pages["/about"].description, /Graham|founder/i);
   assert.match(pages["/contact"].description, /\bTell us\b/);
   assert.match(pages["/privacy"].description, /^What information this website collects/);
@@ -86,7 +86,7 @@ test("APS contact feedback uses company voice without forcing it into form error
   const contactRequest = readFileSync(new URL("../src/components/contactRequest.ts", import.meta.url), "utf8");
   const validation = contact.slice(contact.indexOf("function validate"), contact.indexOf("async function sendContact"));
 
-  assert.match(contact, /Thank you\. We’ll reply by email\./);
+  assert.match(contact, /Thank you\. We'll reply by email\./);
   assert.match(contact, /We use what you send only to reply to you\./);
   // Sending the form is the one action on the site, so the terms are stated and linked beside the button.
   assert.match(contact, /By sending this message you agree to the <Link[^>]*to="\/terms">terms of use<\/Link>/);
@@ -125,7 +125,7 @@ test("APS tool pages speak about the tools and the company, not the founder", ()
     "tax-credits-and-benefits-screening", "tax-credits-and-benefits-screening-results", "tax-credits-and-benefits-screening-household"].map((name) => `tools/${name}.tsx`)];
   for (const page of pages) {
     const source = readFileSync(new URL(`../src/pages/${page}`, import.meta.url), "utf8");
-    assert.doesNotMatch(source, /founder|Graham|O’Neill|Campaign for Working Families/, `${page} talks about the founder`);
+    assert.doesNotMatch(source, /founder|Graham|O'Neill|Campaign for Working Families/, `${page} talks about the founder`);
     assert.doesNotMatch(source, /\b(?:I built|I checked|I read|I trained|Why I)\b|\bmy (?:SNAP|tool|platform)/, `${page} uses the first person singular`);
   }
 });

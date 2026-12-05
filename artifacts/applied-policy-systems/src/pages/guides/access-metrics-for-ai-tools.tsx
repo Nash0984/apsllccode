@@ -28,12 +28,12 @@ export default function AccessMetricsForAiTools() {
           ['Hand-off rate', 'How often the tool admits it is unsure', 'Cases the tool passed to a person, as a share of cases it touched', 'Falls toward zero'],
           ['Override rate', 'Whether staff trust and check the tool', 'Tool outputs staff changed, as a share of outputs, with a reason for each', 'Near zero, which suggests rubber stamping, or high, which suggests the tool is wrong'],
           ['Appeal reversals', 'Decisions that did not hold up', 'Appealed decisions reversed or settled for the person, for cases the tool touched against cases it did not', 'Higher on cases the tool touched'],
-          ['Flag rate by group', 'Whether one group gets flagged more', 'Share of each group the tool flags', 'One group’s rate differs from another’s by more than the four-fifths screen allows'],
+          ['Flag rate by group', 'Whether one group gets flagged more', 'Share of each group the tool flags', 'One group\'s rate differs from another\'s by more than the four-fifths screen allows'],
           ['Timeliness', 'Whether people get help on time', 'Share of SNAP applications decided within 30 days, and expedited cases within 7', 'Falls after launch'],
         ]}
       />
       <p>
-        The four-fifths screen compares each group’s rate with the best group’s rate. A rate below 80% of the best one
+        The four-fifths screen compares each group's rate with the best group's rate. A rate below 80% of the best one
         is generally treated as evidence of adverse impact (<Cite href={cfr29('1607.4')}>29 CFR 1607.4(D)</Cite>). For
         flags, where being flagged is the bad outcome, compare the share of each group not flagged. The SNAP timeliness
         standards are in <Cite href={cfr7('273.2', '(g)(1)')}>7 CFR 273.2(g)</Cite> for 30 days and{' '}
@@ -42,14 +42,14 @@ export default function AccessMetricsForAiTools() {
 
       <h2>Use the federal measure as an outside check</h2>
       <p>
-        FNS already measures procedural errors in SNAP. The case and procedural error rate (CAPER) “measures a state’s
-        compliance with federal procedural requirements, including the timeliness and accuracy of notifications” (
+        FNS already measures procedural errors in SNAP. The case and procedural error rate (CAPER) "measures a state's
+        compliance with federal procedural requirements, including the timeliness and accuracy of notifications" (
         <Cite href={SOURCES.fnsMeasures}>FNS</Cite>). The national CAPER was 38.34% for fiscal year 2025 (
         <Cite href={SOURCES.fnsCaperFy2025}>FNS, fiscal year 2025 CAPER</Cite>).
       </p>
       <p>
         Starting in fiscal year 2028, or one or two years later for States with the highest error rates, each
-        State’s share of SNAP benefit costs depends only on its payment error rate (
+        State's share of SNAP benefit costs depends only on its payment error rate (
         <Cite href={SOURCES.pl11921}>P.L. 119-21, sec. 10105</Cite>). That puts pressure on payment accuracy alone. A
         tool tuned only to lower the payment error rate can push procedural denials up without anyone noticing, so track
         both.
