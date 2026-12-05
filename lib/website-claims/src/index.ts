@@ -29,11 +29,6 @@ const ownerSource: ClaimSource = {
   type: "owner_reported",
   label: "Resume owner-provided information; no primary record is stored here.",
 };
-const irsEtaacAppointmentSource: ClaimSource = {
-  type: "public_source",
-  label: "IRS ETAAC appointment announcement, IR-2024-238",
-  url: "https://www.irs.gov/newsroom/irs-electronic-tax-administration-advisory-committee-selects-10-new-members",
-};
 
 function ownerClaim(
   id: string,
@@ -111,64 +106,6 @@ export const CLAIMS = {
     numericValue: 15,
   }),
   "career.aps-founded": ownerClaim("career.aps-founded", "March 2026"),
-  "career.maryland-range": ownerClaim("career.maryland-range", "Jan 2025–Mar 2026", {
-    formats: { years: "2025 to 2026" },
-  }),
-  "career.maryland-company": ownerClaim("career.maryland-company", "Maryland Department of Human Services"),
-  "career.maryland-title": ownerClaim(
-    "career.maryland-title",
-    "Director, Office of Benefits Access, Family Investment Administration",
-    { formats: { short: "Director, Office of Benefits Access" } },
-  ),
-  "career.cwf-company": ownerClaim("career.cwf-company", "Campaign for Working Families, Philadelphia"),
-  "career.philadelphia-revenue-range": ownerClaim(
-    "career.philadelphia-revenue-range",
-    "Sep 2016–Aug 2018",
-    { formats: { years: "2016 to 2018" } },
-  ),
-  "career.philadelphia-revenue-company": ownerClaim(
-    "career.philadelphia-revenue-company",
-    "City of Philadelphia, Department of Revenue",
-  ),
-  "career.philadelphia-revenue-title": ownerClaim(
-    "career.philadelphia-revenue-title",
-    "Administrator, then Director, of Taxpayer Assistance & Credit Programs",
-    { reviewedAt: "2026-11-27" },
-  ),
-  "career.bdt-company": ownerClaim("career.bdt-company", "Benefits Data Trust"),
-  "career.practitioner-network": ownerClaim("career.practitioner-network", "10,000+", {
-    numericValue: 10000,
-  }),
-  "career.practitioner-network-ownership": ownerClaim(
-    "career.practitioner-network-ownership",
-    "took on the Taxpayer Opportunity Network when Prosperity Now stepped back from it, and still owns and runs it, with its Free Tax Preparation Roundtable list",
-    {
-      formats: {
-        network: "Taxpayer Opportunity Network",
-        list: "Free Tax Preparation Roundtable list",
-        listSince: "at least 2011",
-      },
-      reviewedAt: "2026-11-24",
-    },
-  ),
-  "career.vita-sites-growth": ownerClaim("career.vita-sites-growth", "from two to four", {
-    numericValue: 4,
-    formats: { digits: "from 2 to 4" },
-    reviewedAt: "2026-11-24",
-  }),
-  "career.etac-start": publicClaim("career.etac-start", "September 2024", irsEtaacAppointmentSource, {
-    status: "source_verified",
-  }),
-  "career.education": ownerClaim("career.education", "B.A. in History, Dickinson College", {
-    formats: { sentence: "Bachelor of Arts in History from Dickinson College" },
-  }),
-  "results.navigator-cash-award": ownerClaim(
-    "results.navigator-cash-award",
-    "$400,000",
-    {
-      numericValue: 400000,
-    },
-  ),
 } satisfies Record<string, ClaimRecord>;
 
 export type ClaimId = keyof typeof CLAIMS;

@@ -137,9 +137,9 @@ export function citationLinkExitCode(results) {
   return results.some((result) => result.status === "inconclusive") ? 2 : 0;
 }
 
-export async function runCitationLinkCheck(args = process.argv.slice(2)) {
+export async function runCitationLinkCheck(args = process.argv.slice(2), options = {}) {
   if (args.length) throw new Error("Usage: pnpm run claims:check-links (no arguments)");
-  const results = await checkCitationLinks();
+  const results = await checkCitationLinks(options);
   console.log(formatCitationLinkReport(results));
   return citationLinkExitCode(results);
 }

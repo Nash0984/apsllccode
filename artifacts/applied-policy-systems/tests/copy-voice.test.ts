@@ -14,20 +14,19 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   assert.match(home, /We help agencies put new benefit and tax rules into practice\./);
   // Nov 27, 2026: the founder's past results live on grahamoneill.com, not on the firm's Home page.
   assert.doesNotMatch(home, /proof-title|PROOF/);
-  // Founder biography stays off the top of Home: the hero, services and method come before the founder band.
-  const founderBand = home.indexOf('aria-labelledby="founder-title"');
-  assert.ok(founderBand > 0, "Home has a founder band");
-  const homeTop = home.slice(0, founderBand);
-  assert.doesNotMatch(homeTop, /Graham|founder|identity\.founder-name|career\.experience-years/i);
-  assert.doesNotMatch(`${home}\n${servicesPage}`, /Graham|identity\.founder-name/);
-  assert.doesNotMatch(servicesPage, /career\.experience-years/);
-  assert.match(home, /to="\/about">\s*Read about our founder/);
+  // Dec 4, 2026: the firm's site says much less about the founder than grahamoneill.com. Home and
+  // Services name no founder; About keeps one short line that links to grahamoneill.com.
+  assert.doesNotMatch(`${home}\n${servicesPage}`, /Graham|founder|identity\.founder-name|career\.experience-years/i);
   assert.doesNotMatch(`${home}\n${servicesPage}`, /Three ways we help/i);
-  assert.match(about, /started in Philadelphia in \{claimText\("career\.aps-founded"\)\}/);
-  assert.match(about, /most recently directed the Office of Benefits Access at the Maryland Department of Human Services/);
+  assert.match(about, /a Philadelphia firm, started in \{claimText\("career\.aps-founded"\)\}/);
+  const founderLines = about.match(/identity\.founder-name/g) ?? [];
+  assert.equal(founderLines.length, 1, "About names the founder once");
+  assert.match(about, /href="https:\/\/grahamoneill\.com\/"/);
+  // Owner, Nov 27, 2026: don't speak so directly about the last Maryland position, and keep the
+  // founder's results on grahamoneill.com rather than presenting them as the firm's.
+  assert.doesNotMatch(about, /Maryland|Office of Benefits Access|ORIGINS|founder-photo|<img/);
   // Nov 27, 2026: each fact has one home. The software service returns with the first working tool.
   assert.doesNotMatch(about, /principles-title/);
-  assert.match(about, /width-full height-auto radius-lg shadow-2/);
   assert.deepStrictEqual(
     SERVICES.map(({ title }) => title),
     [
@@ -65,7 +64,8 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
   assert.match(pages["/"].description, /^We help\b/);
   assert.doesNotMatch(pages["/"].description, /Benefits eligibility and policy expertise/);
   assert.match(pages["/services"].description, /^We map\b/);
-  assert.match(pages["/about"].description, /^We draw on experience\b/);
+  assert.match(pages["/about"].description, /^We’re a Philadelphia firm\b/);
+  assert.doesNotMatch(pages["/about"].description, /Graham|founder/i);
   assert.match(pages["/contact"].description, /\bTell us\b/);
   assert.match(pages["/privacy"].description, /^What information this website collects/);
   assert.match(pages["/terms"].description, /^Terms for using the Applied Policy Systems website/);

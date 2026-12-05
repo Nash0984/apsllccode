@@ -1,19 +1,23 @@
 import { Link } from "react-router-dom";
 import { GridContainer } from "@trussworks/react-uswds";
 import { claimText } from "@workspace/website-claims";
-import { SERVICES } from "../content/services";
 
-/** Where each service comes from, in SERVICES order. The full career, with titles and dates, is on grahamoneill.com. */
-const ORIGINS = [
+/** The firm's public work, in the order a visitor would use it. */
+const WORK = [
   {
-    id: SERVICES[0].id,
-    service: SERVICES[0].title,
-    origin: `As ${claimText("career.maryland-title", "short")} at the ${claimText("career.maryland-company")} (${claimText("career.maryland-range", "years")}), Graham grew the VITA sites ${claimText("career.vita-sites-growth")} and designed the benefit navigator model, writing the application for a ${claimText("results.navigator-cash-award")} Maryland cash award. Before that, he worked the benefits phones at ${claimText("career.bdt-company")}, directed the ${claimText("career.practitioner-network-ownership", "network")} of ${claimText("career.practitioner-network")} free tax practitioners and ran free tax sites at ${claimText("career.cwf-company")}.`,
+    to: "/services",
+    title: "Services",
+    text: "Fitting a new rule to how an office works, and writing requirements a vendor can build and your team can check.",
   },
   {
-    id: SERVICES[1].id,
-    service: SERVICES[1].title,
-    origin: `As ${claimText("career.philadelphia-revenue-title")} at the ${claimText("career.philadelphia-revenue-company")} (${claimText("career.philadelphia-revenue-range", "years")}), he ran the City’s EITC awareness contract from the request for proposals through vendor monitoring. In Maryland he monitored the SNAP text outreach contract.`,
+    to: "/tools",
+    title: "Tools",
+    text: "Free tools anyone can run on a sample case, with each answer linked to its source.",
+  },
+  {
+    to: "/guides",
+    title: "Guides",
+    text: "Guides for agencies weighing AI in SNAP and Medicaid, with each point tied to its federal rule.",
   },
 ];
 
@@ -27,67 +31,42 @@ export default function About() {
             Who we are
           </h1>
           <p className="usa-intro measure-5">
-            Applied Policy Systems LLC started in Philadelphia in {claimText("career.aps-founded")}.{" "}
-            {claimText("identity.founder-name")} founded it to keep doing the work he had done for{" "}
-            {claimText("career.experience-years")}: helping people get the benefits and tax credits they qualify for,
-            and helping agencies pay benefits accurately. Putting new rules into practice, including those in H.R. 1,
-            is one part of that work.
+            Applied Policy Systems LLC is a Philadelphia firm, started in {claimText("career.aps-founded")}. We help
+            agencies get people the benefits and tax credits they qualify for, and pay those benefits accurately.
+            Putting new rules into practice, including those in H.R. 1, is one part of that work.
           </p>
         </GridContainer>
       </section>
       <GridContainer className="padding-y-6">
-        <section aria-labelledby="founder-title">
-          <div className="grid-row grid-gap-lg">
-            <div className="tablet:grid-col-3">
-              <img
-                src="/graham-oneill.jpg"
-                alt={`Portrait of ${claimText("identity.founder-name")}`}
-                width={385}
-                height={385}
-                className="founder-photo width-full height-auto radius-lg shadow-2"
-              />
-            </div>
-            <div className="tablet:grid-col-9">
-              <h2 id="founder-title" className="font-heading-xl margin-top-0">
-                {claimText("identity.founder-name")}, founder
-              </h2>
-              <p className="measure-5">
-                {claimText("identity.founder-name", "firstName")} most recently directed the Office of Benefits Access at the Maryland Department of Human Services. He has served on the IRS Electronic Tax Administration
-                Advisory Committee since {claimText("career.etac-start")}.
-              </p>
-              <p className="measure-5">
-                He holds a {claimText("career.education", "sentence")}.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="margin-top-6" aria-labelledby="career-title">
-          <h2 id="career-title" className="font-heading-xl">
-            Where each service comes from
+        <section aria-labelledby="work-title">
+          <h2 id="work-title" className="font-heading-xl margin-top-0">
+            Our work
           </h2>
           <ul className="usa-list usa-list--unstyled">
-            {ORIGINS.map((item) => (
-              <li
-                key={item.service}
-                className="border-top-1px border-base-lighter padding-y-2"
-              >
+            {WORK.map((item) => (
+              <li key={item.to} className="border-top-1px border-base-lighter padding-y-2">
                 <p className="margin-0 text-bold">
-                  <Link className="usa-link" to={`/services#${item.id}`}>{item.service}</Link>
+                  <Link className="usa-link" to={item.to}>{item.title}</Link>
                 </p>
-                <p className="margin-top-05 margin-bottom-0 text-base-dark measure-5">
-                  {item.origin}
-                </p>
+                <p className="margin-top-05 margin-bottom-0 text-base-dark measure-5">{item.text}</p>
               </li>
             ))}
           </ul>
-          <p className="measure-5 margin-top-3">
-            <a className="usa-link" href="https://grahamoneill.com/resume">
-              See Graham’s full career and resume on grahamoneill.com
-            </a>
-          </p>
         </section>
 
+        <section className="margin-top-6" aria-labelledby="founder-title">
+          <h2 id="founder-title" className="font-heading-lg margin-top-0">
+            Who leads the firm
+          </h2>
+          <p className="measure-5">
+            {claimText("identity.founder-name")} founded the firm and leads its work. He spent{" "}
+            {claimText("career.experience-years")} running benefits and free tax programs before starting it.{" "}
+            <a className="usa-link" href="https://grahamoneill.com/">
+              Read his background on grahamoneill.com
+            </a>
+            .
+          </p>
+        </section>
 
         <p className="margin-top-4">
           <Link className="usa-button" to="/contact">
