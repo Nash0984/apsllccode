@@ -47,7 +47,7 @@ export const SERVICES: Service[] = [
     summary:
       'Each requirement names its rule, jurisdiction and effective date, with test cases your team runs before accepting the work.',
     example:
-      'The SNAP cost share starts in fiscal year 2028 and depends on each jurisdiction’s payment error rate. We write the income and deduction checks as requirements with test cases, so your team can see a fix work before it ships.',
+      'The SNAP cost share starts in October 2027, the first month of fiscal year 2028, and depends on each jurisdiction’s payment error rate. We write the income and deduction checks as requirements with test cases, so your team can see a fix work before it ships.',
     details: [
       'Write test cases with expected results for ordinary cases, missing information and rule changes.',
       'Your agency owns the requirements and the test cases, so you can check the vendor’s work.',
