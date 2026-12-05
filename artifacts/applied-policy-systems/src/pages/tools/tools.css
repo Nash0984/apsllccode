@@ -10,6 +10,15 @@
 .tools-action .button { min-height: 48px; padding: 0 1.5rem; border-radius: 6px; }
 .tools-action .button:hover { transform: none; }
 
+/* A video inside "Watch a focused walkthrough" uses the site's disclosure triangle, which turns when open, in place of the tip's "i". */
+.tools-video { margin: .25rem 0 0; }
+.tools-video > summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--link); cursor: pointer; list-style: none; }
+.tools-video > summary::-webkit-details-marker { display: none; }
+.tools-video > summary::before { content: ""; flex: none; width: 0; height: 0; border-style: solid; border-width: .4rem 0 .4rem .65rem; border-color: transparent transparent transparent currentColor; }
+.tools-video[open] > summary::before { border-width: .65rem .4rem 0 .4rem; border-color: currentColor transparent transparent transparent; }
+.tools-video > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.tools-video > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
 /* WCAG 2.2 SC 2.5.8: the stand-alone "Read the scene descriptions" link gets a 24px target. */
 figure > p > a:only-child {
   display: inline-block;

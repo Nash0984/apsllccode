@@ -1,124 +1,124 @@
 [
   {
     "id": "01-overview",
-    "title": "QC Platform \u2014 overview",
+    "title": "QC Platform overview",
     "role": "software_owner",
     "file": "01-overview.mp4",
     "poster": "01-overview.jpg",
-    "duration": 118.76,
-    "bytes": 2112527,
+    "duration": 91.951,
+    "bytes": 2399979,
     "chapters": [
       {
-        "at": 3.616,
-        "title": "One connected staff workspace",
-        "detail": "Demonstration records; the software-owner view is shown."
+        "at": 0.0,
+        "title": "One workspace for SNAP quality control",
+        "detail": "Fictional cases in a test copy, seen as the software owner."
       },
       {
-        "at": 16.121,
-        "title": "Open casework from the side menu",
-        "detail": "The pointer follows the menu selection into the real case list."
+        "at": 7.316,
+        "title": "Open the case list",
+        "detail": "Casework is in the side menu."
       },
       {
-        "at": 24.677,
-        "title": "Scroll through the case list",
-        "detail": "A visible mouse-wheel movement reviews the remaining example cases."
+        "at": 15.921,
+        "title": "Scroll through the cases",
+        "detail": "Each case shows its stage, its reviewer and the days left."
       },
       {
-        "at": 36.018,
-        "title": "Open a case and its calculation tab",
-        "detail": "The case is selected from the list; the calculation tab is opened on screen."
+        "at": 22.777,
+        "title": "Open a case",
+        "detail": "The case shows its 7 review steps and a tab for each part of the work."
       },
       {
-        "at": 46.771,
-        "title": "Explain the determination",
-        "detail": "The reviewer records the reasoning before supervisory review."
+        "at": 33.918,
+        "title": "Read the case narrative",
+        "detail": "Only the assigned reviewer can change it."
       },
       {
-        "at": 57.291,
-        "title": "Keep policy and sources close to the work",
-        "detail": "The displayed procedure is an example, not an authoritative policy statement."
+        "at": 40.771,
+        "title": "Keep policy close to the work",
+        "detail": "Answers cite policy. A person makes every eligibility decision."
       },
       {
-        "at": 69.786,
-        "title": "Separate review from clearance",
-        "detail": "Supervisors receive submitted cases; an empty queue means no case is awaiting clearance yet."
+        "at": 49.391,
+        "title": "Clear cases in a separate step",
+        "detail": "A supervisor clears each case. None is waiting yet."
       },
       {
-        "at": 80.203,
+        "at": 57.986,
         "title": "See quality and performance together",
-        "detail": "These are isolated example records, not agency performance statistics."
+        "detail": "Review progress, near deadlines and where errors occur."
       },
       {
-        "at": 90.646,
-        "title": "Govern AI-assisted work",
-        "detail": "Governance is distinct from a human eligibility decision."
+        "at": 66.503,
+        "title": "Govern the use of AI",
+        "detail": "A record of each use, its evidence and the human decisions."
       },
       {
-        "at": 99.703,
-        "title": "Configure the deployment for the agency",
-        "detail": "The actual application is recorded; no alternate mockup is used."
+        "at": 75.046,
+        "title": "Set up the platform for an agency",
+        "detail": "The choices an agency makes before go-live."
       },
       {
-        "at": 110.151,
+        "at": 82.203,
         "title": "Keep the activity record",
-        "detail": "Recorded fixture activity demonstrates the audit view."
+        "detail": "Each entry links to the one before it, so any change would show."
       }
     ]
   },
   {
     "id": "02-reviewer-submission",
-    "title": "Reviewer \u2014 document and submit a case",
+    "title": "Reviewer: document and submit a case",
     "role": "qc_reviewer",
     "file": "02-reviewer-submission.mp4",
     "poster": "02-reviewer-submission.jpg",
-    "duration": 43.84,
-    "bytes": 694533,
+    "duration": 33.44,
+    "bytes": 759803,
     "chapters": [
       {
-        "at": 6.363,
-        "title": "Review the prepared case",
-        "detail": "Example field investigation and calculations were prepared before recording."
+        "at": 0.0,
+        "title": "Open an assigned case",
+        "detail": "Signed in as a quality control reviewer, who sees only their own cases."
       },
       {
-        "at": 15.093,
-        "title": "Document the review",
-        "detail": "Record a clear explanation of the evidence and determination."
+        "at": 10.363,
+        "title": "Open the narrative",
+        "detail": "The reviewer explains the evidence and the result."
       },
       {
-        "at": 23.825,
-        "title": "Save the reasoning with the case",
-        "detail": "The browser edit has persisted in the case record."
+        "at": 17.193,
+        "title": "Write the narrative",
+        "detail": "It saves when the reviewer leaves the box."
       },
       {
-        "at": 32.682,
-        "title": "Send the case for supervisory review",
-        "detail": "The saved stage is now Supervisory review; clearance has not yet occurred."
+        "at": 24.025,
+        "title": "Send the case to a supervisor",
+        "detail": "No one can change the case until a supervisor clears or returns it."
       }
     ]
   },
   {
     "id": "03-supervisory-clearance",
-    "title": "Supervisor \u2014 inspect and clear the review",
+    "title": "Supervisor: inspect and clear the review",
     "role": "qc_supervisor",
     "file": "03-supervisory-clearance.mp4",
     "poster": "03-supervisory-clearance.jpg",
-    "duration": 32.16,
-    "bytes": 506670,
+    "duration": 23.66,
+    "bytes": 586186,
     "chapters": [
       {
-        "at": 3.521,
-        "title": "Open the supervisory queue",
-        "detail": "This case was submitted by a different reviewer."
+        "at": 0.0,
+        "title": "Open the supervisory review queue",
+        "detail": "Signed in as a quality control supervisor. A reviewer\u2019s case waits here."
       },
       {
-        "at": 12.219,
-        "title": "Inspect the submitted work",
-        "detail": "The supervisor can return the case with a reason or clear it."
+        "at": 7.521,
+        "title": "Open the case",
+        "detail": "The supervisor can clear it or return it with a reason."
       },
       {
-        "at": 20.93,
-        "title": "Freeze the cleared result",
-        "detail": "The cleared result is saved under this supervisor, not the reviewer."
+        "at": 14.319,
+        "title": "Clear the case",
+        "detail": "The case is now ready for the Federal upload file."
       }
     ]
   },
@@ -128,48 +128,53 @@
     "role": "software_owner",
     "file": "04-casework.mp4",
     "poster": "04-casework.jpg",
-    "duration": 78.92,
-    "bytes": 1287115,
+    "duration": 63.316,
+    "bytes": 1629978,
     "chapters": [
       {
-        "at": 4.902,
+        "at": 0.0,
+        "title": "Casework and client-support workspaces",
+        "detail": "Fictional cases in a test copy, seen as the software owner."
+      },
+      {
+        "at": 4.502,
         "title": "Cases",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Find a review, check its due date and open the case."
       },
       {
-        "at": 14.469,
+        "at": 11.902,
         "title": "Case board",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Every open case by stage. Move a case when its work is done."
       },
       {
-        "at": 24.05,
+        "at": 19.069,
         "title": "Extra checks before approval",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Cases where one part may need checking before a worker approves."
       },
       {
-        "at": 33.672,
+        "at": 26.25,
         "title": "Letters",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Letters to households in the sample. A supervisor approves each template."
       },
       {
-        "at": 43.248,
+        "at": 33.472,
         "title": "Fair hearings",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "A household can ask for a hearing when it disagrees with a change."
       },
       {
-        "at": 52.798,
+        "at": 40.648,
         "title": "Language access",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Required wording for each language, and help with interpreters."
       },
       {
-        "at": 62.346,
+        "at": 47.798,
         "title": "Benefits mailroom",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Receive scans, sort them by urgency and pass case evidence on."
       },
       {
-        "at": 71.916,
+        "at": 54.946,
         "title": "Disputes and arbitration",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Disagreements with the Regional Office about a quality control finding."
       }
     ]
   },
@@ -179,28 +184,33 @@
     "role": "software_owner",
     "file": "05-policy.mp4",
     "poster": "05-policy.jpg",
-    "duration": 42.04,
-    "bytes": 767288,
+    "duration": 34.584,
+    "bytes": 881793,
     "chapters": [
       {
-        "at": 4.986,
-        "title": "Policy manual",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "at": 0.0,
+        "title": "Policy, guidance and training workspaces",
+        "detail": "Fictional cases in a test copy, seen as the software owner."
       },
       {
-        "at": 14.547,
+        "at": 4.486,
+        "title": "Living policy manual",
+        "detail": "Read policy, ask questions and see the rules quality control uses."
+      },
+      {
+        "at": 11.886,
         "title": "Rules and sources",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Every rule the review uses, its source and how far it has been checked."
       },
       {
-        "at": 24.112,
+        "at": 19.047,
         "title": "Training",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Lessons on reviewing cases correctly."
       },
       {
-        "at": 33.684,
+        "at": 26.212,
         "title": "How it works",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Who decides what, and the public rule behind each duty."
       }
     ]
   },
@@ -210,43 +220,48 @@
     "role": "software_owner",
     "file": "06-quality.mp4",
     "poster": "06-quality.jpg",
-    "duration": 72.08,
-    "bytes": 1094783,
+    "duration": 57.678,
+    "bytes": 1241122,
     "chapters": [
       {
-        "at": 4.95,
+        "at": 0.0,
+        "title": "Quality assurance and follow-up workspaces",
+        "detail": "Fictional cases in a test copy, seen as the software owner."
+      },
+      {
+        "at": 4.65,
         "title": "QA reviews",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Quality assurance (QA) checks of cases outside the quality control sample."
       },
       {
-        "at": 14.574,
+        "at": 12.05,
         "title": "QA follow-up",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Errors that quality assurance found, who must fix them and how often."
       },
       {
-        "at": 24.158,
+        "at": 19.274,
         "title": "Document checks",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Measure document checks and set income verification rules."
       },
       {
-        "at": 33.734,
+        "at": 26.458,
         "title": "Post-QA audits",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "A second check of finished quality control reviews, with a score."
       },
       {
-        "at": 43.306,
+        "at": 33.634,
         "title": "Independent assurance",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Rule sources and recorded evidence, without case records."
       },
       {
-        "at": 52.867,
+        "at": 40.806,
         "title": "Flagged cases",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Cases likely to have an error, listed before quality control reviews them."
       },
       {
-        "at": 63.778,
+        "at": 47.967,
         "title": "Corrective actions",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Plans that come from final results. They cannot change a finding."
       }
     ]
   },
@@ -256,48 +271,53 @@
     "role": "software_owner",
     "file": "07-performance.mp4",
     "poster": "07-performance.jpg",
-    "duration": 83.04,
-    "bytes": 1442934,
+    "duration": 66.041,
+    "bytes": 1666859,
     "chapters": [
       {
-        "at": 4.903,
+        "at": 0.0,
+        "title": "Performance and reporting workspaces",
+        "detail": "Fictional cases in a test copy, seen as the software owner."
+      },
+      {
+        "at": 4.503,
         "title": "QC summary",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Quality control (QC) progress, near deadlines and where errors occur."
       },
       {
-        "at": 14.535,
+        "at": 11.903,
         "title": "Timeliness",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Each case is due 115 days after its sample month ends."
       },
       {
-        "at": 24.113,
+        "at": 19.135,
         "title": "Payment error rate",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "The jurisdiction\u2019s own error rate from its QC sample."
       },
       {
-        "at": 33.679,
+        "at": 26.313,
         "title": "Error results",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Results appear here after the first review is cleared."
       },
       {
-        "at": 44.59,
-        "title": "Findings for my work",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "at": 33.479,
+        "title": "Agency findings",
+        "detail": "QC findings across this agency."
       },
       {
-        "at": 54.148,
+        "at": 41.99,
         "title": "Reviewer reports",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Reviewer work for the dates you choose."
       },
       {
-        "at": 63.729,
+        "at": 49.148,
         "title": "Unit workload",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Workload only, so no one is rewarded for finding fewer errors."
       },
       {
-        "at": 74.641,
+        "at": 56.329,
         "title": "Federal upload file",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Builds the file of cleared cases sent to the federal QC system."
       }
     ]
   },
@@ -307,58 +327,63 @@
     "role": "software_owner",
     "file": "08-administration.mp4",
     "poster": "08-administration.jpg",
-    "duration": 103.68,
-    "bytes": 1874446,
+    "duration": 81.79,
+    "bytes": 2304376,
     "chapters": [
       {
-        "at": 5.039,
+        "at": 0.0,
+        "title": "Agency administration and security workspaces",
+        "detail": "Fictional cases in a test copy, seen as the software owner."
+      },
+      {
+        "at": 4.539,
         "title": "Jurisdiction configuration",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "The choices an agency makes before go-live."
       },
       {
-        "at": 15.999,
+        "at": 11.939,
         "title": "Accounts",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Administrators manage accounts and roles, with no access to cases."
       },
       {
-        "at": 27.03,
+        "at": 20.499,
         "title": "Staff",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Reviewer grades, workload and who can use the system."
       },
       {
-        "at": 37.959,
+        "at": 29.13,
         "title": "Audit log",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Staff can add entries but never change or delete them."
       },
       {
-        "at": 47.529,
+        "at": 37.659,
         "title": "Access settings",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "What each role may do, and who signed off each change."
       },
       {
-        "at": 57.099,
+        "at": 44.829,
         "title": "Security notices",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Account changes and unusual use of admin accounts."
       },
       {
-        "at": 66.642,
+        "at": 51.999,
         "title": "Access reviews",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Check that each account still needs its access."
       },
       {
-        "at": 76.191,
+        "at": 59.142,
         "title": "Emergency access",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "For when normal sign-in fails. The log records every use."
       },
       {
-        "at": 85.743,
+        "at": 66.291,
         "title": "System health",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Checks measured against the agency\u2019s own targets."
       },
       {
-        "at": 95.29,
+        "at": 73.443,
         "title": "My account",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Owner access, roles and security keys for this account."
       }
     ]
   },
@@ -368,85 +393,90 @@
     "role": "software_owner",
     "file": "09-integrations-ai.mp4",
     "poster": "09-integrations-ai.jpg",
-    "duration": 53.04,
-    "bytes": 935796,
+    "duration": 43.285,
+    "bytes": 1053388,
     "chapters": [
       {
-        "at": 4.979,
+        "at": 0.0,
+        "title": "Eligibility connections and AI governance workspaces",
+        "detail": "Fictional cases in a test copy, seen as the software owner."
+      },
+      {
+        "at": 4.579,
         "title": "Eligibility system",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "How QC Platform reads each jurisdiction\u2019s eligibility data."
       },
       {
-        "at": 14.557,
+        "at": 11.979,
         "title": "Extra check list",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Sampled quality control cases to look at again, with the evidence for each."
       },
       {
-        "at": 24.124,
+        "at": 19.157,
         "title": "AI governance",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "A record of each AI use, its evidence and the human decisions."
       },
       {
-        "at": 35.137,
+        "at": 26.324,
         "title": "Alerts",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Reminders from the alert rules the agency sets up."
       },
       {
-        "at": 44.685,
+        "at": 34.937,
         "title": "Notifications",
-        "detail": "Workspace tour \u2022 software-owner access \u2022 example data only"
+        "detail": "Deadlines and decisions on your own cases."
       }
     ]
   },
   {
     "id": "10-reviewer-work-queue",
-    "title": "Reviewer \u2014 work queue and case evidence",
+    "title": "Reviewer: work queue and case evidence",
     "role": "qc_reviewer",
     "file": "10-reviewer-work-queue.mp4",
     "poster": "10-reviewer-work-queue.jpg",
-    "duration": 41.4,
-    "bytes": 705598,
+    "duration": 32.8,
+    "bytes": 759243,
     "chapters": [
       {
-        "at": 3.532,
+        "at": 0.0,
         "title": "Start with assigned work",
-        "detail": "This is a QC reviewer session, not the owner account."
+        "detail": "A quality control (QC) reviewer\u2019s tasks, each with its next step and due date."
       },
       {
-        "at": 15.326,
-        "title": "Inspect the investigation record",
-        "detail": "The example case is assigned to this reviewer."
+        "at": 7.432,
+        "title": "Open the field investigation",
+        "detail": "Review tasks and the contact log for the case."
       },
       {
-        "at": 24.091,
-        "title": "Compare the budget figures",
-        "detail": "The agency budget and independent QC figures are shown separately."
+        "at": 17.326,
+        "title": "Compare the agency and QC figures",
+        "detail": "The agency\u2019s figures sit beside the reviewer\u2019s own."
       },
       {
-        "at": 34.904,
-        "title": "Keep evidence with the case",
-        "detail": "Requested evidence is not represented as a document already received."
+        "at": 24.191,
+        "title": "Add evidence to the case",
+        "detail": "Upload a document and link it to a checklist item."
       }
     ]
   },
   {
     "id": "11-policy-reader",
-    "title": "Policy manual \u2014 open and read a source",
+    "title": "Policy manual: open and read a source",
     "role": "software_owner",
     "file": "11-policy-reader.mp4",
     "poster": "11-policy-reader.jpg",
-    "duration": 22.16,
-    "bytes": 456443,
+    "duration": 16.95,
+    "bytes": 437678,
     "chapters": [
       {
-        "at": 4.911,
-        "title": "Open the policy workspace",
-        "detail": "The manual and assistant share the same workspace."
+        "at": 0.0,
+        "title": "Open the policy manual",
+        "detail": "Ask about policy or open the policy reader."
       },
       {
-        "at": 13.65,
-        "title": "Read a source alongside the work",
-        "detail": "The loaded review procedure is clearly marked as an example, not program policy."
+        "at": 8.911,
+        "title": "Read a source",
+        "detail": "Each rule stays linked to the manual section it came from."
       }
     ]
   }

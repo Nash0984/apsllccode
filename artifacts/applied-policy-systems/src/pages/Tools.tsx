@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
 import { ArrowUpRight } from 'lucide-react';
 import { QcPlatformVideos } from './qc-platform-videos';
+import { guide, guidePath, type GuideSlug } from '../content/guides';
 import './tools/tools.css';
 
 // The same tools, in the same rows, as the Tools page on grahamoneill.com. Only the voice differs.
@@ -11,7 +12,7 @@ const POLICY_MANUAL = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
-const OWN_SITE = 'Opens on its own site. The first visit can load slowly.';
+const OWN_SITE = 'Opens on its own site, on a free host.';
 
 type Tool = {
   id: string;
@@ -24,6 +25,8 @@ type Tool = {
   answers: string;
   forWhom: string;
   where: string;
+  /** Our guides that go deeper on what the tool shows. */
+  guides?: GuideSlug[];
   /** Closed notes and media under the row: what to know before opening it, or its recording. */
   more?: ReactNode;
 };
@@ -39,6 +42,7 @@ const TOOLS: Tool[] = [
     answers: 'What a family gets back at tax time, and what SNAP they may get.',
     forWhom: 'Families, tax site volunteers and SNAP outreach workers',
     where: IN_BROWSER,
+    guides: ['verify-what-the-rules-require'],
   },
   {
     id: 'tool-immigration-status',
@@ -59,6 +63,7 @@ const TOOLS: Tool[] = [
     answers: 'Whether a SNAP or Medicaid medical exemption form asks for more than the federal rules.',
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
     where: IN_BROWSER,
+    guides: ['verify-what-the-rules-require'],
   },
   {
     id: 'tool-plain-language-glossary',
@@ -80,6 +85,7 @@ const TOOLS: Tool[] = [
     answers: 'Look up tax and benefit rules across 14 programs, each with its source’s exact words.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
+    guides: ['guardrails-that-protect-access'],
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
@@ -96,11 +102,12 @@ const TOOLS: Tool[] = [
     name: 'QC Platform',
     href: QC_PLATFORM,
     external: true,
-    action: 'Open the review platform',
+    action: 'Open QC Platform',
     testId: 'link-tool-qc-platform-run',
     answers: 'Connected case review, policy guidance, quality assurance and agency oversight.',
     forWhom: 'State quality control reviewers, supervisors and payment accuracy teams',
     where: OWN_SITE,
+    guides: ['guardrails-that-protect-access', 'access-metrics-for-ai-tools'],
     more: (
       <>
         <details className="tools-tip">
@@ -140,6 +147,17 @@ export default function Tools() {
             <p>{tool.answers}</p>
             <p className="tools-for"><span>For</span> {tool.forWhom}</p>
             <p className="tools-for"><span>Where</span> {tool.where}</p>
+            {tool.guides && (
+              <p className="tools-for">
+                <span>{tool.guides.length > 1 ? 'Guides' : 'Guide'}</span>{' '}
+                {tool.guides.map((slug, index) => (
+                  <Fragment key={slug}>
+                    {index > 0 && ', '}
+                    <Link to={guidePath(slug)}>{guide(slug).title}</Link>
+                  </Fragment>
+                ))}
+              </p>
+            )}
             <p className="tools-action">
               <ToolLink tool={tool} className="button" testId={tool.testId}>
                 {tool.action}

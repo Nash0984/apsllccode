@@ -266,3 +266,35 @@
   font-size: 1rem;
 }
 
+
+/* Guides: a cited rule sits under its point, set off by a left rule so the eye can skip or find it. */
+.guide-rule {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.5rem 0 0.5rem 1rem;
+  border-left: 4px solid var(--aps-teal);
+  color: #3d4551;
+}
+
+.guide-rule__label {
+  font-weight: 700;
+  color: var(--aps-ink);
+}
+
+.guide-steps > li {
+  margin-bottom: 1rem;
+}
+
+.guide-steps > li > p:first-child {
+  margin-top: 0;
+}
+
+/* The prose column caps line length; tables and checklists use the full content width. */
+.guide-body .guide-table {
+  width: 100%;
+  max-width: none;
+}
+
+.guide-table caption {
+  text-align: left;
+  font-weight: 700;
+}

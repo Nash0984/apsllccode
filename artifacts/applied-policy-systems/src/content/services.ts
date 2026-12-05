@@ -4,6 +4,8 @@
  * Claims about past work must match the confirmed facts in the Career Fact Base.
  * No service says the firm builds software until the site links to a working tool (owner, Nov 27, 2026).
  */
+import type { GuideSlug } from './guides';
+
 export type ServiceIcon = 'expert' | 'requirements' | 'code';
 
 export interface Service {
@@ -18,6 +20,8 @@ export interface Service {
   details: string[];
   deliverables: string[];
   forWhom: string;
+  /** The guide that goes deeper on this service's example, shown under it on the services page. */
+  guide: GuideSlug;
 }
 
 export const SERVICES: Service[] = [
@@ -39,6 +43,7 @@ export const SERVICES: Service[] = [
       'The changes to make, in order of effort',
     ],
     forWhom: 'Program leaders, local office managers and VITA coordinators.',
+    guide: 'verify-what-the-rules-require',
   },
   {
     id: 'requirements',
@@ -59,5 +64,6 @@ export const SERVICES: Service[] = [
       'A list of what changes when the rule changes',
     ],
     forWhom: 'Agency IT and procurement staff, and the vendors they hire.',
+    guide: 'questions-to-ask-an-ai-vendor',
   },
 ];

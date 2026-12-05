@@ -15,6 +15,11 @@ const TaxCreditsAndBenefitsScreening = lazy(() => import('./pages/tools/tax-cred
 const BenefitsByImmigrationStatus = lazy(() => import('./pages/tools/benefits-by-immigration-status'));
 const SnapMedicalExemptionFormChecker = lazy(() => import('./pages/tools/snap-medical-exemption-form-checker'));
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('./pages/tools/plain-language-public-benefits-glossary'));
+const Guides = lazy(() => import('./pages/Guides'));
+const GuardrailsThatProtectAccess = lazy(() => import('./pages/guides/guardrails-that-protect-access'));
+const AccessMetricsForAiTools = lazy(() => import('./pages/guides/access-metrics-for-ai-tools'));
+const QuestionsToAskAnAiVendor = lazy(() => import('./pages/guides/questions-to-ask-an-ai-vendor'));
+const VerifyWhatTheRulesRequire = lazy(() => import('./pages/guides/verify-what-the-rules-require'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -31,6 +36,11 @@ const pages = {
   '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
   '/tools/snap-medical-exemption-form-checker': SnapMedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
+  '/guides': Guides,
+  '/guides/guardrails-that-protect-access': GuardrailsThatProtectAccess,
+  '/guides/access-metrics-for-ai-tools': AccessMetricsForAiTools,
+  '/guides/questions-to-ask-an-ai-vendor': QuestionsToAskAnAiVendor,
+  '/guides/verify-what-the-rules-require': VerifyWhatTheRulesRequire,
   '/contact': Contact,
   '/privacy': Privacy,
   '/terms': Terms,
