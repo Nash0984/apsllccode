@@ -37,6 +37,25 @@ export default function Terms() {
         <h2>Engagements</h2>
         <p>The terms of any paid work are set in a signed agreement between Applied Policy Systems LLC and the client.</p>
 
+        <h2>No warranty</h2>
+        <p>
+          This site and its tools are provided as they are. We work to keep them accurate, but we don’t promise that
+          they are complete, current or free of errors.
+        </p>
+
+        <h2>Limits on liability</h2>
+        <p>
+          To the extent the law allows, Applied Policy Systems LLC is not liable for losses that come from using this
+          site or relying on a tool’s result. This does not limit liability that the law does not allow to be limited,
+          and it does not change the terms of a signed engagement.
+        </p>
+
+        <h2>Governing law</h2>
+        <p>
+          These terms are governed by the laws of the Commonwealth of Pennsylvania, without regard to its conflict of
+          laws rules.
+        </p>
+
         <h2>Changes and questions</h2>
         <p>
           We may update these terms, and the date at the top shows the latest change. See how we handle what you send
