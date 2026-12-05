@@ -7,9 +7,8 @@ import { fileURLToPath } from 'node:url';
 // The owner keeps site text free of accented letters and typographic marks: curly quotes and
 // apostrophes, en and em dashes, ellipses, middle dots, bullets, arrows, section and copyright signs and
 // the minus sign. This test fails on any character outside ASCII in site text, so a mark that returns is
-// caught. Two folders stay out of scope: src/assets holds the link-preview image source, which needs a
-// re-render, and src/tools/rules-engine is copied unchanged from Nash0984/qc_platform at the commit in
-// src/tools/shared-files.json.
+// caught. One folder stays out of scope: src/assets holds the link-preview image source, which needs a
+// re-render and a decision on which headline wins.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const repo = path.resolve(root, '..', '..');
@@ -18,7 +17,7 @@ const scanned = [
   path.join(root, 'index.html'),
   path.join(repo, 'lib', 'website-claims', 'src'),
 ];
-const skipped = [path.join(root, 'src', 'assets'), path.join(root, 'src', 'tools', 'rules-engine')];
+const skipped = [path.join(root, 'src', 'assets')];
 const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.json', '.html', '.css']);
 const marks = /[^\x00-\x7f]/u;
 
