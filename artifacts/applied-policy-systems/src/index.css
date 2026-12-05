@@ -8,12 +8,6 @@
   min-height: 100vh;
 }
 
-/* The portrait file is 385 pixels square. Showing it no wider than 12rem keeps it
-   sharp on phone and laptop screens that draw two pixels for every CSS pixel. */
-.founder-photo {
-  max-width: 12rem;
-}
-
 /* Long email addresses wrap instead of widening the page on phones. */
 [href^="mailto:"] {
   overflow-wrap: anywhere;

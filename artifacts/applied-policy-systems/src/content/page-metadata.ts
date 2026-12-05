@@ -16,7 +16,7 @@ export const APS_METADATA = {
       description: 'We help agencies put new benefit and tax rules into practice, with every figure tied to the rule behind it.',
     },
     '/services': page('Services', 'We map where a case stalls and write requirements your vendor can build and you can check.'),
-    '/about': page('About', 'We draw on experience in public benefits and free tax help. Meet our founder, Graham O’Neill, and see the work behind each service.'),
+    '/about': page('About', 'We’re a Philadelphia firm that helps agencies put benefit and tax rules into practice. See our services, tools and guides, and who leads the firm.'),
     '/tools': page('Tools', 'Run the tax credits and SNAP screening, look up benefits by immigration status, check SNAP medical exemption forms against the federal rule, find plain words for benefits terms, look up tax and benefit rules with their sources, and open our SNAP quality control software.'),
     '/tools/tax-credits-and-benefits-screening': page('Tax credits and SNAP screening', 'Set a household and see its 2026 tax credits, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.'),
     '/tools/benefits-by-immigration-status': page('Benefits by immigration status', 'Find the code on a green card, I-94 or work permit and see which of 18 federal programs that status opens since H.R. 1, each answer linked to its law.'),

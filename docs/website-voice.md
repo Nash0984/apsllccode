@@ -13,7 +13,7 @@ These decisions come from Graham's prior feedback and project notes, not from ed
 - The shared themes include making public programs easier to use and run, and turning policy into practical tools.
 - The portfolio speaks in Graham's first person. APS uses a company voice.
 - Use contractions in public copy when they sound natural.
-- APS uses “we” for the firm's approach and services where natural. Keep founder biography and founder-specific experience out of the APS homepage's top sections; use the About page for that context. One firm-voice line lower on Home, in the results band, may name the founder's experience and link to About (owner brief, November 27, 2026). The personal portfolio speaks about Graham's own work in first person, without founder positioning.
+- APS uses “we” for the firm's approach and services where natural. The APS site says much less about the founder than the portfolio does (owner, December 4, 2026). Home and Services name no founder. About keeps one short line on who leads the firm and links to grahamoneill.com for the career, results and credentials. The personal portfolio speaks about Graham's own work in first person, without founder positioning.
 - Page descriptions follow each site's voice: first person for the portfolio and company voice for APS. Use neutral wording when the page itself calls for it, such as a not-found page.
 - Apply the relevant site's profile to all generated website copy, including warnings, demo instructions, technical explanations and metadata.
 - Portfolio and APS copy should use varied, page-specific wording rather than repeat whole sentences.
@@ -45,7 +45,7 @@ Use first person in portfolio page descriptions as well as visible narrative whe
 
 ### Applied Policy Systems
 
-Write as the firm: use “we” for the firm's approach and services, and “the firm” or “Graham O'Neill” for company facts and founder biography. Keep founder biography out of the homepage hero and service cards; use the About page for that context. The results band may open with one firm-voice line on the founder's experience that links to About. Explain what the team can examine or produce, for whom, and with what limits.
+Write as the firm: use “we” for the firm's approach and services, and “the firm” or “Graham O'Neill” for company facts and founder biography. Keep founder biography off Home and Services. About names the founder in one short line and links to grahamoneill.com; career titles, results and credentials stay there, so they are never presented as the firm's. Explain what the team can examine or produce, for whom, and with what limits.
 
 Once a working tool is linked, describe the software as working software built on the rules agencies use, shown on sample cases or an agency's own test cases. Make clear that a model-generated draft needs review and that people make program decisions. Do not imply guaranteed outcomes, universal expertise, use by an agency today, or official determinations. Publish no accuracy figure until the tools have passed their fixes and benchmark.
 
