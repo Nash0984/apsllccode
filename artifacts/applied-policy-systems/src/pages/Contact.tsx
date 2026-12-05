@@ -298,6 +298,7 @@ export default function Contact() {
           {status.kind === 'sending' ? 'Sending…' : 'Send message'}
         </button>
         <p className="margin-top-2">
+          By sending this message you agree to the <Link className="usa-link" to="/terms">terms of use</Link>.{' '}
           We use what you send only to reply to you. <Link className="usa-link" to="/privacy">Read how we handle it</Link>.
         </p>
       </form>

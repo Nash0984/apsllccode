@@ -88,6 +88,8 @@ test("APS contact feedback uses company voice without forcing it into form error
 
   assert.match(contact, /Thank you\. We’ll reply by email\./);
   assert.match(contact, /We use what you send only to reply to you\./);
+  // Sending the form is the one action on the site, so the terms are stated and linked beside the button.
+  assert.match(contact, /By sending this message you agree to the <Link[^>]*to="\/terms">terms of use<\/Link>/);
   assert.match(contact, /Message not sent/);
   assert.match(contact, /Delivery not confirmed/);
   assert.match(contactRequest, /Your message could not be sent\./);

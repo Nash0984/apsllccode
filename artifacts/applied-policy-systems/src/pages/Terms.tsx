@@ -24,8 +24,9 @@ export default function Terms() {
 
         <h2>Using the site</h2>
         <p>
-          Please don’t enter tax returns, case files or other sensitive records into the tools or the contact form,
-          and don’t use the site to disrupt it or to reach anything that isn’t yours.
+          Sending the contact form means you agree to these terms. Please don’t enter tax returns, case files or other
+          sensitive records into the tools or the contact form, and don’t use the site to disrupt it or to reach
+          anything that isn’t yours.
         </p>
 
         <h2>Links to other sites</h2>
