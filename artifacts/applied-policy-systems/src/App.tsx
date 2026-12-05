@@ -13,7 +13,7 @@ const Tools = lazy(() => import('./pages/Tools'));
 // its own chunk when a visitor opens it.
 const TaxCreditsAndBenefitsScreening = lazy(() => import('./pages/tools/tax-credits-and-benefits-screening'));
 const BenefitsByImmigrationStatus = lazy(() => import('./pages/tools/benefits-by-immigration-status'));
-const SnapMedicalExemptionFormChecker = lazy(() => import('./pages/tools/snap-medical-exemption-form-checker'));
+const MedicalExemptionFormChecker = lazy(() => import('./pages/tools/medical-exemption-form-checker'));
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('./pages/tools/plain-language-public-benefits-glossary'));
 const Guides = lazy(() => import('./pages/Guides'));
 const GuardrailsThatProtectAccess = lazy(() => import('./pages/guides/guardrails-that-protect-access'));
@@ -34,7 +34,7 @@ const pages = {
   '/tools': Tools,
   '/tools/tax-credits-and-benefits-screening': TaxCreditsAndBenefitsScreening,
   '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
-  '/tools/snap-medical-exemption-form-checker': SnapMedicalExemptionFormChecker,
+  '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
   '/guides': Guides,
   '/guides/guardrails-that-protect-access': GuardrailsThatProtectAccess,

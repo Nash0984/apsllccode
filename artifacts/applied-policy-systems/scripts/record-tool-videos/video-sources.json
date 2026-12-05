@@ -25,10 +25,10 @@
       "artifacts/applied-policy-systems/src/pages/tools/benefits-by-immigration-status*",
       "artifacts/applied-policy-systems/scripts/record-tool-videos/benefits-by-immigration-status.mjs"
     ],
-    "snap-medical-exemption-form-checker": [
-      "artifacts/applied-policy-systems/src/tools/snap-medical-exemption-form-checker/*",
-      "artifacts/applied-policy-systems/src/pages/tools/snap-medical-exemption-form-checker*",
-      "artifacts/applied-policy-systems/scripts/record-tool-videos/snap-medical-exemption-form-checker.mjs"
+    "medical-exemption-form-checker": [
+      "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/*",
+      "artifacts/applied-policy-systems/src/pages/tools/medical-exemption-form-checker*",
+      "artifacts/applied-policy-systems/scripts/record-tool-videos/medical-exemption-form-checker.mjs"
     ],
     "plain-language-public-benefits-glossary": [
       "artifacts/applied-policy-systems/src/tools/plain-language-public-benefits-glossary/*",
