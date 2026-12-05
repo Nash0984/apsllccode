@@ -39,6 +39,13 @@ export const GUIDES = [
     summary: 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.',
     forWhom: 'Policy staff, eligibility supervisors and caseworkers',
   },
+  {
+    slug: 'state-access-options',
+    title: 'Jurisdiction choices in public benefits',
+    summary:
+      'Which choices and federal figures each jurisdiction has in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, listed with the exact words of the official source.',
+    forWhom: 'Policy staff, eligibility supervisors and program managers',
+  },
 ] as const satisfies readonly Guide[];
 
 export type GuideSlug = (typeof GUIDES)[number]['slug'];

@@ -20,6 +20,7 @@ const GuardrailsThatProtectAccess = lazy(() => import('./pages/guides/guardrails
 const AccessMetricsForAiTools = lazy(() => import('./pages/guides/access-metrics-for-ai-tools'));
 const QuestionsToAskAnAiVendor = lazy(() => import('./pages/guides/questions-to-ask-an-ai-vendor'));
 const VerifyWhatTheRulesRequire = lazy(() => import('./pages/guides/verify-what-the-rules-require'));
+const StateAccessOptions = lazy(() => import('./pages/guides/state-access-options'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -41,6 +42,7 @@ const pages = {
   '/guides/access-metrics-for-ai-tools': AccessMetricsForAiTools,
   '/guides/questions-to-ask-an-ai-vendor': QuestionsToAskAnAiVendor,
   '/guides/verify-what-the-rules-require': VerifyWhatTheRulesRequire,
+  '/guides/state-access-options': StateAccessOptions,
   '/contact': Contact,
   '/privacy': Privacy,
   '/terms': Terms,

@@ -26,6 +26,7 @@ export const APS_METADATA = {
     '/guides/guardrails-that-protect-access': page('Guardrails that protect access', 'Where AI fits in SNAP and Medicaid eligibility work, and seven guardrails that keep eligible people enrolled, each tied to its federal rule.'),
     '/guides/access-metrics-for-ai-tools': page('Access metrics for AI tools', 'Seven measures that show whether an AI tool in a benefits program keeps eligible people enrolled, with how to count each one.'),
     '/guides/questions-to-ask-an-ai-vendor': page('Questions to ask an AI vendor', '14 questions an AI vendor should answer in writing before an agency buys a tool for SNAP or Medicaid, and the contract terms to require.'),
+    '/guides/state-access-options': page('Jurisdiction choices in public benefits', 'Which choices and federal figures each jurisdiction has in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, listed with the exact words of the official source.'),
     '/guides/verify-what-the-rules-require': page('Verify what the rules require', 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.'),
     '/contact': page('Contact', 'Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces.'),
     '/privacy': page('Privacy', 'What information this website collects and how it is used: no tracking cookies, and contact form email kept for up to 90 days, then deleted.'),
