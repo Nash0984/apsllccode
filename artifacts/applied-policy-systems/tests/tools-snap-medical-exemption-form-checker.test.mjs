@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 const checker = await import('../src/tools/snap-medical-exemption-form-checker/form-checker.ts');
 const { offlinePage } = await import('../src/tools/snap-medical-exemption-form-checker/offline-page.ts');
 const { apsOfflinePage } = await import('../src/pages/tools/snap-medical-exemption-form-checker-download.ts');
-const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, needCitation, needMatches, ruleCitation, summarize } = checker;
+const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, needCitation, needMatches, LETTER, ruleCitation, rulingCitation, summarize } = checker;
 
 // Flesch-Kincaid grade level: 0.39 x words per sentence + 11.8 x syllables per word - 15.59. Syllables are
 // counted as vowel groups, less a silent final e, which is the usual approximation for English.
@@ -31,8 +31,8 @@ const gradeLevel = (text) => {
   return 0.39 * (words.length / sentences) + 11.8 * (syllableCount / words.length) - 15.59;
 };
 
-// Official hosts only: federal law and regulation.
-const OFFICIAL = /^https:\/\/(www\.ecfr\.gov|www\.congress\.gov)\//;
+// Official hosts only: federal law and regulation, and the court's own order as filed (CourtListener's RECAP copy of the docket).
+const OFFICIAL = /^https:\/\/(www\.ecfr\.gov\/|www\.congress\.gov\/|www\.courtlistener\.com\/docket\/)/;
 // The agency forms the checker used to compare. Graham asked that no State be named, so none may come back.
 const OLD_PLACES = /Texas|Rhode Island|Vermont|Pennsylvania|New York|Erie|Wisconsin|North Carolina/;
 const pick = (id, ...answers) => evaluate(CHECKS.find((check) => check.id === id), answers);
@@ -129,8 +129,11 @@ test('each kind of visitor gets an answer and a way in', () => {
 
 // Source check, 2026-12-04. 42 CFR 435.554(c)(5) (eCFR, up to date as of 2026-12-02) defines "medically frail or
 // otherwise has special medical needs" for the Medicaid community engagement exclusion: the five categories of
-// P.L. 119-21 sec. 71119 (whose list says "including"), a condition that significantly impairs the person's ability
-// to comply, and a substance use disorder that does not count after 5 or more years of recovery.
+// P.L. 119-21 sec. 71119 (whose list says "including") and a substance use disorder that does not count after 5 or more
+// years of recovery. Source check, 2026-12-05: in Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass.),
+// Doc. 148 of October 29, 2026 vacated under 5 U.S.C. 706(2) the rule's added test that the condition "significantly
+// impairs the individual's ability to comply with the community engagement requirement". Doc. 147 upheld the 12-month
+// look-back and the self-attestation limit. The docket shows no notice of appeal through its last entry (No. 151).
 // 7 CFR 273.24(c)(2)(i) also medically certifies a person who receives disability benefits.
 test('the Medicaid line cites the CMS rule, says the statute list is not complete, and keeps the 5-year recovery limit', () => {
   const why = MODEL_FORM.why.find((row) => row.field === 'Medicaid line, optional');
@@ -138,9 +141,29 @@ test('the Medicaid line cites the CMS rule, says the statute list is not complet
   assert.match(SOURCES.frailRule.label, /42 CFR 435\.554\(c\)\(5\)/);
   assert.match(SOURCES.frailRule.url, /ecfr\.gov\/current\/title-42\/section-435\.554/);
   assert.match(why.reason, /including/);
-  assert.match(why.reason, /significantly/);
+  assert.match(why.reason, /court set aside/);
   assert.match(MODEL_FORM.frailCategories[1], /substance use disorder.*5 or more years/);
   assert.match(MODEL_FORM.frailQuestion, /Medicaid.*work rule/);
+  assert.doesNotMatch(MODEL_FORM.frailQuestion, /hard to meet|limit/, 'the Medicaid line asks only about the groups');
+});
+
+test('the frailty check follows the court order that set aside the work-rule test, and links the order', () => {
+  const frailty = CHECKS.find((check) => check.id === 'frailty');
+  assert.doesNotMatch(frailty.rule, /ability to comply/);
+  assert.match(frailty.ruling.text, /October 29, 2026/);
+  assert.match(frailty.ruling.text, /12-month look-back/);
+  assert.deepEqual(rulingCitation(frailty), {
+    label: 'Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026), Order of Vacatur and Enjoinment, Doc. 148',
+    url: 'https://www.courtlistener.com/docket/73546826/148/commonwealth-of-massachusetts-v-oz/',
+  });
+  assert.equal(rulingCitation(CHECKS.find((check) => check.id === 'signers')), null);
+  const offline = offlinePage();
+  assert.ok(offline.includes('courtlistener.com/docket/73546826/148/'), 'the offline copy links the order');
+  const page = readFileSync(new URL('../src/pages/tools/snap-medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
+  assert.match(page, /set that test\s+aside on October 29, 2026/);
+  for (const [name, text] of [['letter', LETTER.medicaid], ['model form', MODEL_FORM.frailQuestion], ['offline copy', offline]]) {
+    assert.doesNotMatch(text, /significantly impairs the person|hard to meet Medicaid/, name);
+  }
 });
 
 test('the note at the top names disability benefits as a way to skip the statement', () => {
@@ -200,7 +223,8 @@ test('each check names the programs it applies to, and Medicaid has its own chec
 test('the Medicaid checks give each answer the result the rule calls for', () => {
   assert.equal(pick('frailty', 'groups').verdict, 'follows');
   assert.equal(pick('frailty', 'list').verdict, 'mixed');
-  assert.equal(pick('frailty', 'tasks').verdict, 'mixed');
+  assert.equal(pick('frailty', 'groups-limit').verdict, 'asks-more');
+  assert.equal(pick('frailty', 'tasks').verdict, 'asks-more');
   assert.equal(pick('request-route', 'no-way').verdict, 'leaves-out');
   assert.equal(pick('request-route', 'way').verdict, 'follows');
   assert.equal(pick('request-route', 'no-list').verdict, 'follows');
@@ -250,7 +274,8 @@ test('the letter gives the statement each rule asks for and leaves out what was 
   assert.deepEqual(snap, ['To the agency:', 'In my professional judgment, Sample Person is physically or mentally unfit for employment.', 'Signed,']);
   const medicaid = buildLetter({ ...base, programs: ['medicaid'], groups: [2, 4], duration: '7 to 12 months', note: 'Limits lifting.' });
   assert.equal(medicaid.some((line) => /physically or mentally unfit for employment/.test(line)), false, 'no SNAP sentence for a Medicaid letter');
-  assert.match(medicaid[1], /medically frail or otherwise has special medical needs\. The condition significantly impairs the person’s ability to meet the Medicaid work rule\./);
+  assert.match(medicaid[1], /^In my professional judgment, Sample Person is medically frail or otherwise has special medical needs\. The person is in /);
+  assert.doesNotMatch(medicaid[1], /significantly impairs|ability to meet/, 'the court set aside the work-rule test');
   assert.match(medicaid[1], /one of these groups: a disabling mental disorder or a serious or complex medical condition\./);
   assert.ok(medicaid.includes('I expect this to last: 7 to 12 months.'));
   assert.match(buildLetter({ ...base, programs: ['medicaid'], groups: [1, 2] })[1], /a substance use disorder \(not counting 5 or more years of recovery\) or a disabling mental disorder\./, 'the 5-year limit reads as part of the group');
