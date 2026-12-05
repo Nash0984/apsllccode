@@ -406,7 +406,7 @@ export default function TaxCreditsAndBenefitsScreening() {
   useEffect(() => {
     baseTitle.current ??= document.title;
     const name = question?.title ?? (screen === 'results' ? 'Results' : null);
-    document.title = name ? `${hasErrors ? 'Error: ' : ''}${name} – ${baseTitle.current}` : baseTitle.current;
+    document.title = name ? `${hasErrors ? 'Error: ' : ''}${name} | ${baseTitle.current}` : baseTitle.current;
   }, [question, screen, hasErrors]);
 
   const setText = (field: AmountKey, text: string) => { setAnswers((current) => ({ ...current, texts: { ...current.texts, [field]: text } })); };
@@ -542,7 +542,7 @@ export default function TaxCreditsAndBenefitsScreening() {
         )}
 
         {screen === 'results' && results && (
-          <Suspense fallback={<p className="screener-loading" role="status">Working out the result…</p>}>
+          <Suspense fallback={<p className="screener-loading" role="status">Working out the result...</p>}>
             <Results
               household={results}
               who={evaluationFrom(answers.household)}
@@ -582,9 +582,9 @@ export default function TaxCreditsAndBenefitsScreening() {
             that visit with the rules behind each figure.
           </p>
           <ul>
-            <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {SAMPLE_FAMILY.taxYear}. Each line links to its source under “How is this worked out?”</li>
+            <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {SAMPLE_FAMILY.taxYear}. Each line links to its source under "How is this worked out?"</li>
             <li>The SNAP screen runs the same calculation code as our SNAP quality control platform, copied without changes.</li>
-            <li>Tests check the page’s figures against answers worked by hand for 11 households.</li>
+            <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
             <li>The family is fictional. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>
           </ul>
         </ToolAbout>
@@ -599,7 +599,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       <p className="eyebrow"><Link to="/tools" data-testid="link-tool-back">Tools</Link></p>
       <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
       <p className="screener-lede">See what a family may get back at tax time, who counts for each credit, and whether they may get SNAP.</p>
-      <p>5 questions. Have their W-2s, rent and each person’s age at hand. Nothing you type is sent.</p>
+      <p>5 questions. Have their W-2s, rent and each person's age at hand. Nothing you type is sent.</p>
       <button type="button" className="screener-primary screener-start-button" onClick={onStart}>
         Start now
         <svg className="screener-start-arrow" aria-hidden="true" focusable="false" viewBox="0 0 33 40" width="17" height="19"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" /></svg>

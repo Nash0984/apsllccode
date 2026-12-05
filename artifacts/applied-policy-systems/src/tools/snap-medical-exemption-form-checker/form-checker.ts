@@ -78,7 +78,7 @@ export const medicaidCitation = (check: Check): Link | null => {
   return { label: `${source.label}${check.medicaid.paragraph}`, url: source.url };
 };
 
-/** The court order's link for a check whose rule a court changed, as "Commonwealth of Massachusetts v. Oz … , Doc. 148". */
+/** The court order's link for a check whose rule a court changed, as "Commonwealth of Massachusetts v. Oz ... , Doc. 148". */
 export const rulingCitation = (check: Check): Link | null => {
   if (!check.ruling) return null;
   const source = SOURCES[check.ruling.source];
