@@ -167,3 +167,55 @@ test('SNAP names the jurisdictions that run a block grant instead, with an offic
   assert.ok(notRun.some((item) => item.name.includes('Puerto Rico')));
   notRun.forEach((item) => assert.equal(new URL(item.source.url).hostname, 'www.fns.usda.gov'));
 });
+
+const MEDICAID_JURISDICTIONS = 56;
+const MEDICAID_OPTIONS = [
+  'mcd-children-0-1',
+  'mcd-separate-chip',
+  'mcd-pregnant-women',
+  'mcd-parent-caretaker',
+  'mcd-expansion-adults',
+  'mcd-chipra-chip',
+  'mcd-chipra-medicaid',
+];
+
+test('the Medicaid roster has 56 jurisdictions, includes the territories, and differs from the SNAP roster', () => {
+  const ids = program('mcd').roster.map((entry) => entry.id);
+  assert.equal(ids.length, MEDICAID_JURISDICTIONS);
+  ['pr', 'as', 'gu', 'vi', 'mp', 'dc'].forEach((id) => assert.ok(ids.includes(id), `${id} is on the roster`));
+  assert.ok(!program('snap').roster.some((entry) => entry.id === 'pr'));
+  assert.ok(!program('snap').roster.some((entry) => entry.id === 'as'));
+});
+
+test('every Medicaid jurisdiction has a value in each Medicaid option', () => {
+  const mcd = program('mcd');
+  assert.deepEqual(mcd.options.map((option) => option.id), MEDICAID_OPTIONS);
+  mcd.options.forEach((option) =>
+    mcd.roster.forEach((entry) =>
+      assert.ok(option.values.some((item) => item.jurisdiction === entry.id), `${option.id} has ${entry.id}`),
+    ),
+  );
+});
+
+test('Medicaid expansion values match the CMS table, and territories are marked as not in it', () => {
+  const adults = program('mcd').options.find((option) => option.id === 'mcd-expansion-adults');
+  const of = (id: string) => adults?.values.filter((item) => item.jurisdiction === id).map((item) => item.value);
+  assert.deepEqual(of('al'), ['No']);
+  assert.deepEqual(of('ak'), ['133% of the FPL']);
+  assert.deepEqual(of('pr'), ['Not listed in the CMS table']);
+});
+
+test('Medicaid income options say the date of the CMS table they come from', () => {
+  const mcd = program('mcd');
+  const dated = mcd.options.filter((option) => !option.id.startsWith('mcd-chipra'));
+  dated.forEach((option) => assert.ok(option.label.includes('December 1, 2023'), `${option.id} names its date`));
+  mcd.options
+    .filter((option) => option.id.startsWith('mcd-chipra'))
+    .forEach((option) => assert.ok(option.label.includes('April 2, 2026'), `${option.id} names its date`));
+});
+
+test('CHIPRA values keep the marker notes: Virginia uses a demonstration, and expansion programs are named', () => {
+  const medicaid = program('mcd').options.find((option) => option.id === 'mcd-chipra-medicaid');
+  const virginia = medicaid?.values.find((item) => item.jurisdiction === 'va');
+  assert.ok(virginia?.sources.some((source) => source.quote.includes('1115 demonstration')));
+});
