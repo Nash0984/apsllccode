@@ -138,9 +138,9 @@ export default function StateAccessOptions() {
         <li>A jurisdiction missing from a table does not run that program, or runs it under another name.</li>
       </ul>
       <nav aria-label="Programs on this page">
-        <ul className="usa-button-group">
+        <ul className="usa-list usa-list--unstyled">
           {PROGRAMS.map(({ id, label }) => (
-            <li key={id} className="usa-button-group__item">
+            <li key={id} className="margin-bottom-1">
               <button
                 type="button"
                 className={id === selected ? 'usa-button' : 'usa-button usa-button--outline'}
