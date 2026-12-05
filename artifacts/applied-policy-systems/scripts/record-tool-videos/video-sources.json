@@ -1,5 +1,8 @@
 {
   "maxAgeDays": 90,
+  "ignore": [
+    "artifacts/applied-policy-systems/src/tools/shared-files.json"
+  ],
   "shared": [
     "artifacts/applied-policy-systems/src/main.tsx",
     "artifacts/applied-policy-systems/src/App.tsx",
@@ -8,7 +11,6 @@
     "artifacts/applied-policy-systems/src/styles/*",
     "artifacts/applied-policy-systems/src/pages/Tools.tsx",
     "artifacts/applied-policy-systems/src/pages/tools/tools.css",
-    "artifacts/applied-policy-systems/src/tools/shared-files.json",
     "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs"
   ],
   "videos": {

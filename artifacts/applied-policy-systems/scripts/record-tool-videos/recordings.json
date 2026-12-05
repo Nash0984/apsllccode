@@ -42,7 +42,6 @@
         "artifacts/applied-policy-systems/src/tools/rules-engine/qc-platform/settings/rules/snap-qc-liability.json": "72caea7bdc7807fc640802e9132cb57649237fe49b47eeafd02f2edfd962661f",
         "artifacts/applied-policy-systems/src/tools/rules-engine/qc-platform/settings/rules/snap.json": "2efe7f62b8251311dfee828a863f1f4e1ee6242f232042b3fcd8485afb701b57",
         "artifacts/applied-policy-systems/src/tools/rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
-        "artifacts/applied-policy-systems/src/tools/shared-files.json": "77ff46a1532434c0a387cb199e1f5d0979072833dc51a514c7a972d8df2348b6",
         "artifacts/applied-policy-systems/src/tools/tax-credits-and-benefits-screening/expected-results.json": "7dd0d15ea83ff99fdb9dad55ada4b3f00cf733c329b39faac02e768c767e9ce7",
         "artifacts/applied-policy-systems/src/tools/tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "5b4f508538c02c2c7b3380b4c1a24ecf262800d62e54e9a64797802be469c29d",
         "artifacts/applied-policy-systems/src/tools/tax-credits-and-benefits-screening/household.d.ts": "fec1b7aab265b6da28a97e94810314bc7b658b8863af4c9041df62f8290c7fc2",
@@ -75,8 +74,7 @@
         "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/sample-documents.jpg": "800addf9593aba90e470215d16f03c4847b273d83e7bd46e45ecb655edaa4aa6",
         "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/sample-green-card.webp": "ccb6ff258069508cac101b587e710d31080791a7f8ebd038fb7c2946ebb83016",
         "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/sample-i94.webp": "7cdf411cab5958706cba862940da6c361739a0f22b3ac6f334101df57141573d",
-        "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/sample-work-permit.webp": "c5f78c0403956ca3a9d274ac687f8245cdec8c336930aad5f475a54586518234",
-        "artifacts/applied-policy-systems/src/tools/shared-files.json": "77ff46a1532434c0a387cb199e1f5d0979072833dc51a514c7a972d8df2348b6"
+        "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/sample-work-permit.webp": "c5f78c0403956ca3a9d274ac687f8245cdec8c336930aad5f475a54586518234"
       }
     },
     "snap-medical-exemption-form-checker": {
@@ -97,7 +95,6 @@
         "artifacts/applied-policy-systems/src/styles/responsive-layout.css": "283044ef9e70325e204b5574291c6a9a7db59b599e2f184fea96d50335f01493",
         "artifacts/applied-policy-systems/src/styles/tool-pages.css": "ab3fbef160c13c05f5d948b28940b33e55c31b13c126798bb073ae6056758014",
         "artifacts/applied-policy-systems/src/styles/uswds-theme.scss": "daa15460212d75cb17ec40bacf80db3a13659c17fb3b6fb654dda20e3ddf45dc",
-        "artifacts/applied-policy-systems/src/tools/shared-files.json": "77ff46a1532434c0a387cb199e1f5d0979072833dc51a514c7a972d8df2348b6",
         "artifacts/applied-policy-systems/src/tools/snap-medical-exemption-form-checker/form-checker.ts": "c9886070cd29b2edd2fa25c41d8913287f7b0d729164e159d2604a53b7239865",
         "artifacts/applied-policy-systems/src/tools/snap-medical-exemption-form-checker/form-checks.json": "e57c56bed45c1d86064657f535cc32d227b62d4b6ce57f92600661253118e0a6",
         "artifacts/applied-policy-systems/src/tools/snap-medical-exemption-form-checker/offline-page.ts": "1152c1e2de6358a55c07327f3f40f2c0c4f59ad42b516b2922ba683f549727bc"
@@ -129,8 +126,7 @@
         "artifacts/applied-policy-systems/src/tools/plain-language-public-benefits-glossary/schema/jurisdictions.json": "4f8bc2118b57fb98843d98e9c3a0e0934d77f0d13fb400d41be126041039debb",
         "artifacts/applied-policy-systems/src/tools/plain-language-public-benefits-glossary/schema/lint_spec.json": "b99716e2583d7921ea5d18685fd5873da4f3d5e28db265d82c3aa01f547dadf0",
         "artifacts/applied-policy-systems/src/tools/plain-language-public-benefits-glossary/schema/manifest.json": "100ffe8bb49cbd5afbd3f288be87e007f4fef4b8f2d07b86742c5f5b9fc41b44",
-        "artifacts/applied-policy-systems/src/tools/plain-language-public-benefits-glossary/schema/parameters.json": "e7dc3a528a249d731ac9932fe82aaf4b181a8d8cc76a24ee4976c72dfb2c63ce",
-        "artifacts/applied-policy-systems/src/tools/shared-files.json": "77ff46a1532434c0a387cb199e1f5d0979072833dc51a514c7a972d8df2348b6"
+        "artifacts/applied-policy-systems/src/tools/plain-language-public-benefits-glossary/schema/parameters.json": "e7dc3a528a249d731ac9932fe82aaf4b181a8d8cc76a24ee4976c72dfb2c63ce"
       }
     }
   }
