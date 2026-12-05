@@ -260,3 +260,34 @@ test('a WIC agency missing from a waiver list cites the list heading, not the ru
 test('every WIC option says the waivers ran until September 30, 2026 unless FNA extended them', () => {
   program('wic').options.forEach((option) => assert.ok(option.definition.includes('Sept. 30, 2026'), option.id));
 });
+
+const LIHEAP_GRANTEES = 56;
+
+test('the LIHEAP roster has 56 grantees: 50 states, DC and 5 territories, with no tribal grantees', () => {
+  const roster = program('liheap').roster;
+  assert.equal(roster.length, LIHEAP_GRANTEES);
+  assert.ok(roster.every((entry) => entry.kind !== 'tribal'));
+  ['dc', 'pr', 'gu', 'vi', 'as', 'mp'].forEach((id) => assert.ok(roster.some((entry) => entry.id === id), id));
+});
+
+test('every LIHEAP grantee has a value in each LIHEAP option', () => {
+  const liheap = program('liheap');
+  assert.equal(liheap.options.length, 4);
+  liheap.options.forEach((option) =>
+    liheap.roster.forEach((entry) =>
+      assert.ok(option.values.some((item) => item.jurisdiction === entry.id), `${option.id} has ${entry.id}`),
+    ),
+  );
+});
+
+test('LIHEAP says the poverty figure is a federal ceiling, and shows no state median income for the four other territories', () => {
+  const liheap = program('liheap');
+  const poverty = liheap.options.find((option) => option.id === 'fpg150-4p');
+  assert.ok(poverty?.definition.includes('not the limit the grantee chose'));
+  const median = liheap.options.find((option) => option.id === 'smi60-4p');
+  ['as', 'gu', 'mp', 'vi'].forEach((id) => {
+    const item = median?.values.find((value) => value.jurisdiction === id);
+    assert.equal(item?.status, 'not_verified');
+    assert.equal(item?.value, null);
+  });
+});

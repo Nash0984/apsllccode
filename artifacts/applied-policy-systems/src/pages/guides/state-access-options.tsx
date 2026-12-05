@@ -125,7 +125,7 @@ export default function StateAccessOptions() {
       sources={program ? pagesBehind(program).map((url) => <Cite key={url} href={url}>{pageName(url)}</Cite>) : []}
     >
       <p>
-        Federal rules set the floor for SNAP, Medicaid and CHIP, and WIC. Each jurisdiction picks among the options those
+        Federal rules set the floor for SNAP, Medicaid and CHIP, WIC and LIHEAP. Each jurisdiction picks among the options those
         rules allow, so two neighbors can treat the same household differently. The programs do not cover the same
         jurisdictions, so each table has its own list.
       </p>
@@ -134,6 +134,7 @@ export default function StateAccessOptions() {
         <li>Every value sits next to the exact words of its source. Open the passages in the last column to read them.</li>
         <li>“Not verified” means the official page did not confirm the value on {GUIDES_CHECKED_ON}. We show no number.</li>
         <li>A value with a group in brackets applies to that group. Other households follow the line without brackets.</li>
+        <li>Some columns, such as most LIHEAP columns, give a federal figure for each grantee, not a choice the grantee made. The column notes say which.</li>
         <li>A jurisdiction missing from a table does not run that program, or runs it under another name.</li>
       </ul>
       <nav aria-label="Programs on this page">

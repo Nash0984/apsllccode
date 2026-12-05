@@ -55,6 +55,7 @@ export const PROGRAMS = [
   { id: 'snap', label: 'SNAP: broad-based categorical eligibility' },
   { id: 'mcd', label: 'Medicaid and CHIP' },
   { id: 'wic', label: 'WIC' },
+  { id: 'liheap', label: 'LIHEAP' },
 ] as const;
 
 export type ProgramId = (typeof PROGRAMS)[number]['id'];
@@ -83,6 +84,7 @@ const LOADERS: Record<ProgramId, () => Promise<Loaded>> = {
   snap: () => import('./state-access-options-data/snap.json', { with: { type: 'json' } }),
   mcd: () => import('./state-access-options-data/mcd.json', { with: { type: 'json' } }),
   wic: () => import('./state-access-options-data/wic.json', { with: { type: 'json' } }),
+  liheap: () => import('./state-access-options-data/liheap.json', { with: { type: 'json' } }),
 };
 
 export async function loadProgram(id: ProgramId): Promise<Program> {

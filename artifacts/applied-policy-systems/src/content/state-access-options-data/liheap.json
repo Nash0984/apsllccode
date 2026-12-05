@@ -1,0 +1,3962 @@
+{
+  "id": "liheap",
+  "label": "LIHEAP",
+  "roster": [
+    {
+      "id": "al",
+      "name": "Alabama",
+      "kind": "state"
+    },
+    {
+      "id": "ak",
+      "name": "Alaska",
+      "kind": "state"
+    },
+    {
+      "id": "as",
+      "name": "American Samoa",
+      "kind": "territory"
+    },
+    {
+      "id": "az",
+      "name": "Arizona",
+      "kind": "state"
+    },
+    {
+      "id": "ar",
+      "name": "Arkansas",
+      "kind": "state"
+    },
+    {
+      "id": "ca",
+      "name": "California",
+      "kind": "state"
+    },
+    {
+      "id": "co",
+      "name": "Colorado",
+      "kind": "state"
+    },
+    {
+      "id": "ct",
+      "name": "Connecticut",
+      "kind": "state"
+    },
+    {
+      "id": "de",
+      "name": "Delaware",
+      "kind": "state"
+    },
+    {
+      "id": "dc",
+      "name": "District of Columbia",
+      "kind": "district"
+    },
+    {
+      "id": "fl",
+      "name": "Florida",
+      "kind": "state"
+    },
+    {
+      "id": "ga",
+      "name": "Georgia",
+      "kind": "state"
+    },
+    {
+      "id": "gu",
+      "name": "Guam",
+      "kind": "territory"
+    },
+    {
+      "id": "hi",
+      "name": "Hawaii",
+      "kind": "state"
+    },
+    {
+      "id": "id",
+      "name": "Idaho",
+      "kind": "state"
+    },
+    {
+      "id": "il",
+      "name": "Illinois",
+      "kind": "state"
+    },
+    {
+      "id": "in",
+      "name": "Indiana",
+      "kind": "state"
+    },
+    {
+      "id": "ia",
+      "name": "Iowa",
+      "kind": "state"
+    },
+    {
+      "id": "ks",
+      "name": "Kansas",
+      "kind": "state"
+    },
+    {
+      "id": "ky",
+      "name": "Kentucky",
+      "kind": "state"
+    },
+    {
+      "id": "la",
+      "name": "Louisiana",
+      "kind": "state"
+    },
+    {
+      "id": "me",
+      "name": "Maine",
+      "kind": "state"
+    },
+    {
+      "id": "md",
+      "name": "Maryland",
+      "kind": "state"
+    },
+    {
+      "id": "ma",
+      "name": "Massachusetts",
+      "kind": "state"
+    },
+    {
+      "id": "mi",
+      "name": "Michigan",
+      "kind": "state"
+    },
+    {
+      "id": "mn",
+      "name": "Minnesota",
+      "kind": "state"
+    },
+    {
+      "id": "ms",
+      "name": "Mississippi",
+      "kind": "state"
+    },
+    {
+      "id": "mo",
+      "name": "Missouri",
+      "kind": "state"
+    },
+    {
+      "id": "mt",
+      "name": "Montana",
+      "kind": "state"
+    },
+    {
+      "id": "ne",
+      "name": "Nebraska",
+      "kind": "state"
+    },
+    {
+      "id": "nv",
+      "name": "Nevada",
+      "kind": "state"
+    },
+    {
+      "id": "nh",
+      "name": "New Hampshire",
+      "kind": "state"
+    },
+    {
+      "id": "nj",
+      "name": "New Jersey",
+      "kind": "state"
+    },
+    {
+      "id": "nm",
+      "name": "New Mexico",
+      "kind": "state"
+    },
+    {
+      "id": "ny",
+      "name": "New York",
+      "kind": "state"
+    },
+    {
+      "id": "nc",
+      "name": "North Carolina",
+      "kind": "state"
+    },
+    {
+      "id": "nd",
+      "name": "North Dakota",
+      "kind": "state"
+    },
+    {
+      "id": "mp",
+      "name": "Northern Mariana Islands",
+      "kind": "territory"
+    },
+    {
+      "id": "oh",
+      "name": "Ohio",
+      "kind": "state"
+    },
+    {
+      "id": "ok",
+      "name": "Oklahoma",
+      "kind": "state"
+    },
+    {
+      "id": "or",
+      "name": "Oregon",
+      "kind": "state"
+    },
+    {
+      "id": "pa",
+      "name": "Pennsylvania",
+      "kind": "state"
+    },
+    {
+      "id": "pr",
+      "name": "Puerto Rico",
+      "kind": "territory"
+    },
+    {
+      "id": "ri",
+      "name": "Rhode Island",
+      "kind": "state"
+    },
+    {
+      "id": "sc",
+      "name": "South Carolina",
+      "kind": "state"
+    },
+    {
+      "id": "sd",
+      "name": "South Dakota",
+      "kind": "state"
+    },
+    {
+      "id": "tn",
+      "name": "Tennessee",
+      "kind": "state"
+    },
+    {
+      "id": "tx",
+      "name": "Texas",
+      "kind": "state"
+    },
+    {
+      "id": "ut",
+      "name": "Utah",
+      "kind": "state"
+    },
+    {
+      "id": "vt",
+      "name": "Vermont",
+      "kind": "state"
+    },
+    {
+      "id": "vi",
+      "name": "Virgin Islands",
+      "kind": "territory"
+    },
+    {
+      "id": "va",
+      "name": "Virginia",
+      "kind": "state"
+    },
+    {
+      "id": "wa",
+      "name": "Washington",
+      "kind": "state"
+    },
+    {
+      "id": "wv",
+      "name": "West Virginia",
+      "kind": "state"
+    },
+    {
+      "id": "wi",
+      "name": "Wisconsin",
+      "kind": "state"
+    },
+    {
+      "id": "wy",
+      "name": "Wyoming",
+      "kind": "state"
+    }
+  ],
+  "rosterSource": {
+    "label": "HHS ACF, LIHEAP Map State and Territory Contact Listing",
+    "url": "https://acf.gov/ocs/data/map/liheap-map-state-and-territory-contact-listing",
+    "quote": "Wyoming Puerto Rico Virgin Islands American Samoa Northern Mariana Islands Guam",
+    "read": "2026-12-05"
+  },
+  "options": [
+    {
+      "id": "fy26-award",
+      "label": "Total federal LIHEAP award, FY2026",
+      "definition": "The cumulative FY2026 federal LIHEAP award to the grantee: the continuing-resolution block grant, the infrastructure-law funds and the final-release block grant, from the HHS funding table.",
+      "values": [
+        {
+          "jurisdiction": "al",
+          "value": "$58,667,004",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Alabama row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Alabama $51,452,025 $1,248,405 $5,966,574 $58,667,004",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ak",
+          "value": "$12,158,576",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Alaska row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Alaska $10,645,190 $277,127 $1,236,259 $12,158,576",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "as",
+          "value": "$340,849",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, American Samoa row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "American Samoa $298,913 $7,549 $34,387 $340,849",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "az",
+          "value": "$35,474,431",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Arizona row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Arizona $30,106,541 $1,665,261 $3,702,629 $35,474,431",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "$35,109,772",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Arkansas row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Arkansas $31,485,775 $125,577 $3,498,420 $35,109,772",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ca",
+          "value": "$242,108,452",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, California row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "California $212,109,167 $5,339,144 $24,660,141 $242,108,452",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "$55,507,474",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Colorado row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Colorado $49,956,727 $0 $5,550,747 $55,507,474",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ct",
+          "value": "$90,222,435",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Connecticut row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Connecticut $76,696,375 $3,933,466 $9,592,594 $90,222,435",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "de",
+          "value": "$13,955,416",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Delaware row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Delaware $12,225,578 $307,665 $1,422,173 $13,955,416",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "dc",
+          "value": "$12,655,521",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, District of Columbia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "District of Columbia $11,080,289 $288,453 $1,286,779 $12,655,521",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "fl",
+          "value": "$121,578,634",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Florida row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Florida $103,181,708 $5,707,205 $12,689,721 $121,578,634",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "$96,141,634",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Georgia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Georgia $81,593,761 $4,513,129 $10,034,744 $96,141,634",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "gu",
+          "value": "$747,302",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Guam row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Guam $655,356 $16,551 $75,395 $747,302",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "hi",
+          "value": "$8,596,051",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Hawaii row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Hawaii $7,560,091 $164,543 $871,417 $8,596,051",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "id",
+          "value": "$23,183,784",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Idaho row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Idaho $20,298,100 $528,420 $2,357,264 $23,183,784",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "il",
+          "value": "$199,837,523",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Illinois row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Illinois $175,676,862 $4,373,200 $19,787,461 $199,837,523",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "in",
+          "value": "$87,120,620",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Indiana row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Indiana $76,010,359 $2,265,774 $8,844,487 $87,120,620",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ia",
+          "value": "$58,805,299",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Iowa row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Iowa $52,044,397 $846,350 $5,914,552 $58,805,299",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ks",
+          "value": "$38,635,084",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Kansas row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Kansas $34,599,209 $191,519 $3,844,356 $38,635,084",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ky",
+          "value": "$56,497,880",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Kentucky row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Kentucky $50,848,092 $0 $5,649,788 $56,497,880",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "la",
+          "value": "$56,959,058",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Louisiana row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Louisiana $51,263,152 $0 $5,695,906 $56,959,058",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "me",
+          "value": "$42,697,525",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Maine row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Maine $37,041,104 $1,280,506 $4,375,915 $42,697,525",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "md",
+          "value": "$84,754,189",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Maryland row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Maryland $73,564,327 $2,465,280 $8,724,582 $84,754,189",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": "$163,276,528",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Massachusetts row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Massachusetts $139,606,133 $6,492,479 $17,177,916 $163,276,528",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mi",
+          "value": "$183,316,283",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Michigan row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Michigan $160,149,073 $4,596,342 $18,570,868 $183,316,283",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mn",
+          "value": "$125,349,065",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Minnesota row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Minnesota $110,937,562 $1,804,075 $12,607,428 $125,349,065",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ms",
+          "value": "$36,723,579",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Mississippi row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Mississippi $32,144,630 $839,436 $3,739,513 $36,723,579",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mo",
+          "value": "$92,429,331",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Missouri row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Missouri $79,388,092 $3,386,161 $9,655,078 $92,429,331",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mt",
+          "value": "$23,583,999",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Montana row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Montana $20,648,503 $537,540 $2,397,956 $23,583,999",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ne",
+          "value": "$35,774,584",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Nebraska row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Nebraska $31,321,285 $815,806 $3,637,493 $35,774,584",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nv",
+          "value": "$17,455,286",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Nevada row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Nevada $14,814,004 $819,394 $1,821,888 $17,455,286",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nh",
+          "value": "$33,348,323",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, New Hampshire row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "New Hampshire $28,770,312 $1,117,380 $3,460,631 $33,348,323",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nj",
+          "value": "$134,638,747",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, New Jersey row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "New Jersey $117,400,027 $3,548,829 $13,689,891 $134,638,747",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nm",
+          "value": "$20,080,797",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, New Mexico row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "New Mexico $18,072,717 $0 $2,008,080 $20,080,797",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "$401,241,711",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, New York row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "New York $355,110,557 $5,774,839 $40,356,315 $401,241,711",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "$105,102,928",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, North Carolina row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "North Carolina $94,592,635 $0 $10,510,293 $105,102,928",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nd",
+          "value": "$23,595,315",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, North Dakota row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "North Dakota $20,658,409 $537,798 $2,399,108 $23,595,315",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mp",
+          "value": "$259,557",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Northern Mariana Islands row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Northern Mariana Islands $227,623 $5,748 $26,186 $259,557",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "oh",
+          "value": "$181,249,518",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Ohio row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Ohio $156,374,903 $6,107,567 $18,767,048 $181,249,518",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ok",
+          "value": "$40,969,043",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Oklahoma row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Oklahoma $35,993,758 $848,075 $4,127,210 $40,969,043",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "or",
+          "value": "$40,482,105",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Oregon row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Oregon $36,433,895 $0 $4,048,210 $40,482,105",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "$232,495,503",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Pennsylvania row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Pennsylvania $200,740,743 $7,723,088 $24,031,672 $232,495,503",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pr",
+          "value": "$18,550,050",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Puerto Rico row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Puerto Rico $16,267,678 $410,851 $1,871,521 $18,550,050",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ri",
+          "value": "$26,792,128",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Rhode Island row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Rhode Island $23,458,656 $610,342 $2,723,130 $26,792,128",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sc",
+          "value": "$49,367,067",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, South Carolina row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "South Carolina $44,430,360 $0 $4,936,707 $49,367,067",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sd",
+          "value": "$21,279,081",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, South Dakota row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "South Dakota $18,630,476 $485,006 $2,163,599 $21,279,081",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tn",
+          "value": "$69,833,695",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Tennessee row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Tennessee $62,850,325 $0 $6,983,370 $69,833,695",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tx",
+          "value": "$202,298,015",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Texas row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Texas $171,686,866 $9,496,375 $21,114,774 $202,298,015",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ut",
+          "value": "$28,623,011",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Utah row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Utah $25,060,307 $652,394 $2,910,310 $28,623,011",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vt",
+          "value": "$23,126,077",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Vermont row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Vermont $20,247,575 $527,105 $2,351,397 $23,126,077",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vi",
+          "value": "$706,656",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Virgin Islands row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Virgin Islands $619,709 $15,651 $71,296 $706,656",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "va",
+          "value": "$103,925,790",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Virginia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Virginia $90,589,994 $2,714,024 $10,621,772 $103,925,790",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wa",
+          "value": "$61,537,386",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Washington row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Washington $54,616,601 $830,437 $6,090,348 $61,537,386",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wv",
+          "value": "$35,169,635",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, West Virginia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "West Virginia $30,792,073 $801,608 $3,575,954 $35,169,635",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wi",
+          "value": "$112,832,158",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Wisconsin row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Wisconsin $99,859,735 $1,623,927 $11,348,496 $112,832,158",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wy",
+          "value": "$11,058,068",
+          "status": "verified",
+          "scope": "FY2026 cumulative award, regular block grant and IIJA funds, released 2025-11-28 and 2026-04-17",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP final FY2026 block grant release state funding table, Wyoming row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/Final-Table_FY26-Final-Release_States_02.2026_APPRISE-Edit---JJ-4-23-2026_0.pdf",
+              "quote": "Wyoming $9,681,671 $252,042 $1,124,355 $11,058,068",
+              "read": "2026-12-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smi60-4p",
+      "label": "60 percent of state median income, four-person household, FY2027",
+      "definition": "The highest income limit, by state median income, that HHS says the grantee may use for a four-person household in FY2027. The grantee sets its own limit at or below the greater of this figure and 150 percent of poverty. HHS publishes the figure for the 50 states, DC and Puerto Rico only.",
+      "values": [
+        {
+          "jurisdiction": "al",
+          "value": "$61,426",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Alabama row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Alabama $102,377 $31,941 $41,769 $51,597 $61,426 $71,254 $81,082",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ak",
+          "value": "$83,547",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Alaska row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Alaska $139,246 $43,444 $56,811 $70,179 $83,547 $96,914 $110,282",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "as",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "az",
+          "value": "$67,767",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Arizona row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Arizona $112,946 $35,238 $46,081 $56,924 $67,767 $78,609 $89,452",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "$56,776",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Arkansas row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Arkansas $94,627 $29,523 $38,607 $47,691 $56,776 $65,860 $74,944",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ca",
+          "value": "$79,812",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, California row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "California $133,021 $41,502 $54,272 $67,042 $79,812 $92,581 $105,351",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "$87,106",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Colorado row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Colorado $145,177 $45,295 $59,232 $73,169 $87,106 $101,042 $114,979",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ct",
+          "value": "$93,681",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Connecticut row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Connecticut $156,135 $48,714 $63,703 $78,692 $93,681 $108,669 $123,658",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "de",
+          "value": "$77,654",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Delaware row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Delaware $129,424 $40,380 $52,804 $65,229 $77,654 $90,078 $102,503",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "dc",
+          "value": "$121,200",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, District of Columbia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "District of Columbia $202,000 $63,024 $82,416 $101,808 $121,200 $140,592 $159,984",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "fl",
+          "value": "$64,873",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Florida row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Florida $108,122 $33,733 $44,113 $54,493 $64,873 $75,252 $85,632",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "$69,070",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Georgia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Georgia $115,118 $35,916 $46,967 $58,018 $69,070 $80,121 $91,172",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "gu",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "hi",
+          "value": "$83,077",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Hawaii row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Hawaii $138,463 $43,200 $56,492 $69,784 $83,077 $96,369 $109,661",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "id",
+          "value": "$65,443",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Idaho row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Idaho $109,072 $34,030 $44,501 $54,972 $65,443 $75,913 $86,384",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "il",
+          "value": "$79,405",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Illinois row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Illinois $132,343 $41,290 $53,995 $66,700 $79,405 $92,109 $104,814",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "in",
+          "value": "$66,607",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Indiana row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Indiana $111,012 $34,635 $45,292 $55,949 $66,607 $77,264 $87,921",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ia",
+          "value": "$73,361",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Iowa row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Iowa $122,269 $38,147 $49,885 $61,623 $73,361 $85,098 $96,836",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ks",
+          "value": "$70,641",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Kansas row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Kansas $117,736 $36,733 $48,035 $59,338 $70,641 $81,943 $93,246",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ky",
+          "value": "$62,479",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Kentucky row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Kentucky $104,132 $32,489 $42,485 $52,482 $62,479 $72,475 $82,472",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "la",
+          "value": "$60,381",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Louisiana row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Louisiana $100,636 $31,398 $41,059 $50,720 $60,381 $70,041 $79,702",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "me",
+          "value": "$73,213",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Maine row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Maine $122,022 $38,070 $49,784 $61,498 $73,213 $84,927 $96,641",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "md",
+          "value": "$94,912",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Maryland row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Maryland $158,187 $49,354 $64,540 $79,726 $94,912 $110,097 $125,283",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": "$103,049",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Massachusetts row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Massachusetts $171,749 $53,585 $70,073 $86,561 $103,049 $119,536 $136,024",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mi",
+          "value": "$71,871",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Michigan row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Michigan $119,786 $37,372 $48,872 $60,371 $71,871 $83,370 $94,869",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mn",
+          "value": "$88,763",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Minnesota row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Minnesota $147,939 $46,156 $60,358 $74,560 $88,763 $102,965 $117,167",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ms",
+          "value": "$54,015",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Mississippi row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Mississippi $90,025 $28,087 $36,730 $45,372 $54,015 $62,657 $71,299",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mo",
+          "value": "$67,882",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Missouri row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Missouri $113,137 $35,298 $46,159 $57,020 $67,882 $78,743 $89,604",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mt",
+          "value": "$69,463",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Montana row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Montana $115,773 $36,120 $47,234 $58,348 $69,463 $80,577 $91,691",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ne",
+          "value": "$73,106",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Nebraska row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Nebraska $121,844 $38,015 $49,712 $61,409 $73,106 $84,802 $96,499",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nv",
+          "value": "$63,016",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Nevada row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Nevada $105,027 $32,768 $42,850 $52,933 $63,016 $73,098 $83,181",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nh",
+          "value": "$93,680",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, New Hampshire row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "New Hampshire $156,134 $48,713 $63,702 $78,691 $93,680 $108,668 $123,657",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nj",
+          "value": "$98,602",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, New Jersey row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "New Jersey $164,337 $51,273 $67,049 $82,825 $98,602 $114,378 $130,154",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nm",
+          "value": "$55,489",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, New Mexico row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "New Mexico $92,482 $28,854 $37,732 $46,610 $55,489 $64,367 $73,245",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "$82,230",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, New York row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "New York $137,050 $42,759 $55,916 $69,073 $82,230 $95,386 $108,543",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "$67,803",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, North Carolina row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "North Carolina $113,006 $35,257 $46,106 $56,954 $67,803 $78,651 $89,499",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nd",
+          "value": "$79,532",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, North Dakota row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "North Dakota $132,554 $41,356 $54,081 $66,806 $79,532 $92,257 $104,982",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mp",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "oh",
+          "value": "$70,686",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Ohio row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Ohio $117,810 $36,756 $48,066 $59,376 $70,686 $81,995 $93,305",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ok",
+          "value": "$57,916",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Oklahoma row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Oklahoma $96,528 $30,116 $39,382 $48,649 $57,916 $67,182 $76,449",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "or",
+          "value": "$77,550",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Oregon row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Oregon $129,250 $40,326 $52,734 $65,142 $77,550 $89,958 $102,366",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "$77,809",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Pennsylvania row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Pennsylvania $129,682 $40,460 $52,910 $65,359 $77,809 $90,258 $102,707",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pr",
+          "value": "$26,821",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Puerto Rico row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Puerto Rico $44,703 $13,946 $18,238 $22,529 $26,821 $31,112 $35,403",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ri",
+          "value": "$83,481",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Rhode Island row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Rhode Island $139,136 $43,410 $56,767 $70,124 $83,481 $96,837 $110,194",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sc",
+          "value": "$63,882",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, South Carolina row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "South Carolina $106,470 $33,218 $43,439 $53,660 $63,882 $74,103 $84,324",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sd",
+          "value": "$70,801",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, South Dakota row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "South Dakota $118,003 $36,816 $48,144 $59,472 $70,801 $82,129 $93,457",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tn",
+          "value": "$63,196",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Tennessee row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Tennessee $105,327 $32,861 $42,973 $53,084 $63,196 $73,307 $83,418",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tx",
+          "value": "$67,343",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Texas row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Texas $112,239 $35,018 $45,793 $56,568 $67,343 $78,117 $88,892",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ut",
+          "value": "$73,444",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Utah row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Utah $122,407 $38,190 $49,941 $61,692 $73,444 $85,195 $96,946",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vt",
+          "value": "$81,195",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Vermont row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Vermont $135,326 $42,221 $55,212 $68,203 $81,195 $94,186 $107,177",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "va",
+          "value": "$86,109",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Virginia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Virginia $143,516 $44,776 $58,554 $72,331 $86,109 $99,886 $113,663",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wa",
+          "value": "$88,089",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Washington row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Washington $146,816 $45,806 $59,900 $73,994 $88,089 $102,183 $116,277",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wv",
+          "value": "$58,852",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, West Virginia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "West Virginia $98,088 $30,603 $40,019 $49,435 $58,852 $68,268 $77,684",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wi",
+          "value": "$76,661",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Wisconsin row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Wisconsin $127,769 $39,863 $52,129 $64,395 $76,661 $88,926 $101,192",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wy",
+          "value": "$68,959",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Wyoming row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Wyoming $114,932 $35,858 $46,892 $57,925 $68,959 $79,992 $91,025",
+              "read": "2026-12-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smi60-1p",
+      "label": "60 percent of state median income, one-person household, FY2027",
+      "definition": "The same HHS state-median-income ceiling for a one-person household in FY2027. HHS publishes the figure for the 50 states, DC and Puerto Rico only.",
+      "values": [
+        {
+          "jurisdiction": "al",
+          "value": "$31,941",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Alabama row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Alabama $102,377 $31,941 $41,769 $51,597 $61,426 $71,254 $81,082",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ak",
+          "value": "$43,444",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Alaska row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Alaska $139,246 $43,444 $56,811 $70,179 $83,547 $96,914 $110,282",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "as",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "az",
+          "value": "$35,238",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Arizona row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Arizona $112,946 $35,238 $46,081 $56,924 $67,767 $78,609 $89,452",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "$29,523",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Arkansas row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Arkansas $94,627 $29,523 $38,607 $47,691 $56,776 $65,860 $74,944",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ca",
+          "value": "$41,502",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, California row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "California $133,021 $41,502 $54,272 $67,042 $79,812 $92,581 $105,351",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "$45,295",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Colorado row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Colorado $145,177 $45,295 $59,232 $73,169 $87,106 $101,042 $114,979",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ct",
+          "value": "$48,714",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Connecticut row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Connecticut $156,135 $48,714 $63,703 $78,692 $93,681 $108,669 $123,658",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "de",
+          "value": "$40,380",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Delaware row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Delaware $129,424 $40,380 $52,804 $65,229 $77,654 $90,078 $102,503",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "dc",
+          "value": "$63,024",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, District of Columbia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "District of Columbia $202,000 $63,024 $82,416 $101,808 $121,200 $140,592 $159,984",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "fl",
+          "value": "$33,733",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Florida row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Florida $108,122 $33,733 $44,113 $54,493 $64,873 $75,252 $85,632",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "$35,916",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Georgia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Georgia $115,118 $35,916 $46,967 $58,018 $69,070 $80,121 $91,172",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "gu",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "hi",
+          "value": "$43,200",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Hawaii row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Hawaii $138,463 $43,200 $56,492 $69,784 $83,077 $96,369 $109,661",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "id",
+          "value": "$34,030",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Idaho row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Idaho $109,072 $34,030 $44,501 $54,972 $65,443 $75,913 $86,384",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "il",
+          "value": "$41,290",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Illinois row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Illinois $132,343 $41,290 $53,995 $66,700 $79,405 $92,109 $104,814",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "in",
+          "value": "$34,635",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Indiana row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Indiana $111,012 $34,635 $45,292 $55,949 $66,607 $77,264 $87,921",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ia",
+          "value": "$38,147",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Iowa row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Iowa $122,269 $38,147 $49,885 $61,623 $73,361 $85,098 $96,836",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ks",
+          "value": "$36,733",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Kansas row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Kansas $117,736 $36,733 $48,035 $59,338 $70,641 $81,943 $93,246",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ky",
+          "value": "$32,489",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Kentucky row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Kentucky $104,132 $32,489 $42,485 $52,482 $62,479 $72,475 $82,472",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "la",
+          "value": "$31,398",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Louisiana row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Louisiana $100,636 $31,398 $41,059 $50,720 $60,381 $70,041 $79,702",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "me",
+          "value": "$38,070",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Maine row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Maine $122,022 $38,070 $49,784 $61,498 $73,213 $84,927 $96,641",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "md",
+          "value": "$49,354",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Maryland row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Maryland $158,187 $49,354 $64,540 $79,726 $94,912 $110,097 $125,283",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": "$53,585",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Massachusetts row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Massachusetts $171,749 $53,585 $70,073 $86,561 $103,049 $119,536 $136,024",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mi",
+          "value": "$37,372",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Michigan row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Michigan $119,786 $37,372 $48,872 $60,371 $71,871 $83,370 $94,869",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mn",
+          "value": "$46,156",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Minnesota row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Minnesota $147,939 $46,156 $60,358 $74,560 $88,763 $102,965 $117,167",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ms",
+          "value": "$28,087",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Mississippi row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Mississippi $90,025 $28,087 $36,730 $45,372 $54,015 $62,657 $71,299",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mo",
+          "value": "$35,298",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Missouri row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Missouri $113,137 $35,298 $46,159 $57,020 $67,882 $78,743 $89,604",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mt",
+          "value": "$36,120",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Montana row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Montana $115,773 $36,120 $47,234 $58,348 $69,463 $80,577 $91,691",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ne",
+          "value": "$38,015",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Nebraska row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Nebraska $121,844 $38,015 $49,712 $61,409 $73,106 $84,802 $96,499",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nv",
+          "value": "$32,768",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Nevada row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Nevada $105,027 $32,768 $42,850 $52,933 $63,016 $73,098 $83,181",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nh",
+          "value": "$48,713",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, New Hampshire row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "New Hampshire $156,134 $48,713 $63,702 $78,691 $93,680 $108,668 $123,657",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nj",
+          "value": "$51,273",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, New Jersey row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "New Jersey $164,337 $51,273 $67,049 $82,825 $98,602 $114,378 $130,154",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nm",
+          "value": "$28,854",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, New Mexico row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "New Mexico $92,482 $28,854 $37,732 $46,610 $55,489 $64,367 $73,245",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "$42,759",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, New York row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "New York $137,050 $42,759 $55,916 $69,073 $82,230 $95,386 $108,543",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "$35,257",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, North Carolina row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "North Carolina $113,006 $35,257 $46,106 $56,954 $67,803 $78,651 $89,499",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nd",
+          "value": "$41,356",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, North Dakota row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "North Dakota $132,554 $41,356 $54,081 $66,806 $79,532 $92,257 $104,982",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mp",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "oh",
+          "value": "$36,756",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Ohio row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Ohio $117,810 $36,756 $48,066 $59,376 $70,686 $81,995 $93,305",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ok",
+          "value": "$30,116",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Oklahoma row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Oklahoma $96,528 $30,116 $39,382 $48,649 $57,916 $67,182 $76,449",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "or",
+          "value": "$40,326",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Oregon row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Oregon $129,250 $40,326 $52,734 $65,142 $77,550 $89,958 $102,366",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "$40,460",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Pennsylvania row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Pennsylvania $129,682 $40,460 $52,910 $65,359 $77,809 $90,258 $102,707",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pr",
+          "value": "$13,946",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Puerto Rico row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Puerto Rico $44,703 $13,946 $18,238 $22,529 $26,821 $31,112 $35,403",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ri",
+          "value": "$43,410",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Rhode Island row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Rhode Island $139,136 $43,410 $56,767 $70,124 $83,481 $96,837 $110,194",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sc",
+          "value": "$33,218",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, South Carolina row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "South Carolina $106,470 $33,218 $43,439 $53,660 $63,882 $74,103 $84,324",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sd",
+          "value": "$36,816",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, South Dakota row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "South Dakota $118,003 $36,816 $48,144 $59,472 $70,801 $82,129 $93,457",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tn",
+          "value": "$32,861",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Tennessee row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Tennessee $105,327 $32,861 $42,973 $53,084 $63,196 $73,307 $83,418",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tx",
+          "value": "$35,018",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Texas row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Texas $112,239 $35,018 $45,793 $56,568 $67,343 $78,117 $88,892",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ut",
+          "value": "$38,190",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Utah row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Utah $122,407 $38,190 $49,941 $61,692 $73,444 $85,195 $96,946",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vt",
+          "value": "$42,221",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Vermont row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Vermont $135,326 $42,221 $55,212 $68,203 $81,195 $94,186 $107,177",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vi",
+          "value": null,
+          "status": "not_verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": []
+        },
+        {
+          "jurisdiction": "va",
+          "value": "$44,776",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Virginia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Virginia $143,516 $44,776 $58,554 $72,331 $86,109 $99,886 $113,663",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wa",
+          "value": "$45,806",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Washington row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Washington $146,816 $45,806 $59,900 $73,994 $88,089 $102,183 $116,277",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wv",
+          "value": "$30,603",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, West Virginia row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "West Virginia $98,088 $30,603 $40,019 $49,435 $58,852 $68,268 $77,684",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wi",
+          "value": "$39,863",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Wisconsin row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Wisconsin $127,769 $39,863 $52,129 $64,395 $76,661 $88,926 $101,192",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wy",
+          "value": "$35,858",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 4, Wyoming row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att4SMITable_States_FY2027.pdf",
+              "quote": "Wyoming $114,932 $35,858 $46,892 $57,925 $68,959 $79,992 $91,025",
+              "read": "2026-12-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fpg150-4p",
+      "label": "150 percent of federal poverty guidelines, four-person household, FY2027",
+      "definition": "The HHS figure for 150 percent of the poverty guidelines for a four-person household, used for FY2027. It is a federal ceiling figure, not the limit the grantee chose. Alaska, Hawaii and Puerto Rico have their own tables; HHS recommends the Puerto Rico table for the other territories.",
+      "values": [
+        {
+          "jurisdiction": "al",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ak",
+          "value": "$61,875",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, Alaska table",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for Alaska",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, Alaska four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $41,250 $45,375 $61,875",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "as",
+          "value": "$17,928",
+          "status": "verified",
+          "scope": "Puerto Rico adjusted guidelines, recommended for the other territories, not required",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 3, territories recommendation",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+              "quote": "and recommended for the other territories",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 3, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+              "quote": "4 $11,952 $13,148 $17,928",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "az",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ar",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ca",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "co",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ct",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "de",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "dc",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "fl",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ga",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "gu",
+          "value": "$17,928",
+          "status": "verified",
+          "scope": "Puerto Rico adjusted guidelines, recommended for the other territories, not required",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 3, territories recommendation",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+              "quote": "and recommended for the other territories",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 3, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+              "quote": "4 $11,952 $13,148 $17,928",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "hi",
+          "value": "$56,925",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, Hawaii table",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for Hawaii",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, Hawaii four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $37,950 $41,745 $56,925",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "id",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "il",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "in",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ia",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ks",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ky",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "la",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "me",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "md",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ma",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mi",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mn",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ms",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mo",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mt",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ne",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nv",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nh",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nj",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nm",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ny",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nc",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "nd",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "mp",
+          "value": "$17,928",
+          "status": "verified",
+          "scope": "Puerto Rico adjusted guidelines, recommended for the other territories, not required",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 3, territories recommendation",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+              "quote": "and recommended for the other territories",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 3, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+              "quote": "4 $11,952 $13,148 $17,928",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "oh",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ok",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "or",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pa",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "pr",
+          "value": "$17,928",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 3, Puerto Rico adjusted guidelines",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+              "quote": "for optional use in Fiscal Year 2026 (FY26) LIHEAP and mandatory use in FY27 LIHEAP by the Commonwealth of Puerto Rico",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 3, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+              "quote": "4 $11,952 $13,148 $17,928",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ri",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sc",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "sd",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tn",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "tx",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "ut",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vt",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "vi",
+          "value": "$17,928",
+          "status": "verified",
+          "scope": "Puerto Rico adjusted guidelines, recommended for the other territories, not required",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 3, territories recommendation",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+              "quote": "and recommended for the other territories",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 3, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att3FPGTable_PR_FY2027.pdf",
+              "quote": "4 $11,952 $13,148 $17,928",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "va",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wa",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wv",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wi",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        },
+        {
+          "jurisdiction": "wy",
+          "value": "$49,500",
+          "status": "verified",
+          "scope": "statewide",
+          "exceptions": [],
+          "sources": [
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, 50 states except Alaska and Hawaii, and DC",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "Select Percentages of FPG for All States except Alaska and Hawaii and for the District of Columbia:",
+              "read": "2026-12-05"
+            },
+            {
+              "label": "HHS ACF, LIHEAP IM2026-01 Attachment 2, four-person row",
+              "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_Att2FPGTables_States_FY2027.pdf",
+              "quote": "4 $33,000 $36,300 $49,500",
+              "read": "2026-12-05"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
