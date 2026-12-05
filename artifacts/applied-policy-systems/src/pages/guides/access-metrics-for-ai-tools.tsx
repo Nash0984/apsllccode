@@ -48,7 +48,8 @@ export default function AccessMetricsForAiTools() {
         <Cite href={SOURCES.fnsCaperFy2025}>FNS, fiscal year 2025 CAPER</Cite>).
       </p>
       <p>
-        Starting in fiscal year 2028, each State’s share of SNAP benefit costs depends only on its payment error rate (
+        Starting in fiscal year 2028, or one or two years later for States with the highest error rates, each
+        State’s share of SNAP benefit costs depends only on its payment error rate (
         <Cite href={SOURCES.pl11921}>P.L. 119-21, sec. 10105</Cite>). That puts pressure on payment accuracy alone. A
         tool tuned only to lower the payment error rate can push procedural denials up without anyone noticing, so track
         both.
