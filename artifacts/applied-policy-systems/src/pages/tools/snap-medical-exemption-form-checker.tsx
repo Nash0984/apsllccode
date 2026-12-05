@@ -625,7 +625,7 @@ export default function SnapMedicalExemptionFormChecker() {
         <header className="page-head">
           <p className="eyebrow"><Link to="/tools">Tools</Link></p>
           <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-          <p className="lede">Check a medical exemption form against the federal work rules for SNAP and Medicaid, one part at a time.</p>
+          <p className="lede">See the least the federal work rules for SNAP and Medicaid ask for a medical exemption, and check a form against it one part at a time.</p>
         </header>
         <p className="checker-start-actions">
           <a className="button checker-primary" href={stepHref(PROGRAM_STEP)} data-testid="button-start">Check a form</a>
@@ -706,8 +706,8 @@ export default function SnapMedicalExemptionFormChecker() {
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).
             </li>
             <li>
-              Medicaid’s work rule starts by January 1, 2027, or sooner if the State chooses. CMS can give a State more
-              time, up to December 31, 2028. People who are medically frail are left out of it (<SourceLink source={SOURCES.frailCategories} />).
+              Medicaid’s work rule starts by January 1, 2027, or sooner if the State chooses. People who are medically
+              frail are left out of it (<SourceLink source={SOURCES.frailCategories} />).
             </li>
             <li>Your answers stay in this browser tab, so a reload keeps them. They clear when you close the tab. Nothing you type is sent.</li>
             <li>Tests check that every link goes to an official page and that the model form prints on one Letter page.</li>
