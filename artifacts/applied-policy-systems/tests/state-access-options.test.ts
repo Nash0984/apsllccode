@@ -92,3 +92,47 @@ test('rejects two values for one jurisdiction and scope in the same option', () 
 test('the committed dataset is valid', () => {
   assert.deepEqual(validateDataset(STATE_ACCESS_OPTIONS, isOfficialHost), []);
 });
+
+const program = (id: string) => {
+  const found = STATE_ACCESS_OPTIONS.programs.find((item) => item.id === id);
+  assert.ok(found, `the ${id} program exists`);
+  return found;
+};
+
+const SNAP_AGENCIES = 53;
+
+test('the SNAP roster has 53 agencies, includes dc, gu and vi, and excludes pr', () => {
+  const ids = program('snap').roster.map((entry) => entry.id);
+  assert.equal(ids.length, SNAP_AGENCIES);
+  ['dc', 'gu', 'vi'].forEach((id) => assert.ok(ids.includes(id), `${id} is on the roster`));
+  assert.ok(!ids.includes('pr'), 'Puerto Rico runs the Nutrition Assistance Program');
+});
+
+test('every SNAP roster jurisdiction has a value in each BBCE option', () => {
+  const snap = program('snap');
+  assert.deepEqual(
+    snap.options.map((option) => option.id),
+    ['bbce-status', 'bbce-households', 'bbce-asset-limit', 'bbce-gross-income-limit'],
+  );
+  snap.options.forEach((option) =>
+    snap.roster.forEach((entry) =>
+      assert.ok(
+        option.values.some((item) => item.jurisdiction === entry.id),
+        `${option.id} has a value for ${entry.id}`,
+      ),
+    ),
+  );
+});
+
+test('Arkansas and New York keep each household group as its own scoped value', () => {
+  const gross = program('snap').options.find((option) => option.id === 'bbce-gross-income-limit');
+  const scopes = (id: string) => gross?.values.filter((item) => item.jurisdiction === id).map((item) => item.scope).sort();
+  assert.deepEqual(scopes('ar'), ['elderly or disabled households', 'non-elderly or disabled households']);
+  assert.deepEqual(scopes('ny'), ['households with dependent care expenses', 'households with earned income']);
+});
+
+test('the SNAP roster source is an official page read on a real date', () => {
+  const { rosterSource } = program('snap');
+  assert.equal(new URL(rosterSource.url).hostname, 'www.fns.usda.gov');
+  assert.equal(rosterSource.read, '2026-12-05');
+});
