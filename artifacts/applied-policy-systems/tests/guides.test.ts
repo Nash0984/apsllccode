@@ -78,6 +78,6 @@ test('each service and the matching tool rows link to a guide', () => {
   assert.ok(tools.includes("guides: ['guardrails-that-protect-access', 'access-metrics-for-ai-tools'],"));
   // These two lines match grahamoneill.com's Tools page (Dec 5, 2026).
   assert.ok(tools.includes("const OWN_SITE = 'Opens on its own site, on a free host.';"));
-  assert.ok(tools.includes("action: 'Open QC Platform',"));
+  assert.ok(tools.includes("action: 'Open the quality control system',"));
   assert.ok(read('../src/components/Layout.tsx').includes("{ to: '/guides', label: 'Guides' },"));
 });

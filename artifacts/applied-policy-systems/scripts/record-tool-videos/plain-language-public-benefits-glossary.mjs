@@ -1,10 +1,10 @@
-// Plain language benefits glossary: from the Tools page to a term's plain words and a checked notice.
+// Plain language for tax and benefits: from the Tools page to a term's plain words and a checked notice.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 export const video = {
-  name: 'plain-language-public-benefits-glossary',
+  name: 'plain-language-for-tax-and-benefits',
   async run(r) {
     const { page } = r;
-    const tool = page.getByTestId('link-tool-plain-language-glossary-run');
+    const tool = page.getByTestId('link-tool-plain-language-run');
     const search = page.getByRole('searchbox');
     const matches = page.getByRole('region', { name: 'Best matches first' });
     await r.begin('/tools', tool);

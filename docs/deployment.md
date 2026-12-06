@@ -205,5 +205,6 @@ and [rate-limit accuracy](https://developers.cloudflare.com/workers/runtime-apis
 
 ## Redirects
 
-The LLC's `public/_redirects` retains legacy URL redirects such as
-`/capabilities*`, `/expertise`, `/research*`, `/insights`, `/prototypes` and `/field`.
+The LLC's `public/_redirects` holds only the single-page-app fallback, `/* /index.html 200`. The owner decided on
+December 6, 2026 that the site keeps no redirects from older addresses, so a renamed or removed page address returns
+the site's not-found page. Rename a page by changing its address and its links together.

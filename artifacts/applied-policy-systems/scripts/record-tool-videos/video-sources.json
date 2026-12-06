@@ -14,23 +14,23 @@
     "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs"
   ],
   "videos": {
-    "tax-credits-and-benefits-screening": [
+    "screen-a-family-for-tax-credits-and-snap": [
       "artifacts/applied-policy-systems/src/tools/tax-credits-and-benefits-screening/*",
       "artifacts/applied-policy-systems/src/pages/tools/tax-credits-and-benefits-screening*",
       "artifacts/applied-policy-systems/scripts/record-tool-videos/tax-credits-and-benefits-screening.mjs",
       "artifacts/applied-policy-systems/src/tools/rules-engine/*"
     ],
-    "benefits-by-immigration-status": [
+    "look-up-benefits-by-immigration-status": [
       "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/*",
       "artifacts/applied-policy-systems/src/pages/tools/benefits-by-immigration-status*",
       "artifacts/applied-policy-systems/scripts/record-tool-videos/benefits-by-immigration-status.mjs"
     ],
-    "medical-exemption-form-checker": [
+    "check-a-medical-exemption-form": [
       "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/*",
       "artifacts/applied-policy-systems/src/pages/tools/medical-exemption-form-checker*",
       "artifacts/applied-policy-systems/scripts/record-tool-videos/medical-exemption-form-checker.mjs"
     ],
-    "plain-language-public-benefits-glossary": [
+    "plain-language-for-tax-and-benefits": [
       "artifacts/applied-policy-systems/src/tools/plain-language-public-benefits-glossary/*",
       "artifacts/applied-policy-systems/src/pages/tools/plain-language-public-benefits-glossary*",
       "artifacts/applied-policy-systems/scripts/record-tool-videos/plain-language-public-benefits-glossary.mjs"

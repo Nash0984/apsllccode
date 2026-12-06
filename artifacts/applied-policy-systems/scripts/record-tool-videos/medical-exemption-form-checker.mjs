@@ -1,11 +1,11 @@
-// Medical exemption form checker: from the Tools page through the ways to skip a form, a check of one form against the
+// Check a medical exemption form: from the Tools page through the ways to skip a form, a check of one form against the
 // SNAP and Medicaid rules, the model form and a short letter.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 export const video = {
-  name: 'medical-exemption-form-checker',
+  name: 'check-a-medical-exemption-form',
   async run(r) {
     const { page } = r;
-    const tool = page.getByTestId('link-tool-form-checker-run');
+    const tool = page.getByTestId('link-tool-check-a-form-run');
     const heading = (name) => page.getByRole('heading', { name });
     // A step of the check: the next question shows with its caption, and the caption stays while its answers are ticked.
     const next = (caption, question) => r.click(page.getByRole('button', { name: 'Continue' }), caption, heading(question));
@@ -13,7 +13,7 @@ export const video = {
     await r.say('The Tools page on appliedpolicysystems.com', page.getByRole('heading', { level: 1, name: 'Tools' }));
     await r.pause(2200);
     await r.click(tool, 'Check a medical exemption form against the federal rules for SNAP and Medicaid',
-      heading('Medical exemption form checker'));
+      heading('Check a medical exemption form'));
     await r.pause(1800);
     await r.click(page.getByRole('link', { name: 'Do I need a form?' }).first(), 'Some people need no medical form at all',
       heading('Do I need a form?'));
