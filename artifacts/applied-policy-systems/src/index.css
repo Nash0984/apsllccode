@@ -101,6 +101,20 @@
   line-height: 1.6;
 }
 
+.site-hero__source {
+  max-width: 40rem;
+  font-size: 1rem;
+}
+
+.site-hero__source a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-hero__source a:hover {
+  color: var(--aps-gold-light);
+}
+
 .site-hero__actions {
   display: flex;
   flex-wrap: wrap;
