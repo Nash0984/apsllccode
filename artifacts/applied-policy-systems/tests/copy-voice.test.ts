@@ -141,17 +141,22 @@ test("Tools gives every tool a plain purpose line, and the form checker centers 
   assert.match(APS_METADATA.pages["/tools/medical-exemption-form-checker"].description, /needs a SNAP or Medicaid medical exemption form/);
 });
 
-test("The policy tool goes by its new name, Tax and Benefits Policy System", () => {
-  // Dec 5, 2026: "Living Policy Manual" was renamed "Tax and Benefits Policy System".
+test("The policy tool goes by its new name, Tax and Benefits Policy Navigator", () => {
+  // Dec 5, 2026: "Living Policy Manual" was renamed "Tax and Benefits Policy System". Dec 6, 2026: renamed again,
+  // "Tax and Benefits Policy Navigator". Its hosted address keeps the older name, which is a separate act.
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
-  assert.match(tools, /name: 'Tax and Benefits Policy System',/);
-  assert.match(privacy, /The Tax and Benefits Policy System runs on its own site/);
+  assert.match(tools, /name: 'Tax and Benefits Policy Navigator',/);
+  assert.match(tools, /testId: 'link-tool-policy-navigator-run',/);
+  assert.match(privacy, /The Tax and Benefits Policy Navigator runs on its own site/);
   const sourceFiles = (readdirSync(new URL("../src", import.meta.url), { recursive: true }) as string[])
     .filter((name) => /\.(?:tsx?|json|css|html)$/.test(name));
   for (const name of [...sourceFiles.map((file) => `../src/${file}`), "../index.html"]) {
     const text = readFileSync(new URL(name, import.meta.url), "utf8");
     assert.doesNotMatch(text, /Living Policy Manual|tool-policy-manual/i, `${name} still uses the old name`);
+    // The old name may remain only inside the hosted address.
+    const withoutAddress = text.replaceAll("tax-benefits-policy-system.onrender.com", "");
+    assert.doesNotMatch(withoutAddress, /Tax and Benefits Policy System|policy-system(?!s)|POLICY_SYSTEM|the policy system/i, `${name} still uses the old name`);
   }
 });
 
