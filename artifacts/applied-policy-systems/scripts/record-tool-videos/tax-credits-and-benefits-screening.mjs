@@ -10,13 +10,16 @@ export const video = {
     await r.pause(1500);
     await r.click(tool, '5 questions, and nothing typed is sent');
     await r.pause(1500);
-    await r.click(page.getByRole('button', { name: 'Start now' }), 'A parent and 2 children, a baby born this year and a 7-year-old, each with a Social Security number');
+    await r.click(page.getByRole('button', { name: 'Start now' }), 'A single parent, age 34, with a Social Security number');
     await r.check(page.getByTestId('button-marital-single'));
     await r.type(page.getByRole('textbox', { name: 'The filer\'s age' }), '34');
     await r.choose(page.getByRole('combobox', { name: 'The filer\'s taxpayer ID number' }), 'Social Security number that is valid for work');
     await r.check(page.getByRole('checkbox', { name: /pays more than half the cost/ }));
     for (const [index, age] of ['0', '7'].entries()) {
-      await r.click(page.getByTestId('button-add-person'));
+      // Each child's caption shows while that child's answers are on screen.
+      await r.click(page.getByTestId('button-add-person'), index === 0
+        ? 'A baby born this year, with a Social Security number'
+        : 'A 7-year-old, with a Social Security number');
       await r.choose(page.getByRole('combobox', { name: 'How they are related to the filer' }).nth(index), 'Son or daughter, including adopted, step and eligible foster children');
       await r.type(page.getByRole('textbox', { name: 'Age', exact: true }).nth(index), age);
       if (index === 0) {
@@ -25,9 +28,9 @@ export const video = {
         await page.getByRole('textbox', { name: /^Months they lived with the filer/ }).nth(index).fill('');
         await r.type(page.getByRole('textbox', { name: /^Months they lived with the filer/ }).nth(index), '3');
         await r.check(page.getByRole('checkbox', { name: 'Was born or died in 2026' }).nth(index));
-        await r.type(page.getByRole('textbox', { name: /^Months they were alive/ }), '3');
         await r.say('A baby born this year counts when the home was theirs for over half the months alive');
-        await r.pause(1800);
+        await r.type(page.getByRole('textbox', { name: /^Months they were alive/ }), '3');
+        await r.pause(2500);
       }
       await r.choose(page.getByRole('combobox', { name: 'Their number' }).nth(index), 'Social Security number that is valid for work');
     }
@@ -45,10 +48,12 @@ export const video = {
       r.textOf(page.getByRole('heading', { level: 1, name: /could get back/u })));
     await r.markPoster();
     await r.pause(3500);
-    await r.show(page.getByTestId('who-counts'));
-    await r.say('Who counts for each credit, with the law behind each test');
+    const whoCounts = page.getByTestId('who-counts');
+    await r.show(whoCounts);
+    await r.say('Who counts for each credit');
     await r.pause(2500);
-    await r.click(page.getByTestId('who-counts').locator('summary').first(), 'Each test names its statute');
+    await r.click(whoCounts.locator('summary').first(), 'Each test, and the law behind it');
+    await r.show(whoCounts.locator('details[open] .screener-tip-panel').first());
     await r.pause(3500);
     await r.click(
       page.getByRole('group').filter({ hasText: 'How is this worked out?' }).first().locator('summary'),

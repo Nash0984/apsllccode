@@ -154,9 +154,23 @@ export async function startRecording(chromium, workDir) {
       }
       await page.waitForTimeout(700);
     },
-    /** Scrolls a part of the page toward the top of the frame with the wheel. */
+    /**
+     * Scrolls a part of the page toward the top of the frame with the wheel. It stops just below any bar that
+     * stays at the top of the screen, such as a tool's sticky bar, so the part is not hidden under it.
+     */
     async show(locator) {
-      const distance = await locator.evaluate((element) => Math.round(element.getBoundingClientRect().top - 24));
+      const distance = await locator.evaluate((element) => {
+        let covered = 0;
+        for (const bar of document.querySelectorAll('body *')) {
+          const style = getComputedStyle(bar);
+          if (style.position !== 'sticky' && style.position !== 'fixed') continue;
+          const top = Number.parseFloat(style.top);
+          const box = bar.getBoundingClientRect();
+          if (!Number.isFinite(top) || top > 200 || box.height > 200 || box.width < innerWidth * 0.6) continue;
+          covered = Math.max(covered, top + box.height);
+        }
+        return Math.round(element.getBoundingClientRect().top - covered - 24);
+      });
       if (Math.abs(distance) > 8) await helpers.wheel(distance);
     },
     /** Scrolls back to the top of the page with the wheel. */

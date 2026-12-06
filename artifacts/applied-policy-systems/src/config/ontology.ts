@@ -102,7 +102,7 @@ export const VERIFICATION_RULES: Record<string, string> = {
 };
 
 // ============================================================================
-// PROTOTYPE 02: DETERMINISTIC POLICY ROUTING ONTOLOGY (Used by Policy Manual)
+// PROTOTYPE 02: DETERMINISTIC POLICY ROUTING ONTOLOGY (Used by functions/api/ai/route.ts)
 // ============================================================================
 
 export const STATE_RULES_ONTOLOGY: Record<string, StateRuleNode> = {

@@ -11,7 +11,7 @@ export const video = {
     await r.pause(1200);
     await r.type(page.getByRole('searchbox'), 'fair hearing');
     await r.choose(page.getByRole('combobox', { name: 'Jurisdiction' }).first(), 'Pennsylvania');
-    await r.say('The plain words, an example and the primary source');
+    await r.say('The plain words and an example, with the primary source one click away');
     await r.show(page.getByRole('region', { name: 'Best matches first' }));
     await r.markPoster();
     await r.pause(4500);
@@ -28,6 +28,7 @@ export const video = {
     await r.pause(2500);
     const swaps = page.getByRole('button', { name: /^Make \d+ plain word swaps?$/u });
     if (!(await swaps.isEnabled())) throw new Error('The sample notice has no plain word swaps to show.');
+    await r.pointAt(swaps);
     await r.say('Swap in the plain words with one click');
     await r.pause(1500);
     const swapCount = (await r.textOf(swaps)).match(/\d+/u)?.[0];
