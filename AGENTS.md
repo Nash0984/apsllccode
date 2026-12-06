@@ -12,6 +12,10 @@ The detailed project context lives in `.agents/memory/` topic files. Keep each d
 
 For planning, implementation, verification and review, read the [project workflow guide](docs/agent-engineering.md). It maps each concern to its current owner and records which practices are adopted.
 
+## JAWN Brand
+
+JAWN products are separate from this site. Their brand kit starts at `docs/brand/README.md` in the jawn_the_younger repository. It is a proposal that the owner has not approved. This site's voice follows `docs/website-voice.md`.
+
 ## Keep Instructions In Their Right Place
 
 Use this file for project-level guidance. Do not place private, cross-project preferences or personal context in shared project files.
