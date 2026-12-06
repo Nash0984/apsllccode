@@ -4,17 +4,17 @@ Status: a draft written on December 6, 2026. It follows expert content design gu
 
 ## What this guide is, and is not
 
-It adds naming rules for tools to the guides the portfolio already has. It does not replace them. The base for wording is `docs/COPY_STANDARD.md` in qc_platform, which cites the Federal Plain Language Guidelines, the 18F Content Guide, USWDS, GOV.UK and WCAG 2.2, and already says "use one name per thing".
+It adds naming rules for tools to the guides the portfolio already has. It does not replace them. The base for wording is the copy standard in qc_platform (its COPY_STANDARD file), which cites the Federal Plain Language Guidelines, the 18F Content Guide, USWDS, GOV.UK and WCAG 2.2, and already says "use one name per thing".
 
 Other guides that this one must agree with:
 
 | Where | What it covers |
 | --- | --- |
-| qc_platform `docs/COPY_STANDARD.md` | Plain language rules, sentence case, and the names decided for the quality control system |
-| jawn_the_younger `docs/brand/guidelines.md` and `architecture.md` | A proposed white-label brand contract, not yet approved |
-| JAWNmono1 `ADR-053` and `reorg-naming-plan.md` | Proposed renames for code names, awaiting approval |
+| qc_platform copy standard (COPY_STANDARD file) | Plain language rules, sentence case, and the names decided for the quality control system |
+| jawn_the_younger brand guidelines and brand architecture documents | A proposed white-label brand contract, not yet approved |
+| JAWNmono1 ADR-053 and its reorg naming plan | Proposed renames for code names, awaiting approval |
 | jawnarch terminology authority and memory notes | Formal and plain terms per audience; no compatibility aliases on renames |
-| apsllccode and graham-oneill-website `docs/website-voice.md` | Website voice and how to describe each tool |
+| apsllccode and graham-oneill-website website voice documents | Website voice and how to describe each tool |
 
 ## Why one set of naming rules
 
