@@ -295,18 +295,18 @@ test('LIHEAP says the poverty figure is a federal ceiling, and shows no state me
   });
 });
 
-test('a cited value needs a value and a citation, and may have no source page', () => {
-  const cited = { status: 'cited' as const, sources: [], citations: [{ text: 'COMAR 07.03.03.17', effective: '2025-10-01' }] };
-  assert.deepEqual(errorsOf(dataset(cited)), []);
-  assertMentions(dataset({ ...cited, citations: [] }), 'citation');
-  assertMentions(dataset({ ...cited, value: null }), 'cited');
-  assertMentions(dataset({ ...cited, citations: [{ text: ' ', effective: null }] }), 'citation');
-  assertMentions(dataset({ ...cited, citations: [{ text: 'COMAR', effective: 'October 2025' }] }), 'effective');
+test('a reviewed value needs a value and a citation, and may have no source page', () => {
+  const reviewed = { status: 'reviewed' as const, sources: [], citations: [{ text: 'COMAR 07.03.03.17', effective: '2025-10-01' }] };
+  assert.deepEqual(errorsOf(dataset(reviewed)), []);
+  assertMentions(dataset({ ...reviewed, citations: [] }), 'citation');
+  assertMentions(dataset({ ...reviewed, value: null }), 'reviewed');
+  assertMentions(dataset({ ...reviewed, citations: [{ text: ' ', effective: null }] }), 'citation');
+  assertMentions(dataset({ ...reviewed, citations: [{ text: 'COMAR', effective: 'October 2025' }] }), 'effective');
 });
 
-test('valueCell marks a cited value', () => {
-  const cited = value({ status: 'cited', value: '60 months', sources: [], citations: [{ text: 'COMAR', effective: null }] });
-  assert.equal(valueCell(cited), '60 months (cited rule)');
+test('valueCell marks a reviewed value', () => {
+  const reviewed = value({ status: 'reviewed', value: '60 months', sources: [], citations: [{ text: 'COMAR', effective: null }] });
+  assert.equal(valueCell(reviewed), '60 months (reviewed rule)');
 });
 
 const TANF_JURISDICTIONS = 55;
@@ -319,7 +319,7 @@ test('the TANF roster has 55 jurisdictions from the TANF definition of State, an
   assert.ok(tanf.rosterSource.quote.startsWith('State means the 50 States'));
 });
 
-test('TANF values are cited rules, never marked verified, and every roster jurisdiction has a value', () => {
+test('TANF values are reviewed rules, never marked verified, and every roster jurisdiction has a value', () => {
   const tanf = program('tanf');
   assert.deepEqual(tanf.options.map((option) => option.id), ['tanf-time-limit', 'tanf-income-limit']);
   tanf.options.forEach((option) => {
@@ -340,13 +340,13 @@ test('Georgia shows its 48 month state limit beside the 60 month federal limit, 
   georgia.forEach((item) => assert.ok((item.citations ?? []).length > 0));
 });
 
-test('LIHEAP and WIC carry their rule-based options as cited values, with the rest Not verified', () => {
+test('LIHEAP and WIC carry their rule-based options as reviewed values, with the rest Not verified', () => {
   const income = program('liheap').options.find((option) => option.id === 'income-test-applied');
   assert.ok(income);
   assert.equal(income.values.find((item) => item.jurisdiction === 'oh')?.value, '175% of federal poverty guidelines');
   assert.equal(income.values.find((item) => item.jurisdiction === 'wy')?.status, 'not_verified');
   const adjunct = program('wic').options.find((option) => option.id === 'chip-adjunct');
-  const accepted = adjunct?.values.filter((item) => item.status === 'cited').map((item) => item.jurisdiction).sort();
+  const accepted = adjunct?.values.filter((item) => item.status === 'reviewed').map((item) => item.jurisdiction).sort();
   assert.deepEqual(accepted, ['dc', 'md', 'nm', 'pa', 'va']);
 });
 
@@ -363,7 +363,8 @@ test('the guide does not claim every value is quoted or that a missing jurisdict
   const page = readFileSync(new URL('../src/pages/guides/state-access-options.tsx', import.meta.url), 'utf8');
   assert.ok(!page.includes('run this program'));
   assert.ok(!page.includes('does not run that program'));
-  assert.ok(page.includes('Cited rules were not.'));
+  assert.ok(page.includes('Reviewed rules were vetted by the owner.'));
+  assert.ok(!page.includes('not yet quoted'));
   const guideList = readFileSync(new URL('../src/content/guides.ts', import.meta.url), 'utf8');
   assert.ok(!guideList.includes('exact words of the official source'));
 });
