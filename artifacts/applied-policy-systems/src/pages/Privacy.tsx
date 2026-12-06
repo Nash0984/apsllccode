@@ -37,7 +37,7 @@ export default function Privacy() {
           and the glossary, and anything you print, stay on your device.
         </p>
         <p>
-          The Tax and Benefits Policy System runs on its own site, hosted by Render, and is read-only. The SNAP quality
+          The Tax and Benefits Policy Navigator runs on its own site, hosted by Render, and is read-only. The SNAP quality
           control software runs on a server hosted by Render, with its data in a database hosted by
           Neon. It holds only fictional cases and sample sign-ins, so do not enter personal information. Other
           visitors can see what you enter, and the sample data is reset regularly. As the host, Render receives

@@ -8,7 +8,7 @@ import './tools/tools.css';
 
 // The same tools, in the same rows, as the Tools page on grahamoneill.com. Only the voice differs.
 
-const POLICY_SYSTEM = 'https://tax-benefits-policy-system.onrender.com';
+const POLICY_NAVIGATOR = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
 const PARTNER_REPORTING = 'https://partner-change-reporting.onrender.com';
 
@@ -83,12 +83,12 @@ const TOOLS: Tool[] = [
     where: IN_BROWSER,
   },
   {
-    id: 'tool-policy-system',
-    name: 'Tax and Benefits Policy System',
-    href: POLICY_SYSTEM,
+    id: 'tool-policy-navigator',
+    name: 'Tax and Benefits Policy Navigator',
+    href: POLICY_NAVIGATOR,
     external: true,
-    action: 'Open the policy system',
-    testId: 'link-tool-policy-system-run',
+    action: 'Open the policy navigator',
+    testId: 'link-tool-policy-navigator-run',
     answers: 'Tax and benefit rules across 14 programs, each with its source\'s exact words.',
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
@@ -97,7 +97,7 @@ const TOOLS: Tool[] = [
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
-        <p id="tool-policy-system-note">
+        <p id="tool-policy-navigator-note">
           It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
           rule, or compares two years, for federal rules and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
           quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
