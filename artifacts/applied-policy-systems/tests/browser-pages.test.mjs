@@ -54,7 +54,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
     try {
-      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/contact', '/privacy', '/terms', '/not-a-page']) {
+      for (const route of ['/', '/services', '/about', '/tools', '/tools/screen-a-family-for-tax-credits-and-snap', '/tools/look-up-benefits-by-immigration-status', '/tools/check-a-medical-exemption-form', '/tools/plain-language-for-tax-and-benefits', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/contact', '/privacy', '/terms', '/not-a-page']) {
         await page.goto(`${base}${route}`);
         await page.getByRole('heading', { level: 1 }).waitFor();
         assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
@@ -82,7 +82,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
   tool.on('pageerror', (error) => toolErrors.push(error.message));
   const fits = () => tool.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   try {
-    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
+    await tool.goto(`${base}/tools/screen-a-family-for-tax-credits-and-snap`);
     await tool.getByTestId('button-wages-2220000').click();
     await tool.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
     await tool.getByRole('button', { name: 'Yes, check for SNAP' }).click();
@@ -100,7 +100,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.equal(await tool.getByTestId('button-marital-married').isChecked(), true, 'Back keeps the screening answer');
     assert.ok(await fits(), 'the screening overflows at 390px');
 
-    await tool.goto(`${base}/tools/benefits-by-immigration-status`);
+    await tool.goto(`${base}/tools/look-up-benefits-by-immigration-status`);
     await tool.getByTestId('button-start').click();
     await tool.waitForURL(/\?step=document$/);
     await tool.getByTestId('radio-document-i766').check();
@@ -113,7 +113,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('input-code').waitFor();
     assert.ok(await fits(), 'the immigration lookup overflows at 390px');
 
-    await tool.goto(`${base}/tools/medical-exemption-form-checker`);
+    await tool.goto(`${base}/tools/check-a-medical-exemption-form`);
     await tool.getByTestId('button-start').click();
     await tool.waitForURL(/\?step=program$/);
     await tool.getByTestId('answer-program-snap').check();
@@ -124,14 +124,14 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.waitForURL(/\?step=program$/);
     await tool.getByTestId('link-back').click();
     await tool.getByTestId('button-start').waitFor();
-    const offline = await tool.request.get(`${base}/downloads/medical-exemption-form-checker.html`);
+    const offline = await tool.request.get(`${base}/downloads/check-a-medical-exemption-form.html`);
     assert.equal(offline.status(), 200, 'the offline copy is built');
-    assert.match(await offline.text(), /<title>Medical exemption form checker \| Applied Policy Systems<\/title>/, 'the offline copy names the company');
+    assert.match(await offline.text(), /<title>Check a medical exemption form \| Applied Policy Systems<\/title>/, 'the offline copy names the company');
     assert.ok(await fits(), 'the form checker overflows at 390px');
 
     // The browse list starts as five closed areas, so the page is short; a link to a program opens its area and
     // lands on it, an address with a fragment does the same, and printing opens every area.
-    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary`);
+    await tool.goto(`${base}/tools/plain-language-for-tax-and-benefits`);
     const areas = tool.locator('details.glossary-area');
     await areas.first().waitFor({ state: 'attached' });
     assert.equal(await areas.count(), 5, 'five areas');
@@ -143,12 +143,12 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       const target = document.getElementById(window.location.hash.slice(1));
       return document.activeElement === target && target.getBoundingClientRect().top >= 0 && target.getBoundingClientRect().top < window.innerHeight;
     }), 'the link lands on its program');
-    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary#area-tax`);
+    await tool.goto(`${base}/tools/plain-language-for-tax-and-benefits#area-tax`);
     await tool.waitForFunction(() => document.getElementById('area-tax').closest('details').open);
     await tool.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
     assert.equal(await tool.locator('details.glossary-area[open]').count(), 5, 'printing opens every area');
 
-    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary`);
+    await tool.goto(`${base}/tools/plain-language-for-tax-and-benefits`);
     await tool.getByTestId('input-lookup-search').fill('food stamps');
     await tool.getByTestId('term-snap-program').waitFor();
     await tool.getByTestId('tab-lookup').focus();
@@ -158,21 +158,22 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('list-check-findings').waitFor();
     await tool.goBack();
     await tool.getByTestId('input-lookup-search').waitFor();
-    const glossaryCopy = await tool.request.get(`${base}/downloads/plain-language-public-benefits-glossary.html`);
+    const glossaryCopy = await tool.request.get(`${base}/downloads/plain-language-for-tax-and-benefits.html`);
     assert.equal(glossaryCopy.status(), 200, 'the glossary copy is served');
     assert.ok(await fits(), 'the glossary overflows at 390px');
 
     // WCAG 1.4.10: at 320 CSS px (a 1280 px window at 400% zoom) the tool pages must not scroll sideways. The sticky
     // tool bar's name once kept its full width and pushed two pages out by 17 and 9 px.
     await tool.setViewportSize({ width: 320, height: 700 });
-    for (const route of ['/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary']) {
+    for (const route of ['/tools/screen-a-family-for-tax-credits-and-snap', '/tools/look-up-benefits-by-immigration-status', '/tools/check-a-medical-exemption-form', '/tools/plain-language-for-tax-and-benefits']) {
       await tool.goto(`${base}${route}`);
       await tool.getByRole('heading', { level: 1 }).waitFor();
       assert.ok(await fits(), `${route} overflows at 320px`);
     }
 
-    await tool.goto(`${base}/tools/snap-payment-accuracy-review`);
-    await tool.getByRole('heading', { level: 1, name: 'Tools' }).waitFor();
+    // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.
+    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
+    await tool.getByRole('heading', { level: 1, name: /not found/i }).waitFor();
     assert.deepEqual(toolErrors, [], 'No runtime errors in the tools');
   } finally {
     await tool.close();

@@ -215,15 +215,15 @@ export function offlinePage() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Medical exemption form checker | Graham O'Neill</title>
+<title>Check a medical exemption form | Graham O'Neill</title>
 <meta name="description" content="See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form. Works offline.">
 <style>${STYLES}</style>
 </head>
 <body>
 <main>
-<h1>Medical exemption form checker</h1>
+<h1>Check a medical exemption form</h1>
 <p>Have a SNAP or Medicaid medical exemption form in front of you? Check it against the federal rules: ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })} for SNAP, and ${link({ label: SOURCES.frailRule.label, url: SOURCES.frailRule.url })} and ${link({ label: SOURCES.medicaidVerify.label, url: SOURCES.medicaidVerify.url })} for Medicaid. It helps the person asked for the form, the provider asked to sign it, caseworkers, and outreach and agency staff. It shows the least paperwork the federal rules require, so no one fills in more than that.</p>
-<p class="notice">The rules were read on their official pages on ${escape(longDate(CHECKED_ON))}. This checks the federal rules only, not State or agency rules that add to them. This copy works offline and was saved from grahamoneill.com/tools/medical-exemption-form-checker.</p>
+<p class="notice">The rules were read on their official pages on ${escape(longDate(CHECKED_ON))}. This checks the federal rules only, not State or agency rules that add to them. This copy works offline and was saved from grahamoneill.com/tools/check-a-medical-exemption-form.</p>
 ${start()}
 <h2 id="check">Check your form</h2>
 <p>Answer each question about the form in front of you. Tick the answer that matches it. Each answer shows its result.</p>

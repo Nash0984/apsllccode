@@ -3,7 +3,7 @@ import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { publicClaimsOnly } from '../../lib/website-claims/vite-public-claims.ts';
 import { staticPageMetadata } from '../../lib/website-metadata/vite-page-metadata.ts';
-import { APS_METADATA, REDIRECTS } from './src/content/page-metadata.ts';
+import { APS_METADATA } from './src/content/page-metadata.ts';
 import { OFFLINE_FILE } from './src/tools/medical-exemption-form-checker/form-checker.ts';
 import { apsOfflinePage } from './src/pages/tools/medical-exemption-form-checker-download.ts';
 
@@ -49,7 +49,7 @@ const apiPort = Number(process.env.API_PORT || 5000);
 
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
-  plugins: [react(), publicClaimsOnly(), staticPageMetadata(APS_METADATA, REDIRECTS), offlineFormChecker(), glossaryEngineAsScript()],
+  plugins: [react(), publicClaimsOnly(), staticPageMetadata(APS_METADATA), offlineFormChecker(), glossaryEngineAsScript()],
   resolve: {
     alias: {
       '@': import.meta.dirname,

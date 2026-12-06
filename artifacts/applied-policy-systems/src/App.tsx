@@ -1,9 +1,9 @@
 import { lazy, type ComponentType } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
 import { Layout } from './components/Layout';
 import { Seo } from './components/Seo';
-import { REDIRECTS, type APS_METADATA } from './content/page-metadata';
+import type { APS_METADATA } from './content/page-metadata';
 import Home from './pages/Home';
 
 const Services = lazy(() => import('./pages/Services'));
@@ -33,10 +33,10 @@ const pages = {
   '/services': Services,
   '/about': About,
   '/tools': Tools,
-  '/tools/tax-credits-and-benefits-screening': TaxCreditsAndBenefitsScreening,
-  '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
-  '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
-  '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
+  '/tools/screen-a-family-for-tax-credits-and-snap': TaxCreditsAndBenefitsScreening,
+  '/tools/look-up-benefits-by-immigration-status': BenefitsByImmigrationStatus,
+  '/tools/check-a-medical-exemption-form': MedicalExemptionFormChecker,
+  '/tools/plain-language-for-tax-and-benefits': PlainLanguagePublicBenefitsGlossary,
   '/guides': Guides,
   '/guides/guardrails-that-protect-access': GuardrailsThatProtectAccess,
   '/guides/access-metrics-for-ai-tools': AccessMetricsForAiTools,
@@ -60,9 +60,6 @@ export default function App() {
             const page = path.startsWith('/tools/') ? <GridContainer><Page /></GridContainer> : <Page />;
             return <Route key={path} path={path.slice(1)} element={<><Seo path={path} />{page}</>} />;
           })}
-          {Object.entries(REDIRECTS).map(([from, to]) => (
-            <Route key={from} path={from.slice(1)} element={<Navigate to={to} replace />} />
-          ))}
           <Route path="*" element={<><Seo path={null} /><NotFound /></>} />
         </Route>
       </Routes>

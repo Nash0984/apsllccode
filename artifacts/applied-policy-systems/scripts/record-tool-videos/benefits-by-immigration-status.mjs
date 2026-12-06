@@ -1,10 +1,10 @@
-// Benefits by immigration status: from the Tools page to the answer for one green card in Pennsylvania.
+// Look up benefits by immigration status: from the Tools page to the answer for one green card in Pennsylvania.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 export const video = {
-  name: 'benefits-by-immigration-status',
+  name: 'look-up-benefits-by-immigration-status',
   async run(r) {
     const { page } = r;
-    const tool = page.getByTestId('link-tool-immigration-status-run');
+    const tool = page.getByTestId('link-tool-look-up-benefits-run');
     const programCount = page.getByText(/^\d+ of 18$/u);
     const count = async () =>
       `${await r.textOf(programCount)} ${await r.textOf(page.getByText(/programs they can get now/u))}`;

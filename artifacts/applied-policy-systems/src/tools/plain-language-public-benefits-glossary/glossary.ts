@@ -117,7 +117,7 @@ export const REPO = ENGINE.createRepository({
 export const VERSION = MANIFEST.schema_version;
 export const VERIFIED_ON = MANIFEST.generated_date;
 export const BUNDLE_FINGERPRINT = MANIFEST.bundle_sha256;
-export const OFFLINE_FILE = 'downloads/plain-language-public-benefits-glossary.html';
+export const OFFLINE_FILE = 'downloads/plain-language-for-tax-and-benefits.html';
 export const JURISDICTIONS: Jurisdiction[] = REPO.jurisdictions;
 export const formatPlainDate = (iso: string) => ENGINE.formatPlainDate(iso);
 const ISO_DATE_LENGTH = 'YYYY-MM-DD'.length;

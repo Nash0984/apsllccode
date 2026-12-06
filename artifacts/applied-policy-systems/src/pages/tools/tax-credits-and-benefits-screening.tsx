@@ -17,7 +17,7 @@ import type { Consent } from './tax-credits-and-benefits-screening-results';
 const loadResults = () => import('./tax-credits-and-benefits-screening-results');
 const Results = lazy(loadResults);
 
-const TOOL_NAME = 'Tax credits and SNAP screening';
+const TOOL_NAME = 'Screen a family for tax credits and SNAP';
 const CENTS_PER_DOLLAR = 100;
 const MAXIMUM_WAGES_CENTS = LIMITS.maximumWagesCents;
 
@@ -561,7 +561,7 @@ export default function TaxCreditsAndBenefitsScreening() {
 
       {(screen === 'start' || screen === 'results') && (
         <ToolAbout>
-          <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} />
+          <ToolWalkthrough video={TOOL_VIDEOS['screen-a-family-for-tax-credits-and-snap']} />
           <ToolFacts
             facts={[
               { term: 'Rules', detail: `Federal tax year ${SAMPLE_FAMILY.taxYear}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}.` },

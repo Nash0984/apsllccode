@@ -29,7 +29,7 @@ import { groupByArea } from './glossary-areas';
 
 // Two jobs on one page, as two tabs: look up a term, or check text. Each tab has its own address (?view=check),
 // so a link or the browser's Back button opens the right one. Everything runs in the browser; nothing is sent.
-const TOOL_NAME = 'Plain language benefits glossary';
+const TOOL_NAME = 'Plain language for tax and benefits';
 const OFFLINE_URL = `${import.meta.env.BASE_URL}${OFFLINE_FILE}`;
 const LOOKUP = 'lookup';
 const CHECK = 'check';
@@ -556,7 +556,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
         </section>
       </div>
       <ToolAbout>
-        <ToolWalkthrough video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} />
+        <ToolWalkthrough video={TOOL_VIDEOS['plain-language-for-tax-and-benefits']} />
         <ToolFacts
           facts={[
             { term: 'Covers', detail: `${TERMS.length} terms in ${programCount} programs, federal and ${placeCount} jurisdictions` },

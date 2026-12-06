@@ -1,10 +1,10 @@
-// Tax credits and SNAP screening: from the Tools page to the family's refund and SNAP estimate.
+// Screen a family for tax credits and SNAP: from the Tools page to the family's refund and SNAP estimate.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 export const video = {
-  name: 'tax-credits-and-benefits-screening',
+  name: 'screen-a-family-for-tax-credits-and-snap',
   async run(r) {
     const { page } = r;
-    const tool = page.getByTestId('link-tool-tax-credits-run');
+    const tool = page.getByTestId('link-tool-screen-a-family-run');
     const continueButton = page.getByRole('button', { name: 'Continue' });
     const months = page.getByRole('textbox', { name: /^Months they lived with the filer/ });
     const person = (index) => page.getByText(`Person ${index + 1}`, { exact: true });
