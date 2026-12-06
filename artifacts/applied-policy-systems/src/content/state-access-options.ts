@@ -2,8 +2,8 @@
  * The choices each jurisdiction makes in SNAP, Medicaid and CHIP, TANF and WIC, each value cited with the exact
  * words of its source. Every program has its own roster because the programs do not cover the same jurisdictions.
  */
-/** verified: the official page's words are quoted. cited: a rule with its legal citation, page not yet quoted. */
-export type Status = 'verified' | 'cited' | 'not_verified';
+/** verified: the official page's words are quoted. reviewed: a rule the owner reviewed before loading, with its legal citation. */
+export type Status = 'verified' | 'reviewed' | 'not_verified';
 
 export interface Citation {
   text: string;
@@ -35,7 +35,7 @@ export interface OptionValue {
   scope: string;
   exceptions: Exception[];
   sources: Source[];
-  /** The legal citations of a cited value. */
+  /** The legal citations of a reviewed value. */
   citations?: Citation[];
 }
 
@@ -121,7 +121,7 @@ const NOT_VERIFIED_LINE = 'Not verified';
 export function valueCell(item: OptionValue | undefined): string {
   if (item === undefined) return NOT_RUN_LINE;
   if (item.status === 'not_verified' || item.value === null) return NOT_VERIFIED_LINE;
-  const shown = item.status === 'cited' ? `${item.value} (cited rule)` : item.value;
+  const shown = item.status === 'reviewed' ? `${item.value} (reviewed rule)` : item.value;
   return item.scope === STATEWIDE ? shown : `${shown} (${item.scope})`;
 }
 
@@ -188,9 +188,9 @@ function valueErrors(
     option.values.findIndex((other) => other.jurisdiction === item.jurisdiction && other.scope === item.scope) !== index;
   const needsCitation = item.status === 'verified' && (item.value === null || item.sources.length === 0);
   const citations = item.citations ?? [];
-  const badCited =
-    item.status === 'cited' && (item.value === null || citations.length === 0)
-      ? [`${where}: a cited value needs a value and at least one citation`]
+  const badReviewed =
+    item.status === 'reviewed' && (item.value === null || citations.length === 0)
+      ? [`${where}: a reviewed value needs a value and at least one citation`]
       : [];
   const citationErrors = citations.flatMap((citation) => [
     ...(citation.text.trim() === '' ? [`${where}: a citation has no text`] : []),
@@ -202,7 +202,7 @@ function valueErrors(
     ...(onRoster ? [] : [`${where}: not on the ${program.id} roster`]),
     ...(repeated ? [`${where}: duplicate value for scope "${item.scope}"`] : []),
     ...(item.status === 'not_verified' && item.value !== null ? [`${where}: a not_verified value must be null`] : []),
-    ...badCited,
+    ...badReviewed,
     ...citationErrors,
     ...(needsCitation ? [`${where}: a verified value needs a value and at least one source (no source found)`] : []),
     ...item.sources.flatMap((source) => sourceErrors(where, source, official)),

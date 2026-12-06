@@ -289,12 +289,12 @@
     {
       "id": "tanf-time-limit",
       "label": "Time limit on cash assistance",
-      "definition": "Months of cash assistance a family can receive. A jurisdiction's own time limit can be shorter than the federal 60-month lifetime limit. Each value is a rule with its legal citation; the official page is not yet quoted.",
+      "definition": "Months of cash assistance a family can receive. A jurisdiction's own time limit can be shorter than the federal 60-month lifetime limit. Each value is a rule the owner reviewed before loading, with its legal citation.",
       "values": [
         {
           "jurisdiction": "al",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -308,7 +308,7 @@
         {
           "jurisdiction": "ak",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -322,7 +322,7 @@
         {
           "jurisdiction": "az",
           "value": "12 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -336,7 +336,7 @@
         {
           "jurisdiction": "az",
           "value": "24 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -350,7 +350,7 @@
         {
           "jurisdiction": "ar",
           "value": "24 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -364,7 +364,7 @@
         {
           "jurisdiction": "ca",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -378,7 +378,7 @@
         {
           "jurisdiction": "co",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -392,7 +392,7 @@
         {
           "jurisdiction": "co",
           "value": "48 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -406,7 +406,7 @@
         {
           "jurisdiction": "ct",
           "value": "21 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -420,7 +420,7 @@
         {
           "jurisdiction": "de",
           "value": "48 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -434,7 +434,7 @@
         {
           "jurisdiction": "de",
           "value": "48 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -448,7 +448,7 @@
         {
           "jurisdiction": "dc",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -462,7 +462,7 @@
         {
           "jurisdiction": "fl",
           "value": "48 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -476,7 +476,7 @@
         {
           "jurisdiction": "ga",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -490,7 +490,7 @@
         {
           "jurisdiction": "ga",
           "value": "48 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -512,7 +512,7 @@
         {
           "jurisdiction": "hi",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -526,7 +526,7 @@
         {
           "jurisdiction": "id",
           "value": "24 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -548,7 +548,7 @@
         {
           "jurisdiction": "in",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -562,7 +562,7 @@
         {
           "jurisdiction": "ia",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -576,7 +576,7 @@
         {
           "jurisdiction": "ks",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -590,7 +590,7 @@
         {
           "jurisdiction": "ky",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -604,7 +604,7 @@
         {
           "jurisdiction": "la",
           "value": "24 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -618,7 +618,7 @@
         {
           "jurisdiction": "me",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -632,7 +632,7 @@
         {
           "jurisdiction": "md",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -646,7 +646,7 @@
         {
           "jurisdiction": "ma",
           "value": "24 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -672,7 +672,7 @@
         {
           "jurisdiction": "mn",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -686,7 +686,7 @@
         {
           "jurisdiction": "ms",
           "value": "24 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -700,7 +700,7 @@
         {
           "jurisdiction": "mo",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -714,7 +714,7 @@
         {
           "jurisdiction": "mt",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -728,7 +728,7 @@
         {
           "jurisdiction": "ne",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -742,7 +742,7 @@
         {
           "jurisdiction": "nv",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -756,7 +756,7 @@
         {
           "jurisdiction": "nh",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -770,7 +770,7 @@
         {
           "jurisdiction": "nj",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -796,7 +796,7 @@
         {
           "jurisdiction": "ny",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -810,7 +810,7 @@
         {
           "jurisdiction": "nc",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -824,7 +824,7 @@
         {
           "jurisdiction": "nc",
           "value": "24 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -838,7 +838,7 @@
         {
           "jurisdiction": "nd",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -852,7 +852,7 @@
         {
           "jurisdiction": "oh",
           "value": "36 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -866,7 +866,7 @@
         {
           "jurisdiction": "ok",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -880,7 +880,7 @@
         {
           "jurisdiction": "or",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -894,7 +894,7 @@
         {
           "jurisdiction": "pa",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -908,7 +908,7 @@
         {
           "jurisdiction": "ri",
           "value": "48 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -922,7 +922,7 @@
         {
           "jurisdiction": "sc",
           "value": "24 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
           "sources": [],
@@ -936,7 +936,7 @@
         {
           "jurisdiction": "sd",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -950,7 +950,7 @@
         {
           "jurisdiction": "tn",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -968,7 +968,7 @@
         {
           "jurisdiction": "tx",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -990,7 +990,7 @@
         {
           "jurisdiction": "vt",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -1020,7 +1020,7 @@
         {
           "jurisdiction": "wa",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -1038,7 +1038,7 @@
         {
           "jurisdiction": "wv",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -1052,7 +1052,7 @@
         {
           "jurisdiction": "wi",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -1066,7 +1066,7 @@
         {
           "jurisdiction": "wy",
           "value": "60 months",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "federal lifetime limit",
           "exceptions": [],
           "sources": [],
@@ -1098,12 +1098,12 @@
     {
       "id": "tanf-income-limit",
       "label": "Income limit (percent of the poverty level)",
-      "definition": "The gross income ceiling for cash assistance, as a percentage of the federal poverty level, where the rule states one. Many jurisdictions set the limit as a dollar payment standard; those show Not verified. Each value is a rule with its legal citation.",
+      "definition": "The gross income ceiling for cash assistance, as a percentage of the federal poverty level, where the rule states one. Many jurisdictions set the limit as a dollar payment standard; those show Not verified. Each value is a rule the owner reviewed before loading, with its legal citation.",
       "values": [
         {
           "jurisdiction": "al",
           "value": "20% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1117,7 +1117,7 @@
         {
           "jurisdiction": "ak",
           "value": "46% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1131,7 +1131,7 @@
         {
           "jurisdiction": "az",
           "value": "46% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1145,7 +1145,7 @@
         {
           "jurisdiction": "ar",
           "value": "17% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1159,7 +1159,7 @@
         {
           "jurisdiction": "ca",
           "value": "55% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1173,7 +1173,7 @@
         {
           "jurisdiction": "co",
           "value": "130% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1187,7 +1187,7 @@
         {
           "jurisdiction": "co",
           "value": "130% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "income test",
           "exceptions": [],
           "sources": [],
@@ -1201,7 +1201,7 @@
         {
           "jurisdiction": "ct",
           "value": "30% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1215,7 +1215,7 @@
         {
           "jurisdiction": "de",
           "value": "17% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1245,7 +1245,7 @@
         {
           "jurisdiction": "ga",
           "value": "17% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1259,7 +1259,7 @@
         {
           "jurisdiction": "ga",
           "value": "18% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1281,7 +1281,7 @@
         {
           "jurisdiction": "hi",
           "value": "45% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1295,7 +1295,7 @@
         {
           "jurisdiction": "id",
           "value": "26% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1317,7 +1317,7 @@
         {
           "jurisdiction": "in",
           "value": "28% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1331,7 +1331,7 @@
         {
           "jurisdiction": "ia",
           "value": "21% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1345,7 +1345,7 @@
         {
           "jurisdiction": "ks",
           "value": "38% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1359,7 +1359,7 @@
         {
           "jurisdiction": "ky",
           "value": "56% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1373,7 +1373,7 @@
         {
           "jurisdiction": "la",
           "value": "15% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1387,7 +1387,7 @@
         {
           "jurisdiction": "me",
           "value": "46% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1401,7 +1401,7 @@
         {
           "jurisdiction": "md",
           "value": "185% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1415,7 +1415,7 @@
         {
           "jurisdiction": "md",
           "value": "200% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "income test",
           "exceptions": [],
           "sources": [],
@@ -1429,7 +1429,7 @@
         {
           "jurisdiction": "ma",
           "value": "115% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1451,7 +1451,7 @@
         {
           "jurisdiction": "mn",
           "value": "74% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1465,7 +1465,7 @@
         {
           "jurisdiction": "ms",
           "value": "22% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1479,7 +1479,7 @@
         {
           "jurisdiction": "mo",
           "value": "45% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1493,7 +1493,7 @@
         {
           "jurisdiction": "mt",
           "value": "46% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1507,7 +1507,7 @@
         {
           "jurisdiction": "ne",
           "value": "51% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1521,7 +1521,7 @@
         {
           "jurisdiction": "nv",
           "value": "37% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1535,7 +1535,7 @@
         {
           "jurisdiction": "nh",
           "value": "39% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1549,7 +1549,7 @@
         {
           "jurisdiction": "nj",
           "value": "30% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1571,7 +1571,7 @@
         {
           "jurisdiction": "ny",
           "value": "38% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1585,7 +1585,7 @@
         {
           "jurisdiction": "nc",
           "value": "49% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1599,7 +1599,7 @@
         {
           "jurisdiction": "nc",
           "value": "49% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1613,7 +1613,7 @@
         {
           "jurisdiction": "nd",
           "value": "40% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1635,7 +1635,7 @@
         {
           "jurisdiction": "ok",
           "value": "17% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1649,7 +1649,7 @@
         {
           "jurisdiction": "or",
           "value": "60% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1663,7 +1663,7 @@
         {
           "jurisdiction": "pa",
           "value": "185% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1677,7 +1677,7 @@
         {
           "jurisdiction": "pa",
           "value": "185% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "income test",
           "exceptions": [],
           "sources": [],
@@ -1691,7 +1691,7 @@
         {
           "jurisdiction": "ri",
           "value": "115% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1705,7 +1705,7 @@
         {
           "jurisdiction": "sc",
           "value": "28% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1719,7 +1719,7 @@
         {
           "jurisdiction": "sd",
           "value": "52% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1733,7 +1733,7 @@
         {
           "jurisdiction": "tn",
           "value": "17% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1747,7 +1747,7 @@
         {
           "jurisdiction": "tx",
           "value": "17% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1769,7 +1769,7 @@
         {
           "jurisdiction": "vt",
           "value": "138% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],
@@ -1799,7 +1799,7 @@
         {
           "jurisdiction": "wa",
           "value": "30% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1813,7 +1813,7 @@
         {
           "jurisdiction": "wv",
           "value": "35% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1827,7 +1827,7 @@
         {
           "jurisdiction": "wi",
           "value": "115% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "gross income screen",
           "exceptions": [],
           "sources": [],
@@ -1841,7 +1841,7 @@
         {
           "jurisdiction": "wy",
           "value": "36% of the federal poverty level",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "payment standard test",
           "exceptions": [],
           "sources": [],

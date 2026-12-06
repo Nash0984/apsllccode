@@ -34,7 +34,7 @@ function rowSources(program: Program, entry: RosterEntry): Source[] {
   );
 }
 
-/** The legal citations behind one jurisdiction's cited values, each listed once. */
+/** The legal citations behind one jurisdiction's reviewed values, each listed once. */
 function rowCitations(program: Program, entry: RosterEntry): Citation[] {
   const all = rowValues(program, entry).flatMap((item) => item.citations ?? []);
   return all.filter(
@@ -77,8 +77,8 @@ function ProgramTable({ program }: { program: Program }) {
         <ul className="usa-list">
           {citations.map((citation, index) => (
             <li key={`citation-${index}`}>
-              Cited rule: {citation.text}
-              {citation.effective ? ` (effective ${citation.effective})` : ''}. The official page is not yet quoted.
+              Reviewed rule: {citation.text}
+              {citation.effective ? ` (effective ${citation.effective})` : ''}. Reviewed by the owner before loading.
             </li>
           ))}
           {sources.map((source, index) => (
@@ -149,7 +149,7 @@ export default function StateAccessOptions() {
     <GuidePage
       slug="state-access-options"
       lede="Each jurisdiction makes its own choices inside the federal programs. This guide lists each choice with its source. Where we quoted the official page, the exact words are shown."
-      checked={`Quoted values were checked against their official pages on ${GUIDES_CHECKED_ON}. Cited rules were not.`}
+      checked={`Quoted values were checked against their official pages on ${GUIDES_CHECKED_ON}. Reviewed rules were vetted by the owner.`}
       sources={program ? pagesBehind(program).map((url) => <Cite key={url} href={url}>{pageName(url)}</Cite>) : []}
     >
       <p>
@@ -162,7 +162,7 @@ export default function StateAccessOptions() {
         <li>Every value sits next to the exact words of its source. Open the passages in the last column to read them.</li>
         <li><strong>Not verified</strong> means the official page did not confirm the value on {GUIDES_CHECKED_ON}. We show no number.</li>
         <li>A value with a group in brackets applies to that group. Other households follow the line without brackets.</li>
-        <li>A value marked <em>cited rule</em> comes from a rule and its legal citation. We have not yet quoted the official page for it.</li>
+        <li>A value marked <em>reviewed rule</em> comes from a rule the owner reviewed before loading, with its legal citation. We show no quote from the official page for it.</li>
         <li>Some columns, such as most LIHEAP columns, give a federal figure for each grantee, not a choice the grantee made. The column notes say which.</li>
         <li>A jurisdiction missing from a table is not covered by that table. The note above each table says what it leaves out.</li>
       </ul>

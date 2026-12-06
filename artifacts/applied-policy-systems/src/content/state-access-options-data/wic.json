@@ -7874,7 +7874,7 @@
     {
       "id": "chip-adjunct",
       "label": "Public health coverage accepted as proof of income (jurisdiction rule)",
-      "definition": "Whether the agency accepts enrollment in the jurisdiction child health program, or in the New Mexico managed care program, in place of an income test. Each value is a rule with its legal citation; the official page is not yet quoted. Agencies without a rule in the set show Not verified.",
+      "definition": "Whether the agency accepts enrollment in the jurisdiction child health program, or in the New Mexico managed care program, in place of an income test. Each value is a rule the owner reviewed before loading, with its legal citation. Agencies without a rule in the set show Not verified.",
       "values": [
         {
           "jurisdiction": "tribal-acl",
@@ -7999,7 +7999,7 @@
         {
           "jurisdiction": "dc",
           "value": "Accepted",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "statewide",
           "exceptions": [],
           "sources": [],
@@ -8173,7 +8173,7 @@
         {
           "jurisdiction": "md",
           "value": "Accepted",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "statewide",
           "exceptions": [],
           "sources": [],
@@ -8291,7 +8291,7 @@
         {
           "jurisdiction": "nm",
           "value": "Accepted",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "statewide",
           "exceptions": [],
           "sources": [],
@@ -8393,7 +8393,7 @@
         {
           "jurisdiction": "pa",
           "value": "Accepted",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "statewide",
           "exceptions": [],
           "sources": [],
@@ -8551,7 +8551,7 @@
         {
           "jurisdiction": "va",
           "value": "Accepted",
-          "status": "cited",
+          "status": "reviewed",
           "scope": "statewide",
           "exceptions": [],
           "sources": [],
