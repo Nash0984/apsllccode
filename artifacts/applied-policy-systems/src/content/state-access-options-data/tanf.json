@@ -349,15 +349,22 @@
         },
         {
           "jurisdiction": "ar",
-          "value": "24 months",
+          "value": "12 months",
           "status": "reviewed",
           "scope": "jurisdiction time limit",
           "exceptions": [],
-          "sources": [],
+          "sources": [
+            {
+              "label": "Arkansas Department of Human Services, TEA/Work Pays Time Limit page",
+              "url": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/temporary-assistance-for-needy-families/transitional-employment-assistance-tea-work-pays/tea-work-pays-time-limit",
+              "quote": "On March 13, 2023, Act 266 of 2023 reduced the state time limit for the Transitional Employment Assistance (TEA) program and the time limit for the Arkansas Work Pays program from twenty-four (24) to twelve (12) months. The 12-month time limits will go into effect on April 1, 2024 .",
+              "read": "2026-12-06"
+            }
+          ],
           "citations": [
             {
-              "text": "Ark. Code Ann. 20-76-401; Ark. Admin. Code 016.06.4-3400; 45 CFR 264.0(b)(1)",
-              "effective": "2025-10-01"
+              "text": "Ark. Code Ann. 20-76-404(a)(1), as amended by Act 266 of 2023; 20 CAR 502-309; 45 CFR 264.0(b)(1)",
+              "effective": "2024-04-01"
             }
           ]
         },
