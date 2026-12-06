@@ -179,3 +179,14 @@ test("the front page speaks as the firm, links only working tools and keeps to t
     assert.ok(tools.includes(`href: '${tool.href}'`), `${tool.href} is the Tools page address`);
   }
 });
+
+test("Tools lists partner change reporting at its live address, with its sample records named", () => {
+  // Dec 6, 2026: the owner asked to add partner change reporting to the Tools page ("Add it now").
+  const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
+  const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
+  assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/partner-change-reporting\.onrender\.com';/);
+  assert.match(tools, /name: 'Partner change reporting',/);
+  assert.match(tools, /The organizations, cases and keys are sample records/);
+  assert.doesNotMatch(tools, /vercel\.app/);
+  assert.match(privacy, /Partner change reporting runs on its own site/);
+});

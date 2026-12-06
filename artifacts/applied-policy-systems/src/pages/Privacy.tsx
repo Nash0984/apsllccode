@@ -43,6 +43,12 @@ export default function Privacy() {
           visitors can see what you enter, and the sample data is reset regularly. As the host, Render receives
           standard request details such as your IP address and browser type.
         </p>
+        <p>
+          Partner change reporting runs on its own site, hosted by Render, with its data in a database hosted by
+          Neon. It holds only sample organizations and cases, so do not enter personal information. Other visitors
+          can see what you send. Its audit log records the IP address of each request, and Render receives the same
+          standard request details.
+        </p>
 
         <h2>Questions</h2>
         <p>
