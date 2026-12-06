@@ -10,6 +10,7 @@ import './tools/tools.css';
 
 const POLICY_SYSTEM = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
+const PARTNER_REPORTING = 'https://partner-change-reporting.onrender.com';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site, on a free host.';
@@ -127,6 +128,29 @@ const TOOLS: Tool[] = [
         </details>
         <QcPlatformVideos />
       </>
+    ),
+  },
+  {
+    id: 'tool-partner-change-reporting',
+    name: 'Partner change reporting',
+    href: PARTNER_REPORTING,
+    external: true,
+    action: 'Open partner reporting',
+    testId: 'link-tool-partner-change-reporting-run',
+    answers: 'A community organization sends a signed report of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review it and see each month\'s result.',
+    purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. This lets that organization send it to the agency only with the person\'s yes, so the person does not carry papers between them.',
+    forWhom: 'Community organizations, agency caseworkers and the people whose hours they report',
+    where: OWN_SITE,
+    guides: ['verify-what-the-rules-require'],
+    more: (
+      <details className="tools-tip">
+        <summary>Before you open it</summary>
+        <p id="tool-partner-change-reporting-note">
+          The organizations, cases and keys are sample records, so anyone can send a report as a sample
+          organization. Other visitors can see what you send, so do not enter personal information. Staff tabs
+          need a staff account. The first load after a quiet spell may take a minute.
+        </p>
+      </details>
     ),
   },
 ];
