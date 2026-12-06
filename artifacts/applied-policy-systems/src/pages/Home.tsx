@@ -2,6 +2,14 @@ import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
+import { HOME_TOOLS } from '../content/home-tools';
+import { guide, guidePath } from '../content/guides';
+
+/** The enacted law, Public Law 119-21. The Medicaid work requirement and the SNAP cost share both come from it. */
+const PUBLIC_LAW = 'https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm';
+
+/** The two guides a first-time visitor is most likely to need: what to verify, and what to ask a vendor. */
+const FEATURED_GUIDES = ['verify-what-the-rules-require', 'questions-to-ask-an-ai-vendor'] as const;
 
 export default function Home() {
   return (
@@ -14,8 +22,13 @@ export default function Home() {
               We help agencies put new benefit and tax rules into practice.
             </h1>
             <p className="site-hero__lede">
-              Benefit and tax rules keep changing: a new work requirement, a new deduction limit, a new tax form.
-              Each change lands on a form, a caseworker's checklist and the system staff use. We work on all three.
+              Benefit and tax rules keep changing. Each change reaches a form, a caseworker's checklist and the
+              system staff use. We help agencies fit each rule to the way the office works, and write requirements
+              a vendor can build and the agency can check.
+            </p>
+            <p className="site-hero__source">
+              Recent examples are the Medicaid work requirement and the SNAP cost share in{' '}
+              <a href={PUBLIC_LAW}>H.R.&nbsp;1 (Public&nbsp;Law&nbsp;119-21)</a>.
             </p>
             <div className="site-hero__actions">
               <Link className="usa-button usa-button--secondary usa-button--big" to="/contact">
@@ -33,7 +46,7 @@ export default function Home() {
         <GridContainer>
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
           <h2 id="services-title" className="font-heading-xl margin-top-1">
-            What we work on
+            What we do for an agency
           </h2>
           <ul className="site-cards" aria-label="Services">
             {SERVICES.map((service) => (
@@ -43,13 +56,78 @@ export default function Home() {
                   <Link className="usa-link" to={`/services#${service.id}`}>{service.title}</Link>
                 </h3>
                 <p className="margin-y-0">{service.summary}</p>
+                <p className="margin-top-2 margin-bottom-0 text-base-dark">
+                  <strong>For:</strong> {service.forWhom}
+                </p>
               </li>
             ))}
           </ul>
         </GridContainer>
       </section>
 
-      <section className="padding-y-8" aria-labelledby="process-title">
+      <section className="padding-y-8 bg-base-lightest" aria-labelledby="tools-title">
+        <GridContainer>
+          <div className="grid-row grid-gap-lg">
+            <div className="tablet-lg:grid-col-5">
+              <p className="site-eyebrow site-eyebrow--dark">Tools</p>
+              <h2 id="tools-title" className="font-heading-xl margin-top-1">
+                Try a tool on a sample case
+              </h2>
+              <p className="font-body-md">
+                Each tool runs in your browser. Nothing you type is sent, and each answer links to its source.
+              </p>
+              <p>
+                <Link className="usa-button usa-button--outline" to="/tools">See all tools</Link>
+              </p>
+            </div>
+            <div className="tablet-lg:grid-col-7">
+              <ul className="usa-list usa-list--unstyled" aria-label="Tools">
+                {HOME_TOOLS.map((tool) => (
+                  <li key={tool.href} className="border-top-1px border-base-light padding-y-2">
+                    <p className="margin-0 text-bold">
+                      <Link className="usa-link" to={tool.href}>{tool.name}</Link>
+                    </p>
+                    <p className="margin-top-05 margin-bottom-0">{tool.does}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </GridContainer>
+      </section>
+
+      <section className="padding-y-8" aria-labelledby="guides-title">
+        <GridContainer>
+          <div className="grid-row grid-gap-lg">
+            <div className="tablet-lg:grid-col-5">
+              <p className="site-eyebrow site-eyebrow--dark">Guides</p>
+              <h2 id="guides-title" className="font-heading-xl margin-top-1">
+                Read before you buy or build
+              </h2>
+              <p className="font-body-md">
+                Guides for agencies weighing AI in SNAP and Medicaid. Each point is tied to its federal rule.
+              </p>
+              <p>
+                <Link className="usa-button usa-button--outline" to="/guides">See all guides</Link>
+              </p>
+            </div>
+            <div className="tablet-lg:grid-col-7">
+              <ul className="usa-list usa-list--unstyled" aria-label="Guides">
+                {FEATURED_GUIDES.map((slug) => (
+                  <li key={slug} className="border-top-1px border-base-light padding-y-2">
+                    <p className="margin-0 text-bold">
+                      <Link className="usa-link" to={guidePath(slug)}>{guide(slug).title}</Link>
+                    </p>
+                    <p className="margin-top-05 margin-bottom-0">{guide(slug).summary}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </GridContainer>
+      </section>
+
+      <section className="padding-y-8 bg-base-lightest" aria-labelledby="process-title">
         <GridContainer>
           <div className="grid-row grid-gap-lg">
             <div className="tablet-lg:grid-col-5">

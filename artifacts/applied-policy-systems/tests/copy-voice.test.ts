@@ -154,3 +154,28 @@ test("The policy tool goes by its new name, Tax and Benefits Policy System", () 
     assert.doesNotMatch(text, /Living Policy Manual|tool-policy-manual/i, `${name} still uses the old name`);
   }
 });
+
+test("the front page speaks as the firm, links only working tools and keeps to the owner's site rules", async () => {
+  const { HOME_TOOLS } = await import("../src/content/home-tools.ts");
+  const home = readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8");
+  const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
+  const text = `${home}\n${readFileSync(new URL("../src/content/home-tools.ts", import.meta.url), "utf8")}`;
+  // Dec 6, 2026 owner rules: no tool is a demo, no example jurisdiction is Maryland, the firm never says it is
+  // "building working software", the founder is not named, and no personal email appears.
+  assert.doesNotMatch(text, /\bdemos?\b|demonstrat/i);
+  assert.doesNotMatch(text, /Maryland/);
+  assert.doesNotMatch(text, /building working software/i);
+  assert.doesNotMatch(text, /Graham|founder|\bI've\b|\bI\b(?! \w+\.)/);
+  assert.doesNotMatch(text, /@gmail\.com|graham@/i);
+  // H.R. 1 is named once, as a sourced example, and does not carry the headline.
+  assert.equal((home.match(/H\.R\.(?: |&nbsp;)1/g) ?? []).length, 1);
+  assert.match(home, /href=\{PUBLIC_LAW\}/);
+  assert.match(home, /congress\.gov\/119\/plaws\/publ21\/PLAW-119publ21\.htm/);
+  assert.doesNotMatch(home.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "", /H\.R\./);
+  // Every tool the page lists is a tool on the Tools page, at the same address.
+  assert.equal(HOME_TOOLS.length, 4);
+  for (const tool of HOME_TOOLS) {
+    assert.ok(tools.includes(`name: '${tool.name}'`), `${tool.name} is on the Tools page`);
+    assert.ok(tools.includes(`href: '${tool.href}'`), `${tool.href} is the Tools page address`);
+  }
+});
