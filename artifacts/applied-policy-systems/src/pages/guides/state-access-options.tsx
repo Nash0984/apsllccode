@@ -140,6 +140,8 @@ export default function StateAccessOptions() {
     return () => window.removeEventListener('hashchange', follow);
   }, []);
 
+  const status = program ? `Showing ${program.label}: ${program.roster.length} jurisdictions.` : failed ? '' : 'Loading the table.';
+
   const choose = (id: ProgramId) => {
     window.history.replaceState(null, '', `#${id}`);
     setSelected(id);
@@ -182,11 +184,11 @@ export default function StateAccessOptions() {
           ))}
         </ul>
       </nav>
-      <div aria-live="polite">
-        {failed && <p>The table for this program did not load. Reload the page to try again.</p>}
-        {!failed && !program && <p>Loading the table.</p>}
-        {program && <ProgramTable program={program} />}
-      </div>
+      {/* A short message is announced when the table changes; the table itself is not a live region. */}
+      <p role="status" className="usa-sr-only">{status}</p>
+      {failed && <p role="alert">The table for this program did not load. Reload the page to try again.</p>}
+      {!failed && !program && <p>Loading the table.</p>}
+      {program && <ProgramTable program={program} />}
     </GuidePage>
   );
 }

@@ -376,3 +376,11 @@ test('long source addresses in the guide wrap, so the page needs no sideways scr
   assert.ok(css.includes('.guide-body a {'));
   assert.ok(rule.slice(0, rule.indexOf('}')).includes('overflow-wrap: anywhere'));
 });
+
+test('the guide announces a short status when the table changes, and the table is not a live region', () => {
+  const page = readFileSync(new URL('../src/pages/guides/state-access-options.tsx', import.meta.url), 'utf8');
+  assert.ok(!page.includes('aria-live'), 'a live region around a 50 to 90 row table would be read out whole');
+  assert.ok(page.includes('role="status"'));
+  assert.ok(page.includes('role="alert"'));
+  assert.ok(page.includes('Showing ${program.label}: ${program.roster.length} jurisdictions.'));
+});
