@@ -1,56 +1,74 @@
 # JAWN naming style guide (draft for the owner's review)
 
-Status: a draft written on December 6, 2026. Nothing here is applied yet. The seven repositories it covers are listed in `jawn-tool-inventory.md`.
+Status: a draft written on December 6, 2026. It follows expert content design guidance, as the owner directed that day. Nothing here is applied yet. The tools it covers are listed in `jawn-tool-inventory.md`.
 
-## Why one guide
+## What this guide is, and is not
 
-The inventory found the same function under different names across the portfolio: a screener with four names in JAWNmono1 and four in jawnarch, quality control with five names, VITA with three. Inside the policy system, 22 of 24 tools have a different card title, menu label and page heading. A visitor cannot tell that one team made them.
+It adds naming rules for tools to the guides the portfolio already has. It does not replace them. The base for wording is `docs/COPY_STANDARD.md` in qc_platform, which cites the Federal Plain Language Guidelines, the 18F Content Guide, USWDS, GOV.UK and WCAG 2.2, and already says "use one name per thing".
+
+Other guides that this one must agree with:
+
+| Where | What it covers |
+| --- | --- |
+| qc_platform `docs/COPY_STANDARD.md` | Plain language rules, sentence case, and the names decided for the quality control system |
+| jawn_the_younger `docs/brand/guidelines.md` and `architecture.md` | A proposed white-label brand contract, not yet approved |
+| JAWNmono1 `ADR-053` and `reorg-naming-plan.md` | Proposed renames for code names, awaiting approval |
+| jawnarch terminology authority and memory notes | Formal and plain terms per audience; no compatibility aliases on renames |
+| apsllccode and graham-oneill-website `docs/website-voice.md` | Website voice and how to describe each tool |
+
+## Why one set of naming rules
+
+The inventory found the same function under different names: a screener with four names in JAWNmono1 and in jawnarch, quality control with five names, VITA with three. In the policy system, 22 of 24 tools have a different card title, menu label and page heading.
 
 ## The rules
 
-1. **One name per tool, everywhere.** The menu label, the page heading, the browser tab title, the directory card, the documentation, the API title and any MCP tool id use the same words.
-2. **Form: a Title Case noun phrase.** The subject comes first, then one function word. Examples: "Tax Credit and SNAP Screener", "Medical Exemption Form Checker". A name is a title, never a sentence and never a verb phrase. Verbs belong in buttons ("Check a form").
-3. **Subject: say what the tool actually covers.** Use plain program names such as SNAP, Medicaid and CHIP, Tax Credits and Taxes. Say only what is built. A program that exists only as rule data does not go in the name.
-4. **Function word: pick one from this closed list.**
+1. **One name per tool, everywhere.** The menu label, page heading, browser tab title, directory card, documentation, API title and MCP tool name use the same words.
+2. **Sentence case.** Capitals only for the first word, proper nouns and acronyms such as SNAP, Medicaid and CHIP. The 18F Content Guide and the Digital.gov Style Guide both require sentence case for titles and headings, and qc_platform's standard already follows it.
+3. **Name the form by what the tool is.**
 
-   | Word | Use it when the tool |
-   | --- | --- |
-   | Screener | estimates what a person or household may get |
-   | Checker | tests something against a rule and reports pass or fail |
-   | Lookup | finds a fact, rule or answer |
-   | Calculator | works out an amount |
-   | Glossary | defines terms |
-   | Manual | holds policy text to read |
-   | Reporting | takes and reviews reports |
-   | Application | takes an application |
-   | Portal | is the signed-in home for the people a program serves |
-   | Workspace | is the signed-in area for staff in one role |
-   | Console | is for administrators |
-   | System | bundles several tools for one purpose |
+   | The tool is | Name it with | Example |
+   | --- | --- | --- |
+   | A task a person does | A verb phrase in the user's words | "Check a medical exemption form" |
+   | Reference material | A plain noun phrase | "Tax and benefits plain language glossary" |
+   | Several tools for one purpose | A noun phrase ending in "system" | "Tax and benefits policy system" |
 
-5. **Staff areas are named by role.** "Caseworker Workspace", "Supervisor Workspace". The word "Navigator" belongs to one role only (see rule 7).
-6. **No internal or brand words in a name.** These are banned in names: Z3, Axiom, Codex, Propel, Meridian, Compass, Cockpit, Copilot, Intelligence, North Star, Digital Twin, and any "the X JAWN" form. Technical terms may appear in a one-line description.
-7. **Reserved words.** "Navigator" means a staff role. It appeared 261 times in jawnarch and in a 6-page workspace in JAWNmono1. A tool does not take that word.
-8. **JAWN is the family, not part of a tool name.** The product line can be named once on a landing page. A tool is not "JAWN Screener".
-9. **Capitalization.** Title Case, with and, of, for, to and the in lowercase. Program names keep their own capitals: SNAP, Medicaid, CHIP, TANF, WIC.
-10. **Every tool has a one-line description under its name.** The name stays short and exact, and the line carries the scope: what it covers, who uses it, and whether sign-in is needed. Example: "Tax and benefit rules with the source for every figure. Find help, check documents, ask source-linked questions and keep policy current."
-11. **A new name is a new page address.** Page addresses follow the name in lowercase with hyphens, and old addresses are deleted without redirects. Tool ids, test ids and video file names follow the same words.
+   GOV.UK's Service Manual says a name describes a task, uses verbs and uses the words users use.
+4. **No organization names, brands or acronyms a resident would not know.** "JAWN" stays out of tool names. Spell out "quality control" in a name. Program names people know, such as SNAP and Medicaid, stay.
+5. **Avoid "portal", "hub", "dashboard" and "module" in names.** qc_platform's standard says the same, and a Department for Education guide advises it. Staff areas are named by role and what they do, such as "Caseworker workspace". "Navigator" means a staff role and is not used for a tool.
+6. **Say only what is built.** A program that exists only as rule data does not go in the name.
+7. **Every tool has one description line under its name.** The name stays short and exact. The line says what the tool covers, who uses it and whether sign-in is needed.
+8. **Test the final names with users.** Show them to about 5 caseworkers or benefits navigators and ask what each tool does. GOV.UK says to check a service name with users before it is final.
+9. **Addresses and ids.** A page address, page id, test id and video file name follow the new name, and old page addresses are deleted without redirects. An API or MCP identifier that other software calls changes only after its callers are checked, as jawn_the_younger's contract requires.
+10. **Where the names live.** Each product keeps its tool names in one file that screens read, as qc_platform does in `portal/lib/terms.ts`. A test fails when a title differs from that file.
 
-## Worked examples
+## Proposed names for the seven tools on the websites
 
-| Today | Under the guide | Why |
-| --- | --- | --- |
-| Tax credits and SNAP screening | Tax Credit and SNAP Screener | It estimates and screens. It checks nothing. |
-| Benefits by immigration status | Immigration Status Benefits Lookup | It finds an answer by card or status. |
-| Medical exemption form checker | Medical Exemption Form Checker | It tests a form against the rules. |
-| Four JAWNmono1 and four jawnarch screeners | Benefits Screener, with a variant named for what differs | One function, one name. |
-| QC Platform, Quality Control Error Detection, QcPolicyControl, Meridian | one name per product, such as SNAP Quality Control System | Five names for one function. |
-| Policy Manual, Codex, Program Manual | Policy Manual | One word for policy text to read. |
-| Tax and Benefits Policy Navigator | Tax and Benefits Policy System | "Navigator" is a staff role, and the hosted tool calls itself "Policy System". |
+| # | Today | Proposed | Form |
+| --- | --- | --- | --- |
+| 1 | Tax credits and SNAP screening | Screen a family for tax credits and SNAP | Task |
+| 2 | Benefits by immigration status | Look up benefits by immigration status | Task |
+| 3 | Medical exemption form checker | Check a medical exemption form | Task |
+| 4 | Plain language benefits glossary | Tax and benefits plain language glossary | Reference |
+| 5 | Tax and Benefits Policy Navigator | Tax and benefits policy system | System |
+| 6 | QC Platform | SNAP quality control system | System |
+| 7 | Partner change reporting | Report work hours and exemptions | Task |
+
+Notes on each:
+- 4: the glossary also checks a notice for plain language. The description line covers that.
+- 5: "Navigator" is a staff role in two JAWN products, and the hosted tool calls itself "Policy System".
+- 6: SNAP has the full workflow. Medicaid and CHIP have one screen, renewal review. If more programs gain workflows, rename it.
+- 7: the staff side, "Review partner reports", sits inside it.
 
 ## Open choices for the owner
 
-1. Where does this guide live? The seven repositories share no common home. `benefit-and-tax-rules` is described as "shared by every app" but holds one README.
-2. Does the glossary's name mention its notice checker?
-3. Is the quality control product "SNAP Quality Control System" (what exists today) or a wider name once more programs have workflows?
-4. Do you accept the closed list of function words?
+1. Where does this guide live? The repositories share no common home.
+2. Do the two JAWN brand documents change? They name products "Tax & Benefits JAWN" and "QC JAWN", and rule 4 keeps JAWN out of tool names.
+3. Does the glossary's name mention its notice checker?
+4. Does the quality control system's name say SNAP, or a wider term?
+
+## Sources
+
+- GOV.UK Service Manual, naming your service: https://www.gov.uk/service-manual/design/naming-your-service
+- Department for Education, naming your service (a secondary source): https://design.education.gov.uk/content-design/naming-service
+- Digital.gov Style Guide: https://digital.gov/style-guide
+- 18F Content Guide: https://content-guide.18f.gov/print/
