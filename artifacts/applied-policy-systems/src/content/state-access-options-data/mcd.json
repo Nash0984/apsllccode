@@ -289,7 +289,7 @@
     "quote": "State Medicaid & CHIP Profiles",
     "read": "2026-12-05"
   },
-  "note": "The income columns come from a CMS table dated December 1, 2023. Later changes, such as new expansion decisions, are not in it.",
+  "note": "The income columns come from a CMS table dated December 1, 2023. CMS had published no newer state table when we read its page on December 5, 2026. Later changes, such as new expansion decisions, are not in it.",
   "options": [
     {
       "id": "mcd-children-0-1",

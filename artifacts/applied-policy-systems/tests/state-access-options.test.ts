@@ -354,6 +354,7 @@ test('programs with dated, partial or non-chosen data say so in a note above the
   const noted = ['mcd', 'tanf', 'wic', 'liheap'];
   noted.forEach((id) => assert.ok((program(id as 'mcd').note ?? '').length > 0, `${id} has a note`));
   assert.ok(program('mcd').note?.includes('December 1, 2023'));
+  assert.ok(program('mcd').note?.includes('December 5, 2026'));
   assert.ok(program('wic').note?.includes('Sept. 30, 2026'));
   assert.ok(program('tanf').note?.includes('Tribal'));
   assert.ok(program('liheap').note?.includes('not choices'));
@@ -363,8 +364,15 @@ test('the guide does not claim every value is quoted or that a missing jurisdict
   const page = readFileSync(new URL('../src/pages/guides/state-access-options.tsx', import.meta.url), 'utf8');
   assert.ok(!page.includes('run this program'));
   assert.ok(!page.includes('does not run that program'));
-  assert.ok(page.includes('Reviewed rules were vetted by the owner.'));
+  assert.ok(page.includes('Reviewed rules were vetted by the owner, who confirmed this in December 2026.'));
   assert.ok(!page.includes('not yet quoted'));
   const guideList = readFileSync(new URL('../src/content/guides.ts', import.meta.url), 'utf8');
   assert.ok(!guideList.includes('exact words of the official source'));
+});
+
+test('long source addresses in the guide wrap, so the page needs no sideways scrolling at 320 px', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
+  const rule = css.slice(css.indexOf('.guide-body a {'));
+  assert.ok(css.includes('.guide-body a {'));
+  assert.ok(rule.slice(0, rule.indexOf('}')).includes('overflow-wrap: anywhere'));
 });
