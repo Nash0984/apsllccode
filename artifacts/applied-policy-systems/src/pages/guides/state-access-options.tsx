@@ -149,7 +149,7 @@ export default function StateAccessOptions() {
     <GuidePage
       slug="state-access-options"
       lede="Each jurisdiction makes its own choices inside the federal programs. This guide lists each choice with its source. Where we quoted the official page, the exact words are shown."
-      checked={`Quoted values were checked against their official pages on ${GUIDES_CHECKED_ON}. Reviewed rules were vetted by the owner.`}
+      checked={`Quoted values were checked against their official pages on ${GUIDES_CHECKED_ON}. Reviewed rules were vetted by the owner, who confirmed this in December 2026.`}
       sources={program ? pagesBehind(program).map((url) => <Cite key={url} href={url}>{pageName(url)}</Cite>) : []}
     >
       <p>

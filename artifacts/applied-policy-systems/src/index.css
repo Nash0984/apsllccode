@@ -297,6 +297,11 @@
 }
 
 /* The prose column caps line length; tables and checklists use the full content width. */
+.guide-body a {
+  /* A long source address would otherwise push the page wider than a 320 px screen. */
+  overflow-wrap: anywhere;
+}
+
 .guide-body .guide-table {
   width: 100%;
   max-width: none;
