@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
 import { ArrowUpRight } from 'lucide-react';
+import { PartnerChangeReportingVideos } from './partner-change-reporting-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { guide, guidePath, type GuideSlug } from '../content/guides';
 import './tools/tools.css';
@@ -143,14 +144,18 @@ const TOOLS: Tool[] = [
     where: OWN_SITE,
     guides: ['verify-what-the-rules-require'],
     more: (
-      <details className="tools-tip">
-        <summary>Before you open it</summary>
-        <p id="tool-partner-change-reporting-note">
-          The organizations, cases and keys are sample records, so anyone can send a report as a sample
-          organization. Other visitors can see what you send, so do not enter personal information. Staff tabs
-          need a staff account. The first load after a quiet spell may take a minute.
-        </p>
-      </details>
+      <>
+        <details className="tools-tip">
+          <summary>Before you open it</summary>
+          <p id="tool-partner-change-reporting-note">
+            The organizations, cases and keys are sample records, so anyone can send a report as a sample
+            organization. Other visitors can see what you send, so do not enter personal information. Staff tabs
+            need a staff account, and the person's consent page needs a one-time code from staff, so the videos below
+            show both. The first load after a quiet spell may take a minute.
+          </p>
+        </details>
+        <PartnerChangeReportingVideos />
+      </>
     ),
   },
 ];
