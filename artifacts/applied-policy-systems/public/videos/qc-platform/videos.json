@@ -2,7 +2,7 @@
   {
     "id": "01-overview",
     "title": "QC Platform overview",
-    "role": "software_owner",
+    "role": "qc_director",
     "file": "01-overview.mp4",
     "poster": "01-overview.jpg",
     "duration": 40.459,
@@ -116,7 +116,7 @@
   {
     "id": "04-casework",
     "title": "Casework and client-support workspaces",
-    "role": "software_owner",
+    "role": "qc_supervisor",
     "file": "04-casework.mp4",
     "poster": "04-casework.jpg",
     "duration": 42.290000000000006,
@@ -154,7 +154,7 @@
       },
       {
         "at": 38.385,
-        "until": 42.385,
+        "until": 42.290000000000006,
         "title": "Answer a disagreement about a finding",
         "detail": "The Regional Office can disagree. The record shows each step."
       }
@@ -163,7 +163,7 @@
   {
     "id": "05-policy",
     "title": "Policy, guidance and training workspaces",
-    "role": "software_owner",
+    "role": "qc_reviewer",
     "file": "05-policy.mp4",
     "poster": "05-policy.jpg",
     "duration": 30.846999999999998,
@@ -198,7 +198,7 @@
   {
     "id": "06-quality",
     "title": "Quality assurance and follow-up workspaces",
-    "role": "software_owner",
+    "role": "qc_director",
     "file": "06-quality.mp4",
     "poster": "06-quality.jpg",
     "duration": 43.494,
@@ -245,7 +245,7 @@
   {
     "id": "07-performance",
     "title": "Performance and reporting workspaces",
-    "role": "software_owner",
+    "role": "qc_director",
     "file": "07-performance.mp4",
     "poster": "07-performance.jpg",
     "duration": 51.134,
@@ -298,7 +298,7 @@
   {
     "id": "08-administration",
     "title": "Agency administration and security workspaces",
-    "role": "software_owner",
+    "role": "system_admin",
     "file": "08-administration.mp4",
     "poster": "08-administration.jpg",
     "duration": 37.031,
@@ -339,7 +339,7 @@
   {
     "id": "09-integrations-ai",
     "title": "Eligibility connections and AI governance workspaces",
-    "role": "software_owner",
+    "role": "qc_director",
     "file": "09-integrations-ai.mp4",
     "poster": "09-integrations-ai.jpg",
     "duration": 31.857,
@@ -410,7 +410,7 @@
   {
     "id": "11-policy-reader",
     "title": "Policy manual: open and read a source",
-    "role": "software_owner",
+    "role": "qc_reviewer",
     "file": "11-policy-reader.mp4",
     "poster": "11-policy-reader.jpg",
     "duration": 23.929,
@@ -430,7 +430,7 @@
       },
       {
         "at": 18.97,
-        "until": 23.97,
+        "until": 23.929,
         "title": "Read the source itself",
         "detail": "Each rule stays linked to the manual section it came from."
       }

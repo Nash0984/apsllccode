@@ -48,8 +48,7 @@ export function QcPlatformVideos() {
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
         <p>
-          The reviewer and supervisor videos are signed in as those staff members, and their work is saved.
-          The other videos tour each workspace, signed in with access to all of them.
+          Each video is signed in as the staff member whose work it shows.
         </p>
         {WALKTHROUGHS.map(([id, title]) => (
           <details className="tools-video" key={id}>
