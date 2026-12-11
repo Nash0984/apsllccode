@@ -41,7 +41,7 @@ export const video = {
     await next('Whether it asks for a medical records release', /^Does the form ask the person to sign a release/);
     await r.check(page.getByRole('radio', { name: 'No', exact: true }));
     await next('How it asks about medical frailty, for Medicaid', /^How does the form ask about medical frailty/);
-    await r.check(page.getByRole('radio', { name: /^It asks whether the person is in one of the five groups/ }));
+    await r.check(page.getByRole('radio', { name: /^It asks only whether the person is in one of the five groups/ }));
     await next('Whether it says how to ask when a condition is not on the list', /^If the form uses a list of conditions/);
     await r.check(page.getByRole('radio', { name: 'Yes, it says how to ask' }));
     const verdict = page.getByRole('heading', { level: 1, name: /parts of this form/u });
