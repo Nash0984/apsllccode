@@ -221,24 +221,26 @@ export function WalkthroughVideo({ path, poster, title, seconds, width, height, 
   const id = useId();
   const root = `${import.meta.env.BASE_URL}videos/`;
   return (
-    <figure className="walkthrough">
-      <video
-        className="tool-video"
-        controls
-        preload={preload}
-        playsInline
-        poster={`${root}${poster}`}
-        width={width}
-        height={height}
-        aria-label={`Video: ${title}`}
-        aria-describedby={id}
-        data-testid={testId}
-      >
-        <source src={`${root}${path}.mp4`} type="video/mp4" />
-        <track kind="descriptions" src={`${root}${path}.vtt`} srcLang="en" label="Captions" />
-        <a href={`${root}${path}.mp4`}>Download the video: {title}</a>
-      </video>
-      <figcaption id={id} className="tool-video-note">{title}. {videoLength(seconds)}, no sound. The captions in the video say what each step does.</figcaption>
+    <div className="walkthrough">
+      <figure>
+        <video
+          className="tool-video"
+          controls
+          preload={preload}
+          playsInline
+          poster={`${root}${poster}`}
+          width={width}
+          height={height}
+          aria-label={`Video: ${title}`}
+          aria-describedby={id}
+          data-testid={testId}
+        >
+          <source src={`${root}${path}.mp4`} type="video/mp4" />
+          <track kind="descriptions" src={`${root}${path}.vtt`} srcLang="en" label="Scene descriptions" />
+          <a href={`${root}${path}.mp4`}>Download the video: {title}</a>
+        </video>
+        <figcaption id={id} className="tool-video-note">{title}. {videoLength(seconds)}, no sound. The captions in the video say what each step does.</figcaption>
+      </figure>
       {shows && (
         <details className="tools-tip">
           <summary>What the video shows</summary>
@@ -248,7 +250,7 @@ export function WalkthroughVideo({ path, poster, title, seconds, width, height, 
       <p className="walkthrough-text">
         <a href={`${root}${path}.txt`} aria-label={`Read the captions as text: ${title}`}>Read the captions as text</a>
       </p>
-    </figure>
+    </div>
   );
 }
 

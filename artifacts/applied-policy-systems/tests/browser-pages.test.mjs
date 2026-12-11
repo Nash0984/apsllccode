@@ -84,7 +84,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
         assert.equal(await player.count(), 1, `${row} shows its video at ${width}px`);
         assert.ok(await player.isVisible(), `${row} video is visible at ${width}px`);
         assert.equal(await player.getAttribute('preload'), video === 'video-qc-review' ? 'metadata' : 'none');
-        assert.equal(await item.locator('figure.walkthrough track[kind="descriptions"]').first().count(), 1, `${row} video has its captions`);
+        assert.equal(await item.locator('.walkthrough track[kind="descriptions"]').first().count(), 1, `${row} video has its captions`);
         const text = item.getByRole('link', { name: /^Read the captions as text/u }).first();
         assert.equal((await page.request.get(new URL(await text.getAttribute('href'), base).href)).status(), 200, `${row} captions as text are served`);
       }
