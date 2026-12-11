@@ -4,6 +4,8 @@ import { GridContainer } from '@trussworks/react-uswds';
 import { ArrowUpRight } from 'lucide-react';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { guide, guidePath, type GuideSlug } from '../content/guides';
+import { PageWithIndex } from '../components/on-this-page';
+import { BackToTop } from '../components/back-to-top';
 import './tools/tools.css';
 
 // The same tools, in the same rows, as the Tools page on grahamoneill.com. Only the voice differs.
@@ -155,6 +157,9 @@ const TOOLS: Tool[] = [
   },
 ];
 
+/** The tools by name, in page order, for the list of sections beside the rows. */
+const INDEX = TOOLS.map((tool) => ({ id: tool.id, label: tool.name, testId: `link-index-${tool.id}` }));
+
 function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
   if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
   return <Link className={className} to={tool.href} data-testid={testId}>{children}</Link>;
@@ -172,9 +177,10 @@ export default function Tools() {
         </p>
       </header>
 
+      <PageWithIndex items={INDEX} testId="nav-tools-index">
       <ul className="tools-list" aria-label="Tools">
         {TOOLS.map((tool) => (
-          <li key={tool.id} className="tools-item">
+          <li key={tool.id} className="tools-item" data-page-section>
             <h2 id={tool.id}><ToolLink tool={tool}>{tool.name}</ToolLink></h2>
             <p>{tool.answers}</p>
             <p className="tools-purpose">{tool.purpose}</p>
@@ -201,6 +207,8 @@ export default function Tools() {
           </li>
         ))}
       </ul>
+      </PageWithIndex>
+      <BackToTop />
       </div>
     </GridContainer>
   );

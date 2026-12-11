@@ -171,6 +171,34 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       assert.ok(await fits(), `${route} overflows at 320px`);
     }
 
+    // Dec 11, 2026: Graham asked for navigation on long pages, Tools here included. The list of tools sits above
+    // the rows on a phone and beside them, in view, on a wide screen, and Back to top returns to the heading.
+    for (const [width, height] of [[390, 844], [1280, 900]]) {
+      await tool.setViewportSize({ width, height });
+      await tool.goto(`${base}/tools`);
+      const index = tool.getByTestId('nav-tools-index');
+      await index.getByRole('link').first().waitFor();
+      const hrefs = await index.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      const ids = await tool.locator('.tools-list > li > h2').evaluateAll((headings) => headings.map((heading) => `#${heading.id}`));
+      assert.deepEqual(hrefs, ids, 'the list names every tool, in page order');
+      const indexBox = await index.boundingBox();
+      const firstRow = await tool.locator('.tools-list > li > h2').first().boundingBox();
+      if (width < 1024) assert.ok(indexBox.y + indexBox.height <= firstRow.y, 'on a phone the list sits above the rows');
+      else assert.ok(indexBox.x > firstRow.x + firstRow.width, 'on desktop the list sits beside the rows');
+      const back = tool.getByTestId('link-back-to-top');
+      assert.equal(await back.isVisible(), false, 'Back to top is hidden at the top');
+      await tool.getByTestId('link-index-tool-plain-language').click();
+      await back.waitFor({ state: 'visible' });
+      if (width >= 1024) {
+        const stuck = await index.boundingBox();
+        assert.ok(stuck.y >= 0 && stuck.y < 200, 'on desktop the list stays in view');
+      }
+      await back.click();
+      await tool.waitForFunction(() => window.scrollY === 0);
+      assert.equal(await tool.locator('main').evaluate((element) => element === document.activeElement), true);
+      assert.ok(await fits(), `Tools overflows at ${width}px`);
+    }
+
     // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.
     await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
     await tool.getByRole('heading', { level: 1, name: /not found/i }).waitFor();
