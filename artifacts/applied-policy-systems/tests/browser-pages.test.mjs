@@ -72,6 +72,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       }
       // Every tool row with a walkthrough video shows it on the row, in the same player as the tool's own page.
       await page.goto(`${base}/tools`);
+      await page.getByRole('heading', { level: 1, name: 'Tools' }).waitFor();
       for (const [row, video] of [
         ['tool-screen-a-family', 'video-screen-a-family-for-tax-credits-and-snap'],
         ['tool-look-up-benefits', 'video-look-up-benefits-by-immigration-status'],
@@ -81,6 +82,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       ]) {
         const item = page.locator('.tools-item').filter({ has: page.locator(`#${row}`) });
         const player = item.getByTestId(video);
+        await player.waitFor();
         assert.equal(await player.count(), 1, `${row} shows its video at ${width}px`);
         assert.ok(await player.isVisible(), `${row} video is visible at ${width}px`);
         assert.equal(await player.getAttribute('preload'), video === 'video-qc-review' ? 'metadata' : 'none');
