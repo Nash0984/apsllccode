@@ -25,14 +25,14 @@ export const TOOL_VIDEOS = {
   'check-a-medical-exemption-form': {
     file: 'check-a-medical-exemption-form',
     title: 'Check a medical exemption form',
-    seconds: 100,
+    seconds: 102,
     shows:
       'From the Tools page, "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then a sample form is checked against the SNAP and Medicaid rules, 8 parts in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review finds 4 of the 8 parts do not fully match, gives one line for each program, opens what the rule says about a diagnosis, with its source, and ends on the model form and a short letter a provider can sign.',
   },
   'plain-language-for-tax-and-benefits': {
     file: 'plain-language-for-tax-and-benefits',
     title: 'Plain language for tax and benefits',
-    seconds: 51,
+    seconds: 53,
     shows:
       'From the Tools page, "fair hearing" is searched with Pennsylvania picked, showing the plain words, an example and the primary source, then Pennsylvania\'s eCIS benefit system from the State Benefit Systems terms. Then the sample notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',
   },
