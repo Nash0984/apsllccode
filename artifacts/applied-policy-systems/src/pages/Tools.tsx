@@ -14,6 +14,7 @@ const PARTNER_REPORTING = 'https://cpvp.appliedpolicysystems.com';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site, on a free host.';
+const PARTNER_OWN_SITE = 'Opens on its own site.';
 
 type Tool = {
   id: string;
@@ -42,7 +43,7 @@ const TOOLS: Tool[] = [
     href: '/tools/screen-a-family-for-tax-credits-and-snap',
     action: 'Run the screening',
     testId: 'link-tool-screen-a-family-run',
-    answers: 'What a family gets back at tax time, who counts for each credit, and what SNAP they may get.',
+    answers: 'What a family gets back at tax time, who counts for each credit, and what SNAP they may get, leaving out utility allowances.',
     purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This answers both from one set of answers, with the rule behind each figure.',
     forWhom: 'Families, tax site volunteers and SNAP outreach workers',
     where: IN_BROWSER,
@@ -54,7 +55,7 @@ const TOOLS: Tool[] = [
     href: '/tools/look-up-benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-look-up-benefits-run',
-    answers: 'Which of 18 federal programs a person can get since H.R. 1, from the code on their card, and how 9 jurisdictions change the answer.',
+    answers: 'Which of 18 federal programs a person can get since H.R. 1, from the code on their card, and how 9 jurisdictions change the answer for Medicaid and CHIP, SNAP and TANF only.',
     purpose: 'One card can mean a different answer for each program, and staff often read each rule by hand. This gives one answer for each program with its source, so a person is not turned away from help they can get.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
@@ -99,8 +100,8 @@ const TOOLS: Tool[] = [
         <summary>Before you open it</summary>
         <p id="tool-policy-system-note">
           It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
-          rule, or compares two years, for federal rules and 10 jurisdictions. The public copy is read-only and runs on a free host, so the first visit after a
-          quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
+          rule, or compares two years, for federal rules and the jurisdictions it covers. The public copy runs on a
+          free host, so the first visit after a quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
         </p>
       </details>
     ),
@@ -137,18 +138,18 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the reporting site',
     testId: 'link-tool-work-hours-reporting-run',
-    answers: 'A community organization sends a signed report of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review it and see each month\'s result.',
+    answers: 'A community organization sends a signed report of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review it and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to federal and state return previews. The previews are not ready to file.',
     purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. This lets that organization send it to the agency only with the person\'s yes, so the person does not carry papers between them.',
     forWhom: 'Community organizations, agency caseworkers and the people whose hours they report',
-    where: OWN_SITE,
+    where: PARTNER_OWN_SITE,
     guides: ['verify-what-the-rules-require'],
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-work-hours-reporting-note">
           The organizations, cases and keys are sample records, so anyone can send a report as a sample
-          organization. Other visitors can see what you send, so do not enter personal information. Staff tabs
-          need a staff account. The first load after a quiet spell may take a minute.
+          organization. Other visitors can see what you send, and the tax return fields are real fields, so do not
+          enter personal information anywhere on the public copy. Staff tabs need a staff account.
         </p>
       </details>
     ),
