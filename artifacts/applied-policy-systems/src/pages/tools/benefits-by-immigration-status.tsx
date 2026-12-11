@@ -310,9 +310,13 @@ function StepIndicator({ steps, current }: { steps: string[]; current: number })
           if (index === current) [place, words] = [' usa-step-indicator__segment--current', ''];
           return (
             <li key={label} className={`usa-step-indicator__segment${place}`} aria-current={index === current ? 'step' : undefined}>
-              <span className="usa-step-indicator__segment-label">
+              {/* USWDS hides the visible label of a --no-labels indicator with display: none, which also removes text nested in it from the accessibility tree, so the name and status sit beside it. */}
+              <span className="usa-step-indicator__segment-label" aria-hidden="true">
                 {label}
-                {words && <span className="usa-sr-only">{words}</span>}
+              </span>
+              <span className="usa-sr-only">
+                {label}
+                {words}
               </span>
             </li>
           );
