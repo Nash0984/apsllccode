@@ -8,6 +8,11 @@ updates:
     # Rebasing every open PR after each merge to main queues a Cloudflare Pages
     # build per PR, and builds run one at a time. Rebase by hand when needed.
     rebase-strategy: disabled
+    ignore:
+      # typescript-eslint stops with "does not support TS 7.0" (typescript-eslint issue 10940).
+      # Remove this once typescript-eslint supports TypeScript 7.
+      - dependency-name: typescript
+        versions: [">=7"]
     groups:
       compatible-updates:
         update-types: [minor, patch]

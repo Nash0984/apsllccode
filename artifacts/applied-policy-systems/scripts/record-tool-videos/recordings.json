@@ -2,7 +2,7 @@
   "note": "Written by pnpm run videos:record. recordedFrom is the commit the video was recorded from.",
   "videos": {
     "screen-a-family-for-tax-credits-and-snap": {
-      "recordedFrom": "ac88b9b137217490d86284721c6c9b3138143cc5",
+      "recordedFrom": "3421d98dfe7e288565616ebf68cee464e731ee21",
       "recordedOn": "2026-12-11",
       "files": {
         "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs": "84ec0805b84cbd0c24d3c6e71d1d12449e637863eb2c7339c983d2f95f3b94b5",
@@ -53,7 +53,7 @@
       }
     },
     "look-up-benefits-by-immigration-status": {
-      "recordedFrom": "ac88b9b137217490d86284721c6c9b3138143cc5",
+      "recordedFrom": "3421d98dfe7e288565616ebf68cee464e731ee21",
       "recordedOn": "2026-12-11",
       "files": {
         "artifacts/applied-policy-systems/scripts/record-tool-videos/benefits-by-immigration-status.mjs": "3408b9f7c79ceb3f6ed3dc795a4645152bcbbb4daa1eb9ef95e6261d90dc5700",
@@ -78,10 +78,10 @@
       }
     },
     "check-a-medical-exemption-form": {
-      "recordedFrom": "ac88b9b137217490d86284721c6c9b3138143cc5",
+      "recordedFrom": "3421d98dfe7e288565616ebf68cee464e731ee21",
       "recordedOn": "2026-12-11",
       "files": {
-        "artifacts/applied-policy-systems/scripts/record-tool-videos/medical-exemption-form-checker.mjs": "8e4f8a212261d363ade5b485a0cfabf4424dc4a8de3f1155db2f06a675c81a4b",
+        "artifacts/applied-policy-systems/scripts/record-tool-videos/medical-exemption-form-checker.mjs": "44754c292e7ae322384600a11c75ad42ed506fe208daca74ebf5e2d8ce8a1bc3",
         "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs": "84ec0805b84cbd0c24d3c6e71d1d12449e637863eb2c7339c983d2f95f3b94b5",
         "artifacts/applied-policy-systems/src/App.tsx": "dacf6bc29aa46da1f06f02b9de388b79ccb7c0cf2b32c7117d463d30e4b099be",
         "artifacts/applied-policy-systems/src/components/Layout.tsx": "7cf8328d9c37f56f2b01667018aa4ec5324da09631a9a83b69faac37255644a6",
@@ -90,18 +90,18 @@
         "artifacts/applied-policy-systems/src/pages/Tools.tsx": "70a7c62787ba8eff3e2e8feb46054a02ce12172ca3a73c8bcc951622130f751b",
         "artifacts/applied-policy-systems/src/pages/tools/medical-exemption-form-checker-download.ts": "640b333ff97b3209598d47d7334d4129a66913134169c0d5d207c97a20e1e210",
         "artifacts/applied-policy-systems/src/pages/tools/medical-exemption-form-checker.css": "ed360adf98dc09995600fea608981313bf8011ab8276b6a7638caf8bc7935a37",
-        "artifacts/applied-policy-systems/src/pages/tools/medical-exemption-form-checker.tsx": "d425a0cf8dbd806ba946f43978d4e9f1b4c848118376050a78cdda312e3fe4b7",
+        "artifacts/applied-policy-systems/src/pages/tools/medical-exemption-form-checker.tsx": "41b660d311f86cd63bd360f08237605177de21395d514eabc58c30ec6cebddd8",
         "artifacts/applied-policy-systems/src/pages/tools/tools.css": "29bcd39126c2baff216f17e45f0a45827808488cfc16cb5827e93501d7d60927",
         "artifacts/applied-policy-systems/src/styles/responsive-layout.css": "283044ef9e70325e204b5574291c6a9a7db59b599e2f184fea96d50335f01493",
         "artifacts/applied-policy-systems/src/styles/tool-pages.css": "d194d83f24f79f7c4b2c032b71f0aee33aaf6aeba2ae115caec8f537bd809b1b",
         "artifacts/applied-policy-systems/src/styles/uswds-theme.scss": "daa15460212d75cb17ec40bacf80db3a13659c17fb3b6fb654dda20e3ddf45dc",
-        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/form-checker.ts": "8d2049c2ace104604c736f91578be3c21415f716a846c98a76c45b6efae4efbe",
-        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/form-checks.json": "e5987687b53310208e5bf7b4bb58e3343d7159eca0ec7332fe465d9fff2da11b",
-        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/offline-page.ts": "3a208d7c0154a5231c27fe4700aac4caf28fd9d62a7079d508db3c9220970f16"
+        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/form-checker.ts": "58b23bf8c12846e0e19c23cabbf82cdfc1af61a54448a6a784ad90e83ecda704",
+        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/form-checks.json": "205a400717ffc0a5b09ae4201f1e942cd914c91013046a706876f43d11cdc2fe",
+        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/offline-page.ts": "fd5a38c6828adfd3ac22cb9c37a824dc36fb50be5f535482ea90acf749f1272d"
       }
     },
     "plain-language-for-tax-and-benefits": {
-      "recordedFrom": "ac88b9b137217490d86284721c6c9b3138143cc5",
+      "recordedFrom": "3421d98dfe7e288565616ebf68cee464e731ee21",
       "recordedOn": "2026-12-11",
       "files": {
         "artifacts/applied-policy-systems/scripts/record-tool-videos/plain-language-public-benefits-glossary.mjs": "3b77393e5247eb5494180771108ff08c2328116e67ba5a2cb62fbbdd9f29cc85",
