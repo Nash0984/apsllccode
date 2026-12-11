@@ -678,7 +678,7 @@ export default function MedicalExemptionFormChecker() {
           <ToolWalkthrough video={TOOL_VIDEOS['check-a-medical-exemption-form']} />
           <ToolFacts
             facts={[
-              { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, <SourceLink source={{ label: `${SOURCES.frailRule.label}`, url: SOURCES.frailRule.url }} /> and <SourceLink source={{ label: `${SOURCES.medicaidVerify.label}`, url: SOURCES.medicaidVerify.url }} />, on {longDate(CHECKED_ON)}</> },
+              { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, <SourceLink source={{ label: `${SOURCES.frailRule.label}`, url: SOURCES.frailRule.url }} /> and <SourceLink source={{ label: `${SOURCES.medicaidVerify.label}`, url: SOURCES.medicaidVerify.url }} />, on {longDate(CHECKED_ON)}, as changed by <SourceLink source={SOURCES.frailRuling} /></> },
               { term: 'Covers', detail: 'The federal rules for people who are unfit for work (SNAP) or medically frail (Medicaid)' },
               { term: 'Leaves out', detail: 'State and agency rules that add to the federal rules' },
               { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the checker as one file</a> },
@@ -710,7 +710,7 @@ export default function MedicalExemptionFormChecker() {
             <li>
               For Medicaid, a form that asks whether the person is in one of the five groups follows the rule. A form that
               also asks whether the condition limits meeting the work rule asks for more. A federal court set that test
-              aside on October 29, 2026 (<SourceLink source={{ label: `${SOURCES.frailRuling.label}, Doc. 148`, url: SOURCES.frailRuling.url }} />).
+              aside on October 29, 2026 (<SourceLink source={{ label: `${SOURCES.frailRuling.label}, Doc. 147`, url: SOURCES.frailRuling.url }} />).
               The rule says a State keeps a list of conditions and a way to ask when one is missing.
             </li>
             <li>We read the rules on their official pages on {longDate(CHECKED_ON)}. They cover the federal rules only. A State or agency can have its own rules on top of them.</li>
@@ -720,8 +720,9 @@ export default function MedicalExemptionFormChecker() {
             </li>
             <li>
               Medicaid's work rule starts by January 1, 2027, or sooner if the State chooses. CMS can give a State more
-              time, up to December 31, 2028, if the State shows a good faith effort to start. People who are medically
-              frail are left out of it (<SourceLink source={SOURCES.frailCategories} />).
+              time, up to December 31, 2028, if the State shows a good faith effort to start it
+              (<SourceLink source={{ label: `${SOURCES.goodFaith.label}(c)`, url: SOURCES.goodFaith.url }} />). People who are medically frail are left out of
+              it (<SourceLink source={SOURCES.frailCategories} />).
             </li>
             <li>Your answers stay in this browser tab, so a reload keeps them. They clear when you close the tab. Nothing you type is sent.</li>
             <li>Tests check that every link goes to an official page and that the model form prints on one Letter page.</li>
