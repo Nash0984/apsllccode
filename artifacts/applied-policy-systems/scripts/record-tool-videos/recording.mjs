@@ -53,18 +53,18 @@ const OVERLAY = () => {
         transition: transform 120ms ease, background 120ms ease; }
       #walkthrough-pointer.pressed { transform: scale(0.7); background: rgba(37, 99, 235, 0.7); }
       #walkthrough-card { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column;
-        justify-content: center; padding: 0 120px; background: var(--bg, #ffffff); color: var(--text, #2e2e2a);
-        border-top: 8px solid var(--accent, #914734); pointer-events: none; opacity: 0; transition: opacity 450ms ease; }
+        justify-content: center; padding: 0 120px; background: var(--bg, #ffffff); color: var(--text, #1b1b1b);
+        border-top: 8px solid var(--aps-teal, #00687d); pointer-events: none; opacity: 0; transition: opacity 450ms ease; }
       #walkthrough-card.instant { transition: none; }
-      #walkthrough-card .card-label { margin: 0 0 18px; color: var(--accent, #914734);
-        font: 700 18px/1.2 var(--sans, system-ui, sans-serif); letter-spacing: .08em; text-transform: uppercase; }
-      #walkthrough-card .card-title { margin: 0; max-width: 980px; color: var(--ink, #28312a);
-        font: 600 48px/1.15 var(--serif, Georgia, serif); letter-spacing: -.018em; }
-      #walkthrough-card .card-detail { margin: 26px 0 0; max-width: 900px; color: var(--muted, #5d5d52);
-        font: 400 26px/1.4 var(--sans, system-ui, sans-serif); }
+      #walkthrough-card .card-label { margin: 0 0 18px; color: var(--aps-teal, #00687d);
+        font: 700 18px/1.2 "Public Sans Web", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+      #walkthrough-card .card-title { margin: 0; max-width: 980px; color: var(--aps-ink, #112f4e);
+        font: 600 48px/1.15 "Merriweather Web", Georgia, serif; letter-spacing: -.018em; }
+      #walkthrough-card .card-detail { margin: 26px 0 0; max-width: 900px; color: var(--muted, #565c65);
+        font: 400 26px/1.4 "Public Sans Web", system-ui, sans-serif; }
       #walkthrough-card .card-where { margin: 48px 0 0; padding-top: 18px; max-width: 900px;
-        border-top: 1px solid var(--rule, #cac9c0); color: var(--link, #633a32);
-        font: 600 20px/1.3 var(--sans, system-ui, sans-serif); }`;
+        border-top: 1px solid var(--rule, #dfe1e2); color: var(--aps-teal-dark, #0b4778);
+        font: 600 20px/1.3 "Public Sans Web", system-ui, sans-serif; }`;
     const caption = document.createElement('div');
     caption.id = 'walkthrough-caption';
     const pointer = document.createElement('div');
