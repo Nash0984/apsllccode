@@ -3,14 +3,14 @@ const ROOT = `${import.meta.env.BASE_URL}videos/qc-platform/`;
 const WALKTHROUGHS = [
   ['02-reviewer-submission', 'Reviewer: document and submit a case'],
   ['03-supervisory-clearance', 'Supervisor: inspect and clear the review'],
-  ['04-casework', 'Casework and client-support workspaces'],
-  ['05-policy', 'Policy, guidance and training workspaces'],
-  ['06-quality', 'Quality assurance and follow-up workspaces'],
-  ['07-performance', 'Performance and reporting workspaces'],
-  ['08-administration', 'Agency administration and security workspaces'],
-  ['09-integrations-ai', 'Eligibility connections and AI governance workspaces'],
+  ['04-casework', 'A supervisor runs the casework day'],
+  ['05-policy', 'A reviewer checks policy before deciding'],
+  ['06-quality', 'A director checks that reviews are accurate'],
+  ['07-performance', 'A director prepares the monthly report'],
+  ['08-administration', "A new system administrator's first day"],
+  ['09-integrations-ai', 'A director checks connections and AI governance'],
   ['10-reviewer-work-queue', 'Reviewer: work queue and case evidence'],
-  ['11-policy-reader', 'Policy manual: open and read a source'],
+  ['11-policy-reader', 'A reviewer reads the policy behind a rule'],
 ] as const;
 
 function Recording({ id, title, overview = false }: { id: string; title: string; overview?: boolean }) {
@@ -43,7 +43,7 @@ function Recording({ id, title, overview = false }: { id: string; title: string;
 export function QcPlatformVideos() {
   return (
     <section aria-label="Quality control system video walkthroughs">
-      <Recording id="01-overview" title="Start here: quality control system overview" overview />
+      <Recording id="01-overview" title="A QC director starts the week" overview />
       <p>Recorded in the quality control system with fictional cases.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
