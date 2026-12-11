@@ -188,9 +188,13 @@ test("Tools lists partner change reporting at its live address, with its sample 
   // Dec 6, 2026: the owner asked to add partner change reporting to the Tools page ("Add it now").
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
-  assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/partner-change-reporting\.onrender\.com';/);
+  assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/cpvp\.appliedpolicysystems\.com';/);
   assert.match(tools, /name: 'Report work hours and exemptions',/);
   assert.match(tools, /The organizations, cases and keys are sample records/);
   assert.doesNotMatch(tools, /vercel\.app/);
   assert.match(privacy, /"Report work hours and exemptions" tool runs on its own site/);
+  // Dec 8, 2026: the owner moved the link to the tool's own address, which is served by Railway, so the
+  // Privacy page names Railway as its host and Neon as the home of its data.
+  assert.match(privacy, /"Report work hours and exemptions" tool runs on its own site, hosted by Railway, with its data in a database hosted by\s+Neon\./);
+  assert.match(privacy, /and Railway receives the same\s+standard request details/);
 });
