@@ -78,7 +78,7 @@
       }
     },
     "check-a-medical-exemption-form": {
-      "recordedFrom": "15a80a31e8bcb0b47cd60151c3527449f7bba860",
+      "recordedFrom": "34787191bbc0cdbacbfc5d46e587695c9c8c842c",
       "recordedOn": "2026-12-11",
       "files": {
         "artifacts/applied-policy-systems/scripts/record-tool-videos/medical-exemption-form-checker.mjs": "cc7bca156fb39f6d2adbf7be407300077f678c1e90ed7286e074583e0c622142",
@@ -90,14 +90,14 @@
         "artifacts/applied-policy-systems/src/pages/Tools.tsx": "8a402e67a1498b88085b18d6fd884c44566e9a6946af760879c8dcb8bbb05be7",
         "artifacts/applied-policy-systems/src/pages/tools/medical-exemption-form-checker-download.ts": "640b333ff97b3209598d47d7334d4129a66913134169c0d5d207c97a20e1e210",
         "artifacts/applied-policy-systems/src/pages/tools/medical-exemption-form-checker.css": "ed360adf98dc09995600fea608981313bf8011ab8276b6a7638caf8bc7935a37",
-        "artifacts/applied-policy-systems/src/pages/tools/medical-exemption-form-checker.tsx": "41b660d311f86cd63bd360f08237605177de21395d514eabc58c30ec6cebddd8",
+        "artifacts/applied-policy-systems/src/pages/tools/medical-exemption-form-checker.tsx": "b37073b56d37395f075cbce16e52529b4df135b7d22bb5d85303ad04116bfa22",
         "artifacts/applied-policy-systems/src/pages/tools/tools.css": "48c8099dc11184ca0f5a62caf183b1b57e8650101619e65fbee035d466b2859a",
         "artifacts/applied-policy-systems/src/styles/responsive-layout.css": "283044ef9e70325e204b5574291c6a9a7db59b599e2f184fea96d50335f01493",
         "artifacts/applied-policy-systems/src/styles/tool-pages.css": "d194d83f24f79f7c4b2c032b71f0aee33aaf6aeba2ae115caec8f537bd809b1b",
         "artifacts/applied-policy-systems/src/styles/uswds-theme.scss": "daa15460212d75cb17ec40bacf80db3a13659c17fb3b6fb654dda20e3ddf45dc",
-        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/form-checker.ts": "58b23bf8c12846e0e19c23cabbf82cdfc1af61a54448a6a784ad90e83ecda704",
-        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/form-checks.json": "205a400717ffc0a5b09ae4201f1e942cd914c91013046a706876f43d11cdc2fe",
-        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/offline-page.ts": "fd5a38c6828adfd3ac22cb9c37a824dc36fb50be5f535482ea90acf749f1272d"
+        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/form-checker.ts": "5901528d1b58da1d76ae1999e13c6ec7509b92464d412f4c79561dbcd6dc9eaf",
+        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/form-checks.json": "6a6aa55adb16372e175f078c6a00bf4aee8f0962d8047f18a9e1944dd6dd1f8c",
+        "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/offline-page.ts": "3a208d7c0154a5231c27fe4700aac4caf28fd9d62a7079d508db3c9220970f16"
       }
     },
     "plain-language-for-tax-and-benefits": {
