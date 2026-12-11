@@ -70,6 +70,24 @@ test('APS public pages render with unique page metadata on phone and desktop', {
           document.documentElement.scrollWidth <= window.innerWidth + 1,
         ), `${route} overflows at ${width}px`);
       }
+      // Every tool row with a walkthrough video shows it on the row, in the same player as the tool's own page.
+      await page.goto(`${base}/tools`);
+      for (const [row, video] of [
+        ['tool-screen-a-family', 'video-screen-a-family-for-tax-credits-and-snap'],
+        ['tool-look-up-benefits', 'video-look-up-benefits-by-immigration-status'],
+        ['tool-check-a-form', 'video-check-a-medical-exemption-form'],
+        ['tool-plain-language', 'video-plain-language-for-tax-and-benefits'],
+        ['tool-quality-control', 'video-qc-review'],
+      ]) {
+        const item = page.locator('.tools-item').filter({ has: page.locator(`#${row}`) });
+        const player = item.getByTestId(video);
+        assert.equal(await player.count(), 1, `${row} shows its video at ${width}px`);
+        assert.ok(await player.isVisible(), `${row} video is visible at ${width}px`);
+        assert.equal(await player.getAttribute('preload'), video === 'video-qc-review' ? 'metadata' : 'none');
+        assert.equal(await item.locator('figure.walkthrough track[kind="descriptions"]').first().count(), 1, `${row} video has its captions`);
+        const text = item.getByRole('link', { name: /^Read the captions as text/u }).first();
+        assert.equal((await page.request.get(new URL(await text.getAttribute('href'), base).href)).status(), 200, `${row} captions as text are served`);
+      }
       assert.deepEqual(errors, [], `No runtime errors at ${width}px`);
     } finally {
       await page.close();

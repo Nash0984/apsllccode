@@ -556,6 +556,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
         </section>
       </div>
       <ToolAbout>
+        <h3>Watch it used</h3>
         <ToolWalkthrough video={TOOL_VIDEOS['plain-language-for-tax-and-benefits']} />
         <ToolFacts
           facts={[

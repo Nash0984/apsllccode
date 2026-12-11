@@ -185,10 +185,11 @@ test("the front page speaks as the firm, links only working tools and keeps to t
 });
 
 test("Tools lists partner change reporting at its live address, with its sample records named", () => {
-  // Dec 6, 2026: the owner asked to add partner change reporting to the Tools page ("Add it now").
+  // Dec 6, 2026: the owner asked to add partner change reporting to the Tools page ("Add it now"). On Dec 8 he moved
+  // its link to cpvp.appliedpolicysystems.com.
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
-  assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/partner-change-reporting\.onrender\.com';/);
+  assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/cpvp\.appliedpolicysystems\.com';/);
   assert.match(tools, /name: 'Report work hours and exemptions',/);
   assert.match(tools, /The organizations, cases and keys are sample records/);
   assert.doesNotMatch(tools, /vercel\.app/);

@@ -1016,6 +1016,8 @@ export default function BenefitsByImmigrationStatus() {
 
       <ToolAbout>
 
+        <h3>Watch it used</h3>
+
         <ToolWalkthrough video={TOOL_VIDEOS['look-up-benefits-by-immigration-status']} />
         <ToolFacts
           facts={[

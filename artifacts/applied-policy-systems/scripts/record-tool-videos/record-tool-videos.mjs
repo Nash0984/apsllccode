@@ -1,5 +1,5 @@
 // Records one walkthrough video per tool from the built site and writes public/videos/<tool>.mp4,
-// <tool>-poster.jpg and <tool>.vtt.
+// <tool>-poster.jpg, <tool>.vtt and <tool>.txt, the captions as text.
 //
 //   pnpm run build && pnpm run serve      (in another terminal)
 //   pnpm run videos:record                (every tool)
@@ -14,6 +14,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { saveVideo, startRecording } from './recording.mjs';
+import { TOOL_VIDEOS } from '../../src/content/tool-videos.ts';
 import { sourceHashes } from './freshness.mjs';
 import { video as screening } from './tax-credits-and-benefits-screening.mjs';
 import { video as immigration } from './benefits-by-immigration-status.mjs';
@@ -25,6 +26,23 @@ export const VIDEOS = [screening, immigration, formChecker, glossary];
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(here, '../../public/videos');
 const siteUrl = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/u, '');
+
+/**
+ * A caption file's captions as plain text under the video's title, one caption to a paragraph, laid out like the
+ * quality control system's caption text files. The site links to it so the captions can be read without the video.
+ */
+export function captionText(title, vtt) {
+  const cues = vtt.replace(/\r/gu, '').split(/\n{2,}/u).slice(1)
+    .map((block) => block.split('\n').filter((line) => line && !/^\d+$/u.test(line) && !line.includes('-->')).join('\n'))
+    .filter(Boolean);
+  return `${title}\n\n${cues.join('\n\n')}\n`;
+}
+
+/** Writes <tool>.txt from <tool>.vtt. */
+export function writeCaptionText(name) {
+  const vtt = readFileSync(path.join(outDir, `${name}.vtt`), 'utf8');
+  writeFileSync(path.join(outDir, `${name}.txt`), captionText(TOOL_VIDEOS[name].title, vtt));
+}
 
 /** Notes the commit, day and hash of every file a video shows, for scripts/check-video-freshness.mjs. */
 function noteRecording(name) {
@@ -44,6 +62,7 @@ async function record(video) {
   recorder.page.goto = (url, options) => goto(url.startsWith('/') ? `${siteUrl}${url}` : url, options);
   await video.run(recorder);
   const saved = saveVideo(await recorder.finish(), outDir, video.name);
+  writeCaptionText(video.name);
   console.log(`${video.name}: ${saved.seconds.toFixed(0)} seconds, ${path.relative(process.cwd(), saved.mp4)}`);
   noteRecording(video.name);
 }

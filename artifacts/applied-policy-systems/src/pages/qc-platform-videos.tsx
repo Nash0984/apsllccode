@@ -1,60 +1,36 @@
-const ROOT = `${import.meta.env.BASE_URL}videos/qc-platform/`;
+import { WalkthroughVideo } from '../components/tool-parts';
+import { QC_OVERVIEW, QC_WALKTHROUGHS, type QcVideo } from '../content/tool-videos';
 
-const WALKTHROUGHS = [
-  ['02-reviewer-submission', 'Reviewer: document and submit a case'],
-  ['03-supervisory-clearance', 'Supervisor: inspect and clear the review'],
-  ['04-casework', 'Casework and client-support workspaces'],
-  ['05-policy', 'Policy, guidance and training workspaces'],
-  ['06-quality', 'Quality assurance and follow-up workspaces'],
-  ['07-performance', 'Performance and reporting workspaces'],
-  ['08-administration', 'Agency administration and security workspaces'],
-  ['09-integrations-ai', 'Eligibility connections and AI governance workspaces'],
-  ['10-reviewer-work-queue', 'Reviewer: work queue and case evidence'],
-  ['11-policy-reader', 'Policy manual: open and read a source'],
-] as const;
-
-function Recording({ id, title, overview = false }: { id: string; title: string; overview?: boolean }) {
-  const caption = `qc-video-${id}`;
+function Recording({ video, overview = false }: { video: QcVideo; overview?: boolean }) {
   return (
-    <figure className="tools-recording" style={{ maxWidth: '100%', marginInline: 0 }}>
-      <video
-        className="tool-video"
-        style={{ display: 'block', width: '100%', maxWidth: 960, height: 'auto' }}
-        controls
-        preload={overview ? 'metadata' : 'none'}
-        playsInline
-        poster={`${ROOT}${id}.jpg`}
-        width={1440}
-        height={1024}
-        aria-label={title}
-        aria-describedby={caption}
-        data-testid={overview ? 'video-qc-review' : `video-${id}`}
-      >
-        <source src={`${ROOT}${id}.mp4`} type="video/mp4" />
-        <track kind="descriptions" src={`${ROOT}${id}.vtt`} srcLang="en" label="Scene descriptions" />
-        <a href={`${ROOT}${id}.mp4`}>Download {title}</a>
-      </video>
-      <figcaption id={caption} className="tool-video-note">{title}. No sound. The captions in the video say what each step does.</figcaption>
-      <p><a href={`${ROOT}${id}.txt`} aria-label={`Read the scene descriptions: ${title}`}>Read the scene descriptions</a></p>
-    </figure>
+    <WalkthroughVideo
+      path={`qc-platform/${video.id}`}
+      poster={`qc-platform/${video.id}.jpg`}
+      title={video.title}
+      seconds={video.seconds}
+      width={1440}
+      height={1024}
+      preload={overview ? 'metadata' : 'none'}
+      testId={overview ? 'video-qc-review' : `video-${video.id}`}
+    />
   );
 }
 
 export function QcPlatformVideos() {
   return (
     <section aria-label="Quality control system video walkthroughs">
-      <Recording id="01-overview" title="Start here: quality control system overview" overview />
+      <Recording video={QC_OVERVIEW} overview />
       <p>Recorded in the quality control system with fictional cases.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
         <p>
-          The reviewer and supervisor videos are signed in as those staff members, and their work is saved.
-          The other videos tour each workspace, signed in with access to all of them.
+          Each video is signed in as the staff member it follows, so it shows only what that role can see.
+          In the reviewer and supervisor case videos, their work is saved.
         </p>
-        {WALKTHROUGHS.map(([id, title]) => (
-          <details className="tools-video" key={id}>
-            <summary>{title}</summary>
-            <Recording id={id} title={title} />
+        {QC_WALKTHROUGHS.map((video) => (
+          <details className="tools-video" key={video.id}>
+            <summary>{video.title}</summary>
+            <Recording video={video} />
           </details>
         ))}
       </details>

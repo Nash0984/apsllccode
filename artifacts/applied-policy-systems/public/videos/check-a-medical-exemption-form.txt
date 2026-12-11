@@ -1,0 +1,39 @@
+Check a medical exemption form
+
+The Tools page on appliedpolicysystems.com
+
+Check a medical exemption form against the federal rules for SNAP and Medicaid
+
+Some people need no medical form at all
+
+Each way to skip a form links to the rule behind it
+
+Pick the SNAP rule, the Medicaid rule or both
+
+Who the form says can sign it
+
+Whether it asks for a diagnosis
+
+What it asks the doctor or nurse to decide
+
+Whether it says clear cases need no form
+
+Whether it asks for proof before the agency checks its records
+
+Whether it asks for a medical records release
+
+How it asks about medical frailty, for Medicaid
+
+Whether it says how to ask when a condition is not on the list
+
+4 of 8 parts of this form don't fully match the federal rule
+
+One line for each program, with the federal minimum for every part
+
+What the rule says about a diagnosis, with its source
+
+A model form that follows the rules
+
+Or a short letter a provider can sign
+
+The letter gives the statement each rule asks for, and prints on one page
