@@ -1,7 +1,7 @@
 [
   {
     "id": "01-overview",
-    "title": "QC Platform overview",
+    "title": "A QC director starts the week",
     "role": "qc_director",
     "file": "01-overview.mp4",
     "poster": "01-overview.jpg",
@@ -44,7 +44,8 @@
         "title": "What goes to the federal government?",
         "detail": "Only cleared cases go into the federal upload file."
       }
-    ]
+    ],
+    "recordedFrom": "d730c27cfbfb3c762f03d8e52c65d6ca0225b093"
   },
   {
     "id": "02-reviewer-submission",
@@ -52,35 +53,47 @@
     "role": "qc_reviewer",
     "file": "02-reviewer-submission.mp4",
     "poster": "02-reviewer-submission.jpg",
-    "duration": 44.786,
-    "bytes": 724697,
+    "duration": 40.853,
+    "bytes": 769481,
     "chapters": [
       {
         "at": 0,
+        "until": 9.009,
         "title": "Sign in as a reviewer",
         "detail": "A quality control reviewer sees only their own cases."
       },
       {
-        "at": 9.593,
+        "at": 9.653,
+        "until": 13.653,
+        "title": "Start from the home page",
+        "detail": "The next step and the open cases are listed here."
+      },
+      {
+        "at": 14.263,
+        "until": 18.919,
         "title": "Open an assigned case",
         "detail": "The case opens from the case list, on its calculation tab."
       },
       {
-        "at": 18.696,
+        "at": 20.882,
+        "until": 24.882,
         "title": "Open the narrative",
         "detail": "The reviewer explains the evidence and the result."
       },
       {
-        "at": 24.706,
+        "at": 25.489,
+        "until": 31.859,
         "title": "Write the narrative",
         "detail": "It saves when the reviewer leaves the box."
       },
       {
-        "at": 35.759,
+        "at": 34.007,
+        "until": 39.007,
         "title": "Send the case to a supervisor",
         "detail": "No one can change the case until a supervisor clears or returns it."
       }
-    ]
+    ],
+    "recordedFrom": "2becebe2c58c5189fa82513908741e92a666815d"
   },
   {
     "id": "03-supervisory-clearance",
@@ -88,34 +101,39 @@
     "role": "qc_supervisor",
     "file": "03-supervisory-clearance.mp4",
     "poster": "03-supervisory-clearance.jpg",
-    "duration": 30.749000000000002,
-    "bytes": 581225,
+    "duration": 30.174,
+    "bytes": 523892,
     "chapters": [
       {
         "at": 0,
+        "until": 8.895,
         "title": "Sign in as a supervisor",
         "detail": "A quality control supervisor clears the cases reviewers send."
       },
       {
-        "at": 9.467,
+        "at": 11.239,
+        "until": 15.239,
         "title": "Open the supervisory review queue",
         "detail": "A reviewer's case waits here."
       },
       {
-        "at": 15.799,
+        "at": 17.201,
+        "until": 21.201,
         "title": "Open the case",
         "detail": "The supervisor can clear it or return it with a reason."
       },
       {
-        "at": 21.817,
+        "at": 23.194,
+        "until": 28.194,
         "title": "Clear the case",
         "detail": "The case is now ready for the Federal upload file."
       }
-    ]
+    ],
+    "recordedFrom": "2becebe2c58c5189fa82513908741e92a666815d"
   },
   {
     "id": "04-casework",
-    "title": "Casework and client-support workspaces",
+    "title": "A supervisor runs the casework day",
     "role": "qc_supervisor",
     "file": "04-casework.mp4",
     "poster": "04-casework.jpg",
@@ -158,11 +176,12 @@
         "title": "Answer a disagreement about a finding",
         "detail": "The Regional Office can disagree. The record shows each step."
       }
-    ]
+    ],
+    "recordedFrom": "d730c27cfbfb3c762f03d8e52c65d6ca0225b093"
   },
   {
     "id": "05-policy",
-    "title": "Policy, guidance and training workspaces",
+    "title": "A reviewer checks policy before deciding",
     "role": "qc_reviewer",
     "file": "05-policy.mp4",
     "poster": "05-policy.jpg",
@@ -193,11 +212,12 @@
         "title": "Know who decides what",
         "detail": "Each duty is tied to the public rule behind it."
       }
-    ]
+    ],
+    "recordedFrom": "d730c27cfbfb3c762f03d8e52c65d6ca0225b093"
   },
   {
     "id": "06-quality",
-    "title": "Quality assurance and follow-up workspaces",
+    "title": "A director checks that reviews are accurate",
     "role": "qc_director",
     "file": "06-quality.mp4",
     "poster": "06-quality.jpg",
@@ -240,11 +260,12 @@
         "title": "Turn results into a plan",
         "detail": "Plans come from final results. They cannot change a finding."
       }
-    ]
+    ],
+    "recordedFrom": "d730c27cfbfb3c762f03d8e52c65d6ca0225b093"
   },
   {
     "id": "07-performance",
-    "title": "Performance and reporting workspaces",
+    "title": "A director prepares the monthly report",
     "role": "qc_director",
     "file": "07-performance.mp4",
     "poster": "07-performance.jpg",
@@ -293,11 +314,12 @@
         "title": "Send the file",
         "detail": "Build the file of cleared cases for the federal QC system."
       }
-    ]
+    ],
+    "recordedFrom": "d730c27cfbfb3c762f03d8e52c65d6ca0225b093"
   },
   {
     "id": "08-administration",
-    "title": "Agency administration and security workspaces",
+    "title": "A new system administrator's first day",
     "role": "system_admin",
     "file": "08-administration.mp4",
     "poster": "08-administration.jpg",
@@ -334,11 +356,12 @@
         "title": "Check the system is healthy",
         "detail": "Checks are measured against the agency's own targets."
       }
-    ]
+    ],
+    "recordedFrom": "d730c27cfbfb3c762f03d8e52c65d6ca0225b093"
   },
   {
     "id": "09-integrations-ai",
-    "title": "Eligibility connections and AI governance workspaces",
+    "title": "A director checks connections and AI governance",
     "role": "qc_director",
     "file": "09-integrations-ai.mp4",
     "poster": "09-integrations-ai.jpg",
@@ -369,7 +392,8 @@
         "title": "Which alerts did the rules raise?",
         "detail": "Reminders from the alert rules the agency sets up."
       }
-    ]
+    ],
+    "recordedFrom": "0f9071a3cf7b5c6078c9eeba0c4da585f88b669e"
   },
   {
     "id": "10-reviewer-work-queue",
@@ -377,39 +401,45 @@
     "role": "qc_reviewer",
     "file": "10-reviewer-work-queue.mp4",
     "poster": "10-reviewer-work-queue.jpg",
-    "duration": 38.068,
-    "bytes": 667663,
+    "duration": 33.622,
+    "bytes": 633448,
     "chapters": [
       {
         "at": 0,
+        "until": 8.953,
         "title": "Sign in as a reviewer",
         "detail": "A quality control reviewer sees only their own cases."
       },
       {
-        "at": 9.522,
+        "at": 11.295,
+        "until": 15.295,
         "title": "Start with assigned work",
         "detail": "A quality control (QC) reviewer's tasks, each with its next step and due date."
       },
       {
-        "at": 15.9,
+        "at": 15.901,
+        "until": 20.439,
         "title": "Open the field investigation",
         "detail": "Review tasks and the contact log for the case."
       },
       {
-        "at": 25.036,
+        "at": 22.508,
+        "until": 26.508,
         "title": "Compare the agency and QC figures",
         "detail": "The agency's figures sit beside the reviewer's own."
       },
       {
-        "at": 31.094,
+        "at": 28.728,
+        "until": 33.622,
         "title": "Add evidence to the case",
         "detail": "Upload a document and link it to a checklist item."
       }
-    ]
+    ],
+    "recordedFrom": "2becebe2c58c5189fa82513908741e92a666815d"
   },
   {
     "id": "11-policy-reader",
-    "title": "Policy manual: open and read a source",
+    "title": "A reviewer reads the policy behind a rule",
     "role": "qc_reviewer",
     "file": "11-policy-reader.mp4",
     "poster": "11-policy-reader.jpg",
@@ -434,6 +464,7 @@
         "title": "Read the source itself",
         "detail": "Each rule stays linked to the manual section it came from."
       }
-    ]
+    ],
+    "recordedFrom": "0f9071a3cf7b5c6078c9eeba0c4da585f88b669e"
   }
 ]
