@@ -24,8 +24,7 @@ export function QcPlatformVideos() {
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
         <p>
-          Each video is signed in as the staff member it follows, so it shows only what that role can see.
-          In the reviewer and supervisor case videos, their work is saved.
+          Each video is signed in as the staff member whose work it shows.
         </p>
         {QC_WALKTHROUGHS.map((video) => (
           <details className="tools-video" key={video.id}>

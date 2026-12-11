@@ -25,14 +25,14 @@ export const TOOL_VIDEOS = {
   'check-a-medical-exemption-form': {
     file: 'check-a-medical-exemption-form',
     title: 'Check a medical exemption form',
-    seconds: 101,
+    seconds: 100,
     shows:
       'From the Tools page, "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then a sample form is checked against the SNAP and Medicaid rules, 8 parts in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review finds 4 of the 8 parts do not fully match, gives one line for each program, opens what the rule says about a diagnosis, with its source, and ends on the model form and a short letter a provider can sign.',
   },
   'plain-language-for-tax-and-benefits': {
     file: 'plain-language-for-tax-and-benefits',
     title: 'Plain language for tax and benefits',
-    seconds: 52,
+    seconds: 51,
     shows:
       'From the Tools page, "fair hearing" is searched with Pennsylvania picked, showing the plain words, an example and the primary source, then Pennsylvania\'s eCIS benefit system from the State Benefit Systems terms. Then the sample notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',
   },
@@ -49,14 +49,14 @@ export const QC_OVERVIEW: QcVideo = { id: '01-overview', title: 'A QC director s
 
 /** The focused walkthroughs, under the overview. */
 export const QC_WALKTHROUGHS: readonly QcVideo[] = [
-  { id: '02-reviewer-submission', title: 'Reviewer: document and submit a case', seconds: 45 },
-  { id: '03-supervisory-clearance', title: 'Supervisor: inspect and clear the review', seconds: 31 },
+  { id: '02-reviewer-submission', title: 'Reviewer: document and submit a case', seconds: 41 },
+  { id: '03-supervisory-clearance', title: 'Supervisor: inspect and clear the review', seconds: 30 },
   { id: '04-casework', title: 'A supervisor runs the casework day', seconds: 42 },
   { id: '05-policy', title: 'A reviewer checks policy before deciding', seconds: 31 },
   { id: '06-quality', title: 'A director checks that reviews are accurate', seconds: 43 },
   { id: '07-performance', title: 'A director prepares the monthly report', seconds: 51 },
   { id: '08-administration', title: "A new system administrator's first day", seconds: 37 },
   { id: '09-integrations-ai', title: 'A director checks connections and AI governance', seconds: 32 },
-  { id: '10-reviewer-work-queue', title: 'Reviewer: work queue and case evidence', seconds: 38 },
+  { id: '10-reviewer-work-queue', title: 'Reviewer: work queue and case evidence', seconds: 34 },
   { id: '11-policy-reader', title: 'A reviewer reads the policy behind a rule', seconds: 24 },
 ];
