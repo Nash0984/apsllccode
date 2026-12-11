@@ -1,5 +1,6 @@
 import './benefits-by-immigration-status.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
+import { Icon } from '@trussworks/react-uswds';
 import { Link } from 'react-router-dom';
 import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '../../components/tool-parts';
 import { TOOL_VIDEOS } from '../../content/tool-videos';
@@ -49,6 +50,8 @@ const QUALIFIED = 'https://www.law.cornell.edu/uscode/text/8/1641';
 const FIVE_YEAR = 'https://www.law.cornell.edu/uscode/text/8/1613';
 const HR1 = 'https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm';
 const STEP_TITLE = 'status-step-title';
+/** USWDS type utilities for a question or an answer's title: the page's one h1 after the start screen. */
+const QUESTION_TITLE = 'status-title font-family-sans text-bold line-height-sans-2 margin-top-0 margin-bottom-2';
 /** The most programs an answer names in its "No to" line before it gives a count instead. */
 const NAMED_NOES = 3;
 /** Program names that keep their capital letter inside a sentence. */
@@ -255,12 +258,23 @@ function initialView(): View {
   return open ? { step: open } : START;
 }
 
-/** The letter and tint for an answer. A mark beside the answer's words is hidden from screen readers, which read the words. */
+/** USWDS color utilities for each answer's tag; the letter always shows too, so color is never the only signal (WCAG 1.4.1). */
+const MARK_COLORS: Record<string, string> = {
+  Y: 'bg-success-lighter text-success-darker',
+  W: 'bg-warning-lighter text-base-darkest',
+  S: 'bg-info-lighter text-info-darker',
+  E: 'bg-accent-warm-lighter text-accent-warm-darker',
+  N: 'bg-error-lighter text-error-darker',
+  C: 'bg-base-lighter text-base-darkest',
+  U: 'bg-base-lighter text-base-darkest',
+};
+
+/** The letter and tint for an answer, as a USWDS tag. A mark beside the answer's words is hidden from screen readers, which read the words. */
 function Mark({ code, besideWords = false }: { code: string; besideWords?: boolean }) {
   return (
-    <span className={`status-mark status-mark-${code}`} aria-hidden={besideWords || undefined}>
+    <span className={`usa-tag status-mark ${MARK_COLORS[code]}`} aria-hidden={besideWords || undefined}>
       <span aria-hidden="true">{answer(code).mark}</span>
-      {besideWords ? null : <span className="sr-only">{answer(code).word}</span>}
+      {besideWords ? null : <span className="usa-sr-only">{answer(code).word}</span>}
     </span>
   );
 }
@@ -281,35 +295,44 @@ function Sources({ program }: { program: Program }) {
 /** One USCIS sample document in its own file, so only that card loads. Its red boxes and labels sit beside the card's text, never over it. */
 function DocumentPicture({ doc, alt, testId }: { doc: Doc; alt: string; testId?: string }) {
   const [width, height] = doc.size;
-  return <img className="status-picture" src={doc.picture} width={width} height={height} alt={alt} data-testid={testId} decoding="async" />;
+  return <img className="display-block width-full height-auto border-1px border-base-lighter radius-md" src={doc.picture} width={width} height={height} alt={alt} data-testid={testId} decoding="async" />;
 }
 
-/** The USWDS step indicator, cut to one thin bar: "Step 2 of 3" above, a segment per step, names on wide screens. */
+/** The USWDS step indicator: a segment per step, with "Step 2 of 3" and the step's name under it. */
 function StepIndicator({ steps, current }: { steps: string[]; current: number }) {
   return (
-    <div className="status-progress">
-      <p>
-        Step {current + 1} of {steps.length}
-      </p>
-      <ol>
+    <div className="usa-step-indicator usa-step-indicator--no-labels usa-step-indicator--counters-sm margin-bottom-3" aria-label="Progress">
+      <ol className="usa-step-indicator__segments">
         {steps.map((label, index) => {
-          let place = 'is-ahead';
+          let place = '';
           let words = ', not done yet';
-          if (index < current) [place, words] = ['is-done', ', done'];
-          if (index === current) [place, words] = ['is-current', ''];
+          if (index < current) [place, words] = [' usa-step-indicator__segment--complete', ', done'];
+          if (index === current) [place, words] = [' usa-step-indicator__segment--current', ''];
           return (
-            <li key={label} className={place} aria-current={index === current ? 'step' : undefined}>
-              <span className="status-progress-name">{label}</span>
-              <span className="sr-only">{words}</span>
+            <li key={label} className={`usa-step-indicator__segment${place}`} aria-current={index === current ? 'step' : undefined}>
+              <span className="usa-step-indicator__segment-label">
+                {label}
+                {words && <span className="usa-sr-only">{words}</span>}
+              </span>
             </li>
           );
         })}
       </ol>
+      <div className="usa-step-indicator__header">
+        <p className="usa-step-indicator__heading">
+          <span>
+            <span>Step </span>
+            <span className="usa-step-indicator__current-step">{current + 1}</span>
+            <span className="usa-step-indicator__total-steps"> of {steps.length}</span>
+          </span>
+          <span className="margin-left-1">{steps[current]}</span>
+        </p>
+      </div>
     </div>
   );
 }
 
-/** The GOV.UK error summary: it names the problem and links to the field that has it. */
+/** An error summary on the USWDS alert: it names the problem and links to the field that has it. */
 function ErrorSummary({
   message,
   fieldId,
@@ -321,21 +344,33 @@ function ErrorSummary({
 }) {
   const titleId = useId();
   return (
-    <div className="status-error-summary" role="alert" aria-labelledby={titleId} tabIndex={-1} ref={summaryRef} data-testid="error-summary">
-      <h2 id={titleId}>There is a problem</h2>
-      <ul>
-        <li>
-          <a
-            href={`#${fieldId}`}
-            onClick={(event) => {
-              event.preventDefault();
-              document.getElementById(fieldId)?.focus();
-            }}
-          >
-            {message}
-          </a>
-        </li>
-      </ul>
+    <div
+      className="usa-alert usa-alert--error margin-bottom-3"
+      role="alert"
+      aria-labelledby={titleId}
+      tabIndex={-1}
+      ref={summaryRef}
+      data-testid="error-summary"
+    >
+      <div className="usa-alert__body">
+        <h2 className="usa-alert__heading" id={titleId}>
+          There is a problem
+        </h2>
+        <ul className="add-list-reset">
+          <li>
+            <a
+              className="text-bold"
+              href={`#${fieldId}`}
+              onClick={(event) => {
+                event.preventDefault();
+                document.getElementById(fieldId)?.focus();
+              }}
+            >
+              {message}
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   );
 }
@@ -343,8 +378,8 @@ function ErrorSummary({
 /** The inline error above a field, read out with the field. */
 function FieldError({ id, message }: { id: string; message: string }) {
   return (
-    <p className="status-error-message" id={id} data-testid="text-code-result">
-      <span className="sr-only">Error: </span>
+    <p className="usa-error-message" id={id} data-testid="text-code-result">
+      <span className="usa-sr-only">Error: </span>
       {message}
     </p>
   );
@@ -361,22 +396,25 @@ function useTip() {
     button: (label: string, about?: string, testId?: string) => (
       <button
         type="button"
-        className="status-tip-button"
+        className="usa-button usa-button--unstyled status-tip-button"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
         data-testid={testId}
       >
-        <span className="status-tip-icon" aria-hidden="true">
-          i
-        </span>
+        <Icon.Info size={3} aria-hidden={true} focusable={false} />
         {label}
-        {about && <span className="sr-only"> {about}</span>}
+        {about && <span className="usa-sr-only"> {about}</span>}
       </button>
     ),
     // Closed panels stay in the page (display: none) so print can show every rule and source.
     panel: (children: ReactNode, className = '') => (
-      <div id={id} className={['status-tip-panel', className, open ? '' : 'is-closed'].filter(Boolean).join(' ')}>
+      <div
+        id={id}
+        className={['status-tip-panel margin-top-05 margin-bottom-2 padding-left-2 border-left-05 border-base-lighter font-sans-xs', className, open ? '' : 'is-closed']
+          .filter(Boolean)
+          .join(' ')}
+      >
         {children}
       </div>
     ),
@@ -386,14 +424,14 @@ function useTip() {
 function Tip({ label, about, testId, children }: { label: string; about?: string; testId?: string; children: ReactNode }) {
   const tip = useTip();
   return (
-    <div className="status-tip">
+    <div className="status-tip margin-top-1">
       {tip.button(label, about, testId)}
       {tip.panel(children)}
     </div>
   );
 }
 
-/** Radio rows inside a fieldset whose legend is the question. */
+/** USWDS tile radios inside a fieldset whose legend is the question. */
 function RadioRows({
   name,
   options,
@@ -412,25 +450,29 @@ function RadioRows({
   firstId: string;
 }) {
   return (
-    <div className="status-options">
-      {options.map((option, index) => (
-        <label key={option.id} className="status-option">
-          <input
-            type="radio"
-            id={index === 0 ? firstId : undefined}
-            name={name}
-            value={option.id}
-            checked={value === option.id}
-            aria-invalid={error || undefined}
-            onChange={() => onChange(option.id)}
-            data-testid={`${testIdPrefix}-${option.id}`}
-          />
-          <span className="status-option-text">
-            <span>{option.label}</span>
-            {option.hint && <span className="status-option-hint">{option.hint}</span>}
-          </span>
-        </label>
-      ))}
+    <div>
+      {options.map((option, index) => {
+        const inputId = index === 0 ? firstId : `${firstId}-${option.id}`;
+        return (
+          <div key={option.id} className="usa-radio">
+            <input
+              className="usa-radio__input usa-radio__input--tile"
+              type="radio"
+              id={inputId}
+              name={name}
+              value={option.id}
+              checked={value === option.id}
+              aria-invalid={error || undefined}
+              onChange={() => onChange(option.id)}
+              data-testid={`${testIdPrefix}-${option.id}`}
+            />
+            <label className="usa-radio__label" htmlFor={inputId}>
+              {option.label}
+              {option.hint && <span className="usa-radio__label-description">{option.hint}</span>}
+            </label>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -444,11 +486,13 @@ const FEDERAL_ONLY = spoken(['ssi', 'mcr', 'eitc', 'ctc', 'fsa', 'hud'].map((id)
 function PlacePicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
   const id = useId();
   return (
-    <div className="status-place">
-      <label htmlFor={id}>Where do they live?</label>
+    <div className="status-place margin-top-2">
+      <label className="usa-label text-bold margin-top-0" htmlFor={id}>
+        Where do they live?
+      </label>
       <select
         id={id}
-        className="status-input status-select status-place-select"
+        className="usa-select maxw-mobile-lg"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         data-testid="select-place"
@@ -472,7 +516,7 @@ function PlacePicker({ value, onChange }: { value: string; onChange: (id: string
             {place.name} is left out. {place.reason}
           </p>
         ))}
-        <p className="status-sources">
+        <p className="status-sources text-base-dark">
           Federal law:{' '}
           {RULES.federalOptions.map((source, position) => (
             <span key={source.url}>
@@ -492,9 +536,9 @@ function QuotedSources({ sources }: { sources: QuotedSource[] }) {
   return (
     <>
       {sources.map((source, position) => (
-        <blockquote key={`${source.url}-${position}`} cite={source.url}>
+        <blockquote key={`${source.url}-${position}`} cite={source.url} className="margin-x-0 margin-top-1 margin-bottom-0 text-italic">
           <p>"{source.quote}"</p>
-          <p className="status-sources">
+          <p className="status-sources text-base-dark text-no-italic">
             <SourceLink source={source} />, read {readOn(source.read)}.
           </p>
         </blockquote>
@@ -507,7 +551,7 @@ function QuotedSources({ sources }: { sources: QuotedSource[] }) {
 function PlaceNote({ local }: { local: PlaceAnswer }) {
   if (local.kind === 'same') {
     return (
-      <div className="status-place-note">
+      <div className="status-place-note margin-top-1">
         <p>
           <strong>In {local.where}: same as the federal rule.</strong> {local.same.reason}
         </p>
@@ -517,7 +561,7 @@ function PlaceNote({ local }: { local: PlaceAnswer }) {
   }
   if (local.kind === 'unconfirmed') {
     return (
-      <div className="status-place-note">
+      <div className="status-place-note margin-top-1">
         <p>
           <strong>In {local.where}: not confirmed.</strong> {local.reason} The federal answer shows until the rule is confirmed.
         </p>
@@ -525,7 +569,7 @@ function PlaceNote({ local }: { local: PlaceAnswer }) {
     );
   }
   return (
-    <div className="status-place-note">
+    <div className="status-place-note margin-top-1">
       <p>
         <strong>In {local.where}:</strong> {local.rule.rule}
       </p>
@@ -538,7 +582,10 @@ function PlaceNote({ local }: { local: PlaceAnswer }) {
 function placeMarker(local: PlaceAnswer | null) {
   if (!local || local.kind === 'same') return null;
   return (
-    <span className={local.kind === 'rule' ? 'status-place-mark' : 'status-place-mark is-open'} data-testid="text-place-mark">
+    <span
+      className={`usa-tag status-place-mark ${local.kind === 'rule' ? 'bg-primary-lighter text-primary-darker' : 'bg-base-lightest text-base-darker'}`}
+      data-testid="text-place-mark"
+    >
       {local.kind === 'rule' ? `Changes in ${local.where}` : `Not confirmed in ${local.where}`}
     </span>
   );
@@ -664,12 +711,13 @@ export default function BenefitsByImmigrationStatus() {
   };
 
   const backLink = (to: View) => (
-    <a className="status-back" {...stepLink(to)} data-testid="link-step-back">
+    <a className="usa-link status-back" {...stepLink(to)} data-testid="link-step-back">
+      <Icon.ArrowBack size={3} aria-hidden={true} focusable={false} />
       Back
     </a>
   );
   const continueButton = (testId = 'button-continue', label = 'Continue') => (
-    <button type="submit" className="status-primary" data-testid={testId}>
+    <button type="submit" className="usa-button margin-top-4" data-testid={testId}>
       {label}
     </button>
   );
@@ -693,28 +741,30 @@ export default function BenefitsByImmigrationStatus() {
         </header>
         <p>2 questions. Have the person's card or I-94 at hand.</p>
         <p className="status-start-actions">
-          <a className="status-primary" {...stepLink(PAPERS)} data-testid="button-start">
+          <a className="usa-button margin-right-0" {...stepLink(PAPERS)} data-testid="button-start">
             Look up a card
           </a>
-          <a {...stepLink({ step: 'list' })} data-testid="link-start-list">
+          <a className="usa-link" {...stepLink({ step: 'list' })} data-testid="link-start-list">
             Choose a status instead
           </a>
         </p>
-        <p className="status-private">Nothing you type is sent.</p>
-        <p className="status-byline">
+        <p className="status-private text-base-dark margin-0">Nothing you type is sent.</p>
+        <p className="status-byline text-base-dark margin-top-1 margin-bottom-0">
           We built this because since 2025 one card can mean a dozen answers. Each answer was checked against its law, rule or court
           order on {AS_OF}.
         </p>
-        <section className="status-other-ways" aria-labelledby="status-other-ways-title">
-          <h2 id="status-other-ways-title">Other ways to check</h2>
-          <ul>
+        <section className="status-other-ways margin-top-5" aria-labelledby="status-other-ways-title">
+          <h2 id="status-other-ways-title" className="font-family-sans font-sans-lg text-bold margin-top-0 margin-bottom-1">
+            Other ways to check
+          </h2>
+          <ul className="add-list-reset">
             <li>
-              <a {...stepLink({ step: 'program' })} data-testid="link-start-program">
+              <a className="usa-link" {...stepLink({ step: 'program' })} data-testid="link-start-program">
                 Check one program for every status
               </a>
             </li>
             <li>
-              <a {...stepLink({ step: 'table' })} data-testid="link-table">
+              <a className="usa-link" {...stepLink({ step: 'table' })} data-testid="link-table">
                 See every status and program in one table
               </a>
             </li>
@@ -730,7 +780,6 @@ export default function BenefitsByImmigrationStatus() {
         <StepIndicator steps={CARD_STEPS} current={0} />
         {message && <ErrorSummary message={message} fieldId={docField} summaryRef={summaryRef} />}
         <form
-          className={message ? 'status-question has-error' : 'status-question'}
           noValidate
           onSubmit={submit(() => {
             if (docChoice === 'none') go({ step: 'list', from: 'document' });
@@ -738,9 +787,10 @@ export default function BenefitsByImmigrationStatus() {
             else setProblem({ kind: 'document' });
           })}
         >
-          <fieldset aria-describedby={message ? docError : undefined}>
-            <legend>
-              <h1 id={STEP_TITLE} tabIndex={-1}>
+          <div className={message ? 'usa-form-group usa-form-group--error margin-top-0' : 'usa-form-group margin-top-0'}>
+          <fieldset className="usa-fieldset" aria-describedby={message ? docError : undefined}>
+            <legend className="usa-legend maxw-none margin-top-0">
+              <h1 id={STEP_TITLE} tabIndex={-1} className={QUESTION_TITLE}>
                 What papers does the person have?
               </h1>
             </legend>
@@ -767,6 +817,7 @@ export default function BenefitsByImmigrationStatus() {
               testIdPrefix="radio-document"
             />
           </fieldset>
+          </div>
           {continueButton()}
         </form>
       </>
@@ -782,7 +833,6 @@ export default function BenefitsByImmigrationStatus() {
         <StepIndicator steps={CARD_STEPS} current={1} />
         {message && <ErrorSummary message={message} fieldId={codeField} summaryRef={summaryRef} />}
         <form
-          className={message ? 'status-question has-error' : 'status-question'}
           noValidate
           onSubmit={submit(() => {
             const matches = choicesForCode(typed, doc.id);
@@ -801,16 +851,16 @@ export default function BenefitsByImmigrationStatus() {
             }
           })}
         >
-          <h1 id={STEP_TITLE} tabIndex={-1} className="status-label-heading">
+          <h1 id={STEP_TITLE} tabIndex={-1} className={`status-label-heading ${QUESTION_TITLE}`}>
             <label htmlFor={codeField}>{doc.question}</label>
           </h1>
-          <figure className="status-code-figure">
+          <figure className="status-code-figure maxw-mobile-lg margin-x-0 margin-top-0 margin-bottom-3">
             <DocumentPicture
               doc={doc}
               alt={`USCIS sample ${doc.name.toLowerCase()}, ${doc.form}. The ${doc.line} line is boxed in red. On this sample it reads ${doc.sample}.${doc.id === 'i551' ? ' The Resident Since date, 10/25/20, is boxed too.' : ''}`}
               testId="img-sample-documents"
             />
-            <figcaption>
+            <figcaption className="margin-top-1">
               <Tip label="Where is this picture from?" testId="button-picture-source">
                 <p>
                   USCIS's own sample from the <a href={M274}>Handbook for Employers (M-274), section 13.1</a>, with a made-up bearer. On it,{' '}
@@ -823,14 +873,14 @@ export default function BenefitsByImmigrationStatus() {
               </Tip>
             </figcaption>
           </figure>
-          <p className="status-hint" id={codeHint}>
+          <p className="usa-hint margin-top-0" id={codeHint}>
             {doc.hint}
           </p>
-          <div className="status-field">
+          <div className={message ? 'usa-form-group usa-form-group--error margin-top-0' : 'usa-form-group margin-top-0'}>
             {message && <FieldError id={codeError} message={message} />}
             <input
               id={codeField}
-              className="status-input status-code-input"
+              className={`usa-input usa-input--medium text-uppercase text-ls-1 margin-top-0${message ? ' usa-input--error' : ''}`}
               aria-describedby={message ? `${codeHint} ${codeError}` : codeHint}
               aria-invalid={message ? true : undefined}
               value={typed}
@@ -844,8 +894,8 @@ export default function BenefitsByImmigrationStatus() {
           </div>
           {continueButton('button-code-lookup', 'Show benefits')}
         </form>
-        <p className="status-aside">
-          <a {...stepLink({ step: 'list', from: 'document' })} data-testid="link-no-code">
+        <p className="status-aside margin-top-3">
+          <a className="usa-link" {...stepLink({ step: 'list', from: 'document' })} data-testid="link-no-code">
             I can't find a code
           </a>
         </p>
@@ -863,7 +913,6 @@ export default function BenefitsByImmigrationStatus() {
         <StepIndicator steps={CARD_STEPS} current={1} />
         {message && <ErrorSummary message={message} fieldId={chooseField} summaryRef={summaryRef} />}
         <form
-          className={message ? 'status-question has-error' : 'status-question'}
           noValidate
           onSubmit={submit(() => {
             if (statusById(codeChoice))
@@ -876,15 +925,16 @@ export default function BenefitsByImmigrationStatus() {
             else setProblem({ kind: 'choose' });
           })}
         >
-          <fieldset aria-describedby={message ? `${hintId} ${chooseError}` : hintId}>
-            <legend>
-              <h1 id={STEP_TITLE} tabIndex={-1}>
+          <div className={message ? 'usa-form-group usa-form-group--error margin-top-0' : 'usa-form-group margin-top-0'}>
+          <fieldset className="usa-fieldset" aria-describedby={message ? `${hintId} ${chooseError}` : hintId}>
+            <legend className="usa-legend maxw-none margin-top-0">
+              <h1 id={STEP_TITLE} tabIndex={-1} className={QUESTION_TITLE}>
                 {listed
                   ? `${view.code} fits ${matches.length} statuses. Which one does the person have?`
                   : 'Which kind of green card holder is the person?'}
               </h1>
             </legend>
-            <p className="status-hint" id={hintId} data-testid="text-code-choices">
+            <p className="usa-hint margin-top-0" id={hintId} data-testid="text-code-choices">
               {listed
                 ? 'Their other papers will show which.'
                 : `${view.code} is not on this page's list of green card codes, but every green card holder has one of these statuses. Their other papers will show which.`}
@@ -904,6 +954,7 @@ export default function BenefitsByImmigrationStatus() {
               testIdPrefix="radio-code-choice"
             />
           </fieldset>
+          </div>
           {continueButton('button-continue', 'Show benefits')}
         </form>
       </>
@@ -948,7 +999,6 @@ export default function BenefitsByImmigrationStatus() {
         <StepIndicator steps={kind === 'status' ? STATUS_STEPS : PROGRAM_STEPS} current={0} />
         {message && <ErrorSummary message={message} fieldId={picker.id} summaryRef={summaryRef} />}
         <form
-          className={message ? 'status-question has-error' : 'status-question'}
           noValidate
           onSubmit={submit(() => {
             if (!picker.value) setProblem({ kind });
@@ -960,14 +1010,14 @@ export default function BenefitsByImmigrationStatus() {
               );
           })}
         >
-          <h1 id={STEP_TITLE} tabIndex={-1} className="status-label-heading">
+          <h1 id={STEP_TITLE} tabIndex={-1} className={`status-label-heading ${QUESTION_TITLE}`}>
             <label htmlFor={picker.id}>{picker.question}</label>
           </h1>
-          <div className="status-field">
+          <div className={message ? 'usa-form-group usa-form-group--error margin-top-0' : 'usa-form-group margin-top-0'}>
             {message && <FieldError id={errorId} message={message} />}
             <select
               id={picker.id}
-              className="status-input status-select"
+              className={`usa-select maxw-mobile-lg margin-top-0${message ? ' usa-input--error' : ''}`}
               value={picker.value}
               aria-invalid={message ? true : undefined}
               aria-describedby={message ? errorId : undefined}
@@ -984,8 +1034,8 @@ export default function BenefitsByImmigrationStatus() {
           </div>
           {continueButton(`button-show-${kind}`, kind === 'status' ? 'Show benefits' : 'Show statuses')}
         </form>
-        <p className="status-aside">
-          <a {...stepLink({ step: picker.other.step })} data-testid={picker.other.testId}>
+        <p className="status-aside margin-top-3">
+          <a className="usa-link" {...stepLink({ step: picker.other.step })} data-testid={picker.other.testId}>
             {picker.other.label}
           </a>
         </p>
@@ -1010,7 +1060,11 @@ export default function BenefitsByImmigrationStatus() {
           { href: '#tool-about-title', label: 'How it works' },
         ]}
       />
-      <section key={view.step} className={`status-flow status-flow-${view.step}`} aria-labelledby={STEP_TITLE}>
+      <section
+        key={view.step}
+        className={`status-flow status-flow-${view.step} margin-bottom-8 ${view.step === 'table' || view.step === 'start' ? 'maxw-none' : 'maxw-tablet'}`}
+        aria-labelledby={STEP_TITLE}
+      >
         {step}
       </section>
 
@@ -1136,9 +1190,9 @@ function AnswerRow({
   const tip = useTip();
   const word = local?.kind === 'rule' ? local.rule.word : answer(mark).word;
   return (
-    <li className={local && local.kind !== 'same' ? 'status-row has-place' : 'status-row'} data-testid={testId}>
+    <li className={`status-row border-bottom-1px border-base-lighter${local && local.kind !== 'same' ? ' has-place' : ''}`} data-testid={testId}>
       <span className="status-row-name">{name}</span>
-      <span className="status-row-answer">
+      <span className="status-row-answer text-bold">
         <span data-testid="text-answer">
           <Mark code={mark} besideWords /> {word}
         </span>
@@ -1186,12 +1240,12 @@ function AnswerSheet({
   const picker = <PlacePicker value={place} onChange={choosePlace} />;
 
   const actions = (
-    <div className="status-actions">
-      <button type="button" className="status-primary" onClick={() => window.print()} data-testid="button-print-sheet">
+    <div className="status-actions margin-top-3 margin-bottom-4">
+      <button type="button" className="usa-button margin-right-0" onClick={() => window.print()} data-testid="button-print-sheet">
         Print this answer
       </button>
       <a
-        className="status-text-action"
+        className="usa-link status-text-action"
         href={addressFor(PAPERS)}
         onClick={(event) => {
           if (!plainClick(event)) return;
@@ -1204,7 +1258,7 @@ function AnswerSheet({
       </a>
     </div>
   );
-  const next = <p className="status-next">Next: the agency checks their status in SAVE and decides.</p>;
+  const next = <p className="status-next text-bold margin-0">Next: the agency checks their status in SAVE and decides.</p>;
 
   let sheet: ReactNode;
   if (status) {
@@ -1218,25 +1272,25 @@ function AnswerSheet({
     else if (no.length > 0) noLine = `No to ${spoken(no)}.`;
     sheet = (
       <>
-        <h1 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">
+        <h1 id={STEP_TITLE} tabIndex={-1} className={QUESTION_TITLE} data-testid="text-detail-title">
           {status.name}
         </h1>
         {doc && code && (
-          <p className="status-from">
-            From the {doc.name.toLowerCase()} code <strong data-testid="text-code-entered">{code}</strong>.{' '}
-            <a {...stepLink({ step: 'code', doc: doc.id })}>
-              Change<span className="sr-only"> the code</span>
+          <p className="status-from text-base-dark margin-top-0">
+            From the {doc.name.toLowerCase()} code <strong className="text-ink" data-testid="text-code-entered">{code}</strong>.{' '}
+            <a className="usa-link text-bold" {...stepLink({ step: 'code', doc: doc.id })}>
+              Change<span className="usa-sr-only"> the code</span>
             </a>
           </p>
         )}
         {picker}
-        <p className="status-lead" data-testid="text-lead" aria-live="polite">
-          <span className="status-figure">
+        <p className="status-lead margin-top-2 margin-bottom-1" data-testid="text-lead" aria-live="polite">
+          <span className="status-figure font-sans-3xl text-bold line-height-sans-1">
             {yes} of {PROGRAMS.length}
           </span>
           <span>{where ? `programs they can get now in ${where}` : 'federal programs they can get now'}</span>
         </p>
-        <ul className="status-lead-lines">
+        <ul className="status-lead-lines add-list-reset margin-bottom-2">
           {noLine && <li>{noLine}</li>}
           {wait > 0 && (
             <li>
@@ -1254,9 +1308,11 @@ function AnswerSheet({
         {CROSSWALK.groups.map((group) => {
           const headingId = `status-group-${group.programs[0]}`;
           return (
-            <section key={group.name} className="status-group" aria-labelledby={headingId}>
-              <h2 id={headingId}>{group.name}</h2>
-              <ul className="status-rows">
+            <section key={group.name} className="status-group margin-bottom-4" aria-labelledby={headingId}>
+              <h2 id={headingId} className="font-family-sans font-sans-lg text-bold margin-top-0 margin-bottom-1">
+                {group.name}
+              </h2>
+              <ul className="status-rows add-list-reset border-top-1px border-base-lighter">
                 {group.programs.map((programId) => {
                   const index = programIndexById(programId);
                   const program = PROGRAMS[index];
@@ -1271,7 +1327,7 @@ function AnswerSheet({
                       local={local}
                     >
                       <p>{local ? `Federal rule: ${program.rule}` : program.rule}</p>
-                      <p className="status-sources">
+                      <p className="status-sources text-base-dark">
                         Sources: <Sources program={program} />.
                       </p>
                       {local && <PlaceNote local={local} />}
@@ -1295,17 +1351,17 @@ function AnswerSheet({
     const some = count(['S', 'U', 'C']);
     sheet = (
       <>
-        <h1 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">
+        <h1 id={STEP_TITLE} tabIndex={-1} className={QUESTION_TITLE} data-testid="text-detail-title">
           {program.name}
         </h1>
         {picker}
-        <p className="status-lead" data-testid="text-lead" aria-live="polite">
-          <span className="status-figure">
+        <p className="status-lead margin-top-2 margin-bottom-1" data-testid="text-lead" aria-live="polite">
+          <span className="status-figure font-sans-3xl text-bold line-height-sans-1">
             {count(['Y', 'E'])} of {STATUSES.length}
           </span>
           <span>{where ? `immigration statuses can get it now in ${where}` : 'immigration statuses can get it now'}</span>
         </p>
-        <ul className="status-lead-lines">
+        <ul className="status-lead-lines add-list-reset margin-bottom-2">
           {wait > 0 && <li>{wait} more can after the five-year wait.</li>}
           {some > 0 && (
             <li>
@@ -1316,13 +1372,13 @@ function AnswerSheet({
         {next}
         <Tip label="What is the rule?" testId="button-rule">
           <p>{program.rule}</p>
-          <p className="status-sources">
+          <p className="status-sources text-base-dark">
             Sources: <Sources program={program} />.
           </p>
         </Tip>
         {actions}
-        <h2 className="status-rows-title">Each status</h2>
-        <ul className="status-rows">
+        <h2 className="status-rows-title font-family-sans font-sans-lg text-bold margin-top-0 margin-bottom-1">Each status</h2>
+        <ul className="status-rows add-list-reset border-top-1px border-base-lighter">
           {rows.map((entry) => {
             const local = place ? placeAnswer(place, program.id, entry.id) : null;
             return (
@@ -1372,17 +1428,17 @@ function AllStatuses({
   return (
     <>
       {backLink(START)}
-      <h1 id={STEP_TITLE} tabIndex={-1}>
+      <h1 id={STEP_TITLE} tabIndex={-1} className={QUESTION_TITLE}>
         Every status and program
       </h1>
-      <p className="status-hint">Select a status or a program to see its answer and the rules behind it.</p>
+      <p className="usa-hint margin-top-0">Select a status or a program to see its answer and the rules behind it.</p>
       <PlacePicker value={place} onChange={choosePlace} />
-      <div className="status-actions">
-        <button type="button" className="status-primary" onClick={() => window.print()} data-testid="button-print-table">
+      <div className="status-actions margin-top-2 margin-bottom-3">
+        <button type="button" className="usa-button margin-right-0" onClick={() => window.print()} data-testid="button-print-table">
           Print the table
         </button>
       </div>
-      <ul className="status-key" aria-label="What each mark means">
+      <ul className="status-key add-list-reset margin-bottom-2" aria-label="What each mark means">
         {KEY_ORDER.map((code) => (
           <li key={code}>
             <Mark code={code} besideWords /> {code === 'U' ? 'Not settled or contested in court' : answer(code).word}
@@ -1394,8 +1450,8 @@ function AllStatuses({
           </li>
         )}
       </ul>
-      <div className="status-grid-wrap" tabIndex={0} role="region" aria-labelledby="status-grid-caption">
-        <table className="status-grid">
+      <div className="status-grid-wrap usa-table-container--scrollable" tabIndex={0} role="region" aria-labelledby="status-grid-caption">
+        <table className="usa-table usa-table--borderless status-grid">
           <caption id="status-grid-caption">
             {where ? `Benefits by immigration status in ${where}` : 'Federal benefits by immigration status'}, as of {AS_OF}
           </caption>
@@ -1413,6 +1469,7 @@ function AllStatuses({
               {PROGRAMS.map((program) => (
                 <th key={program.id} scope="col" className="status-col">
                   <a
+                    className="usa-link"
                     {...stepLink({
                       step: 'answers',
                       program: program.id,
@@ -1431,6 +1488,7 @@ function AllStatuses({
               <tr key={status.id}>
                 <th scope="row">
                   <a
+                    className="usa-link"
                     {...stepLink({
                       step: 'answers',
                       status: status.id,
@@ -1454,7 +1512,7 @@ function AllStatuses({
                       title={`${status.name}, ${PROGRAMS[index].name}: ${word}${local?.kind === 'rule' ? ` (changed by ${local.where})` : ''}`}
                     >
                       <Mark code={code} />
-                      {local?.kind === 'rule' && <span className="sr-only"> Changed by {local.where}</span>}
+                      {local?.kind === 'rule' && <span className="usa-sr-only"> Changed by {local.where}</span>}
                     </td>
                   );
                 })}
@@ -1464,7 +1522,7 @@ function AllStatuses({
         </table>
       </div>
       <Tip label="What each program checks" testId="button-rules">
-        <ul className="status-rules">
+        <ul className="status-rules margin-y-0 padding-left-2">
           {PROGRAMS.map((program) => (
             <li key={program.id}>
               <strong>{program.name}.</strong> {program.rule} <Sources program={program} />.
