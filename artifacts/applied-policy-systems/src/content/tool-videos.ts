@@ -32,7 +32,7 @@ export const TOOL_VIDEOS = {
   'plain-language-for-tax-and-benefits': {
     file: 'plain-language-for-tax-and-benefits',
     title: 'Plain language for tax and benefits',
-    seconds: 53,
+    seconds: 52,
     shows:
       'From the Tools page, "fair hearing" is searched with Pennsylvania picked, showing the plain words, an example and the primary source, then Pennsylvania\'s eCIS benefit system from the State Benefit Systems terms. Then the sample notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',
   },
