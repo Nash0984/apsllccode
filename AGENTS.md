@@ -36,6 +36,17 @@ GitHub (`Nash0984/apsllccode`, branch `main`) is the single source of truth. Cod
 - The sites use no database; do not add database dependencies or run a schema push.
 - Known imported behavior: Wrangler warns about the existing catch-all redirect. Neither it nor a local-preview analytics beacon failure is a regression.
 
+## Before You Push
+
+These come from the 94 failed Cloudflare builds in December 2026 (43 failed a test, 36 failed the stale-video rule, 11 lint and 4 type errors). Each one cost a slot in a single shared build line.
+
+- Run `pnpm run lint` and `pnpm test` before every push, and read the exit code. A `| grep` on the output once hid a failing last step.
+- In a browser test, wait for the page's own content, such as its heading, before scrolling or pressing a key. `goto` returns before a page is drawn. Nineteen failed builds came from tests that acted too early.
+- Cloudflare ran one build at a time across both sites in December 2026 (measured over 37 builds), and Cloudflare's documented Free limit is 500 builds a month. The account's plan is not confirmed. Start the commit message of an in-progress push with `[CF-Pages-Skip]` and leave the last push of a branch without it, so the pull request still gets its build. It skipped the build in 15 of 15 commits here that used it.
+- Say a build passed only after reading its real result: the check run on GitHub, or the deployment and its log through the Cloudflare API. A comment from a bot is not the result.
+- Before fixing a review finding on a branch you did not start, run `git fetch` and read the branch's newest commits. Another session may have fixed it already, and two sessions have fixed the same finding twice.
+- A change to a tool page or its styles under `artifacts/applied-policy-systems/src/` makes that tool's walkthrough video stale, and the APS build fails on it. Run `node artifacts/applied-policy-systems/scripts/check-video-freshness.mjs` before pushing, and re-record the videos in the same pull request or in one right after.
+
 ## Maintain Memory Safely
 
 Use the topic-file and index rules in `.agents/memory/README.md`. Never record secrets, credentials, unnecessary personal or sensitive information, or conversation-local task identifiers. Source code, file names, and current configuration are discoverable from the project and do not need redundant long-term memory entries.
