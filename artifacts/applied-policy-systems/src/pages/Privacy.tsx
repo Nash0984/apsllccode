@@ -45,8 +45,9 @@ export default function Privacy() {
         </p>
         <p>
           Partner change reporting runs on its own site, hosted by Railway, with its data in a database hosted by
-          Neon. It holds only sample organizations and cases, so do not enter personal information. Other visitors
-          can see what you send. Its audit log records the IP address of each request, and Railway receives the same
+          Neon. It holds only sample organizations and cases, so do not enter personal information. Its application
+          for benefits saves the name, answers and contact details you enter in that database, where staff accounts
+          can see them. Its audit log records the IP address of each request, and Railway receives the same
           standard request details.
         </p>
 
