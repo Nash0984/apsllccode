@@ -198,3 +198,20 @@ test("Tools lists partner change reporting at its live address, with its sample 
   assert.match(privacy, /"Report work hours and exemptions" tool runs on its own site, hosted by Railway, with its data in a database hosted by\s+Neon\./);
   assert.match(privacy, /and Railway receives the same\s+standard request details/);
 });
+
+test("Tools rows state only what the tools do: program scope, SNAP limits, policy system note and VITA previews", () => {
+  // Dec 11, 2026: each claim below was checked against the tool's data or code.
+  const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
+  assert.match(tools, /how 9 jurisdictions change the answer for Medicaid and CHIP, SNAP and TANF only\./);
+  assert.match(tools, /what SNAP they may get, leaving out utility allowances\./);
+  assert.doesNotMatch(tools, /read-only|10 jurisdictions/);
+  assert.match(tools, /for federal rules and the jurisdictions it covers\./);
+  const partner = tools.slice(tools.indexOf("id: 'tool-work-hours-reporting'"));
+  assert.match(partner, /where: PARTNER_OWN_SITE,/);
+  assert.match(partner, /volunteer tax help \(VITA\) workflow/);
+  assert.match(partner, /previews of the federal return and the jurisdiction return\. The previews are not ready to file\./);
+  assert.match(partner, /the tax return fields are real fields/);
+  assert.doesNotMatch(partner, /quiet spell|Maryland/);
+  // The free-host rows keep their wording.
+  assert.equal((tools.match(/where: OWN_SITE,/g) ?? []).length, 2);
+});
