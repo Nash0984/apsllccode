@@ -119,7 +119,16 @@ test('APS public pages render with unique page metadata on phone and desktop', {
         if (width < 1024) assert.ok(indexBox.y + indexBox.height <= firstSection.y, `${slug}: on a phone the list sits above the text`);
         else assert.ok(indexBox.x > firstSection.x + firstSection.width, `${slug}: on desktop the list sits beside the text`);
         assert.ok(await fits(), `${slug} overflows at ${width}px`);
+        if (width >= 1024) {
+          // A wide table scrolls in its own box; it never runs under the list beside it.
+          await tool.locator('.guide-table').first().waitFor();
+          const tableBoxes = await tool.locator('.guide-table-scroll').evaluateAll((boxes) => boxes.map((box) => box.getBoundingClientRect().right));
+          tableBoxes.forEach((right) => assert.ok(right <= indexBox.x, `${slug}: a table runs under the list at ${width}px`));
+        }
       }
+      // A shared link to a section opens at that section, though the guide draws it after the page loads.
+      await tool.goto(`${base}/guides/guardrails-that-protect-access#seven-guardrails`);
+      await tool.waitForFunction(() => Math.abs(document.getElementById('seven-guardrails')?.getBoundingClientRect().top ?? 999) <= 2);
       // A section link keeps the jurisdiction table the reader chose; only a program's own fragment changes it.
       await tool.getByRole('button', { name: 'TANF' }).click();
       await tool.locator('#tanf-heading').waitFor();
