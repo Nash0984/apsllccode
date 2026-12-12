@@ -31,8 +31,8 @@ const gradeLevel = (text) => {
   return 0.39 * (words.length / sentences) + 11.8 * (syllableCount / words.length) - 15.59;
 };
 
-// Official hosts only: federal law and regulation, and the court's own order as filed (CourtListener's RECAP copy of the docket).
-const OFFICIAL = /^https:\/\/(www\.ecfr\.gov\/|www\.congress\.gov\/|www\.courtlistener\.com\/docket\/)/;
+// Official hosts only: federal law and regulation, and the court's case page on govinfo.
+const OFFICIAL = /^https:\/\/(www\.ecfr\.gov|www\.congress\.gov|www\.govinfo\.gov)\//;
 // The agency forms the checker used to compare. Graham asked that no State be named, so none may come back.
 const OLD_PLACES = /Texas|Rhode Island|Vermont|Pennsylvania|New York|Erie|Wisconsin|North Carolina/;
 const pick = (id, ...answers) => evaluate(CHECKS.find((check) => check.id === id), answers);
@@ -135,16 +135,17 @@ test('each kind of visitor gets an answer and a way in', () => {
 // impairs the individual's ability to comply with the community engagement requirement". Doc. 147 upheld the 12-month
 // look-back and the self-attestation limit. The docket shows no notice of appeal through its last entry (No. 151).
 // 7 CFR 273.24(c)(2)(i) also medically certifies a person who receives disability benefits.
-test('the Medicaid line cites the CMS rule, says the statute list is not complete, and keeps the 5-year recovery limit', () => {
+test('the Medicaid line cites the court ruling, says the statute list is not complete, and keeps the 5-year recovery limit', () => {
   const why = MODEL_FORM.why.find((row) => row.field === 'Medicaid line, optional');
-  assert.equal(why.source, 'frailRule');
+  assert.equal(why.source, 'frailRuling');
   assert.match(SOURCES.frailRule.label, /42 CFR 435\.554\(c\)\(5\)/);
   assert.match(SOURCES.frailRule.url, /ecfr\.gov\/current\/title-42\/section-435\.554/);
   assert.match(why.reason, /including/);
-  assert.match(why.reason, /court set aside/);
+  assert.match(SOURCES.frailRuling.label, /Commonwealth of Massachusetts v\. Oz, No\. 1:26-cv-12962 \(D\. Mass\. Oct\. 29, 2026\)/);
+  assert.equal(SOURCES.frailRuling.url, 'https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962');
+  assert.match(why.reason, /Being in one of them is enough/);
   assert.match(MODEL_FORM.frailCategories[1], /substance use disorder.*5 or more years/);
-  assert.match(MODEL_FORM.frailQuestion, /Medicaid.*work rule/);
-  assert.doesNotMatch(MODEL_FORM.frailQuestion, /hard to meet|limit/, 'the Medicaid line asks only about the groups');
+  assert.doesNotMatch(MODEL_FORM.frailQuestion, /work rule|hard to meet|limit/, 'the Medicaid line asks only about the groups');
 });
 
 test('the frailty check follows the court order that set aside the work-rule test, and links the order', () => {
@@ -153,12 +154,15 @@ test('the frailty check follows the court order that set aside the work-rule tes
   assert.match(frailty.ruling.text, /October 29, 2026/);
   assert.match(frailty.ruling.text, /12-month look-back/);
   assert.deepEqual(rulingCitation(frailty), {
-    label: 'Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026), Order of Vacatur and Enjoinment, Doc. 148',
-    url: 'https://www.courtlistener.com/docket/73546826/148/commonwealth-of-massachusetts-v-oz/',
+    label: 'Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026), Memorandum and Order on Cross-Motions for Summary Judgment, Doc. 147',
+    url: 'https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962',
   });
   assert.equal(rulingCitation(CHECKS.find((check) => check.id === 'signers')), null);
   const offline = offlinePage();
-  assert.ok(offline.includes('courtlistener.com/docket/73546826/148/'), 'the offline copy links the order');
+  assert.ok(offline.includes('USCOURTS-mad-1_26-cv-12962'), 'the offline copy links the order');
+  // Only the ruling note prints the order's name and the look-back sentence; the intro and the why row print the link alone.
+  assert.ok(offline.includes('Memorandum and Order on Cross-Motions for Summary Judgment, Doc. 147'), 'the offline copy names the order in the ruling note');
+  assert.ok(offline.includes('The court kept the rule&#39;s 12-month look-back'), 'the offline copy shows the ruling text');
   const page = readFileSync(new URL('../src/pages/tools/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
   assert.match(page, /set that test\s+aside on October 29, 2026/);
   for (const [name, text] of [['letter', LETTER.medicaid], ['model form', MODEL_FORM.frailQuestion], ['offline copy', offline]]) {
@@ -223,7 +227,7 @@ test('each check names the programs it applies to, and Medicaid has its own chec
 test('the Medicaid checks give each answer the result the rule calls for', () => {
   assert.equal(pick('frailty', 'groups').verdict, 'follows');
   assert.equal(pick('frailty', 'list').verdict, 'mixed');
-  assert.equal(pick('frailty', 'groups-limit').verdict, 'asks-more');
+  assert.equal(pick('frailty', 'groups-and-limits').verdict, 'asks-more');
   assert.equal(pick('frailty', 'tasks').verdict, 'asks-more');
   assert.equal(pick('request-route', 'no-way').verdict, 'leaves-out');
   assert.equal(pick('request-route', 'way').verdict, 'follows');
@@ -302,4 +306,19 @@ test('the APS download names the company, never the founder or grahamoneill.com'
   assert.match(html, /saved from appliedpolicysystems\.com\/tools\/check-a-medical-exemption-form\./);
   assert.doesNotMatch(html, /Graham|grahamoneill|O'Neill/);
   assert.throws(() => apsOfflinePage('<p>moved</p>'), /update SWAPS/);
+});
+
+// Dec 5, 2026: P.L. 119-21 sec. 71119, new 42 U.S.C. 1396a(xx)(11), lets CMS exempt a State that shows a good faith
+// effort, and the exemption "shall expire not later than December 31, 2028." 42 CFR 435.560(c) (effective 2026-07-31)
+// says initial exemptions run no more than 6 months and CMS may extend them, never past that date.
+test('the good faith effort exemption is in the terms with its rule, and its end date matches the rule', () => {
+  const term = GLOSSARY.find((entry) => entry.term === 'Good faith effort exemption');
+  assert.ok(term);
+  assert.equal(term.source, 'goodFaith');
+  assert.equal(SOURCES.goodFaith.label, '42 CFR 435.560');
+  assert.equal(SOURCES.goodFaith.url, 'https://www.ecfr.gov/current/title-42/section-435.560');
+  assert.match(term.meaning, /6 months/);
+  assert.match(term.meaning, /December 31, 2028/);
+  const page = readFileSync(new URL('../src/pages/tools/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
+  assert.match(page, /good faith effort to start it/);
 });

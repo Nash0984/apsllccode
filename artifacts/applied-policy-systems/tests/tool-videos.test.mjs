@@ -1,13 +1,13 @@
-// The tool walkthrough videos: the caption file format, and that each video shown on a tool page has its
-// recording script, MP4, poster and caption file.
+// The walkthrough videos: the caption file format, that each tool video has its recording script and files, and that
+// every video on the site, the tools' and the quality control system's, states its true length and has its captions as text.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { TOOL_VIDEOS } from '../src/content/tool-videos.ts';
+import { QC_OVERVIEW, QC_WALKTHROUGHS, TOOL_VIDEOS } from '../src/content/tool-videos.ts';
 import { buildVtt, vttTime } from '../scripts/record-tool-videos/recording.mjs';
-import { VIDEOS } from '../scripts/record-tool-videos/record-tool-videos.mjs';
+import { VIDEOS, captionText } from '../scripts/record-tool-videos/record-tool-videos.mjs';
 
 const videoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/videos');
 
@@ -40,10 +40,50 @@ test('every tool video on the site has a recording script and its files', () => 
   assert.deepEqual(VIDEOS.map((video) => video.name).sort(), Object.keys(TOOL_VIDEOS).sort());
   for (const [name, video] of Object.entries(TOOL_VIDEOS)) {
     assert.equal(video.file, name);
-    for (const file of [`${name}.mp4`, `${name}-poster.jpg`, `${name}.vtt`]) {
+    for (const file of [`${name}.mp4`, `${name}-poster.jpg`, `${name}.vtt`, `${name}.txt`]) {
       assert.ok(existsSync(path.join(videoDir, file)), `${file} is missing from public/videos`);
     }
     assert.ok(video.seconds > 0 && video.seconds < 180, `${name} runs ${video.seconds} seconds`);
     assert.doesNotMatch(video.shows, /Maryland/u);
   }
+});
+
+/** An MP4's length in seconds, from the duration and time scale in its movie header box. */
+function mp4Seconds(file) {
+  const bytes = readFileSync(file);
+  const at = bytes.indexOf('mvhd');
+  assert.ok(at > 0, `${file} has no movie header`);
+  const version = bytes[at + 4];
+  const timescale = version === 1 ? bytes.readUInt32BE(at + 24) : bytes.readUInt32BE(at + 16);
+  const duration = version === 1 ? Number(bytes.readBigUInt64BE(at + 28)) : bytes.readUInt32BE(at + 20);
+  return duration / timescale;
+}
+
+test('every video on the site states its length to the nearest second', () => {
+  const videos = [
+    ...Object.values(TOOL_VIDEOS).map((video) => [video.file, video.seconds]),
+    ...[QC_OVERVIEW, ...QC_WALKTHROUGHS].map((video) => [`qc-platform/${video.id}`, video.seconds]),
+  ];
+  for (const [file, seconds] of videos) {
+    assert.equal(Math.round(mp4Seconds(path.join(videoDir, `${file}.mp4`))), seconds, `${file} length`);
+  }
+});
+
+test('every video has its poster, captions and the captions as text, and the text matches the captions', () => {
+  for (const video of Object.values(TOOL_VIDEOS)) {
+    const vtt = readFileSync(path.join(videoDir, `${video.file}.vtt`), 'utf8');
+    assert.equal(readFileSync(path.join(videoDir, `${video.file}.txt`), 'utf8'), captionText(video.title, vtt), `${video.file}.txt`);
+  }
+  for (const video of [QC_OVERVIEW, ...QC_WALKTHROUGHS]) {
+    for (const ext of ['mp4', 'jpg', 'vtt', 'txt']) {
+      assert.ok(existsSync(path.join(videoDir, 'qc-platform', `${video.id}.${ext}`)), `qc-platform/${video.id}.${ext} is missing`);
+    }
+    const firstLine = readFileSync(path.join(videoDir, 'qc-platform', `${video.id}.txt`), 'utf8').split('\n')[0];
+    assert.equal(video.title, firstLine, `${video.id}: the page names the video as its captions do`);
+  }
+});
+
+test('captionText keeps each caption, drops cue numbers and times, and puts the title first', () => {
+  const vtt = 'WEBVTT\n\n1\n00:00:00.000 --> 00:00:02.000\nFirst\n\n2\n00:00:02.000 --> 00:00:04.000\nSecond line\nand its detail\n';
+  assert.equal(captionText('Title', vtt), 'Title\n\nFirst\n\nSecond line\nand its detail\n');
 });

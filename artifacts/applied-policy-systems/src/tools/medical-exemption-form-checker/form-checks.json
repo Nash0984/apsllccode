@@ -17,13 +17,17 @@
       "label": "P.L. 119-21, sec. 71119",
       "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm"
     },
-    "frailRuling": {
-      "label": "Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026)",
-      "url": "https://www.courtlistener.com/docket/73546826/148/commonwealth-of-massachusetts-v-oz/"
-    },
     "medicaidVerify": {
       "label": "42 CFR 435.557(f)",
       "url": "https://www.ecfr.gov/current/title-42/section-435.557"
+    },
+    "frailRuling": {
+      "label": "Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026)",
+      "url": "https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962"
+    },
+    "goodFaith": {
+      "label": "42 CFR 435.560",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.560"
     },
     "excludedRule": {
       "label": "42 CFR 435.554",
@@ -328,11 +332,11 @@
         "medicaid"
       ],
       "rule": "A person is medically frail or has special medical needs if the person is blind or disabled, has a substance use disorder, has a disabling mental disorder, has a physical, intellectual, or developmental disability that significantly impairs one or more activities of daily living, or has a serious or complex medical condition.",
-      "plain": "A person with a serious health problem may not have to meet Medicaid's work rule. They must be in one of five groups, such as having a disabling mental disorder. A court struck the part of the rule that also asked whether the problem limits their work. A substance use disorder does not count after 5 years of recovery.",
+      "plain": "A person with a serious health problem may not have to meet Medicaid's work rule. They must be in one of five groups, such as having a disabling mental disorder. They do not have to show that the problem limits their work. A substance use disorder does not count after 5 years of recovery.",
       "ruling": {
         "text": "On October 29, 2026, a federal court vacated the rule's added test that the condition \"significantly impairs the individual's ability to comply with the community engagement requirement.\" Being in one of the five groups the law lists is enough. The court kept the rule's 12-month look-back for records and its limit on signed statements.",
         "source": "frailRuling",
-        "detail": "Order of Vacatur and Enjoinment, Doc. 148"
+        "detail": "Memorandum and Order on Cross-Motions for Summary Judgment, Doc. 147"
       },
       "ask": {
         "question": "How does the form ask about medical frailty?",
@@ -341,12 +345,12 @@
         "answers": [
           {
             "id": "groups",
-            "label": "It asks whether the person is in one of the five groups",
+            "label": "It asks only whether the person is in one of the five groups",
             "status": "follows",
-            "finding": "The form asks about the five groups, which is all the federal rule asks."
+            "finding": "The form asks whether the person is in one of the five groups. Being in one is enough."
           },
           {
-            "id": "groups-limit",
+            "id": "groups-and-limits",
             "label": "It asks about the five groups and also whether the condition limits meeting the work rule",
             "status": "asks-more",
             "finding": "The form also asks whether the condition limits meeting the work rule. A federal court set that test aside on October 29, 2026. Being in one of the five groups is enough."
@@ -361,7 +365,7 @@
             "id": "tasks",
             "label": "It asks about job tasks, such as how long the person can sit, stand or lift",
             "status": "asks-more",
-            "finding": "The form asks about job tasks. The federal rule asks only whether the person is in one of the five groups. A federal court set aside the test about meeting the work rule on October 29, 2026."
+            "finding": "The form asks about job tasks. The definition asks only whether the person is in one of the five groups, not what work they can do."
           },
           {
             "id": "unsure",
@@ -430,7 +434,7 @@
       "Not sure"
     ],
     "conditionHint": "You may describe the condition or limits. A diagnosis is not required.",
-    "frailQuestion": "Only if the person also needs a Medicaid answer for its work rule. Does the person have any of these?",
+    "frailQuestion": "Only if the person also needs a Medicaid answer. Does the person have any of these?",
     "frailCategories": [
       "Blind or disabled (as defined in section 1614 of the Social Security Act)",
       "A substance use disorder, unless the person has been in recovery for 5 or more years",
@@ -473,9 +477,8 @@
       },
       {
         "field": "Medicaid line, optional",
-        "reason": "One visit can answer both programs. The five categories come from the statute, which says \"including,\" so its list is not complete. The line asks only about the groups, because a federal court set aside the rule's added test about meeting the work rule on October 29, 2026.",
-        "source": "frailRule",
-        "detail": "(c)(5)"
+        "reason": "One visit can answer both programs. The five categories come from the statute, which says \"including,\" so its list is not complete. Being in one of them is enough. A federal court set aside the rule's added test of whether the condition limits meeting the work rule.",
+        "source": "frailRuling"
       },
       {
         "field": "Who is signing",
@@ -557,8 +560,13 @@
     },
     {
       "term": "Medicaid work rule",
-      "meaning": "Medicaid's rule that some adults show 80 hours a month of work, community service, a work program or school. It starts by January 1, 2027, or sooner if the State chooses. CMS can give a State more time, up to December 31, 2028, if the State shows a good faith effort to start.",
+      "meaning": "Medicaid's rule that some adults show 80 hours a month of work, community service, a work program or school. It starts by January 1, 2027, or sooner if the State chooses. CMS can give a State more time, up to December 31, 2028.",
       "source": "frailCategories"
+    },
+    {
+      "term": "Good faith effort exemption",
+      "meaning": "More time CMS can give a State to start the Medicaid work rule. The State must show it is working toward the rule. CMS gives up to 6 months at first and can add more, but not past December 31, 2028.",
+      "source": "goodFaith"
     },
     {
       "term": "Specified excluded individual",
