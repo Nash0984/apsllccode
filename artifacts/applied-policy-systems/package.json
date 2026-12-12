@@ -15,7 +15,8 @@
     "clean": "rm -rf dist",
     "claims:check": "node --experimental-strip-types scripts/check-website-claims.mjs",
     "videos:record": "node scripts/record-tool-videos/record-tool-videos.mjs",
-    "videos:check-fresh": "node scripts/check-video-freshness.mjs"
+    "videos:check-fresh": "node scripts/check-video-freshness.mjs",
+    "videos:check-fresh:strict": "node scripts/check-video-freshness.mjs --strict"
   },
   "devDependencies": {
     "@aps/shared": "workspace:*",

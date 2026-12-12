@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { GridContainer } from "@trussworks/react-uswds";
 import { claimText } from "@workspace/website-claims";
+import { BackToTop } from "../components/back-to-top";
 
 /** The firm's public work, in the order a visitor would use it. */
 const WORK = [
@@ -73,6 +74,9 @@ export default function About() {
             Talk about your project
           </Link>
         </p>
+      </GridContainer>
+      <GridContainer>
+        <BackToTop />
       </GridContainer>
     </>
   );

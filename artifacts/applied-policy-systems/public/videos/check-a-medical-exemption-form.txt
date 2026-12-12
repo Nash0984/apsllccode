@@ -1,14 +1,16 @@
 Check a medical exemption form
 
-The Tools page on appliedpolicysystems.com
+A clinic gets a medical exemption form for SNAP and Medicaid. Does the patient need it, and does it ask too much?
 
-Check a medical exemption form against the federal rules for SNAP and Medicaid
+The clinic starts on the Tools page
 
-Some people need no medical form at all
+The checker holds the federal rules for SNAP and Medicaid
 
-Each way to skip a form links to the rule behind it
+First: does this patient need a form at all?
 
-Pick the SNAP rule, the Medicaid rule or both
+Each way to skip the form links to the rule behind it
+
+Next, the clinic checks the form itself against both rules
 
 Who the form says can sign it
 
@@ -28,12 +30,18 @@ Whether it says how to ask when a condition is not on the list
 
 4 of 8 parts of this form don't fully match the federal rule
 
-One line for each program, with the federal minimum for every part
+One line for each program, with the federal minimum for every part of the form
 
 What the rule says about a diagnosis, with its source
 
-A model form that follows the rules
+The clinic can offer a model form that follows the rules
 
-Or a short letter a provider can sign
+Or a short letter its provider can sign
+
+The provider adds the patient's name
+
+Then the program, the condition and how long it will last
 
 The letter gives the statement each rule asks for, and prints on one page
+
+4 of 8 parts of this form don't fully match the federal rule. The clinic has a model form and a one-page letter that ask for no more

@@ -21,7 +21,7 @@ export default function GuardrailsThatProtectAccess() {
         rules behind each one.
       </p>
 
-      <h2>When AI is the right tool</h2>
+      <h2 id="when-ai-is-the-right-tool">When AI is the right tool</h2>
       <p>
         AI fits work where a person checks the output and a wrong answer costs time, not benefits. If a rule is written
         down, code the rule and skip the prediction.
@@ -38,7 +38,7 @@ export default function GuardrailsThatProtectAccess() {
         ]}
       />
 
-      <h2>Before you start</h2>
+      <h2 id="before-you-start">Before you start</h2>
       <p>
         SNAP agencies need FNS approval before using AI or other advanced automation that the major change rules do
         not already cover. The request must explain the effects on program access and on the duties of merit system
@@ -56,7 +56,7 @@ export default function GuardrailsThatProtectAccess() {
         jurisdiction's AI and procurement laws as well.
       </p>
 
-      <h2>Seven guardrails</h2>
+      <h2 id="seven-guardrails">Seven guardrails</h2>
       <ol className="guide-steps">
         <li>
           <p><strong>A person decides.</strong> AI can prepare the work. A merit system agency employee makes the eligibility decision.</p>
@@ -118,7 +118,7 @@ export default function GuardrailsThatProtectAccess() {
         </li>
       </ol>
 
-      <h2>Treat it as high impact</h2>
+      <h2 id="treat-it-as-high-impact">Treat it as high impact</h2>
       <p>
         A tool that shapes who gets help deserves the strongest controls, even with a person reviewing its output. The
         federal standard for its own agencies says a high-impact determination "is possible whether there is or is not

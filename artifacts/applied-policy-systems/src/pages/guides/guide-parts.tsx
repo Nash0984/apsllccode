@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { PageWithIndex, type PageIndexItem } from '../../components/on-this-page';
+import { BackToTop } from '../../components/back-to-top';
 import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
 import { GUIDES, GUIDES_CHECKED_ON, guide, guidePath, type GuideSlug } from '../../content/guides';
@@ -50,29 +52,33 @@ export function Rule({ children }: { children: ReactNode }) {
 
 /**
  * A table that stacks into labeled rows on a phone (USWDS stacked table), so no column scrolls off screen.
- * The first column is each row's header.
+ * The first column is each row's header. On a wide screen the On this page list takes a column beside the
+ * guide, so a table wider than what is left scrolls sideways inside its own box instead of running under
+ * the list. The box takes keyboard focus so it can be scrolled without a mouse (WCAG 2.1.1).
  */
 export function GuideTable({ caption, headers, rows }: { caption: string; headers: string[]; rows: ReactNode[][] }) {
   return (
-    <table className="usa-table usa-table--stacked usa-table--borderless guide-table">
-      <caption>{caption}</caption>
-      <thead>
-        <tr>
-          {headers.map((header) => <th key={header} scope="col">{header}</th>)}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row, rowIndex) => (
-          <tr key={rowIndex}>
-            {row.map((cell, cellIndex) => (
-              cellIndex === 0
-                ? <th key={cellIndex} scope="row" data-label={headers[0]}>{cell}</th>
-                : <td key={cellIndex} data-label={headers[cellIndex]}>{cell}</td>
-            ))}
+    <div className="guide-table-scroll" role="region" aria-label={caption} tabIndex={0}>
+      <table className="usa-table usa-table--stacked usa-table--borderless guide-table">
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            {headers.map((header) => <th key={header} scope="col">{header}</th>)}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              {row.map((cell, cellIndex) => (
+                cellIndex === 0
+                  ? <th key={cellIndex} scope="row" data-label={headers[0]}>{cell}</th>
+                  : <td key={cellIndex} data-label={headers[cellIndex]}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -94,6 +100,33 @@ export function CheckList({ items }: { items: ReactNode[] }) {
   );
 }
 
+/**
+ * The guide's own section headings, read from the page as the USWDS in-page navigation reads them. Each heading
+ * carries its own id in the guide's source. A guide that switches what it shows, such as the jurisdiction tables,
+ * is read again when its headings change.
+ */
+function useGuideContents() {
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const [items, setItems] = useState<PageIndexItem[]>([]);
+  useLayoutEffect(() => {
+    const body = bodyRef.current;
+    if (!body) return undefined;
+    let last = '';
+    const read = () => {
+      const headings = Array.from(body.querySelectorAll<HTMLHeadingElement>('h2[id]'));
+      const next = JSON.stringify(headings.map((heading) => [heading.id, heading.textContent]));
+      if (next === last) return;
+      last = next;
+      setItems(headings.map((heading) => ({ id: heading.id, label: heading.textContent ?? '' })));
+    };
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, []);
+  return { bodyRef, items };
+}
+
 /** Every guide page: its head, its body, the full list of sources, and the other guides. */
 export function GuidePage({ slug, lede, sources, checked, children }: {
   slug: GuideSlug;
@@ -106,6 +139,7 @@ export function GuidePage({ slug, lede, sources, checked, children }: {
 }) {
   const current = guide(slug);
   const titleId = `${slug}-title`;
+  const contents = useGuideContents();
   return (
     <>
       <section className="site-page-head" aria-labelledby={titleId}>
@@ -121,13 +155,15 @@ export function GuidePage({ slug, lede, sources, checked, children }: {
         </GridContainer>
       </section>
       <GridContainer className="padding-y-6">
-        <div className="usa-prose guide-body">
-          {children}
-          <h2>Sources</h2>
-          <ul>
-            {sources.map((source, index) => <li key={index}>{source}</li>)}
-          </ul>
-        </div>
+        <PageWithIndex items={contents.items} testId="nav-guide-index">
+          <div className="usa-prose guide-body" ref={contents.bodyRef}>
+            {children}
+            <h2 id="sources">Sources</h2>
+            <ul>
+              {sources.map((source, index) => <li key={index}>{source}</li>)}
+            </ul>
+          </div>
+        </PageWithIndex>
         <nav className="margin-top-6 border-top-1px border-base-lighter padding-top-3" aria-label="Other guides">
           <h2 className="font-heading-md margin-top-0">Other guides</h2>
           <ul className="usa-list usa-list--unstyled">
@@ -138,6 +174,7 @@ export function GuidePage({ slug, lede, sources, checked, children }: {
             ))}
           </ul>
         </nav>
+        <BackToTop />
       </GridContainer>
     </>
   );
