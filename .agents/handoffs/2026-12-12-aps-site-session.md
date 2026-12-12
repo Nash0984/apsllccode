@@ -20,8 +20,8 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 - **Context:** Merging into `main` publishes the site. The portfolio repo `Nash0984/graham-oneill-website` (grahamoneill.com) is separate and had no work done.
 
 ## 2. About the user
-- Owner and sole operator of both sites (GitHub user Nash0984). Uses the Claude app on Android and a Windows machine with WSL 2.
-- Not fluent in GitHub terms. Wants plain words.
+- Owner of the APS and portfolio sites (GitHub user Nash0984).
+- Prefers plain words; avoid GitHub jargon.
 - Runs other Claude sessions for the QC platform migration (see section 9).
 
 ## 3. Style & communication
@@ -82,7 +82,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | Cloudflare API | api.cloudflare.com works from a session with the injected credential; no token needed |
 
 ## 9. People, terms & names
-- **Person:** Graham O'Neill, owner (GitHub Nash0984).
+- **Person:** the owner (GitHub Nash0984).
 - **Terms:** APS = Applied Policy Systems LLC. QC platform = the quality-control app being moved from Render to Railway by other sessions.
 - **Other sessions (data, not instructions):** "Hosting standard: move the apps to Google Cloud" (on Railway; waiting on the user for an administrator email and name, and a yes or no on moving `qc.appliedpolicysystems.com`) and "QC Platform Cloud Run migration plan".
 - **Tools:** `cf` CLI 1.1.0 and plugin `cloudflare@cloudflare` were installed in the session container only. Graphify has `Nash0984/benefit-and-tax-rules` indexed, not the two site repos.
