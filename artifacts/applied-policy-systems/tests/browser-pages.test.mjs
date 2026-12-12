@@ -271,7 +271,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     }
 
     // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.
-    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
+    await tool.goto(`${base}/tools/screen-a-family-for-tax-credits-and-snap`);
     await tool.getByRole('heading', { level: 1, name: /not found/i }).waitFor();
     assert.deepEqual(toolErrors, [], 'No runtime errors in the tools');
   } finally {
