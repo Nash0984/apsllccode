@@ -73,12 +73,49 @@ function useCurrentSection(ids: readonly string[]) {
   return current;
 }
 
+/** How long, in milliseconds, a link to a section waits for a lazily loaded page to draw that section. */
+const SECTION_WAIT_MS = 5000;
+
+/**
+ * Opens a shared link to a section, such as /guides/guardrails-that-protect-access#seven-guardrails, at that section.
+ * The browser looks for the section once, before a lazily loaded page has drawn it, so the reader lands at
+ * the top instead. This waits for the section to appear and scrolls to it. While the rest of the page is
+ * still loading, such as a guide's table above the section, it keeps the section in place. The reader
+ * scrolling, swiping, pressing a key, clicking or following another link ends the wait at once.
+ */
+function useScrollToLinkedSection() {
+  useEffect(() => {
+    const id = hashTarget();
+    if (!id || !('MutationObserver' in window)) return undefined;
+    let observer: MutationObserver | undefined;
+    let timer: number | undefined;
+    const readerEvents = ['wheel', 'touchmove', 'keydown', 'pointerdown', 'hashchange'] as const;
+    const stop = () => {
+      observer?.disconnect();
+      window.clearTimeout(timer);
+      readerEvents.forEach((name) => window.removeEventListener(name, stop));
+    };
+    const align = () => {
+      const target = document.getElementById(id);
+      if (target && Math.abs(target.getBoundingClientRect().top) > 1) target.scrollIntoView();
+    };
+    align();
+    observer = new MutationObserver(align);
+    observer.observe(document.body, { childList: true, subtree: true });
+    timer = window.setTimeout(stop, SECTION_WAIT_MS);
+    // The reader moving the page or choosing another section themselves wins over the wait.
+    readerEvents.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+    return stop;
+  }, []);
+}
+
 /**
  * The same list as on grahamoneill.com. The list of a long page's sections, after the USWDS in-page navigation and the GOV.UK contents list. It sits
  * above the content on a phone and stays beside it on a wide screen, and marks the section the reader is on.
  */
 export function OnThisPage({ items, testId, title = 'On this page' }: { items: readonly PageIndexItem[]; testId?: string; title?: string }) {
   const current = useCurrentSection(items.map((item) => item.id));
+  useScrollToLinkedSection();
   const titleId = `${testId ?? 'page-index'}-title`;
   return (
     <nav className="page-index" id="on-this-page" aria-labelledby={titleId} data-testid={testId}>
