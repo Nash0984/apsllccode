@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-# Cloudflare Pages sets CF_PAGES=1 in its build environment.
-if [[ "${CF_PAGES:-}" != "1" ]]; then
-  echo "This scanner bootstrap is for the Cloudflare Pages build only." >&2
+# The bootstrap downloads the Linux x86-64 Trivy release, so it runs on Cloudflare
+# Pages, in WSL 2 and in a Claude Code cloud session, and stops elsewhere.
+if [[ "$(uname -s)" != "Linux" || "$(uname -m)" != "x86_64" ]]; then
+  echo "This scanner bootstrap needs Linux x86-64 (WSL 2 on Windows)." >&2
   exit 1
 fi
 
