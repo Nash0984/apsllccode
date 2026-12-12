@@ -232,6 +232,11 @@ test("Tools lists partner change reporting at its live address, with its sample 
   // Privacy page names Railway as its host and Neon as the home of its data.
   assert.match(privacy, /Partner change reporting runs on its own site, hosted by Railway, with its data in a database hosted by\s+Neon\./);
   assert.match(privacy, /and Railway receives the same\s+standard request details/);
+  // Dec 12, 2026: the Policy Navigator moved from Render to Vercel and Render is suspended, so the Privacy page
+  // names Vercel and no longer describes a Render host.
+  assert.ok(privacy.includes("The Tax and Benefits Policy Navigator runs on its own site, hosted by Vercel."));
+  assert.ok(!privacy.includes("Render"));
+  assert.ok(!tools.includes("The public copy runs on a"));
 });
 
 test("Tools rows state only what the tools do: program scope, SNAP limits, policy navigator note and VITA previews", () => {

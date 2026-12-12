@@ -38,11 +38,10 @@ export default function Privacy() {
           the form checker and the glossary, and anything you print, stay on your device.
         </p>
         <p>
-          The Tax and Benefits Policy Navigator runs on its own site, hosted by Render, and is read-only. The Benefits
-          quality control system runs on a server hosted by Render, with its data in a database hosted by Neon. It
-          holds only fictional cases and sample sign-ins, so do not enter personal information. Other visitors can
-          see what you enter, and the sample data is reset regularly. As the host, Render receives standard request
-          details such as your IP address and browser type.
+          The Tax and Benefits Policy Navigator runs on its own site, hosted by Vercel. Its public pages need no
+          sign-in, so do not enter names, Social Security numbers or other personal details there. As the host,
+          Vercel receives standard request details such as your IP address and browser type. The Benefits quality
+          control system is offline, so this site does not link to it.
         </p>
         <p>
           Partner change reporting runs on its own site, hosted by Railway, with its data in a database hosted by

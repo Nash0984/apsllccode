@@ -113,8 +113,8 @@ const TOOLS: Tool[] = [
         <summary>Before you open it</summary>
         <p id="tool-policy-navigator-note">
           It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
-          rule, or compares two years, for federal rules and the jurisdictions it covers. The public copy runs on a
-          free host, so the first visit after a quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
+          rule, or compares two years, for federal rules and the jurisdictions it covers. Results are estimates; the
+          agency that runs each program decides.
         </p>
       </details>
     ),
