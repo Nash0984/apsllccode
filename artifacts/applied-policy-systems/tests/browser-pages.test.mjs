@@ -126,9 +126,6 @@ test('APS public pages render with unique page metadata on phone and desktop', {
           tableBoxes.forEach((right) => assert.ok(right <= indexBox.x, `${slug}: a table runs under the list at ${width}px`));
         }
       }
-      // A shared link to a section opens at that section, though the guide draws it after the page loads.
-      await tool.goto(`${base}/guides/guardrails-that-protect-access#seven-guardrails`);
-      await tool.waitForFunction(() => Math.abs(document.getElementById('seven-guardrails')?.getBoundingClientRect().top ?? 999) <= 2);
       // A section link keeps the jurisdiction table the reader chose; only a program's own fragment changes it.
       await tool.getByRole('button', { name: 'TANF' }).click();
       await tool.locator('#tanf-heading').waitFor();
@@ -139,6 +136,9 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       // The tables load after the page, and only a loaded table makes the page long enough to scroll past a screen.
       await tool.locator('#snap-heading').waitFor();
       await tool.locator('.guide-table').first().waitFor();
+      // The guide loads after the first paint. Scrolling before its text is in the page clamps to the short page, so the
+      // scroll never passes one screen and the link never shows.
+      await tool.locator('.guide-body h2[id]').last().waitFor();
       const back = tool.getByTestId('link-back-to-top');
       assert.equal(await back.isVisible(), false, 'Back to top is hidden at the top');
       await tool.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight }));
@@ -147,6 +147,9 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await back.click();
       await tool.waitForFunction(() => window.scrollY === 0);
       assert.equal(await tool.locator('main').evaluate((element) => element === document.activeElement), true);
+      // A shared link to a section opens at that section, though the guide draws it after the page loads.
+      await tool.goto(`${base}/guides/guardrails-that-protect-access#seven-guardrails`);
+      await tool.waitForFunction(() => Math.abs(document.getElementById('seven-guardrails')?.getBoundingClientRect().top ?? 999) <= 2);
     }
     await tool.setViewportSize({ width: 390, height: 900 });
 
