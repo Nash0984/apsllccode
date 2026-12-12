@@ -127,6 +127,9 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await tool.waitForURL(/#sources$/u);
       assert.equal(await tool.getByRole('button', { name: 'TANF' }).getAttribute('aria-pressed'), 'true', 'the TANF table stays');
       await tool.goto(`${base}/guides/state-access-options`);
+      // The guide loads after the first paint. Scrolling before its text is in the page clamps to the short page, so the
+      // scroll never passes one screen and the link never shows.
+      await tool.locator('.guide-body h2[id]').last().waitFor();
       const back = tool.getByTestId('link-back-to-top');
       assert.equal(await back.isVisible(), false, 'Back to top is hidden at the top');
       await tool.evaluate(() => window.scrollTo({ top: innerHeight * 2 }));
