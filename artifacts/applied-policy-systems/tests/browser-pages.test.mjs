@@ -120,6 +120,13 @@ test('APS public pages render with unique page metadata on phone and desktop', {
         else assert.ok(indexBox.x > firstSection.x + firstSection.width, `${slug}: on desktop the list sits beside the text`);
         assert.ok(await fits(), `${slug} overflows at ${width}px`);
       }
+      // A section link keeps the jurisdiction table the reader chose; only a program's own fragment changes it.
+      await tool.getByRole('button', { name: 'TANF' }).click();
+      await tool.locator('#tanf-heading').waitFor();
+      await tool.getByTestId('nav-guide-index').getByRole('link', { name: 'Sources' }).click();
+      await tool.waitForURL(/#sources$/u);
+      assert.equal(await tool.getByRole('button', { name: 'TANF' }).getAttribute('aria-pressed'), 'true', 'the TANF table stays');
+      await tool.goto(`${base}/guides/state-access-options`);
       const back = tool.getByTestId('link-back-to-top');
       assert.equal(await back.isVisible(), false, 'Back to top is hidden at the top');
       await tool.evaluate(() => window.scrollTo({ top: innerHeight * 2 }));

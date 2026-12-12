@@ -135,7 +135,12 @@ export default function StateAccessOptions() {
   }, [selected]);
 
   useEffect(() => {
-    const follow = () => setSelected(programFromAddress());
+    // A fragment that names a section of this page, such as #sources from its list of sections, keeps the
+    // program on screen; only a program's own fragment, or none, changes it.
+    const follow = () => {
+      const named = PROGRAMS.some(({ id }) => `#${id}` === window.location.hash);
+      if (named || !window.location.hash) setSelected(programFromAddress());
+    };
     window.addEventListener('hashchange', follow);
     return () => window.removeEventListener('hashchange', follow);
   }, []);
