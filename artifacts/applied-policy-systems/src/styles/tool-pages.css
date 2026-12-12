@@ -72,6 +72,7 @@ html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
 .walkthrough { max-width: 48rem; margin: 1rem 0 0; }
 .walkthrough > figure { margin: 0; }
 .walkthrough-text { margin: .25rem 0 0; }
+.walkthrough-text a { display: inline-block; min-height: 2.75rem; padding: .6rem 0; box-sizing: border-box; }
 .tool-video { display: block; width: 100%; height: auto; margin: 0 0 .5rem; background: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); }
 .tool-video-note { margin: 0; color: var(--muted); font-size: var(--text-sm); }
 .tool-table { width: 100%; margin: 1rem 0; border-collapse: collapse; }

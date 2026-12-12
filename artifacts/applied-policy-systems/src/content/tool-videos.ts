@@ -11,7 +11,7 @@ export const TOOL_VIDEOS = {
   'screen-a-family-for-tax-credits-and-snap': {
     file: 'screen-a-family-for-tax-credits-and-snap',
     title: 'Screen a family for tax credits and SNAP',
-    seconds: 149,
+    seconds: 150,
     shows:
       'A tax site volunteer helps a single parent of two, starting from the Tools page. The parent is 34 and pays more than half the cost of the home. A baby born this year counts because the home was theirs for all 3 months the baby was alive, and a 7-year-old counts too. Head of household opens up, then wages, tax taken out, rent and child care are entered and checked with the parent. The results show about $10,445 back, who counts for each credit with the law behind each test, how each line is worked out, and a SNAP check of about $530 a month from the same answers.',
   },
@@ -25,7 +25,7 @@ export const TOOL_VIDEOS = {
   'check-a-medical-exemption-form': {
     file: 'check-a-medical-exemption-form',
     title: 'Check a medical exemption form',
-    seconds: 138,
+    seconds: 142,
     shows:
       'A clinic gets a medical exemption form for SNAP and Medicaid, starting from the Tools page. "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then the form is checked against both rules, 8 questions in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review finds 4 of 8 parts don\'t fully match, gives one line for each program, opens what the rule says about a diagnosis with its source, and ends on the model form and a one-page letter a provider can sign.',
   },
