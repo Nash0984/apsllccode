@@ -18,7 +18,7 @@ export default function AccessMetricsForAiTools() {
         launch, then monthly after, and split every measure by language, age, disability, household type and county.
       </p>
 
-      <h2>Seven measures</h2>
+      <h2 id="seven-measures">Seven measures</h2>
       <GuideTable
         caption="Seven access measures for an AI tool"
         headers={['Measure', 'What it shows', 'How to count', 'Warning sign']}
@@ -40,7 +40,7 @@ export default function AccessMetricsForAiTools() {
         <Cite href={cfr7('273.2', '(i)(3)')}>273.2(i)</Cite> for expedited service.
       </p>
 
-      <h2>Use the federal measure as an outside check</h2>
+      <h2 id="use-the-federal-measure-as-an-outside-check">Use the federal measure as an outside check</h2>
       <p>
         FNS already measures procedural errors in SNAP. The case and procedural error rate (CAPER) "measures a state's
         compliance with federal procedural requirements, including the timeliness and accuracy of notifications" (
@@ -55,7 +55,7 @@ export default function AccessMetricsForAiTools() {
         both.
       </p>
 
-      <h2>How to report</h2>
+      <h2 id="how-to-report">How to report</h2>
       <CheckList
         items={[
           'Set a baseline for every measure before launch',

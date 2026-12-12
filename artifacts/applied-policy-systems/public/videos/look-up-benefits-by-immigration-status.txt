@@ -1,19 +1,23 @@
 Look up benefits by immigration status
 
-The Tools page on appliedpolicysystems.com
+A benefits navigator helps a green card holder in Pennsylvania. Which federal programs can the person get now?
 
-The tool starts from the card the person holds
+The navigator starts on the Tools page
 
-Start with the papers the person has
+The answer starts from the card the person holds
 
-The sample card shows where the category code is
+The person has a green card
+
+The category code is printed on the card: IR1
 
 13 of 18 federal programs they can get now
 
-Pick where they live to add that jurisdiction's rules
+The person lives in Pennsylvania, so its own rules are added
 
 14 of 18 programs they can get now in Pennsylvania
 
-Each program shows the answer and why
+Each program gives a plain answer and the reason
 
-The rule and its primary sources, for SNAP
+For SNAP, the rule and its primary sources
+
+14 of 18 programs the person can get now in Pennsylvania. Each answer shows its rule and primary source

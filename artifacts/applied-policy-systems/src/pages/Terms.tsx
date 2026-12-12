@@ -1,6 +1,7 @@
 import { GridContainer } from '@trussworks/react-uswds';
 import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL } from '../components/Layout';
+import { BackToTop } from '../components/back-to-top';
 
 export default function Terms() {
   return (
@@ -65,6 +66,7 @@ export default function Terms() {
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </div>
+      <BackToTop />
     </GridContainer>
   );
 }

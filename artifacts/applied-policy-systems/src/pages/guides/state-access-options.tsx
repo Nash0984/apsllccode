@@ -135,7 +135,12 @@ export default function StateAccessOptions() {
   }, [selected]);
 
   useEffect(() => {
-    const follow = () => setSelected(programFromAddress());
+    // A fragment that names a section of this page, such as #sources from its list of sections, keeps the
+    // program on screen; only a program's own fragment, or none, changes it.
+    const follow = () => {
+      const named = PROGRAMS.some(({ id }) => `#${id}` === window.location.hash);
+      if (named || !window.location.hash) setSelected(programFromAddress());
+    };
     window.addEventListener('hashchange', follow);
     return () => window.removeEventListener('hashchange', follow);
   }, []);
@@ -159,7 +164,7 @@ export default function StateAccessOptions() {
         rules allow, so two neighbors can treat the same household differently. The programs do not cover the same
         jurisdictions, so each table has its own list.
       </p>
-      <h2>How to read the tables</h2>
+      <h2 id="how-to-read-the-tables">How to read the tables</h2>
       <ul>
         <li>Every value sits next to the exact words of its source. Open the passages in the last column to read them.</li>
         <li><strong>Not verified</strong> means the official page did not confirm the value on {GUIDES_CHECKED_ON}. We show no number.</li>

@@ -21,7 +21,7 @@ export default function QuestionsToAskAnAiVendor() {
         jurisdiction.
       </p>
 
-      <h2>The questions</h2>
+      <h2 id="the-questions">The questions</h2>
       <GuideTable
         caption="14 questions for an AI vendor, by topic"
         headers={['Question', 'Topic', 'A good answer']}
@@ -43,7 +43,7 @@ export default function QuestionsToAskAnAiVendor() {
         ]}
       />
 
-      <h2>Contract terms to require</h2>
+      <h2 id="contract-terms-to-require">Contract terms to require</h2>
       <CheckList
         items={[
           'A permanent ban on using non-public agency inputs and outputs to train publicly or commercially available models',

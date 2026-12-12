@@ -102,6 +102,41 @@ test('APS public pages render with unique page metadata on phone and desktop', {
   tool.on('pageerror', (error) => toolErrors.push(error.message));
   const fits = () => tool.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   try {
+    // Dec 11, 2026: Graham asked for navigation on long pages. Each guide lists its sections above the text on a
+    // phone and beside it, in view, on a wide screen; Back to top returns to the heading from the guides and pages.
+    for (const [width, height] of [[390, 844], [1280, 900]]) {
+      await tool.setViewportSize({ width, height });
+      for (const slug of ['guardrails-that-protect-access', 'verify-what-the-rules-require', 'state-access-options']) {
+        await tool.goto(`${base}/guides/${slug}`);
+        const index = tool.getByTestId('nav-guide-index');
+        await index.getByRole('link').first().waitFor();
+        const hrefs = await index.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+        const ids = await tool.locator('.guide-body h2[id]').evaluateAll((headings) => headings.map((heading) => `#${heading.id}`));
+        assert.deepEqual(hrefs, ids, `${slug} lists every section heading, in page order`);
+        assert.ok(hrefs.includes('#sources'), `${slug} lists its sources`);
+        const indexBox = await index.boundingBox();
+        const firstSection = await tool.locator('.guide-body h2[id]').first().boundingBox();
+        if (width < 1024) assert.ok(indexBox.y + indexBox.height <= firstSection.y, `${slug}: on a phone the list sits above the text`);
+        else assert.ok(indexBox.x > firstSection.x + firstSection.width, `${slug}: on desktop the list sits beside the text`);
+        assert.ok(await fits(), `${slug} overflows at ${width}px`);
+      }
+      // A section link keeps the jurisdiction table the reader chose; only a program's own fragment changes it.
+      await tool.getByRole('button', { name: 'TANF' }).click();
+      await tool.locator('#tanf-heading').waitFor();
+      await tool.getByTestId('nav-guide-index').getByRole('link', { name: 'Sources' }).click();
+      await tool.waitForURL(/#sources$/u);
+      assert.equal(await tool.getByRole('button', { name: 'TANF' }).getAttribute('aria-pressed'), 'true', 'the TANF table stays');
+      await tool.goto(`${base}/guides/state-access-options`);
+      const back = tool.getByTestId('link-back-to-top');
+      assert.equal(await back.isVisible(), false, 'Back to top is hidden at the top');
+      await tool.evaluate(() => window.scrollTo({ top: innerHeight * 2 }));
+      await back.waitFor({ state: 'visible' });
+      await back.click();
+      await tool.waitForFunction(() => window.scrollY === 0);
+      assert.equal(await tool.locator('main').evaluate((element) => element === document.activeElement), true);
+    }
+    await tool.setViewportSize({ width: 390, height: 900 });
+
     await tool.goto(`${base}/tools/screen-a-family-for-tax-credits-and-snap`);
     await tool.getByTestId('button-wages-2220000').click();
     await tool.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
@@ -189,6 +224,34 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await tool.goto(`${base}${route}`);
       await tool.getByRole('heading', { level: 1 }).waitFor();
       assert.ok(await fits(), `${route} overflows at 320px`);
+    }
+
+    // Dec 11, 2026: Graham asked for navigation on long pages, Tools here included. The list of tools sits above
+    // the rows on a phone and beside them, in view, on a wide screen, and Back to top returns to the heading.
+    for (const [width, height] of [[390, 844], [1280, 900]]) {
+      await tool.setViewportSize({ width, height });
+      await tool.goto(`${base}/tools`);
+      const index = tool.getByTestId('nav-tools-index');
+      await index.getByRole('link').first().waitFor();
+      const hrefs = await index.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      const ids = await tool.locator('.tools-list > li > h2').evaluateAll((headings) => headings.map((heading) => `#${heading.id}`));
+      assert.deepEqual(hrefs, ids, 'the list names every tool, in page order');
+      const indexBox = await index.boundingBox();
+      const firstRow = await tool.locator('.tools-list > li > h2').first().boundingBox();
+      if (width < 1024) assert.ok(indexBox.y + indexBox.height <= firstRow.y, 'on a phone the list sits above the rows');
+      else assert.ok(indexBox.x > firstRow.x + firstRow.width, 'on desktop the list sits beside the rows');
+      const back = tool.getByTestId('link-back-to-top');
+      assert.equal(await back.isVisible(), false, 'Back to top is hidden at the top');
+      await tool.getByTestId('link-index-tool-plain-language').click();
+      await back.waitFor({ state: 'visible' });
+      if (width >= 1024) {
+        const stuck = await index.boundingBox();
+        assert.ok(stuck.y >= 0 && stuck.y < 200, 'on desktop the list stays in view');
+      }
+      await back.click();
+      await tool.waitForFunction(() => window.scrollY === 0);
+      assert.equal(await tool.locator('main').evaluate((element) => element === document.activeElement), true);
+      assert.ok(await fits(), `Tools overflows at ${width}px`);
     }
 
     // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.
