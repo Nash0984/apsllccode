@@ -8,13 +8,13 @@ import { TOOL_VIDEOS, type ToolVideo } from '../content/tool-videos';
 import { guide, guidePath, type GuideSlug } from '../content/guides';
 import { PageWithIndex } from '../components/on-this-page';
 import { BackToTop } from '../components/back-to-top';
+import { useToolLinks } from '../content/useToolLinks.ts';
+import type { ToolLinkId, ToolLinks } from '../../server/toolLinks.ts';
 import './tools/tools.css';
 
 // The same tools, in the same rows, as the Tools page on grahamoneill.com. Only the voice differs.
 
-const POLICY_NAVIGATOR = 'https://tax-benefits-policy-system.onrender.com';
-const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
-const PARTNER_REPORTING = 'https://cpvp.appliedpolicysystems.com';
+// The addresses of tools on their own sites are backend settings (server/toolLinks.ts), not code.
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site, on a free host.';
@@ -23,7 +23,10 @@ const PARTNER_OWN_SITE = 'Opens on its own site.';
 type Tool = {
   id: string;
   name: string;
-  href: string;
+  /** A page on this site. A tool on its own address has a `linkId` and no `href`. */
+  href?: string;
+  /** The setting that holds the address of a tool that opens on its own site. */
+  linkId?: ToolLinkId;
   /** True when the tool opens on its own address instead of a page on this site. */
   external?: boolean;
   action: string;
@@ -96,7 +99,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-policy-navigator',
     name: 'Tax and Benefits Policy Navigator',
-    href: POLICY_NAVIGATOR,
+    linkId: 'policyNavigator',
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
@@ -119,7 +122,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-quality-control',
     name: 'Benefits quality control system',
-    href: QC_PLATFORM,
+    linkId: 'qcPlatform',
     external: true,
     action: 'Open the quality control system',
     testId: 'link-tool-quality-control-run',
@@ -144,7 +147,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-partner-change-reporting',
     name: 'Partner change reporting',
-    href: PARTNER_REPORTING,
+    linkId: 'partnerReporting',
     external: true,
     action: 'Open partner change reporting',
     testId: 'link-tool-partner-change-reporting-run',
@@ -169,12 +172,18 @@ const TOOLS: Tool[] = [
 /** The tools by name, in page order, for the list of sections beside the rows. */
 const INDEX = TOOLS.map((tool) => ({ id: tool.id, label: tool.name, testId: `link-index-${tool.id}` }));
 
-function ToolLink({ tool, className, testId, children }: { tool: Tool; className?: string; testId?: string; children: ReactNode }) {
-  if (tool.external) return <a className={className} href={tool.href} data-testid={testId}>{children}</a>;
-  return <Link className={className} to={tool.href} data-testid={testId}>{children}</Link>;
+function ToolLink({ tool, links, className, testId, children }: { tool: Tool; links: ToolLinks; className?: string; testId?: string; children: ReactNode }) {
+  if (tool.linkId) {
+    const address = links[tool.linkId];
+    // No address in the settings: say so in plain words instead of linking to a page that does not load.
+    if (address === '') return className ? <span className="tools-unavailable" data-testid={testId}>Not available right now</span> : <>{children}</>;
+    return <a className={className} href={address} data-testid={testId}>{children}</a>;
+  }
+  return <Link className={className} to={tool.href ?? '/tools'} data-testid={testId}>{children}</Link>;
 }
 
 export default function Tools() {
+  const links = useToolLinks();
   return (
     <GridContainer>
       <div className="tool-page">
@@ -190,7 +199,7 @@ export default function Tools() {
       <ul className="tools-list" aria-label="Tools">
         {TOOLS.map((tool) => (
           <li key={tool.id} className="tools-item" data-page-section>
-            <h2 id={tool.id}><ToolLink tool={tool}>{tool.name}</ToolLink></h2>
+            <h2 id={tool.id}><ToolLink tool={tool} links={links}>{tool.name}</ToolLink></h2>
             <p>{tool.answers}</p>
             <p className="tools-purpose">{tool.purpose}</p>
             <p className="tools-for"><span>For</span> {tool.forWhom}</p>
@@ -207,7 +216,7 @@ export default function Tools() {
               </p>
             )}
             <p className="tools-action">
-              <ToolLink tool={tool} className="button" testId={tool.testId}>
+              <ToolLink tool={tool} links={links} className="button" testId={tool.testId}>
                 {tool.action}
                 {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
               </ToolLink>
