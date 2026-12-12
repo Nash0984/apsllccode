@@ -232,6 +232,11 @@ test("Tools lists partner change reporting at its live address, with its sample 
   // Privacy page names Railway as its host and Neon as the home of its data.
   assert.match(privacy, /Partner change reporting runs on its own site, hosted by Railway, with its data in a database hosted by\s+Neon\./);
   assert.match(privacy, /and Railway receives the same\s+standard request details/);
+  // Dec 12, 2026: the Policy Navigator moved from Render to Vercel and Render is suspended, so the Privacy page
+  // names Vercel and no longer describes a Render host.
+  assert.ok(privacy.includes("The Tax and Benefits Policy Navigator runs on its own site, hosted by Vercel."));
+  assert.ok(!privacy.includes("Render"));
+  assert.ok(!tools.includes("The public copy runs on a"));
 });
 
 test("Tools rows state only what the tools do: program scope, SNAP limits, policy navigator note and VITA previews", () => {
@@ -246,6 +251,14 @@ test("Tools rows state only what the tools do: program scope, SNAP limits, polic
   assert.match(partner, /volunteer tax help \(VITA\) workflow/);
   assert.match(partner, /previews of the federal return and the jurisdiction return\. The previews are not ready to file\./);
   assert.match(partner, /the tax return fields are real fields/);
+  // Dec 12, 2026: checked against partner-change-reporting main (program-catalog.js has 41 programs; /apply and
+  // /developer/api are its only public routes; partner reports arrive through the signed API, with no form).
+  assert.ok(partner.includes("up to 41 programs, depending on where it lives"));
+  assert.ok(partner.includes("Apply for benefits and the API directory are open to anyone."));
+  assert.ok(!partner.includes("anyone can send a report"));
+  const privacyPage = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
+  assert.ok(privacyPage.includes("Its application\n          for benefits saves the name, answers and contact details you enter"));
+  assert.ok(!privacyPage.includes("can see what you send"));
   assert.doesNotMatch(partner, /quiet spell|Maryland/);
   // The free-host rows keep their wording.
   assert.equal((tools.match(/where: OWN_SITE,/g) ?? []).length, 2);

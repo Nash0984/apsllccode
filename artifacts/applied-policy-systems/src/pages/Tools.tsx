@@ -113,8 +113,8 @@ const TOOLS: Tool[] = [
         <summary>Before you open it</summary>
         <p id="tool-policy-navigator-note">
           It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
-          rule, or compares two years, for federal rules and the jurisdictions it covers. The public copy runs on a
-          free host, so the first visit after a quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
+          rule, or compares two years, for federal rules and the jurisdictions it covers. Results are estimates; the
+          agency that runs each program decides.
         </p>
       </details>
     ),
@@ -151,18 +151,20 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open partner change reporting',
     testId: 'link-tool-partner-change-reporting-run',
-    answers: 'A community organization sends a signed report of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review it and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to previews of the federal return and the jurisdiction return. The previews are not ready to file.',
-    purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. This lets that organization send it to the agency only with the person\'s yes, so the person does not carry papers between them.',
-    forWhom: 'Community organizations, agency caseworkers and the people whose hours they report',
+    answers: 'A household answers one short screening and applies for the programs that fit, with no sign-in: up to 41 programs, depending on where it lives, from SNAP, Medicaid and federal tax credits to seven jurisdictions\' earned income credits and Philadelphia\'s city programs. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review them and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to previews of the federal return and the jurisdiction return. The previews are not ready to file.',
+    purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. This lets that organization send it to the agency only with the person\'s yes, so the person does not carry papers between them. The application asks each question once for every program, so a household does not repeat the same facts for each benefit.',
+    forWhom: 'Households applying for benefits, community organizations, agency caseworkers and the people whose hours they report',
     where: PARTNER_OWN_SITE,
     guides: ['verify-what-the-rules-require'],
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-partner-change-reporting-note">
-          The organizations, cases and keys are sample records, so anyone can send a report as a sample
-          organization. Other visitors can see what you send, and the tax return fields are real fields, so do not
-          enter personal information anywhere on the public copy. Staff tabs need a staff account.
+          Apply for benefits and the API directory are open to anyone. Organizations send reports through the signed
+          API that the directory describes, so the site has no form for sending one, and the staff screens need a staff
+          account. The organizations, cases and keys are sample records, the application saves the name, answers and
+          contact details you enter, and the tax return fields are real fields, so do not enter personal information
+          anywhere on the public copy.
         </p>
       </details>
     ),
