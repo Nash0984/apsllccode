@@ -1,5 +1,7 @@
 # JAWN naming style guide (draft for the owner's review)
 
+**Decision, December 12, 2026:** the owner chose the grahamoneill.com tool names for both websites, so the "Proposed" column below was not adopted for the seven website tools. The names in use are the "Today" column, with "Benefits quality control system" for row 6. The rest of this guide stays a draft.
+
 Status: a draft written on December 6, 2026. It follows expert content design guidance, as the owner directed that day. Nothing here is applied yet. The tools it covers are listed in `jawn-tool-inventory.md`.
 
 ## What this guide is, and is not

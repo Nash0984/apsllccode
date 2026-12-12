@@ -8,30 +8,30 @@
 export interface ToolVideo { file: string; title: string; seconds: number; shows: string }
 
 export const TOOL_VIDEOS = {
-  'screen-a-family-for-tax-credits-and-snap': {
-    file: 'screen-a-family-for-tax-credits-and-snap',
-    title: 'Screen a family for tax credits and SNAP',
+  'tax-credits-and-benefits-screening': {
+    file: 'tax-credits-and-benefits-screening',
+    title: 'Tax credits and SNAP screening',
     seconds: 150,
     shows:
       'A tax site volunteer helps a single parent of two, starting from the Tools page. The parent is 34 and pays more than half the cost of the home. A baby born this year counts because the home was theirs for all 3 months the baby was alive, and a 7-year-old counts too. Head of household opens up, then wages, tax taken out, rent and child care are entered and checked with the parent. The results show about $10,445 back, who counts for each credit with the law behind each test, how each line is worked out, and a SNAP check of about $530 a month from the same answers.',
   },
-  'look-up-benefits-by-immigration-status': {
-    file: 'look-up-benefits-by-immigration-status',
-    title: 'Look up benefits by immigration status',
+  'benefits-by-immigration-status': {
+    file: 'benefits-by-immigration-status',
+    title: 'Benefits by immigration status',
     seconds: 61,
     shows:
       'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from the sample card, and 13 of 18 federal programs come back. Picking Pennsylvania adds its own rules, for 14 of 18. The SNAP row opens to show the rule and its primary sources.',
   },
-  'check-a-medical-exemption-form': {
-    file: 'check-a-medical-exemption-form',
-    title: 'Check a medical exemption form',
+  'medical-exemption-form-checker': {
+    file: 'medical-exemption-form-checker',
+    title: 'Medical exemption form checker',
     seconds: 143,
     shows:
       'A clinic gets a medical exemption form for SNAP and Medicaid, starting from the Tools page. "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then the form is checked against both rules, 8 questions in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review finds 4 of 8 parts don\'t fully match, gives one line for each program, opens what the rule says about a diagnosis with its source, and ends on the model form and a one-page letter a provider can sign.',
   },
-  'plain-language-for-tax-and-benefits': {
-    file: 'plain-language-for-tax-and-benefits',
-    title: 'Plain language for tax and benefits',
+  'plain-language-public-benefits-glossary': {
+    file: 'plain-language-public-benefits-glossary',
+    title: 'Plain language benefits glossary',
     seconds: 74,
     shows:
       'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the primary source, then eCIS, Pennsylvania\'s benefit system. Then the draft notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',

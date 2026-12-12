@@ -12,7 +12,7 @@ import './tools/tools.css';
 
 // The same tools, in the same rows, as the Tools page on grahamoneill.com. Only the voice differs.
 
-const POLICY_SYSTEM = 'https://tax-benefits-policy-system.onrender.com';
+const POLICY_NAVIGATOR = 'https://tax-benefits-policy-system.onrender.com';
 const QC_PLATFORM = 'https://qc.appliedpolicysystems.com';
 const PARTNER_REPORTING = 'https://cpvp.appliedpolicysystems.com';
 
@@ -44,62 +44,62 @@ type Tool = {
 /** Every tool, one row each in the same order of parts: name, what it answers, why it helps, who it is for, where it runs, the action and its walkthrough video. */
 const TOOLS: Tool[] = [
   {
-    id: 'tool-screen-a-family',
-    name: 'Screen a family for tax credits and SNAP',
-    href: '/tools/screen-a-family-for-tax-credits-and-snap',
+    id: 'tool-screening',
+    name: 'Tax credits and SNAP screening',
+    href: '/tools/tax-credits-and-benefits-screening',
     action: 'Run the screening',
-    testId: 'link-tool-screen-a-family-run',
+    testId: 'link-tool-tax-credits-run',
     answers: 'What a family gets back at tax time, who counts for each credit, and what SNAP they may get, leaving out utility allowances.',
     purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This answers both from one set of answers, with the rule behind each figure.',
     forWhom: 'Families, tax site volunteers and SNAP outreach workers',
     where: IN_BROWSER,
-    video: TOOL_VIDEOS['screen-a-family-for-tax-credits-and-snap'],
+    video: TOOL_VIDEOS['tax-credits-and-benefits-screening'],
     guides: ['verify-what-the-rules-require'],
   },
   {
-    id: 'tool-look-up-benefits',
-    name: 'Look up benefits by immigration status',
-    href: '/tools/look-up-benefits-by-immigration-status',
+    id: 'tool-immigration-status',
+    name: 'Benefits by immigration status',
+    href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
-    testId: 'link-tool-look-up-benefits-run',
+    testId: 'link-tool-immigration-status-run',
     answers: 'Which of 18 federal programs a person can get since H.R. 1, from the code on their card, and how 9 jurisdictions change the answer for Medicaid and CHIP, SNAP and TANF only.',
     purpose: 'One card can mean a different answer for each program, and staff often read each rule by hand. This gives one answer for each program with its source, so a person is not turned away from help they can get.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
-    video: TOOL_VIDEOS['look-up-benefits-by-immigration-status'],
+    video: TOOL_VIDEOS['benefits-by-immigration-status'],
   },
   {
-    id: 'tool-check-a-form',
-    name: 'Check a medical exemption form',
-    href: '/tools/check-a-medical-exemption-form',
+    id: 'tool-form-checker',
+    name: 'Medical exemption form checker',
+    href: '/tools/medical-exemption-form-checker',
     action: 'Check a form',
-    testId: 'link-tool-check-a-form-run',
+    testId: 'link-tool-form-checker-run',
     answers: 'Whether a person needs a SNAP or Medicaid medical exemption form at all, and whether a form asks for more than the federal rules.',
     purpose: 'H.R. 1 puts more people under SNAP and Medicaid work rules, so more people are asked for a medical exemption form. This shows the least paperwork the federal rules require, with a model form and a short letter, so no one fills in more than that.',
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
     where: IN_BROWSER,
-    video: TOOL_VIDEOS['check-a-medical-exemption-form'],
+    video: TOOL_VIDEOS['medical-exemption-form-checker'],
     guides: ['verify-what-the-rules-require'],
   },
   {
-    id: 'tool-plain-language',
-    name: 'Plain language for tax and benefits',
-    href: '/tools/plain-language-for-tax-and-benefits',
+    id: 'tool-plain-language-glossary',
+    name: 'Plain language benefits glossary',
+    href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
-    testId: 'link-tool-plain-language-run',
+    testId: 'link-tool-plain-language-glossary-run',
     answers: 'What a benefits word means in plain words and the rule behind it, and whether a notice reads plainly.',
     purpose: 'Hard words in notices lead people to stop reading, miss a deadline and lose help. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
     forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
     where: IN_BROWSER,
-    video: TOOL_VIDEOS['plain-language-for-tax-and-benefits'],
+    video: TOOL_VIDEOS['plain-language-public-benefits-glossary'],
   },
   {
-    id: 'tool-policy-system',
-    name: 'Tax and benefits policy system',
-    href: POLICY_SYSTEM,
+    id: 'tool-policy-navigator',
+    name: 'Tax and Benefits Policy Navigator',
+    href: POLICY_NAVIGATOR,
     external: true,
-    action: 'Open the policy system',
-    testId: 'link-tool-policy-system-run',
+    action: 'Open the policy navigator',
+    testId: 'link-tool-policy-navigator-run',
     answers: 'Tax and benefit rules across 14 programs, each with its source\'s exact words.',
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
@@ -108,7 +108,7 @@ const TOOLS: Tool[] = [
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
-        <p id="tool-policy-system-note">
+        <p id="tool-policy-navigator-note">
           It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
           rule, or compares two years, for federal rules and the jurisdictions it covers. The public copy runs on a
           free host, so the first visit after a quiet spell can take a moment to load. Results are estimates; the agency that runs each program decides.
@@ -142,12 +142,12 @@ const TOOLS: Tool[] = [
     ),
   },
   {
-    id: 'tool-work-hours-reporting',
-    name: 'Report work hours and exemptions',
+    id: 'tool-partner-change-reporting',
+    name: 'Partner change reporting',
     href: PARTNER_REPORTING,
     external: true,
-    action: 'Open the reporting site',
-    testId: 'link-tool-work-hours-reporting-run',
+    action: 'Open partner change reporting',
+    testId: 'link-tool-partner-change-reporting-run',
     answers: 'A community organization sends a signed report of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review it and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to previews of the federal return and the jurisdiction return. The previews are not ready to file.',
     purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. This lets that organization send it to the agency only with the person\'s yes, so the person does not carry papers between them.',
     forWhom: 'Community organizations, agency caseworkers and the people whose hours they report',
@@ -156,7 +156,7 @@ const TOOLS: Tool[] = [
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
-        <p id="tool-work-hours-reporting-note">
+        <p id="tool-partner-change-reporting-note">
           The organizations, cases and keys are sample records, so anyone can send a report as a sample
           organization. Other visitors can see what you send, and the tax return fields are real fields, so do not
           enter personal information anywhere on the public copy. Staff tabs need a staff account.

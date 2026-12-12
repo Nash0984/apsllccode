@@ -61,7 +61,7 @@ function inSentence(name: string): string {
 }
 /** Longer than any code a card carries (CFA/FSM is 7), so a paste cannot fill the screen. */
 const CODE_MAX_LENGTH = 20;
-const TOOL_NAME = 'Look up benefits by immigration status';
+const TOOL_NAME = 'Benefits by immigration status';
 
 /** The three documents in USCIS's sample picture, the line on each that holds the code, and what the sample shows there. */
 const DOCUMENTS = [
@@ -1032,7 +1032,7 @@ export default function BenefitsByImmigrationStatus() {
 
         <h3>Watch it used</h3>
 
-        <ToolWalkthrough video={TOOL_VIDEOS['look-up-benefits-by-immigration-status']} />
+        <ToolWalkthrough video={TOOL_VIDEOS['benefits-by-immigration-status']} />
         <ToolFacts
           facts={[
             {

@@ -1,7 +1,7 @@
 {
   "note": "Written by pnpm run videos:record. recordedFrom is the commit the video was recorded from.",
   "videos": {
-    "screen-a-family-for-tax-credits-and-snap": {
+    "tax-credits-and-benefits-screening": {
       "recordedFrom": "a5243df1e5de41b60fb7cbf23f774c94ca268b31",
       "recordedOn": "2026-12-12",
       "files": {
@@ -53,7 +53,7 @@
         "artifacts/applied-policy-systems/src/tools/tax-credits-and-benefits-screening/snap-sources.json": "9ef6790a3ad84d0b29cc22bfcbdb3a8c4b551075e791f4d7439ff566a8d97485"
       }
     },
-    "look-up-benefits-by-immigration-status": {
+    "benefits-by-immigration-status": {
       "recordedFrom": "a5243df1e5de41b60fb7cbf23f774c94ca268b31",
       "recordedOn": "2026-12-12",
       "files": {
@@ -79,7 +79,7 @@
         "artifacts/applied-policy-systems/src/tools/benefits-by-immigration-status/sample-work-permit.webp": "c5f78c0403956ca3a9d274ac687f8245cdec8c336930aad5f475a54586518234"
       }
     },
-    "check-a-medical-exemption-form": {
+    "medical-exemption-form-checker": {
       "recordedFrom": "a5243df1e5de41b60fb7cbf23f774c94ca268b31",
       "recordedOn": "2026-12-12",
       "files": {
@@ -103,7 +103,7 @@
         "artifacts/applied-policy-systems/src/tools/medical-exemption-form-checker/offline-page.ts": "3a208d7c0154a5231c27fe4700aac4caf28fd9d62a7079d508db3c9220970f16"
       }
     },
-    "plain-language-for-tax-and-benefits": {
+    "plain-language-public-benefits-glossary": {
       "recordedFrom": "a5243df1e5de41b60fb7cbf23f774c94ca268b31",
       "recordedOn": "2026-12-12",
       "files": {
