@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
 import { ArrowUpRight } from 'lucide-react';
 import { QcPlatformVideos } from './qc-platform-videos';
+import { ToolWalkthrough } from '../components/tool-parts';
+import { TOOL_VIDEOS, type ToolVideo } from '../content/tool-videos';
 import { guide, guidePath, type GuideSlug } from '../content/guides';
 import './tools/tools.css';
 
@@ -30,11 +32,13 @@ type Tool = {
   where: string;
   /** Our guides that go deeper on what the tool shows. */
   guides?: GuideSlug[];
-  /** Closed notes and media under the row: what to know before opening it, or its recording. */
+  /** Its walkthrough video, the same one its own page shows. */
+  video?: ToolVideo;
+  /** Closed notes and media under the row: what to know before opening it, or its recordings. */
   more?: ReactNode;
 };
 
-/** Every tool, one row each in the same order of parts: name, what it answers, why it helps, who it is for, where it runs and the action. */
+/** Every tool, one row each in the same order of parts: name, what it answers, why it helps, who it is for, where it runs, the action and its walkthrough video. */
 const TOOLS: Tool[] = [
   {
     id: 'tool-screen-a-family',
@@ -46,6 +50,7 @@ const TOOLS: Tool[] = [
     purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This answers both from one set of answers, with the rule behind each figure.',
     forWhom: 'Families, tax site volunteers and SNAP outreach workers',
     where: IN_BROWSER,
+    video: TOOL_VIDEOS['screen-a-family-for-tax-credits-and-snap'],
     guides: ['verify-what-the-rules-require'],
   },
   {
@@ -58,6 +63,7 @@ const TOOLS: Tool[] = [
     purpose: 'One card can mean a different answer for each program, and staff often read each rule by hand. This gives one answer for each program with its source, so a person is not turned away from help they can get.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
+    video: TOOL_VIDEOS['look-up-benefits-by-immigration-status'],
   },
   {
     id: 'tool-check-a-form',
@@ -69,6 +75,7 @@ const TOOLS: Tool[] = [
     purpose: 'H.R. 1 puts more people under SNAP and Medicaid work rules, so more people are asked for a medical exemption form. This shows the least paperwork the federal rules require, with a model form and a short letter, so no one fills in more than that.',
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
     where: IN_BROWSER,
+    video: TOOL_VIDEOS['check-a-medical-exemption-form'],
     guides: ['verify-what-the-rules-require'],
   },
   {
@@ -81,6 +88,7 @@ const TOOLS: Tool[] = [
     purpose: 'Hard words in notices lead people to stop reading, miss a deadline and lose help. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
     forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
     where: IN_BROWSER,
+    video: TOOL_VIDEOS['plain-language-for-tax-and-benefits'],
   },
   {
     id: 'tool-policy-system',
@@ -197,7 +205,12 @@ export default function Tools() {
                 {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
               </ToolLink>
             </p>
-            {tool.more && <div className="tools-more">{tool.more}</div>}
+            {(tool.video || tool.more) && (
+              <div className="tools-more">
+                {tool.more}
+                {tool.video && <ToolWalkthrough video={tool.video} />}
+              </div>
+            )}
           </li>
         ))}
       </ul>

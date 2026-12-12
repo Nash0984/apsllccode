@@ -561,6 +561,7 @@ export default function TaxCreditsAndBenefitsScreening() {
 
       {(screen === 'start' || screen === 'results') && (
         <ToolAbout>
+          <h3>Watch it used</h3>
           <ToolWalkthrough video={TOOL_VIDEOS['screen-a-family-for-tax-credits-and-snap']} />
           <ToolFacts
             facts={[

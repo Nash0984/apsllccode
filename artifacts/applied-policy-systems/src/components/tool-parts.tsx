@@ -192,37 +192,81 @@ export function ToolBar({ name, links }: { name: string; links: { href: string; 
   );
 }
 
-/**
- * A silent recording of the tool used from the Tools page to its finished answer, with a written account of what
- * happens on screen (WCAG 2.2 success criterion 1.2.1). It loads only when played.
- */
-export function ToolWalkthrough({ video }: { video: ToolVideo }) {
-  const id = useId();
-  const base = `${import.meta.env.BASE_URL}videos/${video.file}`;
-  const minutes = Math.floor(video.seconds / 60);
-  const seconds = video.seconds % 60;
+/** "1 minute 40 seconds" from a number of seconds. */
+export function videoLength(totalSeconds: number) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
   const unit = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
-  const length = [minutes > 0 && unit(minutes, 'minute'), (seconds > 0 || minutes === 0) && unit(seconds, 'second')].filter(Boolean).join(' ');
+  return [minutes > 0 && unit(minutes, 'minute'), (seconds > 0 || minutes === 0) && unit(seconds, 'second')].filter(Boolean).join(' ');
+}
+
+/**
+ * A silent walkthrough video, drawn the same way everywhere on the site: the player, a caption with its title and
+ * length, its captions as text, and an optional account in words of what happens on screen (WCAG 2.2 success
+ * criterion 1.2.1). It loads only when played, unless `preload` asks for its first frame's details.
+ */
+export function WalkthroughVideo({ path, poster, title, seconds, width, height, shows, preload = 'none', testId }: {
+  /** The video's address under public/videos, without its extension. */
+  path: string;
+  /** The poster image's address under public/videos. */
+  poster: string;
+  title: string;
+  seconds: number;
+  width: number;
+  height: number;
+  shows?: string;
+  preload?: 'none' | 'metadata';
+  testId: string;
+}) {
+  const id = useId();
+  const root = `${import.meta.env.BASE_URL}videos/`;
   return (
-    <>
-      <h3>Watch it used</h3>
-      <figure className="tool-walkthrough">
+    <div className="walkthrough">
+      <figure>
         <video
           className="tool-video"
           controls
-          preload="none"
+          preload={preload}
           playsInline
-          poster={`${base}-poster.jpg`}
-          width={1280}
-          height={800}
-          aria-label="Walkthrough of this tool"
+          poster={`${root}${poster}`}
+          width={width}
+          height={height}
+          aria-label={`Video: ${title}`}
           aria-describedby={id}
-          data-testid={`video-${video.file}`}
+          data-testid={testId}
         >
-          <source src={`${base}.mp4`} type="video/mp4" />
+          <source src={`${root}${path}.mp4`} type="video/mp4" />
+          <track kind="descriptions" src={`${root}${path}.vtt`} srcLang="en" label="Scene descriptions" />
+          <a href={`${root}${path}.mp4`}>Download the video: {title}</a>
         </video>
-        <figcaption id={id} className="tool-video-note">{length}, no sound. {video.shows}</figcaption>
+        <figcaption id={id} className="tool-video-note">{title}. {videoLength(seconds)}, no sound. The captions in the video say what each step does.</figcaption>
       </figure>
-    </>
+      {shows && (
+        <details className="tools-tip">
+          <summary>What the video shows</summary>
+          <p>{shows}</p>
+        </details>
+      )}
+      <p className="walkthrough-text">
+        <a href={`${root}${path}.txt`} aria-label={`Read the captions as text: ${title}`}>Read the captions as text</a>
+      </p>
+    </div>
+  );
+}
+
+/** A tool's walkthrough video, from the Tools page to the tool's finished answer. */
+export function ToolWalkthrough({ video, preload }: { video: ToolVideo; preload?: 'none' | 'metadata' }) {
+  return (
+    <WalkthroughVideo
+      path={video.file}
+      poster={`${video.file}-poster.jpg`}
+      title={video.title}
+      seconds={video.seconds}
+      width={1280}
+      height={800}
+      shows={video.shows}
+      preload={preload}
+      testId={`video-${video.file}`}
+    />
   );
 }
