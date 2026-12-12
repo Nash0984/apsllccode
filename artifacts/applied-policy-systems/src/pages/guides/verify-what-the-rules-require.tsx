@@ -18,7 +18,7 @@ export default function VerifyWhatTheRulesRequire() {
         automation and AI fit.
       </p>
 
-      <h2>What the rules require</h2>
+      <h2 id="what-the-rules-require">What the rules require</h2>
       <p>
         <strong>SNAP</strong> sorts verification into three groups (<Cite href={cfr7('273.2', '(f)')}>7 CFR 273.2(f)</Cite>):
       </p>
@@ -51,7 +51,7 @@ export default function VerifyWhatTheRulesRequire() {
         activities" (<Cite href={SOURCES.cmsSmd26006}>CMS SMD #26-006</Cite>).
       </p>
 
-      <h2>The order to verify in</h2>
+      <h2 id="the-order-to-verify-in">The order to verify in</h2>
       <ol>
         <li>Check the case record and proof already on file.</li>
         <li>Run the data matches the program uses.</li>
@@ -64,7 +64,7 @@ export default function VerifyWhatTheRulesRequire() {
         <li>When the data is silent, treat it as an open question. Never deny or close on silence alone.</li>
       </ol>
 
-      <h2>How SNAP treats data matches</h2>
+      <h2 id="how-snap-treats-data-matches">How SNAP treats data matches</h2>
       <GuideTable
         caption="SNAP data matches before an adverse action"
         headers={['Source', 'Status when received', 'What to do before an adverse action']}
@@ -79,7 +79,7 @@ export default function VerifyWhatTheRulesRequire() {
         <Cite href={cfr7('273.2', '(f)(9)(iv)')}>7 CFR 273.2(f)(9)(iii) and (iv)</Cite>).
       </Rule>
 
-      <h2>Where automation and AI fit</h2>
+      <h2 id="where-automation-and-ai-fit">Where automation and AI fit</h2>
       <GuideTable
         caption="Good and poor uses of automation in verification"
         headers={['Good use', 'Not allowed or not wise']}

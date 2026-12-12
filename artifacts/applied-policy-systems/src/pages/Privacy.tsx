@@ -1,5 +1,6 @@
 import { GridContainer } from '@trussworks/react-uswds';
 import { CONTACT_EMAIL } from '../components/Layout';
+import { BackToTop } from '../components/back-to-top';
 
 export default function Privacy() {
   return (
@@ -56,6 +57,7 @@ export default function Privacy() {
           deleted.
         </p>
       </div>
+      <BackToTop />
     </GridContainer>
   );
 }

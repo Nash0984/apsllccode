@@ -4,6 +4,7 @@ import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
 import { HOME_TOOLS } from '../content/home-tools';
 import { guide, guidePath } from '../content/guides';
+import { BackToTop } from '../components/back-to-top';
 
 /** The enacted law, Public Law 119-21. The Medicaid work requirement and the SNAP cost share both come from it. */
 const PUBLIC_LAW = 'https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm';
@@ -178,6 +179,9 @@ export default function Home() {
           </div>
         </GridContainer>
       </section>
+      <GridContainer>
+        <BackToTop />
+      </GridContainer>
     </>
   );
 }

@@ -3,6 +3,7 @@ import { GridContainer } from '@trussworks/react-uswds';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';
 import { guide, guidePath } from '../content/guides';
+import { BackToTop } from '../components/back-to-top';
 
 /** Every other service section gets a light background, so sections read as separate bands. */
 const isShadedBand = (index: number) => index % 2 === 1;
@@ -100,6 +101,9 @@ export default function Services() {
           </Link>
         </GridContainer>
       </section>
+      <GridContainer>
+        <BackToTop />
+      </GridContainer>
     </>
   );
 }
