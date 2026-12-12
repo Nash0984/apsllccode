@@ -49,14 +49,14 @@ export const QC_OVERVIEW: QcVideo = { id: '01-overview', title: 'A QC director s
 
 /** The focused walkthroughs, under the overview. */
 export const QC_WALKTHROUGHS: readonly QcVideo[] = [
-  { id: '02-reviewer-submission', title: 'Reviewer: document and submit a case', seconds: 41 },
-  { id: '03-supervisory-clearance', title: 'Supervisor: inspect and clear the review', seconds: 30 },
+  { id: '02-reviewer-submission', title: 'A reviewer finishes a case and sends it on', seconds: 41 },
+  { id: '03-supervisory-clearance', title: "A supervisor clears a reviewer's case", seconds: 30 },
   { id: '04-casework', title: 'A supervisor runs the casework day', seconds: 42 },
-  { id: '05-policy', title: 'A reviewer checks policy before deciding', seconds: 31 },
+  { id: '05-policy', title: 'A reviewer checks policy before deciding', seconds: 30 },
   { id: '06-quality', title: 'A director checks that reviews are accurate', seconds: 43 },
   { id: '07-performance', title: 'A director prepares the monthly report', seconds: 51 },
   { id: '08-administration', title: "A new system administrator's first day", seconds: 37 },
   { id: '09-integrations-ai', title: 'A director checks connections and AI governance', seconds: 32 },
-  { id: '10-reviewer-work-queue', title: 'Reviewer: work queue and case evidence', seconds: 34 },
+  { id: '10-reviewer-work-queue', title: 'A reviewer works through assigned cases', seconds: 33 },
   { id: '11-policy-reader', title: 'A reviewer reads the policy behind a rule', seconds: 24 },
 ];
