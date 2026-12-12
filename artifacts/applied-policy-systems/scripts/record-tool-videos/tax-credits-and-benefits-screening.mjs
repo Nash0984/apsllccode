@@ -52,11 +52,16 @@ export const video = {
     await r.click(continueButton, 'Head of household is open, because a child lived there and the parent paid over half the cost of the home',
       page.getByRole('radio', { name: /^Head of household/ }));
     await r.check(page.getByRole('radio', { name: /^Head of household/ }));
-    await r.click(continueButton, 'Wages and tax taken out, from the W-2',
+    // The two fields are 48px tall and the second sits low on the page, so the caption waits until both are clear of its bar.
+    await r.click(continueButton, false);
+    await r.show(page.getByRole('textbox', { name: 'Wages' }));
+    await r.say('Wages and tax taken out, from the W-2',
       [page.getByRole('textbox', { name: 'Wages' }), page.getByRole('textbox', { name: 'Federal tax taken out' })]);
     await r.type(page.getByRole('textbox', { name: 'Wages' }), '28000');
     await r.type(page.getByRole('textbox', { name: 'Federal tax taken out' }), '600');
-    await r.click(continueButton, 'Rent and child care each month',
+    await r.click(continueButton, false);
+    await r.show(page.getByRole('textbox', { name: 'Rent' }));
+    await r.say('Rent and child care each month',
       [page.getByRole('textbox', { name: 'Rent' }), page.getByRole('textbox', { name: 'Child care' })]);
     await r.type(page.getByRole('textbox', { name: 'Rent' }), '1100');
     await r.type(page.getByRole('textbox', { name: 'Child care' }), '300');
