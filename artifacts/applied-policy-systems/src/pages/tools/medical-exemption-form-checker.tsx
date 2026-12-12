@@ -675,6 +675,7 @@ export default function MedicalExemptionFormChecker() {
       {screen}
       {!onQuestion && (
         <ToolAbout>
+          <h3>Watch it used</h3>
           <ToolWalkthrough video={TOOL_VIDEOS['check-a-medical-exemption-form']} />
           <ToolFacts
             facts={[

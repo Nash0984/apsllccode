@@ -1,32 +1,62 @@
 /**
- * The walkthrough video for each tool, made by scripts/record-tool-videos. Each follows one person's task from the
- * Tools page to the outcome and describes what happens on screen, because the videos have no sound. Re-run the recording after a tool changes, then update its seconds here.
+ * Every walkthrough video on the site. The videos have no sound, so each has a caption file (.vtt) and the same
+ * captions as text (.txt). A test checks each `seconds` against its MP4.
+ *
+ * The four tool videos are made by scripts/record-tool-videos. Re-run the recording after a tool changes, then update
+ * its seconds here. `shows` says in words what happens on screen.
  */
-export interface ToolVideo { file: string; seconds: number; shows: string }
+export interface ToolVideo { file: string; title: string; seconds: number; shows: string }
 
 export const TOOL_VIDEOS = {
   'screen-a-family-for-tax-credits-and-snap': {
     file: 'screen-a-family-for-tax-credits-and-snap',
+    title: 'Screen a family for tax credits and SNAP',
     seconds: 149,
     shows:
       'A tax site volunteer helps a single parent of two, starting from the Tools page. The parent is 34 and pays more than half the cost of the home. A baby born this year counts because the home was theirs for all 3 months the baby was alive, and a 7-year-old counts too. Head of household opens up, then wages, tax taken out, rent and child care are entered and checked with the parent. The results show about $10,445 back, who counts for each credit with the law behind each test, how each line is worked out, and a SNAP check of about $530 a month from the same answers.',
   },
   'look-up-benefits-by-immigration-status': {
     file: 'look-up-benefits-by-immigration-status',
+    title: 'Look up benefits by immigration status',
     seconds: 60,
     shows:
       'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from the sample card, and 13 of 18 federal programs come back. Picking Pennsylvania adds its own rules, for 14 of 18. The SNAP row opens to show the rule and its primary sources.',
   },
   'check-a-medical-exemption-form': {
     file: 'check-a-medical-exemption-form',
+    title: 'Check a medical exemption form',
     seconds: 138,
     shows:
       'A clinic gets a medical exemption form for SNAP and Medicaid, starting from the Tools page. "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then the form is checked against both rules, 8 questions in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review finds 4 of 8 parts don\'t fully match, gives one line for each program, opens what the rule says about a diagnosis with its source, and ends on the model form and a one-page letter a provider can sign.',
   },
   'plain-language-for-tax-and-benefits': {
     file: 'plain-language-for-tax-and-benefits',
+    title: 'Plain language for tax and benefits',
     seconds: 73,
     shows:
       'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the primary source, then eCIS, Pennsylvania\'s benefit system. Then the draft notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',
   },
 } satisfies Record<string, ToolVideo>;
+
+/**
+ * A video recorded in the quality control system, under public/videos/qc-platform, each signed in as the staff member
+ * it follows. Its title is the first line of its captions as text, so the page and the video name it alike.
+ */
+export interface QcVideo { id: string; title: string; seconds: number }
+
+/** The overview, shown open on the Tools page row. */
+export const QC_OVERVIEW: QcVideo = { id: '01-overview', title: 'A QC director starts the week', seconds: 40 };
+
+/** The focused walkthroughs, under the overview. */
+export const QC_WALKTHROUGHS: readonly QcVideo[] = [
+  { id: '02-reviewer-submission', title: 'Reviewer: document and submit a case', seconds: 41 },
+  { id: '03-supervisory-clearance', title: 'Supervisor: inspect and clear the review', seconds: 30 },
+  { id: '04-casework', title: 'A supervisor runs the casework day', seconds: 42 },
+  { id: '05-policy', title: 'A reviewer checks policy before deciding', seconds: 31 },
+  { id: '06-quality', title: 'A director checks that reviews are accurate', seconds: 43 },
+  { id: '07-performance', title: 'A director prepares the monthly report', seconds: 51 },
+  { id: '08-administration', title: "A new system administrator's first day", seconds: 37 },
+  { id: '09-integrations-ai', title: 'A director checks connections and AI governance', seconds: 32 },
+  { id: '10-reviewer-work-queue', title: 'Reviewer: work queue and case evidence', seconds: 34 },
+  { id: '11-policy-reader', title: 'A reviewer reads the policy behind a rule', seconds: 24 },
+];
