@@ -1,4 +1,6 @@
-// Fails when a tool video shows files that differ from the copy it was recorded from, or is older than the age limit.
+// Warns when a tool video shows files that differ from the copy it was recorded from, or is older than the age limit.
+// It exits 0 so stale videos never block a pull request or a build; pass --strict (pnpm run videos:check-fresh:strict)
+// to exit 1, as the pull request that re-records the videos does to prove they are current.
 // Re-record with: pnpm run build && pnpm run serve (another terminal), then pnpm run videos:record.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -13,6 +15,7 @@ const tracked = git('-C', root, 'ls-files').split('\n').filter(Boolean);
 const read = (name) => JSON.parse(readFileSync(path.join(here, 'record-tool-videos', name), 'utf8'));
 const sources = read('video-sources.json');
 const recordings = read('recordings.json').videos;
+const strict = process.argv.includes('--strict');
 const problems = [];
 
 const unmatched = Object.keys(sources.videos).filter((name) => !recordings[name]).concat(
@@ -45,8 +48,8 @@ if (!problems.length) {
   console.log(`All ${Object.keys(recordings).length} tool videos are current.`);
 } else {
   const bar = '!'.repeat(72);
-  console.error(`${bar}\nTOOL VIDEOS ARE OUT OF DATE\n${bar}\n${problems.join('\n\n')}`);
+  console.error(`${bar}\nTOOL VIDEOS ARE OUT OF DATE${strict ? '' : ' (warning only, this does not fail the build)'}\n${bar}\n${problems.join('\n\n')}`);
   console.error('\nRe-record with: pnpm run build, pnpm run serve in another terminal, then pnpm run videos:record. Commit recordings.json and copy the videos to Nash0984/apsllccode.');
   console.error(bar);
-  process.exitCode = 1;
+  process.exitCode = strict ? 1 : 0;
 }
