@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { GridContainer } from '@trussworks/react-uswds';
 import { GUIDES, GUIDES_CHECKED_ON, guidePath } from '../content/guides';
+import { BackToTop } from '../components/back-to-top';
 
 export default function Guides() {
   return (
@@ -41,6 +42,9 @@ export default function Guides() {
             Talk about your project
           </Link>
         </p>
+      </GridContainer>
+      <GridContainer>
+        <BackToTop />
       </GridContainer>
     </>
   );

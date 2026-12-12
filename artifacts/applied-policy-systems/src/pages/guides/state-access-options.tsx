@@ -159,7 +159,7 @@ export default function StateAccessOptions() {
         rules allow, so two neighbors can treat the same household differently. The programs do not cover the same
         jurisdictions, so each table has its own list.
       </p>
-      <h2>How to read the tables</h2>
+      <h2 id="how-to-read-the-tables">How to read the tables</h2>
       <ul>
         <li>Every value sits next to the exact words of its source. Open the passages in the last column to read them.</li>
         <li><strong>Not verified</strong> means the official page did not confirm the value on {GUIDES_CHECKED_ON}. We show no number.</li>

@@ -102,6 +102,34 @@ test('APS public pages render with unique page metadata on phone and desktop', {
   tool.on('pageerror', (error) => toolErrors.push(error.message));
   const fits = () => tool.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   try {
+    // Dec 11, 2026: Graham asked for navigation on long pages. Each guide lists its sections above the text on a
+    // phone and beside it, in view, on a wide screen; Back to top returns to the heading from the guides and pages.
+    for (const [width, height] of [[390, 844], [1280, 900]]) {
+      await tool.setViewportSize({ width, height });
+      for (const slug of ['guardrails-that-protect-access', 'verify-what-the-rules-require', 'state-access-options']) {
+        await tool.goto(`${base}/guides/${slug}`);
+        const index = tool.getByTestId('nav-guide-index');
+        await index.getByRole('link').first().waitFor();
+        const hrefs = await index.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+        const ids = await tool.locator('.guide-body h2[id]').evaluateAll((headings) => headings.map((heading) => `#${heading.id}`));
+        assert.deepEqual(hrefs, ids, `${slug} lists every section heading, in page order`);
+        assert.ok(hrefs.includes('#sources'), `${slug} lists its sources`);
+        const indexBox = await index.boundingBox();
+        const firstSection = await tool.locator('.guide-body h2[id]').first().boundingBox();
+        if (width < 1024) assert.ok(indexBox.y + indexBox.height <= firstSection.y, `${slug}: on a phone the list sits above the text`);
+        else assert.ok(indexBox.x > firstSection.x + firstSection.width, `${slug}: on desktop the list sits beside the text`);
+        assert.ok(await fits(), `${slug} overflows at ${width}px`);
+      }
+      const back = tool.getByTestId('link-back-to-top');
+      assert.equal(await back.isVisible(), false, 'Back to top is hidden at the top');
+      await tool.evaluate(() => window.scrollTo({ top: innerHeight * 2 }));
+      await back.waitFor({ state: 'visible' });
+      await back.click();
+      await tool.waitForFunction(() => window.scrollY === 0);
+      assert.equal(await tool.locator('main').evaluate((element) => element === document.activeElement), true);
+    }
+    await tool.setViewportSize({ width: 390, height: 900 });
+
     await tool.goto(`${base}/tools/screen-a-family-for-tax-credits-and-snap`);
     await tool.getByTestId('button-wages-2220000').click();
     await tool.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
