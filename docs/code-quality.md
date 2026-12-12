@@ -67,7 +67,7 @@ The Cloudflare Pages build (free plan: 500 builds a month, one at a time,
 - Trivy filesystem vulnerability, secret and configuration scans
   (`scripts/ci/scan.sh`; high/critical fail, including unfixed advisories).
   This scans the checked-out tree, **not** historical commits or deployed
-  environments. The scanner is Trivy 0.70.0 (Apache-2.0), verified against its
+  environments. The scanner is Trivy 0.76.2 (Apache-2.0), verified against its
   official release checksums. Logs show finding identifiers, severity and
   file, not raw secret matches.
 
