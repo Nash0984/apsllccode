@@ -38,7 +38,7 @@ The inventory found the same function under different names: a screener with fou
 
    GOV.UK's Service Manual says a name describes a task, uses verbs and uses the words users use.
 4. **Products follow the jawn convention. Tools inside a product stay plain.** A product is named for what it does, then "jawn" after it, in all lowercase or all uppercase, such as "rules jawn" or "RULES JAWN". Each use picks one case to suit its design, for example uppercase in a page title or logo lockup and lowercase in running text. Never mix cases inside one use. Where the whole name is uppercase, "JAWN" is set smaller than the first word, inline on the same baseline. Wherever the name appears on screen, hovering, focusing or tapping "jawn" opens a short note: "jawn" is Philly for "thing", and the product belongs to the JAWN ecosystem (Joint Access Welfare Network). Tool names inside a product use no organization names, brands or acronyms a resident would not know. Spell out "quality control" in a name. Program names people know, such as SNAP and Medicaid, stay.
-5. **Avoid "portal", "hub", "dashboard" and "module" in names.** qc_platform's standard says the same, and a Department for Education guide advises it. Staff areas are named by role and what they do, such as "Caseworker workspace". "Navigator" means a staff role and is not used for a tool.
+5. **Avoid "portal", "hub", "dashboard" and "module" in names.** qc_platform's standard says the same, and a Department for Education guide advises it. Staff areas are named by role and what they do, such as "Caseworker workspace". "Navigator" may name a tool. The owner allowed it for the policy tool on December 12, 2026.
 6. **Say only what is built.** A program that exists only as rule data does not go in the name.
 7. **Every tool has one description line under its name.** The name stays short and exact. The line says what the tool covers, who uses it and whether sign-in is needed.
 8. **Test the final names with users.** Show them to about 5 caseworkers or benefits navigators and ask what each tool does. GOV.UK says to check a service name with users before it is final.
@@ -59,7 +59,7 @@ The inventory found the same function under different names: a screener with fou
 
 Notes on each:
 - 4: the glossary also checks a notice for plain language. The description line covers that.
-- 5: "Navigator" is a staff role in two JAWN products, and the hosted tool calls itself "Policy System".
+- 5: "Navigator" is a staff role in two JAWN products. The owner allowed it in this tool's name on December 12, 2026. The hosted tool calls itself "Policy System", and the name stays as the owner set it.
 - 6: SNAP has the full workflow. Medicaid and CHIP have one screen, renewal review. If more programs gain workflows, rename it.
 - 7: the staff side, "Review partner reports", sits inside it.
 
