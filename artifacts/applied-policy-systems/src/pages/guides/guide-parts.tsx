@@ -52,29 +52,33 @@ export function Rule({ children }: { children: ReactNode }) {
 
 /**
  * A table that stacks into labeled rows on a phone (USWDS stacked table), so no column scrolls off screen.
- * The first column is each row's header.
+ * The first column is each row's header. On a wide screen the On this page list takes a column beside the
+ * guide, so a table wider than what is left scrolls sideways inside its own box instead of running under
+ * the list. The box takes keyboard focus so it can be scrolled without a mouse (WCAG 2.1.1).
  */
 export function GuideTable({ caption, headers, rows }: { caption: string; headers: string[]; rows: ReactNode[][] }) {
   return (
-    <table className="usa-table usa-table--stacked usa-table--borderless guide-table">
-      <caption>{caption}</caption>
-      <thead>
-        <tr>
-          {headers.map((header) => <th key={header} scope="col">{header}</th>)}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row, rowIndex) => (
-          <tr key={rowIndex}>
-            {row.map((cell, cellIndex) => (
-              cellIndex === 0
-                ? <th key={cellIndex} scope="row" data-label={headers[0]}>{cell}</th>
-                : <td key={cellIndex} data-label={headers[cellIndex]}>{cell}</td>
-            ))}
+    <div className="guide-table-scroll" role="region" aria-label={caption} tabIndex={0}>
+      <table className="usa-table usa-table--stacked usa-table--borderless guide-table">
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            {headers.map((header) => <th key={header} scope="col">{header}</th>)}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              {row.map((cell, cellIndex) => (
+                cellIndex === 0
+                  ? <th key={cellIndex} scope="row" data-label={headers[0]}>{cell}</th>
+                  : <td key={cellIndex} data-label={headers[cellIndex]}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

@@ -307,6 +307,21 @@
   max-width: none;
 }
 
+/* A table wider than the guide's column scrolls inside its own box, never under the On this page list. */
+.guide-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.guide-table-scroll:focus-visible {
+  outline: .25rem solid #2491ff;
+  outline-offset: 2px;
+}
+
+.guide-table-scroll > .guide-table {
+  margin-top: 0;
+}
+
 .guide-table caption {
   text-align: left;
   font-weight: 700;
