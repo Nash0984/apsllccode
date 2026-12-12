@@ -209,7 +209,7 @@ test("Tools rows state only what the tools do: program scope, SNAP limits, polic
   const partner = tools.slice(tools.indexOf("id: 'tool-work-hours-reporting'"));
   assert.match(partner, /where: PARTNER_OWN_SITE,/);
   assert.match(partner, /volunteer tax help \(VITA\) workflow/);
-  assert.match(partner, /federal and state return previews\. The previews are not ready to file\./);
+  assert.match(partner, /previews of the federal return and the jurisdiction return\. The previews are not ready to file\./);
   assert.match(partner, /the tax return fields are real fields/);
   assert.doesNotMatch(partner, /quiet spell|Maryland/);
   // The free-host rows keep their wording.

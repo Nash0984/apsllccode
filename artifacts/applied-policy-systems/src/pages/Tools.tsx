@@ -146,7 +146,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the reporting site',
     testId: 'link-tool-work-hours-reporting-run',
-    answers: 'A community organization sends a signed report of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review it and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to federal and state return previews. The previews are not ready to file.',
+    answers: 'A community organization sends a signed report of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review it and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to previews of the federal return and the jurisdiction return. The previews are not ready to file.',
     purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. This lets that organization send it to the agency only with the person\'s yes, so the person does not carry papers between them.',
     forWhom: 'Community organizations, agency caseworkers and the people whose hours they report',
     where: PARTNER_OWN_SITE,
