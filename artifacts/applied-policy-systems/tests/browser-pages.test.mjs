@@ -127,9 +127,13 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await tool.waitForURL(/#sources$/u);
       assert.equal(await tool.getByRole('button', { name: 'TANF' }).getAttribute('aria-pressed'), 'true', 'the TANF table stays');
       await tool.goto(`${base}/guides/state-access-options`);
+      // The tables load after the page, and only a loaded table makes the page long enough to scroll past a screen.
+      await tool.locator('#snap-heading').waitFor();
+      await tool.locator('.guide-table').first().waitFor();
       const back = tool.getByTestId('link-back-to-top');
       assert.equal(await back.isVisible(), false, 'Back to top is hidden at the top');
-      await tool.evaluate(() => window.scrollTo({ top: innerHeight * 2 }));
+      await tool.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight }));
+      assert.ok(await tool.evaluate(() => window.scrollY > window.innerHeight), 'the guide is longer than two screens');
       await back.waitFor({ state: 'visible' });
       await back.click();
       await tool.waitForFunction(() => window.scrollY === 0);
