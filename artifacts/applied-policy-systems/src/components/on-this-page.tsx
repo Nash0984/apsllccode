@@ -80,7 +80,7 @@ const SECTION_WAIT_MS = 5000;
  * Opens a shared link to a section, such as /guides/guardrails-that-protect-access#seven-guardrails, at that section.
  * The browser looks for the section once, before a lazily loaded page has drawn it, so the reader lands at
  * the top instead. This waits for the section to appear and scrolls to it. While the rest of the page is
- * still loading, such as a guide's table above the section, it keeps the section in place. The reader
+ * still loading, such as a guide's table above the section or its web fonts, it keeps the section in place. The reader
  * scrolling, swiping, pressing a key, clicking or following another link ends the wait at once.
  */
 function useScrollToLinkedSection() {
@@ -88,10 +88,12 @@ function useScrollToLinkedSection() {
     const id = hashTarget();
     if (!id || !('MutationObserver' in window)) return undefined;
     let observer: MutationObserver | undefined;
+    let resizes: ResizeObserver | undefined;
     let timer: number | undefined;
     const readerEvents = ['wheel', 'touchmove', 'keydown', 'pointerdown', 'hashchange'] as const;
     const stop = () => {
       observer?.disconnect();
+      resizes?.disconnect();
       window.clearTimeout(timer);
       readerEvents.forEach((name) => window.removeEventListener(name, stop));
     };
@@ -102,6 +104,12 @@ function useScrollToLinkedSection() {
     align();
     observer = new MutationObserver(align);
     observer.observe(document.body, { childList: true, subtree: true });
+    // Web fonts and images move the section without changing the page's elements, so a change in the page's
+    // size re-aligns it too.
+    if ('ResizeObserver' in window) {
+      resizes = new ResizeObserver(align);
+      resizes.observe(document.body);
+    }
     timer = window.setTimeout(stop, SECTION_WAIT_MS);
     // The reader moving the page or choosing another section themselves wins over the wait.
     readerEvents.forEach((name) => window.addEventListener(name, stop, { passive: true }));
