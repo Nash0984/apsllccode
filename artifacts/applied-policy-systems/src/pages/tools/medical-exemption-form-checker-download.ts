@@ -6,8 +6,8 @@ import { offlinePage } from '../../tools/medical-exemption-form-checker/offline-
  * if the shared code ever moves one of them.
  */
 const SWAPS: Array<[string, string]> = [
-  ['<title>Check a medical exemption form | Graham O\'Neill</title>', '<title>Check a medical exemption form | Applied Policy Systems</title>'],
-  ['was saved from grahamoneill.com/tools/check-a-medical-exemption-form.', 'was saved from appliedpolicysystems.com/tools/check-a-medical-exemption-form.'],
+  ['<title>Medical exemption form checker | Graham O\'Neill</title>', '<title>Medical exemption form checker | Applied Policy Systems</title>'],
+  ['was saved from grahamoneill.com/tools/medical-exemption-form-checker.', 'was saved from appliedpolicysystems.com/tools/medical-exemption-form-checker.'],
   ['/* Same type families as grahamoneill.com;', '/* Same type families as the website;'],
 ];
 

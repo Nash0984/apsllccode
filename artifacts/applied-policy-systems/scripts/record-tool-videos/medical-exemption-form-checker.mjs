@@ -1,25 +1,25 @@
-// Check a medical exemption form: one clinic's story, from the Tools page through the ways to skip a form, a check of its
+// Medical exemption form checker: one clinic's story, from the Tools page through the ways to skip a form, a check of its
 // form against the SNAP and Medicaid rules, the model form and a short letter, opened by a title card and closed by a
 // card with the result.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 export const video = {
-  name: 'check-a-medical-exemption-form',
+  name: 'medical-exemption-form-checker',
   async run(r) {
     const { page } = r;
-    const tool = page.getByTestId('link-tool-check-a-form-run');
+    const tool = page.getByTestId('link-tool-form-checker-run');
     const heading = (name) => page.getByRole('heading', { name });
     // A step of the check: the next question shows with its caption, and the caption stays while its answers are ticked.
     const next = (caption, question) => r.click(page.getByRole('button', { name: 'Continue' }), caption, heading(question));
     await r.begin('/tools', tool, {
-      label: 'Check a medical exemption form',
+      label: 'Medical exemption form checker',
       title: 'A clinic gets a medical exemption form for SNAP and Medicaid',
       detail: 'Does the patient need it, and does it ask too much?',
-      where: 'appliedpolicysystems.com/tools/check-a-medical-exemption-form',
+      where: 'appliedpolicysystems.com/tools/medical-exemption-form-checker',
     });
     await r.say('The clinic starts on the Tools page', page.getByRole('heading', { level: 1, name: 'Tools' }));
     await r.pause(2200);
     await r.click(tool, 'The checker holds the federal rules for SNAP and Medicaid',
-      heading('Check a medical exemption form'));
+      heading('Medical exemption form checker'));
     await r.pause(1800);
     await r.click(page.getByRole('link', { name: 'Do I need a form?' }).first(), 'First: does this patient need a form at all?',
       heading('Do I need a form?'));
@@ -86,7 +86,7 @@ export const video = {
       label: 'The result',
       title: verdictText,
       detail: 'The clinic has a model form and a one-page letter that ask for no more.',
-      where: 'appliedpolicysystems.com/tools/check-a-medical-exemption-form',
+      where: 'appliedpolicysystems.com/tools/medical-exemption-form-checker',
     });
   },
 };

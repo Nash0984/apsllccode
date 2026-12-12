@@ -138,24 +138,55 @@ test("Tools gives every tool a plain purpose line, and the form checker centers 
   assert.equal(purposes.length, rows.length, "one purpose line for each tool");
   assert.match(tools, /<p className="tools-purpose">\{tool\.purpose\}<\/p>/);
   assert.match(tools, /This shows the least paperwork the federal rules require, with a model form and a short letter/);
-  assert.match(APS_METADATA.pages["/tools/check-a-medical-exemption-form"].description, /needs a SNAP or Medicaid medical exemption form/);
+  assert.match(APS_METADATA.pages["/tools/medical-exemption-form-checker"].description, /needs a SNAP or Medicaid medical exemption form/);
 });
 
-test("The policy tool goes by its new name, Tax and benefits policy system", () => {
-  // Dec 5, 2026: "Living Policy Manual" became "Tax and Benefits Policy System", and the same day "Tax and Benefits Policy
-  // Navigator". Dec 6, 2026: the owner chose plain names in sentence case, so it is "Tax and benefits policy system" again.
+test("The policy tool goes by the grahamoneill.com name, Tax and Benefits Policy Navigator", () => {
+  // Dec 5, 2026: "Living Policy Manual" became "Tax and Benefits Policy System", then "Tax and Benefits Policy Navigator".
+  // Dec 6, 2026 the APS site used "Tax and benefits policy system". Dec 12, 2026: the owner chose the grahamoneill.com
+  // tool names for both sites ("I agree with all of them in full"), so APS uses "Tax and Benefits Policy Navigator".
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
-  assert.match(tools, /name: 'Tax and benefits policy system',/);
-  assert.match(tools, /testId: 'link-tool-policy-system-run',/);
-  assert.match(privacy, /The tax and benefits policy system runs on its own site/);
+  assert.match(tools, /name: 'Tax and Benefits Policy Navigator',/);
+  assert.match(tools, /testId: 'link-tool-policy-navigator-run',/);
+  assert.match(privacy, /The Tax and Benefits Policy Navigator runs on its own site/);
   const sourceFiles = (readdirSync(new URL("../src", import.meta.url), { recursive: true }) as string[])
     .filter((name) => /\.(?:tsx?|json|css|html)$/.test(name));
   for (const name of [...sourceFiles.map((file) => `../src/${file}`), "../index.html"]) {
     const text = readFileSync(new URL(name, import.meta.url), "utf8");
-    assert.doesNotMatch(text, /Living Policy Manual|tool-policy-manual/i, `${name} still uses the old name`);
-    // "Navigator" was a staff role in other JAWN products, so it is not this tool's name.
-    assert.doesNotMatch(text, /Policy Navigator|policy-navigator|POLICY_NAVIGATOR|policy navigator/i, `${name} still uses the old name`);
+    assert.doesNotMatch(text, /Living Policy Manual|tool-policy-manual|tool-policy-system/i, `${name} still uses an old name`);
+    // The hosted address keeps the repository's name, so only the spoken name is checked.
+    assert.doesNotMatch(text, /benefits policy system\b|POLICY_SYSTEM/i, `${name} still uses an old name`);
+  }
+});
+
+test("Every tool keeps the grahamoneill.com name, address and ids", () => {
+  // Dec 12, 2026: the owner chose the grahamoneill.com tool names for both sites. Each site describes a tool in its own
+  // voice, so only the names, page addresses, row ids and test ids are checked here.
+  const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
+  const rows: Array<[string, string, string]> = [
+    ["tool-screening", "Tax credits and SNAP screening", "link-tool-tax-credits-run"],
+    ["tool-immigration-status", "Benefits by immigration status", "link-tool-immigration-status-run"],
+    ["tool-form-checker", "Medical exemption form checker", "link-tool-form-checker-run"],
+    ["tool-plain-language-glossary", "Plain language benefits glossary", "link-tool-plain-language-glossary-run"],
+    ["tool-policy-navigator", "Tax and Benefits Policy Navigator", "link-tool-policy-navigator-run"],
+    ["tool-quality-control", "Benefits quality control system", "link-tool-quality-control-run"],
+    ["tool-partner-change-reporting", "Partner change reporting", "link-tool-partner-change-reporting-run"],
+  ];
+  for (const [id, name, testId] of rows) {
+    const row = tools.slice(tools.indexOf(`id: '${id}'`));
+    assert.ok(tools.includes(`id: '${id}'`), `${id} is a row`);
+    assert.match(row, new RegExp(`^id: '${id}',\\s+name: '${name}',`), `${id} is named ${name}`);
+    assert.ok(row.includes(`testId: '${testId}'`), `${id} keeps ${testId}`);
+  }
+  for (const slug of ["tax-credits-and-benefits-screening", "benefits-by-immigration-status", "medical-exemption-form-checker", "plain-language-public-benefits-glossary"]) {
+    assert.ok(tools.includes(`href: '/tools/${slug}'`), `/tools/${slug} is a Tools page address`);
+  }
+  const retired = /Screen a family|screen-a-family|Look up benefits by|look-up-benefits|Check a medical exemption form|check-a-medical-exemption-form|Plain language for tax and benefits|plain-language-for-tax-and-benefits|Report work hours and exemptions|work-hours-reporting/;
+  const sourceFiles = (readdirSync(new URL("../src", import.meta.url), { recursive: true }) as string[])
+    .filter((name) => /\.(?:tsx?|json|css|html|js)$/.test(name));
+  for (const name of sourceFiles) {
+    assert.doesNotMatch(readFileSync(new URL(`../src/${name}`, import.meta.url), "utf8"), retired, `src/${name} still uses a retired tool name`);
   }
 });
 
@@ -189,24 +220,24 @@ test("Tools lists partner change reporting at its live address, with its sample 
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
   assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/cpvp\.appliedpolicysystems\.com';/);
-  assert.match(tools, /name: 'Report work hours and exemptions',/);
+  assert.match(tools, /name: 'Partner change reporting',/);
   assert.match(tools, /The organizations, cases and keys are sample records/);
   assert.doesNotMatch(tools, /vercel\.app/);
-  assert.match(privacy, /"Report work hours and exemptions" tool runs on its own site/);
+  assert.match(privacy, /Partner change reporting runs on its own site/);
   // Dec 8, 2026: the owner moved the link to the tool's own address, which is served by Railway, so the
   // Privacy page names Railway as its host and Neon as the home of its data.
-  assert.match(privacy, /"Report work hours and exemptions" tool runs on its own site, hosted by Railway, with its data in a database hosted by\s+Neon\./);
+  assert.match(privacy, /Partner change reporting runs on its own site, hosted by Railway, with its data in a database hosted by\s+Neon\./);
   assert.match(privacy, /and Railway receives the same\s+standard request details/);
 });
 
-test("Tools rows state only what the tools do: program scope, SNAP limits, policy system note and VITA previews", () => {
+test("Tools rows state only what the tools do: program scope, SNAP limits, policy navigator note and VITA previews", () => {
   // Dec 11, 2026: each claim below was checked against the tool's data or code.
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   assert.match(tools, /how 9 jurisdictions change the answer for Medicaid and CHIP, SNAP and TANF only\./);
   assert.match(tools, /what SNAP they may get, leaving out utility allowances\./);
   assert.doesNotMatch(tools, /read-only|10 jurisdictions/);
   assert.match(tools, /for federal rules and the jurisdictions it covers\./);
-  const partner = tools.slice(tools.indexOf("id: 'tool-work-hours-reporting'"));
+  const partner = tools.slice(tools.indexOf("id: 'tool-partner-change-reporting'"));
   assert.match(partner, /where: PARTNER_OWN_SITE,/);
   assert.match(partner, /volunteer tax help \(VITA\) workflow/);
   assert.match(partner, /previews of the federal return and the jurisdiction return\. The previews are not ready to file\./);

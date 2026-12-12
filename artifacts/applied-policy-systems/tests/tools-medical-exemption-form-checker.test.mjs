@@ -96,7 +96,7 @@ test('the checker names no State, no Maryland example and no personal email', ()
   const page = readFileSync(new URL('../src/pages/tools/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
   const data = readFileSync(new URL('../src/tools/medical-exemption-form-checker/form-checks.json', import.meta.url), 'utf8');
   const tools = readFileSync(new URL('../src/pages/Tools.tsx', import.meta.url), 'utf8');
-  const row = tools.slice(tools.indexOf("id: 'tool-check-a-form'"), tools.indexOf('},', tools.indexOf("id: 'tool-check-a-form'")));
+  const row = tools.slice(tools.indexOf("id: 'tool-form-checker'"), tools.indexOf('},', tools.indexOf("id: 'tool-form-checker'")));
   for (const [name, text] of [['page', page], ['data', data], ['offline copy', offlinePage()], ['Tools row', row], ['audience answers', JSON.stringify(AUDIENCES)]]) {
     assert.doesNotMatch(text, OLD_PLACES, name);
     assert.doesNotMatch(text, /maryland/i, name);
@@ -241,13 +241,13 @@ test('the front-facing copy says SNAP and Medicaid, not SNAP alone', () => {
   const site = read('../src/content/page-metadata.ts');
   const tools = read('../src/pages/Tools.tsx');
   const offline = offlinePage();
-  assert.match(page, /const TOOL_NAME = 'Check a medical exemption form'/);
+  assert.match(page, /const TOOL_NAME = 'Medical exemption form checker'/);
   assert.match(page, /federal work rules for SNAP and Medicaid/);
   for (const [name, text] of [['page', page], ['site metadata', site], ['Tools page', tools], ['offline copy', offline]]) assert.doesNotMatch(text, /SNAP medical exemption form checker/, name);
-  assert.match(site, /page\('Check a medical exemption form'/);
+  assert.match(site, /page\('Medical exemption form checker'/);
   assert.match(site, /SNAP or Medicaid medical exemption form/);
-  assert.match(tools, /name: 'Check a medical exemption form'/);
-  assert.match(offline, /<h1>Check a medical exemption form<\/h1>/);
+  assert.match(tools, /name: 'Medical exemption form checker'/);
+  assert.match(offline, /<h1>Medical exemption form checker<\/h1>/);
   assert.match(MODEL_FORM.title, /SNAP and Medicaid/);
   assert.ok(GLOSSARY.some((entry) => entry.term === 'Medicaid work rule'));
   assert.ok(GLOSSARY.some((entry) => entry.term === 'Specified excluded individual'));
@@ -302,8 +302,8 @@ test('the offline copy carries the Do I need a form list and a blank letter, and
 test('the APS download names the company, never the founder or grahamoneill.com', () => {
   // Dec 5, 2026: the APS site says much less about the founder than grahamoneill.com.
   const html = apsOfflinePage();
-  assert.match(html, /<title>Check a medical exemption form \| Applied Policy Systems<\/title>/);
-  assert.match(html, /saved from appliedpolicysystems\.com\/tools\/check-a-medical-exemption-form\./);
+  assert.match(html, /<title>Medical exemption form checker \| Applied Policy Systems<\/title>/);
+  assert.match(html, /saved from appliedpolicysystems\.com\/tools\/medical-exemption-form-checker\./);
   assert.doesNotMatch(html, /Graham|grahamoneill|O'Neill/);
   assert.throws(() => apsOfflinePage('<p>moved</p>'), /update SWAPS/);
 });

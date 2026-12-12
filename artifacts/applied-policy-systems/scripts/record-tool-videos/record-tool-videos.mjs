@@ -3,7 +3,7 @@
 //
 //   pnpm run build && pnpm run serve      (in another terminal)
 //   pnpm run videos:record                (every tool)
-//   pnpm run videos:record -- look-up-benefits-by-immigration-status
+//   pnpm run videos:record -- benefits-by-immigration-status
 //
 // SITE_URL changes where the site is read from (default http://127.0.0.1:4173).
 // Video needs Playwright's ffmpeg: `pnpm exec playwright install chromium ffmpeg`.

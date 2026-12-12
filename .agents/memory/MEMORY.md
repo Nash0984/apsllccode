@@ -29,5 +29,5 @@
 - [Strict Mode modal focus](react-strictmode-modal-focus.md) — avoid closing a focus-trapped modal from deactivation; React Strict Mode cleanup can trigger it during development.
 - [SPA metadata ownership](spa-metadata-ownership.md) — test static fallback metadata separately from rendered route metadata; both can appear in the same live head.
 - [Fragment navigation timing](fragment-navigation-timing.md) — reduced motion does not prevent font-swap layout shifts; test delayed fonts and never override subsequent visitor scrolling.
-- [Tool naming guidance](tool-naming-guidance.md) — name tools by what they do, in sentence case, one name everywhere; follow expert guidance; no redirects; check names against live tools.
+- [Tool naming guidance](tool-naming-guidance.md) — both sites use the grahamoneill.com tool names (Dec 12); ids, addresses and video files follow the name; no redirects.
 - [Tool video recording](tool-video-recording.md) — record the tool videos only from a branch cut from current main, after the pull requests that change their sources have merged.

@@ -1,19 +1,19 @@
-// Look up benefits by immigration status: one benefits navigator's story, from the Tools page to the answer for a green card
+// Benefits by immigration status: one benefits navigator's story, from the Tools page to the answer for a green card
 // holder in Pennsylvania, opened by a title card and closed by a card with the answer.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 export const video = {
-  name: 'look-up-benefits-by-immigration-status',
+  name: 'benefits-by-immigration-status',
   async run(r) {
     const { page } = r;
-    const tool = page.getByTestId('link-tool-look-up-benefits-run');
+    const tool = page.getByTestId('link-tool-immigration-status-run');
     const programCount = page.getByText(/^\d+ of 18$/u);
     const count = async () =>
       `${await r.textOf(programCount)} ${await r.textOf(page.getByText(/programs they can get now/u))}`;
     await r.begin('/tools', tool, {
-      label: 'Look up benefits by immigration status',
+      label: 'Benefits by immigration status',
       title: 'A benefits navigator helps a green card holder in Pennsylvania',
       detail: 'Which federal programs can the person get now?',
-      where: 'appliedpolicysystems.com/tools/look-up-benefits-by-immigration-status',
+      where: 'appliedpolicysystems.com/tools/benefits-by-immigration-status',
     });
     await r.say('The navigator starts on the Tools page', page.getByRole('heading', { level: 1, name: 'Tools' }));
     await r.pause(2200);
@@ -51,7 +51,7 @@ export const video = {
       label: 'The answer',
       title: (await count()).replace(/programs they can get now/u, 'programs the person can get now'),
       detail: 'Each answer shows its rule and primary source.',
-      where: 'appliedpolicysystems.com/tools/look-up-benefits-by-immigration-status',
+      where: 'appliedpolicysystems.com/tools/benefits-by-immigration-status',
     });
   },
 };

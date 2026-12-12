@@ -12,23 +12,23 @@ export interface HomeTool {
 
 export const HOME_TOOLS: readonly HomeTool[] = [
   {
-    name: 'Screen a family for tax credits and SNAP',
-    href: '/tools/screen-a-family-for-tax-credits-and-snap',
+    name: 'Tax credits and SNAP screening',
+    href: '/tools/tax-credits-and-benefits-screening',
     does: 'See what a family may get back at tax time and what SNAP it may get, from one set of answers.',
   },
   {
-    name: 'Look up benefits by immigration status',
-    href: '/tools/look-up-benefits-by-immigration-status',
+    name: 'Benefits by immigration status',
+    href: '/tools/benefits-by-immigration-status',
     does: 'Pick a card and see which federal programs a person can get, and how where they live changes the answer.',
   },
   {
-    name: 'Check a medical exemption form',
-    href: '/tools/check-a-medical-exemption-form',
+    name: 'Medical exemption form checker',
+    href: '/tools/medical-exemption-form-checker',
     does: 'Check a SNAP or Medicaid medical exemption form against the federal rules, or see when none is needed.',
   },
   {
-    name: 'Plain language for tax and benefits',
-    href: '/tools/plain-language-for-tax-and-benefits',
+    name: 'Plain language benefits glossary',
+    href: '/tools/plain-language-public-benefits-glossary',
     does: 'Look up a benefits term in plain words, or check that a notice reads plainly.',
   },
 ];

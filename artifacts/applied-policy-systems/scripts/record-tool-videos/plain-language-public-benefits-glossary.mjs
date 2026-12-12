@@ -1,18 +1,18 @@
-// Plain language for tax and benefits: one agency writer's story, from the Tools page to a hearing notice checked and made
+// Plain language benefits glossary: one agency writer's story, from the Tools page to a hearing notice checked and made
 // plainer before it goes out, opened by a title card and closed by a card with the result.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 export const video = {
-  name: 'plain-language-for-tax-and-benefits',
+  name: 'plain-language-public-benefits-glossary',
   async run(r) {
     const { page } = r;
-    const tool = page.getByTestId('link-tool-plain-language-run');
+    const tool = page.getByTestId('link-tool-plain-language-glossary-run');
     const search = page.getByRole('searchbox');
     const matches = page.getByRole('region', { name: 'Best matches first' });
     await r.begin('/tools', tool, {
-      label: 'Plain language for tax and benefits',
+      label: 'Plain language benefits glossary',
       title: 'An agency writer in Pennsylvania must tell a household its SNAP will end',
       detail: 'Will the household understand the notice?',
-      where: 'appliedpolicysystems.com/tools/plain-language-for-tax-and-benefits',
+      where: 'appliedpolicysystems.com/tools/plain-language-public-benefits-glossary',
     });
     await r.say('The writer starts on the Tools page', page.getByRole('heading', { level: 1, name: 'Tools' }));
     await r.pause(2200);
@@ -59,7 +59,7 @@ export const video = {
       label: 'The result',
       title: `${swapCount} hard words swapped before the notice goes out`,
       detail: 'Each fix left has plain wording and its source.',
-      where: 'appliedpolicysystems.com/tools/plain-language-for-tax-and-benefits',
+      where: 'appliedpolicysystems.com/tools/plain-language-public-benefits-glossary',
     });
   },
 };

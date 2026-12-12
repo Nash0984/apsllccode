@@ -38,7 +38,7 @@ import {
 // The checker is a GOV.UK question flow: a start screen, one question per screen, the answer, and the model form.
 // Each screen has its own address (?step=), so the browser's Back button works. A question screen shows the
 // question, its answers and Continue; the rule behind it opens from "What the rule says" under the question.
-const TOOL_NAME = 'Check a medical exemption form';
+const TOOL_NAME = 'Medical exemption form checker';
 const SITE_TITLE = `${TOOL_NAME} | Applied Policy Systems`;
 const OFFLINE_URL = `${import.meta.env.BASE_URL}${OFFLINE_FILE}`;
 const REVIEW = 'review';
@@ -690,7 +690,7 @@ export default function MedicalExemptionFormChecker() {
       {!onQuestion && (
         <ToolAbout>
           <h3>Watch it used</h3>
-          <ToolWalkthrough video={TOOL_VIDEOS['check-a-medical-exemption-form']} />
+          <ToolWalkthrough video={TOOL_VIDEOS['medical-exemption-form-checker']} />
           <ToolFacts
             facts={[
               { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, <SourceLink source={{ label: `${SOURCES.frailRule.label}`, url: SOURCES.frailRule.url }} /> and <SourceLink source={{ label: `${SOURCES.medicaidVerify.label}`, url: SOURCES.medicaidVerify.url }} />, on {longDate(CHECKED_ON)}, as changed by <SourceLink source={SOURCES.frailRuling} /></> },

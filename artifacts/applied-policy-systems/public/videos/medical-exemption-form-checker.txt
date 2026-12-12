@@ -1,4 +1,4 @@
-Check a medical exemption form
+Medical exemption form checker
 
 A clinic gets a medical exemption form for SNAP and Medicaid. Does the patient need it, and does it ask too much?
 

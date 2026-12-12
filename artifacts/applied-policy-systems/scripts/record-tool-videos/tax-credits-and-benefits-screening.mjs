@@ -1,11 +1,11 @@
-// Screen a family for tax credits and SNAP: one tax site volunteer's story, from the Tools page to a family's refund and SNAP
+// Tax credits and SNAP screening: one tax site volunteer's story, from the Tools page to a family's refund and SNAP
 // estimate, opened by a title card and closed by a card with the outcome.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 export const video = {
-  name: 'screen-a-family-for-tax-credits-and-snap',
+  name: 'tax-credits-and-benefits-screening',
   async run(r) {
     const { page } = r;
-    const tool = page.getByTestId('link-tool-screen-a-family-run');
+    const tool = page.getByTestId('link-tool-tax-credits-run');
     const continueButton = page.getByRole('button', { name: 'Continue' });
     const months = page.getByRole('textbox', { name: /^Months they lived with the filer/ });
     const relation = page.getByRole('combobox', { name: 'How they are related to the filer' });
@@ -13,10 +13,10 @@ export const video = {
     const personNumber = page.getByRole('combobox', { name: 'Their number' });
     const person = (index) => page.getByText(`Person ${index + 1}`, { exact: true });
     await r.begin('/tools', tool, {
-      label: 'Screen a family for tax credits and SNAP',
+      label: 'Tax credits and SNAP screening',
       title: 'A tax site volunteer helps a single parent of two',
       detail: 'What can the family get back at tax time, and can they get SNAP too?',
-      where: 'appliedpolicysystems.com/tools/screen-a-family-for-tax-credits-and-snap',
+      where: 'appliedpolicysystems.com/tools/tax-credits-and-benefits-screening',
     });
     await r.say('The volunteer starts on the Tools page', page.getByRole('heading', { level: 1, name: 'Tools' }));
     await r.pause(2200);
@@ -127,7 +127,7 @@ export const video = {
       label: 'The outcome',
       title: refundText,
       detail: `${snapText.replace(/\.$/u, '')}, from the same answers.`,
-      where: 'appliedpolicysystems.com/tools/screen-a-family-for-tax-credits-and-snap',
+      where: 'appliedpolicysystems.com/tools/tax-credits-and-benefits-screening',
     });
   },
 };
