@@ -1,0 +1,40 @@
+import test from "node:test";
+import assert from "node:assert";
+import { onRequest } from "../../functions/api/tool-links.ts";
+import { DEFAULT_TOOL_LINKS, readToolLink, readToolLinks } from "../../server/toolLinks.ts";
+
+test("tool addresses come from the backend settings", async (t) => {
+  await t.test("with nothing set, the defaults apply and the quality control system has no link", () => {
+    assert.deepStrictEqual(readToolLinks({}), DEFAULT_TOOL_LINKS);
+    assert.strictEqual(DEFAULT_TOOL_LINKS.qcPlatform, "");
+    assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(" "), /onrender\.com/);
+  });
+
+  await t.test("a setting replaces its default", () => {
+    const links = readToolLinks({ TOOL_URL_QC_PLATFORM: "https://qc.example.org/app" });
+    assert.strictEqual(links.qcPlatform, "https://qc.example.org/app");
+    assert.strictEqual(links.policyNavigator, DEFAULT_TOOL_LINKS.policyNavigator);
+  });
+
+  await t.test("empty or off turns a link off", () => {
+    for (const value of ["", "  ", "off", "OFF"]) {
+      assert.strictEqual(readToolLink(value, "https://example.org/"), "", JSON.stringify(value));
+    }
+  });
+
+  await t.test("anything that is not a plain https address falls back to the default", () => {
+    const fallback = "https://example.org/";
+    for (const value of ["http://example.org", "javascript:alert(1)", "not a url", "https://user:pw@example.org", "//example.org"]) {
+      assert.strictEqual(readToolLink(value, fallback), fallback, value);
+    }
+  });
+
+  await t.test("GET /api/tool-links answers with the settings and a short cache time", async () => {
+    const res = await onRequest({ env: { TOOL_URL_PARTNER_REPORTING: "https://reports.example.gov/" } });
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.headers.get("cache-control"), "public, max-age=60");
+    const body = await res.json();
+    assert.strictEqual(body.links.partnerReporting, "https://reports.example.gov/");
+    assert.strictEqual(body.links.qcPlatform, "");
+  });
+});

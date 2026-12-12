@@ -219,7 +219,11 @@ test("Tools lists partner change reporting at its live address, with its sample 
   // Dec 6, 2026: the owner asked to add partner change reporting to the Tools page ("Add it now").
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
-  assert.match(tools, /const PARTNER_REPORTING = 'https:\/\/cpvp\.appliedpolicysystems\.com';/);
+  // Dec 12, 2026: tool addresses are backend settings (server/toolLinks.ts), not constants in the page.
+  const links = readFileSync(new URL("../server/toolLinks.ts", import.meta.url), "utf8");
+  assert.match(links, /partnerReporting: "https:\/\/cpvp\.appliedpolicysystems\.com",/);
+  assert.match(tools, /linkId: 'partnerReporting',/);
+  assert.doesNotMatch(tools, /https:\/\/[a-z.-]+\.(appliedpolicysystems\.com|onrender\.com|vercel\.app)/);
   assert.match(tools, /name: 'Partner change reporting',/);
   assert.match(tools, /The organizations, cases and keys are sample records/);
   assert.doesNotMatch(tools, /vercel\.app/);

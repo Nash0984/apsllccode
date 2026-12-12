@@ -3,3 +3,8 @@
 GEMINI_API_KEY=
 # GEMINI_MODEL=gemini-3.5-flash
 # Contact form email needs no variables. It goes through the aps-mailer Worker service binding.
+# Addresses of the tools that open on their own site. Unset uses the default in server/toolLinks.ts.
+# Set to "off" (or leave empty) to hide a tool's link until it has a live address. Must be https.
+# TOOL_URL_POLICY_NAVIGATOR=https://tax-benefits-policy-system.vercel.app
+# TOOL_URL_QC_PLATFORM=
+# TOOL_URL_PARTNER_REPORTING=https://cpvp.appliedpolicysystems.com
