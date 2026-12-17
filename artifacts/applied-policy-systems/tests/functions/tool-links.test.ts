@@ -4,10 +4,10 @@ import { onRequest } from "../../functions/api/tool-links.ts";
 import { DEFAULT_TOOL_LINKS, readToolLink, readToolLinks } from "../../server/toolLinks.ts";
 
 test("tool addresses come from the backend settings", async (t) => {
-  await t.test("with nothing set, the defaults apply and the quality control system has no link", () => {
+  await t.test("with nothing set, the defaults apply and use live tool addresses", () => {
     assert.deepStrictEqual(readToolLinks({}), DEFAULT_TOOL_LINKS);
-    assert.strictEqual(DEFAULT_TOOL_LINKS.qcPlatform, "");
-    assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(" "), /onrender\.com/);
+    assert.strictEqual(DEFAULT_TOOL_LINKS.qcPlatform, "https://qc.appliedpolicysystems.com");
+    assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(" "), /onrender\.com|vercel\.app/);
   });
 
   await t.test("a setting replaces its default", () => {
@@ -35,6 +35,6 @@ test("tool addresses come from the backend settings", async (t) => {
     assert.strictEqual(res.headers.get("cache-control"), "public, max-age=60");
     const body = await res.json();
     assert.strictEqual(body.links.partnerReporting, "https://reports.example.gov/");
-    assert.strictEqual(body.links.qcPlatform, "");
+    assert.strictEqual(body.links.qcPlatform, "https://qc.appliedpolicysystems.com");
   });
 });
