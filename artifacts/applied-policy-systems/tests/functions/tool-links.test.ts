@@ -7,7 +7,7 @@ test("tool addresses come from the backend settings", async (t) => {
   await t.test("with nothing set, the defaults apply and the quality control system has no link", () => {
     assert.deepStrictEqual(readToolLinks({}), DEFAULT_TOOL_LINKS);
     assert.strictEqual(DEFAULT_TOOL_LINKS.qcPlatform, "");
-    assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(" "), /onrender\.com/);
+    assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(" "), /onrender\.com|vercel\.app/);
   });
 
   await t.test("a setting replaces its default", () => {
