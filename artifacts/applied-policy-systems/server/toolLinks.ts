@@ -15,11 +15,10 @@ export const TOOL_LINK_SETTINGS: Record<ToolLinkId, "TOOL_URL_POLICY_NAVIGATOR" 
 
 /**
  * Used when a setting is not set, and by the page when the settings endpoint cannot be reached.
- * The quality control system is off until it has a live address: its Render service is suspended.
- */
+ * */
 export const DEFAULT_TOOL_LINKS: ToolLinks = {
   policyNavigator: "https://tax-benefits-policy-system-production-7d3854b0.up.railway.app",
-  qcPlatform: "",
+  qcPlatform: "https://qc.appliedpolicysystems.com",
   partnerReporting: "https://cpvp.appliedpolicysystems.com",
 };
 
