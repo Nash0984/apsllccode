@@ -2302,9 +2302,9 @@
       "usc_title": null,
       "usc_section": null,
       "citation_label": "Alaska Division of Public Assistance (DPA)",
-      "authority_url": "https://dhss.alaska.gov/dpa/",
+      "authority_url": "https://health.alaska.gov/en/division-of-public-assistance/",
       "staff_qc_operational_note": "Agency: Alaska Division of Public Assistance. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-19"
     },
     {
       "binding_id": "bind-org-system-ak-federal",
@@ -3050,9 +3050,9 @@
       "usc_title": null,
       "usc_section": null,
       "citation_label": "Division of Welfare and Supportive Services (DWSS)",
-      "authority_url": "https://dwss.nv.gov",
+      "authority_url": "https://www.dss.nv.gov/",
       "staff_qc_operational_note": "Nevada Operations Modernization Automation for Data Systems (DWSS). Agency: Division of Welfare and Supportive Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-19"
     },
     {
       "binding_id": "bind-org-system-nv-federal",
@@ -3118,9 +3118,9 @@
       "usc_title": null,
       "usc_section": null,
       "citation_label": "Human Services Department (HSD)",
-      "authority_url": "https://www.hsd.state.nm.us",
+      "authority_url": "https://www.hca.nm.gov/",
       "staff_qc_operational_note": "Automated System Program and Eligibility Network. Agency: Human Services Department. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-19"
     },
     {
       "binding_id": "bind-org-system-nm-federal",
