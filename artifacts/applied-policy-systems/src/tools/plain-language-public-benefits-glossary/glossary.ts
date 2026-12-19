@@ -43,7 +43,7 @@ export interface Binding {
   /** True when authority_url opens an Internet Archive copy because the government page was taken down. */
   authority_is_archived_copy?: boolean;
 }
-interface ParameterSlot { param_key: string; label: string; show_on_card?: boolean; value_kind: string }
+interface ParameterSlot { param_key: string; label: string; show_on_card?: boolean; value_kind: string; last_verified_date?: string }
 export interface ParameterResult {
   status: string;
   rendered_text?: string;
@@ -247,7 +247,7 @@ export const TERMS: Term[] = REPO.entries
     };
   });
 
-export const PROGRAMS = [...new Set(TERMS.map((term) => term.program))].sort();
+export const PROGRAMS = [...new Set(TERMS.map((term) => term.program))].sort((a, b) => a.localeCompare(b));
 
 // Escapes the characters a regular expression treats as special, so a search word is matched as typed:
 // "7 CFR 273.2" matches the dot itself; plain "income" passes through unchanged.
@@ -405,7 +405,7 @@ function valuePlace(term: Term, jurisdiction: string) {
   return jurisdiction === 'ALL' ? 'US' : jurisdiction;
 }
 
-function ruleValue(label: string, code: string, result: ParameterResult, asOf: string): RuleValue {
+function ruleValue(label: string, code: string, result: ParameterResult, asOf: string, checkedOn?: string): RuleValue {
   if (result.status === 'verified') {
     return {
       label,
@@ -414,7 +414,7 @@ function ruleValue(label: string, code: string, result: ParameterResult, asOf: s
       text: result.rendered_text ?? '',
       dateLabel: result.date_label,
       since: result.effective_from_plain,
-      source: { label: result.authority_citation ?? '', url: result.authority_url ?? '' },
+      source: { label: result.authority_citation ?? '', url: result.authority_url ?? '', checkedOn: checkedOn ?? null },
     };
   }
   const reason = result.error && !result.error.startsWith('Fail-closed') ? ` ${result.error}` : '';
@@ -431,7 +431,8 @@ export function ruleValues(term: Term, jurisdiction: string, asOf: string): { va
     .flatMap((slot) => (place === 'US' && slot.value_kind === 'household_schedule' ? ALASKA_AND_HAWAII : [place])
       .map((code) => ({ slot, code, result: REPO.resolveParameter(slot.param_key, code, asOf, ONE_PERSON) })));
   return {
-    values: resolved.map(({ slot, code, result }) => ruleValue(slot.label, code, result, asOf)),
+    // last_verified_date: the day each value was read in its primary source (added 2026-12-19; see src/tools/README.md).
+    values: resolved.map(({ slot, code, result }) => ruleValue(slot.label, code, result, asOf, slot.last_verified_date)),
     notes: [...new Set(resolved.map(({ result }) => result.card_note ?? '').filter(Boolean))],
   };
 }

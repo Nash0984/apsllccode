@@ -31,11 +31,13 @@ export default function Privacy() {
 
         <h2>Tools</h2>
         <p>
-          Four tools run in your browser: Tax credits and SNAP screening, Benefits by immigration status, the Medical
+          Four tools run in your browser: Tax help and benefits in one visit, Benefits by immigration status, the Medical
           exemption form checker and the Plain language benefits glossary. What you enter there is not sent to a
           server. The screening, the immigration status lookup and the form checker keep it in that browser tab, so
           a reload keeps it, and it clears when you close the tab. The glossary keeps nothing. The one-file copies of
-          the form checker and the glossary, and anything you print, stay on your device.
+          the form checker and the glossary, and anything you print, stay on your device. To get the program rules it
+          uses, the screening asks the rules service of the benefit and tax rules repository for one published
+          release by its id. That request names only the release and the rules, never anything you typed.
         </p>
         <p>
           The Tax and Benefits Policy Navigator runs on its own site, hosted by Railway. Its public pages need no

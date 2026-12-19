@@ -183,3 +183,4 @@
   .form-checker.uswds-tool .model-form .usa-textarea { height: 2.4em; }
   @page { size: letter; margin: .5in; }
 }
+.checker-rule-record { color: var(--muted); font-size: .95rem; }

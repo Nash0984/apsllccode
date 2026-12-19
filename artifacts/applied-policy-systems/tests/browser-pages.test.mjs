@@ -153,22 +153,16 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     }
     await tool.setViewportSize({ width: 390, height: 900 });
 
+    // The intake as grahamoneill.com runs it (Dec 19, 2026): the filled-in sample without consents shows the return
+    // only; with both consents signed, the SNAP check runs too. The figures match grahamoneill.com's own test.
     await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
-    await tool.getByTestId('button-wages-2220000').click();
+    await tool.getByRole('heading', { level: 1, name: 'Tax help and benefits in one visit' }).waitFor();
+    await tool.getByTestId('button-sample-unsigned').click();
     await tool.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
-    await tool.getByRole('button', { name: 'Yes, check for SNAP' }).click();
-    await tool.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
+    assert.equal(await tool.getByTestId('text-snap-estimate').count(), 0, 'no SNAP figure without a consent to use');
     await tool.getByRole('button', { name: 'Start again' }).click();
-    await tool.getByRole('button', { name: 'Start now', exact: true }).click();
-    await tool.getByTestId('button-marital-married').check();
-    await tool.getByLabel('The filer\'s age').fill('35');
-    await tool.getByLabel('The filer\'s taxpayer ID number').selectOption('ssn_work');
-    await tool.getByLabel('The spouse\'s age').fill('34');
-    await tool.getByLabel('The spouse\'s taxpayer ID number').selectOption('ssn_work');
-    await tool.getByRole('button', { name: 'Continue' }).click();
-    await tool.getByTestId('button-filing-status-married_filing_jointly').waitFor();
-    await tool.goBack();
-    assert.equal(await tool.getByTestId('button-marital-married').isChecked(), true, 'Back keeps the screening answer');
+    await tool.getByTestId('button-sample-signed').click();
+    await tool.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
     assert.ok(await fits(), 'the screening overflows at 390px');
 
     await tool.goto(`${base}/tools/benefits-by-immigration-status`);

@@ -17,7 +17,6 @@ import './tools/tools.css';
 // The addresses of tools on their own sites are backend settings (server/toolLinks.ts), not code.
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
-const FREE_HOST_SITE = 'Opens on its own site, on a free host.';
 const OWN_SITE = 'Opens on its own site.';
 
 type Tool = {
@@ -48,13 +47,13 @@ type Tool = {
 const TOOLS: Tool[] = [
   {
     id: 'tool-screening',
-    name: 'Tax credits and SNAP screening',
+    name: 'Tax help and benefits in one visit',
     href: '/tools/tax-credits-and-benefits-screening',
-    action: 'Run the screening',
+    action: 'Open the intake',
     testId: 'link-tool-tax-credits-run',
-    answers: 'What a family gets back at tax time, who counts for each credit, and what SNAP they may get, leaving out utility allowances.',
-    purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This answers both from one set of answers, with the rule behind each figure.',
-    forWhom: 'Families, tax site volunteers and SNAP outreach workers',
+    answers: 'A family\'s federal refund and the earned income credit where it lives, then a check of food, health, energy, school meal and cash help programs from the same intake. SNAP estimates include standard utility allowances where the shared rules hold them.',
+    purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This shows the next steps and where one program opens another, and the taxpayer chooses which checks may use their tax answers and what a referral may share.',
+    forWhom: 'Free tax site teams and benefits outreach partners',
     where: IN_BROWSER,
     video: TOOL_VIDEOS['tax-credits-and-benefits-screening'],
     guides: ['verify-what-the-rules-require'],
@@ -90,7 +89,7 @@ const TOOLS: Tool[] = [
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
-    answers: 'What a benefits word means in plain words and the rule behind it, and whether a notice reads plainly.',
+    answers: 'What a benefits word means in plain words and the rule behind it, whether a notice reads plainly, and whether a text message is short enough and free of scam patterns.',
     purpose: 'Hard words in notices lead people to stop reading, miss a deadline and lose help. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
     forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
     where: IN_BROWSER,
@@ -106,7 +105,7 @@ const TOOLS: Tool[] = [
     answers: 'What a household may qualify for, what a rule says in its sources\' own words, and how a rule changed between two years, for federal rules and the jurisdictions it covers.',
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
-    where: FREE_HOST_SITE,
+    where: OWN_SITE,
     video: TOOL_VIDEOS['tax-and-benefits-policy-navigator'],
     guides: ['guardrails-that-protect-access'],
     more: (

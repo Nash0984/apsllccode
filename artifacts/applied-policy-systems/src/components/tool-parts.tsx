@@ -9,8 +9,42 @@ import { sourceRecordNote } from '../tools/source-record';
  * that opens an Internet Archive copy because the government page is gone.
  */
 export interface Source { label: string; url: string; detail?: string | null; checkedOn?: string | null; archivedCopy?: boolean }
+/** A shared rule a line reads: its id in Nash0984/benefit-and-tax-rules and the day its version starts. */
+export interface LineRule { id: string; title: string; versionFrom: string }
 /** A worksheet line. `entered` marks an amount the visitor typed, which has no rule behind it. */
-export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean }
+export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean; rule?: LineRule }
+
+/** A day written out, such as January 1, 2026. */
+export const writtenDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+/**
+ * Start days the shared rules hold that are not legal start dates: 2000-01-01 came from the qc_platform import and
+ * 2016-12-22 is the earliest eCFR version the import could read (rule start-date findings of 2026-12-12). A rule
+ * version that starts on one of them shows no start day.
+ */
+const STAND_IN_START_DAYS = new Set(['2000-01-01', '2016-12-22']);
+/** The day a rule version took effect, written out, or null when the shared rules hold only a stand-in day. */
+export const ruleStartDay = (day: string) => (STAND_IN_START_DAYS.has(day) ? null : writtenDay(day));
+
+/**
+ * The shared rules behind a figure, for a reviewer: each rule's title, its id in Nash0984/benefit-and-tax-rules and the
+ * day its version took effect, where that day is known. It starts closed, so the answer reads in plain words first.
+ */
+export function RuleDetails({ rules, label = 'Rule details' }: { rules: LineRule[]; label?: string }) {
+  const unique = rules.filter((rule, index) => rules.findIndex((other) => other.id === rule.id) === index);
+  if (unique.length === 0) return null;
+  return (
+    <details className="screen-rule-details">
+      <summary>{label}</summary>
+      <ul>
+        {unique.map((rule) => {
+          const from = ruleStartDay(rule.versionFrom);
+          return <li key={rule.id}>{rule.title}: shared rule <code>{rule.id}</code>{from ? `, version in force from ${from}` : ''}.</li>;
+        })}
+      </ul>
+    </details>
+  );
+}
 
 const CENTS_PER_DOLLAR = 100;
 const CENT_DIGITS = 2;
@@ -47,32 +81,45 @@ export function SourceLink({ source }: { source: Source }) {
   );
 }
 
+/** The same citation once: a line that reads several rules can name one source many times. */
+export const uniqueSources = (sources: Source[]) =>
+  sources.filter((source, index) => sources.findIndex((other) => other.url === source.url && other.label === source.label && (other.detail ?? '') === (source.detail ?? '')) === index);
+
 export function Sources({ sources, empty = 'Worked out from the lines above' }: { sources: Source[]; empty?: string }) {
-  if (sources.length === 0) return <>{empty}</>;
-  return <>{sources.map((source, index) => <span key={`${source.url}-${index}`}>{index > 0 ? '; ' : ''}<SourceLink source={source} /></span>)}</>;
+  const shown = uniqueSources(sources);
+  if (shown.length === 0) return <>{empty}</>;
+  return <>{shown.map((source, index) => <span key={`${source.url}-${index}`}>{index > 0 ? '; ' : ''}<SourceLink source={source} /></span>)}</>;
 }
 
+/**
+ * A worksheet as a table: each line's name is its row header, then the amount and the legal sources. Native table
+ * semantics remain in place when narrow screens stack the cells. The shared rules behind the lines sit in a closed
+ * "Rule details" list under the table.
+ */
 export function LinesTable({ caption, lines }: { caption: string; lines: Line[] }) {
   return (
-    <table className="tool-table">
-      <caption className="sr-only">{caption}</caption>
-      <thead>
-        <tr>
-          <th scope="col">Line</th>
-          <th scope="col">Amount</th>
-          <th scope="col">Source</th>
-        </tr>
-      </thead>
-      <tbody>
-        {lines.map((line) => (
-          <tr key={line.label}>
-            <td data-label="Line">{line.label}</td>
-            <td data-label="Amount">{money(line.cents)}</td>
-            <td data-label="Source">{line.entered ? 'Entered above' : <Sources sources={line.sources} />}</td>
+    <>
+      <table className="tool-table">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Line</th>
+            <th scope="col">Amount</th>
+            <th scope="col">Source</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {lines.map((line) => (
+            <tr key={line.label}>
+              <th scope="row" data-label="Line">{line.label}</th>
+              <td data-label="Amount">{money(line.cents)}</td>
+              <td data-label="Source">{line.entered ? 'Entered above' : <Sources sources={line.sources} />}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <RuleDetails rules={lines.flatMap((line) => (line.rule ? [line.rule] : []))} label={`Rule details for ${caption.charAt(0).toLowerCase()}${caption.slice(1)}`} />
+    </>
   );
 }
 
@@ -192,9 +239,12 @@ export function ToolBar({ name, links }: { name: string; links: { href: string; 
   return (
     <nav className="tool-bar" aria-label={name}>
       <a className="tool-bar-name" href="#main">{name}</a>
-      <ul>
-        {links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}
-      </ul>
+      {/* An empty list reads to a screen reader as "list, 0 items", so a tool with no parts to link leaves it out. */}
+      {links.length > 0 && (
+        <ul>
+          {links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      )}
     </nav>
   );
 }
