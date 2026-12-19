@@ -25,126 +25,30 @@ layout:
 
 # Changelog
 
-
+Changes to the sources that the Applied Policy Systems tools cite, newest first. The same list is on the site at [Source changes](https://appliedpolicysystems.com/tools/source-changes), and each tool shows the day its sources were last checked beside each link.
 
 {% updates format="full" %}
-{% update date="2025-12-03" tags="feature,improvement,fix" %}
-## Product update
+{% update date="2026-12-19" tags="fix" %}
+## Source changes, December 19, 2026
 
-See what’s new and improved in our latest update.
+* **All tools:** Each source now shows the day it was last checked, and a link that opens an archived copy says so. So a reader can see how current each source is without opening it.
+* **Plain language benefits glossary:** The TANF sanction term now cites 45 CFR 261.56, and its note follows that section's words. 45 CFR 261.15 is reserved and no longer in force. 45 CFR 261.56 holds the same protection for a single parent of a child under 6 who cannot get child care.
+* **Plain language benefits glossary:** 21 citations of digital.gov's "Familiar terms" page now open an archived copy of that page. digital.gov took the page down.
+* **Plain language benefits glossary:** Utah's Home Energy Assistance Target (HEAT) program links to its current page. The old address sent readers to a sign-in page.
+* **Plain language benefits glossary:** The Alaska, Nevada and New Mexico benefit agencies link to each agency's current site. New Mexico's entry names the Health Care Authority. The old addresses moved. New Mexico's Human Services Department became the Health Care Authority on July 1, 2024.
+* **Benefits by immigration status:** California's July 2025 immigration status table from the Department of Health Care Services now opens an archived copy. The department took the table down.
+* **Tax credits and SNAP screening:** The rules behind the SNAP screen link to the fiscal year 2026 SNAP cost-of-living memo at the address Alaska serves it at now. The old address stopped working. The memo is the same.
 
-<div align="left"><figure><img src="https://gitbookio.github.io/onboarding-template-images/placeholder.png" alt=""><figcaption></figcaption></figure></div>
-
-### Product feature
-
-* Feature description
-* Feature description
-
-### Product feature
-
-* Feature description
-* Feature description
-
-<a href="2026/product-update.md" class="button primary">Read full update</a><a href="https://gitbook.com/" class="button secondary">Documentation</a>
-
-<details>
-
-<summary>Improved</summary>
-
-* Product improvement
-* Product improvement
-* Product improvement
-* Product improvement
-* Product improvement
-
-</details>
-
-<details>
-
-<summary>Fixed</summary>
-
-* Product fix
-* Product fix
-* Product fix
-* Product fix
-* Product fix
-
-</details>
+<a href="2026/source-changes-2026-12-19.md" class="button primary">Read the changes</a>
 {% endupdate %}
 
-{% update date="2026-05-08" tags="feature,fix" %}
-## Product update
+{% update date="2026-12-12" tags="fix" %}
+## Source changes, December 12, 2026
 
-See what’s new and improved in our latest update.
+* **Plain language benefits glossary:** Florida's benefit system links to the Department of Children and Families' public benefits page. Florida retired the old ACCESS page.
+* **Benefits by immigration status:** 42 U.S.C. 1395mmm and 42 U.S.C. 1436a link to their current pages on the U.S. Code site. The old addresses stopped working.
 
-<div align="left"><figure><img src="https://gitbookio.github.io/onboarding-template-images/placeholder.png" alt=""><figcaption></figcaption></figure></div>
-
-### Product feature
-
-* Feature description
-* Feature description
-
-<a href="2026/product-update-1.md" class="button primary">Read full update</a><a href="https://gitbook.com/" class="button secondary">Documentation</a>
-
-<details>
-
-<summary>Fixed</summary>
-
-* Product fix
-* Product fix
-* Product fix
-* Product fix
-* Product fix
-
-</details>
+<a href="2026/source-changes-2026-12-12.md" class="button primary">Read the changes</a>
 {% endupdate %}
 
-{% update date="2025-11-18" tags="improvement,fix" %}
-## Product update
-
-See what’s new and improved in our latest update.
-
-<a href="2025/product-update.md" class="button primary">Read full update</a><a href="https://gitbook.com/" class="button secondary">Documentation</a>
-
-<details>
-
-<summary>Improved</summary>
-
-* Product improvement
-* Product improvement
-* Product improvement
-* Product improvement
-* Product improvement
-
-</details>
-
-<details>
-
-<summary>Fixed</summary>
-
-* Product fix
-* Product fix
-* Product fix
-* Product fix
-* Product fix
-
-</details>
-{% endupdate %}
-
-{% update date="2025-06-09" tags="feature" %}
-## Product update
-
-See what’s new and improved in our latest update.
-
-
-
-<div align="left"><figure><img src="https://gitbookio.github.io/onboarding-template-images/placeholder.png" alt=""><figcaption></figcaption></figure></div>
-
-### Product feature
-
-* Feature description
-* Feature description
-
-<a href="2025/product-update-1.md" class="button primary">Read full update</a><a href="https://gitbook.com/" class="button secondary">Documentation</a>
-{% endupdate %}
 {% endupdates %}

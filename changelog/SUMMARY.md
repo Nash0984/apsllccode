@@ -4,10 +4,5 @@
 
 ## 2026
 
-* [Product update](2026/product-update.md)
-* [Product update](2026/product-update-1.md)
-
-## 2025
-
-* [Product update](2025/product-update.md)
-* [Product update](2025/product-update-1.md)
+* [Source changes, December 19, 2026](2026/source-changes-2026-12-19.md)
+* [Source changes, December 12, 2026](2026/source-changes-2026-12-12.md)

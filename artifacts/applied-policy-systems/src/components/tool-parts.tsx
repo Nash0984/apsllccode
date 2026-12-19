@@ -2,8 +2,13 @@
 // typed amount fields. Each tool keeps its own rules and copy; these only draw them the same way.
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import type { ToolVideo } from '../content/tool-videos';
+import { sourceRecordNote } from '../tools/source-record';
 
-export interface Source { label: string; url: string; detail?: string | null }
+/**
+ * A source a tool cites. `checkedOn` is the YYYY-MM-DD day the source was last checked; `archivedCopy` marks a link
+ * that opens an Internet Archive copy because the government page is gone.
+ */
+export interface Source { label: string; url: string; detail?: string | null; checkedOn?: string | null; archivedCopy?: boolean }
 /** A worksheet line. `entered` marks an amount the visitor typed, which has no rule behind it. */
 export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean }
 
@@ -30,12 +35,14 @@ export function StepHeading({ id, number, children }: { id: string; number: numb
   );
 }
 
-/** A source as a link, with the part of it the line relies on. */
+/** A source as a link, with the part of it the line relies on, then whether it is an archived copy and when it was last checked. */
 export function SourceLink({ source }: { source: Source }) {
+  const note = sourceRecordNote(source);
   return (
     <span className="screen-cite">
       <a href={source.url}>{source.label}</a>
       {source.detail ? `, ${source.detail}` : ''}
+      {note ? <span className="source-record"> ({note})</span> : null}
     </span>
   );
 }

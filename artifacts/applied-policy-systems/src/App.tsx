@@ -15,6 +15,7 @@ const TaxCreditsAndBenefitsScreening = lazy(() => import('./pages/tools/tax-cred
 const BenefitsByImmigrationStatus = lazy(() => import('./pages/tools/benefits-by-immigration-status'));
 const MedicalExemptionFormChecker = lazy(() => import('./pages/tools/medical-exemption-form-checker'));
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('./pages/tools/plain-language-public-benefits-glossary'));
+const SourceChanges = lazy(() => import('./pages/tools/source-changes'));
 const Guides = lazy(() => import('./pages/Guides'));
 const GuardrailsThatProtectAccess = lazy(() => import('./pages/guides/guardrails-that-protect-access'));
 const AccessMetricsForAiTools = lazy(() => import('./pages/guides/access-metrics-for-ai-tools'));
@@ -37,6 +38,7 @@ const pages = {
   '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
   '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
+  '/tools/source-changes': SourceChanges,
   '/guides': Guides,
   '/guides/guardrails-that-protect-access': GuardrailsThatProtectAccess,
   '/guides/access-metrics-for-ai-tools': AccessMetricsForAiTools,
