@@ -17,7 +17,7 @@
       "date": "2026-12-19",
       "tool": "Plain language benefits glossary",
       "change": "21 citations of digital.gov's \"Familiar terms\" page now open an archived copy of that page.",
-      "reason": "digital.gov took the page down."
+      "reason": "The page now shows a Page Not Found error on digital.gov."
     },
     {
       "date": "2026-12-19",
@@ -33,9 +33,15 @@
     },
     {
       "date": "2026-12-19",
+      "tool": "Plain language benefits glossary",
+      "change": "Illinois's benefit agency links to the Department of Human Services site at www.dhs.state.il.us.",
+      "reason": "The old address, www.dhs.illinois.gov, does not load."
+    },
+    {
+      "date": "2026-12-19",
       "tool": "Benefits by immigration status",
       "change": "California's July 2025 immigration status table from the Department of Health Care Services now opens an archived copy.",
-      "reason": "The department took the table down."
+      "reason": "The table now shows a Page Not Found error on the department's site."
     },
     {
       "date": "2026-12-19",
