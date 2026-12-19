@@ -6,6 +6,7 @@ import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '../.
 import { TOOL_VIDEOS } from '../../content/tool-videos';
 import CROSSWALK from '../../tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
 import JURISDICTION_RULES from '../../tools/benefits-by-immigration-status/jurisdiction-rules.json' with { type: 'json' };
+import { answerOn, type EffectiveAnswer } from '../../tools/benefits-by-immigration-status/effective';
 import sampleGreenCard from '../../tools/benefits-by-immigration-status/sample-green-card.webp';
 import sampleI94 from '../../tools/benefits-by-immigration-status/sample-i94.webp';
 import sampleWorkPermit from '../../tools/benefits-by-immigration-status/sample-work-permit.webp';
@@ -32,15 +33,17 @@ type PlaceAnswer =
 const RULES = JURISDICTION_RULES as { asOf: string; federalOptions: QuotedSource[]; leftOut: { name: string; reason: string }[]; jurisdictions: Place[] };
 const PLACES: Place[] = RULES.jurisdictions;
 const PROGRAMS: Program[] = CROSSWALK.programs;
+/** Answers that change on a day the law sets. The page reads today's date each time it shows an answer. */
+const EFFECTIVE: EffectiveAnswer[] = CROSSWALK.effective;
 const STATUSES: Status[] = CROSSWALK.statuses;
 const ANSWER_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'C', 'U'];
 const KEY_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'U'];
-const AS_OF = new Date(`${CROSSWALK.asOf}T12:00:00Z`).toLocaleDateString('en-US', {
-  month: 'long',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+const writtenDay = (isoDate: string) =>
+  new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const AS_OF = writtenDay(CROSSWALK.asOf);
+/** The state and city rules have their own day and their own gap. */
+const PLACES_AS_OF = writtenDay(RULES.asOf);
+const PLACES_NOTE = `State and city rules were read on ${PLACES_AS_OF}. Pennsylvania's list of its newest operations memos could not be read, so a memo issued after November 1, 2026 may be missing.`;
 const M274 =
   'https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/130-acceptable-documents-for-verifying-employment-authorization-and-identity/131-list-a-documents-that-establish-identity-and-employment-authorization';
 const SAVE = 'https://www.uscis.gov/save/commonly-used-immigration-documents';
@@ -201,7 +204,9 @@ function placeAnswer(placeId: string, programId: string, statusId: string): Plac
 /** The answer mark that shows for a status and program where the person lives: the jurisdiction's, or else federal. */
 function codeFor(status: Status, index: number, placeId: string) {
   const local = placeId ? placeAnswer(placeId, PROGRAMS[index].id, status.id) : null;
-  return local?.kind === 'rule' ? local.rule.answer : status.answers[index];
+  if (local?.kind === 'rule') return local.rule.answer;
+  const today = new Date().toISOString().slice(0, 'YYYY-MM-DD'.length);
+  return answerOn(status.answers[index], status.id, PROGRAMS[index].id, today, EFFECTIVE);
 }
 
 /** A jurisdiction's source as the shared source line takes it: checked on the day it was read. */
@@ -715,8 +720,8 @@ export default function BenefitsByImmigrationStatus() {
         </p>
         <p className="status-private">Nothing you type is sent.</p>
         <p className="status-byline">
-          We built this because since 2025 one card can mean a dozen answers. Each answer was checked against its law, rule or court
-          order on {AS_OF}.
+          We built this because since 2025 one card can mean a dozen answers. Each federal answer was checked against its law, rule or
+          court order on {AS_OF}. {PLACES_NOTE}
         </p>
         <section className="status-other-ways" aria-labelledby="status-other-ways-title">
           <h2 id="status-other-ways-title">Other ways to check</h2>
@@ -788,7 +793,7 @@ export default function BenefitsByImmigrationStatus() {
     const doc = docById(view.doc) ?? DOCUMENTS[0];
     let message: string | null = null;
     if (problem?.kind === 'empty') message = `Enter the code from the ${doc.name.toLowerCase()}`;
-    if (problem?.kind === 'none') message = `No status on this page uses the code "${problem.code ?? ''}". Check it against the picture.`;
+    if (problem?.kind === 'none') message = `No status on this page uses the code "${problem.code ?? ''}". It may belong to a status this page does not cover. Check it against the picture, or choose a status instead.`;
     step = (
       <>
         {backLink(PAPERS)}
@@ -1036,7 +1041,7 @@ export default function BenefitsByImmigrationStatus() {
           facts={[
             {
               term: 'Checked',
-              detail: `Against each law, rule or court order on ${AS_OF}`,
+              detail: `Federal answers against each law, rule or court order on ${AS_OF}. ${PLACES_NOTE}`,
             },
             {
               term: 'Covers',
@@ -1052,7 +1057,7 @@ export default function BenefitsByImmigrationStatus() {
         <h3>Why we built it</h3>
         <p>
           Caseworkers, benefits navigators and volunteer tax preparers read these codes by hand. Since 2025, one card can mean a dozen
-          different answers. We checked every answer against its law, rule or court order on {AS_OF}.
+          different answers. We checked every federal answer against its law, rule or court order on {AS_OF}. {PLACES_NOTE}
         </p>
         <h3>Use it with clients</h3>
         <ul>
@@ -1117,7 +1122,7 @@ export default function BenefitsByImmigrationStatus() {
 function HowSure({ status }: { status?: Status }) {
   return (
     <Tip label="How sure is this?" testId="button-how-sure">
-      <p>Checked against each law, rule or court order on {AS_OF}.</p>
+      <p>Federal answers were checked against each law, rule or court order on {AS_OF}. {PLACES_NOTE}</p>
       {status && <p>Papers that show this status: {status.documents}.</p>}
       <p>
         The agency makes the decision after it checks status in SAVE. Where an answer reads "Some people or some places," "Not settled" or
@@ -1409,10 +1414,18 @@ function AllStatuses({
           </li>
         )}
       </ul>
+      {/* On a narrow screen the table's column headings are hidden, so each program gets a link here. */}
+      <ul className="status-program-links" aria-label="Open one program">
+        {PROGRAMS.map((program) => (
+          <li key={program.id}>
+            <a {...stepLink({ step: 'answers', program: program.id, doc: 'table' })} data-testid={`link-program-${program.id}`}>{program.shortName}</a>
+          </li>
+        ))}
+      </ul>
       <div className="status-grid-wrap" tabIndex={0} role="region" aria-labelledby="status-grid-caption">
         <table className="status-grid">
           <caption id="status-grid-caption">
-            {where ? `Benefits by immigration status in ${where}` : 'Federal benefits by immigration status'}, as of {AS_OF}
+            {where ? `Benefits by immigration status in ${where}` : 'Federal benefits by immigration status'}, as of {where ? PLACES_AS_OF : AS_OF}
           </caption>
           <thead>
             <tr>
