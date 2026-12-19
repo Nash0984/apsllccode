@@ -34,6 +34,9 @@
       "artifacts/applied-policy-systems/src/tools/plain-language-public-benefits-glossary/*",
       "artifacts/applied-policy-systems/src/pages/tools/plain-language-public-benefits-glossary*",
       "artifacts/applied-policy-systems/scripts/record-tool-videos/plain-language-public-benefits-glossary.mjs"
+    ],
+    "tax-and-benefits-policy-navigator": [
+      "artifacts/applied-policy-systems/scripts/record-tool-videos/tax-and-benefits-policy-navigator.mjs"
     ]
   }
 }
