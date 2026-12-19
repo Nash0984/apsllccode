@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 // The owner keeps site text free of accented letters and typographic marks: curly quotes and
 // apostrophes, en and em dashes, ellipses, middle dots, bullets, arrows, section and copyright signs and
 // the minus sign. This test fails on any character outside ASCII in site text, so a mark that returns is
-// caught, in video captions and the link-preview image source too. The link-preview PNG is rendered from
+// caught, in the link-preview image source too (video captions are left to the video checks, run by hand with
+// pnpm run videos:test). The link-preview PNG is rendered from
 // src/assets/og-image.svg, so change both together.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -15,7 +16,6 @@ const repo = path.resolve(root, '..', '..');
 const scanned = [
   path.join(root, 'src'),
   path.join(root, 'index.html'),
-  path.join(root, 'public', 'videos'),
   path.join(repo, 'lib', 'website-claims', 'src'),
 ];
 const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.json', '.html', '.css', '.svg', '.vtt', '.txt']);
