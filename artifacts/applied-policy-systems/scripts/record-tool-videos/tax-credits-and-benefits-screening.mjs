@@ -7,7 +7,7 @@
 // license-review register, so the recorder is not copied here; `pnpm run videos:record` makes the older 1280 by 800 style.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 /** The tool's name as its page shows it. */
-const TOOL_NAME = 'Tax help and benefits in one visit';
+const TOOL_NAME = 'Tax Help and Benefits in One Visit';
 
 /**
  * The end card's line, from the figures the results show: the SNAP amount, how many people may get Medicaid or CHIP,
