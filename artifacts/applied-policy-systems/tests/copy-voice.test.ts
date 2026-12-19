@@ -69,7 +69,7 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
   assert.match(pages["/contact"].description, /\bTell us\b/);
   assert.match(pages["/privacy"].description, /^What information this website collects/);
   assert.match(pages["/terms"].description, /^Terms for using the Applied Policy Systems website/);
-  assert.match(pages["/tools"].description, /^Run the tax credits and SNAP screening/);
+  assert.match(pages["/tools"].description, /^Run the tax help and benefits intake/);
   assert.equal("/demos" in pages, false, "the Tools page replaced the Demos page");
   assert.equal(notFound.title, "Page not found | Applied Policy Systems");
   assert.match(notFound.description, /could not be found/);
@@ -165,7 +165,7 @@ test("Every tool keeps the grahamoneill.com name, address and ids", () => {
   // voice, so only the names, page addresses, row ids and test ids are checked here.
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   const rows: Array<[string, string, string]> = [
-    ["tool-screening", "Tax credits and SNAP screening", "link-tool-tax-credits-run"],
+    ["tool-screening", "Tax help and benefits in one visit", "link-tool-tax-credits-run"],
     ["tool-immigration-status", "Benefits by immigration status", "link-tool-immigration-status-run"],
     ["tool-form-checker", "Medical exemption form checker", "link-tool-form-checker-run"],
     ["tool-plain-language-glossary", "Plain language benefits glossary", "link-tool-plain-language-glossary-run"],
@@ -247,7 +247,8 @@ test("Tools rows state only what the tools do: program scope, SNAP limits, polic
   // Dec 11, 2026: each claim below was checked against the tool's data or code.
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   assert.match(tools, /how 9 jurisdictions change the answer for Medicaid and CHIP, SNAP and TANF only\./);
-  assert.match(tools, /what SNAP they may get, leaving out utility allowances\./);
+  // Dec 19, 2026: the screening reads each jurisdiction's utility allowance where the shared rules hold it.
+  assert.match(tools, /SNAP estimates include standard utility allowances where the shared rules hold them\./);
   assert.doesNotMatch(tools, /read-only|10 jurisdictions/);
   assert.match(tools, /for federal rules and the jurisdictions it covers\./);
   const partner = tools.slice(tools.indexOf("id: 'tool-partner-change-reporting'"));
@@ -264,6 +265,6 @@ test("Tools rows state only what the tools do: program scope, SNAP limits, polic
   assert.ok(privacyPage.includes("Its application\n          for benefits saves the name, answers and contact details you enter"));
   assert.ok(!privacyPage.includes("can see what you send"));
   assert.doesNotMatch(partner, /quiet spell|Maryland/);
-  // Only the policy navigator row says free host, as on grahamoneill.com (Dec 19, 2026).
-  assert.equal((tools.match(/where: FREE_HOST_SITE,/g) ?? []).length, 1);
+  // Dec 19, 2026: all three tools on their own sites run on Railway's paid Hobby plan, so each row says the same.
+  assert.equal((tools.match(/where: OWN_SITE,/g) ?? []).length, 3);
 });

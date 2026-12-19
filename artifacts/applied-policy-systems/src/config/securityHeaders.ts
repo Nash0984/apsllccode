@@ -1,7 +1,9 @@
 /**
  * Security headers for every LLC site response. functions/_middleware.ts adds them, and
  * public/_headers repeats them for static files; tests/security-headers.test.ts keeps the two equal.
- * img-src allows data: for the USWDS icons in the CSS and blob: for the audit log download.
+ * img-src allows data: for the USWDS icons in the CSS and blob: for the audit log download. connect-src allows the
+ * rules API, from which the tax help and benefits screening fetches the pinned rules release (only the release and rule
+ * ids, never an answer), as on grahamoneill.com.
  */
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
@@ -10,7 +12,7 @@ export const CONTENT_SECURITY_POLICY = [
   "style-src 'self'",
   "font-src 'self'",
   "img-src 'self' data: blob:",
-  "connect-src 'self' https://challenges.cloudflare.com",
+  "connect-src 'self' https://challenges.cloudflare.com https://benefit-and-tax-rules-api.graham-oneill.workers.dev",
   "object-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",

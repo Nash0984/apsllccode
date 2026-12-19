@@ -12,9 +12,9 @@ export interface HomeTool {
 
 export const HOME_TOOLS: readonly HomeTool[] = [
   {
-    name: 'Tax credits and SNAP screening',
+    name: 'Tax help and benefits in one visit',
     href: '/tools/tax-credits-and-benefits-screening',
-    does: 'See what a family may get back at tax time and what SNAP it may get, from one set of answers.',
+    does: 'See what a family may get back at tax time and which food, health, energy, school meal and cash help it may get, from one set of answers.',
   },
   {
     name: 'Benefits by immigration status',

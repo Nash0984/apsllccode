@@ -18,8 +18,26 @@ export interface PersonInput {
   paysOwnSupport: boolean;
   filesJoint: boolean;
   marriedAtYearEnd: boolean;
+  /** Pregnant now, for Medicaid, CHIP and WIC. */
+  pregnant?: boolean;
+  /** Breastfeeding a baby, with the pregnancy ended under a year ago, for WIC. */
+  breastfeeding?: boolean;
+  /** A pregnancy ended in the last 6 months, for Medicaid, CHIP and WIC. */
+  postpartum?: boolean;
+  /** That pregnancy ended on or after the day in POSTPARTUM_PERIOD_FROM, so the 60-day postpartum period reaches the screening month, for Medicaid and CHIP. */
+  inPostpartumPeriod?: boolean;
+  /** Buys food and makes meals with the filer, for SNAP. Left out, yes. */
+  buysFoodTogether?: boolean;
+  /** Goes to a school that serves school lunch or breakfast, for school meals and Summer EBT. */
+  inSchoolWithMeals?: boolean;
+  /** A foster, homeless, migrant or runaway child, or one in Head Start: free school meals and Summer EBT with no income test. */
+  fosterChild?: boolean;
+  homelessChild?: boolean;
+  migrantChild?: boolean;
+  runawayChild?: boolean;
+  headStart?: boolean;
 }
-export interface AdultInput { age: number; number: NumberTypeId }
+export interface AdultInput { age: number; number: NumberTypeId; pregnant?: boolean; breastfeeding?: boolean; postpartum?: boolean; inPostpartumPeriod?: boolean }
 export interface HouseholdInput {
   maritalStatus: 'single' | 'married';
   taxpayer: AdultInput;
@@ -51,6 +69,8 @@ export interface HouseholdEvaluation {
   otherDependents: number;
   householdChildren: number;
   earnedCreditOpen: boolean;
+  /** Why the Earned Income Tax Credit is closed or smaller, with its statute, or an empty string when nothing is unusual. */
+  earnedCreditReason: string;
   childCreditOpen: boolean;
   notes: string[];
 }

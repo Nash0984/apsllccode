@@ -34,6 +34,7 @@ import {
   type SourceKey,
   type Verdict,
 } from '../../tools/medical-exemption-form-checker/form-checker.ts';
+import { rulesForCheck } from '../../tools/medical-exemption-form-checker/shared-rules.ts';
 
 // The checker is a GOV.UK question flow: a start screen, one question per screen, the answer, and the model form.
 // Each screen has its own address (?step=), so the browser's Back button works. A question screen shows the
@@ -50,6 +51,8 @@ const PROGRAM_STEP = 'program';
 const NEED = 'need';
 const LETTER_STEP = 'letter';
 const ALL_STEPS = [PROGRAM_STEP, ...CHECKS.map((check) => check.id), REVIEW, MODEL, NEED, LETTER_STEP];
+const ISO_DATE_LENGTH = 'YYYY-MM-DD'.length;
+const todayIso = () => new Date().toISOString().slice(0, ISO_DATE_LENGTH);
 const AUDIENCE_STEPS: Record<string, string> = { check: PROGRAM_STEP, [MODEL]: MODEL, [NEED]: NEED, [LETTER_STEP]: LETTER_STEP };
 // Answers describe the wording of a form, not a person. They stay in this browser tab so a reload keeps them,
 // and they clear when the tab closes. Nothing is sent.
@@ -162,6 +165,14 @@ function BackLink({ to, onBack }: { to: string; onBack: () => void }) {
   );
 }
 
+/** The shared rule record, or records, behind a check, with the date the version in force took effect. */
+function SharedRuleLine({ check }: { check: Check }) {
+  const records = rulesForCheck(check.id, todayIso());
+  if (records.length === 0) return null;
+  const named = records.map(({ rule, version }) => `${rule.title}${version ? `, in force since ${longDate(version.effective.from)}` : ''}`);
+  return <p className="checker-rule-record" data-testid={`text-shared-rule-${check.id}`}>Shared rule: {named.join('; ')}.</p>;
+}
+
 /** A closed tip beside the part it explains: the rule in plain words, in its own words, and its source. */
 function RuleTip({ check }: { check: Check }) {
   if (!check.rule) return null;
@@ -174,6 +185,7 @@ function RuleTip({ check }: { check: Check }) {
         <p>{check.plain}</p>
         <p className="checker-quote">From the {PROGRAMS[check.programs[0]].name} rule: {check.rule}</p>
         <p className="checker-cite"><SourceLink source={ruleCitation(check)} /></p>
+        <SharedRuleLine check={check} />
         {check.ruling && ruling ? (
           <>
             <p>{check.ruling.text}</p>
@@ -450,6 +462,22 @@ export default function MedicalExemptionFormChecker() {
         <BackLink to={START} onBack={() => { goBack(START); }} />
         <h1 ref={headingRef} tabIndex={-1}>{NEED_FORM.title}</h1>
         <p className="checker-intro">{NEED_FORM.intro}</p>
+        {/* The answer comes first and updates as boxes are ticked, so it is never below a long list. */}
+        <div className="need-result" role="status" aria-live="polite" data-testid="need-result">
+          <p>{matches.length > 0 ? NEED_FORM.some : NEED_FORM.none}</p>
+          {matches.length > 0 ? (
+            <ul>
+              {matches.map((item) => (
+                <li key={item.id}>
+                  {item.note} (
+                  {item.cites.map((cite, index) => <span key={cite.detail + cite.source}>{index > 0 ? ', ' : ''}<SourceLink source={needCitation(cite)} /></span>)}
+                  )
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <p>{NEED_FORM.ask}</p>
+        </div>
         <fieldset className="usa-fieldset need-list">
           <legend className="sr-only">Ways to skip a medical form</legend>
           {NEED_FORM.items.map((item) => (
@@ -466,21 +494,6 @@ export default function MedicalExemptionFormChecker() {
             </div>
           ))}
         </fieldset>
-        <div className="need-result" role="status" aria-live="polite" data-testid="need-result">
-          <p>{matches.length > 0 ? NEED_FORM.some : NEED_FORM.none}</p>
-          {matches.length > 0 ? (
-            <ul>
-              {matches.map((item) => (
-                <li key={item.id}>
-                  {item.note} (
-                  {item.cites.map((cite, index) => <span key={cite.detail + cite.source}>{index > 0 ? ', ' : ''}<SourceLink source={needCitation(cite)} /></span>)}
-                  )
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <p>{NEED_FORM.ask}</p>
-        </div>
         <p className="checker-actions no-print">
           <a className="usa-button checker-primary" href={stepHref(PROGRAM_STEP)}>Check a form</a>
           <a href={stepHref(LETTER_STEP)}>Make a short letter</a>
@@ -647,7 +660,7 @@ export default function MedicalExemptionFormChecker() {
         <header className="page-head">
           <p className="eyebrow"><Link to="/tools">Tools</Link></p>
           <h1 ref={headingRef} tabIndex={-1}>{TOOL_NAME}</h1>
-          <p className="lede">See the least the federal work rules for SNAP and Medicaid ask for a medical exemption, and check a form against it one part at a time.</p>
+          <p className="lede">See the least the federal work rules for the Supplemental Nutrition Assistance Program (SNAP) and Medicaid ask for a medical exemption, and check a form against it one part at a time. The agency that runs the program where you live may ask for more.</p>
         </header>
         <p className="checker-start-actions">
           <a className="usa-button checker-primary" href={stepHref(PROGRAM_STEP)} data-testid="button-start">Check a form</a>
@@ -725,10 +738,10 @@ export default function MedicalExemptionFormChecker() {
             <li>
               For Medicaid, a form that asks whether the person is in one of the five groups follows the rule. A form that
               also asks whether the condition limits meeting the work rule asks for more. A federal court set that test
-              aside on October 29, 2026 (<SourceLink source={{ ...SOURCES.frailRuling, label: `${SOURCES.frailRuling.label}, Doc. 147` }} />).
-              The rule says a State keeps a list of conditions and a way to ask when one is missing.
+              aside on October 29, 2026 (<SourceLink source={{ ...SOURCES.frailRuling, label: `${SOURCES.frailRuling.label}, Doc. 147` }} />). The rule says a State keeps a list
+              of conditions and a way to ask when one is missing.
             </li>
-            <li>We read the rules on their official pages on {longDate(CHECKED_ON)}. They cover the federal rules only. A State or agency can have its own rules on top of them.</li>
+            <li>We read the rules on their official pages on {longDate(CHECKED_ON)}. They are the federal rules, the least any form can ask for. The agency that runs SNAP or Medicaid where you live can ask for more. Check with the agency that gave you the form.</li>
             <li>
               A 2025 federal law changed the exceptions to SNAP's 3-month time limit. People whose health keeps them from
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).

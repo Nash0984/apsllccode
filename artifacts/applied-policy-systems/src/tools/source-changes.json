@@ -10,6 +10,12 @@
     {
       "date": "2026-12-19",
       "tool": "Plain language benefits glossary",
+      "change": "Each of the 11 rule values a term card shows, such as the poverty guidelines and the Medicaid work hours, now shows the day it was last checked.",
+      "reason": "Each value and its start date were read in its primary source on December 19, 2026, and all 11 match."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Plain language benefits glossary",
       "change": "The TANF sanction term now cites 45 CFR 261.56, and its note follows that section's words.",
       "reason": "45 CFR 261.15 is reserved and no longer in force. 45 CFR 261.56 holds the same protection for a single parent of a child under 6 who cannot get child care."
     },

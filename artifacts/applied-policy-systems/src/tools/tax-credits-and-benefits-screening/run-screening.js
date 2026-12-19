@@ -1,18 +1,30 @@
-// The tax credits and SNAP screening. The federal tax return follows the IRS worksheets for W-2 wages:
-// the Tax Table, the EIC Table and Schedule 8812, for a single filer, a head of household or a married couple
-// filing jointly with 0 to 5 children under 17. The figures come from federal-tax-rules-2026.json. The SNAP
-// screen asks qc_platform's calc(), copied unchanged into ../rules-engine/qc-platform, with the federal
-// figures for the 48 States and DC, and shows its worksheet lines with the sources in snap-sources.json.
+// The tax credits and SNAP screening. The federal tax return for W-2 wages, for a single filer, a head of
+// household or a married couple filing jointly with 0 to 5 children under 17, comes from the rules copied from
+// Nash0984/benefit-and-tax-rules (../benefit-and-tax-rules). The same return is also worked a second way, from
+// the IRS Tax Table, EIC Table and Schedule 8812 figures in federal-tax-rules-2026.json, and the two must
+// agree line for line; any difference is listed in `crossCheck`. The SNAP screen works the FNS-380
+// worksheet from the shared SNAP rules (../benefit-and-tax-rules/snap-worksheet-rules.json) with the federal
+// figures for the 48 States and DC, and shows its lines with the sources in snap-sources.json. The medical deduction
+// for an elderly or disabled member, the jurisdiction's standard utility allowance and expedited service within 7 days
+// come from the shared rules too, through snap-rules.js. qc_platform's calc(), copied unchanged into
+// ../rules-engine/qc-platform, works the same worksheet as the second way, and any line where the two differ is
+// listed in the screen's `crossCheck`.
 import { calc } from '../rules-engine/qc-platform/server/domain/calc.ts';
-import { loadQcRuleSet } from '../rules-engine/qc-platform-rules.js';
+import { loadSnapWorksheetRuleSet } from '../rules-engine/qc-platform-snap-worksheet-rules.js';
+import { RULE_BOOK } from '../benefit-and-tax-rules/rule-book.js';
 import RULES from './federal-tax-rules-2026.json' with { type: 'json' };
 import SNAP_SOURCES from './snap-sources.json' with { type: 'json' };
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY } from './sample-family.js';
+import {
+  NEW_YORK_AREAS, SNAP_RULES_DAY, SNAP_RULE_BOOK, elderlyOrDisabled, expeditedService, isUtilityKind, medicalDeduction, shownRule, utilityAllowance,
+} from './snap-rules.js';
 
 const CENTS_PER_DOLLAR = 100;
 const PERCENT = 100;
 const BASIS_POINTS = 10_000;
 const MONTHS_PER_YEAR = 12;
+/** The most people a SNAP household from the household table can hold: the filer, a spouse and the most other people. */
+const MAXIMUM_SNAP_HOUSEHOLD = 7;
 const SOURCE = RULES.sources;
 
 /** A source a visitor can open: its label, a link, and the part of it a line relies on. */
@@ -43,6 +55,18 @@ export function checkHousehold(household) {
   if (!isWholeCents(household.withheldCents, household.wagesCents)) throw new RangeError('Tax withheld cannot be more than the wages.');
   for (const [field, name] of [['rentCents', 'Rent'], ['childCareCents', 'Child care']]) {
     if (!isWholeCents(household[field], MAXIMUM_MONTHLY_COST_CENTS)) throw new RangeError(`${name} must be from $0 to $10,000 a month.`);
+  }
+  for (const [field, name] of [['medicalCents', 'Medical costs'], ['utilityCostsCents', 'Utilities']]) {
+    if (household[field] !== undefined && !isWholeCents(household[field], MAXIMUM_MONTHLY_COST_CENTS)) throw new RangeError(`${name} must be from $0 to $10,000 a month.`);
+  }
+  if (household.liquidResourcesCents !== undefined && !isWholeCents(household.liquidResourcesCents, RULES.limits.maximumWagesCents)) throw new RangeError('Cash and bank accounts must be from $0 to $100,000.');
+  if (household.utilityKind !== undefined && !isUtilityKind(household.utilityKind)) throw new RangeError('Choose the utilities the household pays.');
+  if (household.newYorkArea != null && !NEW_YORK_AREAS.some((area) => area.id === household.newYorkArea)) throw new RangeError('Choose where in New York the household lives.');
+  if (household.snapMemberAges !== undefined && !(Array.isArray(household.snapMemberAges) && household.snapMemberAges.every((age) => Number.isInteger(age) && age >= 0))) {
+    throw new RangeError('Ages must be whole numbers.');
+  }
+  if (household.snapHouseholdSize !== undefined && (!Number.isInteger(household.snapHouseholdSize) || household.snapHouseholdSize < 1 || household.snapHouseholdSize > MAXIMUM_SNAP_HOUSEHOLD)) {
+    throw new RangeError(`Choose a SNAP household of 1 to ${MAXIMUM_SNAP_HOUSEHOLD} people.`);
   }
   return { ...household, status, householdSize: status.adults + household.children };
 }
@@ -87,43 +111,80 @@ export function earnedIncomeCredit(earnedCents, children = SAMPLE_FAMILY.childre
   return credit > 0 ? toDollars(credit, BASIS_POINTS) : 0;
 }
 
-/** The federal return for W-2 wages, line by line, each line with the sources it relies on. */
-export function taxReturn(input) {
-  const household = checkHousehold(input);
-  const { status, children, wagesCents, withheldCents } = household;
+/** The return worked from the IRS tables in federal-tax-rules-2026.json: the second way, kept as a check. */
+function tableReturn(household, eicChildren, ctcChildren, otherDependents) {
+  const { status, wagesCents } = household;
   const joint = household.filingStatus === 'married_filing_jointly';
   const ctc = RULES.childTaxCredit;
-  // A household table gives the counts the credits use. A plain child count gives the same number to each.
-  const eicChildren = household.eicChildren ?? children;
-  const ctcChildren = household.ctcChildren ?? children;
-  const otherDependents = household.otherDependents ?? 0;
-  const eic = eicFor(eicChildren);
   const taxableCents = Math.max(0, wagesCents - status.standardDeductionCents);
   const taxCents = taxFromTable(taxableCents, household.filingStatus);
   const childCreditCents = ctc.perChildCents * ctcChildren + ctc.otherDependentCents * otherDependents;
   const childCreditUsedCents = Math.min(childCreditCents, taxCents);
-  const earnedOverFloorCents = Math.max(0, wagesCents - ctc.earnedIncomeFloorCents);
   const refundableChildCreditCents = Math.min(
     childCreditCents - childCreditUsedCents,
     ctc.refundablePerChildCents * ctcChildren,
-    toDollars(earnedOverFloorCents * ctc.refundableRatePercent, PERCENT),
+    toDollars(Math.max(0, wagesCents - ctc.earnedIncomeFloorCents) * ctc.refundableRatePercent, PERCENT),
   );
   const eitcCents = household.earnedCreditOpen === false ? 0 : earnedIncomeCredit(wagesCents, eicChildren, joint);
+  return { standardDeductionCents: status.standardDeductionCents, taxableCents, taxCents, childCreditCents, childCreditUsedCents, refundableChildCreditCents, eitcCents };
+}
+
+/** Tax year 2026: the day the rules are read for. */
+export const TAX_RULES_DAY = `${SAMPLE_FAMILY.taxYear}-12-31`;
+
+/** The ids of the shared rules each line of the return reads. */
+export const TAX_RULE_IDS = {
+  standardDeductionCents: 'federal.income-tax.standard-deduction',
+  taxableCents: 'federal.income-tax.taxable-income',
+  taxCents: 'federal.income-tax.regular-tax',
+  childCreditCents: 'federal.ctc.credit-before-tax-limit',
+  childCreditUsedCents: 'federal.ctc.credit-used-against-tax',
+  refundableChildCreditCents: 'federal.ctc.additional-child-tax-credit',
+  eitcCents: 'federal.eitc.credit-amount',
+};
+
+/** A line's rule: its id and the day its version starts, and its quoted sources as links. */
+function ruleLine(key) {
+  const explained = RULE_BOOK.explain(TAX_RULE_IDS[key], TAX_RULES_DAY);
+  const seen = new Set();
+  const sources = explained.sources
+    .filter((source) => !seen.has(`${source.label}|${source.url}`) && seen.add(`${source.label}|${source.url}`))
+    .map((source) => ({ label: source.label, url: source.url, detail: null }));
+  return { rule: { id: explained.id, title: explained.title, versionFrom: explained.inForceFrom }, sources };
+}
+
+/** The federal return for W-2 wages, line by line, each line with the shared rule it reads and that rule's sources. */
+export function taxReturn(input) {
+  const household = checkHousehold(input);
+  const { status, children, wagesCents, withheldCents } = household;
+  // A household table gives the counts the credits use. A plain child count gives the same number to each.
+  const eicChildren = household.eicChildren ?? children;
+  const ctcChildren = household.ctcChildren ?? children;
+  const otherDependents = household.otherDependents ?? 0;
+  const facts = {
+    filing_status: household.filingStatus,
+    adjusted_gross_income: wagesCents,
+    modified_adjusted_gross_income: wagesCents,
+    earned_income: wagesCents,
+    eitc_qualifying_children: eicChildren,
+    ctc_qualifying_children: ctcChildren,
+    other_dependents: otherDependents,
+  };
+  const read = (key) => RULE_BOOK.value(TAX_RULE_IDS[key], facts, TAX_RULES_DAY);
+  const worked = Object.fromEntries(Object.keys(TAX_RULE_IDS).map((key) => [key, read(key)]));
+  if (household.earnedCreditOpen === false) worked.eitcCents = 0;
+  const second = tableReturn(household, eicChildren, ctcChildren, otherDependents);
+  const differences = Object.keys(second).filter((key) => second[key] !== worked[key]);
+  const { standardDeductionCents, taxableCents, taxCents, childCreditCents, childCreditUsedCents, refundableChildCreditCents, eitcCents } = worked;
   const taxOwedCents = taxCents - childCreditUsedCents;
   const refundCents = eitcCents + refundableChildCreditCents + withheldCents - taxOwedCents;
-  const revProc = (detail) => cite(SOURCE.revProc, detail);
-  const instructions = (detail) => cite(SOURCE.form1040Instructions, detail);
-  const childCreditSources = [
-    ...(ctcChildren ? [revProc(ctc.citation), cite(SOURCE.childCreditStatute, ctc.statuteCitation)] : []),
-    ...(otherDependents ? [cite(SOURCE.childCreditStatute, ctc.otherDependentCitation)] : []),
-  ];
   const creditName = otherDependents ? 'Child Tax Credit and credit for other dependents' : 'Child Tax Credit';
   return {
     filingStatus: household.filingStatus,
     children,
     wagesCents,
     withheldCents,
-    standardDeductionCents: status.standardDeductionCents,
+    standardDeductionCents,
     taxableCents,
     taxCents,
     childCreditCents,
@@ -135,75 +196,185 @@ export function taxReturn(input) {
     eitcCents,
     taxOwedCents,
     refundCents,
+    crossCheck: { agrees: differences.length === 0, differences },
     lines: [
       { label: 'W-2 wages', cents: wagesCents, sources: [], entered: true },
-      { label: `Standard deduction, ${status.label.toLowerCase()}`, cents: status.standardDeductionCents, sources: [revProc(status.standardDeductionCitation)] },
-      { label: 'Taxable income', cents: taxableCents, sources: [] },
-      { label: 'Income tax', cents: taxCents, sources: [revProc(status.bracketCitation), instructions(RULES.taxTable.citation)] },
-      { label: `${creditName} used against the tax`, cents: childCreditUsedCents, sources: childCreditSources },
+      { label: `Standard deduction, ${status.label.toLowerCase()}`, cents: standardDeductionCents, ...ruleLine('standardDeductionCents') },
+      { label: 'Taxable income', cents: taxableCents, ...ruleLine('taxableCents') },
+      { label: 'Income tax', cents: taxCents, ...ruleLine('taxCents') },
+      { label: `${creditName} used against the tax`, cents: childCreditUsedCents, ...ruleLine('childCreditUsedCents') },
       { label: 'Tax owed after credits', cents: taxOwedCents, sources: [] },
-      { label: 'Child Tax Credit paid as a refund', cents: refundableChildCreditCents, sources: ctcChildren ? childCreditSources : [] },
-      { label: 'Earned Income Tax Credit', cents: eitcCents, sources: [revProc(eic.citation), cite(SOURCE.eitcStatute, RULES.earnedIncomeCredit.statuteCitation), instructions(RULES.earnedIncomeCredit.tableCitation)] },
+      { label: 'Child Tax Credit paid as a refund', cents: refundableChildCreditCents, ...ruleLine('refundableChildCreditCents') },
+      { label: 'Earned Income Tax Credit', cents: eitcCents, ...ruleLine('eitcCents') },
       { label: 'Federal tax withheld', cents: withheldCents, sources: [], entered: true },
       { label: refundCents >= 0 ? 'Refund' : 'Amount owed', cents: Math.abs(refundCents), sources: [] },
     ],
   };
 }
 
-const SNAP_RULES = loadQcRuleSet();
-const SNAP_CONTEXT = { rules: SNAP_RULES, scope: { jurisdiction: 'US', rulesInForceOn: SAMPLE_FAMILY.screeningRulesOn } };
+export { SNAP_RULES_DAY };
+const SNAP_CONTEXT = { rules: loadSnapWorksheetRuleSet(), scope: { jurisdiction: 'US', rulesInForceOn: SNAP_RULES_DAY } };
 const S = SNAP_SOURCES;
-const snapCite = (source) => cite(source, null, SNAP_SOURCES.checkedOn);
 
-/** A SNAP screen on the same pay, a month at a time. The refund is left out, as 26 U.S.C. 6409 requires. */
+/** The FNS-380 worksheet lines qc_platform's calc() returns, by line number. Each is the shared rule snap.l<number>. */
+const SNAP_LINES = [1, 9, 10, 11, 12, 13, 14, 15, 17, 19, 21, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34];
+
+/** The shared rules the screen reads besides the lines, with the field of calc()'s result that answers the same question. */
+const SNAP_OUTCOMES = {
+  'snap.gross-fail': 'grossFail',
+  'snap.net-fail': 'netFail',
+  'snap.eligible': 'elig',
+  'snap.allotment': 'allot',
+  'snap.ineligible-reason': 'reason',
+};
+
+/** A SNAP line's rule: its id, title and the day its version starts. */
+function snapRule(id) {
+  const explained = SNAP_RULE_BOOK.explain(id, SNAP_RULES_DAY);
+  return { id: explained.id, title: explained.title, versionFrom: explained.inForceFrom };
+}
+
+/** The words for a utility allowance kind in a line label. */
+const KIND_LABELS = {
+  'heating-and-cooling': 'heating and cooling',
+  limited: 'limited utilities',
+  electricity: 'electricity',
+  'gas-and-fuel': 'gas and fuel',
+  water: 'water',
+  sewage: 'sewer',
+  trash: 'trash',
+  telephone: 'telephone',
+};
+
+/**
+ * A SNAP screen on the same pay, a month at a time. The refund is left out, as 26 U.S.C. 6409 requires. The medical
+ * costs, utilities, cash and bank accounts and farmworker answers are optional: left out, the household has no elderly
+ * or disabled member, pays no utilities apart from its rent, and gets no expedited service check.
+ */
 export function snapScreen(input) {
   const household = checkHousehold(input);
-  const size = household.householdSize;
+  const size = household.snapHouseholdSize ?? household.householdSize;
   const monthlyPayCents = Math.round(household.wagesCents / MONTHS_PER_YEAR);
-  const result = calc({
+  const jurisdiction = household.jurisdiction ?? '';
+  const ed = elderlyOrDisabled({ memberAges: household.snapMemberAges, disabilityBenefits: household.disabilityBenefits === true });
+  const medical = medicalDeduction({ jurisdiction, elderlyOrDisabled: ed.elderlyOrDisabled, medicalCents: household.medicalCents ?? 0 });
+  const kind = household.utilityKind ?? 'none';
+  const allowance = utilityAllowance({ jurisdiction, newYorkArea: household.newYorkArea ?? '', kind, size });
+  // Where the shared rules hold the jurisdiction's allowance, the worksheet takes it in place of the costs; elsewhere
+  // the household's own utility costs, which the intake asks for only then.
+  const utilCents = kind === 'none' ? 0 : allowance.published ? allowance.allowanceCents : household.utilityCostsCents ?? 0;
+  // No categorical eligibility, no income other than wages, not homeless, not the first month.
+  const facts = {
     hh: size,
-    ed: false,
+    ed: ed.elderlyOrDisabled,
     cat: false,
     earned: monthlyPayCents,
     unearned: 0,
-    medical: 0,
+    medical: medical.worksheetMedicalCents,
     depcare: household.childCareCents,
     child: 0,
     rent: household.rentCents,
-    util: 0,
+    util: utilCents,
     homeless: false,
-  }, SNAP_CONTEXT);
-  const L = result.L;
+    homeless_actual: false,
+    initial: false,
+  };
+  const read = (id) => SNAP_RULE_BOOK.value(id, facts, SNAP_RULES_DAY);
+  const worked = Object.fromEntries([...SNAP_LINES.map((n) => `snap.l${n}`), ...Object.keys(SNAP_OUTCOMES)].map((id) => [id, read(id)]));
+  // The second way: qc_platform's calc() on the same facts and the same day.
+  const { homeless_actual: homelessActual, ...calcInputs } = facts;
+  const second = calc({ ...calcInputs, homelessActual }, SNAP_CONTEXT);
+  const secondById = {
+    ...Object.fromEntries(SNAP_LINES.map((n) => [`snap.l${n}`, second.L[n]])),
+    ...Object.fromEntries(Object.entries(SNAP_OUTCOMES).map(([id, field]) => [id, second[field]])),
+  };
+  const differences = Object.keys(worked).filter((id) => worked[id] !== secondById[id]);
+  // Line 15 of both worksheets must equal the medical deduction rule's answer.
+  if (worked['snap.l15'] !== medical.deductionCents || second.L[15] !== medical.deductionCents) differences.push('snap.medical-deduction');
+  const L = (n) => worked[`snap.l${n}`];
+  const eligible = worked['snap.eligible'];
+  const grossFail = worked['snap.gross-fail'];
+  const benefitCents = worked['snap.allotment'];
+  const line = (label, id, sources, extra = {}) => ({ label, cents: worked[id], sources, ...extra, rule: snapRule(id) });
+  const ruleLine = (label, cents, id, ruleFacts, keep) => ({ label, cents, ...shownRule(id, ruleFacts, keep) });
+  const federalOnly = (source) => source.label.startsWith('7 CFR');
+  // The allowance line links the paragraph that sets standard utility allowances and the State notice with the figure.
+  const allowanceSources = (source) => !source.label.startsWith('7 CFR') || source.label === '7 CFR 273.9(d)(6)(iii)(A)';
   const people = `${size} ${size === 1 ? 'person' : 'people'}`;
+  const edWords = `a member ${ed.age} or older or with disability benefits`;
   const grossLines = [
-    { label: 'Gross monthly pay', cents: L[9], sources: [] },
-    { label: `Gross income limit for ${people} (130% of poverty)`, cents: L[10], sources: [snapCite(S.cola), snapCite(S.incomeLimits)] },
+    line('Gross monthly pay', 'snap.l9', []),
+    line(ed.elderlyOrDisabled
+      ? `Gross income limit for ${people} (130% of poverty), which does not apply with ${edWords}`
+      : `Gross income limit for ${people} (130% of poverty)`, 'snap.l10', [cite(S.cola, null, SNAP_SOURCES.checkedOn), cite(S.incomeLimits, null, SNAP_SOURCES.checkedOn)]),
   ];
-  const netLines = result.grossFail ? [] : [
-    { label: 'Earned income deduction (20% of pay)', cents: L[11], sources: [snapCite(S.earnedIncomeDeduction)] },
-    { label: `Standard deduction for ${people}`, cents: L[13], sources: [snapCite(S.cola), snapCite(S.standardDeduction)] },
-    { label: 'Child care (dependent care deduction)', cents: L[17], sources: [snapCite(S.dependentCareDeduction)] },
-    { label: 'Income after these deductions', cents: L[22], sources: [] },
-    { label: 'Rent, utilities included', cents: L[24], sources: [], entered: true },
-    { label: 'Half of income after deductions', cents: L[23], sources: [snapCite(S.shelterDeduction)] },
-    { label: `Shelter deduction: rent over that half, up to ${money(L[27])}`, cents: L[29], sources: [snapCite(S.cola), snapCite(S.shelterDeduction)] },
-    { label: 'Net income', cents: L[30], sources: [snapCite(S.netIncomeRounding)] },
-    { label: `Net income limit for ${people} (100% of poverty)`, cents: L[31], sources: [snapCite(S.cola), snapCite(S.incomeLimits)] },
-    { label: 'Household share: 30% of net income, rounded up', cents: L[33], sources: [snapCite(S.householdShare)] },
-    { label: `Maximum SNAP for ${people}`, cents: L[32], sources: [snapCite(S.cola)] },
-    { label: 'Estimated SNAP a month', cents: result.allot, sources: [] },
+  const medicalLines = !ed.elderlyOrDisabled ? [] : [
+    medical.standard
+      ? ruleLine(`Medical deduction: the State's standard, for costs over ${money(medical.thresholdCents)}`, medical.deductionCents, 'snap.medical-deduction', {})
+      : ruleLine(`Medical costs over ${money(medical.thresholdCents)} (medical deduction)`, medical.deductionCents, 'snap.medical-deduction', {}, federalOnly),
   ];
+  const utilityLines = kind === 'none' ? [] : [
+    allowance.published
+      ? ruleLine(`Standard utility allowance, ${KIND_LABELS[kind]}`, utilCents, 'snap.standard-utility-allowance', allowance.facts, allowanceSources)
+      : { label: 'Utilities the household pays', cents: utilCents, sources: [], entered: true },
+  ];
+  const netLines = grossFail ? [] : [
+    line('Earned income deduction (20% of pay)', 'snap.l11', [cite(S.earnedIncomeDeduction, null, SNAP_SOURCES.checkedOn)]),
+    line(`Standard deduction for ${people}`, 'snap.l13', [cite(S.cola, null, SNAP_SOURCES.checkedOn), cite(S.standardDeduction, null, SNAP_SOURCES.checkedOn)]),
+    ...medicalLines,
+    line('Child care (dependent care deduction)', 'snap.l17', [cite(S.dependentCareDeduction, null, SNAP_SOURCES.checkedOn)]),
+    line('Income after these deductions', 'snap.l22', []),
+    { label: 'Rent or mortgage', cents: household.rentCents, sources: [], entered: true },
+    ...utilityLines,
+    line('Rent or mortgage plus utilities', 'snap.l24', []),
+    line('Half of income after deductions', 'snap.l23', [cite(S.shelterDeduction, null, SNAP_SOURCES.checkedOn)]),
+    line(ed.elderlyOrDisabled
+      ? `Shelter deduction: costs over that half, with no cap for ${edWords}`
+      : `Shelter deduction: costs over that half, up to ${money(L(27))}`, 'snap.l29', [cite(S.cola, null, SNAP_SOURCES.checkedOn), cite(S.shelterDeduction, null, SNAP_SOURCES.checkedOn)]),
+    line('Net income', 'snap.l30', [cite(S.netIncomeRounding, null, SNAP_SOURCES.checkedOn)]),
+    line(`Net income limit for ${people} (100% of poverty)`, 'snap.l31', [cite(S.cola, null, SNAP_SOURCES.checkedOn), cite(S.incomeLimits, null, SNAP_SOURCES.checkedOn)]),
+    line('Household share: 30% of net income, rounded up', 'snap.l33', [cite(S.householdShare, null, SNAP_SOURCES.checkedOn)]),
+    line(`Maximum SNAP for ${people}`, 'snap.l32', [cite(S.cola, null, SNAP_SOURCES.checkedOn)]),
+    line('Estimated SNAP a month', 'snap.allotment', []),
+  ];
+  // Expedited service: only when the intake gave the cash and bank accounts and the farmworker answer.
+  const expedited = household.liquidResourcesCents === undefined || household.destituteFarmworker === undefined ? null : (() => {
+    const rentAndUtilitiesCents = household.rentCents + utilCents;
+    const answer = expeditedService({
+      monthlyGrossIncomeCents: L(9),
+      liquidResourcesCents: household.liquidResourcesCents,
+      destituteFarmworker: household.destituteFarmworker,
+      rentOrMortgageAndUtilitiesCents: rentAndUtilitiesCents,
+    });
+    return {
+      ...answer,
+      rule: shownRule('snap.exp.entitled').rule,
+      issueRule: shownRule('snap.exp.issue-days').rule,
+      lines: [
+        line('Monthly gross income', 'snap.l9', []),
+        ruleLine('Gross income limit for expedited service', answer.grossIncomeLimitCents, 'snap.exp.gross-income-max', {}),
+        { label: 'Cash and bank accounts', cents: household.liquidResourcesCents, sources: [], entered: true },
+        ruleLine('Cash and bank accounts limit for expedited service', answer.liquidResourcesLimitCents, 'snap.exp.liquid-resources-max', {}),
+        { label: 'Rent or mortgage plus utilities, for expedited service', cents: rentAndUtilitiesCents, sources: [], entered: kind === 'none' || !allowance.published },
+      ],
+    };
+  })();
   return {
     householdSize: size,
     monthlyPayCents,
-    eligible: result.elig,
-    grossFail: result.grossFail,
-    netFail: result.netFail,
-    ineligibleReason: result.elig ? null : result.reason,
-    benefitCents: result.allot,
-    maximumBenefitCents: L[32],
-    grossLimitCents: L[10],
-    netLimitCents: L[31],
+    eligible,
+    grossFail,
+    netFail: worked['snap.net-fail'],
+    ineligibleReason: eligible ? null : worked['snap.ineligible-reason'],
+    benefitCents,
+    maximumBenefitCents: L(32),
+    grossLimitCents: L(10),
+    netLimitCents: L(31),
+    elderlyOrDisabled: ed,
+    medical: { deductionCents: medical.deductionCents, standard: medical.standard, thresholdCents: medical.thresholdCents },
+    utilities: { kind, published: allowance.published, allowanceCents: allowance.allowanceCents, utilCents, jurisdiction, ...(kind === 'none' ? {} : shownRule('snap.standard-utility-allowance.published')) },
+    expedited,
+    crossCheck: { agrees: differences.length === 0, differences },
     lines: [...grossLines, ...netLines],
   };
 }

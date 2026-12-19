@@ -8,6 +8,7 @@ tags:
 | Tool | What changed | Why |
 | --- | --- | --- |
 | All tools | Each source now shows the day it was last checked, and a link that opens an archived copy says so. | So a reader can see how current each source is without opening it. |
+| Plain language benefits glossary | Each of the 11 rule values a term card shows, such as the poverty guidelines and the Medicaid work hours, now shows the day it was last checked. | Each value and its start date were read in its primary source on December 19, 2026, and all 11 match. |
 | Plain language benefits glossary | The TANF sanction term now cites 45 CFR 261.56, and its note follows that section's words. | 45 CFR 261.15 is reserved and no longer in force. 45 CFR 261.56 holds the same protection for a single parent of a child under 6 who cannot get child care. |
 | Plain language benefits glossary | 21 citations of digital.gov's "Familiar terms" page now open an archived copy of that page. | digital.gov took the page down. |
 | Plain language benefits glossary | Utah's Home Energy Assistance Target (HEAT) program links to its current page. | The old address sent readers to a sign-in page. |

@@ -1,5 +1,6 @@
-/* Tax credits and SNAP screening: one question or one answer a screen, on GOV.UK question-page patterns with a
-   USWDS step indicator. Values follow the shared round 2 visual spec: Source Sans 3 inside the tool, an 8px
+/* The screener: one site visit, one part of the intake or one answer a screen, on GOV.UK
+   question-page patterns with a USWDS step indicator. Volunteer-only questions sit in the gray panel of Form 13614-C
+   and the consents look like signed forms. Values follow the shared round 2 visual spec: Source Sans 3 inside the tool, an 8px
    spacing grid (.5, 1, 1.5, 2, 3, 4rem), a 40rem step column, 48px controls and closed "Why?" tips. */
 .screener {
   --screener-error: #b50909; /* USWDS red-60v */
@@ -7,7 +8,7 @@
 }
 .screener-screen { max-width: 40rem; font-size: var(--text-base); line-height: 1.5; }
 .screener-screen p { margin: 0 0 1rem; }
-.screener-screen h1, .screener-screen h2 { font-family: var(--sans); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--text); }
+.screener-screen h1, .screener-screen h2, .screener-screen h3, .screener-screen h4 { font-family: var(--sans); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--text); }
 .screener-screen h2 { margin: 3rem 0 1rem; font-size: 1.5rem; }
 .screener-screen :is(h1, h2):focus { outline: none; }
 .screener-screen :is(h1, h2):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -17,14 +18,22 @@
 }
 @keyframes screener-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Start screen: the only serif on the page is its h1. */
-.screener-start h1 { margin: 0 0 1rem; font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 600; line-height: 1.13; letter-spacing: -.018em; }
-.screener-start .eyebrow { margin-bottom: .5rem; }
-.screener-lede { font-size: 1.25rem; }
-.screener-start-button { margin-top: 1.5rem; }
-.screener-start-arrow { flex: none; }
-.screener-or { margin-top: 1rem; }
-.screener-screen .screener-byline { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 1rem; }
+/* Start screen: the same head as the other tools, with the serif h1 of every page head. */
+.screener-start .page-head h1 { font-family: var(--serif); font-weight: 600; line-height: 1.13; letter-spacing: -.018em; }
+.screener-start > p { max-width: 38rem; }
+.screener-start-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.5rem 0 1rem; }
+.screener-start-actions .screener-link-button { font-size: 1.125rem; }
+.screener-screen .screener-private { margin: 1.5rem 0 0; color: var(--muted); font-size: .95rem; }
+.screener-screen .screener-start-title { margin: 2rem 0 .5rem; font-size: 1.25rem; }
+.screener.uswds-tool .screener-bring { margin: 0 0 1rem; }
+.screener-sample { margin: 2rem 0 0; padding: 1rem 1.5rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+.screener.uswds-tool .screener-sample-button { margin: 0; }
+.screener-screen .screener-sample .screener-hint { margin: .5rem 0 1rem; }
+.screener-screen .screener-sample .screener-start-title { margin-top: 0; }
+.screener-sample .screener-check { margin-bottom: .5rem; }
+.screener-screen .screener-byline { margin: .5rem 0 0; color: var(--muted); font-size: .95rem; }
+.screener-screen .screener-others { margin: 0; }
+.screener-screen .screener-others .usa-list li { max-width: 68ch; }
 
 /* Buttons: the USWDS button. One primary per screen, outline for the secondary, underlined text for the rest. */
 .screener.uswds-tool .screener-primary, .screener.uswds-tool .screener-secondary { padding: 0 1.5rem; font-weight: 700; }
@@ -45,7 +54,45 @@
 .screener.uswds-tool .usa-step-indicator__heading-counter { font-size: var(--text-sm); font-weight: 400; color: var(--muted); }
 .screener.uswds-tool .usa-step-indicator__segment-label { color: var(--muted); font-size: var(--text-sm); }
 .screener.uswds-tool .usa-step-indicator__segment--current .usa-step-indicator__segment-label { color: var(--text); font-weight: 700; }
-@media (max-width: 39.99em) { .screener.uswds-tool .screener-step-label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; } }
+/* USWDS hides the step names below 40em; the visit keeps them, smaller, so a phone shows where each step sits. */
+@media (max-width: 39.99em) {
+  .screener.uswds-tool .usa-step-indicator__segment-label { display: block; margin-top: calc(.5rem + 8px); padding-right: .25rem; font-size: .6875rem; line-height: 1.2; overflow-wrap: normal; hyphens: auto; }
+}
+
+/* Start and results layout: the same 40rem column as the intake, with a sidebar beside it on wide screens (USWDS
+   sidebar layout). On the start screen the filled-in intake sits beside the introduction; on the results, the list of
+   sections. On a phone the page reads in order: introduction, filled-in intake, then the rest. */
+.screener-screen.screener-screen-wide { max-width: none; }
+.screener-layout { display: grid; gap: 0 4rem; }
+.screener-layout > * { min-width: 0; max-width: 40rem; }
+.screener-on-this-page { display: none; }
+@media (min-width: 64em) {
+  .screener-layout { grid-template-columns: minmax(0, 40rem) minmax(14rem, 20rem); align-items: start; }
+  .screener-layout-top, .screener-layout-bottom, .screener-layout-main { grid-column: 1; }
+  .screener-layout-aside { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 7rem; }
+  .screener-start .screener-sample { margin-top: 0; }
+  .screener-on-this-page { display: block; padding: 1.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+}
+.screener-on-this-page li { margin: 0 0 .5rem; }
+.screener-not-checked { margin: 0 0 2rem; }
+.screener-not-checked .usa-list { margin: 0 0 1rem; }
+.screener.uswds-tool .screener-name-input { max-width: 20rem; }
+
+/* Intake layout: the 40rem question column, and on wide screens a summary of the visit beside it (USWDS sidebar layout). */
+.screener-screen.screener-screen-intake { max-width: none; }
+.screener-intake { display: grid; gap: 2rem; }
+.screener-step { min-width: 0; max-width: 40rem; }
+.screener-aside { display: none; }
+@media (min-width: 64em) {
+  .screener-intake { grid-template-columns: minmax(0, 40rem) minmax(14rem, 20rem); gap: 4rem; align-items: start; }
+  .screener-aside { display: block; position: sticky; top: 7rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+}
+.screener-screen .screener-aside-title { margin: 0 0 1rem; font-size: 1.125rem; }
+.screener-aside-rows { margin: 0 0 1rem; }
+.screener-aside-rows div { padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+.screener-aside-rows dt { font-size: var(--text-sm); color: var(--muted); }
+.screener-aside-rows dd { margin: 0; font-weight: 700; }
+.screener-screen .screener-aside-note { margin: 0; font-size: var(--text-sm); color: var(--muted); }
 
 /* Questions */
 .screener-screen .screener-question { margin: 0 0 .5rem; font-size: 1.5rem; }
@@ -81,6 +128,40 @@
 .screener.uswds-tool .screener-person > .usa-legend { padding: 0 .5rem; font-weight: 700; width: auto; }
 .screener-person .screener-link-button { margin-top: 1rem; }
 .screener-household .screener-secondary { margin-top: 1.5rem; }
+.screener-household-table { font-size: 1rem; }
+.screener-intro { max-width: 38rem; }
+
+/* The gray panel of Form 13614-C, over the questions only a certified volunteer answers. */
+.screener-volunteer { margin: 1.5rem 0 0; padding: 1rem 1rem 1.25rem; background: var(--surface-2); border: 1px solid var(--control-border); border-radius: 4px; }
+.screener-screen .screener-volunteer-title { margin: 0 0 .5rem; font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.screener.uswds-tool .screener-volunteer .screener-check:first-of-type { margin-top: .5rem; }
+.screener.uswds-tool .screener-volunteer .screener-radio .usa-radio__input--tile:not(:disabled) + .usa-radio__label { background: var(--surface); }
+/* A question this site adds for the benefits checks: a tag, then the question. */
+.screener.uswds-tool .screener-site-hint { margin: 0 0 .25rem; }
+.screener-site-question { margin: 1.5rem 0 0; }
+.screener.uswds-tool .screener-site-question .screener-check:first-of-type { margin-top: .5rem; }
+
+/* The consent forms: each a signed paper, with its mandatory statements, the choices, the PIN and the date. */
+.screener-form { margin: 2rem 0 0; padding: 1.5rem; background: var(--surface); border: 2px solid var(--control-border); border-radius: 4px; }
+.screener-screen .screener-form-title { margin: 0 0 1rem; font-size: 1.375rem; }
+.screener-parties { display: grid; gap: .25rem; margin: 0 0 1rem; padding: 0 0 1rem; border-bottom: 1px solid var(--rule); }
+.screener-parties div { display: flex; gap: .5rem; }
+.screener-parties dt { min-width: 6rem; font-weight: 700; }
+.screener-parties dd { margin: 0; }
+.screener-form p, .screener-form .screener-referral { font-size: 1rem; }
+.screener.uswds-tool .screener-form-choices { margin: 1rem 0; }
+.screener.uswds-tool .screener-form-legend { font-weight: 700; }
+.screener-signature { margin: 1.5rem 0 0; padding: 1rem 0 0; border-top: 2px solid var(--text); }
+.screener-signature.screener-group-error { padding-left: 1rem; }
+.screener.uswds-tool .screener-pin { max-width: 14rem; margin: 0; }
+.screener.uswds-tool .screener-pin[aria-invalid="true"] { border-color: var(--screener-error); }
+.screener-screen .screener-signature-date { margin: .75rem 0 0; font-weight: 700; }
+.screener.uswds-tool .screener-alert { margin: 0; }
+.screener-referral { margin: 1rem 0; border-top: 1px solid var(--rule); }
+.screener-referral div { display: grid; gap: 0 1rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+.screener-referral dt { font-weight: 700; }
+.screener-referral dd { margin: 0; }
+@media (min-width: 40em) { .screener-referral div { grid-template-columns: 14rem 1fr; } }
 
 /* Who counts for each credit */
 .screener-who { margin: 2rem 0 0; }
@@ -148,8 +229,11 @@
 .screener-rows dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .screener-strong { font-weight: 700; }
 .screener-loading { color: var(--muted); }
-.screener-consent { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; }
-.screener-snap-answer:not(:empty) { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.screener-snap-answer:not(:empty) { margin-top: .5rem; }
+.screener-screen .screener-check-title { margin: 2rem 0 .5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 1.25rem; }
+.screener-screen .screener-basis { margin: 0 0 1rem; color: var(--muted); font-size: var(--text-sm); }
+.screener.uswds-tool .screener-inline-button { min-height: 44px; font-size: 1rem; font-weight: 700; }
+.screener-screen .screener-coverage-place { margin: 1rem 0 .5rem; font-size: 1.125rem; font-weight: 700; }
 .screener-snap-lead { font-size: 1.25rem; font-weight: 700; }
 .screener-snap-figure { font-variant-numeric: tabular-nums; }
 .screener-samples { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 1.5rem; }
@@ -161,7 +245,7 @@
 .screener-choice-button span { color: var(--muted); font-size: 1rem; font-weight: 400; }
 .screener-choice-button:hover { background: var(--surface-2); }
 .screener-choice-button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.screener-actions { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.screener-actions { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
 
 /* The pay chart and the SNAP bar, inside their tips */
 .screener-figure { margin: 0; }
@@ -184,7 +268,22 @@
 
 @media print {
   .screener-screen { max-width: none; animation: none; }
-  .screener-actions, .screener-consent, .screener-samples, .screener-back, .screener-steps, .screener-primary { display: none; }
+  .screener-actions, .screener-inline-button, .screener-samples, .screener-back, .screener-steps, .screener-primary, .screener-aside { display: none; }
+  /* A closed tip's panel carries the hidden attribute; a printed result shows every figure, so print shows it. */
+  .screener-tip-panel[hidden] { display: block; }
   .screener-tip > summary { color: black; font-weight: 700; text-decoration: none; }
   .screener-tip > summary::before { display: none; }
 }
+/* The SNAP questions' longer lists of answers use plain USWDS radios, one line each, in place of tiles. */
+.screener.uswds-tool .screener-radio-compact .usa-radio__label { margin-top: .5rem; font-size: 1.0625rem; }
+.screener.uswds-tool .screener-allowance { margin-block: 1rem; }
+.screener.uswds-tool .screener-expedited { margin-block: 1rem; }
+/* The cross-enrollment summary: every program from the one visit, side by side, under the refund. */
+.screener-programs { margin-top: 2rem; }
+.screener-programs-table th[scope="row"] { font-weight: 700; }
+.screener-program-opens { display: block; margin-top: .25rem; color: var(--muted); }
+@media (min-width: 40em) { .screener-programs-table th[scope="row"] { width: 30%; } .screener-programs-table td[data-label="Result"] { width: 36%; } }
+
+/* The State earned income credit sits apart from the federal lines that add up to the result's figure. */
+.screener-screen .screener-state-return-lead { margin: 1.5rem 0 .5rem; color: var(--muted); font-size: var(--text-sm); }
+.screener-screen .screener-state-return-lead + .screener-rows { margin-top: 0; }

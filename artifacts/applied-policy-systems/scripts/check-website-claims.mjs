@@ -17,6 +17,12 @@ function listSourceFiles(directory) {
       const relativePath = path.posix.join(directory, entry.name);
       if (entry.isDirectory()) return listSourceFiles(relativePath);
       if (!/\.(?:ts|tsx|json)$/.test(entry.name)) return [];
+      // Rule data built from Graham's rules workbook and sheets, not site copy: a date or amount in the law can match a
+      // career fact by chance (as on grahamoneill.com). No page shows these files.
+      if (relativePath.startsWith("artifacts/applied-policy-systems/src/tools/rules-engine/loaded-rules/")) return [];
+      // The same holds for the rules copied from Nash0984/benefit-and-tax-rules. Pages show only the rule ids,
+      // dates and source links, never these amounts as career figures.
+      if (relativePath.startsWith("artifacts/applied-policy-systems/src/tools/benefit-and-tax-rules/")) return [];
       return [relativePath];
     });
 }
