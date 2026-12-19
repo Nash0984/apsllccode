@@ -31,6 +31,7 @@
   "exclude": [
     "node_modules",
     "dist",
+    "scripts/record-tool-videos/film",
     "src/tools/rules-engine/qc-platform",
     "src/tools/rules-engine/qc-platform-rules.js",
     "src/tools/tax-credits-and-benefits-screening/run-screening.js"

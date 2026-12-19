@@ -2,9 +2,6 @@
 // the intake, the signed consents and the quality review to a family's refund, the SNAP check with its utility
 // allowance and 7-day test, and the Medicaid and CHIP, WIC, school meals and Summer EBT checks their consent allows.
 // Opened by a title card and closed by a card with the outcome.
-// The committed 2026-12-19 video was made with the film-style recorder in Nash0984/graham-oneill-website (1920 by 1080,
-// Remotion), pointed at this site's build with SITE_URL and given these steps. Remotion's licence is not in this repo's
-// license-review register, so the recorder is not copied here; `pnpm run videos:record` makes the older 1280 by 800 style.
 // Each caption names what it describes, so the recorder keeps the caption off the screen whenever that is out of frame.
 /** The tool's name as its page shows it. */
 const TOOL_NAME = 'Tax Help and Benefits in One Visit';
@@ -28,6 +25,7 @@ function endDetail(snapText, expeditedText, coverageText, wicText, mealsText) {
 
 export const video = {
   name: 'tax-credits-and-benefits-screening',
+  film: true,
   async run(r) {
     const { page } = r;
     const tool = page.getByTestId('link-tool-tax-credits-run');
