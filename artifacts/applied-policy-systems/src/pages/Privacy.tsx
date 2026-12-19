@@ -31,8 +31,8 @@ export default function Privacy() {
 
         <h2>Tools</h2>
         <p>
-          Four tools run in your browser: Tax help and benefits in one visit, Benefits by immigration status, the Medical
-          exemption form checker and the Plain language benefits glossary. What you enter there is not sent to a
+          Four tools run in your browser: Tax Help and Benefits in One Visit, Benefits by Immigration Status, the Medical
+          Exemption Form Checker and the Plain Language Benefits Glossary. What you enter there is not sent to a
           server. The screening, the immigration status lookup and the form checker keep it in that browser tab, so
           a reload keeps it, and it clears when you close the tab. A form you have the form checker read, from a PDF or a
           photo, is read in your browser with files this site serves, is never sent, and is forgotten when you leave
@@ -48,12 +48,12 @@ export default function Privacy() {
           receives standard request details such as your IP address and browser type.
         </p>
         <p>
-          The Benefits quality control system runs on its own site, hosted by Railway. It holds practice cases. If you
+          The Benefits Quality Control System runs on its own site, hosted by Railway. It holds practice cases. If you
           create a practice account there, it keeps the details you enter to create it, so do not enter other personal
           information. Railway receives the same standard request details.
         </p>
         <p>
-          Partner change reporting runs on its own site, hosted by Railway, with its data in a database hosted by
+          The Community Partner Reporting System runs on its own site, hosted by Railway, with its data in a database hosted by
           Neon. It holds only sample organizations and cases, so do not enter personal information. Its application
           for benefits saves the name, answers and contact details you enter in that database, where staff accounts
           can see them. Its audit log records the IP address of each request, and Railway receives the same

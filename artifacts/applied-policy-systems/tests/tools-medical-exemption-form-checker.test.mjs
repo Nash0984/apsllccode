@@ -242,13 +242,13 @@ test('the front-facing copy says SNAP and Medicaid, not SNAP alone', () => {
   const site = read('../src/content/page-metadata.ts');
   const tools = read('../src/pages/Tools.tsx');
   const offline = offlinePage();
-  assert.match(page, /const TOOL_NAME = 'Medical exemption form checker'/);
+  assert.match(page, /const TOOL_NAME = 'Medical Exemption Form Checker'/);
   assert.match(page, /federal work rules for the Supplemental Nutrition Assistance Program \(SNAP\) and Medicaid/);
   for (const [name, text] of [['page', page], ['site metadata', site], ['Tools page', tools], ['offline copy', offline]]) assert.doesNotMatch(text, /SNAP medical exemption form checker/, name);
-  assert.match(site, /page\('Medical exemption form checker'/);
+  assert.match(site, /page\('Medical Exemption Form Checker'/);
   assert.match(site, /SNAP or Medicaid medical exemption form/);
-  assert.match(tools, /name: 'Medical exemption form checker'/);
-  assert.match(offline, /<h1>Medical exemption form checker<\/h1>/);
+  assert.match(tools, /name: 'Medical Exemption Form Checker'/);
+  assert.match(offline, /<h1>Medical Exemption Form Checker<\/h1>/);
   assert.match(MODEL_FORM.title, /SNAP and Medicaid/);
   assert.ok(GLOSSARY.some((entry) => entry.term === 'Medicaid work rule'));
   assert.ok(GLOSSARY.some((entry) => entry.term === 'Specified excluded individual'));
@@ -303,7 +303,7 @@ test('the offline copy carries the Do I need a form list and a blank letter, and
 test('the APS download names the company, never the founder or grahamoneill.com', () => {
   // Dec 5, 2026: the APS site says much less about the founder than grahamoneill.com.
   const html = apsOfflinePage();
-  assert.match(html, /<title>Medical exemption form checker \| Applied Policy Systems<\/title>/);
+  assert.match(html, /<title>Medical Exemption Form Checker \| Applied Policy Systems<\/title>/);
   assert.match(html, /saved from appliedpolicysystems\.com\/tools\/medical-exemption-form-checker\./);
   assert.doesNotMatch(html, /Graham|grahamoneill|O'Neill/);
   assert.throws(() => apsOfflinePage('<p>moved</p>'), /update SWAPS/);

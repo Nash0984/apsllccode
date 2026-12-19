@@ -47,7 +47,7 @@ type Tool = {
 const TOOLS: Tool[] = [
   {
     id: 'tool-screening',
-    name: 'Tax help and benefits in one visit',
+    name: 'Tax Help and Benefits in One Visit',
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Open the intake',
     testId: 'link-tool-tax-credits-run',
@@ -60,7 +60,7 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-immigration-status',
-    name: 'Benefits by immigration status',
+    name: 'Benefits by Immigration Status',
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
@@ -72,7 +72,7 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-form-checker',
-    name: 'Medical exemption form checker',
+    name: 'Medical Exemption Form Checker',
     href: '/tools/medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
@@ -85,7 +85,7 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-plain-language-glossary',
-    name: 'Plain language benefits glossary',
+    name: 'Plain Language Benefits Glossary',
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
@@ -121,10 +121,10 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-partner-change-reporting',
-    name: 'Partner change reporting',
+    name: 'Community Partner Reporting System',
     linkId: 'partnerReporting',
     external: true,
-    action: 'Open partner change reporting',
+    action: 'Open the partner reporting system',
     testId: 'link-tool-partner-change-reporting-run',
     answers: 'A household answers one short screening and applies for the programs that fit, with no sign-in: up to 41 programs, depending on where it lives, from SNAP, Medicaid and federal tax credits to seven jurisdictions\' earned income credits and Philadelphia\'s city programs. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review them and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to previews of the federal return and the jurisdiction return. The previews are not ready to file.',
     purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. This lets that organization send it to the agency only with the person\'s yes, so the person does not carry papers between them. The application asks each question once for every program, so a household does not repeat the same facts for each benefit.',
@@ -137,7 +137,7 @@ const TOOLS: Tool[] = [
         <p id="tool-partner-change-reporting-note">
           Apply for benefits and the API directory are open to anyone. Organizations send reports through the signed
           API that the directory describes, so the site has no form for sending one, and a person gives consent with a
-          one-time code. The staff screens need a staff account. The organizations, cases and keys are sample records, the application saves the name, answers and
+          one-time code. The staff screens need a staff account, and staff can review Medicaid records before asking for more. The organizations, cases and keys are sample records, the application saves the name, answers and
           contact details you enter, and the tax return fields are real fields, so do not enter personal information
           anywhere on the public copy.
         </p>
@@ -146,7 +146,7 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-quality-control',
-    name: 'Benefits quality control system',
+    name: 'Benefits Quality Control System',
     linkId: 'qcPlatform',
     external: true,
     action: 'Open the quality control system',

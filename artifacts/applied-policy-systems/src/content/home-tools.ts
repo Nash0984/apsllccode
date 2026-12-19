@@ -12,22 +12,22 @@ export interface HomeTool {
 
 export const HOME_TOOLS: readonly HomeTool[] = [
   {
-    name: 'Tax help and benefits in one visit',
+    name: 'Tax Help and Benefits in One Visit',
     href: '/tools/tax-credits-and-benefits-screening',
     does: 'See what a family may get back at tax time and which food, health, energy, school meal and cash help it may get, from one set of answers.',
   },
   {
-    name: 'Benefits by immigration status',
+    name: 'Benefits by Immigration Status',
     href: '/tools/benefits-by-immigration-status',
     does: 'Pick a card and see which federal programs a person can get, and how where they live changes the answer.',
   },
   {
-    name: 'Medical exemption form checker',
+    name: 'Medical Exemption Form Checker',
     href: '/tools/medical-exemption-form-checker',
     does: 'Check a SNAP or Medicaid medical exemption form against the federal rules, or see when none is needed.',
   },
   {
-    name: 'Plain language benefits glossary',
+    name: 'Plain Language Benefits Glossary',
     href: '/tools/plain-language-public-benefits-glossary',
     does: 'Look up a benefits term in plain words, or check that a notice reads plainly.',
   },
