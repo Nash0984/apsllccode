@@ -1,7 +1,9 @@
 [
   {
     "name": "@img/sharp-libvips-linux-x64",
-    "versions": ["1.3.4"],
+    "versions": [
+      "1.3.4"
+    ],
     "reportedLicense": "LGPL-3.0-or-later",
     "decision": "owner_approved",
     "reviewedAt": "2026-11-12",
@@ -10,7 +12,9 @@
   },
   {
     "name": "axe-core",
-    "versions": ["4.14.0"],
+    "versions": [
+      "4.14.0"
+    ],
     "reportedLicense": "MPL-2.0",
     "decision": "owner_approved",
     "reviewedAt": "2026-11-12",
@@ -19,7 +23,9 @@
   },
   {
     "name": "caniuse-lite",
-    "versions": ["1.0.30001815"],
+    "versions": [
+      "1.0.30001815"
+    ],
     "reportedLicense": "CC-BY-4.0",
     "decision": "owner_approved",
     "reviewedAt": "2026-11-12",
@@ -28,7 +34,9 @@
   },
   {
     "name": "lightningcss",
-    "versions": ["1.33.0"],
+    "versions": [
+      "1.33.0"
+    ],
     "reportedLicense": "MPL-2.0",
     "decision": "owner_approved",
     "reviewedAt": "2026-12-04",
@@ -37,11 +45,101 @@
   },
   {
     "name": "lightningcss-linux-x64-gnu",
-    "versions": ["1.33.0"],
+    "versions": [
+      "1.33.0"
+    ],
     "reportedLicense": "MPL-2.0",
     "decision": "owner_approved",
     "reviewedAt": "2026-12-04",
     "reviewedBy": "project owner",
     "basis": "Project owner explicitly reviewed and approved version 1.33.0 for the same use as the earlier 1.32.0 approval, under the reported license."
+  },
+  {
+    "name": "remotion",
+    "versions": [
+      "4.0.513"
+    ],
+    "reportedLicense": "Unknown",
+    "decision": "owner_approved",
+    "reviewedAt": "2026-12-19",
+    "reviewedBy": "project owner",
+    "basis": "Project owner reviewed the Remotion License (LICENSE.md in remotion 4.0.513) on 2026-12-19. It is free for an individual or a for-profit organization with up to 3 employees; Applied Policy Systems LLC is a one-person firm. Used only to render the tool walkthrough videos. Review again before upgrading, because the license changes in Remotion 5.0, and before the firm has more than 3 employees."
+  },
+  {
+    "name": "@remotion/bundler",
+    "versions": [
+      "4.0.513"
+    ],
+    "reportedLicense": "Unknown",
+    "decision": "owner_approved",
+    "reviewedAt": "2026-12-19",
+    "reviewedBy": "project owner",
+    "basis": "Project owner reviewed the Remotion License (LICENSE.md in remotion 4.0.513) on 2026-12-19. It is free for an individual or a for-profit organization with up to 3 employees; Applied Policy Systems LLC is a one-person firm. Used only to render the tool walkthrough videos. Review again before upgrading, because the license changes in Remotion 5.0, and before the firm has more than 3 employees."
+  },
+  {
+    "name": "@remotion/compositor-linux-x64-gnu",
+    "versions": [
+      "4.0.513"
+    ],
+    "reportedLicense": "Unknown",
+    "decision": "owner_approved",
+    "reviewedAt": "2026-12-19",
+    "reviewedBy": "project owner",
+    "basis": "Project owner reviewed the Remotion License (LICENSE.md in remotion 4.0.513) on 2026-12-19. It is free for an individual or a for-profit organization with up to 3 employees; Applied Policy Systems LLC is a one-person firm. Used only to render the tool walkthrough videos. Review again before upgrading, because the license changes in Remotion 5.0, and before the firm has more than 3 employees."
+  },
+  {
+    "name": "@remotion/player",
+    "versions": [
+      "4.0.513"
+    ],
+    "reportedLicense": "Unknown",
+    "decision": "owner_approved",
+    "reviewedAt": "2026-12-19",
+    "reviewedBy": "project owner",
+    "basis": "Project owner reviewed the Remotion License (LICENSE.md in remotion 4.0.513) on 2026-12-19. It is free for an individual or a for-profit organization with up to 3 employees; Applied Policy Systems LLC is a one-person firm. Used only to render the tool walkthrough videos. Review again before upgrading, because the license changes in Remotion 5.0, and before the firm has more than 3 employees."
+  },
+  {
+    "name": "@remotion/renderer",
+    "versions": [
+      "4.0.513"
+    ],
+    "reportedLicense": "Unknown",
+    "decision": "owner_approved",
+    "reviewedAt": "2026-12-19",
+    "reviewedBy": "project owner",
+    "basis": "Project owner reviewed the Remotion License (LICENSE.md in remotion 4.0.513) on 2026-12-19. It is free for an individual or a for-profit organization with up to 3 employees; Applied Policy Systems LLC is a one-person firm. Used only to render the tool walkthrough videos. Review again before upgrading, because the license changes in Remotion 5.0, and before the firm has more than 3 employees."
+  },
+  {
+    "name": "@remotion/web-renderer",
+    "versions": [
+      "4.0.513"
+    ],
+    "reportedLicense": "Unknown",
+    "decision": "owner_approved",
+    "reviewedAt": "2026-12-19",
+    "reviewedBy": "project owner",
+    "basis": "Project owner reviewed the Remotion License (LICENSE.md in remotion 4.0.513) on 2026-12-19. It is free for an individual or a for-profit organization with up to 3 employees; Applied Policy Systems LLC is a one-person firm. Used only to render the tool walkthrough videos. Review again before upgrading, because the license changes in Remotion 5.0, and before the firm has more than 3 employees."
+  },
+  {
+    "name": "@remotion/media-parser",
+    "versions": [
+      "4.0.513"
+    ],
+    "reportedLicense": "Remotion License https://remotion.dev/license",
+    "decision": "owner_approved",
+    "reviewedAt": "2026-12-19",
+    "reviewedBy": "project owner",
+    "basis": "Project owner reviewed the Remotion License (LICENSE.md in remotion 4.0.513) on 2026-12-19. It is free for an individual or a for-profit organization with up to 3 employees; Applied Policy Systems LLC is a one-person firm. Used only to render the tool walkthrough videos. Review again before upgrading, because the license changes in Remotion 5.0, and before the firm has more than 3 employees."
+  },
+  {
+    "name": "@remotion/studio-protocol",
+    "versions": [
+      "4.0.513"
+    ],
+    "reportedLicense": "Remotion License",
+    "decision": "owner_approved",
+    "reviewedAt": "2026-12-19",
+    "reviewedBy": "project owner",
+    "basis": "Project owner reviewed the Remotion License (LICENSE.md in remotion 4.0.513) on 2026-12-19. It is free for an individual or a for-profit organization with up to 3 employees; Applied Policy Systems LLC is a one-person firm. Used only to render the tool walkthrough videos. Review again before upgrading, because the license changes in Remotion 5.0, and before the firm has more than 3 employees."
   }
 ]
