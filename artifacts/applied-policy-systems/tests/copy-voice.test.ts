@@ -221,7 +221,8 @@ test("Tools lists partner change reporting at its live address, with its sample 
   const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
   // Dec 12, 2026: tool addresses are backend settings (server/toolLinks.ts), not constants in the page.
   const links = readFileSync(new URL("../server/toolLinks.ts", import.meta.url), "utf8");
-  assert.match(links, /partnerReporting: "https:\/\/cpvp\.appliedpolicysystems\.com",/);
+  // Dec 19, 2026: cpvp.appliedpolicysystems.com has no DNS record; the tool answers at verify.appliedpolicysystems.com.
+  assert.match(links, /partnerReporting: "https:\/\/verify\.appliedpolicysystems\.com",/);
   assert.match(tools, /linkId: 'partnerReporting',/);
   assert.doesNotMatch(tools, /https:\/\/[a-z.-]+\.(appliedpolicysystems\.com|onrender\.com|vercel\.app)/);
   assert.match(tools, /name: 'Partner change reporting',/);
@@ -232,9 +233,12 @@ test("Tools lists partner change reporting at its live address, with its sample 
   // Privacy page names Railway as its host and Neon as the home of its data.
   assert.match(privacy, /Partner change reporting runs on its own site, hosted by Railway, with its data in a database hosted by\s+Neon\./);
   assert.match(privacy, /and Railway receives the same\s+standard request details/);
-  // Dec 12, 2026: the Policy Navigator moved from Render to Vercel and Render is suspended, so the Privacy page
-  // names Vercel and no longer describes a Render host.
-  assert.ok(privacy.includes("The Tax and Benefits Policy Navigator runs on its own site, hosted by Vercel."));
+  // Dec 19, 2026: navigator.appliedpolicysystems.com and qc.appliedpolicysystems.com point to Railway in DNS, so the
+  // Privacy page names Railway for both and no longer says the quality control system is offline.
+  assert.ok(privacy.includes("The Tax and Benefits Policy Navigator runs on its own site, hosted by Railway."));
+  assert.ok(privacy.includes("The Benefits quality control system runs on its own site, hosted by Railway."));
+  assert.ok(!privacy.includes("Vercel"));
+  assert.ok(!privacy.includes("offline, so this site does not link to it"));
   assert.ok(!privacy.includes("Render"));
   assert.ok(!tools.includes("The public copy runs on a"));
 });
@@ -247,7 +251,7 @@ test("Tools rows state only what the tools do: program scope, SNAP limits, polic
   assert.doesNotMatch(tools, /read-only|10 jurisdictions/);
   assert.match(tools, /for federal rules and the jurisdictions it covers\./);
   const partner = tools.slice(tools.indexOf("id: 'tool-partner-change-reporting'"));
-  assert.match(partner, /where: PARTNER_OWN_SITE,/);
+  assert.match(partner, /where: OWN_SITE,/);
   assert.match(partner, /volunteer tax help \(VITA\) workflow/);
   assert.match(partner, /previews of the federal return and the jurisdiction return\. The previews are not ready to file\./);
   assert.match(partner, /the tax return fields are real fields/);
@@ -260,6 +264,6 @@ test("Tools rows state only what the tools do: program scope, SNAP limits, polic
   assert.ok(privacyPage.includes("Its application\n          for benefits saves the name, answers and contact details you enter"));
   assert.ok(!privacyPage.includes("can see what you send"));
   assert.doesNotMatch(partner, /quiet spell|Maryland/);
-  // The free-host rows keep their wording.
-  assert.equal((tools.match(/where: OWN_SITE,/g) ?? []).length, 2);
+  // Only the policy navigator row says free host, as on grahamoneill.com (Dec 19, 2026).
+  assert.equal((tools.match(/where: FREE_HOST_SITE,/g) ?? []).length, 1);
 });

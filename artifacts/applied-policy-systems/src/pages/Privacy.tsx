@@ -38,10 +38,15 @@ export default function Privacy() {
           the form checker and the glossary, and anything you print, stay on your device.
         </p>
         <p>
-          The Tax and Benefits Policy Navigator runs on its own site, hosted by Vercel. Its public pages need no
-          sign-in, so do not enter names, Social Security numbers or other personal details there. As the host,
-          Vercel receives standard request details such as your IP address and browser type. The Benefits quality
-          control system is offline, so this site does not link to it.
+          The Tax and Benefits Policy Navigator runs on its own site, hosted by Railway. Its public pages need no
+          sign-in, so do not enter names, Social Security numbers or other personal details there. Its chat sends a
+          question to an outside AI provider only when you choose that option and agree. As the host, Railway
+          receives standard request details such as your IP address and browser type.
+        </p>
+        <p>
+          The Benefits quality control system runs on its own site, hosted by Railway. It holds practice cases. If you
+          create a practice account there, it keeps the details you enter to create it, so do not enter other personal
+          information. Railway receives the same standard request details.
         </p>
         <p>
           Partner change reporting runs on its own site, hosted by Railway, with its data in a database hosted by

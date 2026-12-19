@@ -19,7 +19,7 @@ export const TOOL_LINK_SETTINGS: Record<ToolLinkId, "TOOL_URL_POLICY_NAVIGATOR" 
 export const DEFAULT_TOOL_LINKS: ToolLinks = {
   policyNavigator: "https://navigator.appliedpolicysystems.com",
   qcPlatform: "https://qc.appliedpolicysystems.com",
-  partnerReporting: "https://cpvp.appliedpolicysystems.com",
+  partnerReporting: "https://verify.appliedpolicysystems.com",
 };
 
 /** A setting is an https address with no sign-in details in it, or "off" or empty to turn the link off. */

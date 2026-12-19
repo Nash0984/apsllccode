@@ -17,7 +17,7 @@ export const APS_METADATA = {
     },
     '/services': page('Services', 'We map where a case stalls and write requirements your vendor can build and you can check.'),
     '/about': page('About', 'We\'re a Philadelphia firm that helps agencies put benefit and tax rules into practice. See our services, tools and guides, and who leads the firm.'),
-    '/tools': page('Tools', 'Run the tax credits and SNAP screening, find benefits by immigration status, check exemption forms, look up plain benefits terms, and open SNAP QC software.'),
+    '/tools': page('Tools', 'Run the tax credits and SNAP screening, check benefits by immigration status or an exemption form, look up plain terms, and open 3 tools on their own sites.'),
     '/tools/tax-credits-and-benefits-screening': page('Tax credits and SNAP screening', 'Set a household and see who counts for each 2026 tax credit, why the refund does not count against benefits, and a SNAP screen, each line linked to its source.'),
     '/tools/benefits-by-immigration-status': page('Benefits by immigration status', 'Find the code on a green card, I-94 or work permit and see which of 18 federal programs it opens since H.R. 1, each answer linked to its law.'),
     '/tools/plain-language-public-benefits-glossary': page('Plain language benefits glossary', 'Find the plain words for a public benefits term and the rule behind it, or check a notice or screen for plain language, each term linked to its source.'),

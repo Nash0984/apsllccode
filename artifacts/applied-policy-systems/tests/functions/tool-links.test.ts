@@ -8,6 +8,7 @@ test("tool addresses come from the backend settings", async (t) => {
     assert.deepStrictEqual(readToolLinks({}), DEFAULT_TOOL_LINKS);
     assert.strictEqual(DEFAULT_TOOL_LINKS.qcPlatform, "https://qc.appliedpolicysystems.com");
     assert.strictEqual(DEFAULT_TOOL_LINKS.policyNavigator, "https://navigator.appliedpolicysystems.com");
+    assert.strictEqual(DEFAULT_TOOL_LINKS.partnerReporting, "https://verify.appliedpolicysystems.com");
     assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(" "), /onrender\.com|vercel\.app|up\.railway\.app/);
   });
 

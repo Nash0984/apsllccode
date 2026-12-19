@@ -76,9 +76,9 @@ test('each service and the matching tool rows link to a guide', () => {
   const tools = read('../src/pages/Tools.tsx');
   assert.ok(tools.includes("guides: ['verify-what-the-rules-require'],"));
   assert.ok(tools.includes("guides: ['guardrails-that-protect-access', 'access-metrics-for-ai-tools'],"));
-  // These two lines match grahamoneill.com's Tools page (Dec 5, 2026).
-  assert.ok(tools.includes("const OWN_SITE = 'Opens on its own site, on a free host.';"));
+  // These lines match grahamoneill.com's Tools page (Dec 19, 2026).
+  assert.ok(tools.includes("const FREE_HOST_SITE = 'Opens on its own site, on a free host.';"));
   assert.ok(tools.includes("action: 'Open the quality control system',"));
-  assert.ok(tools.includes("const PARTNER_OWN_SITE = 'Opens on its own site.';"));
+  assert.ok(tools.includes("const OWN_SITE = 'Opens on its own site.';"));
   assert.ok(read('../src/components/Layout.tsx').includes("{ to: '/guides', label: 'Guides' },"));
 });
