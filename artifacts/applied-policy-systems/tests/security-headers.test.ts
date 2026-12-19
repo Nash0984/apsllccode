@@ -32,7 +32,10 @@ test("the content security policy blocks framing and other origins", () => {
 
 test("the form checker's offline copy may use its own style block and nothing else", () => {
   const headers = readFileSync(new URL("../public/_headers", import.meta.url), "utf8");
-  const block = headers.slice(headers.indexOf("/downloads/medical-exemption-form-checker.html"));
+  const start = headers.indexOf("/downloads/medical-exemption-form-checker.html");
+  // The block ends at the next blank line, so a later block, such as the form reader's, is not read as this one.
+  const end = headers.indexOf("\n\n", start);
+  const block = headers.slice(start, end === -1 ? undefined : end);
   assert.match(block, /! Content-Security-Policy/);
   assert.match(block, /Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline';/);
   assert.doesNotMatch(block, /script-src/);

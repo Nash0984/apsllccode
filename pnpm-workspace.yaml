@@ -73,6 +73,8 @@ allowBuilds:
   '@parcel/watcher': false
   core-js: false
   protobufjs: false
+  # tesseract.js's install script only prints an Open Collective notice.
+  'tesseract.js': false
   workerd: false
 
 overrides:
