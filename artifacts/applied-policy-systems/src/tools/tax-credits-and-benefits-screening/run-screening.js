@@ -16,7 +16,8 @@ const MONTHS_PER_YEAR = 12;
 const SOURCE = RULES.sources;
 
 /** A source a visitor can open: its label, a link, and the part of it a line relies on. */
-const cite = (source, detail) => ({ label: source.label, url: source.url, detail: detail ?? null });
+// Each source carries the day its file's figures were last read from it (checkedOn in the rules file).
+const cite = (source, detail, checkedOn = RULES.checkedOn) => ({ label: source.label, url: source.url, detail: detail ?? null, checkedOn });
 
 /** Rounds a non-negative amount, given in cents times `scale`, to whole dollars, half up, as the IRS tables do. */
 const toDollars = (amount, scale) => {
@@ -152,6 +153,7 @@ export function taxReturn(input) {
 const SNAP_RULES = loadQcRuleSet();
 const SNAP_CONTEXT = { rules: SNAP_RULES, scope: { jurisdiction: 'US', rulesInForceOn: SAMPLE_FAMILY.screeningRulesOn } };
 const S = SNAP_SOURCES;
+const snapCite = (source) => cite(source, null, SNAP_SOURCES.checkedOn);
 
 /** A SNAP screen on the same pay, a month at a time. The refund is left out, as 26 U.S.C. 6409 requires. */
 export function snapScreen(input) {
@@ -175,20 +177,20 @@ export function snapScreen(input) {
   const people = `${size} ${size === 1 ? 'person' : 'people'}`;
   const grossLines = [
     { label: 'Gross monthly pay', cents: L[9], sources: [] },
-    { label: `Gross income limit for ${people} (130% of poverty)`, cents: L[10], sources: [cite(S.cola), cite(S.incomeLimits)] },
+    { label: `Gross income limit for ${people} (130% of poverty)`, cents: L[10], sources: [snapCite(S.cola), snapCite(S.incomeLimits)] },
   ];
   const netLines = result.grossFail ? [] : [
-    { label: 'Earned income deduction (20% of pay)', cents: L[11], sources: [cite(S.earnedIncomeDeduction)] },
-    { label: `Standard deduction for ${people}`, cents: L[13], sources: [cite(S.cola), cite(S.standardDeduction)] },
-    { label: 'Child care (dependent care deduction)', cents: L[17], sources: [cite(S.dependentCareDeduction)] },
+    { label: 'Earned income deduction (20% of pay)', cents: L[11], sources: [snapCite(S.earnedIncomeDeduction)] },
+    { label: `Standard deduction for ${people}`, cents: L[13], sources: [snapCite(S.cola), snapCite(S.standardDeduction)] },
+    { label: 'Child care (dependent care deduction)', cents: L[17], sources: [snapCite(S.dependentCareDeduction)] },
     { label: 'Income after these deductions', cents: L[22], sources: [] },
     { label: 'Rent, utilities included', cents: L[24], sources: [], entered: true },
-    { label: 'Half of income after deductions', cents: L[23], sources: [cite(S.shelterDeduction)] },
-    { label: `Shelter deduction: rent over that half, up to ${money(L[27])}`, cents: L[29], sources: [cite(S.cola), cite(S.shelterDeduction)] },
-    { label: 'Net income', cents: L[30], sources: [cite(S.netIncomeRounding)] },
-    { label: `Net income limit for ${people} (100% of poverty)`, cents: L[31], sources: [cite(S.cola), cite(S.incomeLimits)] },
-    { label: 'Household share: 30% of net income, rounded up', cents: L[33], sources: [cite(S.householdShare)] },
-    { label: `Maximum SNAP for ${people}`, cents: L[32], sources: [cite(S.cola)] },
+    { label: 'Half of income after deductions', cents: L[23], sources: [snapCite(S.shelterDeduction)] },
+    { label: `Shelter deduction: rent over that half, up to ${money(L[27])}`, cents: L[29], sources: [snapCite(S.cola), snapCite(S.shelterDeduction)] },
+    { label: 'Net income', cents: L[30], sources: [snapCite(S.netIncomeRounding)] },
+    { label: `Net income limit for ${people} (100% of poverty)`, cents: L[31], sources: [snapCite(S.cola), snapCite(S.incomeLimits)] },
+    { label: 'Household share: 30% of net income, rounded up', cents: L[33], sources: [snapCite(S.householdShare)] },
+    { label: `Maximum SNAP for ${people}`, cents: L[32], sources: [snapCite(S.cola)] },
     { label: 'Estimated SNAP a month', cents: result.allot, sources: [] },
   ];
   return {

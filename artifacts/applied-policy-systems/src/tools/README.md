@@ -25,3 +25,7 @@ node -e "const fs=require('fs'),p=require('path'),c=require('crypto');const root
 ```
 
 `tests/tools-rules-engine.test.mjs` fails when a file and the manifest disagree.
+
+## Sources: checked dates, archived copies and changes
+
+Every tool shows each source the same way, through `source-record.ts`: the link, then "archived copy of the original government page" when the link opens an Internet Archive copy, then "last checked" and the day. The day comes from the source's own record: `last_verified_date` on each glossary binding, `read` on each immigration rule source, `asOf` in `crosswalk.json` for its program sources, `checkedOn` in `form-checks.json`, and `checkedOn` in `snap-sources.json` and `federal-tax-rules-2026.json`. An archived copy is marked by a data field, never by its address: `authority_is_archived_copy` on a glossary binding, `is_archived_copy` on a lint_spec finding source, and `archivedCopy` on an immigration rule source. The glossary's rule values show the day they took effect and keep no checked day. `source-changes.json` lists each change to a source, newest first, for the Source changes page (`/tools/source-changes`) and the repository changelog (`changelog/`); add an entry with every change to a tool's sources.

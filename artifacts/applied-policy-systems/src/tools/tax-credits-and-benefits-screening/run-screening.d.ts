@@ -13,7 +13,7 @@ export interface Household {
   otherDependents?: number;
   earnedCreditOpen?: boolean;
 }
-export interface Source { label: string; url: string; detail: string | null }
+export interface Source { label: string; url: string; detail: string | null; checkedOn: string }
 export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean }
 export interface TaxReturn {
   filingStatus: FilingStatus;

@@ -1,0 +1,16 @@
+---
+tags:
+  - fix
+---
+
+# Source changes, December 19, 2026
+
+| Tool | What changed | Why |
+| --- | --- | --- |
+| All tools | Each source now shows the day it was last checked, and a link that opens an archived copy says so. | So a reader can see how current each source is without opening it. |
+| Plain language benefits glossary | The TANF sanction term now cites 45 CFR 261.56, and its note follows that section's words. | 45 CFR 261.15 is reserved and no longer in force. 45 CFR 261.56 holds the same protection for a single parent of a child under 6 who cannot get child care. |
+| Plain language benefits glossary | 21 citations of digital.gov's "Familiar terms" page now open an archived copy of that page. | digital.gov took the page down. |
+| Plain language benefits glossary | Utah's Home Energy Assistance Target (HEAT) program links to its current page. | The old address sent readers to a sign-in page. |
+| Plain language benefits glossary | The Alaska, Nevada and New Mexico benefit agencies link to each agency's current site. New Mexico's entry names the Health Care Authority. | The old addresses moved. New Mexico's Human Services Department became the Health Care Authority on July 1, 2024. |
+| Benefits by immigration status | California's July 2025 immigration status table from the Department of Health Care Services now opens an archived copy. | The department took the table down. |
+| Tax credits and SNAP screening | The rules behind the SNAP screen link to the fiscal year 2026 SNAP cost-of-living memo at the address Alaska serves it at now. | The old address stopped working. The memo is the same. |

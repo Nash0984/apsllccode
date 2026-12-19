@@ -194,7 +194,9 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          Tools for people who use public programs and the people who help them. Each answer links to its source.
+          Tools for people who use public programs and the people who help them. Each answer links to its source,
+          with the day it was last checked. <Link to="/tools/source-changes" data-testid="link-source-changes">Source
+          changes</Link> lists each change to those sources.
         </p>
       </header>
 

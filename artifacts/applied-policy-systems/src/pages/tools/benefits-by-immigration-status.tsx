@@ -15,7 +15,7 @@ type Program = (typeof CROSSWALK.programs)[number];
 type Status = (typeof CROSSWALK.statuses)[number];
 
 /** A source a jurisdiction's rule rests on, with its exact words and the day they were read. */
-type QuotedSource = { label: string; url: string; quote: string; read: string };
+type QuotedSource = { label: string; url: string; quote: string; read: string; archivedCopy?: boolean };
 type PlaceRule = { program: string; statuses: string[]; answer: string; word: string; rule: string; sources: QuotedSource[] };
 type Unconfirmed = { program: string; statuses: string[]; reason: string };
 type SameAsFederal = { program: string; reason: string; sources: QuotedSource[] };
@@ -204,9 +204,8 @@ function codeFor(status: Status, index: number, placeId: string) {
   return local?.kind === 'rule' ? local.rule.answer : status.answers[index];
 }
 
-/** The day a jurisdiction's source was read, the way a person says a date. */
-const readOn = (date: string) =>
-  new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+/** A jurisdiction's source as the shared source line takes it: checked on the day it was read. */
+const quotedSourceLink = (source: QuotedSource) => ({ label: source.label, url: source.url, checkedOn: source.read, archivedCopy: source.archivedCopy === true });
 
 /** The place a saved history entry names, if it is still on the list. */
 function savedPlace(saved: unknown) {
@@ -272,7 +271,7 @@ function Sources({ program }: { program: Program }) {
       {program.sources.map((source, position) => (
         <span key={source.url}>
           {position > 0 ? '; ' : ''}
-          <SourceLink source={source} />
+          <SourceLink source={{ ...source, checkedOn: CROSSWALK.asOf }} />
         </span>
       ))}
     </>
@@ -491,7 +490,7 @@ function PlacePicker({ value, onChange }: { value: string; onChange: (id: string
           {RULES.federalOptions.map((source, position) => (
             <span key={source.url}>
               {position > 0 ? '; ' : ''}
-              <SourceLink source={source} />
+              <SourceLink source={quotedSourceLink(source)} />
             </span>
           ))}
           .
@@ -509,7 +508,7 @@ function QuotedSources({ sources }: { sources: QuotedSource[] }) {
         <blockquote key={`${source.url}-${position}`} cite={source.url}>
           <p>"{source.quote}"</p>
           <p className="status-sources">
-            <SourceLink source={source} />, read {readOn(source.read)}.
+            <SourceLink source={quotedSourceLink(source)} />.
           </p>
         </blockquote>
       ))}
