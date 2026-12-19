@@ -183,8 +183,13 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.waitForURL(/\?step=program$/);
     await tool.getByTestId('answer-program-snap').check();
     await tool.getByTestId('button-continue').click();
+    // The optional form reader comes next (Dec 19, 2026, as on grahamoneill.com); skipping it opens the first question.
+    await tool.waitForURL(/\?step=read-form$/);
+    await tool.getByTestId('button-skip-read').click();
     await tool.waitForURL(/\?step=signers$/);
     await tool.getByTestId('answer-signers-physician').check();
+    await tool.getByTestId('link-back').click();
+    await tool.waitForURL(/\?step=read-form$/);
     await tool.getByTestId('link-back').click();
     await tool.waitForURL(/\?step=program$/);
     await tool.getByTestId('link-back').click();
