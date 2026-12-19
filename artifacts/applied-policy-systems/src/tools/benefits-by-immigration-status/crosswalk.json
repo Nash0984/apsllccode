@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-19",
   "answers": {
     "Y": {
       "mark": "Y",
@@ -78,6 +78,10 @@
       "rule": "Since July 4, 2025, only green card holders, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. Green card holders who were refugees or asylees have no five-year wait: a federal court said so on September 17, 2026, and USDA reissued its guidance to match on November 19, 2026.",
       "sources": [
         {
+          "label": "8 U.S.C. 1255a(h)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a"
+        },
+        {
           "label": "P.L. 119-21, sec. 10108",
           "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm"
         },
@@ -105,6 +109,10 @@
       "shortName": "TANF",
       "rule": "The federal rule follows PRWORA's qualified alien list and five-year wait. Each state sets its own rules within it.",
       "sources": [
+        {
+          "label": "8 U.S.C. 1255a(h)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a"
+        },
         {
           "label": "8 U.S.C. 1641",
           "url": "https://www.law.cornell.edu/uscode/text/8/1641"
@@ -206,6 +214,10 @@
       "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus qualified noncitizens on SSI in Washington under a court order.",
       "sources": [
         {
+          "label": "8 U.S.C. 1255a(h)",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a"
+        },
+        {
           "label": "CMS SHO 26-001",
           "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf"
         },
@@ -231,7 +243,7 @@
       "id": "mcr",
       "name": "Medicare",
       "shortName": "Medicare",
-      "rule": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. SSA says people already enrolled outside those groups lose coverage February 1, 2027. Green card holders who buy in without work credits need five years of residence, and the buy-in rules still name only citizens and green card holders.",
+      "rule": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. SSA says people already enrolled outside those groups lose coverage February 1, 2027. Green card holders who buy in without work credits need five years of residence. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this page shows Yes for them from that day.",
       "sources": [
         {
           "label": "42 U.S.C. 1395mmm",
@@ -244,6 +256,10 @@
         {
           "label": "42 CFR 406.20",
           "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-406/subpart-B/section-406.20"
+        },
+        {
+          "label": "CMS final rule, November 9, 2026 (91 FR 70992)",
+          "url": "https://www.federalregister.gov/d/2026-22743"
         }
       ]
     },
@@ -279,7 +295,7 @@
       "id": "hud",
       "name": "Public housing and Section 8",
       "shortName": "Housing",
-      "rule": "Section 214 lists the eligible groups. HUD's final rule takes effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. Withholding is contested: the statute lists it, but a January 2026 HUD letter does not. VAWA self-petitioners are contested: HUD's 2017 notice counts them, but the 2026 letter does not.",
+      "rule": "Section 214 lists the eligible groups. HUD's final rule was due to take effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. The National Low Income Housing Coalition reports that a federal judge in Massachusetts halted it on December 11, 2026 while the case continues. Withholding is contested: the statute lists it, but a January 2026 HUD letter does not. VAWA self-petitioners are contested: HUD's 2017 notice counts them, but the 2026 letter does not.",
       "sources": [
         {
           "label": "42 U.S.C. 1436a",
@@ -303,8 +319,12 @@
       "id": "hs",
       "name": "Head Start",
       "shortName": "Head Start",
-      "rule": "No status test. HHS's July 2025 notice was vacated September 21, 2026, and a separate order has blocked it for Head Start since September 11, 2025.",
+      "rule": "No status test. HHS's July 2025 notice was vacated September 21, 2026, and a separate order has blocked it for Head Start since September 11, 2025. On December 11, 2026, HHS proposed a rule to add citizenship and immigration status checks to Head Start. It is proposed only, and comments are due January 11, 2027.",
       "sources": [
+        {
+          "label": "HHS proposed rule, December 11, 2026",
+          "url": "https://www.federalregister.gov/d/2026-25211"
+        },
         {
           "label": "New York v. DOJ",
           "url": "https://www.govinfo.gov/content/pkg/USCOURTS-rid-1_25-cv-00345/pdf/USCOURTS-rid-1_25-cv-00345-1.pdf"
@@ -457,6 +477,35 @@
         "Y",
         "Y",
         "Y"
+      ]
+    },
+    {
+      "id": "ltr",
+      "name": "Lawful temporary resident (1986 legalization)",
+      "documents": "Work permit category A02",
+      "codes": [
+        "A02"
+      ],
+      "codeFamilies": [],
+      "answers": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "Y",
+        "Y",
+        "N",
+        "S",
+        "Y",
+        "N",
+        "E",
+        "Y",
+        "Y",
+        "N",
+        "Y",
+        "Y",
+        "Y",
+        "S"
       ]
     },
     {
@@ -1002,8 +1051,10 @@
     {
       "id": "nim",
       "name": "Visa holder, such as H-1B or F-1",
-      "documents": "I-94 class such as H1B, F1 or J1",
+      "documents": "I-94 class such as B1, B2, H1B, F1 or J1",
       "codes": [
+        "B1",
+        "B2",
         "H1B",
         "F1",
         "J1"
@@ -1053,11 +1104,22 @@
         "N",
         "Y",
         "N",
-        "N",
-        "N",
+        "S",
+        "S",
         "S",
         "S"
       ]
+    }
+  ],
+  "effective": [
+    {
+      "from": "2027-01-01",
+      "program": "mcr",
+      "statuses": [
+        "che",
+        "cofa"
+      ],
+      "answer": "Y"
     }
   ]
 }

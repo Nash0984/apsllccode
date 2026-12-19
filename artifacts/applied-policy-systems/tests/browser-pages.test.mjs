@@ -241,6 +241,47 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       assert.ok(await fits(), `${route} overflows at 320px`);
     }
 
+    // Dec 19, 2026, as on grahamoneill.com: at 320 px the tool bar wraps in place of scrolling sideways, the table's
+    // hidden column headings give way to one link per program, and B2 on an I-94 reads as a visa holder.
+    await tool.goto(`${base}/tools/benefits-by-immigration-status`);
+    await tool.getByRole('heading', { level: 1, name: 'Benefits by immigration status' }).waitFor();
+    const bar = await tool.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
+    assert.ok(bar.scroll <= bar.client, `the tool bar scrolls sideways: ${bar.scroll} px in ${bar.client} px`);
+    const byline = await tool.locator('.status-byline').textContent();
+    assert.match(byline, /Each federal answer was checked against its law, rule or\s+court order on December 19, 2026\./u);
+    assert.match(byline, /State and city rules were read on December 19, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
+    await tool.goto(`${base}/tools/benefits-by-immigration-status?step=table`);
+    await tool.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
+    const programLinks = tool.locator('[data-testid^="link-program-"]');
+    assert.ok(await programLinks.count() >= 18, 'one link for each program');
+    const programBox = await programLinks.first().boundingBox();
+    assert.ok(programBox && programBox.width >= 24 && programBox.height >= 24, 'a program link is on screen and at least 24 px');
+    await programLinks.first().click();
+    await tool.getByTestId('text-detail-title').waitFor();
+    await tool.goto(`${base}/tools/benefits-by-immigration-status`);
+    await tool.getByTestId('button-start').click();
+    await tool.getByTestId('radio-document-i94').check();
+    await tool.getByTestId('button-continue').click();
+    await tool.getByTestId('input-code').fill('B2');
+    await tool.getByTestId('button-code-lookup').click();
+    await tool.getByTestId('text-detail-title').filter({ hasText: /Visa holder/u }).waitFor();
+
+    // The Medicare answer for a Cuban or Haitian entrant turns to Yes on January 1, 2027 with no edit to the page.
+    const dated = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    try {
+      const openMedicare = async (day) => {
+        await dated.clock.setFixedTime(new Date(`${day}T12:00:00Z`));
+        await dated.goto(`${base}/tools/benefits-by-immigration-status?step=table`);
+        await dated.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
+        const row = dated.locator('tbody tr').filter({ hasText: 'Cuban or Haitian entrant' }).first();
+        return (await row.locator('td[data-label="Medicare"]').getAttribute('title')) ?? '';
+      };
+      assert.match(await openMedicare('2026-12-31'), /Medicare: Some people or some places/u);
+      assert.match(await openMedicare('2027-01-01'), /Medicare: Yes/u);
+    } finally {
+      await dated.close();
+    }
+
     // Dec 11, 2026: Graham asked for navigation on long pages, Tools here included. The list of tools sits above
     // the rows on a phone and beside them, in view, on a wide screen, and Back to top returns to the heading.
     for (const [width, height] of [[390, 844], [1280, 900]]) {
