@@ -2,7 +2,7 @@
  * Every walkthrough video on the site. The videos have no sound, so each has a caption file (.vtt) and the same
  * captions as text (.txt). A test checks each `seconds` against its MP4.
  *
- * The four tool videos are made by scripts/record-tool-videos. Re-run the recording after a tool changes, then update
+ * The five tool videos are made by scripts/record-tool-videos. Re-run the recording after a tool changes, then update
  * its seconds here. `shows` says in words what happens on screen.
  */
 export interface ToolVideo { file: string; title: string; seconds: number; shows: string }
@@ -25,7 +25,7 @@ export const TOOL_VIDEOS = {
   'medical-exemption-form-checker': {
     file: 'medical-exemption-form-checker',
     title: 'Medical exemption form checker',
-    seconds: 124,
+    seconds: 125,
     shows:
       'A clinic gets a medical exemption form for SNAP and Medicaid, starting from the Tools page. "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then the form is checked against both rules, 8 questions in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review finds 4 of 8 parts don\'t fully match, gives one line for each program, opens what the rule says about a diagnosis with its source, and ends on the model form and a one-page letter a provider can sign.',
   },
@@ -35,6 +35,13 @@ export const TOOL_VIDEOS = {
     seconds: 52,
     shows:
       'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the primary source, then eCIS, Pennsylvania\'s benefit system. Then the draft notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',
+  },
+  'tax-and-benefits-policy-navigator': {
+    file: 'tax-and-benefits-policy-navigator',
+    title: 'Tax and Benefits Policy Navigator',
+    seconds: 81,
+    shows:
+      'A benefits navigator in Philadelphia helps a parent of two, starting from the Tools page and opening the policy navigator. The 40-program household screener runs on Philadelphia, Pennsylvania and federal rules with explanations written for a caseworker: one parent and two children in the household roster, wages of $2,300 a month, rent of $1,100 and heat paid, the homeowner box cleared, and the IRC section 7216 tax consent form checked. Running all programs at once estimates $3,002.87 a month in recurring benefits and $11,628.76 a year in tax credits and forgiveness, shows how SNAP, tax and Medicaid rules each group the same household differently, and displays the SNAP calculation worksheet with primary sources.',
   },
 } satisfies Record<string, ToolVideo>;
 

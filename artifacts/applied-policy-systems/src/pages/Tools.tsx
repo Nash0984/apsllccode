@@ -107,6 +107,7 @@ const TOOLS: Tool[] = [
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
+    video: TOOL_VIDEOS['tax-and-benefits-policy-navigator'],
     guides: ['guardrails-that-protect-access'],
     more: (
       <details className="tools-tip">
