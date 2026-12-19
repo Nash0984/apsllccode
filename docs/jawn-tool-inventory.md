@@ -12,7 +12,7 @@ Taken on December 6, 2026 from a read of seven repositories and three live sites
 | partner-change-reporting | Live partner API and staff console | 10 screens, 1 public API | Postgres on Neon |
 | benefit-and-tax-rules | Planned shared rules library | none, one README | none |
 | qc_platform | SNAP quality control platform | 49 registered pages, 444 API paths | Postgres |
-| jawn_the_younger | White-label benefits and tax platform | about 22 named screens, 1 MCP server | SQLite, one file per agency |
+| agency-benefits-and-tax-platform-jawn | White-label benefits and tax platform | about 22 named screens, 1 MCP server | SQLite, one file per agency |
 | jawnarch | Benefits and casework suite | 9 artifacts, 461 portal routes | Postgres |
 | JAWNmono1 | Benefits app with 4 satellite apps | about 400 pages | Postgres |
 
@@ -57,7 +57,7 @@ My queue; Casework; Quality control; Performance and improvement; Policy and gui
 - EITC and education credits are rule data only. No page, route or portal text mentions EITC, VITA or tax returns.
 - The product has six names across its files: "QC Platform", "White-label SNAP Quality Control platform", "qc-platform", "portal", "qc-platform-dev-tools" and "SNAP QC Review Prioritization" for one page.
 
-## jawn_the_younger, about 22 named screens
+## agency-benefits-and-tax-platform-jawn, about 22 named screens
 
 Find programs; Your applications; Benefits application; Your consent; Find free tax preparation; VITA test workflow; Case manager; Program cases; Partner Review; Community partner portal; Contact center; SNAP QC follow-up; Cited SNAP rules; Dated jurisdiction rules; agency admin screens; platform owner console; and a partner API. It has 10 name conflicts. EITC and CTC are catalog entries only, and tax return preparation is not built.
 
@@ -71,6 +71,6 @@ One app plus four satellites: qc-sidecar, pe-sidecar, mobile and a design sandbo
 
 ## What overlaps
 
-- JAWNmono1, jawnarch and jawn_the_younger cover the same functions: screener, apply, quality control, VITA and policy manual. jawn_the_younger took rule data from the other two.
+- JAWNmono1, jawnarch and agency-benefits-and-tax-platform-jawn cover the same functions: screener, apply, quality control, VITA and policy manual. agency-benefits-and-tax-platform-jawn took rule data from the other two.
 - qc_platform overlaps JAWNmono1's qc-sidecar and quality control pages. jawnarch only reads qc_platform for rule sources.
 - The policy system, partner-change-reporting and qc_platform each hold a tool of the same kind: partner certifications, quality control exports and a glossary.
