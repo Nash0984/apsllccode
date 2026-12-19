@@ -7,7 +7,8 @@ test("tool addresses come from the backend settings", async (t) => {
   await t.test("with nothing set, the defaults apply and use live tool addresses", () => {
     assert.deepStrictEqual(readToolLinks({}), DEFAULT_TOOL_LINKS);
     assert.strictEqual(DEFAULT_TOOL_LINKS.qcPlatform, "https://qc.appliedpolicysystems.com");
-    assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(" "), /onrender\.com|vercel\.app/);
+    assert.strictEqual(DEFAULT_TOOL_LINKS.policyNavigator, "https://navigator.appliedpolicysystems.com");
+    assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(" "), /onrender\.com|vercel\.app|up\.railway\.app/);
   });
 
   await t.test("a setting replaces its default", () => {
