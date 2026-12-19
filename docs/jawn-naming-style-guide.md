@@ -15,7 +15,7 @@ Other guides that this one must agree with:
 | Where | What it covers |
 | --- | --- |
 | qc_platform copy standard (COPY_STANDARD file) | Plain language rules, sentence case, and the names decided for the quality control system |
-| agency-benefits-and-tax-platform-jawn brand guidelines and brand architecture documents | A proposed white-label brand contract, not yet approved |
+| jawn_the_younger brand guidelines and brand architecture documents | A proposed white-label brand contract, not yet approved |
 | JAWNmono1 ADR-053 and its reorg naming plan | Proposed renames for code names, awaiting approval |
 | jawnarch terminology authority and memory notes | Formal and plain terms per audience; no compatibility aliases on renames |
 | apsllccode and graham-oneill-website website voice documents | Website voice and how to describe each tool |
@@ -42,7 +42,7 @@ The inventory found the same function under different names: a screener with fou
 6. **Say only what is built.** A program that exists only as rule data does not go in the name.
 7. **Every tool has one description line under its name.** The name stays short and exact. The line says what the tool covers, who uses it and whether sign-in is needed.
 8. **Test the final names with users.** Show them to about 5 caseworkers or benefits navigators and ask what each tool does. GOV.UK says to check a service name with users before it is final.
-9. **Addresses and ids.** A page address, page id, test id and video file name follow the new name, and old page addresses are deleted without redirects. An API or MCP identifier that other software calls changes only after its callers are checked, as agency-benefits-and-tax-platform-jawn's contract requires.
+9. **Addresses and ids.** A page address, page id, test id and video file name follow the new name, and old page addresses are deleted without redirects. An API or MCP identifier that other software calls changes only after its callers are checked, as jawn_the_younger's contract requires.
 10. **Where the names live.** Each product keeps its tool names in one file that screens read, as qc_platform does in `portal/lib/terms.ts`. A test fails when a title differs from that file.
 
 ## Proposed names for the seven tools on the websites
