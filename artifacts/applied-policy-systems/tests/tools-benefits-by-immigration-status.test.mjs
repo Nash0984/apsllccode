@@ -9,7 +9,7 @@ const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 
 
 test('every status has one answer for every program, from the key', () => {
   assert.equal(crosswalk.programs.length, 18);
-  assert.equal(crosswalk.statuses.length, 22);
+  assert.equal(crosswalk.statuses.length, 23);
   const codes = new Set(Object.keys(crosswalk.answers));
   for (const status of crosswalk.statuses) {
     assert.equal(status.answers.length, crosswalk.programs.length, `${status.id} answers`);
@@ -32,12 +32,12 @@ test('every program links its rule to a primary source', () => {
   }
 });
 
-test('answers that rest on the 2025 and 2026 changes stay as checked on December 5, 2026', () => {
+test('answers that rest on the 2025 and 2026 changes stay as checked on December 19, 2026', () => {
   const at = (statusId, programId) => {
     const status = crosswalk.statuses.find((entry) => entry.id === statusId);
     return status.answers[crosswalk.programs.findIndex((program) => program.id === programId)];
   };
-  assert.equal(crosswalk.asOf, '2026-12-05');
+  assert.equal(crosswalk.asOf, '2026-12-19');
   assert.equal(at('ref', 'snap'), 'N', 'refugees without a green card lost SNAP (P.L. 119-21, sec. 10108)');
   assert.equal(at('lprh', 'snap'), 'Y', 'LPRs who were refugees have no wait');
   assert.equal(at('lpr', 'snap'), 'W');
@@ -89,7 +89,7 @@ const HTTP_ONLY_AGENCY_HOSTS = new Set(['services.dpw.state.pa.us']);
 const ruleSources = (place) => [...place.rules.flatMap((rule) => rule.sources), ...(place.matchesFederal ?? []).flatMap((entry) => entry.sources)];
 
 test('every jurisdiction answer quotes a government source with the day it was read', () => {
-  assert.equal(jurisdictionRules.asOf, '2026-12-05');
+  assert.equal(jurisdictionRules.asOf, '2026-12-19');
   const sources = [...jurisdictionRules.federalOptions, ...jurisdictionRules.jurisdictions.filter((place) => place.rules).flatMap(ruleSources)];
   assert.ok(sources.length > 20);
   for (const source of sources) {
@@ -161,4 +161,56 @@ test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on De
     assert.ok(jurisdictionRules.jurisdictions.find((place) => place.id === id).matchesFederal.some((entry) => entry.program === 'tanf'), `${id} TANF follows the federal rule`);
   }
   assert.equal(jurisdictionRules.jurisdictions.flatMap((place) => place.notConfirmed ?? []).length, 0, 'every jurisdiction rule is settled by a source');
+});
+
+test('work permit code A02 belongs to the lawful temporary resident status only, and its answers follow the rules read on 19 December 2026', () => {
+  const owners = crosswalk.statuses.filter((status) => status.codes.includes('A02')).map((status) => status.id);
+  assert.deepEqual(owners, ['ltr']);
+  const row = crosswalk.statuses.find((status) => status.id === 'ltr');
+  const byProgram = Object.fromEntries(crosswalk.programs.map((program, index) => [program.id, row.answers[index]]));
+  // 8 U.S.C. 1255a(h) bars SNAP, TANF and Medicaid for five years, and 8 U.S.C. 1641(b) leaves temporary residents out of the qualified alien list.
+  for (const id of ['snap', 'tanf', 'ssi', 'rca', 'liheap', 'mcr', 'fsa']) assert.equal(byProgram[id], 'N', `${id} is closed to a temporary resident`);
+  // 42 U.S.C. 1436a(a)(6) lists temporary residents under 8 U.S.C. 1255a for housing, and 45 CFR 155.20 counts them as lawfully present.
+  assert.equal(byProgram.hud, 'Y');
+  assert.equal(byProgram.ptc, 'E');
+  for (const id of ['snap', 'tanf', 'mcd']) {
+    assert.ok(crosswalk.programs.find((program) => program.id === id).sources.some((source) => source.label === '8 U.S.C. 1255a(h)'), `${id} cites 8 U.S.C. 1255a(h)`);
+  }
+});
+
+test('the federal table and the state and city rules were both read again on 19 December 2026', () => {
+  assert.equal(crosswalk.asOf, '2026-12-19');
+  assert.deepEqual(crosswalk.statuses.filter((status) => status.checkedOn).map((status) => status.id), [], 'one day covers the table');
+  assert.equal(jurisdictionRules.asOf, '2026-12-19');
+});
+
+test('a person with no lawful status reads the same for unemployment, the Earned Income Credit and the Child Tax Credit, because a C18 work permit can meet each test', () => {
+  const none = crosswalk.statuses.find((status) => status.id === 'none');
+  const answerFor = (id) => none.answers[crosswalk.programs.findIndex((program) => program.id === id)];
+  assert.deepEqual(['ui', 'eitc', 'ctc'].map(answerFor), ['S', 'S', 'S']);
+});
+
+const { answerOn } = await import('../src/tools/benefits-by-immigration-status/effective.ts');
+
+test('an answer that the law changes on a set day flips on that day and not before', () => {
+  const changes = [{ from: '2027-01-01', program: 'mcr', statuses: ['che', 'cofa'], answer: 'Y' }];
+  assert.equal(answerOn('S', 'che', 'mcr', '2026-12-31', changes), 'S');
+  assert.equal(answerOn('S', 'che', 'mcr', '2027-01-01', changes), 'Y');
+  assert.equal(answerOn('S', 'cofa', 'mcr', '2030-06-15', changes), 'Y');
+  assert.equal(answerOn('N', 'ref', 'mcr', '2027-01-01', changes), 'N', 'another status keeps its answer');
+  assert.equal(answerOn('S', 'che', 'snap', '2027-01-01', changes), 'S', 'another program keeps its answer');
+  const later = [...changes, { from: '2028-01-01', program: 'mcr', statuses: ['che'], answer: 'N' }];
+  assert.equal(answerOn('S', 'che', 'mcr', '2028-01-01', later), 'N', 'the newest change that has begun wins');
+});
+
+test('the Medicare change names real statuses and programs, a real day and a known answer', () => {
+  assert.deepEqual(crosswalk.effective.map((change) => [change.program, change.from, change.statuses.join(',')]), [['mcr', '2027-01-01', 'che,cofa']]);
+  const statusIds = new Set(crosswalk.statuses.map((status) => status.id));
+  const programIds = new Set(crosswalk.programs.map((program) => program.id));
+  for (const change of crosswalk.effective) {
+    assert.match(change.from, /^\d{4}-\d{2}-\d{2}$/u);
+    assert.ok(programIds.has(change.program), `${change.program} is a program`);
+    for (const id of change.statuses) assert.ok(statusIds.has(id), `${id} is a status`);
+    assert.ok(change.answer in crosswalk.answers, `${change.answer} is an answer`);
+  }
 });
