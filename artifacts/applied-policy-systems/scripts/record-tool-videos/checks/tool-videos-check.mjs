@@ -1,3 +1,4 @@
+// Run by hand with pnpm run videos:test. Not part of pnpm test or any build check (owner, December 19, 2026).
 // The walkthrough videos: the caption file format, that each tool video has its recording script and files, and that
 // every video on the site, the tools' and the quality control system's, states its true length and has its captions as text.
 import assert from 'node:assert/strict';
@@ -5,11 +6,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { QC_OVERVIEW, QC_WALKTHROUGHS, TOOL_VIDEOS } from '../src/content/tool-videos.ts';
-import { buildVtt, vttTime } from '../scripts/record-tool-videos/recording.mjs';
-import { VIDEOS, captionText } from '../scripts/record-tool-videos/record-tool-videos.mjs';
+import { QC_OVERVIEW, QC_WALKTHROUGHS, TOOL_VIDEOS } from '../../../src/content/tool-videos.ts';
+import { buildVtt, vttTime } from '../recording.mjs';
+import { VIDEOS, captionText } from '../record-tool-videos.mjs';
 
-const videoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/videos');
+const videoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../public/videos');
 
 test('vttTime writes hours, minutes, seconds and milliseconds', () => {
   assert.equal(vttTime(0), '00:00:00.000');

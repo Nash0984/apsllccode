@@ -1,3 +1,4 @@
+// Run by hand with pnpm run videos:test. Not part of pnpm test or any build check (owner, December 19, 2026).
 // The tool video freshness rule: which file differences and which ages make a video stale, that it works from file
 // hashes alone (a shallow clone has no history), and that the source list, the record and the site name the same tools.
 import assert from 'node:assert/strict';
@@ -7,10 +8,10 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { TOOL_VIDEOS } from '../src/content/tool-videos.ts';
-import { hashFiles, matchingFiles, sourceHashes, staleReasons } from '../scripts/record-tool-videos/freshness.mjs';
+import { TOOL_VIDEOS } from '../../../src/content/tool-videos.ts';
+import { hashFiles, matchingFiles, sourceHashes, staleReasons } from '../freshness.mjs';
 
-const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../scripts/record-tool-videos');
+const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (name) => JSON.parse(readFileSync(path.join(dir, name), 'utf8'));
 const stale = (recorded, current, recordedOn = '2026-12-05', today = '2026-12-06') =>
   staleReasons({ recorded, current, recordedOn, today, maxAgeDays: 90 });
