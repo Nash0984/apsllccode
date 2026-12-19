@@ -1249,13 +1249,13 @@
     "authority_type": "cfr",
     "cfr_title": 45,
     "cfr_part": "261",
-    "cfr_section": "261.15",
+    "cfr_section": "261.56",
     "usc_title": null,
     "usc_section": null,
-    "citation_label": "45 CFR 261.15",
-    "authority_url": "https://web.archive.org/web/20260426134959/https://www.ecfr.gov/current/title-45/subtitle-B/chapter-II/part-261/subpart-A/section-261.15",
-    "staff_qc_operational_note": "Under 45 CFR 261.15, assistance may not be reduced or ended when a single custodial parent of a young child cannot get needed child care; jurisdiction good-cause and conciliation rules also apply.",
-    "last_verified_date": "2026-11-30"
+    "citation_label": "45 CFR 261.56",
+    "authority_url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-II/part-261/subpart-E/section-261.56",
+    "staff_qc_operational_note": "Under 45 CFR 261.56, assistance may not be reduced or ended for refusing required work when a single custodial parent of a child under age six shows they cannot get needed child care; each jurisdiction sets the criteria for showing it.",
+    "last_verified_date": "2026-12-19"
   },
   {
     "binding_id": "bind-tanf-countable-work-activity-primary",
