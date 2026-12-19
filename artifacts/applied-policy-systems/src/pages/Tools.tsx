@@ -17,8 +17,8 @@ import './tools/tools.css';
 // The addresses of tools on their own sites are backend settings (server/toolLinks.ts), not code.
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
-const OWN_SITE = 'Opens on its own site, on a free host.';
-const PARTNER_OWN_SITE = 'Opens on its own site.';
+const FREE_HOST_SITE = 'Opens on its own site, on a free host.';
+const OWN_SITE = 'Opens on its own site.';
 
 type Tool = {
   id: string;
@@ -103,19 +103,44 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
-    answers: 'Tax and benefit rules across 14 programs, each with its source\'s exact words.',
+    answers: 'What a household may qualify for, what a rule says in its sources\' own words, and how a rule changed between two years, for federal rules and the jurisdictions it covers.',
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
-    where: OWN_SITE,
+    where: FREE_HOST_SITE,
     video: TOOL_VIDEOS['tax-and-benefits-policy-navigator'],
     guides: ['guardrails-that-protect-access'],
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-policy-navigator-note">
-          It checks what a household may qualify for, answers a policy question in its sources' words, looks up a
-          rule, or compares two years, for federal rules and the jurisdictions it covers. Results are estimates; the
-          agency that runs each program decides.
+          Its REST API and MCP server let other software and AI assistants ask the same questions. Its chat sends a
+          question to an outside AI provider only when you choose that option and agree. Results are estimates, and
+          the agency that runs each program decides. The first load may take a moment.
+        </p>
+      </details>
+    ),
+  },
+  {
+    id: 'tool-partner-change-reporting',
+    name: 'Partner change reporting',
+    linkId: 'partnerReporting',
+    external: true,
+    action: 'Open partner change reporting',
+    testId: 'link-tool-partner-change-reporting-run',
+    answers: 'A household answers one short screening and applies for the programs that fit, with no sign-in: up to 41 programs, depending on where it lives, from SNAP, Medicaid and federal tax credits to seven jurisdictions\' earned income credits and Philadelphia\'s city programs. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review them and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to previews of the federal return and the jurisdiction return. The previews are not ready to file.',
+    purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. This lets that organization send it to the agency only with the person\'s yes, so the person does not carry papers between them. The application asks each question once for every program, so a household does not repeat the same facts for each benefit.',
+    forWhom: 'Households applying for benefits, community organizations, agency caseworkers and the people whose hours they report',
+    where: OWN_SITE,
+    guides: ['verify-what-the-rules-require'],
+    more: (
+      <details className="tools-tip">
+        <summary>Before you open it</summary>
+        <p id="tool-partner-change-reporting-note">
+          Apply for benefits and the API directory are open to anyone. Organizations send reports through the signed
+          API that the directory describes, so the site has no form for sending one, and a person gives consent with a
+          one-time code. The staff screens need a staff account. The organizations, cases and keys are sample records, the application saves the name, answers and
+          contact details you enter, and the tax return fields are real fields, so do not enter personal information
+          anywhere on the public copy.
         </p>
       </details>
     ),
@@ -137,37 +162,12 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-quality-control-note">
-            This is the actual quality control system with demonstration records. Staff access requires an authorized
-            account. The first load after a quiet spell may take a minute.
+            The walkthroughs show the system with practice cases. You can create a practice account or sign in with
+            an authorized staff account.
           </p>
         </details>
         <QcPlatformVideos />
       </>
-    ),
-  },
-  {
-    id: 'tool-partner-change-reporting',
-    name: 'Partner change reporting',
-    linkId: 'partnerReporting',
-    external: true,
-    action: 'Open partner change reporting',
-    testId: 'link-tool-partner-change-reporting-run',
-    answers: 'A household answers one short screening and applies for the programs that fit, with no sign-in: up to 41 programs, depending on where it lives, from SNAP, Medicaid and federal tax credits to seven jurisdictions\' earned income credits and Philadelphia\'s city programs. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review them and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to previews of the federal return and the jurisdiction return. The previews are not ready to file.',
-    purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. This lets that organization send it to the agency only with the person\'s yes, so the person does not carry papers between them. The application asks each question once for every program, so a household does not repeat the same facts for each benefit.',
-    forWhom: 'Households applying for benefits, community organizations, agency caseworkers and the people whose hours they report',
-    where: PARTNER_OWN_SITE,
-    guides: ['verify-what-the-rules-require'],
-    more: (
-      <details className="tools-tip">
-        <summary>Before you open it</summary>
-        <p id="tool-partner-change-reporting-note">
-          Apply for benefits and the API directory are open to anyone. Organizations send reports through the signed
-          API that the directory describes, so the site has no form for sending one, and the staff screens need a staff
-          account. The organizations, cases and keys are sample records, the application saves the name, answers and
-          contact details you enter, and the tax return fields are real fields, so do not enter personal information
-          anywhere on the public copy.
-        </p>
-      </details>
     ),
   },
 ];
@@ -194,9 +194,9 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          Tools for people who use public programs and the people who help them. Each answer links to its source,
-          with the day it was last checked. <Link to="/tools/source-changes" data-testid="link-source-changes">Source
-          changes</Link> lists each change to those sources.
+          Tools for people who use public programs and the people who help them. In the four tools that run in your
+          browser, each answer links to its source, with the day it was last checked. <Link to="/tools/source-changes"
+          data-testid="link-source-changes">Source changes</Link> lists each change to those sources.
         </p>
       </header>
 
