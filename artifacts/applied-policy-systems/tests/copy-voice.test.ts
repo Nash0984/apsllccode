@@ -165,13 +165,13 @@ test("Every tool keeps the grahamoneill.com name, address and ids", () => {
   // voice, so only the names, page addresses, row ids and test ids are checked here.
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   const rows: Array<[string, string, string]> = [
-    ["tool-screening", "Tax help and benefits in one visit", "link-tool-tax-credits-run"],
-    ["tool-immigration-status", "Benefits by immigration status", "link-tool-immigration-status-run"],
-    ["tool-form-checker", "Medical exemption form checker", "link-tool-form-checker-run"],
-    ["tool-plain-language-glossary", "Plain language benefits glossary", "link-tool-plain-language-glossary-run"],
+    ["tool-screening", "Tax Help and Benefits in One Visit", "link-tool-tax-credits-run"],
+    ["tool-immigration-status", "Benefits by Immigration Status", "link-tool-immigration-status-run"],
+    ["tool-form-checker", "Medical Exemption Form Checker", "link-tool-form-checker-run"],
+    ["tool-plain-language-glossary", "Plain Language Benefits Glossary", "link-tool-plain-language-glossary-run"],
     ["tool-policy-navigator", "Tax and Benefits Policy Navigator", "link-tool-policy-navigator-run"],
-    ["tool-quality-control", "Benefits quality control system", "link-tool-quality-control-run"],
-    ["tool-partner-change-reporting", "Partner change reporting", "link-tool-partner-change-reporting-run"],
+    ["tool-quality-control", "Benefits Quality Control System", "link-tool-quality-control-run"],
+    ["tool-partner-change-reporting", "Community Partner Reporting System", "link-tool-partner-change-reporting-run"],
   ];
   for (const [id, name, testId] of rows) {
     const row = tools.slice(tools.indexOf(`id: '${id}'`));
@@ -225,18 +225,18 @@ test("Tools lists partner change reporting at its live address, with its sample 
   assert.match(links, /partnerReporting: "https:\/\/verify\.appliedpolicysystems\.com",/);
   assert.match(tools, /linkId: 'partnerReporting',/);
   assert.doesNotMatch(tools, /https:\/\/[a-z.-]+\.(appliedpolicysystems\.com|onrender\.com|vercel\.app)/);
-  assert.match(tools, /name: 'Partner change reporting',/);
+  assert.match(tools, /name: 'Community Partner Reporting System',/);
   assert.match(tools, /The organizations, cases and keys are sample records/);
   assert.doesNotMatch(tools, /vercel\.app/);
-  assert.match(privacy, /Partner change reporting runs on its own site/);
+  assert.match(privacy, /The Community Partner Reporting System runs on its own site/);
   // Dec 8, 2026: the owner moved the link to the tool's own address, which is served by Railway, so the
   // Privacy page names Railway as its host and Neon as the home of its data.
-  assert.match(privacy, /Partner change reporting runs on its own site, hosted by Railway, with its data in a database hosted by\s+Neon\./);
+  assert.match(privacy, /The Community Partner Reporting System runs on its own site, hosted by Railway, with its data in a database hosted by\s+Neon\./);
   assert.match(privacy, /and Railway receives the same\s+standard request details/);
   // Dec 19, 2026: navigator.appliedpolicysystems.com and qc.appliedpolicysystems.com point to Railway in DNS, so the
   // Privacy page names Railway for both and no longer says the quality control system is offline.
   assert.ok(privacy.includes("The Tax and Benefits Policy Navigator runs on its own site, hosted by Railway."));
-  assert.ok(privacy.includes("The Benefits quality control system runs on its own site, hosted by Railway."));
+  assert.ok(privacy.includes("The Benefits Quality Control System runs on its own site, hosted by Railway."));
   assert.ok(!privacy.includes("Vercel"));
   assert.ok(!privacy.includes("offline, so this site does not link to it"));
   assert.ok(!privacy.includes("Render"));

@@ -1,4 +1,4 @@
-/* Benefits by immigration status. One question or one answer per screen; every explanation waits behind a small tip
+/* Benefits by Immigration Status. One question or one answer per screen; every explanation waits behind a small tip
    beside the thing it explains. Values follow the shared round 2 spec: Source Sans 3 inside the tool, an 8px grid,
    48px controls, 56px option rows, a thin step bar. Marks pair a letter with a tint, so color is never the only
    signal (WCAG 1.4.1). */

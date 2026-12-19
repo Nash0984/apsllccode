@@ -3,19 +3,19 @@
   "changes": [
     {
       "date": "2026-12-19",
-      "tool": "Benefits by immigration status",
+      "tool": "Benefits by Immigration Status",
       "change": "Pennsylvania's Medicaid answer for green card holders in the five-year wait names the groups that keep federal Medical Assistance: people under 21, and people who are pregnant or in the 12 months after a pregnancy. Virginia's Medicaid answer covers green card holders, conditional entrants and lawful temporary residents under 19 and pregnant people.",
       "reason": "Pennsylvania Operations Memorandum 26-09-01 counts green card holders as lawfully present, and Virginia's manual section M0220.314 counts these groups as lawfully residing."
     },
     {
       "date": "2026-12-19",
-      "tool": "Benefits by immigration status",
+      "tool": "Benefits by Immigration Status",
       "change": "California's CFAP rule adds CDSS ACIN I-29-26E (September 30, 2026): Afghan and Ukrainian humanitarian parolees who lost CalFresh under H.R. 1 cannot get CFAP, even with a new period of parole. All 51 quoted state, city and federal option sources show December 19, 2026.",
       "reason": "Each quoted passage was found on its official page on December 19, 2026. The erratum adds the parolee exclusion to the June notice."
     },
     {
       "date": "2026-12-19",
-      "tool": "Benefits by immigration status",
+      "tool": "Benefits by Immigration Status",
       "change": "The federal table adds the lawful temporary resident status (work permit code A02) with 8 U.S.C. 1255a(h), the CMS final rule of November 9, 2026 for Medicare, and HHS's December 11, 2026 proposed Head Start rule.",
       "reason": "Medicare turns to Yes for Cuban and Haitian entrants and COFA citizens on January 1, 2027 under that rule, and the Head Start rule proposes status checks through SAVE."
     },
@@ -27,43 +27,43 @@
     },
     {
       "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
+      "tool": "Plain Language Benefits Glossary",
       "change": "Each of the 11 rule values a term card shows, such as the poverty guidelines and the Medicaid work hours, now shows the day it was last checked.",
       "reason": "Each value and its start date were read in its primary source on December 19, 2026, and all 11 match."
     },
     {
       "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
+      "tool": "Plain Language Benefits Glossary",
       "change": "The TANF sanction term now cites 45 CFR 261.56, and its note follows that section's words.",
       "reason": "45 CFR 261.15 is reserved and no longer in force. 45 CFR 261.56 holds the same protection for a single parent of a child under 6 who cannot get child care."
     },
     {
       "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
+      "tool": "Plain Language Benefits Glossary",
       "change": "21 citations of digital.gov's \"Familiar terms\" page now open an archived copy of that page.",
       "reason": "The page now shows a Page Not Found error on digital.gov."
     },
     {
       "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
+      "tool": "Plain Language Benefits Glossary",
       "change": "Utah's Home Energy Assistance Target (HEAT) program links to its current page.",
       "reason": "The old address sent readers to a sign-in page."
     },
     {
       "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
+      "tool": "Plain Language Benefits Glossary",
       "change": "The Alaska, Nevada and New Mexico benefit agencies link to each agency's current site. New Mexico's entry names the Health Care Authority.",
       "reason": "The old addresses moved. New Mexico's Human Services Department became the Health Care Authority on July 1, 2024."
     },
     {
       "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
+      "tool": "Plain Language Benefits Glossary",
       "change": "Illinois's benefit agency links to the Department of Human Services site at www.dhs.state.il.us.",
       "reason": "The old address, www.dhs.illinois.gov, does not load."
     },
     {
       "date": "2026-12-19",
-      "tool": "Benefits by immigration status",
+      "tool": "Benefits by Immigration Status",
       "change": "California's July 2025 immigration status table from the Department of Health Care Services now opens an archived copy.",
       "reason": "The table now shows a Page Not Found error on the department's site."
     },
@@ -75,13 +75,13 @@
     },
     {
       "date": "2026-12-12",
-      "tool": "Plain language benefits glossary",
+      "tool": "Plain Language Benefits Glossary",
       "change": "Florida's benefit system links to the Department of Children and Families' public benefits page.",
       "reason": "Florida retired the old ACCESS page."
     },
     {
       "date": "2026-12-12",
-      "tool": "Benefits by immigration status",
+      "tool": "Benefits by Immigration Status",
       "change": "42 U.S.C. 1395mmm and 42 U.S.C. 1436a link to their current pages on the U.S. Code site.",
       "reason": "The old addresses stopped working."
     }

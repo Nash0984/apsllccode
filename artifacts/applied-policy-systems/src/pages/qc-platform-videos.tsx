@@ -18,9 +18,9 @@ function Recording({ video, overview = false }: { video: QcVideo; overview?: boo
 
 export function QcPlatformVideos() {
   return (
-    <section aria-label="Quality control system video walkthroughs">
+    <section aria-label="Benefits Quality Control System video walkthroughs">
       <Recording video={QC_OVERVIEW} overview />
-      <p>Recorded in the quality control system with fictional cases.</p>
+      <p>Recorded in the Benefits Quality Control System with fictional cases.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
         <p>
@@ -36,7 +36,7 @@ export function QcPlatformVideos() {
       <details className="tools-tip">
         <summary>Read the overview in words</summary>
         <p>
-          The quality control system connects case records and review stages with policy guidance, quality assurance,
+          The Benefits Quality Control System connects case records and review stages with policy guidance, quality assurance,
           performance reporting, agency configuration and audit history. A reviewer documents and submits
           work; a different supervisor inspects and clears it. Policy guidance remains advisory, and a
           person makes eligibility decisions. Workspace availability depends on the staff member's assigned

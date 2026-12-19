@@ -156,7 +156,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // The intake as grahamoneill.com runs it (Dec 19, 2026): the filled-in sample without consents shows the return
     // only; with both consents signed, the SNAP check runs too. The figures match grahamoneill.com's own test.
     await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
-    await tool.getByRole('heading', { level: 1, name: 'Tax help and benefits in one visit' }).waitFor();
+    await tool.getByRole('heading', { level: 1, name: 'Tax Help and Benefits in One Visit' }).waitFor();
     await tool.getByTestId('button-sample-unsigned').click();
     await tool.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
     assert.equal(await tool.getByTestId('text-snap-estimate').count(), 0, 'no SNAP figure without a consent to use');
@@ -196,7 +196,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('button-start').waitFor();
     const offline = await tool.request.get(`${base}/downloads/medical-exemption-form-checker.html`);
     assert.equal(offline.status(), 200, 'the offline copy is built');
-    assert.match(await offline.text(), /<title>Medical exemption form checker \| Applied Policy Systems<\/title>/, 'the offline copy names the company');
+    assert.match(await offline.text(), /<title>Medical Exemption Form Checker \| Applied Policy Systems<\/title>/, 'the offline copy names the company');
     assert.ok(await fits(), 'the form checker overflows at 390px');
 
     // The browse list starts as five closed areas, so the page is short; a link to a program opens its area and
@@ -244,7 +244,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // Dec 19, 2026, as on grahamoneill.com: at 320 px the tool bar wraps in place of scrolling sideways, the table's
     // hidden column headings give way to one link per program, and B2 on an I-94 reads as a visa holder.
     await tool.goto(`${base}/tools/benefits-by-immigration-status`);
-    await tool.getByRole('heading', { level: 1, name: 'Benefits by immigration status' }).waitFor();
+    await tool.getByRole('heading', { level: 1, name: 'Benefits by Immigration Status' }).waitFor();
     const bar = await tool.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
     assert.ok(bar.scroll <= bar.client, `the tool bar scrolls sideways: ${bar.scroll} px in ${bar.client} px`);
     const byline = await tool.locator('.status-byline').textContent();
