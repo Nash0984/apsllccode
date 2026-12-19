@@ -47,6 +47,8 @@ const OVERLAY = () => {
         max-width: 80%; padding: 10px 18px; border-radius: 6px; background: rgba(17, 24, 39, 0.92);
         color: #fff; font: 600 20px/1.35 system-ui, sans-serif; text-align: center; z-index: 2147483647;
         pointer-events: none; opacity: 0; transition: opacity 200ms; }
+      /* Room under the page, so the caption bar never covers the last lines of a page scrolled to its end. */
+      body::after { content: ''; display: block; height: 96px; }
       #walkthrough-pointer { position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px;
         border-radius: 50%; background: rgba(37, 99, 235, 0.35); border: 3px solid #2563eb;
         z-index: 2147483646; pointer-events: none; left: 640px; top: 400px;
@@ -285,6 +287,8 @@ export async function startRecording(chromium, workDir) {
       await showCaption();
     },
     pause: (ms) => page.waitForTimeout(ms),
+    /** Waits out what is left of the reading time of the caption on screen, for a step that should land only after it. */
+    readOut: () => letRead(),
     /** Reads a line of text from the page, so a caption repeats what the tool says today. */
     async textOf(locator) { return (await locator.first().innerText()).replace(/\s+/gu, ' ').trim(); },
     /** Marks this moment as the frame for the poster image. */
@@ -305,7 +309,7 @@ export async function startRecording(chromium, workDir) {
      * later say, after the part it describes has been scrolled into view.
      */
     async click(locator, next, anchor) {
-      if (next !== undefined) await letRead();
+      // The pointer travels to the control while the caption is still being read; hideCaption below waits out what is left.
       await helpers.pointAt(locator);
       const box = await locator.boundingBox();
       if (box) {
@@ -320,16 +324,16 @@ export async function startRecording(chromium, workDir) {
       // With next false the caption's part of the story is over: it is not waiting to come back.
       if (next === false) current = null;
       if (next) await helpers.say(typeof next === 'function' ? await next() : next, anchor);
-      await page.waitForTimeout(900);
+      await page.waitForTimeout(500);
     },
-    async check(locator) { await helpers.pointAt(locator); await locator.check(); await page.waitForTimeout(600); },
+    async check(locator) { await helpers.pointAt(locator); await locator.check(); await page.waitForTimeout(400); },
     async type(locator, text) {
       await helpers.pointAt(locator);
       await locator.click();
       await locator.pressSequentially(text, { delay: 90 });
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(300);
     },
-    async choose(locator, label) { await helpers.pointAt(locator); await locator.selectOption({ label }); await page.waitForTimeout(900); },
+    async choose(locator, label) { await helpers.pointAt(locator); await locator.selectOption({ label }); await page.waitForTimeout(500); },
     /**
      * Scrolls the page with the mouse wheel, in small ticks, the way a visitor does. The mouse moves over the
      * page first, so the wheel acts on the content under it.
@@ -349,7 +353,7 @@ export async function startRecording(chromium, workDir) {
         left -= step;
         await page.waitForTimeout(45);
       }
-      await page.waitForTimeout(700);
+      await page.waitForTimeout(450);
       await restoreCaption();
     },
     /**

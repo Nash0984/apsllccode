@@ -14,47 +14,38 @@ export const video = {
       detail: 'Will the household understand the notice?',
       where: 'appliedpolicysystems.com/tools/plain-language-public-benefits-glossary',
     });
-    await r.say('The writer starts on the Tools page', page.getByRole('heading', { level: 1, name: 'Tools' }));
-    await r.pause(2200);
-    await r.click(tool, 'First, how to say "fair hearing" in plain words', search);
-    await r.pause(1200);
+    await r.say('Start on the Tools page', page.getByRole('heading', { level: 1, name: 'Tools' }));
+    await r.click(tool, 'Say "fair hearing" in plain words', search);
     await r.type(search, 'fair hearing');
     await r.choose(page.getByRole('combobox', { name: 'Jurisdiction' }).first(), 'Pennsylvania');
     await r.show(matches);
-    await r.say('Plain words and an example, with the primary source one click away', matches);
+    await r.say('Plain words, an example and the source', matches);
     await r.markPoster();
-    await r.pause(4500);
     // A state's own benefit system is one of the newer terms, in its own State Benefit Systems group.
     await r.toTop();
-    await r.say('Staff call Pennsylvania\'s benefit system eCIS, so the writer looks that up too', search);
+    await r.say('Pennsylvania\'s benefit system is eCIS', search);
     await search.fill('');
     await r.type(search, 'eCIS');
     await r.show(matches);
-    await r.say('eCIS in plain words, for the person reading the notice', matches);
-    await r.pause(4000);
+    await r.say('eCIS in plain words', matches);
     await r.toTop();
     const checkTab = page.getByRole('tab', { name: 'Check text' });
-    await r.say('Now the writer checks the draft notice', checkTab);
-    await r.pause(800);
+    await r.say('Now check the draft notice', checkTab);
     await r.click(checkTab, false);
     const noticeLabel = page.getByText('Notice or screen text', { exact: true });
     await r.show(noticeLabel);
-    await r.say('The draft notice goes in here', noticeLabel);
-    await r.pause(1500);
+    await r.say('The draft notice goes here', noticeLabel);
     await r.click(page.getByRole('button', { name: 'sample notice' }));
-    await r.pause(2500);
+    await r.pause(1200);
     const swaps = page.getByRole('button', { name: /^Make \d+ plain word swaps?$/u });
     if (!(await swaps.isEnabled())) throw new Error('The sample notice has no plain word swaps to show.');
     await r.pointAt(swaps);
-    await r.say('One click swaps in the plain words', swaps);
-    await r.pause(1500);
+    await r.say('One click swaps in plain words', swaps);
     const swapCount = (await r.textOf(swaps)).match(/\d+/u)?.[0];
-    await r.click(swaps, `${swapCount} plain word swaps made in the notice`, page.getByRole('textbox', { name: /^Notice or screen text/ }));
-    await r.pause(2500);
+    await r.click(swaps, `${swapCount} plain word swaps made`, page.getByRole('textbox', { name: /^Notice or screen text/ }));
     const result = page.getByRole('region', { name: 'Result' });
     await r.show(result);
-    await r.say('What is left to fix, each with a plain fix and its source', result);
-    await r.pause(5000);
+    await r.say('What\'s left to fix, with fixes and sources', result);
     await r.end({
       label: 'The result',
       title: `${swapCount} hard words swapped before the notice goes out`,
