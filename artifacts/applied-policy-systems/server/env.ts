@@ -23,6 +23,8 @@ export interface Env {
   TOOL_URL_QC_PLATFORM?: string;
   /** Address of partner change reporting. "off" or empty hides the link. */
   TOOL_URL_PARTNER_REPORTING?: string;
+  /** Address of the Benefits Program Case System. Unset, "off" or empty hides the link; it has no public address yet. */
+  TOOL_URL_PROGRAM_CASES?: string;
   /** Service binding to the aps-mailer Worker, set in wrangler.toml. */
   MAILER?: Fetcher;
   /** Shared edge rate limit across all anonymous AI routes. */

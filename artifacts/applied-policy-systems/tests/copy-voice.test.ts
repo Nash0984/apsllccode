@@ -172,6 +172,7 @@ test("Every tool keeps the grahamoneill.com name, address and ids", () => {
     ["tool-policy-navigator", "Tax and Benefits Policy Navigator", "link-tool-policy-navigator-run"],
     ["tool-quality-control", "Benefits Quality Control System", "link-tool-quality-control-run"],
     ["tool-partner-change-reporting", "Community Partner Reporting System", "link-tool-partner-change-reporting-run"],
+    ["tool-program-cases", "Benefits Program Case System", "link-tool-program-cases-run"],
   ];
   for (const [id, name, testId] of rows) {
     const row = tools.slice(tools.indexOf(`id: '${id}'`));

@@ -12,6 +12,12 @@ test("tool addresses come from the backend settings", async (t) => {
     assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(" "), /onrender\.com|vercel\.app|up\.railway\.app/);
   });
 
+  await t.test("the program case system has no address until a setting names one", () => {
+    assert.strictEqual(DEFAULT_TOOL_LINKS.programCases, "");
+    assert.strictEqual(readToolLinks({}).programCases, "");
+    assert.strictEqual(readToolLinks({ TOOL_URL_PROGRAM_CASES: "https://cases.example.org/" }).programCases, "https://cases.example.org/");
+  });
+
   await t.test("a setting replaces its default", () => {
     const links = readToolLinks({ TOOL_URL_QC_PLATFORM: "https://qc.example.org/app" });
     assert.strictEqual(links.qcPlatform, "https://qc.example.org/app");

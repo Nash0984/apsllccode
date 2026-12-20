@@ -935,6 +935,7 @@ const OTHER_TOOLS = [
   { id: 'tool-plain-language-glossary', name: 'Plain Language Benefits Glossary', does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
   { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules for federal programs and the jurisdictions it covers, in their sources\' own words.' },
   { id: 'tool-partner-change-reporting', name: 'Community Partner Reporting System', does: 'takes one application for benefits and tax credits, and checks whether an organization\'s report of a person\'s SNAP or Medicaid work hours or exemption can count.' },
+  { id: 'tool-program-cases', name: 'Benefits Program Case System', does: 'follows one program case from the facts a resident files to a staff decision, with each figure tied to its source.' },
   { id: 'tool-quality-control', name: 'Benefits Quality Control System', does: 'keeps a SNAP quality control review in one place, from the case record to supervisor clearance.' },
 ];
 

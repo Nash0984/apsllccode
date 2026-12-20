@@ -330,6 +330,14 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       assert.ok(await fits(), `Tools overflows at ${width}px`);
     }
 
+    // The Benefits Program Case System has no public address yet, so its row says so and offers its three recordings.
+    const caseRow = tool.locator('#tool-program-cases').locator('xpath=ancestor::li');
+    assert.equal(await caseRow.getByTestId('link-tool-program-cases-run').innerText(), 'Not available right now');
+    assert.equal(await caseRow.getByRole('heading', { level: 2 }).getByRole('link').count(), 0, 'the name links nowhere');
+    const caseVideos = caseRow.getByRole('region', { name: 'Benefits Program Case System video walkthroughs' });
+    assert.equal(await caseVideos.locator('video').count(), 3);
+    assert.equal(await caseVideos.getByTestId('video-pc-01-open-a-case').locator('source').getAttribute('src'), '/videos/program-cases/01-open-a-case.mp4');
+
     // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.
     await tool.goto(`${base}/tools/screen-a-family-for-tax-credits-and-snap`);
     await tool.getByRole('heading', { level: 1, name: /not found/i }).waitFor();

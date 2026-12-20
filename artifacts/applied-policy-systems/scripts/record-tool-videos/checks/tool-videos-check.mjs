@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { QC_OVERVIEW, QC_WALKTHROUGHS, TOOL_VIDEOS } from '../../../src/content/tool-videos.ts';
+import { PROGRAM_CASE_VIDEOS, QC_OVERVIEW, QC_WALKTHROUGHS, TOOL_VIDEOS } from '../../../src/content/tool-videos.ts';
 import { buildVtt, vttTime } from '../recording.mjs';
 import { VIDEOS, captionText } from '../record-tool-videos.mjs';
 
@@ -64,6 +64,7 @@ test('every video on the site states its length to the nearest second', () => {
   const videos = [
     ...Object.values(TOOL_VIDEOS).map((video) => [video.file, video.seconds]),
     ...[QC_OVERVIEW, ...QC_WALKTHROUGHS].map((video) => [`qc-platform/${video.id}`, video.seconds]),
+    ...PROGRAM_CASE_VIDEOS.map((video) => [`program-cases/${video.id}`, video.seconds]),
   ];
   for (const [file, seconds] of videos) {
     assert.equal(Math.round(mp4Seconds(path.join(videoDir, `${file}.mp4`))), seconds, `${file} length`);
@@ -81,6 +82,11 @@ test('every video has its poster, captions and the captions as text, and the tex
     }
     const firstLine = readFileSync(path.join(videoDir, 'qc-platform', `${video.id}.txt`), 'utf8').split('\n')[0];
     assert.equal(video.title, firstLine, `${video.id}: the page names the video as its captions do`);
+  }
+  for (const video of PROGRAM_CASE_VIDEOS) {
+    for (const ext of ['mp4', 'jpg', 'vtt', 'txt']) {
+      assert.ok(existsSync(path.join(videoDir, 'program-cases', `${video.id}.${ext}`)), `program-cases/${video.id}.${ext} is missing`);
+    }
   }
 });
 
