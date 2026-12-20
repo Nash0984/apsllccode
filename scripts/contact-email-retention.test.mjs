@@ -58,13 +58,14 @@ test('Gmail retention trashes only eligible, verified contact threads', () => {
     ['aps_contact_closed_at_due', String(now - 59 * DAY_MS)],
     ['aps_contact_closed_at_wrong', String(now - 70 * DAY_MS)],
     ['aps_contact_closed_at_recent', String(now - 60 * DAY_MS)],
+    ['aps_contact_closed_at_outside', String(now - 70 * DAY_MS)],
   ]);
   const threads = {
     due: {
       messages: [
         message({
           from: 'Applied Policy Systems <contact@appliedpolicysystems.com>',
-          to: 'graham@appliedpolicysystems.com',
+          to: 'contact@appliedpolicysystems.com',
           subject: 'New inquiry: Benefits',
           internalDate: now - 70 * DAY_MS,
         }),
@@ -74,7 +75,17 @@ test('Gmail retention trashes only eligible, verified contact threads', () => {
       messages: [
         message({
           from: 'other@example.com',
-          to: 'graham@appliedpolicysystems.com',
+          to: 'contact@appliedpolicysystems.com',
+          subject: 'New inquiry: Benefits',
+          internalDate: now - 80 * DAY_MS,
+        }),
+      ],
+    },
+    outside: {
+      messages: [
+        message({
+          from: 'contact@appliedpolicysystems.com',
+          to: 'someone@example.com',
           subject: 'New inquiry: Benefits',
           internalDate: now - 80 * DAY_MS,
         }),
@@ -84,13 +95,13 @@ test('Gmail retention trashes only eligible, verified contact threads', () => {
       messages: [
         message({
           from: 'contact@appliedpolicysystems.com',
-          to: 'Graham <graham@appliedpolicysystems.com>',
+          to: 'Applied Policy Systems <contact@appliedpolicysystems.com>',
           subject: 'New inquiry: Benefits',
           internalDate: now - 60 * DAY_MS,
         }),
         message({
-          from: 'Graham <graham@appliedpolicysystems.com>',
-          to: 'contact@appliedpolicysystems.com',
+          from: 'Applied Policy Systems <contact@appliedpolicysystems.com>',
+          to: 'requester@example.com',
           subject: 'Re: New inquiry: Benefits',
           internalDate: now - 2 * DAY_MS,
         }),
@@ -107,9 +118,9 @@ test('Gmail retention trashes only eligible, verified contact threads', () => {
   const log = JSON.parse(run.logs[0]);
   assert.deepEqual(
     { checked: log.checked, trashed: log.trashed, skipped: log.skipped, failed: log.failed },
-    { checked: 2, trashed: 1, skipped: 1, failed: 0 },
+    { checked: 2, trashed: 1, skipped: 2, failed: 0 },
   );
-  assert.ok(!run.logs[0].includes('graham@'));
+  assert.doesNotMatch(run.logs[0], /@/);
 });
 
 test('Gmail retention setup requires the dedicated close label', () => {

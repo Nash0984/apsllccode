@@ -36,5 +36,5 @@ simple = { limit = 20, period = 60 }
 # The binding can only send to this verified address, so the Worker cannot be used to email anyone else.
 [[send_email]]
 name = "EMAIL"
-destination_address = "graham@appliedpolicysystems.com"
+destination_address = "contact@appliedpolicysystems.com"
 allowed_sender_addresses = ["contact@appliedpolicysystems.com"]

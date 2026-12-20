@@ -13,7 +13,7 @@
 const RETENTION_CONFIG = Object.freeze({
   closedLabel: "APS-Contact-Closed",
   sender: "contact@appliedpolicysystems.com",
-  recipient: "graham@appliedpolicysystems.com",
+  recipientDomain: "appliedpolicysystems.com",
   subjectPrefix: "New inquiry:",
   trashAfterDays: 58,
   maxThreadsPerRun: 100,
@@ -135,7 +135,9 @@ function isTargetContactThread(thread) {
     const subject = getHeader(message, "Subject");
     return (
       extractEmail(from) === RETENTION_CONFIG.sender &&
-      extractEmails(to).includes(RETENTION_CONFIG.recipient) &&
+      extractEmails(to).some((email) =>
+        email.endsWith(`@${RETENTION_CONFIG.recipientDomain}`),
+      ) &&
       subject.startsWith(RETENTION_CONFIG.subjectPrefix)
     );
   });
