@@ -39,6 +39,8 @@ export const video = {
       detail: "One visit can connect the family's tax return with selected benefit checks.",
       where: 'appliedpolicysystems.com/tools/tax-credits-and-benefits-screening',
     });
+    // The Tools page opens at its top for a moment, so the APS header and colors show before the visitor scrolls.
+    await r.pause(1800);
     await r.say('Open the tool from the Tools page', tool);
     await r.click(tool, false);
     const start = page.getByRole('button', { name: 'Start the intake' });
@@ -67,7 +69,7 @@ export const video = {
       // The form moves up about 48 pixels once the first child's answers are typed, so the page starts a little lower.
       if (index === 0) await r.wheel(-64);
       // Each child's caption shows while that child's answers are on screen.
-      if (index === 0) await r.say('Children ages 4 and 7 live there year-round', [relation.nth(index), personAge.nth(index), personNumber.nth(index)]);
+      await r.say(index === 0 ? 'First child: age 4, 12 months in the home' : 'Second child: age 7, 12 months in the home', [personAge.nth(index), personNumber.nth(index)]);
       await r.type(personAge.nth(index), age);
       await r.choose(personNumber.nth(index), 'Social Security number that is valid for work');
     }
@@ -83,9 +85,12 @@ export const video = {
     await r.click(continueButton, 'Part III: $9,000 in W-2 wages', wages);
     await r.type(wages, '9000');
     const disability = page.getByRole('group', { name: /^Does anyone in the household get disability benefits/u });
+    const otherIncome = page.getByRole('group', { name: /^Did anyone in the household have income other than wages/u });
+    await r.show(otherIncome);
+    await r.say('SNAP: no income other than wages', otherIncome);
     await r.check(page.getByTestId('button-other-income-no'));
     await r.show(disability);
-    await r.say('SNAP: no other income, disability or farm work', [disability, farmworker]);
+    await r.say('No disability benefits and no farm work', [disability, farmworker]);
     await r.check(page.getByTestId('button-disability-benefits-no'));
     await r.check(page.getByTestId('button-destitute-farmworker-no'));
     const rent = page.getByRole('textbox', { name: 'Rent or mortgage' });
@@ -95,11 +100,13 @@ export const video = {
     await r.click(continueButton, false);
     await r.show(rent);
     await r.type(rent, '1100');
+    await r.say('$1,100 a month in rent or mortgage', rent);
+    await r.readOut();
     await r.check(heating);
     await r.show(allowance);
-    await r.say('$1,100 rent; separate heat adds $686 allowance', allowance);
+    await r.say("California's standard utility allowance: $686 a month", allowance);
     await r.show(cash);
-    await r.say('$40 in bank; SNAP within 7 days', cash);
+    await r.say('$40 in cash and bank accounts', cash);
     await r.type(cash, '40');
     await r.click(continueButton, false);
     await r.toTop();
