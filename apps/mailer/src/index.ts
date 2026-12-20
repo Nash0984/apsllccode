@@ -43,9 +43,13 @@ export interface MailRequest {
 
 export const SENDER = { email: "contact@appliedpolicysystems.com", name: "Applied Policy Systems" };
 
-/** A single plain address: one @, no spaces, commas or angle brackets. */
+/** A single plain address: one @, a dot in the domain, and no spaces, commas or angle brackets. */
 function isMailAddress(value: unknown): value is string {
-  return typeof value === "string" && value.length <= 320 && /^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(value);
+  if (typeof value !== "string" || value.length > 320 || /[\s,<>]/.test(value)) return false;
+  const at = value.indexOf("@");
+  if (at < 1 || at !== value.lastIndexOf("@")) return false;
+  const domain = value.slice(at + 1);
+  return domain.includes(".") && !domain.startsWith(".") && !domain.endsWith(".");
 }
 
 const LIMITS = { subject: 200, html: 50_000, text: 20_000, replyTo: 320 };
