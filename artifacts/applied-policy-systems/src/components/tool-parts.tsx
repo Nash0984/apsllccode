@@ -3,6 +3,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import type { ToolVideo } from '../content/tool-videos';
 import { sourceRecordNote } from '../tools/source-record';
+import LINK_CHECKS from '../tools/source-link-checks.json';
 
 /**
  * A source a tool cites. `checkedOn` is the YYYY-MM-DD day the source was last checked; `archivedCopy` marks a link
@@ -57,6 +58,9 @@ export const money = (cents: number) =>
     maximumFractionDigits: cents % CENTS_PER_DOLLAR === 0 ? 0 : CENT_DIGITS,
   });
 
+/** An amount in cents rounded half up to whole dollars, for figures a rule works out to the cent. */
+export const toWholeDollars = (cents: number) => Math.round(cents / CENTS_PER_DOLLAR) * CENTS_PER_DOLLAR;
+
 export const peopleIn = (size: number) => `${size} ${size === 1 ? 'person' : 'people'}`;
 
 export function StepHeading({ id, number, children }: { id: string; number: number; children: string }) {
@@ -69,14 +73,32 @@ export function StepHeading({ id, number, children }: { id: string; number: numb
   );
 }
 
+// Links with no checked day of their own (the shared rules' sources and the screening's own links) take the day the
+// site last opened them and found the cited page (src/tools/source-link-checks.json). A link that failed is not listed.
+const LINK_CHECKED = new Set(LINK_CHECKS.urls);
+/**
+ * The day a source was last checked: its own record first, then the site's link check. `checkedOn: null` shows no day,
+ * for a link whose sentence already says when its source was read.
+ */
+export const sourceCheckedOn = (source: Pick<Source, 'url' | 'checkedOn'>) => {
+  if (source.checkedOn !== undefined) return source.checkedOn;
+  // The list holds page addresses; a link to a part of a page (#p-273.9(a)) takes its page's day.
+  return LINK_CHECKED.has(source.url.split('#')[0]) ? LINK_CHECKS.checkedOn : null;
+};
+
+/** After a source's link: whether it is an archived copy and when it was last checked, or nothing when neither is known. */
+export function SourceRecord({ source }: { source: Pick<Source, 'url' | 'checkedOn' | 'archivedCopy'> }) {
+  const note = sourceRecordNote({ checkedOn: sourceCheckedOn(source), archivedCopy: source.archivedCopy });
+  return note ? <span className="source-record"> ({note})</span> : null;
+}
+
 /** A source as a link, with the part of it the line relies on, then whether it is an archived copy and when it was last checked. */
 export function SourceLink({ source }: { source: Source }) {
-  const note = sourceRecordNote(source);
   return (
     <span className="screen-cite">
       <a href={source.url}>{source.label}</a>
       {source.detail ? `, ${source.detail}` : ''}
-      {note ? <span className="source-record"> ({note})</span> : null}
+      <SourceRecord source={source} />
     </span>
   );
 }

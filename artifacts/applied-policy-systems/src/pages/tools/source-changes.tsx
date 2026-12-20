@@ -1,6 +1,7 @@
 import '../../styles/uswds-tools.css';
 import { Link } from 'react-router-dom';
 import SOURCE_CHANGES from '../../tools/source-changes.json' with { type: 'json' };
+import LINK_CHECKS from '../../tools/source-link-checks.json' with { type: 'json' };
 import { readableDate } from '../../tools/source-record';
 
 interface SourceChange { date: string; tool: string; change: string; reason: string }
@@ -22,6 +23,11 @@ export default function SourceChanges() {
           were last checked beside each link.
         </p>
       </header>
+      <p data-testid="text-link-checks">
+        A tool's own record gives that day where it keeps one, such as the day a rule's text was read. Other links show
+        the day the site last opened them and found the page, most recently {readableDate(LINK_CHECKS.checkedOn)}. A link
+        that opens an Internet Archive copy says so, because the government took the original page down.
+      </p>
       {DAYS.map((day) => (
         <section key={day.date} aria-labelledby={`changes-${day.date}`} data-testid={`section-changes-${day.date}`}>
           <h2 id={`changes-${day.date}`}><time dateTime={day.date}>{readableDate(day.date)}</time></h2>

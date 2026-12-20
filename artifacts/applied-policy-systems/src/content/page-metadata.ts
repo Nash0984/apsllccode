@@ -18,7 +18,7 @@ export const APS_METADATA = {
     '/services': page('Services', 'We map where a case stalls and write requirements your vendor can build and you can check.'),
     '/about': page('About', 'We\'re a Philadelphia firm that helps agencies put benefit and tax rules into practice. See our services, tools and guides, and who leads the firm.'),
     '/tools': page('Tools', 'Run the tax help and benefits intake, check benefits by immigration status or an exemption form, look up plain terms, and open 3 tools on their own sites.'),
-    '/tools/tax-credits-and-benefits-screening': page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, then SNAP, Medicaid, WIC, LIHEAP, school meals and TANF checks from the same answers, each tied to its rule.'),
+    '/tools/tax-credits-and-benefits-screening': page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, WIC, LIHEAP, school meal and TANF checks, a one-year total and a plan for the family to take home.'),
     '/tools/benefits-by-immigration-status': page('Benefits by Immigration Status', 'Find the code on a green card, I-94 or work permit and see which of 18 federal programs it opens since H.R. 1, each answer linked to its law.'),
     '/tools/plain-language-public-benefits-glossary': page('Plain Language Benefits Glossary', 'Find the plain words for a public benefits term and the rule behind it, or check a notice or screen for plain language, each term linked to its source.'),
     '/tools/medical-exemption-form-checker': page('Medical Exemption Form Checker', 'See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form or short letter.'),
