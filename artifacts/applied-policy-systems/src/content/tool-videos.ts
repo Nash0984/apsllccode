@@ -45,6 +45,14 @@ export const TOOL_VIDEOS = {
   },
 } satisfies Record<string, ToolVideo>;
 
+/** The recordings of the Benefits Program Case System, in the order they are watched, under public/videos/program-cases. */
+export interface ProgramCaseVideo { id: string; title: string; seconds: number }
+export const PROGRAM_CASE_VIDEOS: readonly ProgramCaseVideo[] = [
+  { id: '01-open-a-case', title: 'Caseworker: open a Medicaid case and give the resident a code', seconds: 38 },
+  { id: '02-resident-files-income', title: 'Resident: file income information for review', seconds: 50 },
+  { id: '03-review-and-decide', title: 'Caseworker: review two income sources and decide', seconds: 61 },
+];
+
 /**
  * A video recorded in the quality control system, under public/videos/qc-platform, each signed in as the staff member
  * it follows. Its title is the first line of its captions as text, so the page and the video name it alike.
