@@ -68,7 +68,10 @@ website build does not test paid model calls.
 
 With the declared bindings deployed, `POST /api/contact` calls the `aps-mailer`
 Worker through `MAILER`. Its `send_email` binding is locked to one configured
-sender and receiver. The local development gateway defaults to email-disabled;
+sender. The receiver is the `CONTACT_RECIPIENT` Worker secret, set with
+`pnpm --filter @aps/mailer exec wrangler secret put CONTACT_RECIPIENT`, so no
+personal address is kept in code. It must be a verified destination address in
+Cloudflare Email Routing, and the Worker refuses to send when it is missing. The local development gateway defaults to email-disabled;
 `--email=cloudflare` explicitly connects it to the private Cloudflare mailer
 using installed Wrangler tooling, with no Gmail connector or added email SDK.
 Do not use it to send live mail without approval.

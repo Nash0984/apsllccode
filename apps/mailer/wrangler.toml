@@ -33,8 +33,9 @@ name = "CONTACT_SEND_LIMITER"
 namespace_id = "1004"
 simple = { limit = 20, period = 60 }
 
-# The binding can only send to this verified address, so the Worker cannot be used to email anyone else.
+# The recipient is the CONTACT_RECIPIENT Worker secret, so no personal address is kept in code.
+# The Worker sends only to that one address, and on the Workers Free plan Cloudflare delivers
+# only to verified destination addresses in Email Routing.
 [[send_email]]
 name = "EMAIL"
-destination_address = "contact@appliedpolicysystems.com"
 allowed_sender_addresses = ["contact@appliedpolicysystems.com"]
