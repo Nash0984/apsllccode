@@ -22,6 +22,12 @@ export interface Env {
   RECIPIENT_BUDGET: RecipientBudgetNamespace;
   /** Explicit, temporary provision-only opt-out. Unknown/missing modes fail closed. */
   RECIPIENT_BUDGET_MODE: "prepare" | "enforce";
+  /**
+   * The owner's inbox, set as a Worker secret (`wrangler secret put CONTACT_RECIPIENT`)
+   * so no personal address is kept in code. It must be a verified destination address
+   * in Cloudflare Email Routing. Missing or malformed values fail closed.
+   */
+  CONTACT_RECIPIENT: string;
   CONTACT_SEND_LIMITER: {
     limit(options: { key: string }): Promise<{ success: boolean }>;
   };
@@ -36,8 +42,11 @@ export interface MailRequest {
 }
 
 export const SENDER = { email: "contact@appliedpolicysystems.com", name: "Applied Policy Systems" };
-/** The site's public contact address. Mail to it reaches the owner's inbox through the mail host. */
-export const RECEIVER = "contact@appliedpolicysystems.com";
+
+/** A single plain address: one @, no spaces, commas or angle brackets. */
+function isMailAddress(value: unknown): value is string {
+  return typeof value === "string" && value.length <= 320 && /^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(value);
+}
 
 const LIMITS = { subject: 200, html: 50_000, text: 20_000, replyTo: 320 };
 const MAX_BODY_BYTES = 512 * 1024;
@@ -161,6 +170,11 @@ export default {
     const parsed = parseMailRequest(parsedBody.body);
     if (typeof parsed === "string") return respond(400, { ok: false, error: parsed }, requestId);
 
+    if (!isMailAddress(env.CONTACT_RECIPIENT)) {
+      console.error(JSON.stringify({ event: "mailer.recipient_misconfigured", requestId }));
+      return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
+    }
+
     if (env.RECIPIENT_BUDGET_MODE !== "prepare" && env.RECIPIENT_BUDGET_MODE !== "enforce") {
       console.error(JSON.stringify({ event: "mailer.budget_misconfigured", requestId }));
       return respond(503, { ok: false, error: "Email service temporarily unavailable" }, requestId);
@@ -197,7 +211,7 @@ export default {
     }
 
     try {
-      await env.EMAIL.send({ from: SENDER, to: RECEIVER, ...parsed });
+      await env.EMAIL.send({ from: SENDER, to: env.CONTACT_RECIPIENT, ...parsed });
       console.info(JSON.stringify({ event: "mailer.sent", requestId }));
       return respond(200, { ok: true }, requestId);
     } catch {

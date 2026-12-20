@@ -1,12 +1,15 @@
 import test from "node:test";
 import assert from "node:assert";
-import worker, { RECEIVER, SENDER, type Env } from "../src/index.ts";
+import worker, { SENDER, type Env } from "../src/index.ts";
+
+const RECIPIENT = "inbox@example.org";
 
 function envWith(send: Env["EMAIL"]["send"]): Env {
   return {
     EMAIL: { send },
     CONTACT_SEND_LIMITER: { limit: async () => ({ success: true }) },
     RECIPIENT_BUDGET_MODE: "enforce",
+    CONTACT_RECIPIENT: RECIPIENT,
     RECIPIENT_BUDGET: {
       idFromName: (name) => name,
       get: () => ({ fetch: async () => Response.json({ allowed: true, retryAfter: 0 }) }),
@@ -66,13 +69,30 @@ test("mailer worker", async (t) => {
     const res = await worker.fetch(req(valid), envWith(async (m) => { sent.push(m); }));
     assert.strictEqual(res.status, 200);
     assert.ok(res.headers.get("x-request-id"));
-    assert.deepStrictEqual(sent, [{ from: SENDER, to: RECEIVER, ...valid }]);
+    assert.deepStrictEqual(sent, [{ from: SENDER, to: RECIPIENT, ...valid }]);
   });
 
   await t.test("ignores a caller-supplied to address", async () => {
     const sent: { to: string }[] = [];
     await worker.fetch(req({ ...valid, to: "x@evil.example" }), envWith(async (m) => { sent.push(m); }));
-    assert.strictEqual(sent[0].to, RECEIVER);
+    assert.strictEqual(sent[0].to, RECIPIENT);
+  });
+
+  await t.test("fails closed without sending when the recipient secret is missing or malformed", async () => {
+    const originalError = console.error;
+    const logs: string[] = [];
+    console.error = (entry) => { logs.push(String(entry)); };
+    try {
+      for (const value of [undefined, "", "not-an-address", "a@example.org, b@example.org"]) {
+        const env = envWith(async () => assert.fail("must not send"));
+        Object.assign(env, { CONTACT_RECIPIENT: value });
+        const response = await worker.fetch(req(valid), env);
+        assert.strictEqual(response.status, 503);
+      }
+      assert.ok(logs.length > 0 && logs.every((entry) => entry.includes("mailer.recipient_misconfigured")));
+    } finally {
+      console.error = originalError;
+    }
   });
 
   await t.test("rejects GET with 405", async () => {

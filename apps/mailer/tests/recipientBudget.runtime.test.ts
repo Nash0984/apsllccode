@@ -57,7 +57,7 @@ test("workerd SQLite: two mailer instances and MAILER callers share allowance ac
       ...["region-a", "region-b"].map((name) => ({
         name, modules: true, script, compatibilityDate: "2026-04-09",
         outboundService: async () => { throw new Error("No external network allowed in fake-email tests"); },
-        bindings: { RECIPIENT_BUDGET_MODE: "enforce" },
+        bindings: { RECIPIENT_BUDGET_MODE: "enforce", CONTACT_RECIPIENT: "inbox@example.org" },
         durableObjects: {
           RECIPIENT_BUDGET: { className: "RecipientBudget", scriptName: "region-a", useSQLite: true },
         },

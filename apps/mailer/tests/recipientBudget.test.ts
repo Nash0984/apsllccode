@@ -20,7 +20,7 @@ test("fresh mailer environments share exactly 20 reservations under concurrent d
   assert.equal(responses.filter((r) => r.status === 200).length, 20);
   assert.equal(responses.filter((r) => r.status === 429).length, 80);
   assert.deepEqual([...new Set(names)], ["contact:recipient"]);
-  assert.deepEqual([...new Set(sent.map((m) => m.to))], ["contact@appliedpolicysystems.com"]);
+  assert.deepEqual([...new Set(sent.map((m) => m.to))], ["inbox@example.org"]);
   assert.equal(storage.data.size, 1);
   assert.equal((storage.data.get("attempts") as unknown[]).length, 20);
   assert.ok(responses.every((r) => r.headers.get("x-request-id")));
