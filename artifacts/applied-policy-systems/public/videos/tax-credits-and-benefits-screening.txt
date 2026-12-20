@@ -10,7 +10,9 @@ California; parent, 34, valid work SSN
 
 Single on December 31
 
-Children ages 4 and 7 live there year-round
+First child: age 4, 12 months in the home
+
+Second child: age 7, 12 months in the home
 
 7-year-old: school lunch
 
@@ -18,11 +20,15 @@ Filing status: head of household
 
 Part III: $9,000 in W-2 wages
 
-SNAP: no other income, disability or farm work
+SNAP: no income other than wages
 
-$1,100 rent; separate heat adds $686 allowance
+No disability benefits and no farm work
 
-$40 in bank; SNAP within 7 days
+$1,100 a month in rent or mortgage
+
+California's standard utility allowance: $686 a month
+
+$40 in cash and bank accounts
 
 Both forms name the taxpayer and tax site
 

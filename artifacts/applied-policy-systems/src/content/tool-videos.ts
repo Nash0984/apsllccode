@@ -11,7 +11,7 @@ export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
     file: 'tax-credits-and-benefits-screening',
     title: 'Tax Help and Benefits in One Visit',
-    seconds: 141,
+    seconds: 148,
     shows:
       'A tax site volunteer helps a single parent of two, starting from the Tools page. The household questions come first: California, a parent who is 34 with a Social Security number valid for work, single on December 31, and children aged 4 and 7 who lived there all year, one at a school that serves meals. Filing status becomes head of household, then $9,000 in wages, $1,100 rent with the state utility allowance, and $40 in the bank are entered. The taxpayer signs a consent to use with a PIN and a separate consent to disclose, and may decline either. The results show about $4,585 back, $808 a month in SNAP with the 7-day test, Medicaid or CHIP for all 3 people, WIC for the 4-year-old, and free school meals for the 7-year-old.',
   },
