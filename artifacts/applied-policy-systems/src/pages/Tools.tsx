@@ -52,7 +52,7 @@ const TOOLS: Tool[] = [
     action: 'Open the intake',
     testId: 'link-tool-tax-credits-run',
     answers: 'A family\'s federal refund and the earned income credit where it lives, then a check of food, health, energy, school meal and cash help programs from the same intake. SNAP estimates include standard utility allowances where the shared rules hold them.',
-    purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This shows the next steps and where one program opens another, and the taxpayer chooses which checks may use their tax answers and what a referral may share.',
+    purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This shows the next steps and where one program opens another, and the taxpayer chooses which checks may use their tax answers and what a referral may share. It adds up the year after the visit and gives the family a plan to take home.',
     forWhom: 'Free tax site teams and benefits outreach partners',
     where: IN_BROWSER,
     video: TOOL_VIDEOS['tax-credits-and-benefits-screening'],

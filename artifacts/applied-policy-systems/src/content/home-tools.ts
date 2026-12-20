@@ -14,7 +14,7 @@ export const HOME_TOOLS: readonly HomeTool[] = [
   {
     name: 'Tax Help and Benefits in One Visit',
     href: '/tools/tax-credits-and-benefits-screening',
-    does: 'See what a family may get back at tax time and which food, health, energy, school meal and cash help it may get, from one set of answers.',
+    does: 'See what a family may get back at tax time, which food, health, energy, school meal and cash help it may get, and its total for the year, from one set of answers.',
   },
   {
     name: 'Benefits by Immigration Status',

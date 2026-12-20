@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ARCHIVED_COPY_LABEL, readableDate, sourceRecordNote } from '../src/tools/source-record.ts';
+import { citationReadDay, withPlainCitations } from '../src/tools/tax-credits-and-benefits-screening/citations.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const readJson = (path) => JSON.parse(read(path));
@@ -59,4 +60,28 @@ test('the Source changes page lists dated changes newest first, and the changelo
   assert.ok(read('../public/sitemap.xml').includes('https://appliedpolicysystems.com/tools/source-changes</loc>'));
   assert.ok(read('../src/content/page-metadata.ts').includes("'/tools/source-changes': page('Source changes'"));
   assert.ok(read('../src/pages/Tools.tsx').includes('to="/tools/source-changes"'));
+});
+
+test('a shared rule citation keeps the day its reading note names, after the note is dropped', () => {
+  assert.equal(citationReadDay('55 Pa. Code 183.94(1) (text read 2026-12-12 in a copy)'), '2026-12-12');
+  assert.equal(citationReadDay('7 CFR 273.9(a)'), undefined);
+  const explained = withPlainCitations({ sources: [{ label: '55 Pa. Code 183.94(1) (text read 2026-12-12 in a copy)', url: 'https://www.pacodeandbulletin.gov/' }, { label: '7 CFR 273.9', url: 'https://www.ecfr.gov/' }] });
+  assert.deepEqual(explained.sources, [
+    { label: '55 Pa. Code 183.94(1)', url: 'https://www.pacodeandbulletin.gov/', checkedOn: '2026-12-12' },
+    { label: '7 CFR 273.9', url: 'https://www.ecfr.gov/' },
+  ]);
+});
+
+test('the link check lists only real addresses, each once, with no Internet Archive copy standing in for a check', () => {
+  const checks = readJson('../src/tools/source-link-checks.json');
+  assert.match(checks.checkedOn, ISO_DAY);
+  assert.equal(new Set(checks.urls).size, checks.urls.length);
+  checks.urls.forEach((url) => {
+    assert.match(url, /^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:[/?]|$)/i, url);
+    assert.ok(!url.includes('#'), `${url} is a page address, with no fragment`);
+    assert.equal(url.split('(').length, url.split(')').length, `${url} has balanced brackets`);
+  });
+  // Addresses found dead on 2026-12-19 are not listed, so the tools show no checked day for them.
+  ['https://www.dhs.illinois.gov', 'https://health.alaska.gov/media/x32nlcxn/fy2026-cola-memo.pdf', 'https://digital.gov/guides/writing-understanding/familiar-terms']
+    .forEach((url) => assert.ok(!checks.urls.includes(url), url));
 });

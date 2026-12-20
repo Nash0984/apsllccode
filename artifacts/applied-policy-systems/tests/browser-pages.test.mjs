@@ -137,13 +137,53 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // only; with both consents signed, the SNAP check runs too. The figures match grahamoneill.com's own test.
     await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
     await tool.getByRole('heading', { level: 1, name: 'Tax Help and Benefits in One Visit' }).waitFor();
+    const row = (testId) => tool.getByTestId(testId).innerText();
     await tool.getByTestId('button-sample-unsigned').click();
     await tool.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
     assert.equal(await tool.getByTestId('text-snap-estimate').count(), 0, 'no SNAP figure without a consent to use');
+    // The State credit is part of the return, so it shows with no consent: Pennsylvania's rule works it to the cent
+    // ($731.60), and the page shows it whole.
+    await tool.getByTestId('row-state-eitc').filter({ hasText: '$732' }).waitFor();
+    assert.match(await row('row-state-eitc'), /^Pennsylvania earned income credit\s*\$732$/);
+    // With no consent, the year counts the return alone: $10,271 federal plus $732 from Pennsylvania.
+    await tool.getByTestId('year-total').waitFor();
+    assert.equal(await row('text-year-total'), '$11,003');
+    assert.equal(await tool.getByTestId('year-row-snap').count(), 0, 'no SNAP is counted without a consent to use');
+    assert.equal(await row('text-family-plan-empty'), 'No benefits check found a program to follow up. The return goes ahead at this site.');
+    assert.equal(await tool.getByTestId('checked-snap').count(), 0, 'the SNAP double-check shows only when SNAP ran');
     await tool.getByRole('button', { name: 'Start again' }).click();
+    // The start screen's line about the sample matches what its results show: $10,271, $539 and 5 more programs.
+    assert.match(await row('text-sample-outcome'), /about \$10,271 back[\s\S]*about \$539 a month in SNAP, and 5 more programs/);
     await tool.getByTestId('button-sample-signed').click();
     await tool.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
+    // The year after the visit: the $10,271 refund, Pennsylvania's $732 and $539 of SNAP for 12 months ($6,468).
+    await tool.getByTestId('year-total').waitFor();
+    assert.match(await row('year-row-state'), /^Pennsylvania earned income credit\s*\$732$/);
+    assert.equal(await row('text-year-total'), '$17,471');
+    assert.match(await row('year-row-snap'), /SNAP, \$539 a month for 12 months\s*\$6,468/);
+    // The family's plan names each program to follow up, what to bring and where no application is needed.
+    assert.match(await row('plan-snap'), /^SNAP food benefits\. Referral ready[\s\S]*Bring: Photo ID[\s\S]*7 CFR 273\.2\(f\)\(1\)/);
+    assert.match(await row('plan-schoolMeals'), /No application once the family gets SNAP[\s\S]*Nothing to bring for that\.$/);
+    assert.match(await row('plan-liheap'), /asks the agency what to bring\.$/);
+    assert.equal(await tool.getByTestId('plan-tanf').count(), 0, 'a program not likely is not in the plan');
+    await tool.getByTestId('button-print-plan').waitFor();
+    // How the results were checked: both second checks agree, the consent rule, and nothing sent.
+    assert.match(await row('checked-tax'), /both give the same amount/);
+    assert.match(await row('checked-snap'), /our SNAP quality control platform, and both give the same amount/);
+    assert.match(await row('checked-consent'), /26 CFR 301\.7216-3/);
+    // The pay chart stands in its own section, open, so a raise can be weighed without opening a tip.
+    await tool.getByTestId('pay-goes-up').getByRole('img', { name: /Tax credits and a year of SNAP from \$0 to \$100,000 of pay/ }).waitFor();
     assert.ok(await fits(), 'the screening overflows at 390px');
+    // Each utility answer on the expenses screen is at least 24 px tall (WCAG 2.5.8).
+    await tool.getByRole('button', { name: 'Change answers' }).first().click();
+    await tool.locator('a[href*="step=expenses&change=1"]').first().click();
+    await tool.getByRole('heading', { level: 1, name: 'Expenses, cash and bank accounts' }).waitFor();
+    await tool.locator('input[name="utility-kind"]').first().waitFor({ state: 'attached' });
+    const heights = await tool.locator('input[name="utility-kind"]').evaluateAll(
+      (inputs) => inputs.map((input) => Math.min(input.getBoundingClientRect().height, input.labels[0].getBoundingClientRect().height)),
+    );
+    assert.ok(heights.length >= 9, `found ${heights.length} utility answers`);
+    heights.forEach((height) => { assert.ok(height >= 24, `an answer is ${height} px tall`); });
 
     await tool.goto(`${base}/tools/benefits-by-immigration-status`);
     await tool.getByTestId('button-start').click();
