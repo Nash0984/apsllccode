@@ -59,5 +59,6 @@ test('the page template carries valid Organization structured data with only the
   assert.equal(organization['@type'], 'Organization');
   assert.equal(organization.url, 'https://appliedpolicysystems.com/');
   assert.equal(organization.email, 'contact@appliedpolicysystems.com');
-  assert.doesNotMatch(match[1], /@gmail\.com|graham@appliedpolicysystems\.com/);
+  const addresses = match[1].match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+/gi) ?? [];
+  assert.deepEqual([...new Set(addresses)], ['contact@appliedpolicysystems.com']);
 });

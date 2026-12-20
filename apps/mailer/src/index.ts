@@ -36,7 +36,8 @@ export interface MailRequest {
 }
 
 export const SENDER = { email: "contact@appliedpolicysystems.com", name: "Applied Policy Systems" };
-export const RECEIVER = "graham@appliedpolicysystems.com";
+/** The site's public contact address. Mail to it reaches the owner's inbox through the mail host. */
+export const RECEIVER = "contact@appliedpolicysystems.com";
 
 const LIMITS = { subject: 200, html: 50_000, text: 20_000, replyTo: 320 };
 const MAX_BODY_BYTES = 512 * 1024;
