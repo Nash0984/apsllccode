@@ -16,15 +16,16 @@ function Recording({ video, first = false }: { video: ProgramCaseVideo; first?: 
   );
 }
 
-/** The three recordings of the Benefits Program Case System: the first shows, and the other two open on request. */
+/** The recordings of the Benefits Program Case System: the first shows, and the others open on request. */
 export function ProgramCaseVideos() {
   const [first, ...rest] = PROGRAM_CASE_VIDEOS;
   return (
     <section aria-label="Benefits Program Case System video walkthroughs">
       <Recording video={first} first />
       <p>
-        Recorded in a test version with practice records. The three videos follow one Pennsylvania Medicaid case: a
-        caseworker opens it, the resident files income information, and a caseworker reviews two sources and decides.
+        Recorded in a test version with practice records. The four videos follow one Pennsylvania Medicaid case: a
+        caseworker opens it, the resident files income information, a caseworker reviews two sources and decides, and
+        the resident sees the decision.
       </p>
       <details className="tools-tip">
         <summary>Watch the resident and the decision</summary>
