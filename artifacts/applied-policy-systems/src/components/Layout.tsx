@@ -6,7 +6,8 @@ import { BrandMark } from './BrandMark';
 
 export const NAV_ITEMS = [
   { to: '/services', label: 'Services' },
-  { to: '/demos', label: 'Demos' },
+  { to: '/tools', label: 'Tools' },
+  { to: '/guides', label: 'Guides' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -47,7 +48,7 @@ function SiteFooter() {
     <div className="usa-footer__secondary-section">
       <GridContainer>
         <p className="margin-0">
-          © {new Date().getFullYear()} Applied Policy Systems LLC · Philadelphia, Pennsylvania
+          Copyright {new Date().getFullYear()} Applied Policy Systems LLC, Philadelphia, Pennsylvania
         </p>
       </GridContainer>
     </div>
@@ -60,7 +61,7 @@ function PageLoading() {
   return (
     <GridContainer className="padding-y-6">
       <p className="font-body-md" role="status">
-        Loading the page…
+        Loading the page...
       </p>
     </GridContainer>
   );
@@ -185,7 +186,7 @@ export function Layout() {
       </Header>
 
       <main id="main-content" ref={mainRef} tabIndex={-1}>
-        {/* Every page except Home loads on demand, so the demos' code is not in the main bundle. */}
+        {/* Every page except Home loads on demand, so the tools' code is not in the main bundle. */}
         <Suspense fallback={<PageLoading />}>
           <Outlet />
         </Suspense>

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Use the same underlying commitments across both sites without making them sound like one brand. Graham's portfolio describes his own work and point of view. Applied Policy Systems (APS) describes a firm's services and prototypes.
+Use the same underlying commitments across both sites without making them sound like one brand. Graham's portfolio describes his own work and point of view. Applied Policy Systems (APS) describes a firm's services and software.
 
 ## Confirmed direction
 
@@ -13,13 +13,15 @@ These decisions come from Graham's prior feedback and project notes, not from ed
 - The shared themes include making public programs easier to use and run, and turning policy into practical tools.
 - The portfolio speaks in Graham's first person. APS uses a company voice.
 - Use contractions in public copy when they sound natural.
-- APS uses “we” for the firm's approach and services where natural. Keep founder biography and founder-specific experience out of the APS homepage's top sections; use the About page for that context. The personal portfolio speaks about Graham's own work in first person, without founder positioning.
+- APS uses “we” for the firm's approach and services where natural. The APS site says much less about the founder than the portfolio does (owner, December 4, 2026). Home and Services name no founder. About keeps one short line on who leads the firm and links to grahamoneill.com for the career, results and credentials. The personal portfolio speaks about Graham's own work in first person, without founder positioning.
 - Page descriptions follow each site's voice: first person for the portfolio and company voice for APS. Use neutral wording when the page itself calls for it, such as a not-found page.
 - Apply the relevant site's profile to all generated website copy, including warnings, demo instructions, technical explanations and metadata.
 - Portfolio and APS copy should use varied, page-specific wording rather than repeat whole sentences.
 - The portfolio homepage headline, “I make complex public programs easier to use—and easier to run,” is approved.
-- APS may describe its work through three flexible themes: connecting policy to program operations, writing build-ready requirements, and prototyping traceable rules and tools. Do not describe these as a permanent or exhaustive service count.
-- Keep claims tied to evidence. Do not present a prototype as a production system, an official eligibility decision, or a verified outcome.
+- APS may describe its work through flexible themes: fitting the rule to how the office works and writing requirements a vendor can build and the agency can check. Do not describe these as a permanent or exhaustive service count.
+- APS has no software service. The Tools page shows the working tools, and other copy does not describe the firm as building software. (Owner, November 27, 2026: “Applied policy systems can't say things about building software until we're actually linking to some kind of working software.” November 28, 2026: “Building working software makes me sound weird.”) Never write “building working software” or “build working software.”
+- Keep claims tied to evidence. Describe each tool by what it does on its sample case. Do not call it a prototype, demo or toy, do not claim that an agency runs it today, and do not present a result as an official eligibility decision or a verified outcome. The Tools page replaced the Demos page on November 28, 2026, and /demos redirects to /tools. (Owner, November 23, 2026: “real world stand-in systems that real states could buy, not toys or prototypes.”)
+- The Guides page (December 5, 2026) holds the firm's AI governance guides for SNAP and Medicaid. Each point links to its federal rule, every quote matches its official page on the date in `src/content/guides.ts`, and a guide states a rule's requirement without claiming the firm's past results. Re-read a source before changing a quote, and update that date.
 
 ### Cross-site purpose and final stress test
 
@@ -43,9 +45,9 @@ Use first person in portfolio page descriptions as well as visible narrative whe
 
 ### Applied Policy Systems
 
-Write as the firm: use “we” for the firm's approach and services, and “the firm” or “Graham O'Neill” for company facts and founder biography. Keep founder biography and founder-specific experience out of the homepage hero and track-record introduction; use the About page for that context. Explain what the team can examine or produce, for whom, and with what limits.
+Write as the firm: use “we” for the firm's approach and services, and “the firm” or “Graham O'Neill” for company facts and founder biography. Keep founder biography off Home and Services. About names the founder in one short line and links to grahamoneill.com; career titles, results and credentials stay there, so they are never presented as the firm's. Explain what the team can examine or produce, for whom, and with what limits.
 
-Describe prototypes as small, illustrative work using sample or fabricated data. Make clear that a model-generated draft needs review and that people make program decisions. Do not imply guaranteed outcomes, universal expertise, completed production software, or official determinations.
+Once a working tool is linked, describe the software as working software built on the rules agencies use, shown on sample cases or an agency's own test cases. Make clear that a model-generated draft needs review and that people make program decisions. Do not imply guaranteed outcomes, universal expertise, use by an agency today, or official determinations. Publish no accuracy figure until the tools have passed their fixes and benchmark.
 
 ## Shared writing principles
 
@@ -53,7 +55,7 @@ Describe prototypes as small, illustrative work using sample or fabricated data.
 - Prefer concrete verbs and everyday terms. Explain a technical term when a reader needs it.
 - Separate verified facts, reported outcomes, attributed work and future aims. Link evidence close to numerical claims.
 - Identify the source, time period, geography and Graham's role when those details change how a result should be understood.
-- Keep distinctions clear: a prototype is not a production service; a suggested rule is not an official decision; a partnership source does not necessarily verify a reported count.
+- Keep distinctions clear: software run on sample cases is not a service an agency runs; a suggested rule is not an official decision; a partnership source does not necessarily verify a reported count.
 - Use punctuation and contractions according to clarity and natural reading. There is no punctuation ban.
 
 ## Anti-AI-slop standard and application
@@ -88,7 +90,7 @@ These are useful working defaults inferred from the samples and site content, no
 
 - Keep paragraphs short and put the main point before qualifications.
 - Let the portfolio sound personal without making every sentence begin with “I.”
-- Let APS sound capable but measured; prefer “we can map,” “we can test,” or “we prototype” over broad promises.
+- Let APS sound capable but measured; prefer “we can map,” “we can test,” or “we build” over broad promises.
 - Use “people,” “families,” “caseworkers,” “program teams” or a specific audience instead of vague references to “users” when the audience is known.
 
 The three voice choices above were confirmed by Graham. Treat the remaining assumptions as reversible defaults, not durable user preferences.

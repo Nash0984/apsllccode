@@ -1,15 +1,15 @@
 # Deployment
 
 **Bottom line:** GitHub holds the code, and Cloudflare Pages builds and serves
-both sites. Merging a pull request into `main` can publish a site. Replit is no
+the Applied Policy Systems site. Merging a pull request into `main` can publish it. Replit is no
 longer part of building, editing or hosting either site.
 
 ## How a change reaches a site
 
 1. Make the change on a branch: in a Claude Code session or a local clone
    ([Windows with WSL 2 setup](getting-started.md#set-up-a-computer-windows-with-wsl-2)).
-2. Open a pull request into `main` on `Nash0984/apsllccode`. Semaphore runs the
-   checks in [Code quality](code-quality.md).
+2. Open a pull request into `main` on `Nash0984/apsllccode`. The Cloudflare
+   preview build runs the checks in [Code quality](code-quality.md).
 3. The owner merges. Cloudflare Pages sees the push to `main` and builds each
    project whose watch paths changed.
 4. Check the Cloudflare dashboard (Workers & Pages, then the project, then
@@ -19,8 +19,8 @@ longer part of building, editing or hosting either site.
 | Job | Where it runs |
 | --- | --- |
 | Source of truth and code review | GitHub `Nash0984/apsllccode`, branch `main` |
-| Checks on every pull request | Semaphore (`.semaphore/semaphore.yml`) |
-| Website builds and hosting | Cloudflare Pages projects `apsllccode` and `grahamoneill` |
+| Checks on every pull request | Cloudflare Pages build (`pnpm run ci:cloudflare`) |
+| Website builds and hosting | Cloudflare Pages project `apsllccode` |
 | Contact mail | Cloudflare Worker `aps-mailer` (`apps/mailer`) |
 | Secrets | Cloudflare Pages and Worker settings; never in Git |
 | Dependency updates | Dependabot pull requests |
@@ -39,29 +39,26 @@ commit.
 | Setting | Current configuration |
 | --- | --- |
 | Root directory | `artifacts/applied-policy-systems` |
-| Build command | `cd ../.. && pnpm install --frozen-lockfile && pnpm run build:llc` |
+| Build command | `cd ../.. && pnpm install --frozen-lockfile && pnpm run ci:cloudflare` |
 | Build output directory | `dist`, relative to the configured root |
-| Dependency installation | `SKIP_DEPENDENCY_INSTALL=1` disables Cloudflare's automatic install; the build command runs one frozen workspace install |
+| Dependency installation | Cloudflare runs its own `pnpm install`, then the build command runs one frozen workspace install |
 | Supported repository runtime | Node 26, pnpm 10.26.1 |
-| Node selection | `NODE_VERSION=26` in production and preview; the app `.nvmrc` also targets Node 26 |
-| Watch paths | LLC source, mailer, shared `lib`/`packages`, build scripts, workspace/package manifests, lockfile and Node config |
+| Node selection | The app `.nvmrc` selects Node 26; no `NODE_VERSION` variable is set |
+| Watch paths | None (`*`); every push builds, because this repository holds only this site |
 | Required AI secret | `GEMINI_API_KEY` |
 | Optional model override | `GEMINI_MODEL` |
 | Contact service | `MAILER` to `aps-mailer`, declared in the LLC Wrangler config |
 
-**Runtime alignment:** the repository targets Node `>=26 <27`. Both Pages
-projects' production and preview settings select Node 26 (`NODE_VERSION=26`)
-and set `SKIP_DEPENDENCY_INSTALL=1`, so the build command runs the one frozen
-pnpm install. Semaphore installs the same Node major from nodejs.org. Local
-computers use `nvm install` and `corepack enable`.
+**Runtime alignment:** the repository targets Node `>=26 <27`. The Pages
+project picks Node 26 from `artifacts/applied-policy-systems/.nvmrc` (Node
+26.13.1 in the November 24, 2026 build log). Local computers use
+`nvm install` and `corepack enable`.
 
-The watch list above is observed configuration, not a completeness guarantee.
-Shared inputs such as `pnpm-workspace.yaml` and `lib/website-claims/**` also
-affect builds and must be considered when reviewing future build triggers. The
-APS list currently uses `artifacts/applied-policy-systems/**`; Cloudflare's
-current documentation describes `*` as matching across path separators but
-does not confirm this `**` form. The exact effect was not tested and the live
-setting was not changed.
+**Checks on every build:** since November 24, 2026 the build command runs
+`ci:cloudflare` and the project has no watch paths, so every push to `main`
+and every pull request branch runs type checks, lint, tests, the build, the
+dependency audit and the Trivy scan. A failed check stops the build, so a
+failing `main` never publishes and the last good deployment stays live.
 
 AI endpoints return an explicit unavailable response when required secrets or
 limiter bindings are missing. Their inputs must be synthetic; a successful
@@ -71,7 +68,10 @@ website build does not test paid model calls.
 
 With the declared bindings deployed, `POST /api/contact` calls the `aps-mailer`
 Worker through `MAILER`. Its `send_email` binding is locked to one configured
-sender and receiver. The local development gateway defaults to email-disabled;
+sender. The receiver is the `CONTACT_RECIPIENT` Worker secret, set with
+`pnpm --filter @aps/mailer exec wrangler secret put CONTACT_RECIPIENT`, so no
+personal address is kept in code. It must be a verified destination address in
+Cloudflare Email Routing, and the Worker refuses to send when it is missing. The local development gateway defaults to email-disabled;
 `--email=cloudflare` explicitly connects it to the private Cloudflare mailer
 using installed Wrangler tooling, with no Gmail connector or added email SDK.
 Do not use it to send live mail without approval.
@@ -126,12 +126,22 @@ Use a local mail sink for rehearsal, then verify the private mailer readiness
 route and the live public configuration before any owner-approved delivery
 test. Neither site nor mailer was deployed for this check.
 
-The installed standalone `wrangler pages functions build` accepts the function
-code, but enabling deployment-metadata validation rejects the pre-existing
-Pages `secrets` and `ratelimits` fields. That CLI check is not the same as the
-Cloudflare Git build, which recorded the matching configuration hash. Do not
-remove the existing restrictions or switch release paths to work around this
-without independently checking how the replacement preserves them.
+## AI rate limits: Worker `aps-ai-rate-limits`
+
+Cloudflare Pages does not support `[[ratelimits]]` bindings: the Pages build
+log warned "Unexpected fields found in top-level field: ratelimits" and the
+project had no limiter bindings, so the AI middleware answered 503 to every AI
+request. Since November 24, 2026 the three limits (shared 10 per minute,
+lightweight route 10 per minute, costly routes 3 per minute, per visitor IP)
+live in the private Worker `aps-ai-rate-limits` (`apps/ai-rate-limits`). The
+LLC Wrangler config binds its three entrypoints as `AI_RATE_LIMITER`,
+`AI_LIGHTWEIGHT_RATE_LIMITER` and `AI_EXPENSIVE_RATE_LIMITER`, so the
+middleware code is unchanged. The Worker has no public or `workers.dev` URL.
+Deploy it before any Pages build that binds it:
+
+```sh
+pnpm --filter @aps/ai-rate-limits run deploy
+```
 
 The Worker reference command is:
 
@@ -147,37 +157,9 @@ Do not enable inbound Email Routing on `appliedpolicysystems.com`. It replaces
 the Google Workspace MX records and stops mail to the Google inboxes.
 {% endhint %}
 
-## Portfolio: Pages project `grahamoneill`
+## grahamoneill.com
 
-| Setting | Interactive portfolio release target |
-| --- | --- |
-| Root directory | `artifacts/personal-portfolio` |
-| Build command | `cd ../.. && pnpm install --frozen-lockfile && BASE_PATH=/ pnpm --filter @workspace/personal-portfolio run build` |
-| Build output directory | `dist/public`, relative to the configured root |
-| Watch paths | Interactive portfolio, shared libraries, workspace/build inputs including `.npmrc`; not `staticGFO` |
-| Supported repository runtime | Node 26, pnpm 10.26.1 |
-| Build environment variables | `NODE_VERSION=26`; `SKIP_DEPENDENCY_INSTALL=1` in production and preview |
-| Custom domain | Keep `grahamoneill.com` on this Pages project; no DNS change is required |
-
-**staticGFO — Archived Portfolio** (`apps/staticGFO`) is a local historical
-reference, not a public build target. The workspace app is labeled **Graham
-O’Neill Portfolio — Interactive Preview** and retains its `/personal-portfolio/`
-path.
-
-The interactive build is live on `grahamoneill.com` from commit `4ca5411`.
-Direct requests to the project and deployment `pages.dev` URLs serve the
-interactive app consistently. The custom domain intermittently serves old
-static HTML at `/work/`, `/writing/`, `/resume/`, and `/contact/`, despite the
-active production alias and a successful targeted cache purge. No custom Cache
-Rules, Page Rules, or Worker routes were found. Do not add a static fallback or
-compatibility layer; see the dated [Cloudflare incident record](cloudflare-pages-stale-routes.md).
-
-The prior November 19 check correctly recorded that the old static build was
-still live before cutover. The November 20 deployment replaced it with the
-interactive build; the remaining issue is inconsistent custom-domain delivery,
-not the repository build target. The latest `main` commit `11fae1d` changes
-documentation only and has not triggered another Pages deployment. Keep the
-successful interactive deployment available while Cloudflare investigates.
+grahamoneill.com moved to its own repository, [`Nash0984/graham-oneill-website`](https://github.com/Nash0984/graham-oneill-website), on November 23, 2026, with its history. Its Pages settings, release checks and stale-route incident record live there.
 
 ## Release checks
 
@@ -193,19 +175,17 @@ successful interactive deployment available while Cloudflare investigates.
    **Deployments** tab, confirm the deployed commit and copy its public,
    deployment-specific URL (not the project or branch alias). Once the owner
    approves checking both the deployment and its custom domain, run the
-   command below from the repository root, replacing `PORTFOLIO_URL` and
-   `APS_URL` with those full HTTPS URLs. If only one site was approved, omit the
-   other site's two `--approved-target` arguments and their values.
+   command below from the repository root, replacing `APS_URL` with that full
+   HTTPS URL.
 
    ```sh
    pnpm run smoke:release-link-previews \
-     --approved-target https://grahamoneill.com --approved-target PORTFOLIO_URL \
      --approved-target https://appliedpolicysystems.com --approved-target APS_URL
    ```
 
    The command makes anonymous, read-only HTML requests; it does not deploy,
-   follow redirects, bypass the cache, or run JavaScript. It expects `/work`
-   (portfolio) and `/services` (APS) to return HTTP 200 with exactly one copy
+   follow redirects, bypass the cache, or run JavaScript. It expects `/services`
+   to return HTTP 200 with exactly one copy
    of each expected metadata tag. The trailing-slash form must either return
    the same metadata (including the slash-free public URL) or permanently
    redirect there on the same host. A missing path must return HTTP 404 with
@@ -228,5 +208,6 @@ and [rate-limit accuracy](https://developers.cloudflare.com/workers/runtime-apis
 
 ## Redirects
 
-The LLC's `public/_redirects` retains legacy URL redirects such as
-`/capabilities*`, `/expertise`, `/research*`, `/insights`, `/prototypes` and `/field`.
+The LLC's `public/_redirects` holds only the single-page-app fallback, `/* /index.html 200`. The owner decided on
+December 6, 2026 that the site keeps no redirects from older addresses, so a renamed or removed page address returns
+the site's not-found page. Rename a page by changing its address and its links together.

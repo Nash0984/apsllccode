@@ -13,26 +13,26 @@ export const APS_METADATA = {
   pages: {
     '/': {
       title: `${SITE} | Tax filing and public-benefit systems`,
-      description: 'We help public-service teams map how people get help, write requirements tied to policy and test selected rules before a build.',
+      description: 'We help agencies put new benefit and tax rules into practice, with every figure tied to the rule behind it.',
     },
-    '/services': page('Services', 'We map service handoffs, write requirements tied to policy and build small prototypes. See what each engagement can deliver.'),
-    '/about': page('About', 'We draw on experience in benefits access, free tax preparation and public administration. Meet our founder and see how we work.'),
-    '/demos': page('Demos: sample workflows and AI experiments', 'Try our fictional SNAP income and quality-control workflows, or explore separate AI drafts that don’t make program decisions.'),
+    '/services': page('Services', 'We map where a case stalls and write requirements your vendor can build and you can check.'),
+    '/about': page('About', 'We\'re a Philadelphia firm that helps agencies put benefit and tax rules into practice. See our services, tools and guides, and who leads the firm.'),
+    '/tools': page('Tools', 'Run the tax help and benefits intake, check benefits by immigration status or an exemption form, look up plain terms, and open 3 tools on their own sites.'),
+    '/tools/tax-credits-and-benefits-screening': page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, WIC, LIHEAP, school meal and TANF checks, a one-year total and a plan for the family to take home.'),
+    '/tools/benefits-by-immigration-status': page('Benefits by Immigration Status', 'Find the code on a green card, I-94 or work permit and see which of 18 federal programs it opens since H.R. 1, each answer linked to its law.'),
+    '/tools/plain-language-public-benefits-glossary': page('Plain Language Benefits Glossary', 'Find the plain words for a public benefits term and the rule behind it, or check a notice or screen for plain language, each term linked to its source.'),
+    '/tools/medical-exemption-form-checker': page('Medical Exemption Form Checker', 'See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form or short letter.'),
+    '/tools/source-changes': page('Source changes', 'Every change to a source the tools cite, newest first, with the reason: moved links, archived copies of pages taken down, and rules that changed.'),
+    '/guides': page('Guides', 'Guides for agencies on AI in SNAP and Medicaid: guardrails, access measures, vendor questions and verification, each point linked to its federal rule.'),
+    '/guides/guardrails-that-protect-access': page('Guardrails that protect access', 'Where AI fits in SNAP and Medicaid eligibility work, and seven guardrails that keep eligible people enrolled, each tied to its federal rule.'),
+    '/guides/access-metrics-for-ai-tools': page('Access metrics for AI tools', 'Seven measures that show whether an AI tool in a benefits program keeps eligible people enrolled, with how to count each one.'),
+    '/guides/questions-to-ask-an-ai-vendor': page('Questions to ask an AI vendor', '14 questions an AI vendor should answer in writing before an agency buys a tool for SNAP or Medicaid, and the contract terms to require.'),
+    '/guides/state-access-options': page('Jurisdiction choices in public benefits', 'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.'),
+    '/guides/verify-what-the-rules-require': page('Verify what the rules require', 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.'),
     '/contact': page('Contact', 'Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces.'),
-    '/privacy': page('Privacy', 'What information this website collects and how it is used.'),
-    '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its demos.'),
+    '/privacy': page('Privacy', 'What information this website collects and how it is used: no tracking cookies, and contact form email kept for up to 90 days, then deleted.'),
+    '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its tools: general information only, and tool results are not benefit decisions.'),
   },
   notFound: page('Page not found', 'The page you requested could not be found. Return to Applied Policy Systems home.'),
 } satisfies SiteMetadata;
 
-/** Older public paths go to their current equivalents. */
-export const REDIRECTS = {
-  '/capabilities': '/services',
-  '/capabilities/*': '/services',
-  '/expertise': '/services',
-  '/research': '/',
-  '/research/*': '/',
-  '/insights': '/',
-  '/prototypes': '/demos',
-  '/field': '/demos',
-} satisfies Readonly<Record<string, keyof typeof APS_METADATA.pages>>;

@@ -15,7 +15,7 @@ test("Pages source declares public contact settings without enabling secretless 
     "www.appliedpolicysystems.com",
   ]);
   assert.equal(Object.hasOwn(vars, "TURNSTILE_SECRET_KEY"), false);
-  assert.ok(services.some(({ binding, service }) => binding === "MAILER" && service === "aps-mailer"));
+  assert.ok(services?.some(({ binding, service }) => binding === "MAILER" && service === "aps-mailer"));
 
   const request = new Request("https://appliedpolicysystems.com/api/contact");
   const env = { TURNSTILE_SITE_KEY: String(TURNSTILE_SITE_KEY), TURNSTILE_HOSTNAMES: String(TURNSTILE_HOSTNAMES) };

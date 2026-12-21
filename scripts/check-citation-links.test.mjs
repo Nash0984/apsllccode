@@ -213,7 +213,9 @@ test("command reports results and exit codes without live network requests", () 
     const child = spawnSync(process.execPath, ["--input-type=module", "-e", `
       globalThis.fetch = async () => new Response(null, { status: ${status} });
       const { runCitationLinkCheck } = await import(${JSON.stringify(moduleUrl)});
-      process.exitCode = await runCitationLinkCheck([]);
+      // The register may hold no public source, so the command runs on one test citation.
+      const claims = ${JSON.stringify(fixture("https://example.org"))};
+      process.exitCode = await runCitationLinkCheck([], { claims });
     `], { encoding: "utf8", timeout: 10000 });
     assert.equal(child.status, expected, child.stderr);
     assert.match(child.stdout, /Public citation link health/);

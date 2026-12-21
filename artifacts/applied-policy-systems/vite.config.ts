@@ -1,8 +1,81 @@
 import react from '@vitejs/plugin-react';
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+import { publicClaimsOnly } from '../../lib/website-claims/vite-public-claims.ts';
 import { staticPageMetadata } from '../../lib/website-metadata/vite-page-metadata.ts';
-import { APS_METADATA, REDIRECTS } from './src/content/page-metadata.ts';
+import { APS_METADATA } from './src/content/page-metadata.ts';
+import { OFFLINE_FILE } from './src/tools/medical-exemption-form-checker/form-checker.ts';
+import { apsOfflinePage } from './src/pages/tools/medical-exemption-form-checker-download.ts';
+import { FORM_READER_FILES, FORM_READER_FOLDER } from './src/tools/medical-exemption-form-checker/form-reader-files.ts';
+
+/**
+ * The glossary engine (src/tools/plain-language-public-benefits-glossary/lint_engine.js) is a copied script that
+ * sets globalThis.GlossaryEngineV3 unless a CommonJS `module` exists. Vite 8's bundler wraps any file that names
+ * `module` as CommonJS, so the engine would export to a wrapper and the page would find no engine. Declaring
+ * `module` in the file for the build keeps it a plain script, as Vite 7 builds it on grahamoneill.com; the copied
+ * file itself stays unchanged.
+ */
+function glossaryEngineAsScript(): Plugin {
+  return {
+    name: 'glossary-engine-as-script',
+    transform(code, id) {
+      if (!id.endsWith('/plain-language-public-benefits-glossary/lint_engine.js')) return null;
+      return { code: `var module;\n${code}`, map: null };
+    },
+  };
+}
+
+/** The folder of an npm package, found from this project or, for a package one of them depends on, from tesseract.js. */
+function packageFolder(name: string): string {
+  const fromHere = createRequire(path.resolve(import.meta.dirname, 'package.json'));
+  try {
+    return path.dirname(fromHere.resolve(`${name}/package.json`));
+  } catch {
+    return path.dirname(createRequire(fromHere.resolve('tesseract.js/package.json')).resolve(`${name}/package.json`));
+  }
+}
+
+/**
+ * Serves the form reader's OCR and PDF files from this site, at /form-reader/, in development and in the build, so
+ * the form checker loads nothing from another site. The files come from their npm packages, so none is committed.
+ */
+function formReaderFiles(): Plugin {
+  const source = (entry: (typeof FORM_READER_FILES)[number]) => path.join(packageFolder(entry.from), entry.file);
+  return {
+    name: 'form-reader-files',
+    configureServer(server) {
+      server.middlewares.use(`/${FORM_READER_FOLDER}/`, (request, response, next) => {
+        const entry = FORM_READER_FILES.find((file) => `/${file.served}` === request.url?.split('?')[0]);
+        if (!entry) { next(); return; }
+        response.setHeader('Content-Type', entry.served.endsWith('.wasm') ? 'application/wasm' : entry.served.endsWith('.gz') ? 'application/gzip' : entry.served.endsWith('.txt') ? 'text/plain; charset=utf-8' : 'text/javascript');
+        response.end(readFileSync(source(entry)));
+      });
+    },
+    generateBundle() {
+      FORM_READER_FILES.forEach((entry) => {
+        this.emitFile({ type: 'asset', fileName: `${FORM_READER_FOLDER}/${entry.served}`, source: readFileSync(source(entry)) });
+      });
+    },
+  };
+}
+
+/** Builds the form checker's offline copy, one HTML file, from the same data as its page (as grahamoneill.com does). */
+function offlineFormChecker(): Plugin {
+  return {
+    name: 'offline-form-checker',
+    configureServer(server) {
+      server.middlewares.use(`/${OFFLINE_FILE}`, (_request, response) => {
+        response.setHeader('Content-Type', 'text/html; charset=utf-8');
+        response.end(apsOfflinePage());
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: OFFLINE_FILE, source: apsOfflinePage() });
+    },
+  };
+}
 
 const uswds = path.resolve(import.meta.dirname, 'node_modules/@uswds/uswds');
 
@@ -13,11 +86,16 @@ const apiPort = Number(process.env.API_PORT || 5000);
 
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
-  plugins: [react(), staticPageMetadata(APS_METADATA, REDIRECTS)],
+  plugins: [react(), publicClaimsOnly(), staticPageMetadata(APS_METADATA), offlineFormChecker(), formReaderFiles(), glossaryEngineAsScript()],
   resolve: {
     alias: {
       '@': import.meta.dirname,
       '@uswds-dist': path.join(uswds, 'dist'),
+      // The copied qc_platform code imports node:fs, node:crypto and z3-solver; the browser build gets
+      // stand-ins (src/tools/rules-engine) that fail loudly if a tool ever calls them.
+      'node:fs': path.resolve(import.meta.dirname, 'src/tools/rules-engine/browser-file-system.js'),
+      'node:crypto': path.resolve(import.meta.dirname, 'src/tools/rules-engine/browser-crypto.js'),
+      'z3-solver': path.resolve(import.meta.dirname, 'src/tools/rules-engine/z3-solver-stand-in.js'),
     },
     dedupe: ['react', 'react-dom'],
   },
@@ -30,7 +108,22 @@ export default defineConfig({
       },
     },
   },
-  build: { outDir: 'dist' },
+  build: {
+    outDir: 'dist',
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // The screening results read the shared SNAP worksheet rules and check them with qc_platform's copied rules
+          // engine. Each loads beside the results in a chunk of its own, so no chunk passes the 500 kB warning
+          // (Vite 8 chunking strategy: rolldownOptions.output.codeSplitting), as on grahamoneill.com.
+          groups: [
+            { name: 'snap-worksheet-rules', test: /\/src\/tools\/benefit-and-tax-rules\/snap-worksheet-rules\.json$/ },
+            { name: 'qc-platform-snap-worksheet', test: /\/src\/tools\/rules-engine\// },
+          ],
+        },
+      },
+    },
+  },
   server: {
     host: '0.0.0.0',
     port: Number(process.env.PORT || 5173),

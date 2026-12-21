@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-if [[ "${CI:-}" != "true" || -z "${SEMAPHORE_JOB_ID:-}" ]]; then
-  echo "This scanner bootstrap is for Semaphore CI jobs only." >&2
+# The bootstrap downloads the Linux x86-64 Trivy release, so it runs on Cloudflare
+# Pages, in WSL 2 and in a Claude Code cloud session, and stops elsewhere.
+if [[ "$(uname -s)" != "Linux" || "$(uname -m)" != "x86_64" ]]; then
+  echo "This scanner bootstrap needs Linux x86-64 (WSL 2 on Windows)." >&2
   exit 1
 fi
 
 # Apache-2.0. Matches the scanner shipped by the reviewed Trivy action update.
-version="0.70.0"
+version="0.76.2"
 archive="trivy_${version}_Linux-64bit.tar.gz"
 tools="$(mktemp -d "${TMPDIR:-/tmp}/aps-ci-trivy.XXXXXX")"
 trap 'rm -rf "$tools"' EXIT

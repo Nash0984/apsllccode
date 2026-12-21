@@ -1,15 +1,12 @@
 # Applied Policy Systems sites
 
-This workspace preserves the LLC site, the interactive personal portfolio, the
-original static portfolio and the contact mail Worker. The websites have separate
-brands and previews; shared tooling does not make them one product.
+This workspace holds the LLC site and its contact mail Worker. The personal
+portfolio moved to [its own repository](https://github.com/Nash0984/graham-oneill-website) on November 23, 2026.
 
 | Location | Responsibility |
 | --- | --- |
 | `artifacts/applied-policy-systems` | **Applied Policy Systems LLC — Business Website**; USWDS interface and Cloudflare Pages Functions |
-| `artifacts/personal-portfolio` | **Graham O’Neill Portfolio — Interactive Preview**; the source for the next public portfolio release |
 | `artifacts/api-server` | LLC Pages development gateway; separate Express service currently exposing only `/api/healthz` |
-| `apps/staticGFO` | **staticGFO — Archived Portfolio**; the original static portfolio, kept for local reference |
 | `apps/mailer` | Contact email Worker |
 | `packages/shared`, `lib` | Reusable code and shared factual claims |
 

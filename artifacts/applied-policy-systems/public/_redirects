@@ -1,10 +1,2 @@
-# Old URLs from the previous site. Listed before the single-page-app fallback.
-/capabilities /services 301
-/capabilities/* /services 301
-/expertise /services 301
-/research / 301
-/research/* / 301
-/insights / 301
-/prototypes /demos 301
-/field /demos 301
+# Single-page-app fallback: every address that is not a file opens the app. The site keeps no redirects from older addresses.
 /* /index.html 200

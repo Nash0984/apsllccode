@@ -12,6 +12,7 @@
 - [Demo fidelity](aps-demo-fidelity.md) — build useful public demos from verified end-to-end system behavior, not artificially narrow widgets; preserve each system's scope and readiness limits.
 - [Task proposal handling](task-proposals.md) — unreviewed proposals are not accepted work; do not preserve or reconcile superseded drafts because the user will remove them.
 - [Engineering review lessons](engineering-review-lessons.md) — accepted lint peer dependencies do not prove rule compatibility; verify rejection of deliberately unsafe code.
+- [Test coverage audit boundary](test-discovery-audit.md) — statically compare Node test commands with checked-in test files; report unsupported selection rules rather than guessing.
 - [Owner-reviewed licenses](license-review-policy.md) — honor explicit owner review for exact package versions; do not extend approvals to new versions or packages.
 - [Merge and release readiness](merge-release-readiness.md) — apply the shipping review before commits, merges, pull requests or publication; report a clear go/no-go.
 - [Platform portability](platform-portability.md) — Replit is retired; do not add Replit files, dependencies or workflows; use portable interfaces.
@@ -29,3 +30,5 @@
 - [Strict Mode modal focus](react-strictmode-modal-focus.md) — avoid closing a focus-trapped modal from deactivation; React Strict Mode cleanup can trigger it during development.
 - [SPA metadata ownership](spa-metadata-ownership.md) — test static fallback metadata separately from rendered route metadata; both can appear in the same live head.
 - [Fragment navigation timing](fragment-navigation-timing.md) — reduced motion does not prevent font-swap layout shifts; test delayed fonts and never override subsequent visitor scrolling.
+- [Tool naming guidance](tool-naming-guidance.md) — both sites use the grahamoneill.com tool names (Dec 12); ids, addresses and video files follow the name; no redirects.
+- [Tool video recording](tool-video-recording.md) — record the tool videos only from a branch cut from current main, after the pull requests that change their sources have merged.

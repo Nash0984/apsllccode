@@ -1,0 +1,13 @@
+A supervisor clears a reviewer's case
+
+A quality control supervisor signs in
+A password first, then a passkey. A supervisor clears the cases reviewers send.
+
+Open the supervisory review queue
+A reviewer's case waits here.
+
+Open the case
+The supervisor can clear it or return it with a reason.
+
+Clear the case
+The case is now ready for the federal upload file.

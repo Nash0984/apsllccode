@@ -69,9 +69,9 @@ export const UNIFIED_VERIFICATION_ONTOLOGY: VerificationDomain[] = [
 ];
 
 export const LOGIC_PIPELINES = [
-  { id: "financial", label: "Financial Means Testing", statute: "7 CFR § 273.9", status: "online" },
-  { id: "work", label: "ABAWD Work Compliance", statute: "7 CFR § 273.24", status: "online" },
-  { id: "tax", label: "IRS 1075 Privacy Isolation", statute: "IRC § 7216", status: "standby" }
+  { id: "financial", label: "Financial Means Testing", statute: "7 CFR 273.9", status: "online" },
+  { id: "work", label: "ABAWD Work Compliance", statute: "7 CFR 273.24", status: "online" },
+  { id: "tax", label: "IRS 1075 Privacy Isolation", statute: "IRC section 7216", status: "standby" }
 ];
 
 // ============================================================================
@@ -102,7 +102,7 @@ export const VERIFICATION_RULES: Record<string, string> = {
 };
 
 // ============================================================================
-// PROTOTYPE 02: DETERMINISTIC POLICY ROUTING ONTOLOGY (Used by Policy Manual)
+// PROTOTYPE 02: DETERMINISTIC POLICY ROUTING ONTOLOGY (Used by functions/api/ai/route.ts)
 // ============================================================================
 
 export const STATE_RULES_ONTOLOGY: Record<string, StateRuleNode> = {

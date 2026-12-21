@@ -6,29 +6,24 @@ compatibility_date = "2026-04-09"
 # under Pages > apsllccode > Settings > Variables and Secrets.
 # For local development, copy .dev.vars.example to .dev.vars.
 
-# Limits process-environment forwarding to this secret during local development.
-[secrets]
-required = ["GEMINI_API_KEY"]
+# AI rate limits. Cloudflare Pages does not support [[ratelimits]] bindings, so
+# the three limits live in the aps-ai-rate-limits Worker (apps/ai-rate-limits).
+# Each binding below reaches one of its entrypoints, under the name the AI
+# middleware already uses. Missing bindings make the AI endpoints answer 503.
+[[services]]
+binding = "AI_RATE_LIMITER"
+service = "aps-ai-rate-limits"
+entrypoint = "SharedAiLimit"
 
-# Shared ceiling across every anonymous AI endpoint prevents route switching
-# from bypassing the overall request budget.
-# Keep the Retry-After value in functions/api/ai/_middleware.ts aligned with this period.
-[[ratelimits]]
-name = "AI_RATE_LIMITER"
-namespace_id = "1001"
-simple = { limit = 10, period = 60 }
+[[services]]
+binding = "AI_LIGHTWEIGHT_RATE_LIMITER"
+service = "aps-ai-rate-limits"
+entrypoint = "LightweightAiLimit"
 
-# Additional per-client budget for the lightweight rule-routing endpoint.
-[[ratelimits]]
-name = "AI_LIGHTWEIGHT_RATE_LIMITER"
-namespace_id = "1002"
-simple = { limit = 10, period = 60 }
-
-# Additional, stricter budget shared by document analysis and other costly AI endpoints.
-[[ratelimits]]
-name = "AI_EXPENSIVE_RATE_LIMITER"
-namespace_id = "1003"
-simple = { limit = 3, period = 60 }
+[[services]]
+binding = "AI_EXPENSIVE_RATE_LIMITER"
+service = "aps-ai-rate-limits"
+entrypoint = "ExpensiveAiLimit"
 
 # Contact form email goes through the aps-mailer Worker (apps/mailer).
 [[services]]

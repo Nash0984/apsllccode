@@ -1,12 +1,13 @@
 import { GridContainer } from '@trussworks/react-uswds';
 import { CONTACT_EMAIL } from '../components/Layout';
+import { BackToTop } from '../components/back-to-top';
 
 export default function Privacy() {
   return (
     <GridContainer className="padding-y-6">
       <div className="usa-prose">
         <h1>Privacy</h1>
-        <p className="text-base-dark">Last updated November 2026</p>
+        <p className="text-base-dark">Last updated December 2026</p>
 
         <h2>What this site collects</h2>
         <p>
@@ -28,21 +29,35 @@ export default function Privacy() {
           If you cannot use the check, you can email us directly instead.
         </p>
 
-        <h2>Demos</h2>
+        <h2>Tools</h2>
         <p>
-          The income-verification and SNAP quality-control simulations use fictional fixtures in your browser.
-          Their selections and records are not sent to a server; refreshing or leaving the page clears them.
-          Their JSON downloads stay on your device.
+          Four tools run in your browser: Tax Help and Benefits in One Visit, Benefits by Immigration Status, the Medical
+          Exemption Form Checker and the Plain Language Benefits Glossary. What you enter there is not sent to a
+          server. The screening, the immigration status lookup and the form checker keep it in that browser tab, so
+          a reload keeps it, and it clears when you close the tab. A form you have the form checker read, from a PDF or a
+          photo, is read in your browser with files this site serves, is never sent, and is forgotten when you leave
+          the page. The glossary keeps nothing. The one-file copies of
+          the form checker and the glossary, and anything you print, stay on your device. To get the program rules it
+          uses, the screening asks the rules service of the benefit and tax rules repository for one published
+          release by its id. That request names only the release and the rules, never anything you typed.
         </p>
         <p>
-          Text you type and files you upload in the focused AI experiments are sent to Google’s Gemini API to produce a result. The
-          website does not store those demo inputs. Google processes them under its applicable API terms and privacy
-          practices. Use sample data only; never submit real case files, personal information, or confidential data.
-          Demo outputs are illustrative, require human review, and are not official benefit decisions.
+          The Tax and Benefits Policy Navigator runs on its own site, hosted by Railway. Its public pages need no
+          sign-in, so do not enter names, Social Security numbers or other personal details there. Its chat sends a
+          question to an outside AI provider only when you choose that option and agree. As the host, Railway
+          receives standard request details such as your IP address and browser type.
         </p>
         <p>
-          The AI experiments' case ID and session log stay in browser memory unless you download the log or explicitly
-          request an AI conflict draft. That optional request sends event contents to Gemini, but not the case ID.
+          The Benefits Quality Control System runs on its own site, hosted by Railway. It holds practice cases. If you
+          create a practice account there, it keeps the details you enter to create it, so do not enter other personal
+          information. Railway receives the same standard request details.
+        </p>
+        <p>
+          The Community Partner Reporting System runs on its own site, hosted by Railway, with its data in a database hosted by
+          Neon. It holds only sample organizations and cases, so do not enter personal information. Its application
+          for benefits saves the name, answers and contact details you enter in that database, where staff accounts
+          can see them. Its audit log records the IP address of each request, and Railway receives the same
+          standard request details.
         </p>
 
         <h2>Questions</h2>
@@ -51,6 +66,7 @@ export default function Privacy() {
           deleted.
         </p>
       </div>
+      <BackToTop />
     </GridContainer>
   );
 }

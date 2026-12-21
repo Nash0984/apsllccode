@@ -1,0 +1,20 @@
+---
+name: Tool video recording
+description: Record the tool walkthrough videos only from a branch cut from current main, after the PRs that change their sources have merged.
+---
+
+Record the tool walkthrough videos from a branch cut from current `main`, never on a feature branch. Wait until every open pull request that changes a video source has merged, then rebuild, record all affected videos in one pass and open the pull request.
+
+**Why:** The owner confirmed this rule on 2026-12-12. In one session the videos went stale three times, because `main` moved while they were recorded on feature branches. A video is stale when any file listed in `video-sources.json` differs from the copy it was recorded from, so a later merge of a shared page, style or script undoes the recording. It is also stale once it is older than `maxAgeDays` in that file, which is 90 days.
+
+**How to apply:** Before recording, fetch `main` and check which open pull requests touch the video sources. Run `pnpm --dir artifacts/applied-policy-systems run videos:check-fresh:strict` on `main` right before pushing the new videos, and rebase or merge `main` again if it moved. The recorder and its source list live in `artifacts/applied-policy-systems/scripts/record-tool-videos/`. The freshness check entry point is `artifacts/applied-policy-systems/scripts/check-video-freshness.mjs`.
+
+No video check is part of `pnpm test`, the build or a pull request's checks (owner, 2026-12-19: "Any video related gate should be removed"). The video file and caption checks live in `scripts/record-tool-videos/checks/` (named `*-check.mjs`, so the test coverage guard does not pull them into `pnpm test`) and run by hand with `videos:test`; `videos:check-fresh` and its strict form also run only by hand, for the pull request that re-records the videos.
+
+The screener video is made the film way (2026-12-19): `film: true` in its script, then `recorder.mjs`, `plan-film.mjs`, `render-film.mjs` and `film/` (Remotion, with the Better Design `recording-shot` camera) in the same folder. The page is 1920 by 1080 because Playwright caps each screencast frame at the page's CSS size. Footage is encoded with a keyframe every 15 frames, because Remotion's `OffthreadVideo` fails or crawls on a long keyframe gap, and the render is limited-range BT.709 `yuv420p`, because a full-range file shows blown-out light colours in Chromium. Remotion's license (free for an individual or a for-profit with up to 3 employees; the firm is one person) and its 13 flagged packages at 4.0.513 are owner-reviewed in `scripts/license-reviews.json`; an upgrade needs a new review, and Remotion 5.0 changes the license. `@remotion/studio>zod` and `>semver` overrides in `pnpm-workspace.yaml` keep `pnpm audit` clean.
+
+**How to apply:** Record with `pnpm run videos:record -- tax-credits-and-benefits-screening` (add `--reuse` to re-plan and re-render the last recording, `--stills` to render a frame of each beat first). If this machine lacks the pinned Playwright browser build, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. The recorder's own stops (narration rules, a still over 2 seconds, a file that is not BT.709) fail a recording, never a merge. The film's unit checks are `scripts/record-tool-videos/checks/film-plan-check.mjs`, run with `videos:test`.
+
+The Benefits Program Case System videos in `public/videos/program-cases/` are copies of the same files on grahamoneill.com (repo `graham-oneill-website`), where `scripts/record-tool-videos/program-case-videos.mjs` records them from the separate `Nash0984/jawn_the_younger` app. Re-record them there and copy the files here, with each `seconds` in `PROGRAM_CASE_VIDEOS` (`src/content/tool-videos.ts`).
+
+The screener film draws its captions in a band under the footage (`CAPTION_ZONE` in `recorder.mjs`, `CAPTION_BAND` in `film/src/theme.ts`, APS navy with a teal rule), so no caption covers the page. This came from grahamoneill.com on 2026-12-20, where a caption covered the California credit link. Use the APS recording, never grahamoneill.com's file: that one shows the personal site's header and colors.

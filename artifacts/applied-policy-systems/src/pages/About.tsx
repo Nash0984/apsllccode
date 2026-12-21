@@ -1,44 +1,24 @@
 import { Link } from "react-router-dom";
 import { GridContainer } from "@trussworks/react-uswds";
 import { claimText } from "@workspace/website-claims";
+import { BackToTop } from "../components/back-to-top";
 
-/** Roles from the Career Fact Base. Titles and dates match the confirmed records. */
-const CAREER = [
+/** The firm's public work, in the order a visitor would use it. */
+const WORK = [
   {
-    years: claimText("career.maryland-range", "years"),
-    org: claimText("career.maryland-company"),
-    role: claimText("career.maryland-title", "short"),
-    note: `Led a new office for benefits outreach, renewals and free tax help. He designed the benefit navigator model and wrote the application for ${claimText("results.navigator-cash-match")} in state matching funds, a figure he reported separately from the published cohort results.`,
+    to: "/services",
+    title: "Services",
+    text: "Fitting a new rule to how an office works, and writing requirements a vendor can build and your team can check.",
   },
   {
-    years: claimText("career.prosperity-range", "years"),
-    org: claimText("career.prosperity-company"),
-    role: claimText("career.prosperity-title"),
-    note: `Ran a national network of ${claimText("career.practitioner-network")} free tax preparers.`,
+    to: "/tools",
+    title: "Tools",
+    text: "Free tools anyone can run on a sample case, with each answer linked to its source.",
   },
   {
-    years: claimText("career.cwf-range", "years"),
-    org: claimText("career.cwf-company"),
-    role: claimText("career.cwf-title"),
-    note: "Worked with site managers and partners to move free tax filing online when COVID-19 closed tax sites.",
-  },
-  {
-    years: claimText("career.philadelphia-revenue-range", "years"),
-    org: claimText("career.philadelphia-revenue-company"),
-    role: claimText("career.philadelphia-revenue-title"),
-    note: "Ran You Earned It Philly, a campaign for the Earned Income Tax Credit.",
-  },
-  {
-    years: claimText("career.philadelphia-mayor-range", "years"),
-    org: claimText("career.philadelphia-mayor-company"),
-    role: claimText("career.philadelphia-mayor-title"),
-    note: "Measured how many people lost benefits at renewal.",
-  },
-  {
-    years: claimText("career.bdt-range", "years"),
-    org: claimText("career.bdt-company"),
-    role: claimText("career.bdt-title", "short"),
-    note: "Enrolled people in benefits in Pennsylvania, Maryland and New York City.",
+    to: "/guides",
+    title: "Guides",
+    text: "Guides for agencies weighing AI in SNAP and Medicaid, with each point tied to its federal rule.",
   },
 ];
 
@@ -49,73 +29,43 @@ export default function About() {
         <GridContainer>
           <p className="site-eyebrow site-eyebrow--dark">About</p>
           <h1 id="about-title" className="font-heading-2xl margin-top-1">
-            The program experience behind the firm
+            Who we are
           </h1>
           <p className="usa-intro measure-5">
-            Applied Policy Systems LLC was founded in Pennsylvania in {claimText("career.aps-founded")}. We bring
-            experience with the way programs run to decisions about how their tools should work: from helping
-            families claim tax credits to handling a benefits renewal.
+            Applied Policy Systems LLC is a Philadelphia firm, started in {claimText("career.aps-founded")}. We help
+            agencies get people the benefits and tax credits they qualify for, and pay those benefits accurately.
+            Putting new rules into practice, including those in H.R. 1, is one part of that work.
           </p>
         </GridContainer>
       </section>
       <GridContainer className="padding-y-6">
-        <section aria-labelledby="founder-title">
-          <div className="grid-row grid-gap-lg">
-            <div className="tablet:grid-col-3">
-              <img
-                src="/graham-oneill.jpg"
-                alt={`Portrait of ${claimText("identity.founder-name")}`}
-                width={385}
-                height={385}
-                className="width-full height-auto radius-lg shadow-2"
-              />
-            </div>
-            <div className="tablet:grid-col-9">
-              <h2 id="founder-title" className="font-heading-xl margin-top-0">
-                {claimText("identity.founder-name")}, founder
-              </h2>
-              <p className="measure-5">
-                {claimText("identity.founder-name", "firstName")} has worked in benefits and free tax help for {claimText("career.experience-years")}.
-                He directed the Office of Benefits Access at the Maryland Department of Human Services. He has served on the IRS Electronic
-                Tax Administration Advisory Committee since {claimText("career.etac-start")}.
-              </p>
-              <p className="measure-5">
-                He holds a {claimText("career.education", "sentence")}.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="margin-top-6" aria-labelledby="career-title">
-          <h2 id="career-title" className="font-heading-xl">
-            Graham’s work before APS
+        <section aria-labelledby="work-title">
+          <h2 id="work-title" className="font-heading-xl margin-top-0">
+            Our work
           </h2>
           <ul className="usa-list usa-list--unstyled">
-            {CAREER.map((item) => (
-              <li
-                key={item.org}
-                className="border-top-1px border-base-lighter padding-y-2"
-              >
-                <p className="margin-0 text-bold">{item.org}</p>
-                <p className="margin-0">
-                  {item.role} · {item.years}
+            {WORK.map((item) => (
+              <li key={item.to} className="border-top-1px border-base-lighter padding-y-2">
+                <p className="margin-0 text-bold">
+                  <Link className="usa-link" to={item.to}>{item.title}</Link>
                 </p>
-                <p className="margin-top-05 margin-bottom-0 text-base-dark measure-5">
-                  {item.note}
-                </p>
+                <p className="margin-top-05 margin-bottom-0 text-base-dark measure-5">{item.text}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="margin-top-6" aria-labelledby="principles-title">
-          <h2 id="principles-title" className="font-heading-xl">
-            How we work
+        <section className="margin-top-6" aria-labelledby="founder-title">
+          <h2 id="founder-title" className="font-heading-lg margin-top-0">
+            Who leads the firm
           </h2>
           <p className="measure-5">
-            We make it clear what a team can verify in a sample case and what still needs a program decision.
-            A prototype can show how a calculation responds to a corrected fact; it doesn’t decide whether a
-            person qualifies.
+            {claimText("identity.founder-name")} founded the firm and leads its work. He spent{" "}
+            {claimText("career.experience-years")} running benefits and free tax programs before starting it.{" "}
+            <a className="usa-link" href="https://grahamoneill.com/">
+              Read his background on grahamoneill.com
+            </a>
+            .
           </p>
         </section>
 
@@ -124,6 +74,9 @@ export default function About() {
             Talk about your project
           </Link>
         </p>
+      </GridContainer>
+      <GridContainer>
+        <BackToTop />
       </GridContainer>
     </>
   );

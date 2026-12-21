@@ -2,37 +2,74 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://appliedpolicysystems.com/</loc>
-    <lastmod>2026-11-08</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://appliedpolicysystems.com/services</loc>
-    <lastmod>2026-11-08</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://appliedpolicysystems.com/about</loc>
-    <lastmod>2026-11-08</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://appliedpolicysystems.com/demos</loc>
-    <lastmod>2026-11-08</lastmod>
+    <loc>https://appliedpolicysystems.com/tools</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://appliedpolicysystems.com/tools/tax-credits-and-benefits-screening</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://appliedpolicysystems.com/tools/benefits-by-immigration-status</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://appliedpolicysystems.com/tools/medical-exemption-form-checker</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://appliedpolicysystems.com/tools/source-changes</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://appliedpolicysystems.com/tools/plain-language-public-benefits-glossary</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://appliedpolicysystems.com/guides</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://appliedpolicysystems.com/guides/guardrails-that-protect-access</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://appliedpolicysystems.com/guides/access-metrics-for-ai-tools</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://appliedpolicysystems.com/guides/questions-to-ask-an-ai-vendor</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://appliedpolicysystems.com/guides/verify-what-the-rules-require</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://appliedpolicysystems.com/guides/state-access-options</loc>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://appliedpolicysystems.com/contact</loc>
-    <lastmod>2026-11-08</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://appliedpolicysystems.com/privacy</loc>
-    <lastmod>2026-11-08</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://appliedpolicysystems.com/terms</loc>
-    <lastmod>2026-11-08</lastmod>
     <priority>0.3</priority>
   </url>
 </urlset>

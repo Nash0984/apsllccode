@@ -64,6 +64,7 @@ export function fakeEnv(storage: FakeStorage, send: Env["EMAIL"]["send"], names:
     EMAIL: { send },
     CONTACT_SEND_LIMITER: { limit: async () => ({ success: true }) },
     RECIPIENT_BUDGET_MODE: "enforce",
+    CONTACT_RECIPIENT: "inbox@example.org",
     RECIPIENT_BUDGET: namespace(storage, names),
   };
 }

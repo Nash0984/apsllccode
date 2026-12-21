@@ -118,8 +118,27 @@ API route for read-only CI verification. Treat the MCP restriction as specific
 to that route; do not reconnect credentials or claim that Semaphore history is
 inaccessible without checking the API route.
 
-Identify software sources to the owner using the GitHub owner/repository **and the exact corresponding Replit project name** together.
+Identify software sources using the verified GitHub owner/repository and the
+corresponding project name when one is relevant.
 
-**Why:** The owner requested this pairing so project references and source-selection questions are unambiguous.
+**Why:** The owner requested unambiguous project-to-source mapping. A later
+owner-confirmed Replit project mapping is retained below as historical context;
+Replit is no longer the active environment for this project.
 
-**How to apply:** Verify the mapping from actual project metadata or owner confirmation. Do not assume a repository name, product title, artifact title or local cache directory is the Replit project name. Explicitly mark an unverified half of the pairing instead of inventing it.
+**How to apply:** Verify mappings from current project metadata or owner
+confirmation. Do not infer a runtime, preview URL, or cross-project access from
+a repository name or historical editor project name.
+
+## Historical Replit project mapping
+
+In a November 2026 source review, the owner confirmed that
+`Nash0984/jawn_the_younger` corresponded to a Replit project named
+`jawn_the_younger`.
+
+**Why:** The private GitHub source was readable before the corresponding editor
+project name was confirmed; source access did not provide that project's
+runtime.
+
+**How to apply:** Use this only to interpret historical Replit records. It does
+not establish present runtime access, editor state, preview URL, or Clerk
+configuration.

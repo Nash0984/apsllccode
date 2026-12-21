@@ -1,0 +1,33 @@
+# Holds the per-visitor limits for the AI features on appliedpolicysystems.com.
+# Cloudflare Pages does not support rate-limit bindings, so the limits live in
+# this Worker. It has no public URL. The LLC Pages site calls it through three
+# service bindings, one per entrypoint, under the names its AI code already uses.
+name = "aps-ai-rate-limits"
+main = "src/index.ts"
+compatibility_date = "2026-04-09"
+workers_dev = false
+preview_urls = false
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+# Shared ceiling across every anonymous AI endpoint prevents route switching
+# from bypassing the overall request budget. Keep the Retry-After value in
+# artifacts/applied-policy-systems/functions/api/ai/_middleware.ts aligned with this period.
+[[ratelimits]]
+name = "AI_RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Additional per-client budget for the lightweight rule-routing endpoint.
+[[ratelimits]]
+name = "AI_LIGHTWEIGHT_RATE_LIMITER"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }
+
+# Additional, stricter budget shared by document analysis and other costly AI endpoints.
+[[ratelimits]]
+name = "AI_EXPENSIVE_RATE_LIMITER"
+namespace_id = "1003"
+simple = { limit = 3, period = 60 }

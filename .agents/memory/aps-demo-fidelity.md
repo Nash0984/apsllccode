@@ -60,3 +60,5 @@ Integrations do not themselves contain or establish the official application scr
 **Why:** The owner explicitly reminded the review not to confuse connected tools or design references with the actual products' interfaces.
 
 **How to apply:** Establish visual fidelity from the running original application or a verified rendering/capture of its implemented UI, tied to its source and state. GitHub can supply UI source; Miro/Drive can preserve qualified captures; outside references can inform design. None substitutes for verifying the original screen. Capturing the LLC website verifies only that website, not the income, QC or JAWN application's appearance.
+
+**Sample jurisdiction (owner, 2026-11-28):** no tool uses Maryland as its example jurisdiction, because the owner used to work there and it "could look like we copied something directly from there". The tools' sample cases name no State and use federal figures for the 48 States and DC.
