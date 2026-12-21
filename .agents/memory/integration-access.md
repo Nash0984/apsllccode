@@ -121,8 +121,8 @@ inaccessible without checking the API route.
 Identify software sources using the verified GitHub owner/repository and the
 corresponding project name when one is relevant.
 
-**Why:** The owner requested unambiguous project-to-source mapping. A later
-Replit is no longer the active environment for this project.
+**Why:** The owner requested unambiguous project-to-source mapping. Replit is
+no longer the active environment for this project.
 
 **How to apply:** Verify mappings from current project metadata or owner
 confirmation. Do not infer a runtime, preview URL, or cross-project access from
