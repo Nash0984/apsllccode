@@ -100,4 +100,6 @@ overrides:
   esbuild: "0.28.2"
   # orval pins js-yaml to an exact version older than the CVE fix (>=4.3.2)
   js-yaml: '4.3.2'
+  # body-parser (latest 2.4.0, via express) still declares raw-body ^3.0.2; 4.0.0 fixes AIKIDO-2026-274460.
+  "raw-body@3": "4.0.0"
 

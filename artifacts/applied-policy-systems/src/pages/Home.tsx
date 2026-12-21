@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { GridContainer } from '@trussworks/react-uswds';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICES } from '../content/services';

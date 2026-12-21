@@ -1,7 +1,7 @@
 import '../../styles/uswds-tools.css';
 import './benefits-by-immigration-status.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '../../components/tool-parts';
 import { TOOL_VIDEOS } from '../../content/tool-videos';
 import CROSSWALK from '../../tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };

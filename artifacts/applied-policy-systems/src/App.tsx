@@ -1,5 +1,5 @@
 import { lazy, type ComponentType } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router';
 import { GridContainer } from '@trussworks/react-uswds';
 import { Layout } from './components/Layout';
 import { Seo } from './components/Seo';

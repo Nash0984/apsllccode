@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { GridContainer } from "@trussworks/react-uswds";
 import { claimText } from "@workspace/website-claims";
 import { BackToTop } from "../components/back-to-top";

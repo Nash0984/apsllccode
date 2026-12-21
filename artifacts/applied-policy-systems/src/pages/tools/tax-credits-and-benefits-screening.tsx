@@ -1,7 +1,7 @@
 import '../../styles/uswds-tools.css';
 import './tax-credits-and-benefits-screening.css';
 import { Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { ToolAbout, ToolBar, ToolFacts, money, ToolWalkthrough } from '../../components/tool-parts';
 import { TOOL_VIDEOS } from '../../content/tool-videos';
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD } from '../../tools/tax-credits-and-benefits-screening/sample-family.js';

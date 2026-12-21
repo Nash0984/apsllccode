@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { guidePath } from '../../content/guides';
 import { CheckList, Cite, GuidePage, GuideTable, SOURCES, cfr7, cfr29, cfr42 } from './guide-parts';
 
