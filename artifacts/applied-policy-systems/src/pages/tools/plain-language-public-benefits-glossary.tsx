@@ -1,7 +1,7 @@
 import '../../styles/uswds-tools.css';
 import './plain-language-public-benefits-glossary.css';
 import { Suspense, lazy, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '../../components/tool-parts';
 import { TOOL_VIDEOS } from '../../content/tool-videos';
 import {

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { GridContainer } from '@trussworks/react-uswds';
 
 export default function NotFound() {

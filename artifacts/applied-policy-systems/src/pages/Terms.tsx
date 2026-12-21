@@ -1,5 +1,5 @@
 import { GridContainer } from '@trussworks/react-uswds';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { CONTACT_EMAIL } from '../components/Layout';
 import { BackToTop } from '../components/back-to-top';
 
