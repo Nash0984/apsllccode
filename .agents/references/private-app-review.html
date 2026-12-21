@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private app reviews without sharing the repository</title>
+  <style>
+    :root { color-scheme: light; font: 100%/1.6 system-ui, sans-serif; color: #172334; background: #f3f6fa; }
+    body { margin: 0; }
+    main { max-width: 72ch; margin: 0 auto; padding: clamp(1.25rem, 5vw, 3rem); background: #fff; }
+    h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin-block: 0.25rem 0.5rem; }
+    h2 { margin-block: 2rem 0.75rem; }
+    h3 { margin-block: 1.35rem 0.4rem; }
+    p, ul, ol, dl { margin-block: 0.65rem; }
+    li + li { margin-top: 0.45rem; }
+    li p { margin-block: 0.3rem; }
+    dt { font-weight: 700; margin-top: 0.65rem; }
+    dd { margin-inline-start: 0; }
+    a { color: #154e80; text-underline-offset: 0.18em; }
+    a:focus-visible { outline: 3px solid #154e80; outline-offset: 3px; }
+    code { font-size: 0.92em; overflow-wrap: anywhere; }
+    .date { color: #42546b; }
+    .summary { padding: 1rem 1.25rem; margin-block: 1.5rem; border-left: 0.25rem solid #216186; background: #eff6fb; }
+    .summary h2 { margin-top: 0; }
+    .summary p:last-child { margin-bottom: 0; }
+    .historical-note { padding: 0.8rem 1rem; border: 1px solid #a9bac8; background: #f5f8fa; }
+    @media print {
+      :root { background: #fff; font-size: 10.5pt; }
+      main { max-width: none; padding: 0; }
+      h1 { font-size: 28pt; }
+      h2, h3 { break-after: avoid; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="date">Owner reference · Historical review checked November 22, 2026 (U.S. Eastern time)</p>
+    <h1>Private app reviews without sharing the repository</h1>
+    <p>How to use Claude Code and GitHub to show real screens or let invited people use a working app.</p>
+    <p class="historical-note"><strong>Historical research, not a current deployment runbook.</strong> Provider plans, prices, connected accounts, source revisions, app behavior, and access settings may have changed. Reverify them before following these steps. The hosting and invite-only options below were not configured or verified live as part of this research.</p>
+  </header>
+
+  <section class="summary" aria-labelledby="summary">
+    <h2 id="summary">The short version</h2>
+    <p><strong>Keep the code private. Give reviewers only what they need to see or use.</strong></p>
+    <ol>
+      <li><strong>Just look:</strong> Run the app on your computer, capture the real screen, and share the image or recording with specific people.</li>
+      <li><strong>Try it:</strong> Give reviewers an invite-only Cloudflare link to a test copy running on your computer. They use a web browser and an emailed PIN. They don’t need your repository or a new app on their phone.</li>
+      <li><strong>Try it anytime:</strong> Move the protected test copy to a host such as Railway when people need to use it while your computer is off.</li>
+    </ol>
+    <p><strong>Recommendation:</strong> Start with screenshots. Use one invite-only link when someone needs to click through. Pay for hosting only when not being able to leave your computer running becomes a real problem.</p>
+  </section>
+
+  <nav aria-label="Guide contents">
+    <a href="#choices">Sharing choices</a> · <a href="#ai">Working with Claude Code</a> ·
+    <a href="#tools">Connected tools</a> · <a href="#verification">What was verified</a>
+  </nav>
+
+  <section aria-labelledby="choices">
+    <h2 id="choices">Three ways to share</h2>
+    <h3>1. Screenshots or recordings</h3>
+    <p>Claude Code can run a checkout from GitHub on your computer. A browser runner takes a screenshot of the page that actually rendered, at desktop or phone size. You can share only that file through a <a href="https://support.google.com/drive/answer/2494822?hl=en">restricted Google Drive link</a>. There’s no new hosting bill, and the app can be off when people look. They can’t click through the workflow.</p>
+    <p>GitHub Actions can also build a particular revision and create screenshots for your own review. <a href="https://docs.github.com/actions/managing-workflow-runs/downloading-workflow-artifacts">Downloading its workflow artifacts</a> requires repository read access, so give outside reviewers a copy of the image instead. <a href="https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/about-privately-published-github-pages-sites">Private GitHub Pages</a> requires an eligible Enterprise Cloud organization and still uses repository read access. A static Pages site is not a substitute for the app’s running server.</p>
+
+    <h3>2. An invite-only browser demo from your computer</h3>
+    <p>A <a href="https://developers.cloudflare.com/tunnel/">Cloudflare Tunnel</a> connects an HTTPS address to the app running on your computer without opening an inbound port at home. <a href="https://developers.cloudflare.com/cloudflare-one/identity/one-time-pin/">Cloudflare Access</a> restricts that address to the email addresses you approve. A reviewer opens the link, enters their address, and proves it with the emailed PIN. Use a dedicated review address, not an existing production site’s address.</p>
+    <p>Once they’re through that gate, the app still checks what they’re allowed to do. In <code>jawn_the_younger</code>, a staff reviewer needs an authorized Clerk development account, and a resident access-code workflow needs its own application-issued code and session. Being invited to the link does not make someone staff. Give reviewers the narrowest test role that lets them try the workflow.</p>
+    <p>The <a href="https://www.cloudflare.com/plans/zero-trust-services/">Cloudflare Zero Trust free plan</a> is advertised for small teams under 50 users. That’s separate from any domain, identity provider, or other service costs. The app and tunnel have to be running for anyone to use the link. One-off reviews fit this approach; an always-available review link does not.</p>
+
+    <h3>3. A hosted review copy</h3>
+    <p>Railway can run the Node server from the private GitHub source. Give the hosting service access to the source it needs to build; don’t give that access to reviewers. Keep the review copy’s SQLite files and any app data that needs to survive restarts on a <a href="https://docs.railway.com/volumes">persistent volume</a>. This does not require moving to PostgreSQL or Neon.</p>
+    <p>Keep the same invite gate and verify that it protects both pages and API requests. A gate in front of a custom address is not enough if a second, provider-generated address still exposes the same app. One approach is to keep the app on the host’s <a href="https://docs.railway.com/networking/private-networking">private network</a> and reach it only through the protected tunnel. Before inviting anyone, check from a fresh browser that an uninvited user is denied and that there is no alternate public origin.</p>
+    <p><a href="https://docs.railway.com/pricing/plans">Railway’s listed prices</a> were $5/month for Hobby, credited toward usage, with additional usage billed. Its Free plan lists $1/month of usage and is intended for small apps that can sleep. These are published plan terms, not a quote for this workload. Check costs and volume use before relying on a hosted review copy.</p>
+  </section>
+
+  <section aria-labelledby="ai">
+    <h2 id="ai">How Claude Code fits</h2>
+    <p><strong>GitHub holds the code. Claude Code works on it. A real browser displays the result. The sharing link is a separate decision.</strong> This lets you switch AI tools later without rebuilding how you run or share the app.</p>
+    <ol>
+      <li>Open the private checkout in Claude Code in your Windows Subsystem for Linux (WSL) setup. Start the app with its normal development instructions and with test-only settings.</li>
+      <li>For a repeatable check, use the repository’s existing Chromium runner where it covers the workflow. To let Claude drive the browser during development, <a href="https://playwright.dev/docs/getting-started-mcp">Playwright MCP</a> is an option. Anthropic’s <a href="https://code.claude.com/docs/en/chrome">native Chrome integration</a> does not support WSL; that limitation does not apply to the local browser runner.</li>
+      <li>Ask for a specific view or action. For example: “Run the test app, open the resident’s returned renewal, capture a phone-width screenshot, and tell me whether the correction links to the right draft. Stop if a real account or document appears.” For a test that claims to prove sign-in, require the real development login and app session. A screen reached through an isolated test substitute is useful evidence, but not proof of live sign-in.</li>
+      <li>Share the approved image or recording, or give the reviewer the invite-only link when they need to interact. A browser screenshot shows what appeared at that moment. A repeatable test can also check what happens after someone clicks.</li>
+    </ol>
+    <p>Keep the demo database separate, use made-up cases only, and use separate approved test accounts. Don’t expose codes, passwords, session data, or private notes in screenshots, recordings, browser traces, or chat. Don’t automate real delivery providers just to make a demo look realistic. An invite-only link protects access to the running app; it doesn’t prevent invited people from seeing the page assets the browser receives or taking their own screenshots.</p>
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Which connected tools help</h2>
+    <p>The following roles are distinct. A connection in the current workspace is not proof that an app is hosted there, and Replit connections do not automatically transfer to Claude Code. Claude Code can <a href="https://code.claude.com/docs/en/mcp-quickstart">connect to services separately</a>; grant it only what the task needs.</p>
+    <dl>
+      <dt>GitHub</dt>
+      <dd>Keep the private source here, and optionally run repeatable checks. Read access to the private <code>jawn_the_younger</code> repository worked through the authenticated GitHub CLI during the investigation. That does not grant access to its running development environment.</dd>
+
+      <dt>Cloudflare and Railway</dt>
+      <dd>Both were listed as connected. Cloudflare is the first choice for an invite gate and tunnel; Railway is an option for running the server away from your computer. Neither review setup was configured or verified live in this work.</dd>
+
+      <dt>Clerk and Neon</dt>
+      <dd>Clerk handles staff identity; the app checks agency assignment and staff permissions. Neon is an optional hosted PostgreSQL service, not a required change for this app’s SQLite review copy. The connected Clerk account was confirmed to be a development instance, but the expected caseworker was not confirmed there. Do not treat it as the app’s staff environment without verification.</dd>
+
+      <dt>Google Drive and Figma</dt>
+      <dd>Drive can share approved files with specific people. Figma is useful for reviewing a design or prototype; neither one is the running application. No shares were created.</dd>
+
+      <dt>Squidler and Jam.dev</dt>
+      <dd>Squidler was listed as connected for browser checks, not hosting. If “JM” meant <a href="https://jam.dev/docs/creating-a-jam">Jam.dev</a>, it records and shares feedback rather than running the app. Its captures can include network and console details, so check what you’re exposing before sharing a recording of a signed-in session.</dd>
+
+      <dt>Expo and Dart/Flutter</dt>
+      <dd>Expo was listed as connected and is useful for a real installable mobile test build. <a href="https://docs.expo.dev/build/internal-distribution/">Expo’s internal build links</a> are accessible to anyone with the link by default; turn off unauthenticated access if you use them for private distribution. iOS ad hoc builds also require registered devices. Dart is the language used by <a href="https://docs.flutter.dev/platform-integration/web/building">Flutter</a>. Rebuilding the front end in Flutter would not solve this app’s sharing problem, and neither tool replaces its Node server or staff authorization. A private web link already works in a phone browser.</dd>
+
+      <dt>Replit preview</dt>
+      <dd>A private development preview is temporary and normally requires an authorized collaborator for interactive browsing. <a href="https://docs.replit.com/features/deployment-customization/external-access-tokens">External access tokens</a> are for automated requests, not a simple browser invitation for reviewers. A private published app is a separate setup. None of these is required for the off-Replit options in this guide.</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="verification">
+    <h2 id="verification">What was actually verified for <code>jawn_the_younger</code></h2>
+    <ul>
+      <li>The private GitHub repository <code>Nash0984/jawn_the_younger</code> was read from <code>main</code> at <code>b420d1c</code>. It contains a Node/Express server, Clerk staff sign-in, SQLite agency stores, and an existing Chromium browser runner. The repository documents a separate browser check for provisioned Clerk development accounts.</li>
+      <li>The unchanged <code>scripts/check-renewal-correction-browser.js</code> passed. It exercised the staff return controls in <code>public/program-case-renewals.js</code>, the resident’s access-code sign-in, routing to the exact returned draft when more than one report needed attention, the absence of the staff-only note from the rendered resident page, sourced versus missing due dates, keyboard focus, resubmission, and 390/768/1280-pixel layouts.</li>
+      <li>The isolated check uses a test gateway for the staff identity. A real Clerk staff login against the private app and a separate resident access-code session in that same running environment remain unverified. The running private preview was not confirmed from this workspace. No Clerk sign-in code was issued, no production records or real documents were used, and no hosting, permissions, or app code were changed.</li>
+    </ul>
+    <p><strong>Before a live review:</strong> Confirm which development origin and Clerk account belong to the review copy, confirm that the database contains only test records, and exercise staff and resident roles in separate browser sessions. The review setup is ready only when an uninvited visitor is denied and an invited tester can complete the expected workflow without seeing another role’s private material.</p>
+  </section>
+</main>
+</body>
+</html>
