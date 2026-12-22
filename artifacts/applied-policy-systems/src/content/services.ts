@@ -30,17 +30,18 @@ export const SERVICES: Service[] = [
     icon: 'expert',
     title: 'Fit the rule to how the office works',
     summary:
-      'We sit with caseworkers, quality control reviewers and VITA preparers and show what to change in forms, notices and handoffs.',
+      'We work directly with caseworkers, quality control reviewers and VITA preparers to fix the forms, notices and handoffs that break under a rule change.',
     example:
-      'The federal Medicaid work requirement starts January 1, 2027, unless CMS gives a jurisdiction more time, up to December 31, 2028. We map each exemption to the documents a caseworker can actually get, and to the notice the person receives.',
+      'The federal Medicaid work requirement takes effect January 1, 2027, unless CMS grants a jurisdiction more time through December 31, 2028. We map every exemption to the proof a caseworker can actually obtain and to the notice the person receives.',
     details: [
-      'Follow a case from application to notice, including each handoff and each time it comes back for correction.',
-      'For free tax sites, count referrals to in-person, remote or assisted self-preparation separately from completed returns.',
+      'Trace a real case end to end from application to notice, capturing every handoff, rework loop and unnecessary document request.',
+      'For free tax sites, separate referrals to in-person, remote and assisted self-preparation from completed returns so coordinators see where families drop off.',
+      'Align front-line checklists, plain-language notices and supervisor review steps so staff apply the same rule the same way.',
     ],
     deliverables: [
-      'A map of the case from application to notice',
-      'The handoffs that break, each tied to a rule, form or screen',
-      'The changes to make, in order of effort',
+      'An end-to-end case map from application through notice',
+      'A prioritized list of broken handoffs, each tied to a specific rule, form or screen',
+      'Concrete operational changes ordered by effort and impact on payment accuracy',
     ],
     forWhom: 'Program leaders, local office managers and VITA coordinators.',
     guide: 'verify-what-the-rules-require',
@@ -50,18 +51,18 @@ export const SERVICES: Service[] = [
     icon: 'requirements',
     title: 'Write requirements a vendor can build and you can check',
     summary:
-      'Each requirement names its rule, jurisdiction and effective date, with test cases your team runs before accepting the work.',
+      'We turn each rule, jurisdiction option and effective date into clear requirements and test cases your agency owns and runs before accepting vendor work.',
     example:
-      'The SNAP cost share starts in October 2027, the first month of fiscal year 2028, or one or two years later for jurisdictions with the highest error rates, and depends on each jurisdiction\'s payment error rate. We write the income and deduction checks as requirements with test cases, so your team can see a fix work before it ships.',
+      'The SNAP cost share begins in October 2027, the first month of fiscal year 2028 (or one to two years later for jurisdictions with the highest error rates), and hinges on each jurisdiction\'s payment error rate. We write the income, deduction and exemption checks as testable requirements so your team can verify a fix before it ships.',
     details: [
-      'Write test cases with expected results for ordinary cases, missing information and rule changes.',
-      'Your agency owns the requirements and the test cases, so you can check the vendor\'s work.',
-      'We also work beside vendor engineering teams as SNAP and Medicaid eligibility and quality control experts.',
+      'Write plain-language test cases with expected results covering standard households, missing evidence and mid-year rule changes.',
+      'Your agency keeps full ownership of the requirements and test suite so staff can independently verify vendor releases.',
+      'Work alongside vendor engineering teams as SNAP and Medicaid eligibility and quality control subject-matter experts.',
     ],
     deliverables: [
       'Requirements tied to rule, jurisdiction and effective date',
-      'Test cases with expected results',
-      'A list of what changes when the rule changes',
+      'Reusable test cases with expected results for acceptance testing',
+      'A change checklist showing what must update whenever a rule or threshold shifts',
     ],
     forWhom: 'Agency IT and procurement staff, and the vendors they hire.',
     guide: 'questions-to-ask-an-ai-vendor',

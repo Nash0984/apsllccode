@@ -8,17 +8,32 @@ const WORK = [
   {
     to: "/services",
     title: "Services",
-    text: "Fitting a new rule to how an office works, and writing requirements a vendor can build and your team can check.",
+    text: "Operational mapping, acceptance test suites and vendor-ready requirements for benefits and free tax programs.",
   },
   {
     to: "/tools",
     title: "Tools",
-    text: "Free tools anyone can run on a sample case, with each answer linked to its source.",
+    text: "Free public tools for tax-and-benefits screening, immigration eligibility, medical exemption forms, plain-language notices and SNAP quality control.",
   },
   {
     to: "/guides",
     title: "Guides",
-    text: "Guides for agencies weighing AI in SNAP and Medicaid, with each point tied to its federal rule.",
+    text: "Cited federal-rule guides on AI guardrails, access metrics, verification order and vendor procurement in SNAP and Medicaid.",
+  },
+];
+
+const COMMITMENTS = [
+  {
+    title: "Vendor-independent advice",
+    text: "We don't resell software or lock agencies into a single contractor. Your team owns the requirements, operational maps and test cases.",
+  },
+  {
+    title: "Every claim tied to its source",
+    text: "Whether we're writing a guide, a test case or a notice revision, we link directly to the federal or jurisdiction rule behind it.",
+  },
+  {
+    title: "People stay in charge of decisions",
+    text: "Software and checklists can flag missing facts or check math, while trained staff make every eligibility and quality control decision.",
   },
 ];
 
@@ -49,6 +64,20 @@ export default function About() {
                 <p className="margin-0 text-bold">
                   <Link className="usa-link" to={item.to}>{item.title}</Link>
                 </p>
+                <p className="margin-top-05 margin-bottom-0 text-base-dark measure-5">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="margin-top-6" aria-labelledby="accountability-title">
+          <h2 id="accountability-title" className="font-heading-xl margin-top-0">
+            How we stay accountable
+          </h2>
+          <ul className="usa-list usa-list--unstyled">
+            {COMMITMENTS.map((item) => (
+              <li key={item.title} className="border-top-1px border-base-lighter padding-y-2">
+                <p className="margin-0 text-bold">{item.title}</p>
                 <p className="margin-top-05 margin-bottom-0 text-base-dark measure-5">{item.text}</p>
               </li>
             ))}
