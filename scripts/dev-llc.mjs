@@ -4,6 +4,11 @@ import { fileURLToPath } from "node:url";
 import { pagesEnvironment } from "./development-pages-environment.mjs";
 import { createDevelopmentContactHandler } from "./development-contact.mjs";
 import { createDevelopmentMailer } from "./development-mail.mjs";
+import {
+  developmentPagesRequestHeaders,
+  parseDevelopmentRequestTarget,
+  safeDevelopmentPagesResponseHeaders,
+} from "./development-proxy.mjs";
 
 const emailEnabled = process.argv.includes("--email=cloudflare");
 if (process.argv.slice(2).some((arg) => arg !== "--email=cloudflare")) {
@@ -49,16 +54,33 @@ if (!ready) {
 }
 const server = http.createServer(async (req, res) => {
   try {
-    const pathname = new URL(req.url, "http://development.invalid").pathname;
-    if (pathname === "/api/contact" && (req.method === "POST" || req.method === "GET")) {
+    const requestUrl = parseDevelopmentRequestTarget(req.url);
+    if (!requestUrl) {
+      req.resume();
+      res.writeHead(400, { "content-type": "application/json", "cache-control": "no-store" });
+      res.end(JSON.stringify({ error: "Invalid development request target" }));
+      return;
+    }
+    if (requestUrl.pathname === "/api/contact" && (req.method === "POST" || req.method === "GET")) {
       await handleContact(req, res);
       return;
     }
-    // Fixed upstream, preserving paths, headers, redirects and streaming.
+    // Keep the proxy on the local Pages origin and never trust client-supplied host headers.
     const upstream = http.request({
-      hostname: "127.0.0.1", port: 5001, path: req.url, method: req.method, headers: req.headers,
+      hostname: "127.0.0.1",
+      port: 5001,
+      path: `${requestUrl.pathname}${requestUrl.search}`,
+      method: req.method,
+      headers: developmentPagesRequestHeaders(req.headers),
     }, (response) => {
-      res.writeHead(response.statusCode, response.headers);
+      const headers = safeDevelopmentPagesResponseHeaders(response.headers);
+      if (!headers) {
+        response.resume();
+        res.writeHead(502, { "content-type": "application/json", "cache-control": "no-store" });
+        res.end(JSON.stringify({ error: "Local Pages runtime returned an unsafe redirect" }));
+        return;
+      }
+      res.writeHead(response.statusCode, headers);
       response.pipe(res);
     });
     upstream.on("error", () => {

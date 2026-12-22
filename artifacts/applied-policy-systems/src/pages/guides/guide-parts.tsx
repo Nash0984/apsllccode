@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { PageWithIndex, type PageIndexItem } from '../../components/on-this-page';
 import { BackToTop } from '../../components/back-to-top';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { GridContainer } from '@trussworks/react-uswds';
 import { GUIDES, GUIDES_CHECKED_ON, guide, guidePath, type GuideSlug } from '../../content/guides';
 

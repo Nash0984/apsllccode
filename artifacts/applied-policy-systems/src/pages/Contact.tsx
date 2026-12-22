@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { CharacterCount, GridContainer } from '@trussworks/react-uswds';
 import { CONTACT_EMAIL } from '../components/Layout';
 import { CONTACT_LIMITS, topicPrefix } from '../../server/contactLimits.ts';

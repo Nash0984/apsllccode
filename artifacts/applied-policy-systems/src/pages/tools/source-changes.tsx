@@ -1,5 +1,5 @@
 import '../../styles/uswds-tools.css';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import SOURCE_CHANGES from '../../tools/source-changes.json' with { type: 'json' };
 import LINK_CHECKS from '../../tools/source-link-checks.json' with { type: 'json' };
 import { readableDate } from '../../tools/source-record';

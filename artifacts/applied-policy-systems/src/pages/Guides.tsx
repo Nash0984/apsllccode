@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { GridContainer } from '@trussworks/react-uswds';
 import { GUIDES, GUIDES_CHECKED_ON, guidePath } from '../content/guides';
 import { BackToTop } from '../components/back-to-top';

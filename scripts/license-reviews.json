@@ -33,6 +33,17 @@
     "basis": "Project owner explicitly reviewed and approved this package's current use under the reported license."
   },
   {
+    "name": "helmet",
+    "versions": [
+      "8.3.1"
+    ],
+    "reportedLicense": "MIT",
+    "decision": "owner_approved",
+    "reviewedAt": "2026-12-21",
+    "reviewedBy": "project owner",
+    "basis": "Project owner explicitly approved Helmet 8.3.1 for use in Applied Policy Systems under the reported MIT license on 2026-12-21."
+  },
+  {
     "name": "lightningcss",
     "versions": [
       "1.33.0"
