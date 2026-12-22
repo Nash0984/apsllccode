@@ -151,10 +151,11 @@ export default function Contact() {
     <GridContainer className="padding-y-6">
       <h1 className="font-heading-2xl margin-top-0">Contact</h1>
       <p className="usa-intro measure-5">
-        Tell us who you serve, what isn't working and what decision or deadline you're facing. A short description is enough to start.
+        Tell us which program you run, where cases get stuck and what decision or deadline you're facing. A few sentences are enough to start.
       </p>
       <p className="measure-5">
-        Please don't include tax returns, case files or other sensitive records. You can also email{' '}
+        We'll reply by email to answer your question or set up a short scoping conversation. Please don't include tax
+        returns, case files or other sensitive records. You can also email{' '}
         <a className="usa-link" href={`mailto:${CONTACT_EMAIL}`}>
           {CONTACT_EMAIL}
         </a>

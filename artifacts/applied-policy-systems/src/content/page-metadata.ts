@@ -13,10 +13,10 @@ export const APS_METADATA = {
   pages: {
     '/': {
       title: `${SITE} | Tax filing and public-benefit systems`,
-      description: 'We help agencies put new benefit and tax rules into practice, with every figure tied to the rule behind it.',
+      description: 'We help agencies put new benefit and tax rules into practice, keep eligible people enrolled and pay benefits accurately, with every figure tied to its rule.',
     },
-    '/services': page('Services', 'We map where a case stalls and write requirements your vendor can build and you can check.'),
-    '/about': page('About', 'We\'re a Philadelphia firm that helps agencies put benefit and tax rules into practice. See our services, tools and guides, and who leads the firm.'),
+    '/services': page('Services', 'We map where benefit and tax cases stall, stay independent of vendors and write testable requirements your agency owns and verifies before work ships.'),
+    '/about': page('About', 'We\'re a Philadelphia firm helping agencies deliver accurate benefits and tax credits through vendor-independent consulting, public tools and cited guides.'),
     '/tools': page('Tools', 'Run the tax help and benefits intake, check benefits by immigration status or an exemption form, look up plain terms, and open 3 tools on their own sites.'),
     '/tools/tax-credits-and-benefits-screening': page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, WIC, LIHEAP, school meal and TANF checks, a one-year total and a plan for the family to take home.'),
     '/tools/benefits-by-immigration-status': page('Benefits by Immigration Status', 'Find the code on a green card, I-94 or work permit and see which of 18 federal programs it opens since H.R. 1, each answer linked to its law.'),
@@ -29,7 +29,7 @@ export const APS_METADATA = {
     '/guides/questions-to-ask-an-ai-vendor': page('Questions to ask an AI vendor', '14 questions an AI vendor should answer in writing before an agency buys a tool for SNAP or Medicaid, and the contract terms to require.'),
     '/guides/state-access-options': page('Jurisdiction choices in public benefits', 'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.'),
     '/guides/verify-what-the-rules-require': page('Verify what the rules require', 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.'),
-    '/contact': page('Contact', 'Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces.'),
+    '/contact': page('Contact', 'Tell us which benefit or tax service you run, where cases get stuck and what deadline your team faces. We reply by email to discuss scope.'),
     '/privacy': page('Privacy', 'What information this website collects and how it is used: no tracking cookies, and contact form email kept for up to 90 days, then deleted.'),
     '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its tools: general information only, and tool results are not benefit decisions.'),
   },

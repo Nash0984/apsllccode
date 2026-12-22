@@ -18,11 +18,12 @@ export default function Services() {
             What we can do for your agency
           </h1>
           <p className="usa-intro measure-5">
-            Most of our work starts with one rule change and one service.
+            Most engagements start with one rule change, one program or one bottleneck.
           </p>
           <p className="measure-5">
-            We agree up front on which rules, handoffs and sample cases we cover, who reviews the work and what
-            sits outside it.
+            Before we begin, we agree on which rules, handoffs and sample cases we cover, who on your team reviews the
+            work and what sits outside scope. We stay independent of software vendors so your agency owns every
+            requirement and test case we produce.
           </p>
           <nav aria-label="Services on this page">
             <ul className="site-jumplinks">
@@ -91,7 +92,7 @@ export default function Services() {
       <section className="site-cta padding-y-6" aria-labelledby="start-title">
         <GridContainer>
           <h2 id="start-title" className="font-heading-lg margin-top-0">
-            Not sure where to start?
+            Not sure which engagement fits?
           </h2>
           <Link className="usa-button usa-button--big" to="/contact">
             Talk about your project
