@@ -25,13 +25,48 @@ binding = "AI_EXPENSIVE_RATE_LIMITER"
 service = "aps-ai-rate-limits"
 entrypoint = "ExpensiveAiLimit"
 
-# Contact form email goes through the aps-mailer Worker (apps/mailer).
-[[services]]
+# Contact form email goes through the aps-mailer Worker (apps/mailer) in
+# production only. Only production has TURNSTILE_SECRET_KEY, managed separately
+# in Cloudflare Secrets.
+[env.production]
+[[env.production.services]]
+binding = "AI_RATE_LIMITER"
+service = "aps-ai-rate-limits"
+entrypoint = "SharedAiLimit"
+
+[[env.production.services]]
+binding = "AI_LIGHTWEIGHT_RATE_LIMITER"
+service = "aps-ai-rate-limits"
+entrypoint = "LightweightAiLimit"
+
+[[env.production.services]]
+binding = "AI_EXPENSIVE_RATE_LIMITER"
+service = "aps-ai-rate-limits"
+entrypoint = "ExpensiveAiLimit"
+
+[[env.production.services]]
 binding = "MAILER"
 service = "aps-mailer"
 
-# Pages deployments take public variables from this file. Only production has
-# TURNSTILE_SECRET_KEY, managed separately in Cloudflare Secrets.
-[vars]
+[env.production.vars]
 TURNSTILE_SITE_KEY = "0x4AAAAAAF_0Jw3Pe925Q_xH"
 TURNSTILE_HOSTNAMES = "appliedpolicysystems.com,www.appliedpolicysystems.com,apsllccode.pages.dev"
+
+# Preview deployments must never bind MAILER to the production aps-mailer Worker.
+# Keep only the AI rate-limiter bindings and no Turnstile vars so preview contact
+# routes fail closed (503) instead of risking real email delivery from previews.
+[env.preview]
+[[env.preview.services]]
+binding = "AI_RATE_LIMITER"
+service = "aps-ai-rate-limits"
+entrypoint = "SharedAiLimit"
+
+[[env.preview.services]]
+binding = "AI_LIGHTWEIGHT_RATE_LIMITER"
+service = "aps-ai-rate-limits"
+entrypoint = "LightweightAiLimit"
+
+[[env.preview.services]]
+binding = "AI_EXPENSIVE_RATE_LIMITER"
+service = "aps-ai-rate-limits"
+entrypoint = "ExpensiveAiLimit"
