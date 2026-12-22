@@ -120,11 +120,11 @@ limiter and persistent budget before it can deliver safely. Restoring the
 public Pages variables alone will not make email work. No production contact
 submission or email was sent.
 
-Both production and preview Pages bind to the same `aps-mailer` Worker. Preview
-therefore must not be used for a real submission after the Worker is updated.
-Use a local mail sink for rehearsal, then verify the private mailer readiness
-route and the live public configuration before any owner-approved delivery
-test. Neither site nor mailer was deployed for this check.
+`[env.preview]` in `artifacts/applied-policy-systems/wrangler.toml` omits `MAILER`
+and the public Turnstile variables so Cloudflare Pages preview deployments fail
+closed (`503`) and cannot send real email through `aps-mailer`. Use a local mail
+sink for rehearsal, then verify the private mailer readiness route and the live
+public configuration before any owner-approved delivery test.
 
 ## AI rate limits: Worker `aps-ai-rate-limits`
 
@@ -168,9 +168,11 @@ grahamoneill.com moved to its own repository, [`Nash0984/graham-oneill-website`]
 3. Review runtime versions, build triggers and required deployed bindings.
 4. Obtain the owner's release decision; a Git push can publish.
 5. After an approved Pages release, run
-   `pnpm run smoke:aps-domains` to request both APS production domains and
-   confirm each serves the expected LLC page title and site identity. The check
-   reports failures by domain; it does not test contact delivery or paid AI.
+   `pnpm run smoke:aps-domains` to request both APS production domains, confirm
+   each serves the expected LLC page title and site identity, and confirm
+   read-only `GET /api/contact` returns an active Turnstile configuration
+   (`HTTP 200`). The check reports failures by domain; it does not send email or
+   test paid AI.
 6. Check link previews from the **exact release checkout**. In Cloudflare's
    **Deployments** tab, confirm the deployed commit and copy its public,
    deployment-specific URL (not the project or branch alias). Once the owner
