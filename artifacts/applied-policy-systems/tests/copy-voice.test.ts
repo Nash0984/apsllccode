@@ -247,19 +247,22 @@ test("Tools lists partner change reporting at its live address, with its sample 
 test("Tools rows state only what the tools do: program scope, SNAP limits, policy navigator note and VITA previews", () => {
   // Dec 11, 2026: each claim below was checked against the tool's data or code.
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
-  assert.match(tools, /how 9 jurisdictions change the answer for Medicaid and CHIP, SNAP and TANF only\./);
+  assert.match(tools, /any earned income tax credit their jurisdiction offers where the rules support it/);
+  assert.match(tools, /Which of 18 federal programs a person may qualify for since H\.R\. 1, based on the code on their card\./);
+  assert.match(tools, /Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City follows New York rules, and Philadelphia follows Pennsylvania rules\./);
+  assert.match(tools, /Agency quality control reviewers, supervisors and payment accuracy teams/);
   // Dec 19, 2026: the screening reads each jurisdiction's utility allowance where the shared rules hold it.
   assert.match(tools, /SNAP estimates include standard utility allowances where the shared rules hold them\./);
-  assert.doesNotMatch(tools, /read-only|10 jurisdictions/);
+  assert.doesNotMatch(tools, /read-only|10 jurisdictions|how 9 jurisdictions change the answer/);
   assert.match(tools, /for federal rules and the jurisdictions it covers\./);
   const partner = tools.slice(tools.indexOf("id: 'tool-partner-change-reporting'"));
   assert.match(partner, /where: OWN_SITE,/);
   assert.match(partner, /volunteer tax help \(VITA\) workflow/);
   assert.match(partner, /previews of the federal return and the jurisdiction return\. The previews are not ready to file\./);
   assert.match(partner, /the tax return fields are real fields/);
-  // Dec 12, 2026: checked against partner-change-reporting main (program-catalog.js has 41 programs; /apply and
-  // /developer/api are its only public routes; partner reports arrive through the signed API, with no form).
-  assert.ok(partner.includes("up to 41 programs, depending on where it lives"));
+  // Dec 22, 2026: both sites avoid a total because the application list depends on the household's location.
+  assert.doesNotMatch(partner, /\b41\b/);
+  assert.ok(partner.includes("covered benefits and tax credits available where it lives, including Philadelphia city programs"));
   assert.ok(partner.includes("Apply for benefits and the API directory are open to anyone."));
   assert.ok(!partner.includes("anyone can send a report"));
   const privacyPage = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");

@@ -20,3 +20,9 @@ Check the package runner's Node separately from the shell and the app.
 **Why:** A package runner can select its interpreter through an absolute shebang, independent of the shell's `PATH`. An engine warning can therefore describe the runner rather than the application.
 
 **How to apply:** Verify the interpreter of the actual running processes before changing runtime requirements or investigating a version mismatch.
+
+The bundled Node toolchain's shared-library links can become stale independently of its version.
+
+**Why:** In this workspace, Node 26.13.1 failed before startup because the toolchain's `libatomic.so.1` link pointed to a missing Nix path.
+
+**How to apply:** Check the failing library and available compatible system libraries, then add a compatible library directory only to the local command environment. Do not change project runtime requirements or add platform-specific files for a shell-only issue.
