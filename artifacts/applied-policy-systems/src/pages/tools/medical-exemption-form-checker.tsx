@@ -117,12 +117,12 @@ function headline(findings: (Finding | null)[], total: number): { figure: string
   if (misses > 0) {
     return {
       figure: `${misses} of ${total}`,
-      words: misses === 1 ? 'parts of this form doesn\'t fully match the federal rule' : 'parts of this form don\'t fully match the federal rule',
+      words: misses === 1 ? 'part of this form doesn\'t fully match the federal rule' : 'parts of this form don\'t fully match the federal rule',
       breakdown,
       next: 'This is the federal minimum for each part. A State or agency may ask for more. Ask what the agency needs, and whether it takes the model form.',
     };
   }
-  if (open > 0) return { figure: `${open} of ${total}`, words: 'parts of this form need a second look', breakdown, next: 'Look at the form again, then change your answer below.' };
+  if (open > 0) return { figure: `${open} of ${total}`, words: open === 1 ? 'part of this form needs a second look' : 'parts of this form need a second look', breakdown, next: 'Look at the form again, then change your answer below.' };
   return { figure: `${total} of ${total}`, words: 'parts of this form match the federal rule', breakdown, next: 'The form asks only what the rule asks.' };
 }
 
