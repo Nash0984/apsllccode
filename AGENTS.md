@@ -22,7 +22,7 @@ Use this file for project-level guidance. Do not place private, cross-project pr
 
 ## Where Work Happens
 
-GitHub (`Nash0984/apsllccode`, branch `main`) is the single source of truth. Code changes are made on a branch, by a pull request, from a Claude Code session or a local clone (Windows with WSL 2 is the owner's setup). Cloudflare Pages builds the site from `main`. grahamoneill.com lives in `Nash0984/graham-oneill-website`. Replit is retired: do not add Replit files, workflows, packages or environment variables. See [docs/getting-started.md](docs/getting-started.md) and [docs/deployment.md](docs/deployment.md).
+GitHub (`Nash0984/apsllccode`, branch `main`) is the single source of truth. Code changes are made on a branch, by a pull request, from a cloud agent session (Antigravity or Claude Code) or a local clone (Windows with WSL 2 is the owner's setup). Cloudflare Pages builds the site from `main`. grahamoneill.com lives in `Nash0984/graham-oneill-website`. Replit is retired: do not add Replit files, workflows, packages or environment variables. See [docs/getting-started.md](docs/getting-started.md) and [docs/deployment.md](docs/deployment.md).
 
 ## Service And Release Safety
 

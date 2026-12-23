@@ -37,6 +37,11 @@ Do not use npm workspaces or create a second lockfile.
 
 Open the repository root. [`AGENTS.md`](../AGENTS.md) is the shared project
 guide, and [`CLAUDE.md`](../CLAUDE.md) imports it without duplicating rules.
+Antigravity loads `AGENTS.md` automatically and runs
+[`.agents/environment.json`](../.agents/environment.json)
+([`.agents/setup-env.sh`](../.agents/setup-env.sh)) to install Node 26, pnpm
+10.26.1, locked workspace dependencies, and Playwright Chromium in cloud
+sessions.
 In a fresh Claude Code session, run `/context all` and check **Memory files**
 for `CLAUDE.md` and its `AGENTS.md` import. If the import is missing, check
 Claude Code's project-instruction setting and any import prompt before relying

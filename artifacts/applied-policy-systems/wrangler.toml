@@ -1,6 +1,6 @@
 name = "apsllccode"
 pages_build_output_dir = "dist"
-compatibility_date = "2026-04-09"
+compatibility_date = "2026-12-08"
 
 # The secret GEMINI_API_KEY is set in the Cloudflare dashboard,
 # under Pages > apsllccode > Settings > Variables and Secrets.

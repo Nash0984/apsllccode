@@ -80,7 +80,32 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify({ error: "Local Pages runtime returned an unsafe redirect" }));
         return;
       }
-      res.writeHead(response.statusCode, headers);
+      const statusCode = Number.isInteger(response.statusCode)
+        && response.statusCode >= 100
+        && response.statusCode <= 599
+        ? response.statusCode
+        : 502;
+      if (headers.location !== undefined) {
+        if (
+          typeof headers.location !== "string"
+          || !headers.location.startsWith("/")
+          || headers.location.startsWith("//")
+          || headers.location.includes("\\")
+        ) {
+          response.resume();
+          res.statusCode = 502;
+          res.setHeader("content-type", "application/json");
+          res.setHeader("cache-control", "no-store");
+          res.end(JSON.stringify({ error: "Local Pages runtime returned an unsafe redirect" }));
+          return;
+        }
+        res.setHeader("location", headers.location);
+      }
+      res.statusCode = statusCode;
+      for (const [name, value] of Object.entries(headers)) {
+        if (name === "location") continue;
+        res.setHeader(name, value);
+      }
       response.pipe(res);
     });
     upstream.on("error", () => {
