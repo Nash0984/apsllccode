@@ -83,10 +83,13 @@ The owner separately authorized a CI-only merge: its isolated main-based branch
 contains only the pipeline, CI helpers, Node validator and CI documentation.
 See the verification record for earlier run history.
 
-GitHub's protection/ruleset APIs currently return a private-repository plan
-restriction even with repository administrator access. Reported CI statuses
-must therefore not be described as GitHub-enforced merge protection. No
-repository visibility or billing setting was changed to bypass this.
+As verified on December 23, 2026, `Nash0984/apsllccode` is public and `main`
+branch protection requires pull requests and the `Cloudflare Pages` check
+(`strict: false`, `enforce_admins: false`, `0` required reviewer approvals so
+the solo owner can merge docs-only pull requests skipped by Cloudflare's
+`path_excludes`), blocks force pushes and branch deletion, and automatically
+deletes merged branches. Dependabot vulnerability alerts, Dependabot security
+updates, secret scanning, and push protection are enabled.
 
 Dependabot is configured for weekly package and action update pull requests.
 Updates still require review and passing tests; they are not automatically merged.

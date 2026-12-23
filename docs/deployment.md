@@ -44,7 +44,7 @@ commit.
 | Dependency installation | Cloudflare runs its own `pnpm install`, then the build command runs one frozen workspace install |
 | Supported repository runtime | Node 26, pnpm 10.26.1 |
 | Node selection | The app `.nvmrc` selects Node 26; no `NODE_VERSION` variable is set |
-| Watch paths | None (`*`); every push builds, because this repository holds only this site |
+| Watch paths | `path_includes: ["*"]`; `path_excludes: ["docs/*", ".agents/*", ".github/*", "AGENTS.md", "CLAUDE.md", "README.md", "PROJECT-RECORD.md", ".gitignore"]`; `preview_branch_excludes: ["ci/*", "dependabot/*"]` (verified December 23, 2026) |
 | Required AI secret | `GEMINI_API_KEY` |
 | Optional model override | `GEMINI_MODEL` |
 | Contact service | `MAILER` to `aps-mailer`, declared in the LLC Wrangler config |
@@ -55,10 +55,11 @@ project picks Node 26 from `artifacts/applied-policy-systems/.nvmrc` (Node
 `nvm install` and `corepack enable`.
 
 **Checks on every build:** since November 24, 2026 the build command runs
-`ci:cloudflare` and the project has no watch paths, so every push to `main`
-and every pull request branch runs type checks, lint, tests, the build, the
-dependency audit and the Trivy scan. A failed check stops the build, so a
-failing `main` never publishes and the last good deployment stays live.
+`ci:cloudflare`, so pushes to `main` and pull request branches (other than
+excluded docs/metadata paths and `ci/*` or `dependabot/*` previews) run type
+checks, lint, tests, the build, the dependency audit and the Trivy scan. A
+failed check stops the build, so a failing `main` never publishes and the last
+good deployment stays live.
 
 AI endpoints return an explicit unavailable response when required secrets or
 limiter bindings are missing. Their inputs must be synthetic; a successful
@@ -95,11 +96,11 @@ so do not skip the provisioning step on the first release.
 
 The handler's three-per-client and twenty-total limits are per isolate and reset
 on restart. The worldwide budget survives restarts and fails closed when storage
-is unavailable. The current deployed Worker has not been verified against this
-configuration; the persistent budget and challenge-claim route are not active in
-the live Worker settings.
-Local fake-email tests and a Wrangler dry-run neither activate edge limits nor
-verify a live deployment.
+is unavailable. As verified via the Cloudflare API on December 23, 2026, the
+`aps-mailer` Worker was updated on December 20, 2026 with `RECIPIENT_BUDGET`,
+`CONTACT_SEND_LIMITER`, `CONTACT_RECIPIENT`, `RECIPIENT_BUDGET_MODE`, and
+`EMAIL` bindings active in live settings. Local fake-email tests and a Wrangler
+dry-run still neither activate edge limits nor verify end-to-end delivery.
 
 ### Live contact deployment check — November 21, 2026
 
@@ -125,6 +126,19 @@ and the public Turnstile variables so Cloudflare Pages preview deployments fail
 closed (`503`) and cannot send real email through `aps-mailer`. Use a local mail
 sink for rehearsal, then verify the private mailer readiness route and the live
 public configuration before any owner-approved delivery test.
+
+### Live contact deployment check — December 23, 2026
+
+Read-only checks against the Cloudflare API confirmed that `aps-mailer` was
+deployed on December 20, 2026 with `CONTACT_RECIPIENT` (secret),
+`CONTACT_SEND_LIMITER` (rate limit namespace `1004`), `EMAIL` (`send_email`),
+`RECIPIENT_BUDGET` (Durable Object), and `RECIPIENT_BUDGET_MODE`. On Pages
+project `apsllccode` (live at commit `ee2b780`), production declares
+`GEMINI_API_KEY`, `TURNSTILE_SECRET_KEY`, `TURNSTILE_SITE_KEY`,
+`TURNSTILE_HOSTNAMES`, `MAILER`, and the three AI rate-limiter service
+bindings, while preview omits `MAILER` and Turnstile variables. A read-only
+`GET https://appliedpolicysystems.com/api/contact` returned HTTP `200` with
+active Turnstile configuration. No test contact submission or email was sent.
 
 ## AI rate limits: Worker `aps-ai-rate-limits`
 

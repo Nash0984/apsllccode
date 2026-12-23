@@ -53,9 +53,59 @@ test("keeps local redirects relative and rejects external redirect destinations"
   for (const location of [
     "https://attacker.example/path",
     "//attacker.example/path",
+    "http://127.0.0.1:5001//attacker.example/path",
+    "http://127.0.0.1:5001/\\\\attacker.example/path",
+    "/services\r\nSet-Cookie: bad=1",
     "mailto:attacker@example.com",
     "",
   ]) {
     assert.equal(safeDevelopmentPagesResponseHeaders({ location }), null, location);
   }
+});
+
+test("allowlists safe response headers and drops arbitrary or prototype-polluting keys", () => {
+  const protoKey = ["__", "proto", "__"].join("");
+  const input = Object.create(null);
+  input["Content-Type"] = "text/html; charset=utf-8";
+  input["cache-control"] = "no-store";
+  input["x-unexpected-header"] = "drop-me";
+  input["constructor"] = "bad";
+  input["prototype"] = "bad";
+  Object.defineProperty(input, protoKey, {
+    value: { polluted: true },
+    enumerable: true,
+    configurable: true,
+  });
+
+  const headers = safeDevelopmentPagesResponseHeaders(input);
+  assert.deepEqual(headers, {
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": "no-store",
+  });
+  assert.equal(Object.hasOwn(headers, "x-unexpected-header"), false);
+  assert.equal(Object.hasOwn(headers, "constructor"), false);
+  assert.equal(Object.hasOwn(headers, "prototype"), false);
+  assert.equal(Object.hasOwn(headers, protoKey), false);
+  assert.equal(({}).polluted, undefined);
+});
+
+test("drops prototype-polluting keys and control chars from forwarded request headers", () => {
+  const protoKey = ["__", "proto", "__"].join("");
+  const input = Object.create(null);
+  input.accept = "text/html";
+  input["x-bad-header"] = "ok\r\ninjected: 1";
+  input["constructor"] = "bad";
+  input["prototype"] = "bad";
+  Object.defineProperty(input, protoKey, {
+    value: { polluted: true },
+    enumerable: true,
+    configurable: true,
+  });
+
+  const headers = developmentPagesRequestHeaders(input);
+  assert.deepEqual(headers, {
+    accept: "text/html",
+    host: "127.0.0.1:5001",
+  });
+  assert.equal(({}).polluted, undefined);
 });

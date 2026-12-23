@@ -2,13 +2,16 @@
 # It has no public URL. The LLC Pages site calls it through the MAILER service binding.
 name = "aps-mailer"
 main = "src/index.ts"
-compatibility_date = "2026-04-09"
+compatibility_date = "2026-12-08"
 workers_dev = false
 preview_urls = false
 
 [observability]
 enabled = true
 head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
 
 [vars]
 # For first provisioning ONLY, override with --var RECIPIENT_BUDGET_MODE:prepare.
