@@ -85,10 +85,9 @@ const server = http.createServer(async (req, res) => {
         && response.statusCode <= 599
         ? response.statusCode
         : 502;
-      if (headers.location !== undefined) {
+      if (typeof headers.location === "string") {
         if (
-          typeof headers.location !== "string"
-          || !headers.location.startsWith("/")
+          !headers.location.startsWith("/")
           || headers.location.startsWith("//")
           || headers.location.includes("\\")
         ) {

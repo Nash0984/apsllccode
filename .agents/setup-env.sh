@@ -8,11 +8,11 @@ NODE_VERSION="26.14.0"
 NODE_SHA256="9d71dc178e15eb59247e7acfc863b1ad501d0c8feffbec81ff775d43cfb0e8f1"
 
 # The repository requires Node 26 (engines >=26 <27).
-if [ "$("$NODE_DIR/bin/node" -v 2>/dev/null || true)" != "v$NODE_VERSION" ]; then
+if [[ "$("$NODE_DIR/bin/node" -v 2>/dev/null || true)" != "v$NODE_VERSION" ]]; then
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
   tarball="node-v$NODE_VERSION-linux-x64.tar.xz"
-  curl -fsSL "https://nodejs.org/dist/v$NODE_VERSION/$tarball" -o "$tmp/$tarball"
+  curl -fsSL --proto '=https' --tlsv1.2 "https://nodejs.org/dist/v$NODE_VERSION/$tarball" -o "$tmp/$tarball"
   echo "$NODE_SHA256  $tmp/$tarball" | sha256sum --check --status
   rm -rf "$NODE_DIR"
   mkdir -p "$NODE_DIR"
@@ -24,7 +24,7 @@ fi
 export PATH="$NODE_DIR/bin:$PATH"
 
 # Install the exact pnpm version declared in package.json (packageManager).
-if [ "$("$NODE_DIR/bin/pnpm" -v 2>/dev/null || true)" != "10.26.1" ]; then
+if [[ "$("$NODE_DIR/bin/pnpm" -v 2>/dev/null || true)" != "10.26.1" ]]; then
   "$NODE_DIR/bin/npm" install -g --no-audit --no-fund pnpm@10.26.1
 fi
 
