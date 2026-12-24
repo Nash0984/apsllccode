@@ -43,7 +43,7 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="padding-y-8" aria-labelledby="services-title">
+      <section className="padding-y-5" aria-labelledby="services-title">
         <GridContainer>
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
           <h2 id="services-title" className="font-heading-xl margin-top-1">
@@ -66,7 +66,7 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="padding-y-8 bg-base-lightest" aria-labelledby="tools-title">
+      <section className="padding-y-5 bg-base-lightest" aria-labelledby="tools-title">
         <GridContainer>
           <div className="grid-row grid-gap-lg">
             <div className="tablet-lg:grid-col-5">
@@ -99,7 +99,7 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="padding-y-8" aria-labelledby="guides-title">
+      <section className="padding-y-5" aria-labelledby="guides-title">
         <GridContainer>
           <div className="grid-row grid-gap-lg">
             <div className="tablet-lg:grid-col-5">
@@ -131,7 +131,7 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="padding-y-8 bg-base-lightest" aria-labelledby="process-title">
+      <section className="padding-y-5 bg-base-lightest" aria-labelledby="process-title">
         <GridContainer>
           <div className="grid-row grid-gap-lg">
             <div className="tablet-lg:grid-col-5">
@@ -166,7 +166,7 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="site-cta padding-y-6" aria-labelledby="cta-title">
+      <section className="site-cta padding-y-5" aria-labelledby="cta-title">
         <GridContainer>
           <div className="grid-row grid-gap flex-align-center">
             <div className="tablet-lg:grid-col-8">

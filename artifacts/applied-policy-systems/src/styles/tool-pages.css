@@ -34,8 +34,8 @@
   --radius: 4px;
   --on-accent: #ffffff;
   --portfolio-header-height: 0px;
-  padding-top: 2.5rem;
-  padding-bottom: 4rem;
+  padding-top: 1.75rem;
+  padding-bottom: 2.75rem;
   color: var(--text);
 }
 .tool-page a { color: var(--link); }
@@ -59,7 +59,7 @@ html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
 @media print { .no-print { display: none !important; } }
 /* Tools page: each tool is a row in a list, split by rules, with what it answers, who it is for and how to start. */
 .tools-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
-.tools-item { max-width: none; display: grid; gap: .35rem 2.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+.tools-item { max-width: none; display: grid; gap: .35rem 2.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
 @media (min-width: 56em) { .tools-item { grid-template-columns: minmax(0, 1fr) auto; } .tools-item > :not(.tools-action) { grid-column: 1; } .tools-action { grid-column: 2; grid-row: 1 / span 5; align-self: center; } }
 .tools-item h2 { margin: 0; font-size: var(--text-lg); }
 .tools-item h2 a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: .2em; }
@@ -109,7 +109,7 @@ html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
    the steps below, and a closing "How this tool works" section for reviewers. */
 .tool-page .page-head { margin-bottom: 1.6rem; }
 .tool-page { --tool-bar-height: 3.25rem; }
-.tool-bar { position: sticky; top: var(--portfolio-header-height, 5rem); z-index: 5; display: flex; align-items: center; gap: .25rem 2rem; min-height: var(--tool-bar-height); margin: -2.5rem 0 2rem; background: var(--ink); color: var(--paper-on-ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+.tool-bar { position: sticky; top: var(--portfolio-header-height, 5rem); z-index: 5; display: flex; align-items: center; gap: .25rem 2rem; min-height: var(--tool-bar-height); margin: -1.75rem 0 1.5rem; background: var(--ink); color: var(--paper-on-ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
 .tool-bar-name { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; color: var(--paper-on-ink); font-family: var(--serif); font-size: var(--text-lg); font-weight: 600; text-decoration: none; }
 .tool-bar ul { display: flex; gap: 1.5rem; margin: 0; padding: 0; overflow-x: auto; list-style: none; scrollbar-width: none; }
 .tool-bar li { flex: none; max-width: none; }

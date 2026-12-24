@@ -43,7 +43,7 @@ export default function Services() {
         <section
           key={service.id}
           id={service.id}
-          className={`padding-y-8${isShadedBand(index) ? ' bg-base-lightest' : ''}`}
+          className={`padding-y-5${isShadedBand(index) ? ' bg-base-lightest' : ''}`}
           aria-labelledby={`${service.id}-title`}
         >
           <GridContainer>
@@ -89,7 +89,7 @@ export default function Services() {
       ))}
 
 
-      <section className="site-cta padding-y-6" aria-labelledby="start-title">
+      <section className="site-cta padding-y-5" aria-labelledby="start-title">
         <GridContainer>
           <h2 id="start-title" className="font-heading-lg margin-top-0">
             Not sure which engagement fits?
