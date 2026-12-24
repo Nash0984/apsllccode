@@ -53,47 +53,6 @@ function ownerClaim(
   };
 }
 
-function publicClaim(
-  id: string,
-  display: string,
-  source: ClaimSource,
-  options: {
-    status?: ClaimStatus;
-    numericValue?: number;
-    formats?: Record<string, string>;
-    reviewQuestion?: string;
-    sourceScope?: string;
-    reviewedAt?: string;
-  } = {},
-): ClaimRecord {
-  return {
-    id,
-    display,
-    status: options.status ?? "needs_confirmation",
-    sources: [options.sourceScope ? { ...source, scope: options.sourceScope } : source],
-    reviewedAt: options.reviewedAt ?? REVIEWED_AT,
-    ...(options.numericValue === undefined ? {} : { numericValue: options.numericValue }),
-    ...(options.formats ? { formats: options.formats } : {}),
-    ...(options.reviewQuestion ? { reviewQuestion: options.reviewQuestion } : {}),
-  };
-}
-
-function placeholderClaim(id: string, display: string, reviewQuestion: string): ClaimRecord {
-  return {
-    id,
-    display,
-    status: "placeholder",
-    sources: [
-      {
-        type: "owner_reported",
-        label: "Owner requested a placeholder; the historical figure remains unverified.",
-      },
-    ],
-    reviewedAt: "2026-11-13",
-    reviewQuestion,
-  };
-}
-
 /**
  * Shared career and program-outcome facts used by the portfolio and APS sites.
  * This is a public-copy evidence register, not a software-project register.
