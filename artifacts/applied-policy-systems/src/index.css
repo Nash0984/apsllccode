@@ -79,7 +79,7 @@
 
 .site-hero {
   position: relative;
-  padding: 5rem 0 4.5rem;
+  padding: 3.25rem 0 3rem;
   color: #fff;
   background:
     linear-gradient(115deg, rgb(17 47 78 / 96%) 0%, rgb(0 104 125 / 92%) 100%),
@@ -155,19 +155,6 @@
   background: var(--aps-mist);
   border-radius: 50%;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 .site-cta {
   background: var(--aps-ink);
   color: #fff;
@@ -188,7 +175,7 @@
 }
 
 .site-page-head {
-  padding: 3.5rem 0 2.5rem;
+  padding: 2.25rem 0 1.75rem;
   background: var(--aps-mist);
   border-bottom: 1px solid #c5e8ee;
 }
