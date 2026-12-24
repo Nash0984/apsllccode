@@ -9,7 +9,6 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   const about = readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8");
   const servicesPage = readFileSync(new URL("../src/pages/Services.tsx", import.meta.url), "utf8");
   const contact = readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8");
-  const contactRequest = readFileSync(new URL("../src/components/contactRequest.ts", import.meta.url), "utf8");
   const guide = readFileSync(new URL("../../../docs/website-voice.md", import.meta.url), "utf8");
   assert.match(home, /We help agencies put new benefit and tax rules into practice\./);
   // Nov 27, 2026: the founder's past results live on grahamoneill.com, not on the firm's Home page.

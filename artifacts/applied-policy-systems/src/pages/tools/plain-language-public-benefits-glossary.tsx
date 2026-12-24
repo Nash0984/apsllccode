@@ -22,7 +22,6 @@ import {
   ruleValues,
   todayIso,
   withSourceRecord,
-  type Citation,
   type Finding,
   type Report,
   type Term,
