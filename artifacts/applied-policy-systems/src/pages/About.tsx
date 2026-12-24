@@ -13,7 +13,7 @@ const WORK = [
   {
     to: "/tools",
     title: "Tools",
-    text: "Free public tools for tax-and-benefits screening, immigration eligibility, medical exemption forms, plain-language notices and SNAP quality control.",
+    text: "Free public tools for tax-and-benefits screening, immigration eligibility, medical exemption forms, plain-language notices and texts, policy lookup, partner reporting, casework and SNAP quality control.",
   },
   {
     to: "/guides",
