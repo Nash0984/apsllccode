@@ -76,8 +76,8 @@ export default function Home() {
               </h2>
               <p className="font-body-md">
                 Four tools run right in your browser, with nothing sent to a server and every answer linked to its
-                source. Three additional systems on the Tools page cover policy lookup, community partner reporting
-                and SNAP quality control.
+                source. Four additional systems on the Tools page cover policy lookup, community partner reporting,
+                program casework and SNAP quality control.
               </p>
               <p>
                 <Link className="usa-button usa-button--outline" to="/tools">See all tools</Link>

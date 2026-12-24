@@ -30,6 +30,6 @@ export const HOME_TOOLS: readonly HomeTool[] = [
   {
     name: 'Plain Language Benefits Glossary',
     href: '/tools/plain-language-public-benefits-glossary',
-    does: 'Look up a benefits term in plain words, or check that a notice reads plainly.',
+    does: 'Look up a benefits term in plain words, check that a notice reads plainly, or check a text message for length and scam patterns.',
   },
 ];
