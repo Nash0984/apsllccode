@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router';
 import { GridContainer } from '@trussworks/react-uswds';
 import { ServiceIcon } from '../components/ServiceIcon';
@@ -55,8 +56,13 @@ export default function Services() {
                 </h2>
                 <p className="font-body-md">{service.example}</p>
                 <p>
-                  <span className="text-bold">Our guide: </span>
-                  <Link className="usa-link" to={guidePath(service.guide)}>{guide(service.guide).title}</Link>
+                  <span className="text-bold">{service.guides.length === 1 ? 'Our guide: ' : 'Our guides: '}</span>
+                  {service.guides.map((slug, position) => (
+                    <Fragment key={slug}>
+                      {position > 0 && ' and '}
+                      <Link className="usa-link" to={guidePath(slug)}>{guide(slug).title}</Link>
+                    </Fragment>
+                  ))}
                 </p>
                 <p className="text-base-dark">
                   <strong>For:</strong> {service.forWhom}

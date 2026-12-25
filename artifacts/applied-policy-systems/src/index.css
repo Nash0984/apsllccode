@@ -275,8 +275,14 @@
   color: var(--aps-ink);
 }
 
-.guide-steps > li {
-  margin-bottom: 1rem;
+/* Advice of the firm's own, told apart from a rule by its label and a lighter line. */
+.guide-rule--practice {
+  border-left-color: #a9aeb1;
+}
+
+/* The prose styles set a tight gap between list items; a numbered point with its rule needs room before the next. */
+.guide-body .guide-steps > li {
+  margin-bottom: 1.5rem;
 }
 
 .guide-steps > li > p:first-child {
@@ -339,3 +345,18 @@
 .back-to-top a:hover { background: #f0f0f0; text-decoration: underline; }
 .back-to-top a:focus-visible { outline: .25rem solid #2491ff; outline-offset: 2px; }
 @media print { .page-index, .back-to-top { display: none !important; } }
+
+/* A guide's checklist that prints on one Letter or A4 page. The Print button puts guide-print-checklist on the body, and
+   print then keeps only the checklist and the elements around it. */
+.guide-one-page__note { max-width: none; color: #3d4551; font-size: .9rem; }
+@media print {
+  body.guide-print-checklist :not(:has(.guide-one-page), .guide-one-page, .guide-one-page *) { display: none !important; }
+  /* The main landmark carries an inline screen-tall minimum, which would print a blank second page. */
+  body.guide-print-checklist, body.guide-print-checklist :has(.guide-one-page) { display: block; min-height: 0 !important; margin: 0; padding: 0; border: 0; }
+  body.guide-print-checklist .guide-one-page table { margin: 0; font-size: 9.5pt; line-height: 1.25; }
+  body.guide-print-checklist .guide-one-page :is(th, td) { padding: 5pt 6pt; border: 1px solid #71767a; }
+  body.guide-print-checklist .guide-one-page tr { break-inside: avoid; }
+  body.guide-print-checklist .guide-one-page caption { font-size: 13pt; }
+  body.guide-print-checklist .guide-one-page__note { margin: 8pt 0 0; font-size: 8.5pt; }
+  .guide-blank { display: inline-block; min-width: 6.5em; }
+}

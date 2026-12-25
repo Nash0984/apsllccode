@@ -1,6 +1,7 @@
 /**
  * The firm's guides on AI in SNAP and Medicaid. The Guides page lists them in this order; each page lives in
- * src/pages/guides under its slug. Every quoted rule was read on its official page on GUIDES_CHECKED_ON.
+ * src/pages/guides under its slug. Every quoted rule was read on its official page on GUIDES_CHECKED_ON, or on the
+ * day the guide itself names.
  */
 export const GUIDES_CHECKED_ON = 'December 5, 2026';
 
@@ -32,6 +33,13 @@ export const GUIDES = [
     title: 'Questions to ask an AI vendor',
     summary: '14 questions a vendor should answer in writing before an agency buys an AI tool, and the contract terms to require.',
     forWhom: 'Procurement staff, program leaders and agency IT',
+  },
+  {
+    slug: 'checks-to-write-into-a-vendor-contract',
+    title: 'Checks to write into a vendor contract',
+    summary:
+      'Eight checks an agency can test before it accepts an eligibility system or call center, each with its SNAP and Medicaid rule, and a checklist that prints on one page.',
+    forWhom: 'Procurement staff, agency IT, and eligibility and quality control managers',
   },
   {
     slug: 'verify-what-the-rules-require',
