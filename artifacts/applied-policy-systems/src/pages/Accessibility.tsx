@@ -39,7 +39,7 @@ export default function Accessibility() {
             check that no tool page scrolls sideways at 320 pixels wide, and move through the glossary's tabs with the
             arrow keys.
           </li>
-          <li><strong>By hand:</strong> the tools were used with a keyboard, at phone width and at desktop width, on December 25, 2026.</li>
+          <li><strong>By hand:</strong> the tools were used with a keyboard, at phone width and at desktop width, in December 2026.</li>
           <li><strong>Not tested:</strong> the site hasn't been tested with a screen reader or in Safari yet.</li>
         </ul>
 
