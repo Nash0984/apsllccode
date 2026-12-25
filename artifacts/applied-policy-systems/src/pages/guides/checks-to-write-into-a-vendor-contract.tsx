@@ -123,7 +123,7 @@ export default function ChecksToWriteIntoAVendorContract() {
       checked={`Each rule was checked against its source on ${CHECKED_ON}.`}
       sources={[
         <><Cite href={cfr7('272.4')}>7 CFR 272.4</Cite>, <Cite href={cfr7('272.10')}>7 CFR 272.10</Cite>, <Cite href={cfr7('273.2')}>7 CFR 273.2</Cite>, <Cite href={cfr7('273.9')}>7 CFR 273.9</Cite>, <Cite href={cfr7('273.10')}>7 CFR 273.10</Cite>, <Cite href={cfr7('273.12')}>7 CFR 273.12</Cite> and <Cite href={cfr7('275.12')}>7 CFR 275.12</Cite></>,
-        <><Cite href={cfr42('431.10')}>42 CFR 431.10</Cite>, <Cite href={cfr42('431.812')}>42 CFR 431.812</Cite>, <Cite href={cfr42('433.112')}>42 CFR 433.112</Cite>, <Cite href={cfr42('435.4')}>42 CFR 435.4</Cite>, <Cite href={cfr42('435.560')}>42 CFR 435.560</Cite>, <Cite href={cfr42('435.603')}>42 CFR 435.603</Cite>, <Cite href={cfr42('435.916')}>42 CFR 435.916</Cite> and <Cite href={cfr42('435.952')}>42 CFR 435.952</Cite></>,
+        <><Cite href={cfr42('431.10')}>42 CFR 431.10</Cite>, <Cite href={cfr42('431.812')}>42 CFR 431.812</Cite>, <Cite href={cfr42('433.112')}>42 CFR 433.112</Cite>, <Cite href={cfr42('435.4')}>42 CFR 435.4</Cite>, <Cite href={cfr42('435.559')}>42 CFR 435.559</Cite>, <Cite href={cfr42('435.560')}>42 CFR 435.560</Cite>, <Cite href={cfr42('435.603')}>42 CFR 435.603</Cite>, <Cite href={cfr42('435.916')}>42 CFR 435.916</Cite> and <Cite href={cfr42('435.952')}>42 CFR 435.952</Cite></>,
         <Cite href={SOURCES.hr11270}>H.R. 11270, sections 4102, 4112 and 4113 (signed December 23, 2026)</Cite>,
         <Cite href={SOURCES.cmsSmd26006}>CMS State Medicaid Director Letter #26-006 (November 13, 2026)</Cite>,
         <Cite href={SOURCES.fnsTolerance}>FNS, SNAP quality control error tolerance threshold</Cite>,
@@ -206,17 +206,19 @@ export default function ChecksToWriteIntoAVendorContract() {
         </Check>
         <Check
           name="Shared data follows each program's own rules."
-          test="Send a Medicaid wage match showing higher pay to a SNAP household on simplified reporting. The result should match the option your SNAP agency chose."
+          test="Send a Medicaid wage match showing higher pay to a SNAP household on simplified reporting. The result should match the SNAP rule and the method your agency chose."
         >
           <p>
             One system often serves SNAP and Medicaid. When a data match arrives for one program, the system checks the
             other program's reporting rules before it changes that case.
           </p>
           <Rule>
-            For SNAP households on simplified reporting, an agency chooses one of two options. It acts on every change,
-            or it "must not act on changes that would result in a decrease in the household's benefits" unless an
-            exception applies, such as information "considered verified upon receipt." Either way, it must act when a
-            household reports income over the gross income limit (
+            For SNAP households on simplified reporting, an agency must act when a household reports income over the
+            gross income limit. It "need not act if the household reports a change for another public assistance program
+            in which it is participating" when that program takes no action and the change would lower SNAP. For every
+            other change a household reports between periodic reports, the agency picks one of two methods. It acts on all
+            of them, or it "must not act on changes that would result in a decrease in the household's benefits" unless
+            an exception applies, such as information "considered verified upon receipt" (
             <Cite href={cfr7('273.12', '(a)(5)(vi)')}>7 CFR 273.12(a)(5)(vi)</Cite>). When Medicaid reviews a change for
             most families and adults, it can ask only for "information relating to such change in circumstance" (
             <Cite href={cfr42('435.916', '(d)(1)(i)')}>42 CFR 435.916(d)(1)(i)</Cite>).
@@ -312,7 +314,7 @@ export default function ChecksToWriteIntoAVendorContract() {
         rows={[
           ['October 1, every year', <>SNAP income limits, allotments and deductions change (<Cite href={SOURCES.fnsCola}>FNS adjustments</Cite>).</>],
           ['October 1, 2026 to September 30, 2027', <>Fiscal year 2027. A jurisdiction's SNAP payment error rate for this year sets its share of benefit costs in fiscal year 2030 (<Cite href={SOURCES.hr11270}>H.R. 11270, sec. 4102</Cite>).</>],
-          ['January 1, 2027', <>The Medicaid work requirement takes effect, unless CMS grants a jurisdiction more time through December 31, 2028 (<Cite href={cfr42('435.560', '(c)')}>42 CFR 435.560(c)</Cite>).</>],
+          ['January 1, 2027', <>The Medicaid work requirement takes effect, unless CMS grants a jurisdiction more time through December 31, 2028 (<Cite href={cfr42('435.559', '(a)')}>42 CFR 435.559(a)</Cite> and <Cite href={cfr42('435.560', '(c)')}>435.560(c)</Cite>).</>],
           ['June 30, 2027', <>With CMS approval, an agency can hold off on denials and closures under the work requirement for applications received and renewals started through this day. It still has to check who meets the requirement (<Cite href={SOURCES.cmsSmd26006}>CMS SMD #26-006</Cite>).</>],
           ['October 2029', <>The SNAP cost share begins (<Cite href={SOURCES.hr11270}>H.R. 11270, sec. 4102</Cite>).</>],
         ]}
