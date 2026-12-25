@@ -32,7 +32,7 @@ const gradeLevel = (text) => {
 };
 
 // Official hosts only: federal law and regulation, and the court's case page on govinfo.
-const OFFICIAL = /^https:\/\/(www\.ecfr\.gov|www\.congress\.gov|www\.govinfo\.gov)\//;
+const OFFICIAL = /^https:\/\/(www\.ecfr\.gov|www\.congress\.gov|www\.govinfo\.gov|www\.medicaid\.gov)\//;
 // The agency forms the checker used to compare. Graham asked that no State be named, so none may come back.
 const OLD_PLACES = /Texas|Rhode Island|Vermont|Pennsylvania|New York|Erie|Wisconsin|North Carolina/;
 const pick = (id, ...answers) => evaluate(CHECKS.find((check) => check.id === id), answers);
@@ -322,4 +322,19 @@ test('the good faith effort exemption is in the terms with its rule, and its end
   assert.match(term.meaning, /December 31, 2028/);
   const page = readFileSync(new URL('../src/pages/tools/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
   assert.match(page, /good faith effort to start it/);
+});
+
+// Dec 25, 2026: CMS letter SMD 26-006 (Nov. 13, 2026) offers a hold harmless period, with CMS approval, for "applications
+// received and renewals initiated through and including June 30, 2027 (or shorter hold harmless period implemented by the state)."
+test('the hold harmless period is in the terms with the CMS letter, its end date and the day it was read', () => {
+  const term = GLOSSARY.find((entry) => entry.term === 'Hold harmless period');
+  assert.ok(term);
+  assert.equal(term.source, 'holdHarmless');
+  assert.match(term.meaning, /CMS's approval/);
+  assert.match(term.meaning, /June 30, 2027/);
+  assert.match(SOURCES.holdHarmless.url, /smd26006\.pdf$/);
+  assert.equal(SOURCES.holdHarmless.checkedOn, '2026-12-25');
+  assert.equal(SOURCES.goodFaith.checkedOn, checker.CHECKED_ON, 'a source with no day of its own takes the file\'s');
+  const page = readFileSync(new URL('../src/pages/tools/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
+  assert.match(page, /start through June 30, 2027/);
 });

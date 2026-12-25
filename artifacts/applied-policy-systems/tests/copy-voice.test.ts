@@ -271,3 +271,21 @@ test("Tools rows state only what the tools do: program scope, SNAP limits, polic
   // Dec 19, 2026: all three tools on their own sites run on Railway's paid Hobby plan, so each row says the same.
   assert.equal((tools.match(/where: OWN_SITE,/g) ?? []).length, 3);
 });
+
+// Dec 25, 2026: H.R. 11270 (signed Dec. 23, 2026), sec. 4102, starts the SNAP State cost share in fiscal year 2030, uses the
+// payment error rate from the third fiscal year before, and strikes P.L. 119-21's later start for the highest error rates.
+test("every page that dates the SNAP cost share uses fiscal year 2030, never the old start", () => {
+  const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
+  const pages = {
+    services: read("../src/content/services.ts"),
+    tools: read("../src/pages/Tools.tsx"),
+    guide: read("../src/pages/guides/access-metrics-for-ai-tools.tsx"),
+  };
+  Object.entries(pages).forEach(([name, text]) => {
+    assert.match(text, /fiscal year 2030/, `${name} gives the new start`);
+    assert.match(text, /fiscal year 2027/, `${name} names the year whose error rate counts first`);
+    assert.doesNotMatch(text, /October 2027|one (?:or|to) two years later/, `${name} drops the old start`);
+  });
+  assert.match(pages.guide, /H\.R\. 11270, sec\. 4102/);
+  assert.match(pages.services, /through June 30, 2027/, "services names the Medicaid hold-off");
+});

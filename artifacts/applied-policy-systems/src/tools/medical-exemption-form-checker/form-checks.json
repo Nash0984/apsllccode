@@ -29,6 +29,11 @@
       "label": "42 CFR 435.560",
       "url": "https://www.ecfr.gov/current/title-42/section-435.560"
     },
+    "holdHarmless": {
+      "label": "CMS letter SMD 26-006 (Nov. 13, 2026)",
+      "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+      "checkedOn": "2026-12-25"
+    },
     "excludedRule": {
       "label": "42 CFR 435.554",
       "url": "https://www.ecfr.gov/current/title-42/section-435.554"
@@ -567,6 +572,11 @@
       "term": "Good faith effort exemption",
       "meaning": "More time CMS can give a State to start the Medicaid work rule. The State must show it is working toward the rule. CMS gives up to 6 months at first and can add more, but not past December 31, 2028.",
       "source": "goodFaith"
+    },
+    {
+      "term": "Hold harmless period",
+      "meaning": "Time when a State, with CMS's approval, does not deny or end Medicaid because a person did not show they meet the work rule. It covers applications and renewals that start through June 30, 2027, or an earlier day the State picks. The State still checks who meets the rule. The rule's start date does not change.",
+      "source": "holdHarmless"
     },
     {
       "term": "Specified excluded individual",

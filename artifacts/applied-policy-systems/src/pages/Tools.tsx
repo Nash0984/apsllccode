@@ -177,7 +177,7 @@ const TOOLS: Tool[] = [
     action: 'Open the quality control system',
     testId: 'link-tool-quality-control-run',
     answers: 'A SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
-    purpose: 'As early as fiscal year 2028, a jurisdiction\'s SNAP payment error rate sets its share of benefit costs. Jurisdictions with the highest error rates start one or two years later. This keeps each review, its rules and its sign-offs in one place, so reviewers spend their time on the case instead of tracking papers.',
+    purpose: 'Starting in fiscal year 2030, a jurisdiction\'s SNAP payment error rate sets its share of benefit costs. The first year uses the rate for fiscal year 2027, which began October 1, 2026. This keeps each review, its rules and its sign-offs in one place, so reviewers spend their time on the case instead of tracking papers.',
     forWhom: 'Agency quality control reviewers, supervisors and payment accuracy teams',
     where: OWN_SITE,
     guides: ['guardrails-that-protect-access', 'access-metrics-for-ai-tools'],
