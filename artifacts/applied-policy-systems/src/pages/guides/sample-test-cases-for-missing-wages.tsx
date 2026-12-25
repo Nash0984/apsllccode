@@ -21,7 +21,7 @@ function PrintableTestSheet() {
       testId="test-sheet"
     >
       <table className="usa-table usa-table--stacked usa-table--borderless guide-table">
-        <caption>Sample test cases for missing wages</caption>
+        <caption>Test Cases for Missing Wages in SNAP and Medicaid</caption>
         <thead>
           <tr>
             <th scope="col">Case</th>
@@ -228,8 +228,8 @@ export default function SampleTestCasesForMissingWages() {
 
       <h2 id="use-them-in-a-contract">Use them in a contract</h2>
       <p>
-        These cases test two of our{' '}
-        <Link className="usa-link" to={guidePath('checks-to-write-into-a-vendor-contract')}>checks to write into a vendor contract</Link>:
+        These cases test two of the eight checks in{' '}
+        <Link className="usa-link" to={guidePath('checks-to-write-into-a-vendor-contract')}>Vendor Contract Checks for SNAP and Medicaid Systems</Link>:
         that every rate carries its dates, and that each program follows its own rules. Add cases for your own
         jurisdiction's options, such as its utility allowances and categorical eligibility.
       </p>

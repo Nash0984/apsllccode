@@ -1,4 +1,4 @@
-// The sample test cases for missing wages give a reader results to hold a vendor to, so every result is worked out here
+// The Test Cases for Missing Wages in SNAP and Medicaid give a reader results to hold a vendor to, so every result is worked out here
 // twice for SNAP: step by step from the published figures, and by the rules engine that the screening tool runs.
 import './support/qc-platform-hooks.mjs';
 import assert from 'node:assert/strict';
