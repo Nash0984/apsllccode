@@ -6,6 +6,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { RULE_BOOK, RuleBook } from '../src/tools/benefit-and-tax-rules/rule-book.js';
+import { plain } from '../src/tools/benefit-and-tax-rules/rules-for-the-browser.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const folder = path.resolve(here, '..', 'src', 'tools', 'benefit-and-tax-rules');
@@ -77,11 +78,15 @@ function unanswered(fileRules, available) {
 }
 
 const ENGINE_FILES = ['rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts'];
-// With the rules clone beside this one (a working session), the copied engine must match it byte for byte, and the
-// clone must be at the commit release.json names. Without it (CI), only the SHA-256 release.json records is checked.
+// With the rules clone beside this one (a working session), the copied engine must match it, and the clone must be at
+// the commit release.json names. Without it (CI), only the SHA-256 release.json records is checked. The copy is the
+// clone's file with the site's plain marks (src/tools/README.md): each dash written as two hyphens, then `plain`, which
+// drops a section sign after "CFR" or "U.S.C." So the copy is compared with the clone's file in that form, and every
+// other byte must match.
+const asCopied = (text) => plain(text.replace(/[\u2013\u2014]/gu, '--'));
 const copiedFrom = release.commit;
 test(hasRulesClone
-  ? 'the engine matches the rules clone byte for byte, and the clone is at the commit release.json names'
+  ? 'the engine matches the rules clone with its marks made plain, and the clone is at the commit release.json names'
   : 'the engine matches the SHA-256 release.json records (no rules clone beside this repository, so no byte comparison)', () => {
   for (const name of ENGINE_FILES) {
     const copied = fs.readFileSync(path.join(folder, name));
@@ -90,7 +95,7 @@ test(hasRulesClone
   if (!hasRulesClone) return;
   assert.equal(cloneCommit(), copiedFrom, `the rules clone at ${rulesClone} is not at the commit release.json names: check out ${copiedFrom} there, or copy the rules again`);
   for (const name of ENGINE_FILES) {
-    assert.deepEqual(fs.readFileSync(path.join(folder, name)), fs.readFileSync(path.join(rulesClone, name)), `${name} differs from the rules clone's engine`);
+    assert.equal(fs.readFileSync(path.join(folder, name), 'utf8'), asCopied(fs.readFileSync(path.join(rulesClone, name), 'utf8')), `${name} differs from the rules clone's engine with its marks made plain`);
   }
 });
 
