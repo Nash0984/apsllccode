@@ -84,7 +84,12 @@ export default function Services() {
                           <path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
                         </svg>
                       </div>
-                      <div className="usa-icon-list__content">{item}</div>
+                      <div className="usa-icon-list__content">
+                        {item}
+                        {service.sample?.deliverable === item && (
+                          <>. <Link className="usa-link" to={guidePath(service.sample.guide)}>{service.sample.linkText}</Link></>
+                        )}
+                      </div>
                     </li>
                   ))}
                 </ul>

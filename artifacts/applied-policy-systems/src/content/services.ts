@@ -19,6 +19,8 @@ export interface Service {
   example: string;
   details: string[];
   deliverables: string[];
+  /** A guide that shows one of the deliverables, linked right after it. */
+  sample?: { deliverable: string; guide: GuideSlug; linkText: string };
   forWhom: string;
   /** The guides that go deeper on this service's example, shown under it on the services page. */
   guides: readonly GuideSlug[];
@@ -64,6 +66,11 @@ export const SERVICES: Service[] = [
       'Reusable test cases with expected results for acceptance testing',
       'A change checklist showing what must update whenever a rule or threshold shifts',
     ],
+    sample: {
+      deliverable: 'Reusable test cases with expected results for acceptance testing',
+      guide: 'sample-test-cases-for-missing-wages',
+      linkText: 'See 13 sample cases',
+    },
     forWhom: 'Agency IT and procurement staff, and the vendors they hire.',
     guides: ['checks-to-write-into-a-vendor-contract', 'questions-to-ask-an-ai-vendor'],
   },
