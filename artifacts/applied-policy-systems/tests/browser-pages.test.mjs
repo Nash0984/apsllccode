@@ -174,6 +174,28 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // The pay chart stands in its own section, open, so a raise can be weighed without opening a tip.
     await tool.getByTestId('pay-goes-up').getByRole('img', { name: /Tax credits and a year of SNAP from \$0 to \$100,000 of pay/ }).waitFor();
     assert.ok(await fits(), 'the screening overflows at 390px');
+    // T.D. 10064: from tax year 2026 the IRS pays the refunded part of these credits only when the taxpayer, or one
+    // spouse on a joint return, is a U.S. citizen, national or qualified alien on the filing day (Schedule 3-A).
+    const answerStatus = async (id) => {
+      await tool.goto(`${base}/tools/tax-credits-and-benefits-screening?step=filing&change=1`);
+      await tool.getByTestId(`button-status-${id}`).check();
+      await tool.getByRole('button', { name: 'Continue' }).click();
+      await tool.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+      await tool.getByRole('button', { name: 'See the results' }).click();
+    };
+    assert.equal(await tool.getByTestId('text-refunded-part').count(), 0, 'a yes leaves nothing out');
+    await answerStatus('no');
+    await tool.getByTestId('text-screen-refund').filter({ hasText: /^\$0$/ }).waitFor();
+    assert.match(await row('text-refunded-part'), /does not pay \$10,271 of these credits[\s\S]*T\.D\. 10064/);
+    await tool.getByTestId('text-year-total').filter({ hasText: '$732' }).waitFor();
+    assert.equal(await row('plan-refund'), 'The return: the tax site files it. No federal refund is expected.');
+    assert.doesNotMatch(await row('family-plan'), /citizen|alien|status/i, 'the plan never says how the question was answered');
+    await answerStatus('not_sure');
+    await tool.getByTestId('text-screen-refund').filter({ hasText: '$0 to $10,271' }).waitFor();
+    assert.match(await row('text-year-open-credits'), /Not counted: \$10,271 of federal credits/);
+    await answerStatus('yes');
+    await tool.getByTestId('text-screen-refund').filter({ hasText: /^\$10,271$/ }).waitFor();
+    await tool.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
     // Each utility answer on the expenses screen is at least 24 px tall (WCAG 2.5.8).
     await tool.getByRole('button', { name: 'Change answers' }).first().click();
     await tool.locator('a[href*="step=expenses&change=1"]').first().click();

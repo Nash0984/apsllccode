@@ -229,3 +229,15 @@ test('each rule explains itself with its quoted sources', () => {
   assert.ok(explained.sources.length > 0);
   for (const source of explained.sources) assert.match(source.url, /^https:\/\//u);
 });
+
+test('the screening reads the rules from one address fixed to a named release, and no build step moves the pin', () => {
+  const tools = path.resolve(import.meta.dirname, '..', 'src', 'tools');
+  const screening = JSON.parse(fs.readFileSync(path.join(tools, 'benefit-and-tax-rules', 'release.json'), 'utf8'));
+  const immigration = JSON.parse(fs.readFileSync(path.join(tools, 'benefits-by-immigration-status', 'release.json'), 'utf8'));
+  assert.equal(screening.api, immigration.api, 'both tools use the same rules address');
+  assert.match(screening.commit, /^[0-9a-f]{40}$/u);
+  for (const file of [path.resolve(import.meta.dirname, '..', 'package.json'), path.resolve(import.meta.dirname, '..', '..', '..', 'package.json')]) {
+    const scripts = JSON.parse(fs.readFileSync(file, 'utf8')).scripts ?? {};
+    assert.doesNotMatch(Object.values(scripts).join(' '), /rules:|releases\/latest/u, `${file} runs no rules fetch`);
+  }
+});
