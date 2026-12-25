@@ -181,11 +181,14 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await tool.getByTestId(`button-status-${id}`).check();
       await tool.getByRole('button', { name: 'Continue' }).click();
       await tool.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+      // The Change link keeps the capitals of "U.S." in its screen reader name.
+      await tool.getByRole('link', { name: 'Change U.S. citizen, national or qualified alien at filing' }).waitFor();
       await tool.getByRole('button', { name: 'See the results' }).click();
     };
     assert.equal(await tool.getByTestId('text-refunded-part').count(), 0, 'a yes leaves nothing out');
     await answerStatus('no');
     await tool.getByTestId('text-screen-refund').filter({ hasText: /^\$0$/ }).waitFor();
+    assert.match(await row('row-child-credit'), /Child Tax Credit over the income tax owed\s*\$2,955/);
     assert.match(await row('text-refunded-part'), /does not pay \$10,271 of these credits[\s\S]*T\.D\. 10064/);
     await tool.getByTestId('text-year-total').filter({ hasText: '$732' }).waitFor();
     assert.equal(await row('plan-refund'), 'The return: the tax site files it. No federal refund is expected.');
