@@ -268,7 +268,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     const bar = await tool.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
     assert.ok(bar.scroll <= bar.client, `the tool bar scrolls sideways: ${bar.scroll} px in ${bar.client} px`);
     const byline = await tool.locator('.status-byline').textContent();
-    assert.match(byline, /Each federal answer was checked against its law, rule or\s+court order on December 19, 2026\./u);
+    assert.match(byline, /Each federal answer was checked against its law, rule or\s+court order on December 23, 2026\./u);
     assert.match(byline, /State and city rules were read on December 19, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
     await tool.goto(`${base}/tools/benefits-by-immigration-status?step=table`);
     await tool.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();

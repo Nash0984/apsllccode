@@ -1178,7 +1178,7 @@ function HowSure({ status }: { status?: Status }) {
       </p>
       <p>
         General information on federal rules as of {AS_OF}, not legal advice or a benefits decision.
-        The tax credit refunds row is a proposed IRS rule, not a final one.
+        The tax credit refunds row reflects final IRS rule T.D. 10064 (effective February 22, 2027 for tax year 2026 returns); nonrefundable credit portions remain unaffected.
         Where the person lives can change {PLACE_PROGRAMS}; pick it on the answer.
       </p>
     </Tip>
