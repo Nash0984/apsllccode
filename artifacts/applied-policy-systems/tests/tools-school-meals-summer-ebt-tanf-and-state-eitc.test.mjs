@@ -194,3 +194,16 @@ test('a citation loses the notes on how its text was read and keeps notes on the
   const shown = tanf(family([child(4)], 0).input, family([child(4)], 0).who, 'PA', 'philadelphia').rules.flatMap((rule) => rule.sources.map((source) => source.label));
   assert.deepEqual(shown.filter((label) => /read \d{4}|DingDuff|fetch tool/u.test(label)), []);
 });
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test('TANF income exactly at the Ohio limit passes, one cent over does not, and an 18-year-old who is not a student is no minor child', () => {
+  const child = (age, extra) => ({ label: 'P', relationship: 'child', age, monthsInHome: 12, number: 'ssn_work', citizenOrResident: true, student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, ...extra });
+  const roster = { maritalStatus: 'single', taxpayer: { age: 34, number: 'ssn_work' }, keepsUpHome: true, people: [child(4), child(7)] };
+  const at = (monthly) => tanf({ ...roster, wagesCents: monthly * 12, otherIncome: false }, evaluateHousehold(roster), 'OH', '');
+  const limit = at(0).lines[1].cents;
+  assert.ok(limit > 0, 'Ohio has a TANF income limit for 3');
+  assert.equal(at(limit).result, 'may_be_eligible', 'income at the limit is within it');
+  assert.equal(at(limit + 1).result, 'not_likely', 'one cent over the limit is not');
+  const adult = { maritalStatus: 'single', taxpayer: { age: 44, number: 'ssn_work' }, keepsUpHome: true, people: [child(18)] };
+  assert.equal(tanf({ ...adult, wagesCents: 0, otherIncome: false }, evaluateHousehold(adult), 'PA', 'philadelphia').result, 'no_minor_child');
+});

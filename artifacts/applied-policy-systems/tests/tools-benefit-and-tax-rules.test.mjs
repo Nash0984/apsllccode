@@ -241,3 +241,15 @@ test('the screening reads the rules from one address fixed to a named release, a
     assert.doesNotMatch(Object.values(scripts).join(' '), /rules:|releases\/latest/u, `${file} runs no rules fetch`);
   }
 });
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test('a person turns a year older on their birthday, and a pack from another manifest is refused', async () => {
+  assert.equal(new RuleBook([]).evaluate({ op: 'ageYears', args: ['2000-02-27', '2026-02-27'] }, { facts: {}, day: '2026-02-27', stack: [] }), 26);
+  assert.equal(new RuleBook([]).evaluate({ op: 'ageYears', args: ['2000-02-27', '2026-02-26'] }, { facts: {}, day: '2026-02-26', stack: [] }), 25);
+  const { recordsFromApi } = await import('../src/tools/benefit-and-tax-rules/pinned-pack.js');
+  const record = { id: 'x', versions: [] };
+  const sha = crypto.createHash('sha256').update(JSON.stringify(record)).digest('hex');
+  const pinned = { api: 'https://rules.test', commit: 'a'.repeat(40), manifestSha256: 'b'.repeat(64), roots: [], prefixes: ['x'], runningSha256: { x: sha } };
+  const otherManifest = async () => new Response(JSON.stringify({ release: { commit: pinned.commit, manifestSha256: 'd'.repeat(64) }, rules: [{ id: 'x', sha256: sha, record }] }));
+  await assert.rejects(recordsFromApi(pinned, otherManifest), /not from the pinned release/);
+});

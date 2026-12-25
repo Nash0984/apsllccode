@@ -64,3 +64,14 @@ test("functions middleware origin check", async (t) => {
     assert.strictEqual((await onRequest({ request, next })).status, HTTP_OK);
   });
 });
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test("a POST from a look-alike origin that only starts with the site's address is refused", async () => {
+  const request = new Request("https://appliedpolicysystems.com/api/contact", {
+    method: "POST",
+    headers: { Origin: "https://appliedpolicysystems.com.evil.example", "content-type": "text/plain" },
+    body: "x",
+  });
+  const res = await onRequest({ request, next: async () => new Response("ran") });
+  assert.strictEqual(res.status, HTTP_FORBIDDEN);
+});
