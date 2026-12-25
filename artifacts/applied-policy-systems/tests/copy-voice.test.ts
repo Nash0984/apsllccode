@@ -289,3 +289,17 @@ test("every page that dates the SNAP cost share uses fiscal year 2030, never the
   assert.match(pages.guide, /H\.R\. 11270, sec\. 4102/);
   assert.match(pages.services, /through June 30, 2027/, "services names the Medicaid hold-off");
 });
+
+test("the privacy page names each tool that asks the rules service, and the page tests open every page", () => {
+  // Dec 25, 2026: the privacy page named only the screening, though the immigration lookup asks the same service.
+  const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
+  const callers = (readdirSync(new URL("../src/tools", import.meta.url), { recursive: true }) as string[])
+    .filter((name) => /\.js$/.test(name))
+    .filter((name) => /loadPinned\(\{/.test(readFileSync(new URL(`../src/tools/${name}`, import.meta.url), "utf8")));
+  assert.deepEqual([...new Set(callers.map((name) => name.split(/[\\/]/)[0]))].sort(), ["benefit-and-tax-rules", "benefits-by-immigration-status"]);
+  assert.match(privacy, /the screening and the immigration status lookup each ask the rules service/);
+  // The accessibility page says the tests open every page at phone and desktop width.
+  const pageTests = readFileSync(new URL("./browser-pages.test.mjs", import.meta.url), "utf8");
+  for (const path of Object.keys(APS_METADATA.pages)) assert.ok(pageTests.includes(`'${path}'`), `the page tests skip ${path}`);
+});
+
