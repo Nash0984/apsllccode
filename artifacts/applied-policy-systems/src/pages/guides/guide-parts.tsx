@@ -18,6 +18,7 @@ export const SOURCES = {
   fnsMeasures: 'https://www.fns.usda.gov/snap/qc/efficiency-effectiveness-measures',
   fnsCaperFy2025: 'https://www.fns.usda.gov/sites/default/files/resource-files/snap-qcfy25-caper.pdf',
   pl11921: 'https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm',
+  hr11270: 'https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/xhtml/BILLS-119hr11270enr.html',
 } as const;
 
 /** The CFR titles the guides cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */

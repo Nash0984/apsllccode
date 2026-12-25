@@ -2,6 +2,12 @@
   "$comment": "Each change to a source the tools cite, newest first: the day it was made, the tool, what changed and why. The Source changes page lists these; add an entry with every change to a tool's sources.",
   "changes": [
     {
+      "date": "2026-12-25",
+      "tool": "Medical Exemption Form Checker",
+      "change": "A source for the option to hold off on Medicaid denials and closures under the work rule, for applications and renewals that start through June 30, 2027: CMS letter SMD 26-006 (November 13, 2026). The page and its word list now name it beside the good faith effort exemption.",
+      "reason": "CMS lets a State use this option with its approval. The work rule still starts by January 1, 2027, and the State still checks who meets it."
+    },
+    {
       "date": "2026-12-19",
       "tool": "Benefits by Immigration Status",
       "change": "Pennsylvania's Medicaid answer for green card holders in the five-year wait names the groups that keep federal Medical Assistance: people under 21, and people who are pregnant or in the 12 months after a pregnancy. Virginia's Medicaid answer covers green card holders, conditional entrants and lawful temporary residents under 19 and pregnant people.",

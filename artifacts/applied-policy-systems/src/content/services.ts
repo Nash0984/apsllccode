@@ -32,7 +32,7 @@ export const SERVICES: Service[] = [
     summary:
       'We work directly with caseworkers, quality control reviewers and VITA preparers to fix the forms, notices and handoffs that break under a rule change.',
     example:
-      'The federal Medicaid work requirement takes effect January 1, 2027, unless CMS grants a jurisdiction more time through December 31, 2028. We map every exemption to the proof a caseworker can actually obtain and to the notice the person receives.',
+      'The federal Medicaid work requirement takes effect January 1, 2027, unless CMS grants a jurisdiction more time through December 31, 2028. With CMS approval, an agency can also hold off on denying or closing cases under it for applications and renewals that start through June 30, 2027. We map every exemption to the proof a caseworker can actually obtain and to the notice the person receives.',
     details: [
       'Trace a real case end to end from application to notice, capturing every handoff, rework loop and unnecessary document request.',
       'For free tax sites, separate referrals to in-person, remote and assisted self-preparation from completed returns so coordinators see where families drop off.',
@@ -53,7 +53,7 @@ export const SERVICES: Service[] = [
     summary:
       'We turn each rule, jurisdiction option and effective date into clear requirements and test cases your agency owns and runs before accepting vendor work.',
     example:
-      'The SNAP cost share begins in October 2027, the first month of fiscal year 2028 (or one to two years later for jurisdictions with the highest error rates), and hinges on each jurisdiction\'s payment error rate. We write the income, deduction and exemption checks as testable requirements so your team can verify a fix before it ships.',
+      'The SNAP cost share begins in October 2029, the first month of fiscal year 2030, and hinges on each jurisdiction\'s payment error rate for fiscal year 2027, which began October 1, 2026. We write the income, deduction and exemption checks as testable requirements so your team can verify a fix before it ships.',
     details: [
       'Write plain-language test cases with expected results covering standard households, missing evidence and mid-year rule changes.',
       'Your agency keeps full ownership of the requirements and test suite so staff can independently verify vendor releases.',

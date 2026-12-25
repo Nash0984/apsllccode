@@ -28,6 +28,12 @@ layout:
 Changes to the sources that the Applied Policy Systems tools cite, newest first. The same list is on the site at [Source changes](https://appliedpolicysystems.com/tools/source-changes), and each tool shows the day its sources were last checked beside each link.
 
 {% updates format="full" %}
+{% update date="2026-12-25" tags="fix" %}
+## Source changes, December 25, 2026
+
+* **Medical Exemption Form Checker:** A source for the option to hold off on Medicaid denials and closures under the work rule, for applications and renewals that start through June 30, 2027: CMS letter SMD 26-006 (November 13, 2026). The page and its word list now name it beside the good faith effort exemption. CMS lets a State use this option with its approval. The work rule still starts by January 1, 2027, and the State still checks who meets it.
+{% endupdate %}
+
 {% update date="2026-12-19" tags="fix" %}
 ## Source changes, December 19, 2026
 
