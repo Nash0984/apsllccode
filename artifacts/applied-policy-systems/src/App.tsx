@@ -16,6 +16,7 @@ const BenefitsByImmigrationStatus = lazy(() => import('./pages/tools/benefits-by
 const MedicalExemptionFormChecker = lazy(() => import('./pages/tools/medical-exemption-form-checker'));
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('./pages/tools/plain-language-public-benefits-glossary'));
 const SourceChanges = lazy(() => import('./pages/tools/source-changes'));
+const RulesApiGuide = lazy(() => import('./pages/tools/rules-api-guide'));
 const Guides = lazy(() => import('./pages/Guides'));
 const GuardrailsThatProtectAccess = lazy(() => import('./pages/guides/guardrails-that-protect-access'));
 const AccessMetricsForAiTools = lazy(() => import('./pages/guides/access-metrics-for-ai-tools'));
@@ -26,6 +27,7 @@ const StateAccessOptions = lazy(() => import('./pages/guides/state-access-option
 const PrworaFinalRuleOperationalReadiness = lazy(() => import('./pages/guides/prwora-final-rule-operational-readiness'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Privacy = lazy(() => import('./pages/Privacy'));
+const Accessibility = lazy(() => import('./pages/Accessibility'));
 const Terms = lazy(() => import('./pages/Terms'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -41,6 +43,7 @@ const pages = {
   '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
   '/tools/source-changes': SourceChanges,
+  '/tools/rules-api-guide': RulesApiGuide,
   '/guides': Guides,
   '/guides/guardrails-that-protect-access': GuardrailsThatProtectAccess,
   '/guides/access-metrics-for-ai-tools': AccessMetricsForAiTools,
@@ -51,6 +54,7 @@ const pages = {
   '/guides/prwora-final-rule-operational-readiness': PrworaFinalRuleOperationalReadiness,
   '/contact': Contact,
   '/privacy': Privacy,
+  '/accessibility': Accessibility,
   '/terms': Terms,
 } satisfies Record<PublicPath, ComponentType>;
 

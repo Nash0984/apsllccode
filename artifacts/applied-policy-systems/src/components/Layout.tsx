@@ -14,7 +14,7 @@ export const NAV_ITEMS = [
 
 export const CONTACT_EMAIL = 'contact@appliedpolicysystems.com';
 
-const FOOTER_ITEMS = [...NAV_ITEMS, { to: '/privacy', label: 'Privacy' }, { to: '/terms', label: 'Terms' }];
+const FOOTER_ITEMS = [...NAV_ITEMS, { to: '/privacy', label: 'Privacy' }, { to: '/accessibility', label: 'Accessibility' }, { to: '/terms', label: 'Terms' }];
 
 function SiteFooter() {
   return (

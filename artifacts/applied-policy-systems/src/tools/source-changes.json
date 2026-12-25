@@ -20,6 +20,30 @@
       "reason": "CMS lets a State use this option with its approval. The work rule still starts by January 1, 2027, and the State still checks who meets it."
     },
     {
+      "date": "2026-12-25",
+      "tool": "Benefits by Immigration Status",
+      "change": "The code lookup reads the I-94 codes for refugees (RE1 to RE5 and V93), asylees (AS1 to AS3 and V92) and Amerasian immigrants (AM1 to AM3). The SNAP rule adds that green card holders under 18 have no five-year wait (8 U.S.C. 1612(a)(2)(J)), and the USDA memo on SNAP for noncitizens under H.R. 1 opens at its address on usda.gov.",
+      "reason": "A refugee or asylee who typed one of these codes from an I-94 found no match. The SNAP answer left out the under-18 rule in the law. The memo's old address on fns.usda.gov no longer opens it."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Medical Exemption Form Checker",
+      "change": "The Medicaid checks add three groups the work rule leaves out: people who meet the work rules of their jurisdiction's cash assistance program (TANF), people in a household that gets SNAP and is not exempt from SNAP's work rules, and inmates of a public institution (42 CFR 435.554(c)(6), (7) and (9)). The notes on who may sign the form and on naming a diagnosis follow 42 CFR 435.557(f)(1)(i).",
+      "reason": "Each group is in the rule's own list, read on eCFR on December 25, 2026, and the checker had left them out."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "The text message check says when a text looks like a scam and tells someone who got it what to do: not to reply, tap a link or call a number in it, and to forward it to 7726, as the Federal Trade Commission advises. It links to the FTC's page on spam texts and to USDA's SNAP scam alerts at their current address.",
+      "reason": "USDA warns of texts that pretend to come from SNAP, and the FTC says what to do with a spam text. USDA's scam alerts page now opens at fna.usda.gov."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "A fourth tab builds a packet for answering an IRS notice or fixing a rejected e-file, in English, Spanish or both, with no names or Social Security numbers on it. Each packet links to the IRS pages and forms it rests on, and the search finds Spanish words typed with or without accent marks.",
+      "reason": "So a free tax site can hand a filer a written list of the papers and IRS steps that a notice or reject needs."
+    },
+    {
       "date": "2026-12-19",
       "tool": "Benefits by Immigration Status",
       "change": "Pennsylvania's Medicaid answer for green card holders in the five-year wait names the groups that keep federal Medical Assistance: people under 21, and people who are pregnant or in the 12 months after a pregnancy. Virginia's Medicaid answer covers green card holders, conditional entrants and lawful temporary residents under 19 and pregnant people.",

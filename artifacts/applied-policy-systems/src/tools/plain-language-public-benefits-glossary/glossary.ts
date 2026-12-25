@@ -10,6 +10,7 @@ import PARAMETERS_DATA from './schema/parameters.json' with { type: 'json' };
 import LINT_SPEC from './schema/lint_spec.json' with { type: 'json' };
 import MANIFEST from './schema/manifest.json' with { type: 'json' };
 import EXTENSION from './schema-extensions/organization-functions.json' with { type: 'json' };
+import VITA_TAX_EXTENSION from './schema-extensions/vita-tax-and-hearings.json' with { type: 'json' };
 
 export interface Jurisdiction { jurisdiction_code: string; name: string; select_label: string }
 export interface Entry {
@@ -109,13 +110,13 @@ const withoutBuildOnly = <T extends object>(rows: T[]) =>
 // The additive organization-functions terms (schema-extensions/) join the six v3 data files here. The v3 files and
 // their SHA-256 fingerprints in schema/manifest.json stay unchanged; the extension carries its own entries, bindings
 // and jurisdictions and sets no match words, so the text checker and its 58 test cases see no new entries.
-const ALL_JURISDICTIONS = [...JURISDICTIONS_DATA, ...EXTENSION.jurisdictions].sort((a, b) =>
+const ALL_JURISDICTIONS = [...JURISDICTIONS_DATA, ...EXTENSION.jurisdictions, ...VITA_TAX_EXTENSION.jurisdictions].sort((a, b) =>
   a.jurisdiction_code === 'US' ? -1 : b.jurisdiction_code === 'US' ? 1 : a.jurisdiction_code.localeCompare(b.jurisdiction_code));
 
 export const REPO = ENGINE.createRepository({
   jurisdictions: ALL_JURISDICTIONS,
-  entries: withoutBuildOnly([...ENTRIES_DATA, ...EXTENSION.entries]),
-  bindings: [...BINDINGS_DATA, ...EXTENSION.bindings],
+  entries: withoutBuildOnly([...ENTRIES_DATA, ...EXTENSION.entries, ...VITA_TAX_EXTENSION.entries]),
+  bindings: [...BINDINGS_DATA, ...EXTENSION.bindings, ...VITA_TAX_EXTENSION.bindings],
   parameters: withoutBuildOnly(PARAMETERS_DATA),
   lint_spec: LINT_SPEC,
   manifest: MANIFEST,
@@ -282,6 +283,9 @@ const NO_MATCH = 0;
 const STARTS_WORDS = 1;
 const WHOLE_WORDS = 2;
 
+/** Lower case with accent marks dropped, so a search typed without accents finds a Spanish word written with them. */
+const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/gu, '').toLowerCase();
+
 // A word that starts after the start of the field or a non-letter: "come" starts "income"? No; it starts "come in".
 // Tester: https://regex101.com/?regex=(%3F%3A%5E%7C%5B%5Ea-z0-9%5D)come&testString=come%20in%20%7C%20income
 const startsWord = (form: string) => new RegExp(`(?:^|[^a-z0-9])${escapeRegex(form)}`);
@@ -291,7 +295,7 @@ const wholeWord = (form: string) => new RegExp(`(?:^|[^a-z0-9])${escapeRegex(for
 
 /** WHOLE_WORDS when every word matches a whole word in the field, STARTS_WORDS when each starts a word. */
 function fieldMatch(field: string, tokens: string[]) {
-  const text = field.toLowerCase();
+  const text = fold(field);
   const forms = tokens.map(wordForms);
   if (!forms.every((list) => list.some((form) => startsWord(form).test(text)))) return NO_MATCH;
   return forms.every((list) => list.some((form) => wholeWord(form).test(text))) ? WHOLE_WORDS : STARTS_WORDS;
@@ -312,7 +316,7 @@ const RANK = {
 
 function matchRank(term: Term, tokens: string[]): number {
   if (tokens.length === 0) return RANK.nameStart;
-  const name = term.name.toLowerCase();
+  const name = fold(term.name);
   const phrase = escapeRegex(tokens.join(' '));
   // The search as the short form in brackets: "ipv" matches "Intentional Program Violation (IPV)".
   // Tester: https://regex101.com/?regex=%5C(ipv%5C)&testString=intentional%20program%20violation%20(ipv)
@@ -380,7 +384,7 @@ function rank(tokens: string[], jurisdiction: string, program: string): Ranked[]
 
 /** The terms that match a search, best first. With no search words, every term in program order. */
 export function lookUp(query: string, jurisdiction = 'ALL', program = 'ALL'): { terms: Term[]; searched: boolean } {
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const words = fold(query.trim()).split(/\s+/).filter(Boolean);
   const kept = words.filter((word) => !FILLER_WORDS.has(word));
   const ranked = rank(words, jurisdiction, program);
   const retried = ranked.length === 0 && kept.length > 0 && kept.length !== words.length ? rank(kept, jurisdiction, program) : ranked;
