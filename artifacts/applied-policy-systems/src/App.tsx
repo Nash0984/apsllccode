@@ -20,6 +20,7 @@ const Guides = lazy(() => import('./pages/Guides'));
 const GuardrailsThatProtectAccess = lazy(() => import('./pages/guides/guardrails-that-protect-access'));
 const AccessMetricsForAiTools = lazy(() => import('./pages/guides/access-metrics-for-ai-tools'));
 const QuestionsToAskAnAiVendor = lazy(() => import('./pages/guides/questions-to-ask-an-ai-vendor'));
+const ChecksToWriteIntoAVendorContract = lazy(() => import('./pages/guides/checks-to-write-into-a-vendor-contract'));
 const VerifyWhatTheRulesRequire = lazy(() => import('./pages/guides/verify-what-the-rules-require'));
 const StateAccessOptions = lazy(() => import('./pages/guides/state-access-options'));
 const PrworaFinalRuleOperationalReadiness = lazy(() => import('./pages/guides/prwora-final-rule-operational-readiness'));
@@ -44,6 +45,7 @@ const pages = {
   '/guides/guardrails-that-protect-access': GuardrailsThatProtectAccess,
   '/guides/access-metrics-for-ai-tools': AccessMetricsForAiTools,
   '/guides/questions-to-ask-an-ai-vendor': QuestionsToAskAnAiVendor,
+  '/guides/checks-to-write-into-a-vendor-contract': ChecksToWriteIntoAVendorContract,
   '/guides/verify-what-the-rules-require': VerifyWhatTheRulesRequire,
   '/guides/state-access-options': StateAccessOptions,
   '/guides/prwora-final-rule-operational-readiness': PrworaFinalRuleOperationalReadiness,

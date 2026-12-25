@@ -72,7 +72,8 @@ test('guides cite official sources only, and keep personal and stale links out',
 
 test('each service and the matching tool rows link to a guide', () => {
   SERVICES.forEach((service) => {
-    assert.ok(GUIDES.some(({ slug }) => slug === service.guide), `${service.id} links a real guide`);
+    assert.ok(service.guides.length > 0, `${service.id} links a guide`);
+    service.guides.forEach((linked) => assert.ok(GUIDES.some(({ slug }) => slug === linked), `${service.id} links a real guide`));
   });
   const tools = read('../src/pages/Tools.tsx');
   assert.ok(tools.includes("guides: ['verify-what-the-rules-require'],"));
@@ -83,4 +84,25 @@ test('each service and the matching tool rows link to a guide', () => {
   assert.ok(tools.includes("action: 'Open the quality control system',"));
   assert.ok(tools.includes("const OWN_SITE = 'Opens on its own site.';"));
   assert.ok(read('../src/components/Layout.tsx').includes("{ to: '/guides', label: 'Guides' },"));
+});
+
+// Dec 25, 2026: the eight contract checks. Each rule was read at its source that day. H.R. 11270, sec. 4112 is a pilot in
+// "not more than 5 States", and seven activities stay closed to its contractors.
+test('the vendor contract guide has eight checks, a matching checklist, and marks advice and the pilot', () => {
+  const text = read('../src/pages/guides/checks-to-write-into-a-vendor-contract.tsx');
+  const prose = text.replace(/\s+/g, ' ');
+  assert.equal(text.match(/<Check\n/g)?.length, 8, 'eight checks');
+  assert.equal(text.match(/^ {4}requirement: /gm)?.length, 8, 'eight checklist rows');
+  assert.equal(text.match(/<Rule>/g)?.length, 8, 'every check shows its rule');
+  assert.ok(prose.includes('Only in a new SNAP pilot: '));
+  assert.ok(prose.includes('pilots in up to 5 States'));
+  assert.ok(prose.includes("don't write its terms into the contract"));
+  assert.ok(prose.includes('No rule makes an agency score its own reviews at $0.'));
+  assert.ok(prose.includes('through December 31, 2028') && prose.includes("'June 30, 2027'") && prose.includes("'October 2029'"));
+  // 42 CFR 435.559(a) sets the start and 435.560(c) the latest end of an exemption. 7 CFR 273.12(a)(5)(vi) lets SNAP leave
+  // alone a change reported to another program that does not act on it, before the two methods for other changes.
+  assert.ok(prose.includes("cfr42('435.559', '(a)')") && prose.includes("cfr42('435.560', '(c)')"));
+  assert.ok(prose.includes('"need not act if the household reports a change for another public assistance program in which it is participating"'));
+  assert.ok(400 * 4.3 === 1720 && 1720 - 400 * 4 === 120, 'the pay example adds up');
+  assert.deepEqual(SERVICES.find(({ id }) => id === 'requirements')?.guides, ['checks-to-write-into-a-vendor-contract', 'questions-to-ask-an-ai-vendor']);
 });
