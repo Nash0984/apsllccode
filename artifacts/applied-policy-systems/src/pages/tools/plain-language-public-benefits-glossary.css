@@ -21,7 +21,8 @@
   .glossary-tabs > ul { flex-direction: column; gap: 0; border-bottom: 0; }
   .glossary-tabs [role="tab"] { min-height: 44px; padding: 0; border: 0; }
   .glossary-tabs li.is-selected [role="tab"] { border: 0; }
-  .glossary-tabs li.is-selected [role="tab"]::before { content: "\2014\00a0"; }
+  /* The mark shows which tab is open; its empty alternative text keeps it out of the tab's spoken name. */
+  .glossary-tabs li.is-selected [role="tab"]::before { content: "\2014\00a0" / ""; }
 }
 
 /* Controls: label over field, hint under label. */

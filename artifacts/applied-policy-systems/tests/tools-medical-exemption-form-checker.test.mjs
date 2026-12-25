@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 const checker = await import('../src/tools/medical-exemption-form-checker/form-checker.ts');
 const { offlinePage } = await import('../src/tools/medical-exemption-form-checker/offline-page.ts');
 const { apsOfflinePage } = await import('../src/pages/tools/medical-exemption-form-checker-download.ts');
-const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, needCitation, needMatches, LETTER, ruleCitation, rulingCitation, summarize } = checker;
+const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, medicaidCitation, needCitation, needMatches, LETTER, ruleCitation, rulingCitation, summarize } = checker;
 
 // Flesch-Kincaid grade level: 0.39 x words per sentence + 11.8 x syllables per word - 15.59. Syllables are
 // counted as vowel groups, less a silent final e, which is the usual approximation for English.
@@ -338,4 +338,12 @@ test('the hold harmless period is in the terms with the CMS letter, its end date
   assert.equal(SOURCES.goodFaith.checkedOn, checker.CHECKED_ON, 'a source with no day of its own takes the file\'s');
   const page = readFileSync(new URL('../src/pages/tools/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
   assert.match(page, /start through June 30, 2027/);
+});
+
+test('a Medicaid citation names each paragraph once', () => {
+  CHECKS.filter((check) => check.medicaid).forEach((check) => {
+    const label = medicaidCitation(check).label;
+    assert.doesNotMatch(label, /\(([a-z0-9]+)\)\(\1\)/u, `${check.id}: ${label}`);
+  });
+  assert.equal(medicaidCitation(CHECKS.find((check) => check.id === 'signers')).label, '42 CFR 435.557(f)(1)(i)');
 });
