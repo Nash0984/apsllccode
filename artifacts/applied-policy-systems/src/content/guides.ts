@@ -42,6 +42,13 @@ export const GUIDES = [
     forWhom: 'Procurement staff, agency IT, and eligibility and quality control managers',
   },
   {
+    slug: 'sample-test-cases-for-missing-wages',
+    title: 'Sample test cases for missing wages',
+    summary:
+      '13 SNAP and Medicaid cases with the result to expect, showing why a blank wage box is not zero, with the math worked by hand and a test sheet that prints on one page.',
+    forWhom: 'Agency IT, testers, policy staff and vendors',
+  },
+  {
     slug: 'verify-what-the-rules-require',
     title: 'Verify what the rules require, from data first',
     summary: 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.',

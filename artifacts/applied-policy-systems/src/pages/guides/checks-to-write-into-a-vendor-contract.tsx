@@ -1,20 +1,9 @@
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { guidePath } from '../../content/guides';
-import { Cite, GoodPractice, GuidePage, GuideTable, Rule, SOURCES, cfr7, cfr42 } from './guide-parts';
+import { Cite, GoodPractice, GuidePage, GuideTable, OnePagePrint, Rule, SOURCES, cfr7, cfr42 } from './guide-parts';
 
 const CHECKED_ON = 'December 25, 2026';
-const PRINT_CLASS = 'guide-print-checklist';
-
-/** Prints the checklist on its own: the page hides everything else while this class is on the body. */
-function usePrintChecklistOnly() {
-  useEffect(() => {
-    const after = () => { document.body.classList.remove(PRINT_CLASS); };
-    window.addEventListener('afterprint', after);
-    return () => { window.removeEventListener('afterprint', after); after(); };
-  }, []);
-  return () => { document.body.classList.add(PRINT_CLASS); window.print(); };
-}
 
 /** One check: what the contract requires, a test the agency can run, and the rule or advice behind it. */
 function Check({ name, test, children }: { name: string; test: ReactNode; children: ReactNode }) {
@@ -72,46 +61,39 @@ const CHECKLIST: { requirement: string; test: string; basis: string }[] = [
 ];
 
 function PrintableChecklist() {
-  const printChecklist = usePrintChecklistOnly();
   return (
-    <>
-      <p className="guide-screen-only">
-        Attach this page to a statement of work, then fill in the last column as you accept the work. It prints on one
-        page.
-      </p>
-      <p className="guide-screen-only">
-        <button type="button" className="usa-button" onClick={printChecklist} data-testid="button-print-checklist">
-          Print the checklist
-        </button>
-      </p>
-      <section className="guide-one-page" aria-label="Printable checklist" data-testid="section-printable-checklist">
-        <table className="usa-table usa-table--stacked usa-table--borderless guide-table">
-          <caption>Eight checks for an eligibility system or call center contract</caption>
-          <thead>
-            <tr>
-              <th scope="col">The system</th>
-              <th scope="col">Test to run</th>
-              <th scope="col">Basis</th>
-              <th scope="col">Passed on</th>
+    <OnePagePrint
+      label="Printable checklist"
+      intro="Attach this page to a statement of work, then fill in the last column as you accept the work. It prints on one page."
+      button="Print the checklist"
+      testId="checklist"
+    >
+      <table className="usa-table usa-table--stacked usa-table--borderless guide-table">
+        <caption>Eight checks for an eligibility system or call center contract</caption>
+        <thead>
+          <tr>
+            <th scope="col">The system</th>
+            <th scope="col">Test to run</th>
+            <th scope="col">Basis</th>
+            <th scope="col">Passed on</th>
+          </tr>
+        </thead>
+        <tbody>
+          {CHECKLIST.map(({ requirement, test, basis }, index) => (
+            <tr key={requirement}>
+              <th scope="row" data-label="The system">{index + 1}. {requirement}</th>
+              <td data-label="Test to run">{test}</td>
+              <td data-label="Basis">{basis}</td>
+              <td data-label="Passed on"><span className="guide-blank">Date: </span></td>
             </tr>
-          </thead>
-          <tbody>
-            {CHECKLIST.map(({ requirement, test, basis }, index) => (
-              <tr key={requirement}>
-                <th scope="row" data-label="The system">{index + 1}. {requirement}</th>
-                <td data-label="Test to run">{test}</td>
-                <td data-label="Basis">{basis}</td>
-                <td data-label="Passed on"><span className="guide-blank">Date: </span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="guide-one-page__note">
-          For SNAP and Medicaid. Rules checked {CHECKED_ON}. Your jurisdiction's own rules may ask for more. Applied
-          Policy Systems, appliedpolicysystems.com{guidePath('checks-to-write-into-a-vendor-contract')}
-        </p>
-      </section>
-    </>
+          ))}
+        </tbody>
+      </table>
+      <p className="guide-one-page__note">
+        For SNAP and Medicaid. Rules checked {CHECKED_ON}. Your jurisdiction's own rules may ask for more. Applied
+        Policy Systems, appliedpolicysystems.com{guidePath('checks-to-write-into-a-vendor-contract')}
+      </p>
+    </OnePagePrint>
   );
 }
 
@@ -136,7 +118,8 @@ export default function ChecksToWriteIntoAVendorContract() {
         and the way to reach it is our advice, we mark that part as good practice.
       </p>
       <p>
-        Want the short version? <a href="#one-page-checklist">Go to the one-page checklist</a>.
+        Want the short version? <a href="#one-page-checklist">Go to the one-page checklist</a>. Need cases to test with?
+        Start with our <Link className="usa-link" to={guidePath('sample-test-cases-for-missing-wages')}>sample test cases for missing wages</Link>.
       </p>
 
       <h2 id="checks-on-the-handoff">Four checks on the handoff</h2>

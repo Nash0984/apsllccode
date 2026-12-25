@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { PageWithIndex, type PageIndexItem } from '../../components/on-this-page';
 import { BackToTop } from '../../components/back-to-top';
 import { Link } from 'react-router';
@@ -21,6 +21,9 @@ export const SOURCES = {
   hr11270: 'https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/xhtml/BILLS-119hr11270enr.html',
   fnsTolerance: 'https://www.fns.usda.gov/snap/qc/ett',
   fnsCola: 'https://www.fns.usda.gov/snap/allotment/cola',
+  fnsColaMemo2026: 'https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf',
+  fnsColaMemo2027: 'https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf',
+  povertyGuidelines2026: 'https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines',
 } as const;
 
 /** The CFR titles the guides cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */
@@ -92,6 +95,34 @@ export function GuideTable({ caption, headers, rows }: { caption: string; header
         </tbody>
       </table>
     </div>
+  );
+}
+
+const PRINT_CLASS = 'guide-print-one-page';
+
+/** Prints a guide's one-page sheet on its own: the page hides everything else while this class is on the body. */
+function usePrintOnePage() {
+  useEffect(() => {
+    const after = () => { document.body.classList.remove(PRINT_CLASS); };
+    window.addEventListener('afterprint', after);
+    return () => { window.removeEventListener('afterprint', after); after(); };
+  }, []);
+  return () => { document.body.classList.add(PRINT_CLASS); window.print(); };
+}
+
+/** A sheet a reader can print on its own, on one Letter or A4 page, with the button that prints it. */
+export function OnePagePrint({ label, intro, button, testId, children }: { label: string; intro: string; button: string; testId: string; children: ReactNode }) {
+  const print = usePrintOnePage();
+  return (
+    <>
+      <p>{intro}</p>
+      <p>
+        <button type="button" className="usa-button" onClick={print} data-testid={`button-print-${testId}`}>{button}</button>
+      </p>
+      <section className="guide-one-page" aria-label={label} data-testid={`section-printable-${testId}`}>
+        {children}
+      </section>
+    </>
   );
 }
 
