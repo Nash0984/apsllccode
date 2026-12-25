@@ -46,6 +46,13 @@ export const GUIDES = [
       'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.',
     forWhom: 'Policy staff, eligibility supervisors and program managers',
   },
+  {
+    slug: 'prwora-final-rule-operational-readiness',
+    title: 'PRWORA final rule readiness for agencies',
+    summary:
+      'Operational readiness for Treasury\'s December 23, 2026 refundable credit rule (T.D. 10064) across revenue and human services agencies.',
+    forWhom: 'Revenue agencies, human services agencies and VITA partners',
+  },
 ] as const satisfies readonly Guide[];
 
 export type GuideSlug = (typeof GUIDES)[number]['slug'];
