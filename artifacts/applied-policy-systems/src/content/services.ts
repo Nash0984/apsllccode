@@ -20,8 +20,8 @@ export interface Service {
   details: string[];
   deliverables: string[];
   forWhom: string;
-  /** The guide that goes deeper on this service's example, shown under it on the services page. */
-  guide: GuideSlug;
+  /** The guides that go deeper on this service's example, shown under it on the services page. */
+  guides: readonly GuideSlug[];
 }
 
 export const SERVICES: Service[] = [
@@ -44,7 +44,7 @@ export const SERVICES: Service[] = [
       'Concrete operational changes ordered by effort and impact on payment accuracy',
     ],
     forWhom: 'Program leaders, local office managers and VITA coordinators.',
-    guide: 'verify-what-the-rules-require',
+    guides: ['verify-what-the-rules-require'],
   },
   {
     id: 'requirements',
@@ -65,6 +65,6 @@ export const SERVICES: Service[] = [
       'A change checklist showing what must update whenever a rule or threshold shifts',
     ],
     forWhom: 'Agency IT and procurement staff, and the vendors they hire.',
-    guide: 'questions-to-ask-an-ai-vendor',
+    guides: ['checks-to-write-into-a-vendor-contract', 'questions-to-ask-an-ai-vendor'],
   },
 ];
