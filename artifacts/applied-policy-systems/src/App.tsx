@@ -22,6 +22,7 @@ const AccessMetricsForAiTools = lazy(() => import('./pages/guides/access-metrics
 const QuestionsToAskAnAiVendor = lazy(() => import('./pages/guides/questions-to-ask-an-ai-vendor'));
 const VerifyWhatTheRulesRequire = lazy(() => import('./pages/guides/verify-what-the-rules-require'));
 const StateAccessOptions = lazy(() => import('./pages/guides/state-access-options'));
+const PrworaFinalRuleOperationalReadiness = lazy(() => import('./pages/guides/prwora-final-rule-operational-readiness'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -45,6 +46,7 @@ const pages = {
   '/guides/questions-to-ask-an-ai-vendor': QuestionsToAskAnAiVendor,
   '/guides/verify-what-the-rules-require': VerifyWhatTheRulesRequire,
   '/guides/state-access-options': StateAccessOptions,
+  '/guides/prwora-final-rule-operational-readiness': PrworaFinalRuleOperationalReadiness,
   '/contact': Contact,
   '/privacy': Privacy,
   '/terms': Terms,

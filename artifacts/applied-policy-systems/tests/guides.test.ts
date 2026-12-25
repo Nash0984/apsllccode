@@ -18,6 +18,7 @@ const OFFICIAL_HOSTS = new Set([
   'www.hhs.gov',
   'www.federalregister.gov',
   'www.govinfo.gov',
+  'www.irs.gov',
 ]);
 
 /**

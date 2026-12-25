@@ -28,6 +28,7 @@ export const APS_METADATA = {
     '/guides/access-metrics-for-ai-tools': page('Access metrics for AI tools', 'Seven measures that show whether an AI tool in a benefits program keeps eligible people enrolled, with how to count each one.'),
     '/guides/questions-to-ask-an-ai-vendor': page('Questions to ask an AI vendor', '14 questions an AI vendor should answer in writing before an agency buys a tool for SNAP or Medicaid, and the contract terms to require.'),
     '/guides/state-access-options': page('Jurisdiction choices in public benefits', 'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.'),
+    '/guides/prwora-final-rule-operational-readiness': page('PRWORA final rule readiness for agencies', 'Operational readiness for Treasury\'s December 23, 2026 refundable credit rule (T.D. 10064) across revenue and human services agencies.'),
     '/guides/verify-what-the-rules-require': page('Verify what the rules require', 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.'),
     '/contact': page('Contact', 'Tell us which benefit or tax service you run, where cases get stuck and what deadline your team faces. We reply by email to discuss scope.'),
     '/privacy': page('Privacy', 'What information this website collects and how it is used: no tracking cookies, and contact form email kept for up to 90 days, then deleted.'),
