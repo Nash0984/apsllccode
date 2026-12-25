@@ -224,6 +224,9 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.ok(heights.length >= 9, `found ${heights.length} utility answers`);
     heights.forEach((height) => { assert.ok(height >= 24, `an answer is ${height} px tall`); });
 
+    // The answers follow the visitor's day: on January 1, 2027 an asylee loses the Marketplace credit, so the count
+    // below holds for 2026, as on grahamoneill.com.
+    await tool.clock.setFixedTime(new Date('2026-12-26T17:00:00Z'));
     await tool.goto(`${base}/tools/benefits-by-immigration-status`);
     await tool.getByTestId('button-start').click();
     await tool.waitForURL(/\?step=document$/);
@@ -318,8 +321,8 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     const bar = await tool.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
     assert.ok(bar.scroll <= bar.client, `the tool bar scrolls sideways: ${bar.scroll} px in ${bar.client} px`);
     const byline = await tool.locator('.status-byline').textContent();
-    assert.match(byline, /Each federal answer was checked against its law, rule or\s+court order on December 23, 2026\./u);
-    assert.match(byline, /State and city rules were read on December 19, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
+    assert.match(byline, /Each federal answer comes from its law, rule or\s+court order, as of December 25, 2026\./u);
+    assert.match(byline, /State and city rules are as of December 25, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
     await tool.goto(`${base}/tools/benefits-by-immigration-status?step=table`);
     await tool.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
     const programLinks = tool.locator('[data-testid^="link-program-"]');
