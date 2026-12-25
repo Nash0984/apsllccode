@@ -71,7 +71,7 @@ test('answers that rest on the 2025 and 2026 changes stay as checked on December
 });
 
 test('the page labels T.D. 10064, credits the USCIS samples and is listed on Tools and the sitemap', () => {
-  assert.match(page, /final IRS rule T\.D\. 10064/);
+  assert.match(page, /T\.D\. 10064 \(91 FR 85190-85212\)/);
   assert.match(page, /Nothing you type is sent\./, 'the start screen says nothing is sent, as the other tools do');
   assert.match(page, /Handbook for Employers \(M-274\), section 13\.1/);
   assert.match(page, /not legal advice or a benefits decision/);
