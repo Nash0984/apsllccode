@@ -9,8 +9,10 @@ import { test } from 'node:test';
 const TOOL_DIR = new URL('../src/tools/plain-language-public-benefits-glossary/', import.meta.url);
 const glossary = await import('../src/tools/plain-language-public-benefits-glossary/glossary.ts');
 const { REPO, TERMS, JURISDICTIONS, BUNDLE_FINGERPRINT, OFFLINE_FILE, SAMPLES, checkText, lookUp, notCoveredHint, plainWordFixes, ruleValues } = glossary;
+const { CURE_SCENARIOS, buildCurePacket } = await import('../src/tools/plain-language-public-benefits-glossary/cure-packets.ts');
 
 const extension = JSON.parse(readFileSync(new URL('schema-extensions/organization-functions.json', TOOL_DIR), 'utf8'));
+const vitaTaxExtension = JSON.parse(readFileSync(new URL('schema-extensions/vita-tax-and-hearings.json', TOOL_DIR), 'utf8'));
 const manifest = JSON.parse(readFileSync(new URL('schema/manifest.json', TOOL_DIR), 'utf8'));
 const vectors = JSON.parse(readFileSync(new URL('schema/golden_lint_vectors.json', TOOL_DIR), 'utf8'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -61,10 +63,10 @@ test('the engine here gives every result in the 58 v3 test cases', () => {
 });
 
 test('the lookup shows every term written for residents, each with an https source', () => {
-  // The 150 v3 entries (142 written for residents) plus the additive organization-functions entries.
-  assert.equal(REPO.entries.length, 150 + extension.entries.length);
-  assert.equal(TERMS.length, 142 + extension.entries.length);
-  assert.equal(JURISDICTIONS.length, 10 + extension.jurisdictions.length);
+  // The 150 v3 entries (142 written for residents) plus the additive organization-functions and VITA/tax/hearings entries.
+  assert.equal(REPO.entries.length, 150 + extension.entries.length + vitaTaxExtension.entries.length);
+  assert.equal(TERMS.length, 142 + extension.entries.length + vitaTaxExtension.entries.length);
+  assert.equal(JURISDICTIONS.length, 10 + extension.jurisdictions.length + vitaTaxExtension.jurisdictions.length);
   TERMS.forEach((term) => {
     const links = [...term.citations, ...term.statuteCitations, ...term.federalCitations];
     assert.ok(links.length > 0, term.id);
@@ -88,7 +90,7 @@ test('search finds terms by everyday words, short forms and citations, local pro
   assert.equal(names('eitc', 'US')[0], 'tax-eitc');
   assert.deepEqual(names('medicare'), []);
   assert.match(notCoveredHint('medicare'), /Medicaid and CHIP, not Medicare/);
-  assert.equal(lookUp('').terms.length, 142 + extension.entries.length);
+  assert.equal(lookUp('').terms.length, 142 + extension.entries.length + vitaTaxExtension.entries.length);
 });
 
 test('the Medicaid work hours card works out $580 a month from the federal minimum wage', () => {
@@ -222,17 +224,37 @@ test('web addresses are found by host, and only government hosts and listed Stat
   assert.deepEqual(['dhs.pa.gov', 'compass.state.pa.us', 'www.benefitscal.com', 'peak.my.site.com', 'pa-ebt-unlock.net', 'gov.example.com'].map(isOfficialHost), [true, true, true, true, false, false]);
 });
 
-test('the sample scam-style text fails the scam checks, and the sample reminder passes all eight', () => {
+test('the sample scam-style text fails the scam checks, and the sample reminder passes all nine', () => {
   const reminder = checkTextMessage(TEXT_SAMPLES.reminder, 'en');
-  assert.equal(reminder.checks.length, 8);
+  assert.equal(reminder.checks.length, 9);
   assert.equal(reminder.passed, true, failedChecks(reminder).join());
-  assert.deepEqual(failedChecks(checkTextMessage(TEXT_SAMPLES.risky, 'en')).sort(), ['alphabet', 'fits', 'no-pin', 'no-short-link', 'not-a-notice', 'official-site'].sort());
+  assert.equal(reminder.looksLikeScam, false);
+  const risky = checkTextMessage(TEXT_SAMPLES.risky, 'en');
+  assert.deepEqual(failedChecks(risky).sort(), ['alphabet', 'fits', 'no-account-alarm', 'no-pin', 'no-short-link', 'not-a-notice', 'official-site', 'sender'].sort());
+  assert.equal(risky.looksLikeScam, true);
+});
+
+test('a fake EBT text that someone got reads clearly as a scam', () => {
+  // The kind of text USDA's SNAP scam alerts describe: a locked EBT card and a link that is not the agency's.
+  const fake = checkTextMessage('SNAP: Your EBT card is locked and you will lose benefits today. Unlock it at http://ebt-snap-help.com/unlock', 'en');
+  assert.equal(fake.looksLikeScam, true);
+  assert.ok(failedChecks(fake).includes('no-account-alarm'));
+  assert.ok(failedChecks(fake).includes('official-site'));
+  assert.ok(failedChecks(fake).includes('sender'), 'naming SNAP alone does not say who sent it');
+  assert.ok(fake.scamSigns.length >= 3);
+  assert.ok(fake.scamSigns.includes('it says a card or account has a problem'), 'each sign names what the text does');
+  assert.ok(fake.scamSigns.every((sign) => sign.startsWith('it ')), fake.scamSigns.join('; '));
+  const spanish = checkTextMessage('PAN: Su tarjeta ha sido bloqueada. Llame hoy.', 'es');
+  assert.ok(failedChecks(spanish).includes('no-account-alarm'));
+  // An agency reminder that names its office is not read as a scam, even when it names no website.
+  const plain = checkTextMessage('PA DHS SNAP reminder: Your renewal is due January 15. Call the number on your letter.', 'en');
+  assert.equal(plain.looksLikeScam, false, failedChecks(plain).join());
 });
 
 test('a warning about scams is not read as a scam, and Spanish PIN requests are caught', () => {
   const warning = checkTextMessage('SNAP: We will never ask for your PIN by text. Never click bit.ly links. Renew at www.dhs.pa.gov by Jan 15.', 'en');
   assert.deepEqual(failedChecks(warning), []);
-  assert.deepEqual(failedChecks(checkTextMessage('SNAP: Renew by Jan 15. Never click links. Go to bit.ly/renew-now', 'en')).sort(), ['no-short-link', 'official-site']);
+  assert.deepEqual(failedChecks(checkTextMessage('SNAP: Renew by Jan 15. Never click links. Go to bit.ly/renew-now', 'en')).sort(), ['no-short-link', 'official-site', 'sender'], 'a program name alone does not say who sent it');
   const spanish = checkTextMessage('PAN: Su renovación vence el 15 de enero. Responda con su PIN de tarjeta.', 'es');
   assert.ok(failedChecks(spanish).includes('no-pin'));
   assert.ok(!failedChecks(spanish).includes('alphabet'), 'Spanish letters outside the alphabet are a note, not a failure');
@@ -250,4 +272,63 @@ test('every rule value a term card shows names the day it was read in its primar
   const shown = parameters.filter((parameter) => parameter.show_on_card);
   assert.equal(shown.length, 11);
   shown.forEach((parameter) => assert.equal(parameter.last_verified_date, '2026-12-19', parameter.param_key));
+});
+
+test('cure packet builder covers all eight scenarios with .gov HTTPS sources, flags, and bilingual reminders', () => {
+  const expectedIds = ['schedule-3a', 'cp75', '5071c', 'cp12', 'cp79', 'ind-181-01', 'ind-031-04', 'seic-501-02'];
+  assert.deepEqual(CURE_SCENARIOS.map((s) => s.id), expectedIds);
+  for (const scenario of CURE_SCENARIOS) {
+    assert.ok(scenario.sources.length > 0, `${scenario.id} has sources`);
+    for (const source of scenario.sources) {
+      assert.match(source.url, /^https:\/\/[^/]*\.gov(\/|$)/, `${scenario.id} source ${source.url} is HTTPS .gov`);
+    }
+  }
+
+  const en = buildCurePacket('schedule-3a', { softwareOptOut: false, naturalizedNumident: false, hardship: false }, 'en');
+  const es = buildCurePacket('schedule-3a', { softwareOptOut: false, naturalizedNumident: false, hardship: false }, 'es');
+  const bi = buildCurePacket('schedule-3a', { softwareOptOut: true, naturalizedNumident: true, hardship: true }, 'bilingual');
+
+  assert.match(en.reminderText, /Schedule 3-A|IRS/i);
+  assert.ok(en.reminderText.length > 20);
+  assert.ok(es.reminderText.length > 20 && es.reminderText !== en.reminderText);
+  assert.equal(bi.reminderText, `${en.reminderText}\n\n${es.reminderText}`);
+  assert.ok(bi.steps.some((step) => step.id === 'flag-optout' && /opt out/i.test(step.en)), 'softwareOptOut adds opt-out step');
+  assert.ok(bi.steps.some((step) => step.id === 'flag-numident' && /Form SS-5/i.test(step.en)), 'naturalizedNumident adds Form SS-5 step');
+  assert.ok(bi.steps.some((step) => step.id === 'flag-tas-911' && /Form 911/i.test(step.en)), 'hardship adds TAS Form 911 step');
+
+  const cureCode = readFileSync(new URL('cure-packets.ts', TOOL_DIR), 'utf8');
+  ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'import('].forEach((call) => assert.ok(!cureCode.includes(call), call));
+});
+
+
+// Spanish was first written here without accent marks ("ano" for "año"). These words are never right without them.
+// Matches "ano" and "declaracion", not "año", "anotar" or "decisiones".
+// Try it: https://regex101.com/?regex=%28%3F%3C%21%5Cp%7BL%7D%29%28%3F%3Aanos%3F%7Cd%C3%ADas%7C%5Cp%7BL%7D%2Bcion%7C%5Cp%7BL%7D%2Bsion%29%28%3F%21%5Cp%7BL%7D%29&flags=giu&testString=ano%20a%C3%B1o%20anotar%20declaracion%20decisiones
+const UNACCENTED_SPANISH = /(?<!\p{L})(?:anos?|dias?|numero|digitos|linea|credito|creditos|electronic[oa]|electronicamente|medic[oa]s?|conyuges?|proxima|tramite|segun|mas|envie|reenvie|espanol|\p{L}+cion|\p{L}+sion)(?!\p{L})/iu;
+
+test('Spanish text carries its accent marks', () => {
+  const spanish = [];
+  for (const scenario of CURE_SCENARIOS) {
+    spanish.push(scenario.titleEs, scenario.deadlineEs, scenario.summaryEs, scenario.reminderEs, ...scenario.steps.map((step) => step.es));
+  }
+  const flagged = buildCurePacket(CURE_SCENARIOS[0].id, { softwareOptOut: true, naturalizedNumident: true, hardship: true }, 'es');
+  spanish.push(...flagged.steps.map((step) => step.es));
+  const walk = (value) => {
+    if (Array.isArray(value)) value.forEach(walk);
+    else if (value && typeof value === 'object') {
+      if (value.term_lang === 'es') spanish.push(value.term.split(' (')[0], value.resident_plain_term_es ?? '');
+      Object.values(value).forEach(walk);
+    }
+  };
+  walk(vitaTaxExtension);
+  for (const text of spanish) assert.doesNotMatch(text, UNACCENTED_SPANISH, text);
+  const page = readFileSync(new URL('../src/pages/tools/plain-language-public-benefits-glossary-cure.tsx', import.meta.url), 'utf8');
+  assert.ok(!page.includes('Espanol'), 'the language menu says Español');
+});
+
+test('a search finds a Spanish term with or without its accent marks', () => {
+  const id = TERMS.find((term) => term.name.startsWith('Notificación de Acción Tomada'))?.id;
+  assert.ok(id, 'the Puerto Rico notice term is in the glossary');
+  assert.ok(names('notificacion de accion tomada').includes(id));
+  assert.ok(names('notificación de acción tomada').includes(id));
 });

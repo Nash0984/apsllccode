@@ -287,6 +287,17 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('list-check-findings').waitFor();
     await tool.goBack();
     await tool.getByTestId('input-lookup-search').waitFor();
+    // Dec 25, 2026, as on grahamoneill.com: a text that looks like a scam says so and tells someone who got it what to
+    // do, and the fourth tab builds a cure packet.
+    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary?view=text`);
+    await tool.getByTestId('button-sample-risky').click();
+    await tool.getByTestId('text-message-verdict').filter({ hasText: /^This looks like a scam text\. It misses 8 checks of 9\./u }).waitFor();
+    assert.match(await tool.getByTestId('text-message-scam-advice').innerText(), /If you got this text[\s\S]*Do not reply[\s\S]*7726/u);
+    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary?view=cure`);
+    await tool.getByTestId('panel-cure-builder').waitFor();
+    await tool.getByTestId('cure-packet-sheet').waitFor();
+    assert.ok((await tool.getByTestId('cure-reminder-text').innerText()).length > 20, 'the cure packet has a reminder');
+    assert.ok(await fits(), 'the cure packet overflows at 390px');
     const glossaryCopy = await tool.request.get(`${base}/downloads/plain-language-public-benefits-glossary.html`);
     assert.equal(glossaryCopy.status(), 200, 'the glossary copy is served');
     assert.ok(await fits(), 'the glossary overflows at 390px');

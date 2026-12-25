@@ -20,6 +20,15 @@ const scanned = [
 ];
 const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.json', '.html', '.css', '.svg', '.vtt', '.txt']);
 const marks = /[^\x00-\x7f]/u;
+// Spanish text keeps its own spelling, as on grahamoneill.com since December 25, 2026: in the files that hold the
+// glossary's Spanish (the cure packets and the tax and hearing terms), the letters and marks of Spanish words are
+// allowed, and every other mark, a dash or a curly quote, still fails.
+const spanishFiles = new Set([
+  'src/pages/tools/plain-language-public-benefits-glossary-cure.tsx',
+  'src/tools/plain-language-public-benefits-glossary/cure-packets.ts',
+  'src/tools/plain-language-public-benefits-glossary/schema-extensions/vita-tax-and-hearings.json',
+].map((file) => path.join(root, file)));
+const marksBesideSpanish = /[^\x00-\x7f\u00c1\u00c9\u00cd\u00d1\u00d3\u00da\u00dc\u00e1\u00e9\u00ed\u00f1\u00f3\u00fa\u00fc\u00a1\u00bf]/u;
 
 function files(entry) {
   const stat = fs.statSync(entry);
@@ -27,11 +36,15 @@ function files(entry) {
   return fs.readdirSync(entry).flatMap((name) => files(path.join(entry, name)));
 }
 
+test('the Spanish files are still there, so the allowance above covers real files', () => {
+  for (const file of spanishFiles) assert.ok(fs.existsSync(file), `${path.relative(root, file)} is gone; drop it from the list`);
+});
+
 test('site text has no accented letters or typographic marks', () => {
   const found = [];
   for (const file of scanned.filter((entry) => fs.existsSync(entry)).flatMap(files)) {
     fs.readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
-      const hit = line.match(marks);
+      const hit = line.match(spanishFiles.has(file) ? marksBesideSpanish : marks);
       if (hit) found.push(`${path.relative(repo, file)}:${index + 1} has U+${hit[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`);
     });
   }

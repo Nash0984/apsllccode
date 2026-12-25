@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 const checker = await import('../src/tools/medical-exemption-form-checker/form-checker.ts');
 const { offlinePage } = await import('../src/tools/medical-exemption-form-checker/offline-page.ts');
 const { apsOfflinePage } = await import('../src/pages/tools/medical-exemption-form-checker-download.ts');
-const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, needCitation, needMatches, LETTER, ruleCitation, rulingCitation, summarize } = checker;
+const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, medicaidCitation, needCitation, needMatches, LETTER, ruleCitation, rulingCitation, summarize } = checker;
 
 // Flesch-Kincaid grade level: 0.39 x words per sentence + 11.8 x syllables per word - 15.59. Syllables are
 // counted as vowel groups, less a silent final e, which is the usual approximation for English.
@@ -259,7 +259,8 @@ test('the front-facing copy says SNAP and Medicaid, not SNAP alone', () => {
 // Medicaid leaves out of its work rule. The letter gives the statement each rule asks for and invents nothing.
 test('"Do I need a form?" lists the ways to skip a form, each with its source paragraph', () => {
   const ids = NEED_FORM.items.map((item) => item.id);
-  assert.deepEqual(ids, ['snap-benefits', 'snap-obvious', 'records', 'mc-parent', 'mc-veteran', 'mc-indian', 'mc-foster', 'mc-pregnant', 'mc-treatment']);
+  assert.deepEqual(ids, ['snap-benefits', 'snap-obvious', 'records', 'mc-parent', 'mc-veteran', 'mc-indian', 'mc-foster', 'mc-tanf', 'mc-snap-household', 'mc-pregnant', 'mc-treatment', 'mc-inmate']);
+  assert.deepEqual(['mc-tanf', 'mc-snap-household', 'mc-inmate'].map((id) => needCitation(NEED_FORM.items.find((item) => item.id === id).cites[0]).label), ['42 CFR 435.554(c)(6)', '42 CFR 435.554(c)(7)', '42 CFR 435.554(c)(9)'], 'the three Medicaid groups the list once left out');
   NEED_FORM.items.forEach((item) => {
     assert.ok(item.programs.length > 0 && item.programs.every((program) => ['snap', 'medicaid'].includes(program)), item.id);
     assert.ok(item.cites.length > 0 && item.cites.every((cite) => cite.source in SOURCES && /^\(/.test(cite.detail)), item.id);
@@ -337,4 +338,12 @@ test('the hold harmless period is in the terms with the CMS letter, its end date
   assert.equal(SOURCES.goodFaith.checkedOn, checker.CHECKED_ON, 'a source with no day of its own takes the file\'s');
   const page = readFileSync(new URL('../src/pages/tools/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
   assert.match(page, /start through June 30, 2027/);
+});
+
+test('a Medicaid citation names each paragraph once', () => {
+  CHECKS.filter((check) => check.medicaid).forEach((check) => {
+    const label = medicaidCitation(check).label;
+    assert.doesNotMatch(label, /\(([a-z0-9]+)\)\(\1\)/u, `${check.id}: ${label}`);
+  });
+  assert.equal(medicaidCitation(CHECKS.find((check) => check.id === 'signers')).label, '42 CFR 435.557(f)(1)(i)');
 });

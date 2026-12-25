@@ -129,6 +129,8 @@ test("the site and its contact messages show only the public contact address", (
       if (/@(?:[\w-]+\.)*(?:example\.\w+|agency\.gov|dhs\.gov)$/.test(address)) continue; // form placeholders
       // The screening's consent forms quote Rev. Proc. 2013-14's mandatory statement word for word, with TIGTA's address.
       if (address === "complaints@tigta.treas.gov" && file.endsWith("tax-credits-and-benefits-screening-consents.tsx")) continue;
+      // The glossary's hearing terms name where a jurisdiction's agency takes a written appeal, as its own rules give it.
+      if (/\.gov$/.test(address) && file.endsWith("schema-extensions/vita-tax-and-hearings.json")) continue;
       assert.strictEqual(address, "contact@appliedpolicysystems.com", `${file} shows ${address}`);
     }
   }
