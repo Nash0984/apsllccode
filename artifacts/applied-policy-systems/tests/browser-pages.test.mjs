@@ -54,7 +54,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
     try {
-      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/contact', '/privacy', '/terms', '/not-a-page']) {
+      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
         await page.goto(`${base}${route}`);
         await page.getByRole('heading', { level: 1 }).waitFor();
         assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
@@ -313,6 +313,15 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await tool.getByRole('heading', { level: 1 }).waitFor();
       assert.ok(await fits(), `${route} overflows at 320px`);
     }
+
+    // Dec 25, 2026: on a wide screen the glossary's five tool bar links wrap beside its name, and none sits cut off
+    // behind a hidden scroll.
+    await tool.setViewportSize({ width: 1440, height: 900 });
+    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary`);
+    await tool.getByRole('heading', { level: 1 }).waitFor();
+    const wideBar = await tool.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
+    assert.ok(wideBar.scroll <= wideBar.client, `the glossary tool bar hides links: ${wideBar.scroll} px in ${wideBar.client} px`);
+    await tool.setViewportSize({ width: 320, height: 700 });
 
     // Dec 19, 2026, as on grahamoneill.com: at 320 px the tool bar wraps in place of scrolling sideways, the table's
     // hidden column headings give way to one link per program, and B2 on an I-94 reads as a visa holder.
