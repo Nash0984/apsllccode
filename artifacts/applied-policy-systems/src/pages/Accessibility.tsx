@@ -25,7 +25,7 @@ export default function Accessibility() {
         <h2>Known problems</h2>
         <ul>
           <li>The site is in English. The glossary has some Spanish, and a fluent Spanish reader hasn't checked it yet.</li>
-          <li>The walkthrough videos have no sound. Each one has written scene descriptions, which you can read as text.</li>
+          <li>Most walkthrough videos have no sound. Each one has written scene descriptions, which you can read as text. The quality control system videos have spoken narration and captions.</li>
         </ul>
         <p>
           This statement covers appliedpolicysystems.com. The <Link to="/tools">Tools</Link> page also links to systems at
