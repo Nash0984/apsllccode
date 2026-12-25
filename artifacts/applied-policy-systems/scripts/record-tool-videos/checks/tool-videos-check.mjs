@@ -2,11 +2,11 @@
 // The walkthrough videos: the caption file format, that each tool video has its recording script and files, and that
 // every video on the site, the tools' and the quality control system's, states its true length and has its captions as text.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { PROGRAM_CASE_VIDEOS, QC_OVERVIEW, QC_WALKTHROUGHS, TOOL_VIDEOS } from '../../../src/content/tool-videos.ts';
+import { PROGRAM_CASE_VIDEOS, QC_FIRST, QC_WALKTHROUGHS, TOOL_VIDEOS } from '../../../src/content/tool-videos.ts';
 import { buildVtt, vttTime } from '../recording.mjs';
 import { VIDEOS, captionText } from '../record-tool-videos.mjs';
 
@@ -63,7 +63,7 @@ function mp4Seconds(file) {
 test('every video on the site states its length to the nearest second', () => {
   const videos = [
     ...Object.values(TOOL_VIDEOS).map((video) => [video.file, video.seconds]),
-    ...[QC_OVERVIEW, ...QC_WALKTHROUGHS].map((video) => [`qc-platform/${video.id}`, video.seconds]),
+    ...[QC_FIRST, ...QC_WALKTHROUGHS].map((video) => [`qc-platform/${video.id}`, video.seconds]),
     ...PROGRAM_CASE_VIDEOS.map((video) => [`program-cases/${video.id}`, video.seconds]),
   ];
   for (const [file, seconds] of videos) {
@@ -76,7 +76,7 @@ test('every video has its poster, captions and the captions as text, and the tex
     const vtt = readFileSync(path.join(videoDir, `${video.file}.vtt`), 'utf8');
     assert.equal(readFileSync(path.join(videoDir, `${video.file}.txt`), 'utf8'), captionText(video.title, vtt), `${video.file}.txt`);
   }
-  for (const video of [QC_OVERVIEW, ...QC_WALKTHROUGHS]) {
+  for (const video of [QC_FIRST, ...QC_WALKTHROUGHS]) {
     for (const ext of ['mp4', 'jpg', 'vtt', 'txt']) {
       assert.ok(existsSync(path.join(videoDir, 'qc-platform', `${video.id}.${ext}`)), `qc-platform/${video.id}.${ext} is missing`);
     }
@@ -88,6 +88,15 @@ test('every video has its poster, captions and the captions as text, and the tex
       assert.ok(existsSync(path.join(videoDir, 'program-cases', `${video.id}.${ext}`)), `program-cases/${video.id}.${ext} is missing`);
     }
   }
+});
+
+test('the quality control video folder holds only the listed videos, named as its videos.json names them', () => {
+  const folder = path.join(videoDir, 'qc-platform');
+  const listed = [QC_FIRST, ...QC_WALKTHROUGHS];
+  const manifest = JSON.parse(readFileSync(path.join(folder, 'videos.json'), 'utf8'));
+  assert.deepEqual(listed.map(({ id, title }) => ({ id, title })), manifest.map(({ id, title }) => ({ id, title })));
+  const files = listed.flatMap(({ id }) => ['mp4', 'jpg', 'vtt', 'txt'].map((ext) => `${id}.${ext}`));
+  assert.deepEqual(readdirSync(folder).sort(), [...files, 'videos.json'].sort());
 });
 
 test('captionText keeps each caption, drops cue numbers and times, and puts the title first', () => {

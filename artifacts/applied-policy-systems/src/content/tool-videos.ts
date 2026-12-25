@@ -1,6 +1,6 @@
 /**
- * Every walkthrough video on the site. The videos have no sound, so each has a caption file (.vtt) and the same
- * captions as text (.txt). A test checks each `seconds` against its MP4.
+ * Every walkthrough video on the site, each with a caption file (.vtt) and the same captions as text (.txt). Only the
+ * quality control system videos have sound. A test checks each `seconds` against its MP4.
  *
  * The five tool videos are made by scripts/record-tool-videos. Re-run the recording after a tool changes, then update
  * its seconds here. `shows` says in words what happens on screen.
@@ -60,19 +60,14 @@ export const PROGRAM_CASE_VIDEOS: readonly ProgramCaseVideo[] = [
  */
 export interface QcVideo { id: string; title: string; seconds: number }
 
-/** The overview, shown open on the Tools page row. */
-export const QC_OVERVIEW: QcVideo = { id: '01-overview', title: 'A QC director starts the week', seconds: 40 };
+/** The first video, shown open on the Tools page row. */
+export const QC_FIRST: QcVideo = { id: '01-rent-variance', title: 'A reviewer finds a rent variance', seconds: 88 };
 
-/** The focused walkthroughs, under the overview. */
+/** The other walkthroughs, under the first, in the order they are watched. */
 export const QC_WALKTHROUGHS: readonly QcVideo[] = [
-  { id: '02-reviewer-submission', title: 'A reviewer finishes a case and sends it on', seconds: 41 },
-  { id: '03-supervisory-clearance', title: "A supervisor clears a reviewer's case", seconds: 30 },
-  { id: '04-casework', title: 'A supervisor runs the casework day', seconds: 42 },
-  { id: '05-policy', title: 'A reviewer checks policy before deciding', seconds: 30 },
-  { id: '06-quality', title: 'A director checks that reviews are accurate', seconds: 43 },
-  { id: '07-performance', title: 'A director prepares the monthly report', seconds: 51 },
-  { id: '08-administration', title: "A new system administrator's first day", seconds: 37 },
-  { id: '09-integrations-ai', title: 'A director checks connections and AI governance', seconds: 32 },
-  { id: '10-reviewer-work-queue', title: 'A reviewer works through assigned cases', seconds: 33 },
-  { id: '11-policy-reader', title: 'A reviewer reads the policy behind a rule', seconds: 24 },
+  { id: '02-rule-check', title: 'A reviewer checks the rule', seconds: 50 },
+  { id: '03-supervisory-clearance', title: 'A supervisor clears the review', seconds: 41 },
+  { id: '04-monthly-rate', title: "A director gets the month's rate", seconds: 62 },
+  { id: '05-error-actions', title: 'A director acts on the errors', seconds: 44 },
+  { id: '06-reviewer-access', title: 'An administrator gives a new reviewer access', seconds: 31 },
 ];

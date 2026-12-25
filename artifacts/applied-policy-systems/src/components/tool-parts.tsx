@@ -280,11 +280,11 @@ export function videoLength(totalSeconds: number) {
 }
 
 /**
- * A silent walkthrough video, drawn the same way everywhere on the site: the player, a caption with its title and
+ * A walkthrough video, silent unless `narrated`, drawn the same way everywhere on the site: the player, a caption with its title and
  * length, its captions as text, and an optional account in words of what happens on screen (WCAG 2.2 success
  * criterion 1.2.1). It loads only when played, unless `preload` asks for its first frame's details.
  */
-export function WalkthroughVideo({ path, poster, title, seconds, width, height, shows, preload = 'none', testId }: {
+export function WalkthroughVideo({ path, poster, title, seconds, width, height, shows, narrated = false, preload = 'none', testId }: {
   /** The video's address under public/videos, without its extension. */
   path: string;
   /** The poster image's address under public/videos. */
@@ -294,6 +294,8 @@ export function WalkthroughVideo({ path, poster, title, seconds, width, height, 
   width: number;
   height: number;
   shows?: string;
+  /** It has spoken narration, and its captions are part of the picture. */
+  narrated?: boolean;
   preload?: 'none' | 'metadata';
   testId: string;
 }) {
@@ -318,7 +320,7 @@ export function WalkthroughVideo({ path, poster, title, seconds, width, height, 
           <track kind="descriptions" src={`${root}${path}.vtt`} srcLang="en" label="Scene descriptions" />
           <a href={`${root}${path}.mp4`}>Download the video: {title}</a>
         </video>
-        <figcaption id={id} className="tool-video-note">{title}. {videoLength(seconds)}, no sound. The captions in the video say what each step does.</figcaption>
+        <figcaption id={id} className="tool-video-note">{title}. {videoLength(seconds)}, {narrated ? 'with spoken narration' : 'no sound'}. The captions in the video say what each step does.</figcaption>
       </figure>
       {shows && (
         <details className="tools-tip">
