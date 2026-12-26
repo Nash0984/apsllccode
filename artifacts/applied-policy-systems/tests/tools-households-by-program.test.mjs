@@ -21,9 +21,10 @@ const roster = (people, overrides = {}) => ({ maritalStatus: 'single', taxpayer:
 const screen = (input, code) => medicaidAndChip(input, evaluateHousehold(input), code);
 const byKey = (result, key) => result.people.find((entry) => entry.key === key);
 
-test('the jurisdiction list matches the copied income standards records, one for each State and DC', () => {
+test('the copied income standards records are one for each State and DC, and three territories the screening does not offer', () => {
   assert.equal(JURISDICTIONS.length, 51);
-  assert.deepEqual(JURISDICTIONS.map((entry) => `medicaid.magi-income-standards.${entry.code.toLowerCase()}`).sort(), [...STANDARDS_IDS].sort());
+  const offered = JURISDICTIONS.map((entry) => entry.code.toLowerCase());
+  assert.deepEqual([...offered, 'gu', 'pr', 'vi'].map((code) => `medicaid.magi-income-standards.${code}`).sort(), [...STANDARDS_IDS].sort());
 });
 
 test('the sample family in Pennsylvania: the parent in the adult group, both children in Medicaid', () => {
