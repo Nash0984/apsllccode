@@ -161,3 +161,17 @@ test('a member who may be an ineligible non-citizen: SNAP can\'t tell, and no ot
   assert.equal(summary.links.some((link) => /SNAP/u.test(link.opens ?? '') && link.id === 'schoolMeals'), false);
   assert.doesNotMatch(row(summary, 'schoolMeals').nextStep, /SNAP records/u);
 });
+
+test('when SNAP is not likely, the summary gives the SNAP check\'s own reason and next step', () => {
+  const at = (extra) => {
+    const snap = snapScreen({ ...SAMPLE_HOUSEHOLD, ...extra });
+    return row(crossEnrollment(visit({ snap: { ...snapLikely, likely: snap.eligible, notLikely: snapNotLikely(snap), benefitCents: snap.benefitCents } })), 'snap');
+  };
+  const over = at({ wagesCents: 6000000 });
+  assert.deepEqual([over.outcome, over.answer, over.nextStep], ['not_likely', 'wages are over Pennsylvania\'s SNAP limit', 'The SNAP agency decides.']);
+  assert.equal(at({ wagesCents: 4500000 }).answer, 'income after costs is too high for a SNAP amount');
+  assert.equal(at({ jurisdiction: 'KS', liquidResourcesCents: 500000 }).answer, 'cash and bank accounts are over the SNAP limit');
+  const unplaced = at({ wagesCents: 4500000, jurisdiction: '' });
+  assert.match(unplaced.answer, /federal SNAP limit, but many jurisdictions use a higher one/);
+  assert.match(unplaced.nextStep, /^Apply anyway/);
+});
