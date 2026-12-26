@@ -66,13 +66,13 @@ export const STATEMENTS = {
 
 /** Each use the consent to use offers: its name and the intake answers it reads. */
 export const USES: { id: UseId; name: string; reads: string }[] = [
-  { id: 'snap', name: 'SNAP screening', reads: 'Reads the State, the household members, their ages and what kind of identification number each has, the answer to the citizenship and status question if it was asked, who buys food together, W-2 wages, whether anyone had income other than wages or gets disability benefits, whether the household is a destitute farmworker household, rent or mortgage, the utilities it pays, child care, medical costs, and its cash and bank accounts.' },
+  { id: 'snap', name: 'SNAP screening', reads: 'Reads the State and, in Alaska and New York, the area, the household members, their ages and what kind of identification number each has, the answer to the citizenship and status question if it was asked, who buys food together, W-2 wages, whether anyone had income other than wages or gets disability benefits, whether the household is a destitute farmworker household, rent or mortgage, the utilities it pays, child care, medical costs, and its cash and bank accounts.' },
   { id: 'medicaidAndChip', name: 'Medicaid and CHIP screening', reads: `Reads the State, the household members, their ages, who is pregnant or had a pregnancy end in the last 6 months and whether it ended on or after ${POSTPARTUM_PERIOD_FROM_WORDS}, who the return claims, the answer to the citizenship and status question if it was asked, W-2 wages, and whether anyone had income other than wages.` },
   { id: 'wic', name: 'WIC screening', reads: 'Reads the State, the household members, their ages, who is pregnant, breastfeeding or had a pregnancy end in the last 6 months, W-2 wages, and whether anyone had income other than wages. Uses the SNAP and Medicaid results only when those checks are chosen too.' },
   { id: 'liheap', name: 'LIHEAP screening', reads: 'Reads the State, how many people live in the home, who the return claims, W-2 wages, and whether anyone had income other than wages. Uses the SNAP result only when that check is chosen too.' },
   { id: 'schoolMeals', name: 'School meals screening (free or reduced price)', reads: 'Reads the State, how many people live in the home, who the return claims, which children go to a school that serves school meals, which are foster, homeless, migrant or runaway children or in Head Start, W-2 wages, and whether anyone had income other than wages. Uses the SNAP result only when that check is chosen too.' },
   { id: 'summerEbt', name: 'Summer EBT screening', reads: 'Reads the State, how many people live in the home, who the return claims, the children\'s ages, which go to a school that serves school meals, which are foster, homeless, migrant or runaway children or in Head Start, W-2 wages, and whether anyone had income other than wages. Uses the SNAP result only when that check is chosen too.' },
-  { id: 'tanf', name: 'TANF cash assistance screening', reads: 'Reads the State and, in Pennsylvania, the county, the household members, their ages, who is a full-time student or pregnant, who the return claims, W-2 wages, and whether anyone had income other than wages.' },
+  { id: 'tanf', name: 'TANF cash assistance screening', reads: 'Reads the State and, in Pennsylvania, the county, the household members, their ages, who is a full-time student or pregnant, who the return claims, W-2 wages, whether anyone had income other than wages, and what the household pays for rent or mortgage, utilities and child care. In New York it also reads whether the household lives in New York City, in Nassau or Suffolk, or elsewhere.' },
 ];
 
 export const CONSENT_SOURCES = [
@@ -239,14 +239,14 @@ function PartiesOnForm({ parties }: { parties: Parties }) {
   );
 }
 
-/** Both consent forms. The consent to disclose shows only when Part I says where the household lives. */
+/** Both consent forms. The consent to disclose shows only when the intake says where the household lives. */
 export function ConsentsScreen({ heading, consents, errors, fieldId, onChange, place, referralFields, today, tip }: {
   heading: ReactNode;
   consents: Consents;
   errors: ConsentErrors;
   fieldId: (key: string) => string;
   onChange: (next: Consents) => void;
-  /** Where the household lives, or null when Part I leaves it blank. */
+  /** Where the household lives, or null when the intake leaves it blank. */
   place: string | null;
   referralFields: ReferralField[];
   today: string;
@@ -312,7 +312,7 @@ export function ConsentsScreen({ heading, consents, errors, fieldId, onChange, p
           <div className="usa-alert usa-alert--info usa-alert--slim screener-alert">
             <div className="usa-alert__body">
               <p className="usa-alert__text">
-                Part I does not say where the household lives, so there is no agency to name and no referral to sign.
+                The intake does not say where the household lives, so there is no agency to name and no referral to sign.
               </p>
             </div>
           </div>

@@ -117,12 +117,12 @@ function headline(findings: (Finding | null)[], total: number): { figure: string
   if (misses > 0) {
     return {
       figure: `${misses} of ${total}`,
-      words: misses === 1 ? 'part of this form doesn\'t fully match the federal rule' : 'parts of this form don\'t fully match the federal rule',
+      words: misses === 1 ? 'parts of this form doesn\'t fully match the federal rule' : 'parts of this form don\'t fully match the federal rule',
       breakdown,
       next: 'This is the federal minimum for each part. A State or agency may ask for more. Ask what the agency needs, and whether it takes the model form.',
     };
   }
-  if (open > 0) return { figure: `${open} of ${total}`, words: open === 1 ? 'part of this form needs a second look' : 'parts of this form need a second look', breakdown, next: 'Look at the form again, then change your answer below.' };
+  if (open > 0) return { figure: `${open} of ${total}`, words: open === 1 ? 'parts of this form needs a second look' : 'parts of this form need a second look', breakdown, next: 'Look at the form again, then change your answer below.' };
   return { figure: `${total} of ${total}`, words: 'parts of this form match the federal rule', breakdown, next: 'The form asks only what the rule asks.' };
 }
 
@@ -174,7 +174,7 @@ function SharedRuleLine({ check }: { check: Check }) {
   const records = rulesForCheck(check.id, todayIso());
   if (records.length === 0) return null;
   const named = records.map(({ rule, version }) => `${rule.title}${version ? `, in force since ${longDate(version.effective.from)}` : ''}`);
-  return <p className="checker-rule-record" data-testid={`text-shared-rule-${check.id}`}>Shared rule: {named.join('; ')}.</p>;
+  return <p className="checker-rule-record" data-testid={`text-shared-rule-${check.id}`}>Rule record this check uses: {named.join('; ')}.</p>;
 }
 
 /** A closed tip beside the part it explains: the rule in plain words, in its own words, and its source. */
@@ -463,9 +463,10 @@ export default function MedicalExemptionFormChecker() {
         <dl className="checker-review">
           {checks.map((entry, index) => {
             const finding = findings[index];
+            const shownPrograms = entry.programs.filter((id) => program === 'both' || id === program);
             return (
               <div key={entry.id} className="checker-review-row" data-testid={`row-review-${entry.id}`}>
-                <dt>{entry.name}<span className="checker-program-tags"> ({entry.programs.map((entry) => PROGRAMS[entry].name).join(' and ')})</span></dt>
+                <dt>{entry.name}<span className="checker-program-tags"> ({shownPrograms.map((id) => PROGRAMS[id].name).join(' and ')})</span></dt>
                 <dd>
                   {finding ? <StatusLabel verdict={finding.verdict} /> : <span className="checker-status checker-status-unsure">Not answered</span>}
                   <p>{finding ? finding.finding : 'You have not answered this question yet.'}</p>
@@ -586,6 +587,7 @@ export default function MedicalExemptionFormChecker() {
         <article className="letter" aria-label="The letter" data-testid="letter">
           {lines.map((line) => <p key={line}>{line}</p>)}
           <p className="letter-sign">
+            Signature: ______________________<br />
             {letter.signer || '______________________'}<br />
             {letter.title || '______________________'}<br />
             {letter.phone || '______________________'}<br />
@@ -603,7 +605,7 @@ export default function MedicalExemptionFormChecker() {
     screen = (
       <div className={`${screenClass} model-form-step`} key={MODEL}>
         <BackLink to={START} onBack={() => { goBack(START); }} />
-        <h1 ref={headingRef} tabIndex={-1}>A model form that follows the rule</h1>
+        <h1 ref={headingRef} tabIndex={-1}>A model form that follows the rules</h1>
         <p className="checker-intro">Agencies decide which forms they take, so ask the worker first. Fill it in here or print it blank.</p>
         <form className="model-form" aria-labelledby="model-form-title" onSubmit={(event) => { event.preventDefault(); }}>
           <h2 id="model-form-title">{MODEL_FORM.title}</h2>
