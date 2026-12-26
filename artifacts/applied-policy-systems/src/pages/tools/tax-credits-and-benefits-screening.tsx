@@ -2,6 +2,7 @@ import '../../styles/uswds-tools.css';
 import './tax-credits-and-benefits-screening.css';
 import { Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router';
+import { FilingSeasonFacts, RefundRuleStatus } from '../../components/refund-rule-status';
 import { ToolAbout, ToolBar, ToolFacts, money, ToolWalkthrough } from '../../components/tool-parts';
 import { TOOL_VIDEOS } from '../../content/tool-videos';
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD } from '../../tools/tax-credits-and-benefits-screening/sample-family.js';
@@ -738,7 +739,7 @@ export default function TaxCreditsAndBenefitsScreening() {
     <div className="tool-page screener uswds-tool">
       <ToolBar
         name={TOOL_NAME}
-        links={screen === 'start' || screen === 'results' ? [{ href: '#tool-about-title', label: 'How it works' }] : []}
+        links={screen === 'start' || screen === 'results' ? [{ href: '#refund-rule-status', label: 'Refund rule' }, { href: '#tool-about-title', label: 'How it works' }] : []}
       />
 
       <div id="screener" key={screen} className={`screener-screen${question ? ' screener-screen-intake' : ' screener-screen-wide'}${moved ? ' screener-screen-moved' : ''}`}>
@@ -800,6 +801,10 @@ export default function TaxCreditsAndBenefitsScreening() {
                           not married, paid more than half the cost of the home and had a qualifying child there for
                           more than half the year can file as head of household, which usually means a bigger refund.
                         </p>
+                        <p>
+                          A married taxpayer may be able to as well, if the spouse lived apart for the last 6 months of the
+                          year or was a nonresident alien. This screen does not work that out, and the decision tree does.
+                        </p>
                         <p>Source: <a href="https://www.irs.gov/pub/irs-pdf/p4012.pdf" target="_blank" rel="noreferrer">Publication 4012<span className="sr-only"> (opens in a new tab)</span></a>.</p>
                       </Tip>
                     )}
@@ -811,7 +816,12 @@ export default function TaxCreditsAndBenefitsScreening() {
                     onChange={(statusAtFiling) => {
                       changeAnswers((current) => ({ ...current, household: { ...current.household, statusAtFiling } }));
                     }}
-                    tip={<Tip summary="Who is a qualified alien?" testId="tip-qualified-alien"><QualifiedAlienWords /></Tip>}
+                    tip={(
+                      <>
+                        <Tip summary="Who is a qualified alien?" testId="tip-qualified-alien"><QualifiedAlienWords /></Tip>
+                        <Tip summary="Where does this rule stand?" testId="tip-refund-rule-status"><RefundRuleStatus /></Tip>
+                      </>
+                    )}
                   />
                 )}
                 </>
@@ -927,6 +937,12 @@ export default function TaxCreditsAndBenefitsScreening() {
       </div>
 
       {(screen === 'start' || screen === 'results') && (
+        <>
+          <RefundRuleStatus />
+          <FilingSeasonFacts />
+        </>
+      )}
+      {(screen === 'start' || screen === 'results') && (
         <ToolAbout>
           <h3>Watch it used</h3>
           <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} />
@@ -954,7 +970,7 @@ export default function TaxCreditsAndBenefitsScreening() {
             <li>The return follows Rev. Proc. 2025-32 and the Form 1040 tables for tax year {TAX_YEAR}. Each line links to its source under "How is this worked out?"</li>
             <li>The consent forms copy the mandatory statements in <a href="https://www.irs.gov/pub/irs-drop/rp-13-14.pdf">Rev. Proc. 2013-14</a> word for word.</li>
             <li>Each figure names its rule in plain words and links the law behind it. The shared rule ids and the day each version took effect sit under "Rule details" for a reviewer; a version stored with a stand-in start day shows none.</li>
-            <li>SNAP uses the gross income limit where the household lives. 42 of the 50 States and DC let a household qualify through a benefit paid for with TANF money (7 CFR 273.2(j)(2)), and 38 of them set a limit above the federal 130 percent of poverty, up to 200 percent. Those limits, and the asset limits, are the ones the SNAP agencies print, read December 26, 2026, and the check links the page. Arkansas, and the four jurisdictions that keep 130 percent, use USDA's figures.</li>
+            <li>SNAP uses the gross income limit where the household lives. 42 of the 50 States and DC let a household qualify through a benefit paid for with TANF money (7 CFR 273.2(j)(2)), and 40 of them set a limit above the federal 130 percent of poverty, up to 200 percent. In Alabama, Arkansas and Georgia the higher limit is only for households with older or disabled members. Those limits, and the asset limits, come from the shared rules, which hold what the SNAP agencies print, read December 26, 2026, and the check links the page. Some agencies also keep the federal limit on income after costs, and the check applies it there.</li>
             <li>Every other SNAP line comes from the shared rules: the medical deduction for a member 60 or older or with disability benefits, the jurisdiction's standard utility allowance, and the three tests for SNAP within 7 days. The same screen also runs the calculation code of our SNAP quality control platform, copied without changes, as a second check, and the page says whether the two agree. For Alaska and Hawaii the second check uses figures read apart, from USDA's memorandum.</li>
             <li>Who is in each SNAP and Medicaid household, each Medicaid and CHIP income test, each WIC group and income test, the federal LIHEAP limits, each child's school meals and Summer EBT result, the TANF income tests and largest grants, and the State earned income credit come from the shared rules, run by the rules repository's own engine, with the law behind each one.</li>
             <li>Where the intake does not know a fact a rule reads, such as income other than wages or whether a child is of compulsory school age or a family lives in subsidized housing, the screen runs the rule both ways and says "can't tell" when the answers differ.</li>
@@ -973,7 +989,7 @@ export default function TaxCreditsAndBenefitsScreening() {
 
 /** The site's other tools, in the order of the Tools page, each with the one job it does. */
 const OTHER_TOOLS = [
-  { id: 'tool-immigration-status', name: 'Benefits by Immigration Status', does: 'shows which of 18 federal programs a person can get from the code on their green card, I-94 or work permit.' },
+  { id: 'tool-immigration-status', name: 'Benefits by Immigration Status', does: 'shows which of 19 federal programs a person can get from the code on their green card, I-94 or work permit.' },
   { id: 'tool-form-checker', name: 'Medical Exemption Form Checker', does: 'shows whether a person needs a SNAP or Medicaid medical exemption form, and whether a form asks for more than the federal rules.' },
   { id: 'tool-plain-language-glossary', name: 'Plain Language Benefits Glossary', does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
   { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules for federal programs and the jurisdictions it covers, in their sources\' own words.' },

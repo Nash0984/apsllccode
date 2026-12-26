@@ -6,6 +6,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ARCHIVED_COPY_LABEL, readableDate, sourceRecordNote } from '../src/tools/source-record.ts';
 import { citationReadDay, withPlainCitations } from '../src/tools/tax-credits-and-benefits-screening/citations.js';
+import { fillFacts } from '../src/tools/shared-policy-facts/policy-facts.ts';
+import { BUNDLE } from '../src/tools/plain-language-public-benefits-glossary/glossary.ts';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const readJson = (path) => JSON.parse(read(path));
@@ -28,8 +30,7 @@ test('the source record helper is the Applied Policy Systems copy, unchanged', (
 
 test('a source marks an Internet Archive copy in its data, never by its address alone', () => {
   const glossary = '../src/tools/plain-language-public-benefits-glossary/';
-  const bindings = [...readJson(`${glossary}schema/bindings.json`), ...readJson(`${glossary}schema-extensions/organization-functions.json`).bindings];
-  bindings.forEach((binding) => {
+  BUNDLE.bindings.forEach((binding) => {
     assert.equal(binding.authority_url.startsWith(ARCHIVE_PREFIX), binding.authority_is_archived_copy === true, binding.binding_id);
     assert.match(binding.last_verified_date, ISO_DAY, binding.binding_id);
   });
@@ -58,12 +59,16 @@ test('the Source changes page lists dated changes newest first, and the changelo
   assert.ok(changes.length > 0);
   changes.forEach((entry) => {
     assert.match(entry.date, ISO_DAY);
-    ['tool', 'change', 'reason'].forEach((field) => assert.ok(entry[field].trim().length > 0, `${entry.date} ${field}`));
+    ['tool', 'change', 'reason'].forEach((field) => {
+      const filled = fillFacts(entry[field]);
+      assert.ok(filled.trim().length > 0, `${entry.date} ${field}`);
+      assert.doesNotMatch(filled, /\{\{/, `${entry.date} ${field}`);
+    });
   });
   assert.deepEqual(changes.map((entry) => entry.date), [...changes.map((entry) => entry.date)].sort().reverse(), 'newest first');
   assert.ok(changes.some((entry) => entry.change.includes('45 CFR 261.56')));
   const changelog = read('../../../changelog/README.md');
-  changes.forEach((entry) => assert.ok(changelog.includes(entry.change), `changelog has: ${entry.change}`));
+  changes.forEach((entry) => assert.ok(changelog.includes(fillFacts(entry.change)), `changelog has: ${fillFacts(entry.change)}`));
   assert.ok(!changelog.includes('Product update'), 'no sample GitBook pages remain');
   assert.ok(read('../public/sitemap.xml').includes('https://appliedpolicysystems.com/tools/source-changes</loc>'));
   assert.ok(read('../src/content/page-metadata.ts').includes("'/tools/source-changes': page('Source changes'"));

@@ -248,8 +248,8 @@ test("Tools rows state only what the tools do: program scope, SNAP limits, polic
   // Dec 11, 2026: each claim below was checked against the tool's data or code.
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
   assert.match(tools, /any earned income tax credit their jurisdiction offers where the rules support it/);
-  assert.match(tools, /Which of 18 federal programs a person may qualify for since H\.R\. 1 and T\.D\. 10064, based on the code on their card\./);
-  assert.match(tools, /Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City follows New York rules, and Philadelphia follows Pennsylvania rules\./);
+  assert.match(tools, /Which of 19 federal programs a person may qualify for since H\.R\. 1 and T\.D\. 10064, based on the code on their card\./);
+  assert.match(tools, /Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; in 33 more, it says which green card holders get Medicaid or CHIP with no five-year wait\. New York City follows New York rules, and Philadelphia follows Pennsylvania rules\./);
   assert.match(tools, /Agency quality control reviewers, supervisors and payment accuracy teams/);
   // Dec 19, 2026: the screening reads each jurisdiction's utility allowance where the shared rules hold it.
   assert.match(tools, /SNAP estimates include standard utility allowances where the shared rules hold them\./);

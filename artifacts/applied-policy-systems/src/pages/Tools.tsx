@@ -65,7 +65,7 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Which of 18 federal programs a person may qualify for since H.R. 1 and T.D. 10064, based on the code on their card. The answer starts with food, health and cash help, and a green card\'s date shows when the five-year wait ends. Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City follows New York rules, and Philadelphia follows Pennsylvania rules.',
+    answers: 'Which of 19 federal programs a person may qualify for since H.R. 1 and T.D. 10064, based on the code on their card. The answer starts with food, health and cash help, and a green card\'s date shows when the five-year wait ends. Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; in 33 more, it says which green card holders get Medicaid or CHIP with no five-year wait. New York City follows New York rules, and Philadelphia follows Pennsylvania rules.',
     purpose: 'One card can mean a different answer for each program, and staff often read each rule by hand. This gives one answer for each program with its source, so a person is not turned away from help they can get.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,

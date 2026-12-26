@@ -240,9 +240,13 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
     // The answer leads with food, health and cash help in words, never with a count, as on grahamoneill.com.
     assert.match(await tool.getByTestId('text-lead').innerText(), /^Food, health and cash help under federal rules/);
-    assert.match(await tool.getByTestId('lead-snap').innerText(), /No\.$/);
-    assert.doesNotMatch(await tool.getByTestId('panel-detail').innerText(), /\d+ of 18/, 'no score');
-    assert.deepEqual(await tool.locator('.status-group h2').allInnerTexts(), ['Can get now', 'Depends on the person or the place', 'Cannot get']);
+    assert.match(await tool.getByTestId('lead-snap').innerText(), /No\.\nIn force since July 4, 2025: H\.R\. 1 closed SNAP to this status\.$/);
+    assert.doesNotMatch(await tool.getByTestId('panel-detail').innerText(), /\d+ of 1[89]/, 'no score');
+    assert.deepEqual(await tool.locator('.status-group h2').allInnerTexts(), ['Can get now', 'Depends on the person or the place', 'Cannot get', 'Other help, whatever their status']);
+    assert.match(await tool.getByTestId('text-next-steps').innerText(), /What to do next/);
+    assert.match(await tool.getByTestId('text-other-help').innerText(), /community health centers, adult education classes or emergency shelter/);
+    assert.equal(await tool.getByTestId('refund-rule-status').isVisible(), true);
+    assert.equal(await tool.getByTestId('two-status-checks').isVisible(), true);
     await tool.goBack();
     await tool.getByTestId('input-code').waitFor();
     assert.ok(await fits(), 'the immigration lookup overflows at 390px');
@@ -328,7 +332,24 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.ok(await fits(), 'the cure packet overflows at 390px');
     const glossaryCopy = await tool.request.get(`${base}/downloads/plain-language-public-benefits-glossary.html`);
     assert.equal(glossaryCopy.status(), 200, 'the glossary copy is served');
+    const glossaryHtml = await glossaryCopy.text();
+    assert.ok(glossaryHtml.includes('Schedule 3-A') && glossaryHtml.includes('administrative churn'), 'the offline glossary holds the new terms');
     assert.ok(await fits(), 'the glossary overflows at 390px');
+
+    // Shared policy facts and filing-season notes on screening and Source changes (no raw {{ tokens left).
+    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
+    await tool.getByTestId('refund-rule-status').waitFor();
+    assert.match(await tool.getByTestId('filing-season-facts').innerText(), /\$8,231 for tax year 2026[\s\S]*\$8,496[\s\S]*February 15, 2027/);
+    await tool.getByTestId('button-sample-signed').click();
+    await tool.getByTestId('text-refund-date').waitFor();
+    assert.match(await tool.getByTestId('text-refund-date').innerText(), /cannot send any of the refund before February 15, 2027/);
+    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening?step=filing&change=1`);
+    await tool.getByTestId('tip-refund-rule-status').locator('summary').click();
+    await tool.getByTestId('refund-rule-status').waitFor();
+    await tool.goto(`${base}/tools/source-changes`);
+    const dayChanges = await tool.getByTestId('section-changes-2026-12-26').innerText();
+    assert.ok(dayChanges.includes('Child care help (CCDF) is the 19th program'));
+    assert.doesNotMatch(dayChanges, /\{\{/);
 
     // WCAG 1.4.10: at 320 CSS px (a 1280 px window at 400% zoom) the tool pages must not scroll sideways. The sticky
     // tool bar's name once kept its full width and pushed two pages out by 17 and 9 px.
@@ -354,13 +375,18 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByRole('heading', { level: 1, name: 'Benefits by Immigration Status' }).waitFor();
     const bar = await tool.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
     assert.ok(bar.scroll <= bar.client, `the tool bar scrolls sideways: ${bar.scroll} px in ${bar.client} px`);
-    const byline = await tool.locator('.status-byline').textContent();
-    assert.match(byline, /Each federal answer comes from its law, rule or\s+court order, as of December 25, 2026\./u);
-    assert.match(byline, /State and city rules are as of December 25, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
+    const byline = await tool.locator('.status-byline').first().textContent();
+    assert.match(byline, /Each federal answer comes from its law, rule or\s+court order, as of December 26, 2026\./u);
+    assert.match(byline, /State and city rules are as of December 26, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
+    assert.match(await tool.getByTestId('text-rules-change').innerText(), /A rule that starts on a later day changes the answer on that day/);
+    await tool.goto(`${base}/tools/benefits-by-immigration-status?step=document`);
+    assert.equal(await tool.getByTestId('refund-rule-status').count(), 0);
+    assert.equal(await tool.getByTestId('two-status-checks').count(), 0);
     await tool.goto(`${base}/tools/benefits-by-immigration-status?step=table`);
     await tool.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
+    await tool.getByTestId('refund-rule-status').waitFor();
     const programLinks = tool.locator('[data-testid^="link-program-"]');
-    assert.ok(await programLinks.count() >= 18, 'one link for each program');
+    assert.ok(await programLinks.count() >= 19, 'one link for each program');
     const programBox = await programLinks.first().boundingBox();
     assert.ok(programBox && programBox.width >= 24 && programBox.height >= 24, 'a program link is on screen and at least 24 px');
     await programLinks.first().click();
@@ -373,7 +399,23 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('button-code-lookup').click();
     await tool.getByTestId('text-detail-title').filter({ hasText: /Visa holder/u }).waitFor();
 
-    // The Medicare answer for a Cuban or Haitian entrant turns to Yes on January 1, 2027 with no edit to the page.
+    // Immigration rule changes, proposed/paused flags, onlyRead jurisdiction note, apply links, and print URLs.
+    await tool.clock.setFixedTime(new Date('2026-12-26T17:00:00Z'));
+    await tool.goto(`${base}/tools/benefits-by-immigration-status?step=list`);
+    await tool.getByTestId('select-status').selectOption('lpr');
+    await tool.getByTestId('button-show-status').click();
+    await tool.getByTestId('text-detail-title').waitFor();
+    assert.match(await tool.getByTestId('group-now').getByTestId('row-program-ccdf').innerText(), /Proposed December 22, 2026, not in force/);
+    assert.match(await tool.getByTestId('group-now').getByTestId('row-program-hud').innerText(), /Paused by a court December 11, 2026/);
+    await tool.getByLabel('Where do they live?').selectOption('co');
+    await tool.getByTestId('text-place-only-read').filter({ hasText: /For Colorado, this page has the jurisdiction's own answer on Medicaid and CHIP for green card holders/ }).waitFor();
+    assert.ok(await fits(), 'the immigration answer with apply links overflows at 320px');
+    await tool.emulateMedia({ media: 'print' });
+    assert.match(await tool.getByTestId('row-program-wic').locator('.status-apply').evaluate((el) => getComputedStyle(el, '::after').content), /fns\.usda\.gov/);
+    await tool.emulateMedia({ media: 'screen' });
+
+    // The Medicare answer for a Cuban or Haitian entrant turns to Yes on January 1, 2027 with no edit to the page,
+    // and the Marketplace credit moves to Cannot get for a refugee on the same day.
     const dated = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     try {
       const openMedicare = async (day) => {
@@ -385,6 +427,11 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       };
       assert.match(await openMedicare('2026-12-31'), /Medicare: With enough Social Security work credits until January 1, 2027/u);
       assert.match(await openMedicare('2027-01-01'), /Medicare: Yes/u);
+      await dated.clock.setFixedTime(new Date('2027-01-01T12:00:00Z'));
+      await dated.goto(`${base}/tools/benefits-by-immigration-status?step=list`);
+      await dated.getByTestId('select-status').selectOption('ref');
+      await dated.getByTestId('button-show-status').click();
+      await dated.getByTestId('group-no').getByTestId('row-program-ptc').waitFor();
     } finally {
       await dated.close();
     }
