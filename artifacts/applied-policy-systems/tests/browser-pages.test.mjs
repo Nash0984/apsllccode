@@ -54,7 +54,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
     try {
-      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
+      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
         await page.goto(`${base}${route}`);
         await page.getByRole('heading', { level: 1 }).waitFor();
         assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
@@ -86,7 +86,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // phone and beside it, in view, on a wide screen; Back to top returns to the heading from the guides and pages.
     for (const [width, height] of [[390, 844], [1280, 900]]) {
       await tool.setViewportSize({ width, height });
-      for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'state-access-options']) {
+      for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'recipient-security-vendor-continuity-and-fair-ai', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'state-access-options']) {
         await tool.goto(`${base}/guides/${slug}`);
         const index = tool.getByTestId('nav-guide-index');
         await index.getByRole('link').first().waitFor();
@@ -127,17 +127,19 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await back.click();
       await tool.waitForFunction(() => window.scrollY === 0);
       assert.equal(await tool.locator('main').evaluate((element) => element === document.activeElement), true);
-      // The contract checklist and the test sheet each print alone, on one page, on Letter and A4 paper.
-      for (const [slug, sheet] of [['checks-to-write-into-a-vendor-contract', 'checklist'], ['sample-test-cases-for-missing-wages', 'test-sheet']]) {
+      // The contract checklist and the test sheet each print alone, on one page, on Letter and A4 paper. The 17
+      // security requirements print on two, and stay off the screen, where the page shows them with their sources.
+      for (const [slug, sheet, pages] of [['checks-to-write-into-a-vendor-contract', 'checklist', 1], ['sample-test-cases-for-missing-wages', 'test-sheet', 1], ['recipient-security-vendor-continuity-and-fair-ai', 'security-checklist', 2]]) {
         await tool.goto(`${base}/guides/${slug}`);
         const printButton = tool.getByTestId(`button-print-${sheet}`);
         await printButton.waitFor();
+        assert.equal(await tool.getByTestId(`section-printable-${sheet}`).isVisible(), pages === 1, `${sheet} on screen`);
         await tool.evaluate(() => { window.print = () => {}; });
         for (const format of ['Letter', 'A4']) {
           // Chromium ends each printout with an afterprint event, which brings the rest of the page back.
           await printButton.click();
           const printed = (await tool.pdf({ format, margin: { top: '0.5in', right: '0.5in', bottom: '0.5in', left: '0.5in' } })).toString('latin1');
-          assert.equal(printed.match(/\/Type\s*\/Page\b/g)?.length, 1, `the ${sheet} prints on one ${format} page`);
+          assert.equal(printed.match(/\/Type\s*\/Page\b/g)?.length, pages, `the ${sheet} prints on ${pages} ${format} page(s)`);
           await printButton.waitFor();
         }
       }

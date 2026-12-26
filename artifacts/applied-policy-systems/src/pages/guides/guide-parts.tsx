@@ -24,6 +24,27 @@ export const SOURCES = {
   fnsColaMemo2026: 'https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf',
   fnsColaMemo2027: 'https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf',
   povertyGuidelines2026: 'https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines',
+  fnsEbtProposedRule: 'https://www.federalregister.gov/documents/2026/10/23/2026-21658/supplemental-nutrition-assistance-program-electronic-benefits-transfer-card-security-measures',
+  fnsEbtRia: 'https://downloads.regulations.gov/FNA-2026-0496-0002/content.pdf',
+  kansasRelease: 'https://www.governor.ks.gov/Home/Components/News/News/1192/56',
+  kansasOrder: 'https://content.govdelivery.com/attachments/KSOG/2026/12/21/file_attachments/3905562/EO%2026-08%20KDOL%20Cyberattack%20Response%20Executed.pdf',
+  kansasDeclaration: 'https://www.kansastag.gov/DocumentCenter/View/4432/December-2026-Kansas-Department-of-Labor-Unemployment-Insurance-Cyberattack-Disaster-Declaration',
+  dolCyberStatement: 'https://www.dol.gov/newsroom/releases/osec/osec20261211-0',
+  apSsaCutoff: 'https://apnews.com/article/90ae60c2ee614593815484c1bacf6930',
+  nistIdentity: 'https://pages.nist.gov/800-63-4/sp800-63.html',
+  nistIdentityProofing: 'https://pages.nist.gov/800-63-4/sp800-63a.html',
+  nistAal: 'https://pages.nist.gov/800-63-4/sp800-63b/aal/',
+  nistAuthenticators: 'https://pages.nist.gov/800-63-4/sp800-63b/authenticators/',
+  nistSyncable: 'https://pages.nist.gov/800-63-4/sp800-63b/syncable/',
+  ombudsmanMyGov: 'https://www.ombudsman.gov.au/__data/assets/pdf_file/0022/331825/Actions-Speak-Volume-14-Assessing-Services-Australias-response-to-our-Keeping-myGov-secure-report.pdf',
+  masDigitalBanking: 'https://www.mas.gov.sg/news/media-releases/2022/mas-and-abs-announce-measures-to-bolster-the-security-of-digital-banking',
+  moneyLock: 'https://www.moneysense.gov.sg/scams/moneylock',
+  pair: 'https://pair.gov.sg/',
+  xRoad: 'https://x-road.global/data-exchange',
+  dataTracker: 'https://www.eesti.ee/static/privaatsus/Data_Tracker.pdf',
+  diiaPrivacy: 'https://diia.gov.ua/app_policy',
+  ontarioPlaybook: 'https://www.ontario.ca/page/ontarios-data-centre-playbook',
+  carnegieLoadBearing: 'https://carnegieendowment.org/research/2026/12/load-bearing-a-resilience-agenda-for-ai-use-in-critical-infrastructure',
 } as const;
 
 /** The CFR titles the guides cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */
@@ -110,8 +131,18 @@ function usePrintOnePage() {
   return () => { document.body.classList.add(PRINT_CLASS); window.print(); };
 }
 
-/** A sheet a reader can print on its own, on one Letter or A4 page, with the button that prints it. */
-export function OnePagePrint({ label, intro, button, testId, children }: { label: string; intro: string; button: string; testId: string; children: ReactNode }) {
+interface PrintSheetProps {
+  label: string;
+  intro: string;
+  button: string;
+  testId: string;
+  /** Leaves the sheet off the screen, for a page that already shows the same rows with their sources. */
+  printOnly?: boolean;
+  children: ReactNode;
+}
+
+/** A sheet a reader can print on its own, with the button that prints it. */
+export function PrintSheet({ label, intro, button, testId, printOnly = false, children }: PrintSheetProps) {
   const print = usePrintOnePage();
   return (
     <>
@@ -119,7 +150,7 @@ export function OnePagePrint({ label, intro, button, testId, children }: { label
       <p>
         <button type="button" className="usa-button" onClick={print} data-testid={`button-print-${testId}`}>{button}</button>
       </p>
-      <section className="guide-one-page" aria-label={label} data-testid={`section-printable-${testId}`}>
+      <section className={printOnly ? 'guide-one-page guide-one-page--print-only' : 'guide-one-page'} aria-label={label} data-testid={`section-printable-${testId}`}>
         {children}
       </section>
     </>

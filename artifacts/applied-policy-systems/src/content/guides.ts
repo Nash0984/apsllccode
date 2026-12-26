@@ -42,6 +42,13 @@ export const GUIDES = [
     forWhom: 'Procurement staff, agency IT, and eligibility and quality control managers',
   },
   {
+    slug: 'recipient-security-vendor-continuity-and-fair-ai',
+    title: 'Recipient-Side Security, Vendor Continuity, and Fair AI: Checkable Requirements for State Benefits Systems',
+    summary:
+      '17 requirements for a benefits system contract, each with a test to run: safer sign-in, EBT card controls, a plan for outages, and a person behind every denial.',
+    forWhom: 'Procurement staff, agency IT, security and program leaders',
+  },
+  {
     slug: 'sample-test-cases-for-missing-wages',
     title: 'Test Cases for Missing Wages in SNAP and Medicaid',
     summary:

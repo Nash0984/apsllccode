@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { guidePath } from '../../content/guides';
-import { Cite, GoodPractice, GuidePage, GuideTable, OnePagePrint, Rule, SOURCES, cfr7, cfr42 } from './guide-parts';
+import { Cite, GoodPractice, GuidePage, GuideTable, PrintSheet, Rule, SOURCES, cfr7, cfr42 } from './guide-parts';
 
 const CHECKED_ON = 'December 25, 2026';
 
@@ -62,7 +62,7 @@ const CHECKLIST: { requirement: string; test: string; basis: string }[] = [
 
 function PrintableChecklist() {
   return (
-    <OnePagePrint
+    <PrintSheet
       label="Printable checklist"
       intro="Attach this page to a statement of work, then fill in the last column as you accept the work. It prints on one page."
       button="Print the checklist"
@@ -93,7 +93,7 @@ function PrintableChecklist() {
         For SNAP and Medicaid. Rules checked {CHECKED_ON}. Your jurisdiction's own rules may ask for more. Applied
         Policy Systems, appliedpolicysystems.com{guidePath('checks-to-write-into-a-vendor-contract')}
       </p>
-    </OnePagePrint>
+    </PrintSheet>
   );
 }
 

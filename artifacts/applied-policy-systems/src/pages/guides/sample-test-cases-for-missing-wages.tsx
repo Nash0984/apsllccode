@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { guidePath } from '../../content/guides';
 import { CASES_CHECKED_ON, MEDICAID_CASES, SNAP_CASES, SNAP_FIGURES } from '../../content/missing-wages-test-cases';
-import { Cite, GoodPractice, GuidePage, GuideTable, OnePagePrint, Rule, SOURCES, cfr7, cfr42 } from './guide-parts';
+import { Cite, GoodPractice, GuidePage, GuideTable, PrintSheet, Rule, SOURCES, cfr7, cfr42 } from './guide-parts';
 
 const dollars = (amount: number) => `$${amount.toLocaleString('en-US')}`;
 const OLD = SNAP_FIGURES[2026];
@@ -14,7 +14,7 @@ function PrintableTestSheet() {
     ...MEDICAID_CASES.map(({ id, facts, expected }) => ({ id, facts: `Medicaid, October 2026. ${facts}.`, expected })),
   ];
   return (
-    <OnePagePrint
+    <PrintSheet
       label="Printable test sheet"
       intro="Give this page to a vendor or a tester. It has every case, the result to expect and room to write what the system showed. It prints on one page."
       button="Print the test sheet"
@@ -47,7 +47,7 @@ function PrintableTestSheet() {
         Medicaid: the adult group, with all wages taxable. Figures checked {CASES_CHECKED_ON}. Applied Policy Systems,
         appliedpolicysystems.com{guidePath('sample-test-cases-for-missing-wages')}
       </p>
-    </OnePagePrint>
+    </PrintSheet>
   );
 }
 
