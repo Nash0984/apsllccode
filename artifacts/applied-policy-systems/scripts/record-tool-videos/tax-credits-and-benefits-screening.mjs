@@ -14,10 +14,11 @@ function endDetail(snapText, expeditedText, coverageText, wicText, mealsText) {
   const amount = snapText.match(/\$[\d,]+/u)?.[0];
   const days = expeditedText.match(/may get SNAP within (\d+) days/u)?.[1];
   const snap = amount ? `${amount} a month in SNAP${days ? ` (${days}-day test)` : ''}` : snapText.replace(/\.$/u, '');
-  const coverage = coverageText.match(/^(\d+) of (\d+) people/u);
-  const health = coverage ? `Medicaid or CHIP for ${coverage[1] === coverage[2] ? coverage[2] : `${coverage[1]} of ${coverage[2]}`} people` : coverageText.replace(/\.$/u, '');
-  const wic = wicText.match(/^(?:.+ is the only person in the home WIC serves, and may qualify|All (\d+) people WIC serves here may qualify|(\d+) of the \d+ people WIC serves here may qualify)/u);
-  const wicCount = wic ? Number(wic[1] ?? wic[2] ?? 1) : 0;
+  const coverage = coverageText.match(/^(?:(\d+) of (\d+) people|(Both|All \d+) people)/u);
+  const everyoneCovered = coverage?.[3] === 'Both' ? '2' : coverage?.[3]?.slice('All '.length);
+  const health = coverage ? `Medicaid or CHIP for ${everyoneCovered ?? `${coverage[1]} of ${coverage[2]}`} people` : coverageText.replace(/\.$/u, '');
+  const wic = wicText.match(/^(?:.+ is the only person in the home WIC serves, and may qualify|(Both|All \d+) people WIC serves here may qualify|(\d+) of the \d+ people WIC serves here may qualify)/u);
+  const wicCount = wic ? Number(wic[1] === 'Both' ? 2 : wic[1]?.slice('All '.length) ?? wic[2] ?? 1) : 0;
   const wicWords = wic ? `WIC for ${wicCount} ${wicCount === 1 ? 'person' : 'people'}` : wicText.replace(/\.$/u, '');
   const meals = /: Free meals\./u.test(mealsText) ? 'free school meals' : mealsText.replace(/\.$/u, '');
   return `${snap}, ${health}, ${wicWords}, ${meals}.`;
@@ -40,7 +41,7 @@ export const video = {
       where: 'appliedpolicysystems.com/tools/tax-credits-and-benefits-screening',
     });
     // The Tools page opens at its top for a moment, so the APS header and colors show before the visitor scrolls.
-    await r.pause(1800);
+    await r.pause(800);
     await r.say('Open the tool from the Tools page', tool);
     await r.click(tool, false);
     const start = page.getByRole('button', { name: 'Start the intake' });
@@ -53,7 +54,7 @@ export const video = {
     await r.say('California; parent, 34, valid work SSN', [place, filerAge, filerNumber]);
     await r.choose(place, 'California');
     await r.type(filerAge, '34');
-    await r.choose(filerNumber, 'Social Security number that is valid for work');
+    await r.choose(filerNumber, 'Social Security number valid for work');
     await r.show(page.getByTestId('button-marital-single'));
     await r.say('Single on December 31', page.getByTestId('button-marital-single'));
     await r.check(page.getByTestId('button-marital-single'));
@@ -64,14 +65,14 @@ export const video = {
       const addPerson = page.getByTestId('button-add-person');
       await r.click(addPerson, false);
       // Choosing the relationship shifts the form up by a line, so it is chosen first and the caption comes after the page settles.
-      await r.choose(relation.nth(index), 'Son or daughter, including adopted, step and eligible foster children');
+      await r.choose(relation.nth(index), 'Son or daughter');
       await r.show(relation.nth(index));
       // The form moves up about 48 pixels once the first child's answers are typed, so the page starts a little lower.
       if (index === 0) await r.wheel(-64);
       // Each child's caption shows while that child's answers are on screen.
-      await r.say(index === 0 ? 'First child: age 4, 12 months in the home' : 'Second child: age 7, 12 months in the home', [personAge.nth(index), personNumber.nth(index)]);
+      await r.say(index === 0 ? 'Child 1: age 4, all year' : 'Child 2: age 7, all year', [personAge.nth(index), personNumber.nth(index)]);
       await r.type(personAge.nth(index), age);
-      await r.choose(personNumber.nth(index), 'Social Security number that is valid for work');
+      await r.choose(personNumber.nth(index), 'Social Security number valid for work');
     }
     const lunch = page.getByTestId('check-person-1-inSchoolWithMeals');
     await r.show(lunch);
@@ -86,15 +87,15 @@ export const video = {
     await r.check(statusYes);
     const wages = page.getByRole('textbox', { name: 'Wages' });
     const farmworker = page.getByRole('group', { name: /^Is this a migrant or seasonal farmworker household/u });
-    await r.click(continueButton, 'Part III: $9,000 in W-2 wages', wages);
+    await r.click(continueButton, 'Income: $9,000 in W-2 wages', wages);
     await r.type(wages, '9000');
     const disability = page.getByRole('group', { name: /^Does anyone in the household get disability benefits/u });
     const otherIncome = page.getByRole('group', { name: /^Did anyone in the household have income other than wages/u });
     await r.show(otherIncome);
-    await r.say('SNAP: no income other than wages', otherIncome);
+    await r.say('No other income', otherIncome);
     await r.check(page.getByTestId('button-other-income-no'));
     await r.show(disability);
-    await r.say('No disability benefits and no farm work', [disability, farmworker]);
+    await r.say('No disability or farm work', [disability, farmworker]);
     await r.check(page.getByTestId('button-disability-benefits-no'));
     await r.check(page.getByTestId('button-destitute-farmworker-no'));
     const rent = page.getByRole('textbox', { name: 'Rent or mortgage' });
@@ -104,20 +105,18 @@ export const video = {
     await r.click(continueButton, false);
     await r.show(rent);
     await r.type(rent, '1100');
-    await r.say('$1,100 a month in rent or mortgage', rent);
-    await r.readOut();
     await r.check(heating);
     await r.show(allowance);
-    await r.say("California's standard utility allowance: $686 a month", allowance);
+    await r.say('$1,100 rent; separate heat adds $686 allowance', allowance);
     await r.show(cash);
-    await r.say('$40 in cash and bank accounts', cash);
+    await r.say('$40 in bank; SNAP within 7 days', cash);
     await r.type(cash, '40');
     await r.click(continueButton, false);
     await r.toTop();
     const taxpayerName = page.getByRole('textbox', { name: 'Taxpayer\'s name' });
     const siteName = page.getByRole('textbox', { name: 'Tax site name' });
     await r.show(taxpayerName);
-    await r.say('Both forms name the taxpayer and tax site.', [taxpayerName, siteName]);
+    await r.say('Both name taxpayer and site.', [taxpayerName, siteName]);
     await r.type(taxpayerName, 'Ana Lopez');
     await r.type(siteName, 'Eastside Free Tax Site');
     const useForm = page.getByTestId('consent-to-use');
@@ -127,22 +126,22 @@ export const video = {
     const mealsUse = page.getByRole('checkbox', { name: 'School meals screening (free or reduced price)' });
     const summerUse = page.getByRole('checkbox', { name: 'Summer EBT screening' });
     await r.show(snapUse);
-    await r.say('Consent to use: choose each benefit check.', [snapUse, wicUse]);
+    await r.say('Choose each benefit check.', [snapUse, wicUse]);
     for (const use of [snapUse, healthUse, wicUse]) await r.check(use);
     await r.show(mealsUse);
     for (const use of [mealsUse, summerUse]) await r.check(use);
     const usePin = page.getByRole('textbox', { name: 'PIN to sign the consent to use' });
     await r.show(usePin);
-    await r.say('Taxpayer signs consent to use with a PIN.', [usePin, useForm.getByText(/^Date: /u)]);
+    await r.say('Sign consent to use with a PIN.', [usePin, useForm.getByText(/^Date: /u)]);
     await r.type(usePin, '58213');
     const discloseForm = page.getByTestId('consent-to-disclose');
     const fields = discloseForm.getByTestId('referral-fields');
     const referral = page.getByRole('checkbox', { name: /agrees to this referral/ });
     const disclosePin = page.getByRole('textbox', { name: 'PIN to sign the consent to disclose' });
     await r.show(fields);
-    await r.say('Consent to disclose lists the referral details.', fields);
+    await r.say('Referral details are listed.', fields);
     await r.show(referral);
-    await r.say('The taxpayer may decline either form; tax preparation continues.', referral);
+    await r.say('Either form may be declined.', referral);
     await r.check(referral);
     await r.type(disclosePin, '58213');
     await r.click(continueButton, false);
@@ -157,7 +156,7 @@ export const video = {
     const snapBasis = page.getByTestId('basis-snap');
     const expedited = page.getByTestId('text-snap-expedited');
     await r.show(snapBasis);
-    await r.say('SNAP on signed consent; may arrive in 7 days', [snapBasis, snapAmount]);
+    await r.say('SNAP on consent; 7-day test', [snapBasis, snapAmount]);
     const snapText = await r.textOf(snapAmount);
     const expeditedText = await r.textOf(expedited);
     const coverage = page.getByTestId('medicaid-and-chip');
