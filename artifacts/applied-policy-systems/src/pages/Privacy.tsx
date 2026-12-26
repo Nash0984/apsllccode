@@ -56,8 +56,7 @@ export default function Privacy() {
         <p>
           The Community Partner Reporting System runs on its own site, hosted by Railway, with its data in a database hosted by
           Neon. It holds only sample organizations and cases, so do not enter personal information. Its application
-          for benefits saves the name, answers and contact details you enter in that database, where staff accounts
-          can see them. Its audit log records the IP address of each request, and Railway receives the same
+          for benefits uses a made-up agency, and nothing you enter there is saved or sent to an agency. Its audit log records the IP address of each request, and Railway receives the same
           standard request details.
         </p>
 

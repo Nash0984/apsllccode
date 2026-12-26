@@ -222,7 +222,8 @@ test("Tools lists partner change reporting at its live address, with its sample 
   // Dec 12, 2026: tool addresses are backend settings (server/toolLinks.ts), not constants in the page.
   const links = readFileSync(new URL("../server/toolLinks.ts", import.meta.url), "utf8");
   // Dec 19, 2026: cpvp.appliedpolicysystems.com has no DNS record; the tool answers at verify.appliedpolicysystems.com.
-  assert.match(links, /partnerReporting: "https:\/\/verify\.appliedpolicysystems\.com",/);
+  // Dec 26, 2026: the link opens the Apply page, the part a visitor can use with no sign-in.
+  assert.match(links, /partnerReporting: "https:\/\/verify\.appliedpolicysystems\.com\/apply",/);
   assert.match(tools, /linkId: 'partnerReporting',/);
   assert.doesNotMatch(tools, /https:\/\/[a-z.-]+\.(appliedpolicysystems\.com|onrender\.com|vercel\.app)/);
   assert.match(tools, /name: 'Community Partner Reporting System',/);
@@ -261,11 +262,17 @@ test("Tools rows state only what the tools do: program scope, SNAP limits, polic
   assert.match(partner, /the tax return fields are real fields/);
   // Dec 22, 2026: both sites avoid a total because the application list depends on the household's location.
   assert.doesNotMatch(partner, /\b41\b/);
-  assert.ok(partner.includes("covered benefits and tax credits available where it lives, including Philadelphia city programs"));
-  assert.ok(partner.includes("Apply for benefits and the API directory are open to anyone."));
+  // Dec 26, 2026: the live Apply page (checked that day) offers six programs for a made-up agency (SNAP, Medicaid, WIC,
+  // school meals, LIHEAP and Lifeline), asks about bills for SNAP within 7 days, and says nothing entered is saved. It
+  // offers no tax credits and no Philadelphia programs, as grahamoneill.com's Tools row also says.
+  assert.ok(partner.includes("can apply for six programs at once, including SNAP, Medicaid, WIC and heating help"));
+  assert.ok(partner.includes("whether SNAP can come within 7 days"));
+  assert.doesNotMatch(partner.slice(0, partner.indexOf("purpose:")), /tax credits|Philadelphia/);
+  assert.ok(partner.includes("Anyone can try the application with a made-up agency, and nothing typed there is saved."));
+  assert.ok(partner.includes("The API directory is\n          open to anyone too."));
   assert.ok(!partner.includes("anyone can send a report"));
   const privacyPage = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
-  assert.ok(privacyPage.includes("Its application\n          for benefits saves the name, answers and contact details you enter"));
+  assert.ok(privacyPage.includes("Its application\n          for benefits uses a made-up agency, and nothing you enter there is saved or sent to an agency."));
   assert.ok(!privacyPage.includes("can see what you send"));
   assert.doesNotMatch(partner, /quiet spell|Maryland/);
   // Dec 19, 2026: all three tools on their own sites run on Railway's paid Hobby plan, so each row says the same.
