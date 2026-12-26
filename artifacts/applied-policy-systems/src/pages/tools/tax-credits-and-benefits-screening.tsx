@@ -989,7 +989,7 @@ export default function TaxCreditsAndBenefitsScreening() {
 
 /** The site's other tools, in the order of the Tools page, each with the one job it does. */
 const OTHER_TOOLS = [
-  { id: 'tool-immigration-status', name: 'Benefits by Immigration Status', does: 'shows which of 18 federal programs a person can get from the code on their green card, I-94 or work permit.' },
+  { id: 'tool-immigration-status', name: 'Benefits by Immigration Status', does: 'shows which of 19 federal programs a person can get from the code on their green card, I-94 or work permit.' },
   { id: 'tool-form-checker', name: 'Medical Exemption Form Checker', does: 'shows whether a person needs a SNAP or Medicaid medical exemption form, and whether a form asks for more than the federal rules.' },
   { id: 'tool-plain-language-glossary', name: 'Plain Language Benefits Glossary', does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
   { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules for federal programs and the jurisdictions it covers, in their sources\' own words.' },
