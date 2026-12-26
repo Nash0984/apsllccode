@@ -4,6 +4,12 @@
     {
       "date": "2026-12-26",
       "tool": "Tax Help and Benefits in One Visit",
+      "change": "SNAP uses each agency's own gross income and asset limits, by household size and type. Where an agency sets no higher limit, or no place is given, the federal limit of 130 percent of the poverty guideline still applies.",
+      "reason": "Most SNAP agencies set a higher limit through broad-based categorical eligibility, as USDA's chart of November 18, 2026 and each agency's own page show. The screen had held every jurisdiction to 130 percent."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Tax Help and Benefits in One Visit",
       "change": "TANF gives an income answer in the 50 States and DC. Outside Pennsylvania, the screen runs each jurisdiction's own income test for a new applicant, and shows the largest grant where the shared rules hold it.",
       "reason": "The shared rules now hold a TANF income test for each of them, read from each jurisdiction's law or agency table. Before, the screen answered only in Pennsylvania, Ohio and Wisconsin."
     },
