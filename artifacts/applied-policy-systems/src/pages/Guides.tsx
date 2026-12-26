@@ -14,11 +14,12 @@ export default function Guides() {
           </h1>
           <p className="usa-intro measure-5">
             Short guides for agencies deciding where AI fits in eligibility work, how to buy it and how to tell whether
-            it keeps eligible people enrolled. Others cover what to put in a vendor contract, cases to test a
-            system with and the choices each jurisdiction makes in the programs.
+            it keeps eligible people enrolled. Others cover what to put in a vendor contract, how to protect people's
+            accounts and keep claims moving in an outage, cases to test a system with and the choices each jurisdiction
+            makes in the programs.
           </p>
           <p className="measure-5 margin-bottom-0">
-            Each point links to the federal rule behind it, and each guide gives the day we checked its rules.
+            Each point links to the rule or source behind it, and each guide gives the day we checked them.
           </p>
         </GridContainer>
       </section>

@@ -22,6 +22,7 @@ const GuardrailsThatProtectAccess = lazy(() => import('./pages/guides/guardrails
 const AccessMetricsForAiTools = lazy(() => import('./pages/guides/access-metrics-for-ai-tools'));
 const QuestionsToAskAnAiVendor = lazy(() => import('./pages/guides/questions-to-ask-an-ai-vendor'));
 const ChecksToWriteIntoAVendorContract = lazy(() => import('./pages/guides/checks-to-write-into-a-vendor-contract'));
+const RecipientSecurityVendorContinuityAndFairAi = lazy(() => import('./pages/guides/recipient-security-vendor-continuity-and-fair-ai'));
 const SampleTestCasesForMissingWages = lazy(() => import('./pages/guides/sample-test-cases-for-missing-wages'));
 const VerifyWhatTheRulesRequire = lazy(() => import('./pages/guides/verify-what-the-rules-require'));
 const StateAccessOptions = lazy(() => import('./pages/guides/state-access-options'));
@@ -50,6 +51,7 @@ const pages = {
   '/guides/access-metrics-for-ai-tools': AccessMetricsForAiTools,
   '/guides/questions-to-ask-an-ai-vendor': QuestionsToAskAnAiVendor,
   '/guides/checks-to-write-into-a-vendor-contract': ChecksToWriteIntoAVendorContract,
+  '/guides/recipient-security-vendor-continuity-and-fair-ai': RecipientSecurityVendorContinuityAndFairAi,
   '/guides/sample-test-cases-for-missing-wages': SampleTestCasesForMissingWages,
   '/guides/verify-what-the-rules-require': VerifyWhatTheRulesRequire,
   '/guides/state-access-options': StateAccessOptions,
