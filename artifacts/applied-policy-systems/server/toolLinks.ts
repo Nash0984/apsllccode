@@ -1,14 +1,15 @@
 import type { Env } from "./env.ts";
 
 /** The tools that open on their own address. Each has one setting, so the address is changed without a code change. */
-export const TOOL_LINK_IDS = ["policyNavigator", "qcPlatform", "partnerReporting", "programCases"] as const;
+export const TOOL_LINK_IDS = ["policyNavigator", "taxRoundtable", "qcPlatform", "partnerReporting", "programCases"] as const;
 export type ToolLinkId = (typeof TOOL_LINK_IDS)[number];
 /** An address for each tool. An empty string means the tool has no address right now and the page shows no link. */
 export type ToolLinks = Record<ToolLinkId, string>;
 
 /** The setting that holds each tool's address, in Cloudflare Pages under Settings, Variables and Secrets. */
-export const TOOL_LINK_SETTINGS: Record<ToolLinkId, "TOOL_URL_POLICY_NAVIGATOR" | "TOOL_URL_QC_PLATFORM" | "TOOL_URL_PARTNER_REPORTING" | "TOOL_URL_PROGRAM_CASES"> = {
+export const TOOL_LINK_SETTINGS: Record<ToolLinkId, "TOOL_URL_POLICY_NAVIGATOR" | "TOOL_URL_TAX_ROUNDTABLE" | "TOOL_URL_QC_PLATFORM" | "TOOL_URL_PARTNER_REPORTING" | "TOOL_URL_PROGRAM_CASES"> = {
   policyNavigator: "TOOL_URL_POLICY_NAVIGATOR",
+  taxRoundtable: "TOOL_URL_TAX_ROUNDTABLE",
   qcPlatform: "TOOL_URL_QC_PLATFORM",
   partnerReporting: "TOOL_URL_PARTNER_REPORTING",
   programCases: "TOOL_URL_PROGRAM_CASES",
@@ -19,6 +20,7 @@ export const TOOL_LINK_SETTINGS: Record<ToolLinkId, "TOOL_URL_POLICY_NAVIGATOR" 
  * */
 export const DEFAULT_TOOL_LINKS: ToolLinks = {
   policyNavigator: "https://navigator.appliedpolicysystems.com",
+  taxRoundtable: "https://tax-roundtable.cloud.run",
   qcPlatform: "https://qc.appliedpolicysystems.com",
   // The Apply page is the part a visitor can use with no sign-in; the site's front page is for staff.
   partnerReporting: "https://verify.appliedpolicysystems.com/apply",

@@ -275,8 +275,8 @@ test("Tools rows state only what the tools do: program scope, SNAP limits, polic
   assert.ok(privacyPage.includes("Its application\n          for benefits uses a made-up agency, and nothing you enter there is saved or sent to an agency."));
   assert.ok(!privacyPage.includes("can see what you send"));
   assert.doesNotMatch(partner, /quiet spell|Maryland/);
-  // Dec 19, 2026: all three tools on their own sites run on Railway's paid Hobby plan, so each row says the same.
-  assert.equal((tools.match(/where: OWN_SITE,/g) ?? []).length, 3);
+  // Dec 19, 2026: external tools on their own sites each say OWN_SITE (Policy Navigator, Free Tax Prep Roundtable, Partner Reporting, Quality Control).
+  assert.equal((tools.match(/where: OWN_SITE,/g) ?? []).length, 4);
 });
 
 // Dec 25, 2026: H.R. 11270 (signed Dec. 23, 2026), sec. 4102, starts the SNAP State cost share in fiscal year 2030, uses the
