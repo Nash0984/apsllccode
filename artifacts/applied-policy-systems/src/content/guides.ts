@@ -18,19 +18,19 @@ export interface Guide {
 export const GUIDES = [
   {
     slug: 'guardrails-that-protect-access',
-    title: 'Guardrails that protect access',
+    title: 'Guardrails for AI in SNAP and Medicaid Eligibility',
     summary: 'Where AI fits in eligibility work, and seven guardrails that keep eligible people enrolled, each tied to its federal rule.',
     forWhom: 'Program leaders deciding where AI fits',
   },
   {
     slug: 'access-metrics-for-ai-tools',
-    title: 'Access metrics for AI tools',
+    title: 'Access Measures for AI Tools in Benefits Programs',
     summary: 'Seven measures that show whether an AI tool keeps eligible people enrolled, with how to count each one and its warning sign.',
     forWhom: 'Program leaders, data teams and quality control staff',
   },
   {
     slug: 'questions-to-ask-an-ai-vendor',
-    title: 'Questions to ask an AI vendor',
+    title: 'Questions for AI Vendors in SNAP and Medicaid',
     summary: '14 questions a vendor should answer in writing before an agency buys an AI tool, and the contract terms to require.',
     forWhom: 'Procurement staff, program leaders and agency IT',
   },
@@ -50,20 +50,20 @@ export const GUIDES = [
   },
   {
     slug: 'verify-what-the-rules-require',
-    title: 'Verify what the rules require, from data first',
+    title: 'Verification Requirements in SNAP and Medicaid',
     summary: 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.',
     forWhom: 'Policy staff, eligibility supervisors and caseworkers',
   },
   {
     slug: 'state-access-options',
-    title: 'Jurisdiction choices in public benefits',
+    title: 'Jurisdiction Options in Public Benefits Programs',
     summary:
       'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.',
     forWhom: 'Policy staff, eligibility supervisors and program managers',
   },
   {
     slug: 'prwora-final-rule-operational-readiness',
-    title: 'PRWORA final rule readiness for agencies',
+    title: 'Agency Readiness for the PRWORA Refundable Credit Rule',
     summary:
       'Operational readiness for Treasury\'s December 23, 2026 refundable credit rule (T.D. 10064) across revenue and human services agencies.',
     forWhom: 'Revenue agencies, human services agencies and VITA partners',
