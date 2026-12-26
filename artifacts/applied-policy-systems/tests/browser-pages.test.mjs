@@ -153,6 +153,8 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // only; with both consents signed, the SNAP check runs too. The figures match grahamoneill.com's own test.
     await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
     await tool.getByRole('heading', { level: 1, name: 'Tax Help and Benefits in One Visit' }).waitFor();
+    await tool.getByTestId('refund-rule-status').waitFor();
+    await tool.getByTestId('filing-season-facts').waitFor();
     const row = (testId) => tool.getByTestId(testId).innerText();
     await tool.getByTestId('button-sample-unsigned').click();
     await tool.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
@@ -172,6 +174,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.match(await row('text-sample-outcome'), /about \$10,271 back[\s\S]*about \$539 a month in SNAP, and 5 more programs/);
     await tool.getByTestId('button-sample-signed').click();
     await tool.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
+    await tool.getByTestId('text-refund-date').filter({ hasText: 'before February 15, 2027' }).waitFor();
     // The year after the visit: the $10,271 refund, Pennsylvania's $732 and $539 of SNAP for 12 months ($6,468).
     await tool.getByTestId('year-total').waitFor();
     assert.match(await row('year-row-state'), /^Pennsylvania earned income credit\s*\$732$/);
@@ -179,6 +182,8 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.match(await row('year-row-snap'), /SNAP, \$539 a month for 12 months\s*\$6,468/);
     // The family's plan names each program to follow up, what to bring and where no application is needed. Dec 26, 2026,
     // as on grahamoneill.com: the plan speaks to the family it is handed to.
+    assert.match(await row('family-plan'), /What to do next for each program the family may get or that the checks can't tell yet\. Each agency decides\./);
+    assert.equal(await row('text-coverage-count'), 'All 3 people may qualify for Medicaid or CHIP.');
     assert.match(await row('plan-snap'), /^SNAP food benefits\. Apply at the SNAP office where you live\.[\s\S]*Bring: Photo ID[\s\S]*7 CFR 273\.2\(f\)\(1\)/);
     assert.match(await row('plan-schoolMeals'), /Once you get SNAP, your child gets free school meals\. You do not need to apply\. Nothing to bring for that\.$/);
     assert.match(await row('plan-liheap'), /Ask what to bring\. Each office sets its own list\.$/);
@@ -231,8 +236,12 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // below holds for 2026, as on grahamoneill.com.
     await tool.clock.setFixedTime(new Date('2026-12-26T17:00:00Z'));
     await tool.goto(`${base}/tools/benefits-by-immigration-status`);
+    await tool.getByTestId('refund-rule-status').waitFor();
+    await tool.getByTestId('two-status-checks').waitFor();
     await tool.getByTestId('button-start').click();
     await tool.waitForURL(/\?step=document$/);
+    assert.equal(await tool.getByTestId('refund-rule-status').count(), 0);
+    assert.equal(await tool.getByTestId('two-status-checks').count(), 0);
     await tool.getByTestId('radio-document-i766').check();
     await tool.getByTestId('button-continue').click();
     await tool.getByTestId('input-code').fill('a5');
@@ -263,6 +272,9 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('button-show-wait').click();
     await tool.getByTestId('text-wait-ends').filter({ hasText: 'The five-year wait ended March 3, 2024.' }).waitFor();
     assert.equal(await tool.getByTestId('group-now').getByTestId('row-program-snap').count(), 1, 'SNAP moves to the programs they can get now');
+    await tool.getByTestId('select-place').selectOption('co');
+    await tool.getByTestId('text-place-only-read').filter({ hasText: "Colorado" }).waitFor();
+    await tool.getByTestId('select-place').selectOption('');
     assert.ok(await fits(), 'the immigration answer overflows at 390px');
 
     await tool.goto(`${base}/tools/medical-exemption-form-checker`);
@@ -355,10 +367,11 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     const bar = await tool.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
     assert.ok(bar.scroll <= bar.client, `the tool bar scrolls sideways: ${bar.scroll} px in ${bar.client} px`);
     const byline = await tool.locator('.status-byline').textContent();
-    assert.match(byline, /Each federal answer comes from its law, rule or\s+court order, as of December 25, 2026\./u);
-    assert.match(byline, /State and city rules are as of December 25, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
+    assert.match(byline, /Each federal answer comes from its law, rule or\s+court order, as of December 26, 2026\./u);
+    assert.match(byline, /State and city rules are as of December 26, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
     await tool.goto(`${base}/tools/benefits-by-immigration-status?step=table`);
     await tool.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
+    await tool.getByTestId('refund-rule-status').waitFor();
     const programLinks = tool.locator('[data-testid^="link-program-"]');
     assert.ok(await programLinks.count() >= 18, 'one link for each program');
     const programBox = await programLinks.first().boundingBox();
@@ -424,6 +437,11 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     const caseVideos = caseRow.getByRole('region', { name: 'Benefits Program Case System video walkthroughs' });
     assert.equal(await caseVideos.locator('video').count(), 4);
     assert.equal(await caseVideos.getByTestId('video-pc-01-open-a-case').locator('source').getAttribute('src'), '/videos/program-cases/01-open-a-case.mp4');
+
+    await tool.goto(`${base}/tools/source-changes`);
+    const dec26 = await tool.getByTestId('section-changes-2026-12-26').innerText();
+    assert.ok(dec26.includes('91 FR 85190'), 'Source changes fills shared policy facts');
+    assert.doesNotMatch(dec26, /\{\{/, 'Source changes leaves no unfilled tokens');
 
     // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.
     await tool.goto(`${base}/tools/screen-a-family-for-tax-credits-and-snap`);

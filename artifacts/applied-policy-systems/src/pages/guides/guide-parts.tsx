@@ -15,6 +15,7 @@ export const SOURCES = {
   nistGenAiProfile: 'https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf',
   hhsPublicBenefitsAi: 'https://www.hhs.gov/sites/default/files/public-benefits-and-ai.pdf',
   eo14148: 'https://www.federalregister.gov/d/2025-01901',
+  snapIntegrityOrder: 'https://www.whitehouse.gov/presidential-actions/2026/12/protecting-the-integrity-of-the-supplemental-nutrition-assistance-program/',
   fnsMeasures: 'https://www.fns.usda.gov/snap/qc/efficiency-effectiveness-measures',
   fnsCaperFy2025: 'https://www.fns.usda.gov/sites/default/files/resource-files/snap-qcfy25-caper.pdf',
   pl11921: 'https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm',

@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ARCHIVED_COPY_LABEL, readableDate, sourceRecordNote } from '../src/tools/source-record.ts';
+import { fillFacts } from '../src/tools/shared-policy-facts/policy-facts.ts';
 import { citationReadDay, withPlainCitations } from '../src/tools/tax-credits-and-benefits-screening/citations.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -63,7 +64,7 @@ test('the Source changes page lists dated changes newest first, and the changelo
   assert.deepEqual(changes.map((entry) => entry.date), [...changes.map((entry) => entry.date)].sort().reverse(), 'newest first');
   assert.ok(changes.some((entry) => entry.change.includes('45 CFR 261.56')));
   const changelog = read('../../../changelog/README.md');
-  changes.forEach((entry) => assert.ok(changelog.includes(entry.change), `changelog has: ${entry.change}`));
+  changes.forEach((entry) => assert.ok(changelog.includes(fillFacts(entry.change)), `changelog has: ${fillFacts(entry.change)}`));
   assert.ok(!changelog.includes('Product update'), 'no sample GitBook pages remain');
   assert.ok(read('../public/sitemap.xml').includes('https://appliedpolicysystems.com/tools/source-changes</loc>'));
   assert.ok(read('../src/content/page-metadata.ts').includes("'/tools/source-changes': page('Source changes'"));

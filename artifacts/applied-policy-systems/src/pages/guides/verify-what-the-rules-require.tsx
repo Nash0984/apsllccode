@@ -11,6 +11,7 @@ export default function VerifyWhatTheRulesRequire() {
         <><Cite href={cfr42('435.952')}>42 CFR 435.952</Cite> and <Cite href={cfr42('435.916')}>42 CFR 435.916</Cite></>,
         <Cite href={SOURCES.cmsSmd26006}>CMS State Medicaid Director Letter #26-006 (November 13, 2026)</Cite>,
         <Cite href={SOURCES.fnsAutomation}>FNS, Use of Advanced Automation in SNAP (revised February 24, 2025)</Cite>,
+        <Cite href={SOURCES.snapIntegrityOrder}>Executive order, Protecting the Integrity of the Supplemental Nutrition Assistance Program (December 23, 2026)</Cite>,
       ]}
     >
       <p>
@@ -41,6 +42,13 @@ export default function VerifyWhatTheRulesRequire() {
       <p>
         The household has primary responsibility for proof, and the agency "must assist the household in obtaining this
         verification provided the household is cooperating" (<Cite href={cfr7('273.2', '(f)(5)(i)')}>7 CFR 273.2(f)(5)(i)</Cite>).
+      </p>
+      <p>
+        A December 23, 2026 executive order directs USDA to propose new SNAP rules: one within 90 days that would stop
+        agencies from accepting a person's own statement as proof unless federal law requires it, and another within 180
+        days applying federal digital identity guidelines to SNAP decisions and EBT cards (
+        <Cite href={SOURCES.snapIntegrityOrder}>executive order, sec. 5</Cite>). The order does not change what a person
+        must prove today under <Cite href={cfr7('273.2', '(f)')}>7 CFR 273.2(f)</Cite>.
       </p>
       <p>
         <strong>Medicaid</strong> puts data first. A person "must not be required to provide additional information or

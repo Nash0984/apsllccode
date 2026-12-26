@@ -1,4 +1,5 @@
 import { CheckList, Cite, GuidePage, GuideTable, Rule } from './guide-parts';
+import { FORM_1040_QUESTION, STATUS_AS_OF, fillFacts, sourceFor } from '../../tools/shared-policy-facts/policy-facts';
 
 const TD_10064 =
   'https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the';
@@ -6,12 +7,21 @@ const FORM_W4_2027 = 'https://www.irs.gov/pub/irs-pdf/fw4.pdf';
 const FORM_W4_2026 = 'https://www.irs.gov/pub/irs-prior/fw4--2026.pdf';
 
 export default function PrworaFinalRuleOperationalReadiness() {
+  const cambridge = sourceFor('cambridge');
+  const taxpayerRights = sourceFor('taxpayer-rights');
+  const schedule3aDraft = sourceFor('schedule-3a-draft');
+  const form1040Case = sourceFor('form-1040-question-case');
+
   return (
     <GuidePage
       slug="prwora-final-rule-operational-readiness"
       lede="Treasury and the IRS published final rule T.D. 10064 on December 23, 2026. State revenue and human services agencies face immediate conformity, schema, withholding, and intake-messaging decisions before the rule takes effect on February 22, 2027."
       sources={[
         <Cite href={TD_10064}>Treasury and IRS, T.D. 10064, 91 FR 85190-85212 (December 23, 2026)</Cite>,
+        <Cite href={schedule3aDraft.url}>{schedule3aDraft.label}</Cite>,
+        <Cite href={cambridge.url}>{cambridge.label}</Cite>,
+        <Cite href={taxpayerRights.url}>{taxpayerRights.label}</Cite>,
+        <Cite href={form1040Case.url}>{form1040Case.label}</Cite>,
         <Cite href={FORM_W4_2027}>IRS, 2027 Form W-4, Employee's Withholding Certificate (released December 21, 2026)</Cite>,
         <Cite href={FORM_W4_2026}>IRS, 2026 Form W-4 (prior-year archive)</Cite>,
       ]}
@@ -43,7 +53,7 @@ export default function PrworaFinalRuleOperationalReadiness() {
           ],
           [
             'Filing mechanism',
-            'Self-certification under penalty of perjury via Schedule 3-A (Form 1040), including an opt-out option if the filer declines the refunded portion.',
+            `Self-certification under penalty of perjury via Schedule 3-A (Form 1040), including an opt-out option if the filer declines the refunded portion. As of ${STATUS_AS_OF}, only a draft marked not for filing is posted on IRS.gov; agencies and VITA partners should use the final form and instructions once released.`,
           ],
           [
             'Effective and applicability dates',
@@ -55,6 +65,15 @@ export default function PrworaFinalRuleOperationalReadiness() {
           ],
         ]}
       />
+
+      <h2 id="separate-form-1040-question">Separate question on Form 1040</h2>
+      <p>
+        Intake training should keep two questions, on two forms, apart: the credit-refund attestation on Schedule 3-A and
+        the citizenship or work-authorization question on page 1 of the 2026 Form 1040.
+      </p>
+      {FORM_1040_QUESTION.paragraphs.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
 
       <h2 id="state-revenue-risks">Operational risks for state revenue agencies</h2>
       <CheckList
@@ -132,10 +151,15 @@ export default function PrworaFinalRuleOperationalReadiness() {
             co-located VITA sites with bilingual greeter cards directing complex status questions to qualified legal aid.
           </>,
           <>
-            <strong>Litigation monitoring:</strong> On December 22, 2026, organizations serving low-income taxpayers
-            filed suit in U.S. District Court for the District of Columbia challenging T.D. 10064 under the
-            Administrative Procedure Act. Operational teams should monitor the docket for any stay under 5 U.S.C. 705 or
-            injunction affecting Schedule 3-A before filing season opens.
+            <strong>Litigation monitoring:</strong> As of {STATUS_AS_OF}, two federal lawsuits ask a court to block
+            T.D. 10064, and no court has ruled: <Cite href={cambridge.url}>{cambridge.label}</Cite> (filed{' '}
+            {fillFacts('{{cambridge.filed}}')}, seeking a stay under 5 U.S.C. 705 and a preliminary injunction, with the
+            government's response due {fillFacts('{{cambridge.response-due}}')} and reply due{' '}
+            {fillFacts('{{cambridge.reply-due}}')}) and <Cite href={taxpayerRights.url}>{taxpayerRights.label}</Cite>{' '}
+            (filed {fillFacts('{{taxpayer-rights.filed}}')}). A third lawsuit,{' '}
+            <Cite href={form1040Case.url}>{form1040Case.label}</Cite>, challenges the separate Form 1040 page 1 question
+            described above, not T.D. 10064. Operational teams should monitor all three dockets before filing season
+            opens.
           </>,
         ]}
       />

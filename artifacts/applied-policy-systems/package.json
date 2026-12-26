@@ -14,6 +14,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "claims:check": "node --experimental-strip-types scripts/check-website-claims.mjs",
+    "glossary:offline": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types scripts/build-offline-glossary.mjs",
     "videos:record": "node scripts/record-tool-videos/record-tool-videos.mjs",
     "videos:test": "node --test --test-concurrency=1 --experimental-strip-types \"scripts/record-tool-videos/checks/*-check.mjs\"",
     "videos:check-fresh": "node scripts/check-video-freshness.mjs",
