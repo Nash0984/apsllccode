@@ -140,7 +140,9 @@ test('the recipient security guide has 17 tested requirements, dated facts and m
   assert.equal(text.match(/^ {8}test: /gm)?.length, 17, 'each has a test');
   assert.equal(text.match(/^ {8}basis: /gm)?.length, 17, 'each has its source or says it is advice');
   const listed = GUIDES.find((item) => item.slug === slug);
-  assert.ok(listed?.summary.startsWith('17 requirements') && APS_METADATA.pages[guidePath(slug)].description.startsWith('17 requirements'));
+  assert.ok(listed, 'the guide is on the Guides page');
+  assert.ok(listed.summary.startsWith('17 requirements'));
+  assert.ok(APS_METADATA.pages[guidePath(slug)].description.startsWith('17 requirements'));
   assert.equal(listed.title, 'Recipient-Side Security, Vendor Continuity, and Fair AI: Checkable Requirements for State Benefits Systems');
   // Printable ASCII and line breaks only: no curly quotes, en dashes or em dashes.
   assert.doesNotMatch(text + listed.title + listed.summary, /[^\x20-\x7e\n]/);
