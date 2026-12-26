@@ -37,9 +37,6 @@
     ],
     "tax-and-benefits-policy-navigator": [
       "artifacts/applied-policy-systems/scripts/record-tool-videos/tax-and-benefits-policy-navigator.mjs"
-    ],
-    "free-tax-prep-roundtable": [
-      "artifacts/applied-policy-systems/scripts/record-tool-videos/free-tax-prep-roundtable.mjs"
     ]
   }
 }
