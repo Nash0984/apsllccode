@@ -4,6 +4,18 @@
     {
       "date": "2026-12-26",
       "tool": "Tax Help and Benefits in One Visit",
+      "change": "A pregnant person just over the Medicaid limit is told of the CHIP program that covers the pregnancy, in the twelve jurisdictions that have one, with the insurance it allows and where to apply. Nevada's limit for pregnant women is 200 percent of the poverty guideline.",
+      "reason": "Alabama, California, Louisiana, Nebraska and Texas cover a pregnancy in CHIP above their Medicaid limits, as each agency's page and the shared rules show. The screen had said \"Not likely\" there. CMS approved Nevada's State Plan Amendment NV-25-0006, effective July 1, 2025."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Tax Help and Benefits in One Visit",
+      "change": "A California child over the Medicaid limit and under 322 percent of the poverty guideline reads \"Can't tell yet\", with the two CHIP programs that cover some of these children and a link to the state's letter.",
+      "reason": "California's letter I 26-12 of April 20, 2026 says one program covers children only in San Francisco, San Mateo and Santa Clara counties, and the other covers a child under 2 only when the parent had the Medi-Cal Access Program while pregnant. The screen asks neither."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Tax Help and Benefits in One Visit",
       "change": "SNAP uses each agency's own gross income and asset limits, by household size and type. Where an agency sets no higher limit, or no place is given, the federal limit of 130 percent of the poverty guideline still applies.",
       "reason": "Most SNAP agencies set a higher limit through broad-based categorical eligibility, as USDA's chart of November 18, 2026 and each agency's own page show. The screen had held every jurisdiction to 130 percent."
     },
