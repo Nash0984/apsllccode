@@ -2,7 +2,7 @@
 // schema/ are copied unchanged from Graham's v3 package; schema/manifest.json holds their SHA-256 fingerprints.
 // This file loads them for the page and the tests, and carries the lookup's search and ranking from the v3
 // standalone page, so a search here returns the same terms in the same order.
-import * as engineModule from './lint_engine.js';
+import './lint_engine.js';
 import JURISDICTIONS_DATA from './schema/jurisdictions.json' with { type: 'json' };
 import ENTRIES_DATA from './schema/entries.json' with { type: 'json' };
 import BINDINGS_DATA from './schema/bindings.json' with { type: 'json' };
@@ -10,6 +10,9 @@ import PARAMETERS_DATA from './schema/parameters.json' with { type: 'json' };
 import LINT_SPEC from './schema/lint_spec.json' with { type: 'json' };
 import MANIFEST from './schema/manifest.json' with { type: 'json' };
 import EXTENSION from './schema-extensions/organization-functions.json' with { type: 'json' };
+import VITA_TAX_EXTENSION from './schema-extensions/vita-tax-and-hearings.json' with { type: 'json' };
+import NEW_RULES_EXTENSION from './schema-extensions/new-rules-and-court-orders.json' with { type: 'json' };
+import { fillFacts, sourceFor } from '../shared-policy-facts/policy-facts.ts';
 
 export interface Jurisdiction { jurisdiction_code: string; name: string; select_label: string }
 export interface Entry {
@@ -95,10 +98,9 @@ interface Engine {
   formatPlainDate: (iso: string) => string;
 }
 
-// lint_engine.js is a UMD file. A bundler that reads it as CommonJS (Vite 8's Rolldown) hands the engine over as the
-// module's default export and never sets the global; a plain ES module load (Node, Vite 7) sets the global instead.
-const ENGINE = ((engineModule as unknown as { default?: Engine }).default
-  ?? (globalThis as unknown as { GlossaryEngineV3: Engine }).GlossaryEngineV3);
+// lint_engine.js is a UMD file. Vite 8's glossaryEngineAsScript plugin and Node ESM both run it with `module`
+// undefined so it always populates globalThis.GlossaryEngineV3 without triggering a Rolldown default-export warning.
+const ENGINE = (globalThis as unknown as { GlossaryEngineV3: Engine }).GlossaryEngineV3;
 if (!ENGINE?.createRepository) throw new Error('The plain language glossary engine did not load.');
 
 // The v3 build drops these four fields when it puts the data in its standalone page; they serve its validator
@@ -110,17 +112,37 @@ const withoutBuildOnly = <T extends object>(rows: T[]) =>
 // The additive organization-functions terms (schema-extensions/) join the six v3 data files here. The v3 files and
 // their SHA-256 fingerprints in schema/manifest.json stay unchanged; the extension carries its own entries, bindings
 // and jurisdictions and sets no match words, so the text checker and its 58 test cases see no new entries.
-const ALL_JURISDICTIONS = [...JURISDICTIONS_DATA, ...EXTENSION.jurisdictions].sort((a, b) =>
+const ALL_JURISDICTIONS = [...JURISDICTIONS_DATA, ...EXTENSION.jurisdictions, ...VITA_TAX_EXTENSION.jurisdictions].sort((a, b) =>
   a.jurisdiction_code === 'US' ? -1 : b.jurisdiction_code === 'US' ? 1 : a.jurisdiction_code.localeCompare(b.jurisdiction_code));
 
-export const REPO = ENGINE.createRepository({
+// The newest rule, court and sign-in terms name each date and number in braces and each source by name, both read from
+// the shared policy facts, so a term here says what the other tools say.
+const NEW_RULE_ENTRIES = NEW_RULES_EXTENSION.entries.map((entry) => ({
+  ...entry,
+  resident_definition: fillFacts(entry.resident_definition),
+  resident_example: fillFacts(entry.resident_example),
+}));
+const NEW_RULE_BINDINGS = NEW_RULES_EXTENSION.bindings.map(({ policy_fact_source: sourceName, ...binding }) => {
+  const source = sourceFor(sourceName);
+  return {
+    ...binding,
+    citation_label: source.label,
+    authority_url: source.url,
+    staff_qc_operational_note: fillFacts(binding.staff_qc_operational_note),
+    last_verified_date: source.checkedOn,
+  };
+});
+
+/** Everything the lookup and the checker read. scripts/build-offline-glossary.mjs writes the same bundle into the offline copy. */
+export const BUNDLE = {
   jurisdictions: ALL_JURISDICTIONS,
-  entries: withoutBuildOnly([...ENTRIES_DATA, ...EXTENSION.entries]),
-  bindings: [...BINDINGS_DATA, ...EXTENSION.bindings],
+  entries: withoutBuildOnly([...ENTRIES_DATA, ...EXTENSION.entries, ...VITA_TAX_EXTENSION.entries, ...NEW_RULE_ENTRIES]),
+  bindings: [...BINDINGS_DATA, ...EXTENSION.bindings, ...VITA_TAX_EXTENSION.bindings, ...NEW_RULE_BINDINGS],
   parameters: withoutBuildOnly(PARAMETERS_DATA),
   lint_spec: LINT_SPEC,
   manifest: MANIFEST,
-});
+};
+export const REPO = ENGINE.createRepository(BUNDLE);
 
 export const VERSION = MANIFEST.schema_version;
 export const VERIFIED_ON = MANIFEST.generated_date;
@@ -128,8 +150,12 @@ export const BUNDLE_FINGERPRINT = MANIFEST.bundle_sha256;
 export const OFFLINE_FILE = 'downloads/plain-language-public-benefits-glossary.html';
 export const JURISDICTIONS: Jurisdiction[] = REPO.jurisdictions;
 export const formatPlainDate = (iso: string) => ENGINE.formatPlainDate(iso);
-const ISO_DATE_LENGTH = 'YYYY-MM-DD'.length;
-export const todayIso = () => new Date().toISOString().slice(0, ISO_DATE_LENGTH);
+const TWO_DIGITS = 2;
+const twoDigits = (value: number) => String(value).padStart(TWO_DIGITS, '0');
+export const todayIso = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${twoDigits(now.getMonth() + 1)}-${twoDigits(now.getDate())}`;
+};
 
 const JURISDICTION_NAMES: Record<string, string> = Object.fromEntries(JURISDICTIONS.map((j) => [j.jurisdiction_code, j.name]));
 /** The place's name as a reader says it: "Pennsylvania", without the "(US-PA)" code the data carries. */
@@ -279,6 +305,9 @@ const NO_MATCH = 0;
 const STARTS_WORDS = 1;
 const WHOLE_WORDS = 2;
 
+/** Lower case with accent marks dropped, so a search typed without accents finds a Spanish word written with them. */
+const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/gu, '').toLowerCase();
+
 // A word that starts after the start of the field or a non-letter: "come" starts "income"? No; it starts "come in".
 // Tester: https://regex101.com/?regex=(%3F%3A%5E%7C%5B%5Ea-z0-9%5D)come&testString=come%20in%20%7C%20income
 const startsWord = (form: string) => new RegExp(`(?:^|[^a-z0-9])${escapeRegex(form)}`);
@@ -288,7 +317,7 @@ const wholeWord = (form: string) => new RegExp(`(?:^|[^a-z0-9])${escapeRegex(for
 
 /** WHOLE_WORDS when every word matches a whole word in the field, STARTS_WORDS when each starts a word. */
 function fieldMatch(field: string, tokens: string[]) {
-  const text = field.toLowerCase();
+  const text = fold(field);
   const forms = tokens.map(wordForms);
   if (!forms.every((list) => list.some((form) => startsWord(form).test(text)))) return NO_MATCH;
   return forms.every((list) => list.some((form) => wholeWord(form).test(text))) ? WHOLE_WORDS : STARTS_WORDS;
@@ -309,7 +338,7 @@ const RANK = {
 
 function matchRank(term: Term, tokens: string[]): number {
   if (tokens.length === 0) return RANK.nameStart;
-  const name = term.name.toLowerCase();
+  const name = fold(term.name);
   const phrase = escapeRegex(tokens.join(' '));
   // The search as the short form in brackets: "ipv" matches "Intentional Program Violation (IPV)".
   // Tester: https://regex101.com/?regex=%5C(ipv%5C)&testString=intentional%20program%20violation%20(ipv)
@@ -377,7 +406,7 @@ function rank(tokens: string[], jurisdiction: string, program: string): Ranked[]
 
 /** The terms that match a search, best first. With no search words, every term in program order. */
 export function lookUp(query: string, jurisdiction = 'ALL', program = 'ALL'): { terms: Term[]; searched: boolean } {
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const words = fold(query.trim()).split(/\s+/).filter(Boolean);
   const kept = words.filter((word) => !FILLER_WORDS.has(word));
   const ranked = rank(words, jurisdiction, program);
   const retried = ranked.length === 0 && kept.length > 0 && kept.length !== words.length ? rank(kept, jurisdiction, program) : ranked;

@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router';
 import { GridContainer } from '@trussworks/react-uswds';
 import { ServiceIcon } from '../components/ServiceIcon';
@@ -18,11 +19,12 @@ export default function Services() {
             What we can do for your agency
           </h1>
           <p className="usa-intro measure-5">
-            Most of our work starts with one rule change and one service.
+            Most engagements start with one rule change, one program or one bottleneck.
           </p>
           <p className="measure-5">
-            We agree up front on which rules, handoffs and sample cases we cover, who reviews the work and what
-            sits outside it.
+            Before we begin, we agree on which rules, handoffs and sample cases we cover, who on your team reviews the
+            work and what sits outside scope. We stay independent of software vendors so your agency owns every
+            requirement and test case we produce.
           </p>
           <nav aria-label="Services on this page">
             <ul className="site-jumplinks">
@@ -42,7 +44,7 @@ export default function Services() {
         <section
           key={service.id}
           id={service.id}
-          className={`padding-y-8${isShadedBand(index) ? ' bg-base-lightest' : ''}`}
+          className={`padding-y-5${isShadedBand(index) ? ' bg-base-lightest' : ''}`}
           aria-labelledby={`${service.id}-title`}
         >
           <GridContainer>
@@ -54,8 +56,13 @@ export default function Services() {
                 </h2>
                 <p className="font-body-md">{service.example}</p>
                 <p>
-                  <span className="text-bold">Our guide: </span>
-                  <Link className="usa-link" to={guidePath(service.guide)}>{guide(service.guide).title}</Link>
+                  <span className="text-bold">{service.guides.length === 1 ? 'Our guide: ' : 'Our guides: '}</span>
+                  {service.guides.map((slug, position) => (
+                    <Fragment key={slug}>
+                      {position > 0 && ' and '}
+                      <Link className="usa-link" to={guidePath(slug)}>{guide(slug).title}</Link>
+                    </Fragment>
+                  ))}
                 </p>
                 <p className="text-base-dark">
                   <strong>For:</strong> {service.forWhom}
@@ -77,7 +84,12 @@ export default function Services() {
                           <path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
                         </svg>
                       </div>
-                      <div className="usa-icon-list__content">{item}</div>
+                      <div className="usa-icon-list__content">
+                        {item}
+                        {service.sample?.deliverable === item && (
+                          <>. <Link className="usa-link" to={guidePath(service.sample.guide)}>{service.sample.linkText}</Link></>
+                        )}
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -88,10 +100,10 @@ export default function Services() {
       ))}
 
 
-      <section className="site-cta padding-y-6" aria-labelledby="start-title">
+      <section className="site-cta padding-y-5" aria-labelledby="start-title">
         <GridContainer>
           <h2 id="start-title" className="font-heading-lg margin-top-0">
-            Not sure where to start?
+            Not sure which engagement fits?
           </h2>
           <Link className="usa-button usa-button--big" to="/contact">
             Talk about your project

@@ -4,8 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 
 import { RULE_BOOK, RuleBook } from '../src/tools/benefit-and-tax-rules/rule-book.js';
+import { plain } from '../src/tools/benefit-and-tax-rules/rules-for-the-browser.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const folder = path.resolve(here, '..', 'src', 'tools', 'benefit-and-tax-rules');
@@ -54,9 +56,16 @@ test('the copied rules are the ones release.json records', () => {
   assert.equal(crypto.createHash('sha256').update(wicAndLiheapText).digest('hex'), release.wicAndLiheapRulesJsonSha256);
   for (const own of OWN_FILES) assert.equal(crypto.createHash('sha256').update(own.text).digest('hex'), release[own.key], `${own.file} differs from release.json`);
   assert.equal(allRules.length, release.rules);
-  // A copy from a local clone records each rule file's SHA-256; a copy from a published release records each rule's
-  // running-view SHA-256, which the page checks fetched rules against.
-  assert.equal(Object.keys(release.sourceFiles ?? release.runningSha256).length, release.rules);
+  // A copy from a local clone records each rule file's SHA-256. A copy from a published release records the running-view
+  // SHA-256 of every rule in the release's pack, which the page checks fetched rules against: the rules above, and any retired
+  // record a prefix brings, which the page drops.
+  if (release.sourceFiles) assert.equal(Object.keys(release.sourceFiles).length, release.rules);
+  else {
+    const copied = new Set(allRules.map((rule) => rule.id));
+    assert.deepEqual([...copied].filter((id) => !(id in release.runningSha256)), [], 'every copied rule is pinned');
+    const pinnedOnly = Object.keys(release.runningSha256).filter((id) => !copied.has(id));
+    assert.ok(pinnedOnly.every((id) => release.prefixes.some((prefix) => id.startsWith(prefix))), `only a prefix brings a rule the page drops: ${pinnedOnly}`);
+  }
   if (release.api) assert.match(release.manifestSha256, /^[0-9a-f]{64}$/u);
   assert.match(release.commit, /^[0-9a-f]{40}$/u);
 });
@@ -77,11 +86,15 @@ function unanswered(fileRules, available) {
 }
 
 const ENGINE_FILES = ['rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts'];
-// With the rules clone beside this one (a working session), the copied engine must match it byte for byte, and the
-// clone must be at the commit release.json names. Without it (CI), only the SHA-256 release.json records is checked.
+// With the rules clone beside this one (a working session), the copied engine must match it, and the clone must be at
+// the commit release.json names. Without it (CI), only the SHA-256 release.json records is checked. The copy is the
+// clone's file with the site's plain marks (src/tools/README.md): each dash written as two hyphens, then `plain`, which
+// drops a section sign after "CFR" or "U.S.C." So the copy is compared with the clone's file in that form, and every
+// other byte must match.
+const asCopied = (text) => plain(text.replace(/[\u2013\u2014]/gu, '--'));
 const copiedFrom = release.commit;
 test(hasRulesClone
-  ? 'the engine matches the rules clone byte for byte, and the clone is at the commit release.json names'
+  ? 'the engine matches the rules clone with its marks made plain, and the clone is at the commit release.json names'
   : 'the engine matches the SHA-256 release.json records (no rules clone beside this repository, so no byte comparison)', () => {
   for (const name of ENGINE_FILES) {
     const copied = fs.readFileSync(path.join(folder, name));
@@ -90,7 +103,7 @@ test(hasRulesClone
   if (!hasRulesClone) return;
   assert.equal(cloneCommit(), copiedFrom, `the rules clone at ${rulesClone} is not at the commit release.json names: check out ${copiedFrom} there, or copy the rules again`);
   for (const name of ENGINE_FILES) {
-    assert.deepEqual(fs.readFileSync(path.join(folder, name)), fs.readFileSync(path.join(rulesClone, name)), `${name} differs from the rules clone's engine`);
+    assert.equal(fs.readFileSync(path.join(folder, name), 'utf8'), asCopied(fs.readFileSync(path.join(rulesClone, name), 'utf8')), `${name} differs from the rules clone's engine with its marks made plain`);
   }
 });
 
@@ -133,6 +146,16 @@ test('the browser takes rules from the API only when every rule matches the pinn
     assert.deepEqual(fromApi.files, bundledFiles, 'the API pack splits into the bundled files');
     assert.equal(good.asked.length, 1);
     assert.match(good.asked[0], /^https:\/\/rules\.test\/v1\/releases\/a{40}\/pack\?roots=[^&]+&prefixes=medicaid\.magi-income-standards\.&view=running$/u, 'the request names only the release and rule ids');
+
+    // Dec 26, 2026: a pack holds the retired records its prefixes match, and the pin left them out, so the live page refused
+    // every pack and always read the bundled copy. The pin now names them, and the page drops them.
+    const retired = { id: 'medicaid.magi-income-standards.retired', title: 'Retired', versions: [{ effective: { from: '2020-01-01' }, status: 'retired', value: 1, legal_basis: [] }] };
+    const withRetired = answering(packOf([...allRules, retired]));
+    const pinnedWithRetired = { ...pinned, runningSha256: { ...pinned.runningSha256, [retired.id]: hash(JSON.stringify(retired)) } };
+    const dropped = await loadRuleFiles({ release: pinnedWithRetired, inBrowser: true, fetchRules: withRetired.fetchRules, bundled: async () => { throw new Error('not needed'); } });
+    assert.equal(dropped.source, 'rules API');
+    assert.deepEqual(dropped.files, bundledFiles, 'a retired record the pin names is dropped');
+    assert.equal((await loadRuleFiles({ release: pinned, inBrowser: true, fetchRules: withRetired.fetchRules, bundled: async () => bundledFiles })).source, 'bundled copy', 'a rule the pin does not name is refused');
 
     const changed = structuredClone(allRules);
     changed[0].title = 'Changed';
@@ -201,7 +224,7 @@ test('the browser runner gives every worked example the rules carry', () => {
     ran += 1;
     try {
       const got = BOTH.value(id, example.facts, example.on);
-      if (got !== example.expect) failed.push(`${id}: "${example.name}" gave ${JSON.stringify(got)}, expected ${JSON.stringify(example.expect)}`);
+      if (!isDeepStrictEqual(got, example.expect)) failed.push(`${id}: "${example.name}" gave ${JSON.stringify(got)}, expected ${JSON.stringify(example.expect)}`);
     } catch (error) {
       failed.push(`${id}: "${example.name}" could not run: ${error.message}`);
     }
@@ -228,4 +251,28 @@ test('each rule explains itself with its quoted sources', () => {
   assert.equal(explained.versionFrom, '2026-01-01');
   assert.ok(explained.sources.length > 0);
   for (const source of explained.sources) assert.match(source.url, /^https:\/\//u);
+});
+
+test('the screening reads the rules from one address fixed to a named release, and no build step moves the pin', () => {
+  const tools = path.resolve(import.meta.dirname, '..', 'src', 'tools');
+  const screening = JSON.parse(fs.readFileSync(path.join(tools, 'benefit-and-tax-rules', 'release.json'), 'utf8'));
+  const immigration = JSON.parse(fs.readFileSync(path.join(tools, 'benefits-by-immigration-status', 'release.json'), 'utf8'));
+  assert.equal(screening.api, immigration.api, 'both tools use the same rules address');
+  assert.match(screening.commit, /^[0-9a-f]{40}$/u);
+  for (const file of [path.resolve(import.meta.dirname, '..', 'package.json'), path.resolve(import.meta.dirname, '..', '..', '..', 'package.json')]) {
+    const scripts = JSON.parse(fs.readFileSync(file, 'utf8')).scripts ?? {};
+    assert.doesNotMatch(Object.values(scripts).join(' '), /rules:|releases\/latest/u, `${file} runs no rules fetch`);
+  }
+});
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test('a person turns a year older on their birthday, and a pack from another manifest is refused', async () => {
+  assert.equal(new RuleBook([]).evaluate({ op: 'ageYears', args: ['2000-02-27', '2026-02-27'] }, { facts: {}, day: '2026-02-27', stack: [] }), 26);
+  assert.equal(new RuleBook([]).evaluate({ op: 'ageYears', args: ['2000-02-27', '2026-02-26'] }, { facts: {}, day: '2026-02-26', stack: [] }), 25);
+  const { recordsFromApi } = await import('../src/tools/benefit-and-tax-rules/pinned-pack.js');
+  const record = { id: 'x', versions: [] };
+  const sha = crypto.createHash('sha256').update(JSON.stringify(record)).digest('hex');
+  const pinned = { api: 'https://rules.test', commit: 'a'.repeat(40), manifestSha256: 'b'.repeat(64), roots: [], prefixes: ['x'], runningSha256: { x: sha } };
+  const otherManifest = async () => new Response(JSON.stringify({ release: { commit: pinned.commit, manifestSha256: 'd'.repeat(64) }, rules: [{ id: 'x', sha256: sha, record }] }));
+  await assert.rejects(recordsFromApi(pinned, otherManifest), /not from the pinned release/);
 });

@@ -54,7 +54,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
     try {
-      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/contact', '/privacy', '/terms', '/not-a-page']) {
+      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
         await page.goto(`${base}${route}`);
         await page.getByRole('heading', { level: 1 }).waitFor();
         assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
@@ -86,7 +86,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // phone and beside it, in view, on a wide screen; Back to top returns to the heading from the guides and pages.
     for (const [width, height] of [[390, 844], [1280, 900]]) {
       await tool.setViewportSize({ width, height });
-      for (const slug of ['guardrails-that-protect-access', 'verify-what-the-rules-require', 'state-access-options']) {
+      for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'recipient-security-vendor-continuity-and-fair-ai', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'state-access-options']) {
         await tool.goto(`${base}/guides/${slug}`);
         const index = tool.getByTestId('nav-guide-index');
         await index.getByRole('link').first().waitFor();
@@ -127,6 +127,22 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await back.click();
       await tool.waitForFunction(() => window.scrollY === 0);
       assert.equal(await tool.locator('main').evaluate((element) => element === document.activeElement), true);
+      // The contract checklist and the test sheet each print alone, on one page, on Letter and A4 paper. The 17
+      // security requirements print on two, and stay off the screen, where the page shows them with their sources.
+      for (const [slug, sheet, pages] of [['checks-to-write-into-a-vendor-contract', 'checklist', 1], ['sample-test-cases-for-missing-wages', 'test-sheet', 1], ['recipient-security-vendor-continuity-and-fair-ai', 'security-checklist', 2]]) {
+        await tool.goto(`${base}/guides/${slug}`);
+        const printButton = tool.getByTestId(`button-print-${sheet}`);
+        await printButton.waitFor();
+        assert.equal(await tool.getByTestId(`section-printable-${sheet}`).isVisible(), pages === 1, `${sheet} on screen`);
+        await tool.evaluate(() => { window.print = () => {}; });
+        for (const format of ['Letter', 'A4']) {
+          // Chromium ends each printout with an afterprint event, which brings the rest of the page back.
+          await printButton.click();
+          const printed = (await tool.pdf({ format, margin: { top: '0.5in', right: '0.5in', bottom: '0.5in', left: '0.5in' } })).toString('latin1');
+          assert.equal(printed.match(/\/Type\s*\/Page\b/g)?.length, pages, `the ${sheet} prints on ${pages} ${format} page(s)`);
+          await printButton.waitFor();
+        }
+      }
       // A shared link to a section opens at that section, though the guide draws it after the page loads.
       await tool.goto(`${base}/guides/guardrails-that-protect-access#seven-guardrails`);
       await tool.waitForFunction(() => Math.abs(document.getElementById('seven-guardrails')?.getBoundingClientRect().top ?? 999) <= 2);
@@ -137,6 +153,8 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // only; with both consents signed, the SNAP check runs too. The figures match grahamoneill.com's own test.
     await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
     await tool.getByRole('heading', { level: 1, name: 'Tax Help and Benefits in One Visit' }).waitFor();
+    await tool.getByTestId('refund-rule-status').waitFor();
+    await tool.getByTestId('filing-season-facts').waitFor();
     const row = (testId) => tool.getByTestId(testId).innerText();
     await tool.getByTestId('button-sample-unsigned').click();
     await tool.getByTestId('text-screen-refund').filter({ hasText: '$10,271' }).waitFor();
@@ -156,15 +174,19 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.match(await row('text-sample-outcome'), /about \$10,271 back[\s\S]*about \$539 a month in SNAP, and 5 more programs/);
     await tool.getByTestId('button-sample-signed').click();
     await tool.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
+    await tool.getByTestId('text-refund-date').filter({ hasText: 'before February 15, 2027' }).waitFor();
     // The year after the visit: the $10,271 refund, Pennsylvania's $732 and $539 of SNAP for 12 months ($6,468).
     await tool.getByTestId('year-total').waitFor();
     assert.match(await row('year-row-state'), /^Pennsylvania earned income credit\s*\$732$/);
     assert.equal(await row('text-year-total'), '$17,471');
     assert.match(await row('year-row-snap'), /SNAP, \$539 a month for 12 months\s*\$6,468/);
-    // The family's plan names each program to follow up, what to bring and where no application is needed.
-    assert.match(await row('plan-snap'), /^SNAP food benefits\. Referral ready[\s\S]*Bring: Photo ID[\s\S]*7 CFR 273\.2\(f\)\(1\)/);
-    assert.match(await row('plan-schoolMeals'), /No application once the family gets SNAP[\s\S]*Nothing to bring for that\.$/);
-    assert.match(await row('plan-liheap'), /asks the agency what to bring\.$/);
+    // The family's plan names each program to follow up, what to bring and where no application is needed. Dec 26, 2026,
+    // as on grahamoneill.com: the plan speaks to the family it is handed to.
+    assert.match(await row('family-plan'), /What to do next for each program the family may get or that the checks can't tell yet\. Each agency decides\./);
+    assert.equal(await row('text-coverage-count'), 'All 3 people may qualify for Medicaid or CHIP.');
+    assert.match(await row('plan-snap'), /^SNAP food benefits\. Apply at the SNAP office where you live\.[\s\S]*Bring: Photo ID[\s\S]*7 CFR 273\.2\(f\)\(1\)/);
+    assert.match(await row('plan-schoolMeals'), /Once you get SNAP, your child gets free school meals\. You do not need to apply\. Nothing to bring for that\.$/);
+    assert.match(await row('plan-liheap'), /Ask what to bring\. Each office sets its own list\.$/);
     assert.equal(await tool.getByTestId('plan-tanf').count(), 0, 'a program not likely is not in the plan');
     await tool.getByTestId('button-print-plan').waitFor();
     // How the results were checked: both second checks agree, the consent rule, and nothing sent.
@@ -174,6 +196,31 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // The pay chart stands in its own section, open, so a raise can be weighed without opening a tip.
     await tool.getByTestId('pay-goes-up').getByRole('img', { name: /Tax credits and a year of SNAP from \$0 to \$100,000 of pay/ }).waitFor();
     assert.ok(await fits(), 'the screening overflows at 390px');
+    // T.D. 10064: from tax year 2026 the IRS pays the refunded part of these credits only when the taxpayer, or one
+    // spouse on a joint return, is a U.S. citizen, national or qualified alien on the filing day (Schedule 3-A).
+    const answerStatus = async (id) => {
+      await tool.goto(`${base}/tools/tax-credits-and-benefits-screening?step=filing&change=1`);
+      await tool.getByTestId(`button-status-${id}`).check();
+      await tool.getByRole('button', { name: 'Continue' }).click();
+      await tool.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+      // The Change link keeps the capitals of "U.S." in its screen reader name.
+      await tool.getByRole('link', { name: 'Change U.S. citizen, national or qualified alien at filing' }).waitFor();
+      await tool.getByRole('button', { name: 'See the results' }).click();
+    };
+    assert.equal(await tool.getByTestId('text-refunded-part').count(), 0, 'a yes leaves nothing out');
+    await answerStatus('no');
+    await tool.getByTestId('text-screen-refund').filter({ hasText: /^\$0$/ }).waitFor();
+    assert.match(await row('row-child-credit'), /Child Tax Credit over the income tax owed\s*\$2,955/);
+    assert.match(await row('text-refunded-part'), /does not pay \$10,271 of these credits[\s\S]*T\.D\. 10064/);
+    await tool.getByTestId('text-year-total').filter({ hasText: '$732' }).waitFor();
+    assert.equal(await row('plan-refund'), 'The return: the tax site files it. No federal refund is expected.');
+    assert.doesNotMatch(await row('family-plan'), /citizen|alien|status/i, 'the plan never says how the question was answered');
+    await answerStatus('not_sure');
+    await tool.getByTestId('text-screen-refund').filter({ hasText: '$0 to $10,271' }).waitFor();
+    assert.match(await row('text-year-open-credits'), /Not counted: \$10,271 of federal credits/);
+    await answerStatus('yes');
+    await tool.getByTestId('text-screen-refund').filter({ hasText: /^\$10,271$/ }).waitFor();
+    await tool.getByTestId('text-snap-estimate').filter({ hasText: '$539' }).waitFor();
     // Each utility answer on the expenses screen is at least 24 px tall (WCAG 2.5.8).
     await tool.getByRole('button', { name: 'Change answers' }).first().click();
     await tool.locator('a[href*="step=expenses&change=1"]').first().click();
@@ -185,18 +232,50 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.ok(heights.length >= 9, `found ${heights.length} utility answers`);
     heights.forEach((height) => { assert.ok(height >= 24, `an answer is ${height} px tall`); });
 
+    // The answers follow the visitor's day: on January 1, 2027 an asylee loses the Marketplace credit, so the answer
+    // below holds for 2026, as on grahamoneill.com.
+    await tool.clock.setFixedTime(new Date('2026-12-26T17:00:00Z'));
     await tool.goto(`${base}/tools/benefits-by-immigration-status`);
+    await tool.getByTestId('refund-rule-status').waitFor();
+    await tool.getByTestId('two-status-checks').waitFor();
     await tool.getByTestId('button-start').click();
     await tool.waitForURL(/\?step=document$/);
+    assert.equal(await tool.getByTestId('refund-rule-status').count(), 0);
+    assert.equal(await tool.getByTestId('two-status-checks').count(), 0);
     await tool.getByTestId('radio-document-i766').check();
     await tool.getByTestId('button-continue').click();
     await tool.getByTestId('input-code').fill('a5');
     await tool.getByTestId('button-code-lookup').click();
     await tool.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
-    assert.match(await tool.getByTestId('text-lead').innerText(), /^14 of 18\s+federal programs they can get now$/);
+    // The answer leads with food, health and cash help in words, never with a count, as on grahamoneill.com.
+    assert.match(await tool.getByTestId('text-lead').innerText(), /^Food, health and cash help under federal rules/);
+    assert.match(await tool.getByTestId('lead-snap').innerText(), /No\.\s+In force since July 4, 2025: H\.R\. 1 closed SNAP to this status\.$/);
+    assert.doesNotMatch(await tool.getByTestId('panel-detail').innerText(), /\d+ of 1[89]/, 'no score');
+    assert.deepEqual(await tool.locator('.status-group h2').allInnerTexts(), ['Can get now', 'Depends on the person or the place', 'Cannot get', 'Other help, whatever their status']);
     await tool.goBack();
     await tool.getByTestId('input-code').waitFor();
     assert.ok(await fits(), 'the immigration lookup overflows at 390px');
+
+    // A green card's Resident Since date turns the five-year wait into a day.
+    await tool.goto(`${base}/tools/benefits-by-immigration-status?step=document`);
+    await tool.getByTestId('radio-document-i551').check();
+    await tool.getByTestId('button-continue').click();
+    await tool.getByTestId('input-code').fill('IR1');
+    await tool.getByTestId('input-start-month').fill('3');
+    await tool.getByTestId('input-start-day').fill('3');
+    await tool.getByTestId('input-start-year').fill('25');
+    await tool.getByTestId('button-code-lookup').click();
+    await tool.getByTestId('text-wait-ends').filter({ hasText: 'The five-year wait ends March 3, 2030 at the latest.' }).waitFor();
+    assert.match(await tool.getByTestId('lead-snap').innerText(), /From March 3, 2030 at the latest\./);
+    await tool.getByTestId('button-change-start-day').click();
+    await tool.getByTestId('input-start-year').fill('2019');
+    await tool.getByTestId('button-show-wait').click();
+    await tool.getByTestId('text-wait-ends').filter({ hasText: 'The five-year wait ended March 3, 2024.' }).waitFor();
+    assert.equal(await tool.getByTestId('group-now').getByTestId('row-program-snap').count(), 1, 'SNAP moves to the programs they can get now');
+    await tool.getByTestId('select-place').selectOption('co');
+    await tool.getByTestId('text-place-only-read').filter({ hasText: "Colorado" }).waitFor();
+    await tool.getByTestId('select-place').selectOption('');
+    assert.ok(await fits(), 'the immigration answer overflows at 390px');
 
     await tool.goto(`${base}/tools/medical-exemption-form-checker`);
     await tool.getByTestId('button-start').click();
@@ -248,6 +327,17 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('list-check-findings').waitFor();
     await tool.goBack();
     await tool.getByTestId('input-lookup-search').waitFor();
+    // Dec 25, 2026, as on grahamoneill.com: a text that looks like a scam says so and tells someone who got it what to
+    // do, and the fourth tab, IRS letter help, builds a checklist.
+    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary?view=text`);
+    await tool.getByTestId('button-sample-risky').click();
+    await tool.getByTestId('text-message-verdict').filter({ hasText: /^This looks like a scam text\. It misses 8 checks of 9\./u }).waitFor();
+    assert.match(await tool.getByTestId('text-message-scam-advice').innerText(), /If you got this text[\s\S]*Do not reply[\s\S]*7726/u);
+    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary?view=cure`);
+    await tool.getByTestId('panel-cure-builder').waitFor();
+    await tool.getByTestId('cure-packet-sheet').waitFor();
+    assert.ok((await tool.getByTestId('cure-reminder-text').innerText()).length > 20, 'the cure packet has a reminder');
+    assert.ok(await fits(), 'the cure packet overflows at 390px');
     const glossaryCopy = await tool.request.get(`${base}/downloads/plain-language-public-benefits-glossary.html`);
     assert.equal(glossaryCopy.status(), 200, 'the glossary copy is served');
     assert.ok(await fits(), 'the glossary overflows at 390px');
@@ -261,19 +351,29 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       assert.ok(await fits(), `${route} overflows at 320px`);
     }
 
+    // Dec 25, 2026: on a wide screen the glossary's five tool bar links wrap beside its name, and none sits cut off
+    // behind a hidden scroll.
+    await tool.setViewportSize({ width: 1440, height: 900 });
+    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary`);
+    await tool.getByRole('heading', { level: 1 }).waitFor();
+    const wideBar = await tool.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
+    assert.ok(wideBar.scroll <= wideBar.client, `the glossary tool bar hides links: ${wideBar.scroll} px in ${wideBar.client} px`);
+    await tool.setViewportSize({ width: 320, height: 700 });
+
     // Dec 19, 2026, as on grahamoneill.com: at 320 px the tool bar wraps in place of scrolling sideways, the table's
     // hidden column headings give way to one link per program, and B2 on an I-94 reads as a visa holder.
     await tool.goto(`${base}/tools/benefits-by-immigration-status`);
     await tool.getByRole('heading', { level: 1, name: 'Benefits by Immigration Status' }).waitFor();
     const bar = await tool.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
     assert.ok(bar.scroll <= bar.client, `the tool bar scrolls sideways: ${bar.scroll} px in ${bar.client} px`);
-    const byline = await tool.locator('.status-byline').textContent();
-    assert.match(byline, /Each federal answer was checked against its law, rule or\s+court order on December 19, 2026\./u);
-    assert.match(byline, /State and city rules were read on December 19, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
+    const byline = await tool.locator('.status-byline').first().textContent();
+    assert.match(byline, /Each federal answer comes from its law, rule or\s+court order, as of December 26, 2026\./u);
+    assert.match(byline, /State and city rules are as of December 26, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
     await tool.goto(`${base}/tools/benefits-by-immigration-status?step=table`);
     await tool.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
+    await tool.getByTestId('refund-rule-status').waitFor();
     const programLinks = tool.locator('[data-testid^="link-program-"]');
-    assert.ok(await programLinks.count() >= 18, 'one link for each program');
+    assert.ok(await programLinks.count() >= 19, 'one link for each program');
     const programBox = await programLinks.first().boundingBox();
     assert.ok(programBox && programBox.width >= 24 && programBox.height >= 24, 'a program link is on screen and at least 24 px');
     await programLinks.first().click();
@@ -296,7 +396,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
         const row = dated.locator('tbody tr').filter({ hasText: 'Cuban or Haitian entrant' }).first();
         return (await row.locator('td[data-label="Medicare"]').getAttribute('title')) ?? '';
       };
-      assert.match(await openMedicare('2026-12-31'), /Medicare: Some people or some places/u);
+      assert.match(await openMedicare('2026-12-31'), /Medicare: With enough Social Security work credits until January 1, 2027/u);
       assert.match(await openMedicare('2027-01-01'), /Medicare: Yes/u);
     } finally {
       await dated.close();
@@ -337,6 +437,11 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     const caseVideos = caseRow.getByRole('region', { name: 'Benefits Program Case System video walkthroughs' });
     assert.equal(await caseVideos.locator('video').count(), 4);
     assert.equal(await caseVideos.getByTestId('video-pc-01-open-a-case').locator('source').getAttribute('src'), '/videos/program-cases/01-open-a-case.mp4');
+
+    await tool.goto(`${base}/tools/source-changes`);
+    const dec26 = await tool.getByTestId('section-changes-2026-12-26').innerText();
+    assert.ok(dec26.includes('91 FR 85190'), 'Source changes fills shared policy facts');
+    assert.doesNotMatch(dec26, /\{\{/, 'Source changes leaves no unfilled tokens');
 
     // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.
     await tool.goto(`${base}/tools/screen-a-family-for-tax-credits-and-snap`);

@@ -18,17 +18,17 @@ export default function Home() {
       <section className="site-hero" aria-labelledby="hero-title">
         <GridContainer>
           <div className="tablet-lg:grid-col-9">
-            <p className="site-eyebrow">For agencies and the partners who build their services</p>
+            <p className="site-eyebrow">For benefit agencies, free tax programs and their delivery partners</p>
             <h1 id="hero-title" className="site-hero__title">
               We help agencies put new benefit and tax rules into practice.
             </h1>
             <p className="site-hero__lede">
-              Benefit and tax rules keep changing. Each change reaches a form, a caseworker's checklist and the
-              system staff use. We help agencies fit each rule to the way the office works, and write requirements
-              a vendor can build and the agency can check.
+              When federal or jurisdiction rules change, the hard work lands on forms, notices, caseworker checklists
+              and agency systems. We help agencies keep eligible people enrolled and pay benefits accurately, from
+              intake through quality control.
             </p>
             <p className="site-hero__source">
-              Recent examples are the Medicaid work requirement and the SNAP cost share in{' '}
+              Current examples include the Medicaid work requirement and the SNAP cost share in{' '}
               <a href={PUBLIC_LAW}>H.R.&nbsp;1 (Public&nbsp;Law&nbsp;119-21)</a>.
             </p>
             <div className="site-hero__actions">
@@ -43,11 +43,11 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="padding-y-8" aria-labelledby="services-title">
+      <section className="padding-y-5" aria-labelledby="services-title">
         <GridContainer>
           <p className="site-eyebrow site-eyebrow--dark">Services</p>
           <h2 id="services-title" className="font-heading-xl margin-top-1">
-            What we do for an agency
+            How we help an agency
           </h2>
           <ul className="site-cards" aria-label="Services">
             {SERVICES.map((service) => (
@@ -66,16 +66,18 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="padding-y-8 bg-base-lightest" aria-labelledby="tools-title">
+      <section className="padding-y-5 bg-base-lightest" aria-labelledby="tools-title">
         <GridContainer>
           <div className="grid-row grid-gap-lg">
             <div className="tablet-lg:grid-col-5">
               <p className="site-eyebrow site-eyebrow--dark">Tools</p>
               <h2 id="tools-title" className="font-heading-xl margin-top-1">
-                Try a tool on a sample case
+                Try our free tools on a sample case
               </h2>
               <p className="font-body-md">
-                Each tool runs in your browser. Nothing you type is sent, and each answer links to its source.
+                Four tools run right in your browser, with nothing sent to a server and every answer linked to its
+                source. Four additional systems on the Tools page cover policy lookup, community partner reporting,
+                program casework and SNAP quality control.
               </p>
               <p>
                 <Link className="usa-button usa-button--outline" to="/tools">See all tools</Link>
@@ -97,16 +99,17 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="padding-y-8" aria-labelledby="guides-title">
+      <section className="padding-y-5" aria-labelledby="guides-title">
         <GridContainer>
           <div className="grid-row grid-gap-lg">
             <div className="tablet-lg:grid-col-5">
               <p className="site-eyebrow site-eyebrow--dark">Guides</p>
               <h2 id="guides-title" className="font-heading-xl margin-top-1">
-                Read before you buy or build
+                Read before you buy or adopt AI
               </h2>
               <p className="font-body-md">
-                Guides for agencies weighing AI in SNAP and Medicaid. Each point is tied to its federal rule.
+                Practical guides for agencies evaluating AI in SNAP and Medicaid. Every guardrail, metric and vendor
+                question links directly to the federal rule behind it.
               </p>
               <p>
                 <Link className="usa-button usa-button--outline" to="/guides">See all guides</Link>
@@ -128,33 +131,33 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="padding-y-8 bg-base-lightest" aria-labelledby="process-title">
+      <section className="padding-y-5 bg-base-lightest" aria-labelledby="process-title">
         <GridContainer>
           <div className="grid-row grid-gap-lg">
             <div className="tablet-lg:grid-col-5">
               <p className="site-eyebrow site-eyebrow--dark">How we work</p>
               <h2 id="process-title" className="font-heading-xl margin-top-1">
-                Follow the rule through the service
+                Follow the rule from policy to the front line
               </h2>
               <p className="font-body-md">
-                We start with one place people get stuck, such as a filing referral that goes cold or a benefits
-                application staff send back for missing evidence.
+                We start with one specific bottleneck, such as a tax referral that drops off before filing or a
+                benefits application staff keep returning for missing proof.
               </p>
             </div>
             <div className="tablet-lg:grid-col-7">
               <ol className="usa-process-list">
                 <li className="usa-process-list__item">
                   <h3 className="usa-process-list__heading">Find where the case stalls</h3>
-                  <p className="margin-top-05">We trace what the applicant, staff and software each do, and where the case stops.</p>
+                  <p className="margin-top-05">We trace what the applicant, staff and software each do, pinpointing where cases slow down or drop out.</p>
                 </li>
                 <li className="usa-process-list__item">
-                  <h3 className="usa-process-list__heading">Write the requirements and the tests together</h3>
-                  <p className="margin-top-05">Policy staff check how we read the rule. Engineers check that the system applies it.</p>
+                  <h3 className="usa-process-list__heading">Write requirements and test cases together</h3>
+                  <p className="margin-top-05">Policy staff verify how we read the rule while engineers verify that the system enforces it accurately.</p>
                 </li>
                 <li className="usa-process-list__item">
-                  <h3 className="usa-process-list__heading">Run sample cases and flag what needs a decision</h3>
+                  <h3 className="usa-process-list__heading">Run sample cases and flag open decisions</h3>
                   <p className="margin-top-05">
-                    We compare expected and observed results and flag what still needs a program decision.
+                    We compare expected and observed results, document edge cases and flag every question that still needs a program decision.
                   </p>
                 </li>
               </ol>
@@ -163,12 +166,12 @@ export default function Home() {
         </GridContainer>
       </section>
 
-      <section className="site-cta padding-y-6" aria-labelledby="cta-title">
+      <section className="site-cta padding-y-5" aria-labelledby="cta-title">
         <GridContainer>
           <div className="grid-row grid-gap flex-align-center">
             <div className="tablet-lg:grid-col-8">
               <h2 id="cta-title" className="font-heading-lg margin-0">
-                What needs to work differently?
+                Have a rule change or service bottleneck to solve?
               </h2>
             </div>
             <div className="tablet-lg:grid-col-4 margin-top-2 tablet-lg:margin-top-0">

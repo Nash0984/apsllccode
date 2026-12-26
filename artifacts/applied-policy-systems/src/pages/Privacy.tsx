@@ -7,7 +7,7 @@ export default function Privacy() {
     <GridContainer className="padding-y-6">
       <div className="usa-prose">
         <h1>Privacy</h1>
-        <p className="text-base-dark">Last updated December 2026</p>
+        <p className="text-base-dark">Last updated December 25, 2026</p>
 
         <h2>What this site collects</h2>
         <p>
@@ -37,15 +37,22 @@ export default function Privacy() {
           a reload keeps it, and it clears when you close the tab. A form you have the form checker read, from a PDF or a
           photo, is read in your browser with files this site serves, is never sent, and is forgotten when you leave
           the page. The glossary keeps nothing. The one-file copies of
-          the form checker and the glossary, and anything you print, stay on your device. To get the program rules it
-          uses, the screening asks the rules service of the benefit and tax rules repository for one published
-          release by its id. That request names only the release and the rules, never anything you typed.
+          the form checker and the glossary, and anything you print, stay on your device. To get the program rules they
+          use, the screening and the immigration status lookup each ask the rules service of the benefit and tax rules
+          repository for one published release by its id. That request names only the release and the rules, never
+          anything you typed. If the service doesn't answer, the tool uses a copy of the same rules that this site serves.
         </p>
         <p>
           The Tax and Benefits Policy Navigator runs on its own site, hosted by Railway. Its public pages need no
           sign-in, so do not enter names, Social Security numbers or other personal details there. Its chat sends a
           question to an outside AI provider only when you choose that option and agree. As the host, Railway
           receives standard request details such as your IP address and browser type.
+        </p>
+        <p>
+          Free Tax Prep Roundtable runs on a separate site. Its browser checks block common taxpayer-ID, email, and
+          phone patterns before searches or correction reports are sent, but they do not reliably detect names or
+          addresses. Valid searches go to that site&apos;s server, and correction reports are saved there for moderator
+          review. That site&apos;s privacy notice governs information submitted there.
         </p>
         <p>
           The Benefits Quality Control System runs on its own site, hosted by Railway. It holds practice cases. If you
@@ -55,8 +62,7 @@ export default function Privacy() {
         <p>
           The Community Partner Reporting System runs on its own site, hosted by Railway, with its data in a database hosted by
           Neon. It holds only sample organizations and cases, so do not enter personal information. Its application
-          for benefits saves the name, answers and contact details you enter in that database, where staff accounts
-          can see them. Its audit log records the IP address of each request, and Railway receives the same
+          for benefits uses a made-up agency, and nothing you enter there is saved or sent to an agency. Its audit log records the IP address of each request, and Railway receives the same
           standard request details.
         </p>
 

@@ -34,8 +34,8 @@
   --radius: 4px;
   --on-accent: #ffffff;
   --portfolio-header-height: 0px;
-  padding-top: 2.5rem;
-  padding-bottom: 4rem;
+  padding-top: 1.75rem;
+  padding-bottom: 2.75rem;
   color: var(--text);
 }
 .tool-page a { color: var(--link); }
@@ -59,7 +59,7 @@ html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
 @media print { .no-print { display: none !important; } }
 /* Tools page: each tool is a row in a list, split by rules, with what it answers, who it is for and how to start. */
 .tools-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
-.tools-item { max-width: none; display: grid; gap: .35rem 2.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+.tools-item { max-width: none; display: grid; gap: .35rem 2.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
 @media (min-width: 56em) { .tools-item { grid-template-columns: minmax(0, 1fr) auto; } .tools-item > :not(.tools-action) { grid-column: 1; } .tools-action { grid-column: 2; grid-row: 1 / span 5; align-self: center; } }
 .tools-item h2 { margin: 0; font-size: var(--text-lg); }
 .tools-item h2 a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: .2em; }
@@ -109,15 +109,20 @@ html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
    the steps below, and a closing "How this tool works" section for reviewers. */
 .tool-page .page-head { margin-bottom: 1.6rem; }
 .tool-page { --tool-bar-height: 3.25rem; }
-.tool-bar { position: sticky; top: var(--portfolio-header-height, 5rem); z-index: 5; display: flex; align-items: center; gap: .25rem 2rem; min-height: var(--tool-bar-height); margin: -2.5rem 0 2rem; background: var(--ink); color: var(--paper-on-ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+.tool-bar { position: sticky; top: var(--portfolio-header-height, 5rem); z-index: 5; display: flex; align-items: center; gap: .25rem 2rem; min-height: var(--tool-bar-height); margin: -1.75rem 0 1.5rem; background: var(--ink); color: var(--paper-on-ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
 .tool-bar-name { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; color: var(--paper-on-ink); font-family: var(--serif); font-size: var(--text-lg); font-weight: 600; text-decoration: none; }
-.tool-bar ul { display: flex; gap: 1.5rem; margin: 0; padding: 0; overflow-x: auto; list-style: none; scrollbar-width: none; }
+/* The links wrap onto a second line when they don't fit beside the name, at every width, so none is cut off behind a
+   hidden scroll. The glossary's five links once hid "How it works" on a wide screen. */
+.tool-bar ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
 .tool-bar li { flex: none; max-width: none; }
 .tool-bar ul a { display: inline-flex; align-items: center; min-height: var(--tool-bar-height); color: var(--paper-on-ink); font-size: var(--text-md); text-decoration: none; border-bottom: 3px solid transparent; }
 .tool-bar a:hover { text-decoration: underline; text-underline-offset: .2em; }
-.tool-bar a:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
-@media (max-width: 48em) { .tool-bar { position: static; flex-wrap: wrap; padding-top: .5rem; margin-bottom: 1.5rem; } .tool-bar ul { width: 100%; flex-wrap: wrap; gap: 0 1.5rem; overflow-x: visible; } .tool-bar ul a { min-height: 2.75rem; } }
-@media print { .tool-bar, .tool-about { display: none; } }
+/* Each tool sets a blue outline for its light pages, which is faint on the dark bar, so the bar keeps its gold
+   (WCAG 1.4.11). The bar cuts off anything past its edge, so an outline there is drawn inside the link. */
+.tool-page .tool-bar a:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.tool-page .tool-bar ul a:focus-visible { outline-offset: -3px; }
+@media (max-width: 48em) { .tool-bar { position: static; flex-wrap: wrap; padding-top: .5rem; margin-bottom: 1.5rem; } .tool-bar ul { width: 100%; } .tool-bar ul a { min-height: 2.75rem; } }
+@media print { .tool-bar, .tool-about, .policy-note { display: none; } }
 .tool-facts { display: grid; gap: .9rem 2rem; margin: 1.4rem 0 0; max-width: 64rem; }
 .tool-facts { grid-template-columns: 1fr 1fr; }
 @media (min-width: 48em) { .tool-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -143,6 +148,11 @@ html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
 .screen-path a { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 44px; color: var(--text); text-decoration: none; }
 .screen-path a:hover { color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
 .screen-path a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+.policy-note { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--portfolio-header-height, 5rem) + var(--tool-bar-height, 0px) + 1rem); }
+.policy-note h2 { margin: 0; font-size: 1.75rem; line-height: 1.25; }
+.policy-note h3 { margin: 1.4rem 0 0; font-size: 1.2rem; line-height: 1.3; }
+.policy-note p { max-width: var(--measure-narrow); margin: .6rem 0 0; }
+.policy-note .policy-note-sources { color: var(--muted); font-size: var(--text-sm); }
 .tool-about { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
 .tool-about > summary h2 { display: inline; margin: 0; font-size: var(--text-lg); color: inherit; }
 .tool-about[open] > summary::before { border-width: .65rem .4rem 0 .4rem; border-color: currentColor transparent transparent transparent; }
@@ -164,6 +174,8 @@ html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
 .screen-cite a { display: inline-block; min-height: 24px; line-height: 24px; font-weight: 700; }
 .source-record { color: var(--muted); }
 .screen-step > .tool-trace { max-width: 44rem; }
+/* A tool name never breaks inside a word on the Source changes page. */
+@media (min-width: 40em) { .tool-table td[data-label="Tool"] { min-width: 9rem; overflow-wrap: normal; } }
 .tool-table td[data-label="Amount"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (min-width: 40em) { .tool-table td[data-label="Line"] { width: 32%; } .tool-table td[data-label="Amount"] { width: 7rem; text-align: right; padding-right: 1rem; } }
 .screen-field-error { color: var(--accent); font-weight: 700; }
@@ -190,3 +202,7 @@ html:has(.tool-bar) { scroll-padding-block-start: 4.5rem; }
 .screen-rule-details > summary { cursor: pointer; color: var(--link); text-decoration: underline; text-underline-offset: .15em; min-height: 24px; }
 .screen-rule-details ul { margin: .5rem 0 0; padding-left: 1.25rem; }
 .screen-rule-details code { overflow-wrap: anywhere; }
+
+/* The rules API guide: code wraps instead of scrolling sideways, so it needs no scroll box a keyboard could miss. */
+.rules-api-guide pre { margin: 0 0 1.2rem; padding: 1rem 1.2rem; border: 1px solid var(--rule); border-left: 4px solid var(--link); background: var(--surface-2); font-size: .9rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rules-api-guide code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace; overflow-wrap: anywhere; }

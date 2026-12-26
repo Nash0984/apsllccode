@@ -12,8 +12,11 @@ import LINK_CHECKS from '../tools/source-link-checks.json';
 export interface Source { label: string; url: string; detail?: string | null; checkedOn?: string | null; archivedCopy?: boolean }
 /** A shared rule a line reads: its id in Nash0984/benefit-and-tax-rules and the day its version starts. */
 export interface LineRule { id: string; title: string; versionFrom: string }
-/** A worksheet line. `entered` marks an amount the visitor typed, which has no rule behind it. */
-export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean; rule?: LineRule }
+/**
+ * A worksheet line. `entered` marks an amount the visitor typed, which has no rule behind it. `basis` says how a line with
+ * no source was worked out, where that is not from the lines above it.
+ */
+export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean; basis?: string; rule?: LineRule }
 
 /** A day written out, such as January 1, 2026. */
 export const writtenDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -135,7 +138,7 @@ export function LinesTable({ caption, lines }: { caption: string; lines: Line[] 
             <tr key={line.label}>
               <th scope="row" data-label="Line">{line.label}</th>
               <td data-label="Amount">{money(line.cents)}</td>
-              <td data-label="Source">{line.entered ? 'Entered above' : <Sources sources={line.sources} />}</td>
+              <td data-label="Source">{line.entered ? 'Entered above' : <Sources sources={line.sources} empty={line.basis} />}</td>
             </tr>
           ))}
         </tbody>
@@ -280,11 +283,11 @@ export function videoLength(totalSeconds: number) {
 }
 
 /**
- * A silent walkthrough video, drawn the same way everywhere on the site: the player, a caption with its title and
+ * A walkthrough video, silent unless `narrated`, drawn the same way everywhere on the site: the player, a caption with its title and
  * length, its captions as text, and an optional account in words of what happens on screen (WCAG 2.2 success
  * criterion 1.2.1). It loads only when played, unless `preload` asks for its first frame's details.
  */
-export function WalkthroughVideo({ path, poster, title, seconds, width, height, shows, preload = 'none', testId }: {
+export function WalkthroughVideo({ path, poster, title, seconds, width, height, shows, narrated = false, preload = 'none', testId }: {
   /** The video's address under public/videos, without its extension. */
   path: string;
   /** The poster image's address under public/videos. */
@@ -294,6 +297,8 @@ export function WalkthroughVideo({ path, poster, title, seconds, width, height, 
   width: number;
   height: number;
   shows?: string;
+  /** It has spoken narration, and its captions are part of the picture. */
+  narrated?: boolean;
   preload?: 'none' | 'metadata';
   testId: string;
 }) {
@@ -318,7 +323,7 @@ export function WalkthroughVideo({ path, poster, title, seconds, width, height, 
           <track kind="descriptions" src={`${root}${path}.vtt`} srcLang="en" label="Scene descriptions" />
           <a href={`${root}${path}.mp4`}>Download the video: {title}</a>
         </video>
-        <figcaption id={id} className="tool-video-note">{title}. {videoLength(seconds)}, no sound. The captions in the video say what each step does.</figcaption>
+        <figcaption id={id} className="tool-video-note">{title}. {videoLength(seconds)}, {narrated ? 'with spoken narration' : 'no sound'}. The captions in the video say what each step does.</figcaption>
       </figure>
       {shows && (
         <details className="tools-tip">
@@ -341,9 +346,10 @@ export function ToolWalkthrough({ video, preload }: { video: ToolVideo; preload?
       poster={`${video.file}-poster.jpg`}
       title={video.title}
       seconds={video.seconds}
-      width={1280}
-      height={800}
+      width={video.narrated ? 1920 : 1280}
+      height={video.narrated ? 1080 : 800}
       shows={video.shows}
+      narrated={video.narrated}
       preload={preload}
       testId={`video-${video.file}`}
     />

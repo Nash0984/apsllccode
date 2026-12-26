@@ -1,0 +1,56 @@
+/**
+ * The rules API guide's facts and examples. The answers were read from the live API on `checkedOn`, for the release it was
+ * serving, and shortened where the guide says so. grahamoneill.com's guide reads the same release. Read them again, and
+ * change the date, when the guide changes.
+ */
+export const RULES_API = {
+  origin: 'https://rules.appliedpolicysystems.com',
+  checkedOn: { iso: '2026-12-26', words: 'December 26, 2026' },
+  release: '20a9d35e3f07ddeb9143244b326b27e6b03d95c4',
+  rules: '7,740',
+  jurisdictions: 61,
+  /** Pairs of a program and a jurisdiction that GET /v1/decisions marks "partial"; no pair is marked complete. */
+  programResults: 52,
+  /** Rules whose record links to at least one source, and rules that hold a quote from one. */
+  rulesWithSourceLink: '7,243',
+  rulesWithQuote: '6,914',
+  /** Rules whose active versions have all ended before `checkedOn`, such as a past year's income limit. Retired rules are not counted. */
+  rulesEnded: '930',
+} as const;
+
+export const EXPLAIN_PATH = '/v1/rules/snap.exp.entitled/explain?on=2027-02-01';
+
+export const EXPLAIN_ANSWER = `{
+  "id": "snap.exp.entitled",
+  "title": "Household is entitled to expedited service",
+  "statement": "A household is entitled to expedited service (benefits within 7 days) when any one of three tests holds: ...",
+  "inForceFrom": "2016-12-22",
+  "status": "active",
+  "sources": [
+    {
+      "label": "7 CFR 273.2(i)(1) (eCFR, up to date as of 2026-12-09, read 2026-12-12 through the eCFR versioner API)",
+      "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-B/section-273.2#p-273.2(i)(1)"
+    }
+  ]
+}`;
+
+export const EVALUATE_REQUEST = `curl -X POST ${RULES_API.origin}/v1/rules/snap.exp.entitled/evaluate \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "on": "2027-02-01",
+    "facts": {
+      "hh.monthly_gross_income": 40000,
+      "liquid_resources": 5000,
+      "hh.monthly_rent_or_mortgage_and_utilities": 90000,
+      "hh.migrant_or_seasonal_farmworker_destitute": false
+    }
+  }'`;
+
+export const EVALUATE_ANSWER = `{
+  "id": "snap.exp.entitled",
+  "day": "2027-02-01",
+  "entity": "snap_unit",
+  "value": true,
+  "unit": "bool",
+  "explanation": { "title": "Household is entitled to expedited service", ... }
+}`;

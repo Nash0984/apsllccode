@@ -7,7 +7,7 @@ import { SERVICES } from '../src/content/services.ts';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
-/** Government publishers whose official pages the guides quote. */
+/** Government publishers, here and abroad, whose official pages the guides quote. */
 const OFFICIAL_HOSTS = new Set([
   'www.ecfr.gov',
   'www.usda.gov',
@@ -18,6 +18,30 @@ const OFFICIAL_HOSTS = new Set([
   'www.hhs.gov',
   'www.federalregister.gov',
   'www.govinfo.gov',
+  'www.irs.gov',
+  'www.dol.gov',
+  'pages.nist.gov',
+  'downloads.regulations.gov',
+  'www.governor.ks.gov',
+  'content.govdelivery.com', // The Kansas Governor's office posts Executive Order 26-08 here.
+  'www.kansastag.gov',
+  'www.ombudsman.gov.au',
+  'www.mas.gov.sg',
+  'www.moneysense.gov.sg',
+  'pair.gov.sg',
+  'x-road.global',
+  'www.eesti.ee',
+  'diia.gov.ua',
+  'www.ontario.ca',
+]);
+
+/**
+ * The only two pages from outside government. AP carries the Social Security Administration's statement, which the
+ * agency gave to reporters. The owner named the Carnegie paper as a source (Dec 26, 2026).
+ */
+const OTHER_SOURCES = new Set([
+  'https://apnews.com/article/90ae60c2ee614593815484c1bacf6930',
+  'https://carnegieendowment.org/research/2026/12/load-bearing-a-resilience-agenda-for-ai-use-in-critical-infrastructure',
 ]);
 
 /**
@@ -53,7 +77,7 @@ test('every guide has a route, its own metadata, a sitemap entry and a page', ()
   });
 });
 
-test('guides cite official sources only, and keep personal and stale links out', () => {
+test('guides cite official sources and two named others, and keep personal and stale links out', () => {
   const text = ['guide-parts', ...GUIDES.map(({ slug }) => slug)]
     .map((name) => read(`../src/pages/guides/${name}.tsx`))
     .join('\n');
@@ -62,7 +86,7 @@ test('guides cite official sources only, and keep personal and stale links out',
   urls.forEach((url) => {
     const { protocol, hostname } = new URL(url);
     assert.equal(protocol, 'https:', `${url} uses https`);
-    assert.ok(OFFICIAL_HOSTS.has(hostname), `${url} is an official source`);
+    assert.ok(OFFICIAL_HOSTS.has(hostname) || OTHER_SOURCES.has(url), `${url} is an official source`);
   });
   NOT_IN_GUIDES.forEach((phrase) => {
     assert.ok(!text.toLowerCase().includes(phrase.toLowerCase()), `the guides do not contain "${phrase}"`);
@@ -71,7 +95,8 @@ test('guides cite official sources only, and keep personal and stale links out',
 
 test('each service and the matching tool rows link to a guide', () => {
   SERVICES.forEach((service) => {
-    assert.ok(GUIDES.some(({ slug }) => slug === service.guide), `${service.id} links a real guide`);
+    assert.ok(service.guides.length > 0, `${service.id} links a guide`);
+    service.guides.forEach((linked) => assert.ok(GUIDES.some(({ slug }) => slug === linked), `${service.id} links a real guide`));
   });
   const tools = read('../src/pages/Tools.tsx');
   assert.ok(tools.includes("guides: ['verify-what-the-rules-require'],"));
@@ -82,4 +107,50 @@ test('each service and the matching tool rows link to a guide', () => {
   assert.ok(tools.includes("action: 'Open the quality control system',"));
   assert.ok(tools.includes("const OWN_SITE = 'Opens on its own site.';"));
   assert.ok(read('../src/components/Layout.tsx').includes("{ to: '/guides', label: 'Guides' },"));
+});
+
+// Dec 25, 2026: the eight contract checks. Each rule was read at its source that day. H.R. 11270, sec. 4112 is a pilot in
+// "not more than 5 States", and seven activities stay closed to its contractors.
+test('the vendor contract guide has eight checks, a matching checklist, and marks advice and the pilot', () => {
+  const text = read('../src/pages/guides/checks-to-write-into-a-vendor-contract.tsx');
+  const prose = text.replace(/\s+/g, ' ');
+  assert.equal(text.match(/<Check\n/g)?.length, 8, 'eight checks');
+  assert.equal(text.match(/^ {4}requirement: /gm)?.length, 8, 'eight checklist rows');
+  assert.equal(text.match(/<Rule>/g)?.length, 8, 'every check shows its rule');
+  assert.ok(prose.includes('Only in a new SNAP pilot: '));
+  assert.ok(prose.includes('pilots in up to 5 States'));
+  assert.ok(prose.includes("don't write its terms into the contract"));
+  assert.ok(prose.includes('No rule makes an agency score its own reviews at $0.'));
+  assert.ok(prose.includes('through December 31, 2028') && prose.includes("'June 30, 2027'") && prose.includes("'October 2029'"));
+  // 42 CFR 435.559(a) sets the start and 435.560(c) the latest end of an exemption. 7 CFR 273.12(a)(5)(vi) lets SNAP leave
+  // alone a change reported to another program that does not act on it, before the two methods for other changes.
+  assert.ok(prose.includes("cfr42('435.559', '(a)')") && prose.includes("cfr42('435.560', '(c)')"));
+  assert.ok(prose.includes('"need not act if the household reports a change for another public assistance program in which it is participating"'));
+  assert.ok(400 * 4.3 === 1720 && 1720 - 400 * 4 === 120, 'the pay example adds up');
+  assert.deepEqual(SERVICES.find(({ id }) => id === 'requirements')?.guides, ['checks-to-write-into-a-vendor-contract', 'questions-to-ask-an-ai-vendor']);
+});
+
+// Dec 26, 2026: each figure and date was read at its source that day. The EBT card rule is a proposal, its two-year
+// timeline is only in the preamble, and Kansas says data "may" have been accessed. The owner asked for ASCII punctuation.
+test('the recipient security guide has 17 tested requirements, dated facts and marks proposals and advice', () => {
+  const slug = 'recipient-security-vendor-continuity-and-fair-ai';
+  const text = read(`../src/pages/guides/${slug}.tsx`);
+  const prose = text.replace(/\s+/g, ' ');
+  assert.equal(text.match(/^ {8}must: /gm)?.length, 17, '17 requirements');
+  assert.equal(text.match(/^ {8}test: /gm)?.length, 17, 'each has a test');
+  assert.equal(text.match(/^ {8}basis: /gm)?.length, 17, 'each has its source or says it is advice');
+  const listed = GUIDES.find((item) => item.slug === slug);
+  assert.ok(listed, 'the guide is on the Guides page');
+  assert.ok(listed.summary.startsWith('17 requirements'));
+  assert.ok(APS_METADATA.pages[guidePath(slug)].description.startsWith('17 requirements'));
+  assert.equal(listed.title, 'Recipient-Side Security, Vendor Continuity, and Fair AI: Checkable Requirements for State Benefits Systems');
+  // Printable ASCII and line breaks only: no curly quotes, en dashes or em dashes.
+  assert.doesNotMatch(text + listed.title + listed.summary, /[^\x20-\x7e\n]/);
+  ['$1.551 billion', '$291.3 million', '$159.3 million', 'July 1, 2018 to December 9, 2026', 'all 105 counties', 'Comments on the proposed rule closed December 22, 2026',
+    'in the preamble, but not in the rule text', 'gives no date', 'may be affected', 'price them as options until it is final', 'The rest is our advice', 'Let staff use a safe contact'].forEach((fact) => assert.ok(prose.includes(fact), fact));
+  // From closing public access on December 8 to the separate path on December 19 and the order on December 21.
+  assert.ok(prose.includes('December 19, 11 days after') && prose.includes('order 13 days after'));
+  assert.equal(text.match(/\{PROPOSED\}/g)?.length, 4, 'each EBT card requirement cites the proposal');
+  assert.ok(prose.includes('Calculation is not authorization.') && prose.includes('Roles in a simulation are not real authentication.'));
+  ['/tools/source-changes', '/tools/plain-language-public-benefits-glossary', '/terms'].forEach((path) => assert.ok(text.includes(`to="${path}"`), path));
 });

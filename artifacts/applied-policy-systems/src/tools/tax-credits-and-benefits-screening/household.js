@@ -9,23 +9,46 @@ const SOURCE = RULES.sources;
 const cite = (source, detail) => ({ label: source.label, url: source.url, detail, checkedOn: RULES.checkedOn });
 
 /** How a person is related, as the qualifying child test words it (26 U.S.C. 152(c)(2)). */
+/** The labels fit a phone's menu; RELATIONSHIP_HINT says who else each one covers. */
 export const RELATIONSHIPS = [
-  { id: 'child', label: 'Son or daughter, including adopted, step and eligible foster children', child: true },
-  { id: 'descendant', label: 'Grandchild or another descendant of a child', child: true },
-  { id: 'sibling', label: 'Brother, sister, stepbrother or stepsister', child: true },
-  { id: 'sibling_descendant', label: 'Niece, nephew or another descendant of a brother or sister', child: true },
+  { id: 'child', label: 'Son or daughter', child: true },
+  { id: 'descendant', label: 'Grandchild or great-grandchild', child: true },
+  { id: 'sibling', label: 'Brother or sister', child: true },
+  { id: 'sibling_descendant', label: 'Niece or nephew', child: true },
   { id: 'parent', label: 'Parent or grandparent', child: false },
-  { id: 'other_relative', label: 'Another relative, such as an aunt, uncle or in-law', child: false },
+  { id: 'other_relative', label: 'Another relative', child: false },
   { id: 'not_related', label: 'Not related', child: false },
 ];
+export const RELATIONSHIP_HINT = "Son or daughter includes adopted, step and eligible foster children. Brother or sister includes stepbrothers and stepsisters. A grandchild's, niece's or nephew's own children count with them. An aunt, uncle or in-law is another relative.";
 
 /** The number a person has, as the credits word it. Only a Social Security number valid for work counts. */
 export const NUMBER_TYPES = [
-  { id: 'ssn_work', label: 'Social Security number that is valid for work' },
-  { id: 'ssn_no_work', label: 'Social Security number marked "not valid for employment"' },
+  { id: 'ssn_work', label: 'Social Security number valid for work' },
+  { id: 'ssn_no_work', label: 'Social Security number, not for work' },
   { id: 'itin', label: 'ITIN only' },
   { id: 'none', label: 'No number yet' },
 ];
+
+/**
+ * The answers to the status question of Schedule 3-A (line 8): whether the filer, or one spouse on a joint return, is a
+ * U.S. citizen, a U.S. national or a qualified alien (8 U.S.C. 1641) on the day the return is filed. The screen keeps
+ * only this answer, never which status a person has.
+ */
+export const STATUS_ANSWERS = [
+  { id: 'yes', label: 'Yes' },
+  { id: 'no', label: 'No' },
+  { id: 'not_sure', label: 'Not sure, or prefers not to say' },
+];
+export const isStatusAnswer = (value) => STATUS_ANSWERS.some((entry) => entry.id === value);
+/** Whether the status question matters: only the Earned Income Tax Credit and the Child Tax Credit can bring a refunded portion here. */
+export const asksStatus = (evaluation) => evaluation.earnedCreditOpen || evaluation.ctcChildren > 0;
+/** Whether the answer leaves open that the filer and a spouse may not be eligible non-citizens for a benefits program. */
+export const statusLeftOpen = (input) => input.statusAtFiling === 'no' || input.statusAtFiling === 'not_sure';
+
+/** The age at which the return gets extra deductions this estimate leaves out: 65 by the end of the tax year. */
+const EXTRA_DEDUCTION_AGE = 65;
+/** Whether the taxpayer or a spouse is 65 or older, so the real tax may be lower than this estimate. */
+export const filerOrSpouse65 = (input) => [input.taxpayer, input.spouse].some((adult) => adult && adult.age >= EXTRA_DEDUCTION_AGE);
 
 export const LIMITS = { maximumPeople: 5, maximumMonths: 12 };
 
@@ -79,7 +102,7 @@ function childTests(person, filerAges) {
     relationship: test('relationship', 'Is the filer\'s child, brother, sister or a descendant of one', kin.child,
       kin.child ? kin.label : `${kin.label}: not a relationship the child test accepts`, cite(source, '152(c)(2)')),
     home: test('home', 'Lived with the filer in the United States for more than half the year', homeMet,
-      person.bornOrDied ? `${person.monthsInHome} of the ${monthsAlive} months alive in 2026; more than half the months alive counts for a child born or who died during the year`
+      person.bornOrDied ? `${monthsAlive === 1 ? `${person.monthsInHome === 1 ? 'The' : 'Not in the'} one month alive in 2026` : `${person.monthsInHome} of the ${monthsAlive} months alive in 2026`}; more than half the months alive counts for a child born or who died during the year`
         : `${person.monthsInHome} of 12 months; more than half means 7 or more`, cite(source, '152(c)(1)(B); 32(c)(3)(C); Publication 501, death or birth of child')),
     age: test('age', 'Is younger than the filer, and under 19, or a student under 24, or permanently and totally disabled', ageLimitMet,
       `Age ${person.age} on December 31, 2026${person.student ? ', full-time student' : ''}${person.disabled ? ', permanently and totally disabled' : ''}; the filer is ${filerAges.join(' and the spouse is ')}`,
@@ -183,10 +206,10 @@ export function evaluateHousehold(input) {
     {
       id: 'head_of_household', label: 'Head of household',
       allowed: !married && Boolean(keepsUpHome) && qualifyingChildLivedHere,
-      reason: married ? 'Not open: the filer was married at the end of the year. A spouse who lived apart for the last 6 months may count as unmarried; this screen does not work that out'
+      reason: married ? 'Not worked out here for a married filer. The filer may still qualify if the spouse lived apart for the last 6 months of the year or was a nonresident alien; Publication 4012 has the test'
         : !qualifyingChildLivedHere ? 'Needs a qualifying child who lived with the filer for more than half the year'
           : !keepsUpHome ? 'The filer must pay more than half the cost of keeping up the home' : 'Qualifying child lived here for more than half the year and the filer paid over half the cost of the home',
-      source: cite(sources.hoh, '2(b)(1)(A)(i)'),
+      source: cite(sources.hoh, married ? '2(b)(2)(B) and 2(c); 7703(b)' : '2(b)(1)(A)(i)'),
     },
     { id: 'married_filing_jointly', label: 'Married filing jointly', allowed: married, reason: married ? 'Married at the end of the year, so one return with the spouse' : 'Not open: only for a filer who was married at the end of the year', source: cite(SOURCE.jointReturnStatute, '6013(a)') },
   ];

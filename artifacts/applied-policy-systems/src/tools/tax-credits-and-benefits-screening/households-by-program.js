@@ -5,6 +5,7 @@
 // standards. tests/tools-households-by-program.test.mjs checks both.
 import { RULE_BOOK } from '../benefit-and-tax-rules/rule-book.js';
 import { SAMPLE_FAMILY } from './sample-family.js';
+import { statusLeftOpen } from './household.js';
 
 /** The day the SNAP and Medicaid rules are read on: the month the sample family files. */
 export const BENEFIT_RULES_DAY = SAMPLE_FAMILY.screeningRulesOn;
@@ -17,7 +18,7 @@ export const CHILD_RELATIONSHIPS = new Set(['child', 'descendant', 'sibling', 's
  */
 export const SCHOOL_QUESTIONS_UNDER_AGE = 21;
 /**
- * What a result says when Part III of the intake says someone in the household had income other than wages. The intake
+ * What a result says when the intake says someone in the household had income other than wages. The intake
  * asks only whether there was any, not how much, so an answer that wages alone would pass cannot be told.
  */
 export const OTHER_INCOME_NOT_ADDED = 'Someone in the household had income other than wages, which this screen does not add up.';
@@ -47,10 +48,10 @@ export function membersOf(input, evaluation) {
     breastfeeding: Boolean(who.breastfeeding), postpartum: Boolean(who.postpartum), inPostpartumPeriod: Boolean(who.postpartum && who.inPostpartumPeriod),
   });
   const members = [{ key: 'filer', label: 'The filer', age: input.taxpayer.age, relation: 'self', livesHere: true, student: false,
-    pregnant: Boolean(input.taxpayer.pregnant), ...afterBirth(input.taxpayer), claimedByFiler: false, buysFood: true, citizenOrResident: true }];
+    pregnant: Boolean(input.taxpayer.pregnant), ...afterBirth(input.taxpayer), claimedByFiler: false, buysFood: true, citizenOrResident: !statusLeftOpen(input) }];
   if (married && input.spouse) {
     members.push({ key: 'spouse', label: 'The spouse', age: input.spouse.age, relation: 'spouse', livesHere: true, student: false,
-      pregnant: Boolean(input.spouse.pregnant), ...afterBirth(input.spouse), claimedByFiler: false, buysFood: true, citizenOrResident: true });
+      pregnant: Boolean(input.spouse.pregnant), ...afterBirth(input.spouse), claimedByFiler: false, buysFood: true, citizenOrResident: !statusLeftOpen(input) });
   }
   input.people.forEach((person, index) => {
     members.push({
@@ -168,3 +169,10 @@ export function inMagiHousehold(x, y, married) {
     y_full_time_student: y.student,
   }) === true;
 }
+
+/** A count of people out of those checked, as it reads in a sentence: "the one person", "both people", "all 3 people" or "2 of 3 people". */
+export const someOf = (likely, of, who) => {
+  if (likely !== of) return `${likely} of ${of} ${who}`;
+  return `${{ 1: 'the one', 2: 'both' }[of] ?? `all ${of}`} ${who}`;
+};
+export const someOfPeople = (likely, of) => someOf(likely, of, of === 1 ? 'person' : 'people');

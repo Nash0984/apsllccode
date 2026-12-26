@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 const checker = await import('../src/tools/medical-exemption-form-checker/form-checker.ts');
 const { offlinePage } = await import('../src/tools/medical-exemption-form-checker/offline-page.ts');
 const { apsOfflinePage } = await import('../src/pages/tools/medical-exemption-form-checker-download.ts');
-const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, needCitation, needMatches, LETTER, ruleCitation, rulingCitation, summarize } = checker;
+const { AUDIENCES, CHECKS, GLOSSARY, MODEL_FORM, NEED_FORM, PROGRAM_QUESTION, SOURCES, buildLetter, checkData, checksFor, countVerdicts, evaluate, medicaidCitation, needCitation, needMatches, LETTER, ruleCitation, rulingCitation, summarize } = checker;
 
 // Flesch-Kincaid grade level: 0.39 x words per sentence + 11.8 x syllables per word - 15.59. Syllables are
 // counted as vowel groups, less a silent final e, which is the usual approximation for English.
@@ -32,7 +32,7 @@ const gradeLevel = (text) => {
 };
 
 // Official hosts only: federal law and regulation, and the court's case page on govinfo.
-const OFFICIAL = /^https:\/\/(www\.ecfr\.gov|www\.congress\.gov|www\.govinfo\.gov)\//;
+const OFFICIAL = /^https:\/\/(www\.ecfr\.gov|www\.congress\.gov|www\.govinfo\.gov|www\.medicaid\.gov)\//;
 // The agency forms the checker used to compare. Graham asked that no State be named, so none may come back.
 const OLD_PLACES = /Texas|Rhode Island|Vermont|Pennsylvania|New York|Erie|Wisconsin|North Carolina/;
 const pick = (id, ...answers) => evaluate(CHECKS.find((check) => check.id === id), answers);
@@ -40,6 +40,14 @@ const pick = (id, ...answers) => evaluate(CHECKS.find((check) => check.id === id
 test('every check has a question, a Not sure answer and a result for each answer', () => {
   assert.equal(checkData(), true);
   assert.deepEqual(CHECKS.map((check) => check.id), ['signers', 'diagnosis', 'question', 'obvious', 'records-first', 'release', 'frailty', 'request-route']);
+});
+
+test('the data check stops a link that is not https', () => {
+  const data = { sources: SOURCES, checks: CHECKS, modelForm: MODEL_FORM, glossary: GLOSSARY };
+  assert.equal(checkData(data), true);
+  const [key, source] = Object.entries(SOURCES)[0];
+  const plain = { ...SOURCES, [key]: { ...source, url: source.url.replace('https://', 'http://') } };
+  assert.throws(() => checkData({ ...data, sources: plain }), /Not an https link: http:\/\//);
 });
 
 test('every link goes to the official page', () => {
@@ -259,7 +267,8 @@ test('the front-facing copy says SNAP and Medicaid, not SNAP alone', () => {
 // Medicaid leaves out of its work rule. The letter gives the statement each rule asks for and invents nothing.
 test('"Do I need a form?" lists the ways to skip a form, each with its source paragraph', () => {
   const ids = NEED_FORM.items.map((item) => item.id);
-  assert.deepEqual(ids, ['snap-benefits', 'snap-obvious', 'records', 'mc-parent', 'mc-veteran', 'mc-indian', 'mc-foster', 'mc-pregnant', 'mc-treatment']);
+  assert.deepEqual(ids, ['snap-benefits', 'snap-obvious', 'records', 'mc-parent', 'mc-veteran', 'mc-indian', 'mc-foster', 'mc-tanf', 'mc-snap-household', 'mc-pregnant', 'mc-treatment', 'mc-inmate']);
+  assert.deepEqual(['mc-tanf', 'mc-snap-household', 'mc-inmate'].map((id) => needCitation(NEED_FORM.items.find((item) => item.id === id).cites[0]).label), ['42 CFR 435.554(c)(6)', '42 CFR 435.554(c)(7)', '42 CFR 435.554(c)(9)'], 'the three Medicaid groups the list once left out');
   NEED_FORM.items.forEach((item) => {
     assert.ok(item.programs.length > 0 && item.programs.every((program) => ['snap', 'medicaid'].includes(program)), item.id);
     assert.ok(item.cites.length > 0 && item.cites.every((cite) => cite.source in SOURCES && /^\(/.test(cite.detail)), item.id);
@@ -286,7 +295,7 @@ test('the letter gives the statement each rule asks for and leaves out what was 
   assert.match(buildLetter({ ...base, programs: ['medicaid'], groups: [1, 2] })[1], /a substance use disorder \(not counting 5 or more years of recovery\) or a disabling mental disorder\./, 'the 5-year limit reads as part of the group');
   assert.ok(medicaid.includes('Condition or limits (a diagnosis is not required): Limits lifting.'));
   const both = buildLetter({ ...base, programs: ['snap', 'medicaid'], name: '  ' });
-  assert.match(both[1], /the person named above is physically or mentally unfit/);
+  assert.match(both[1], /______________________ is physically or mentally unfit/);
   assert.match(both[2], /one of the five groups in the Medicaid rule/, 'no group ticked names the rule, not a made-up group');
   assert.equal(buildLetter({ ...base, duration: 'Not sure' }).some((line) => /expect this to last/.test(line)), false);
   assert.equal(buildLetter({ ...base, programs: [] }).length, 2, 'no program picked gives no statement');
@@ -322,4 +331,36 @@ test('the good faith effort exemption is in the terms with its rule, and its end
   assert.match(term.meaning, /December 31, 2028/);
   const page = readFileSync(new URL('../src/pages/tools/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
   assert.match(page, /good faith effort to start it/);
+});
+
+// Dec 25, 2026: CMS letter SMD 26-006 (Nov. 13, 2026) offers a hold harmless period, with CMS approval, for "applications
+// received and renewals initiated through and including June 30, 2027 (or shorter hold harmless period implemented by the state)."
+test('the hold harmless period is in the terms with the CMS letter, its end date and the day it was read', () => {
+  const term = GLOSSARY.find((entry) => entry.term === 'Hold harmless period');
+  assert.ok(term);
+  assert.equal(term.source, 'holdHarmless');
+  assert.match(term.meaning, /CMS's approval/);
+  assert.match(term.meaning, /June 30, 2027/);
+  assert.match(SOURCES.holdHarmless.url, /smd26006\.pdf$/);
+  assert.equal(SOURCES.holdHarmless.checkedOn, '2026-12-25');
+  assert.equal(SOURCES.goodFaith.checkedOn, checker.CHECKED_ON, 'a source with no day of its own takes the file\'s');
+  const page = readFileSync(new URL('../src/pages/tools/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
+  assert.match(page, /start through June 30, 2027/);
+});
+
+test('a Medicaid citation names each paragraph once', () => {
+  CHECKS.filter((check) => check.medicaid).forEach((check) => {
+    const label = medicaidCitation(check).label;
+    assert.doesNotMatch(label, /\(([a-z0-9]+)\)\(\1\)/u, `${check.id}: ${label}`);
+  });
+  assert.equal(medicaidCitation(CHECKS.find((check) => check.id === 'signers')).label, '42 CFR 435.557(f)(1)(i)');
+});
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test('a form that leaves out one required signer does not follow the rule, and an unanswered part is counted', () => {
+  const signers = CHECKS.find((check) => check.id === 'signers');
+  const required = signers.ask.answers.filter((answer) => answer.required).map((answer) => answer.id);
+  assert.ok(required.length > 1);
+  assert.equal(evaluate(signers, required.slice(1)).verdict, 'leaves-out');
+  assert.match(summarize([pick('signers', 'no-limit'), null]), /Check 1 part on the form again\./);
 });

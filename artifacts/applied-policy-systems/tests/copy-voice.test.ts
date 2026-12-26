@@ -9,7 +9,6 @@ test("APS copy uses a company voice and keeps its service themes distinct", () =
   const about = readFileSync(new URL("../src/pages/About.tsx", import.meta.url), "utf8");
   const servicesPage = readFileSync(new URL("../src/pages/Services.tsx", import.meta.url), "utf8");
   const contact = readFileSync(new URL("../src/pages/Contact.tsx", import.meta.url), "utf8");
-  const contactRequest = readFileSync(new URL("../src/components/contactRequest.ts", import.meta.url), "utf8");
   const guide = readFileSync(new URL("../../../docs/website-voice.md", import.meta.url), "utf8");
   assert.match(home, /We help agencies put new benefit and tax rules into practice\./);
   // Nov 27, 2026: the founder's past results live on grahamoneill.com, not on the firm's Home page.
@@ -223,7 +222,8 @@ test("Tools lists partner change reporting at its live address, with its sample 
   // Dec 12, 2026: tool addresses are backend settings (server/toolLinks.ts), not constants in the page.
   const links = readFileSync(new URL("../server/toolLinks.ts", import.meta.url), "utf8");
   // Dec 19, 2026: cpvp.appliedpolicysystems.com has no DNS record; the tool answers at verify.appliedpolicysystems.com.
-  assert.match(links, /partnerReporting: "https:\/\/verify\.appliedpolicysystems\.com",/);
+  // Dec 26, 2026: the link opens the Apply page, the part a visitor can use with no sign-in.
+  assert.match(links, /partnerReporting: "https:\/\/verify\.appliedpolicysystems\.com\/apply",/);
   assert.match(tools, /linkId: 'partnerReporting',/);
   assert.doesNotMatch(tools, /https:\/\/[a-z.-]+\.(appliedpolicysystems\.com|onrender\.com|vercel\.app)/);
   assert.match(tools, /name: 'Community Partner Reporting System',/);
@@ -247,25 +247,66 @@ test("Tools lists partner change reporting at its live address, with its sample 
 test("Tools rows state only what the tools do: program scope, SNAP limits, policy navigator note and VITA previews", () => {
   // Dec 11, 2026: each claim below was checked against the tool's data or code.
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
-  assert.match(tools, /how 9 jurisdictions change the answer for Medicaid and CHIP, SNAP and TANF only\./);
+  assert.match(tools, /any earned income tax credit their jurisdiction offers where the rules support it/);
+  assert.match(tools, /Which of 19 federal programs a person may qualify for since H\.R\. 1 and T\.D\. 10064, based on the code on their card\./);
+  assert.match(tools, /Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City follows New York rules, and Philadelphia follows Pennsylvania rules\./);
+  assert.match(tools, /Agency quality control reviewers, supervisors and payment accuracy teams/);
   // Dec 19, 2026: the screening reads each jurisdiction's utility allowance where the shared rules hold it.
   assert.match(tools, /SNAP estimates include standard utility allowances where the shared rules hold them\./);
-  assert.doesNotMatch(tools, /read-only|10 jurisdictions/);
+  assert.doesNotMatch(tools, /read-only|10 jurisdictions|how 9 jurisdictions change the answer/);
   assert.match(tools, /for federal rules and the jurisdictions it covers\./);
   const partner = tools.slice(tools.indexOf("id: 'tool-partner-change-reporting'"));
   assert.match(partner, /where: OWN_SITE,/);
   assert.match(partner, /volunteer tax help \(VITA\) workflow/);
   assert.match(partner, /previews of the federal return and the jurisdiction return\. The previews are not ready to file\./);
   assert.match(partner, /the tax return fields are real fields/);
-  // Dec 12, 2026: checked against partner-change-reporting main (program-catalog.js has 41 programs; /apply and
-  // /developer/api are its only public routes; partner reports arrive through the signed API, with no form).
-  assert.ok(partner.includes("up to 41 programs, depending on where it lives"));
-  assert.ok(partner.includes("Apply for benefits and the API directory are open to anyone."));
+  // Dec 22, 2026: both sites avoid a total because the application list depends on the household's location.
+  assert.doesNotMatch(partner, /\b41\b/);
+  // Dec 26, 2026: the live Apply page (checked that day) offers six programs for a made-up agency (SNAP, Medicaid, WIC,
+  // school meals, LIHEAP and Lifeline), asks about bills for SNAP within 7 days, and says nothing entered is saved. It
+  // offers no tax credits and no Philadelphia programs, as grahamoneill.com's Tools row also says.
+  assert.ok(partner.includes("can apply for six programs at once, including SNAP, Medicaid, WIC and heating help"));
+  assert.ok(partner.includes("whether SNAP can come within 7 days"));
+  assert.doesNotMatch(partner.slice(0, partner.indexOf("purpose:")), /tax credits|Philadelphia/);
+  assert.ok(partner.includes("Anyone can try the application with a made-up agency, and nothing typed there is saved."));
+  assert.ok(partner.includes("The API directory is\n          open to anyone too."));
   assert.ok(!partner.includes("anyone can send a report"));
   const privacyPage = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
-  assert.ok(privacyPage.includes("Its application\n          for benefits saves the name, answers and contact details you enter"));
+  assert.ok(privacyPage.includes("Its application\n          for benefits uses a made-up agency, and nothing you enter there is saved or sent to an agency."));
   assert.ok(!privacyPage.includes("can see what you send"));
   assert.doesNotMatch(partner, /quiet spell|Maryland/);
-  // Dec 19, 2026: all three tools on their own sites run on Railway's paid Hobby plan, so each row says the same.
-  assert.equal((tools.match(/where: OWN_SITE,/g) ?? []).length, 3);
+  // Dec 19, 2026: external tools on their own sites each say OWN_SITE (Policy Navigator, Free Tax Prep Roundtable, Partner Reporting, Quality Control).
+  assert.equal((tools.match(/where: OWN_SITE,/g) ?? []).length, 4);
 });
+
+// Dec 25, 2026: H.R. 11270 (signed Dec. 23, 2026), sec. 4102, starts the SNAP State cost share in fiscal year 2030, uses the
+// payment error rate from the third fiscal year before, and strikes P.L. 119-21's later start for the highest error rates.
+test("every page that dates the SNAP cost share uses fiscal year 2030, never the old start", () => {
+  const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
+  const pages = {
+    services: read("../src/content/services.ts"),
+    tools: read("../src/pages/Tools.tsx"),
+    guide: read("../src/pages/guides/access-metrics-for-ai-tools.tsx"),
+  };
+  Object.entries(pages).forEach(([name, text]) => {
+    assert.match(text, /fiscal year 2030/, `${name} gives the new start`);
+    assert.match(text, /fiscal year 2027/, `${name} names the year whose error rate counts first`);
+    assert.doesNotMatch(text, /October 2027|one (?:or|to) two years later/, `${name} drops the old start`);
+  });
+  assert.match(pages.guide, /H\.R\. 11270, sec\. 4102/);
+  assert.match(pages.services, /through June 30, 2027/, "services names the Medicaid hold-off");
+});
+
+test("the privacy page names each tool that asks the rules service, and the page tests open every page", () => {
+  // Dec 25, 2026: the privacy page named only the screening, though the immigration lookup asks the same service.
+  const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
+  const callers = (readdirSync(new URL("../src/tools", import.meta.url), { recursive: true }) as string[])
+    .filter((name) => /\.js$/.test(name))
+    .filter((name) => /loadPinned\(\{/.test(readFileSync(new URL(`../src/tools/${name}`, import.meta.url), "utf8")));
+  assert.deepEqual([...new Set(callers.map((name) => name.split(/[\\/]/)[0]))].sort(), ["benefit-and-tax-rules", "benefits-by-immigration-status"]);
+  assert.match(privacy, /the screening and the immigration status lookup each ask the rules service/);
+  // The accessibility page says the tests open every page at phone and desktop width.
+  const pageTests = readFileSync(new URL("./browser-pages.test.mjs", import.meta.url), "utf8");
+  for (const path of Object.keys(APS_METADATA.pages)) assert.ok(pageTests.includes(`'${path}'`), `the page tests skip ${path}`);
+});
+

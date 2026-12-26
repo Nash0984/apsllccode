@@ -1,6 +1,7 @@
 /**
  * The firm's guides on AI in SNAP and Medicaid. The Guides page lists them in this order; each page lives in
- * src/pages/guides under its slug. Every quoted rule was read on its official page on GUIDES_CHECKED_ON.
+ * src/pages/guides under its slug. Every quoted rule was read on its official page on GUIDES_CHECKED_ON, or on the
+ * day the guide itself names.
  */
 export const GUIDES_CHECKED_ON = 'December 5, 2026';
 
@@ -17,34 +18,62 @@ export interface Guide {
 export const GUIDES = [
   {
     slug: 'guardrails-that-protect-access',
-    title: 'Guardrails that protect access',
+    title: 'Guardrails for AI in SNAP and Medicaid Eligibility',
     summary: 'Where AI fits in eligibility work, and seven guardrails that keep eligible people enrolled, each tied to its federal rule.',
     forWhom: 'Program leaders deciding where AI fits',
   },
   {
     slug: 'access-metrics-for-ai-tools',
-    title: 'Access metrics for AI tools',
+    title: 'Access Measures for AI Tools in Benefits Programs',
     summary: 'Seven measures that show whether an AI tool keeps eligible people enrolled, with how to count each one and its warning sign.',
     forWhom: 'Program leaders, data teams and quality control staff',
   },
   {
     slug: 'questions-to-ask-an-ai-vendor',
-    title: 'Questions to ask an AI vendor',
+    title: 'Questions for AI Vendors in SNAP and Medicaid',
     summary: '14 questions a vendor should answer in writing before an agency buys an AI tool, and the contract terms to require.',
     forWhom: 'Procurement staff, program leaders and agency IT',
   },
   {
+    slug: 'checks-to-write-into-a-vendor-contract',
+    title: 'Vendor Contract Checks for SNAP and Medicaid Systems',
+    summary:
+      'Eight checks an agency can test before it accepts an eligibility system or call center, each with its SNAP and Medicaid rule, and a checklist that prints on one page.',
+    forWhom: 'Procurement staff, agency IT, and eligibility and quality control managers',
+  },
+  {
+    slug: 'recipient-security-vendor-continuity-and-fair-ai',
+    title: 'Recipient-Side Security, Vendor Continuity, and Fair AI: Checkable Requirements for State Benefits Systems',
+    summary:
+      '17 requirements for a benefits system contract, each with a test to run: safer sign-in, EBT card controls, a plan for outages, and a person behind every denial.',
+    forWhom: 'Procurement staff, agency IT, security and program leaders',
+  },
+  {
+    slug: 'sample-test-cases-for-missing-wages',
+    title: 'Test Cases for Missing Wages in SNAP and Medicaid',
+    summary:
+      '13 SNAP and Medicaid cases with the result to expect, showing why a blank wage box is not zero, with the math worked by hand and a test sheet that prints on one page.',
+    forWhom: 'Agency IT, testers, policy staff and vendors',
+  },
+  {
     slug: 'verify-what-the-rules-require',
-    title: 'Verify what the rules require, from data first',
+    title: 'Verification Requirements in SNAP and Medicaid',
     summary: 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.',
     forWhom: 'Policy staff, eligibility supervisors and caseworkers',
   },
   {
     slug: 'state-access-options',
-    title: 'Jurisdiction choices in public benefits',
+    title: 'Jurisdiction Options in Public Benefits Programs',
     summary:
       'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.',
     forWhom: 'Policy staff, eligibility supervisors and program managers',
+  },
+  {
+    slug: 'prwora-final-rule-operational-readiness',
+    title: 'Agency Readiness for the PRWORA Refundable Credit Rule',
+    summary:
+      'Operational readiness for Treasury\'s December 23, 2026 refundable credit rule (T.D. 10064) across revenue and human services agencies.',
+    forWhom: 'Revenue agencies, human services agencies and VITA partners',
   },
 ] as const satisfies readonly Guide[];
 

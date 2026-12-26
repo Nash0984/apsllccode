@@ -180,3 +180,13 @@ test('a file must start the way its type says, so a BMP named as a PNG never rea
   const text = new File(['not a form'], 'notes.txt', { type: 'text/plain' });
   await assert.rejects(readFormFile(text), (error) => /PDF, PNG, JPEG and TIFF/.test(error.message));
 });
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test('the form reader reads "do not list a diagnosis" as optional, and a list of conditions as a list', () => {
+  const checks = CHECKS.map((check) => ({ id: check.id, answerIds: check.ask.answers.map((answer) => answer.id) }));
+  const picks = (text) => Object.fromEntries(proposeAnswers(text, checks).map((entry) => [entry.checkId, entry.answers]));
+  assert.deepEqual(picks('Diagnosis: do not list a diagnosis. It is not required.').diagnosis, ['optional']);
+  const listed = picks('Check the condition that applies to the patient.');
+  assert.deepEqual(listed.frailty, ['list']);
+  assert.deepEqual(listed['request-route'], []);
+});

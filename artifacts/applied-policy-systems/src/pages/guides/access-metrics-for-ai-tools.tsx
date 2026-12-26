@@ -1,3 +1,4 @@
+import { GUIDES_CHECKED_ON } from '../../content/guides';
 import { CheckList, Cite, GuidePage, GuideTable, SOURCES, cfr7, cfr29 } from './guide-parts';
 
 export default function AccessMetricsForAiTools() {
@@ -11,7 +12,9 @@ export default function AccessMetricsForAiTools() {
         <Cite href={SOURCES.fnsMeasures}>FNS, SNAP efficiency and effectiveness measures</Cite>,
         <Cite href={SOURCES.fnsCaperFy2025}>FNS, SNAP case and procedural error rates for fiscal year 2025 (dated June 24, 2026)</Cite>,
         <Cite href={SOURCES.pl11921}>Public Law 119-21, section 10105</Cite>,
+        <Cite href={SOURCES.hr11270}>H.R. 11270, section 4102 (signed December 23, 2026)</Cite>,
       ]}
+      checked={`Each rule was checked against its source on ${GUIDES_CHECKED_ON}. The SNAP cost share dates were checked on December 25, 2026.`}
     >
       <p>
         These seven measures show whether a tool keeps eligible people enrolled. Count each one for six months before
@@ -48,9 +51,11 @@ export default function AccessMetricsForAiTools() {
         <Cite href={SOURCES.fnsCaperFy2025}>FNS, fiscal year 2025 CAPER</Cite>).
       </p>
       <p>
-        Starting in fiscal year 2028, or one or two years later for States with the highest error rates, each
-        State's share of SNAP benefit costs depends only on its payment error rate (
-        <Cite href={SOURCES.pl11921}>P.L. 119-21, sec. 10105</Cite>). That puts pressure on payment accuracy alone. A
+        Starting in fiscal year 2030, each State's share of SNAP benefit costs depends only on its payment error rate (
+        <Cite href={SOURCES.pl11921}>P.L. 119-21, sec. 10105</Cite>). A law signed December 23, 2026 moved the start
+        from fiscal year 2028 and ended the later start for States with the highest error rates. Each year uses the
+        rate from three years before, so fiscal year 2030 uses the rate for fiscal year 2027 (
+        <Cite href={SOURCES.hr11270}>H.R. 11270, sec. 4102</Cite>). That puts pressure on payment accuracy alone. A
         tool tuned only to lower the payment error rate can push procedural denials up without anyone noticing, so track
         both.
       </p>

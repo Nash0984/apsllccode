@@ -2,8 +2,11 @@ import type { SiteMetadata } from '../../../../lib/website-metadata/page-metadat
 
 const SITE = 'Applied Policy Systems';
 
+/** Search results cut a title near 75 characters, so a long page title goes without the site's name. */
+const MAX_TITLE_LENGTH = 75;
 function page(title: string, description: string) {
-  return { title: `${title} | ${SITE}`, description };
+  const withSite = `${title} | ${SITE}`;
+  return { title: withSite.length <= MAX_TITLE_LENGTH ? withSite : title, description };
 }
 
 export const APS_METADATA = {
@@ -13,24 +16,30 @@ export const APS_METADATA = {
   pages: {
     '/': {
       title: `${SITE} | Tax filing and public-benefit systems`,
-      description: 'We help agencies put new benefit and tax rules into practice, with every figure tied to the rule behind it.',
+      description: 'We help agencies put new benefit and tax rules into practice, keep eligible people enrolled and pay benefits accurately, with every figure tied to its rule.',
     },
-    '/services': page('Services', 'We map where a case stalls and write requirements your vendor can build and you can check.'),
-    '/about': page('About', 'We\'re a Philadelphia firm that helps agencies put benefit and tax rules into practice. See our services, tools and guides, and who leads the firm.'),
+    '/services': page('Services', 'We map where benefit and tax cases stall, stay independent of vendors and write testable requirements your agency owns and verifies before work ships.'),
+    '/about': page('About', 'We\'re a Philadelphia firm helping agencies deliver accurate benefits and tax credits through vendor-independent consulting, public tools and cited guides.'),
     '/tools': page('Tools', 'Run the tax help and benefits intake, check benefits by immigration status or an exemption form, look up plain terms, and open 3 tools on their own sites.'),
-    '/tools/tax-credits-and-benefits-screening': page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, WIC, LIHEAP, school meal and TANF checks, a one-year total and a plan for the family to take home.'),
-    '/tools/benefits-by-immigration-status': page('Benefits by Immigration Status', 'Find the code on a green card, I-94 or work permit and see which of 18 federal programs it opens since H.R. 1, each answer linked to its law.'),
-    '/tools/plain-language-public-benefits-glossary': page('Plain Language Benefits Glossary', 'Find the plain words for a public benefits term and the rule behind it, or check a notice or screen for plain language, each term linked to its source.'),
+    '/tools/tax-credits-and-benefits-screening': page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, WIC, LIHEAP, school meal, Summer EBT and TANF checks, a one-year total and a take-home plan.'),
+    '/tools/benefits-by-immigration-status': page('Benefits by Immigration Status', 'Find the code on a green card, I-94 or work permit and see which of 19 federal programs it opens under H.R. 1 and T.D. 10064, linked to law.'),
+    '/tools/plain-language-public-benefits-glossary': page('Plain Language Benefits Glossary', 'Look up plain words for a benefits term with its rule, check a notice or screen for plain language, or check a text message for length and scam patterns.'),
     '/tools/medical-exemption-form-checker': page('Medical Exemption Form Checker', 'See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form or short letter.'),
     '/tools/source-changes': page('Source changes', 'Every change to a source the tools cite, newest first, with the reason: moved links, archived copies of pages taken down, and rules that changed.'),
+    '/tools/rules-api-guide': page('Rules API guide', 'How software can call our benefit and tax rules API: a first request, running a rule on facts, coverage, dated sources, limits and errors.'),
     '/guides': page('Guides', 'Guides for agencies on AI in SNAP and Medicaid: guardrails, access measures, vendor questions and verification, each point linked to its federal rule.'),
-    '/guides/guardrails-that-protect-access': page('Guardrails that protect access', 'Where AI fits in SNAP and Medicaid eligibility work, and seven guardrails that keep eligible people enrolled, each tied to its federal rule.'),
-    '/guides/access-metrics-for-ai-tools': page('Access metrics for AI tools', 'Seven measures that show whether an AI tool in a benefits program keeps eligible people enrolled, with how to count each one.'),
-    '/guides/questions-to-ask-an-ai-vendor': page('Questions to ask an AI vendor', '14 questions an AI vendor should answer in writing before an agency buys a tool for SNAP or Medicaid, and the contract terms to require.'),
-    '/guides/state-access-options': page('Jurisdiction choices in public benefits', 'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.'),
-    '/guides/verify-what-the-rules-require': page('Verify what the rules require', 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.'),
-    '/contact': page('Contact', 'Tell us what your service needs to do, where people get stuck and what decision or deadline your team faces.'),
+    '/guides/guardrails-that-protect-access': page('Guardrails for AI in SNAP and Medicaid Eligibility', 'Where AI fits in SNAP and Medicaid eligibility work, and seven guardrails that keep eligible people enrolled, each tied to its federal rule.'),
+    '/guides/access-metrics-for-ai-tools': page('Access Measures for AI Tools in Benefits Programs', 'Seven measures that show whether an AI tool in a benefits program keeps eligible people enrolled, with how to count each one.'),
+    '/guides/questions-to-ask-an-ai-vendor': page('Questions for AI Vendors in SNAP and Medicaid', '14 questions an AI vendor should answer in writing before an agency buys a tool for SNAP or Medicaid, and the contract terms to require.'),
+    '/guides/checks-to-write-into-a-vendor-contract': page('Vendor Contract Checks for SNAP and Medicaid Systems', 'Eight checks to test before you accept a SNAP or Medicaid eligibility system or call center, each with its federal rule, plus a one-page checklist.'),
+    '/guides/recipient-security-vendor-continuity-and-fair-ai': page('Recipient-Side Security, Vendor Continuity, and Fair AI', '17 requirements to write into a benefits system contract, each with a test: safer sign-in, EBT card controls, outage plans and human review of AI.'),
+    '/guides/sample-test-cases-for-missing-wages': page('Test Cases for Missing Wages in SNAP and Medicaid', '13 SNAP and Medicaid test cases with expected results that show why a blank wage box is not zero, with the math by hand and a one-page test sheet.'),
+    '/guides/state-access-options': page('Jurisdiction Options in Public Benefits Programs', 'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.'),
+    '/guides/prwora-final-rule-operational-readiness': page('Agency Readiness for the PRWORA Refundable Credit Rule', 'Operational readiness for Treasury\'s December 23, 2026 refundable credit rule (T.D. 10064) across revenue and human services agencies.'),
+    '/guides/verify-what-the-rules-require': page('Verification Requirements in SNAP and Medicaid', 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.'),
+    '/contact': page('Contact', 'Tell us which benefit or tax service you run, where cases get stuck and what deadline your team faces. We reply by email to discuss scope.'),
     '/privacy': page('Privacy', 'What information this website collects and how it is used: no tracking cookies, and contact form email kept for up to 90 days, then deleted.'),
+    '/accessibility': page('Accessibility', 'How well this site works with a keyboard, a screen reader and larger text, the problems we know of, how it was tested and how to report a problem.'),
     '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its tools: general information only, and tool results are not benefit decisions.'),
   },
   notFound: page('Page not found', 'The page you requested could not be found. Return to Applied Policy Systems home.'),

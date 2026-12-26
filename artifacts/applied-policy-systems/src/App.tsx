@@ -16,14 +16,20 @@ const BenefitsByImmigrationStatus = lazy(() => import('./pages/tools/benefits-by
 const MedicalExemptionFormChecker = lazy(() => import('./pages/tools/medical-exemption-form-checker'));
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('./pages/tools/plain-language-public-benefits-glossary'));
 const SourceChanges = lazy(() => import('./pages/tools/source-changes'));
+const RulesApiGuide = lazy(() => import('./pages/tools/rules-api-guide'));
 const Guides = lazy(() => import('./pages/Guides'));
 const GuardrailsThatProtectAccess = lazy(() => import('./pages/guides/guardrails-that-protect-access'));
 const AccessMetricsForAiTools = lazy(() => import('./pages/guides/access-metrics-for-ai-tools'));
 const QuestionsToAskAnAiVendor = lazy(() => import('./pages/guides/questions-to-ask-an-ai-vendor'));
+const ChecksToWriteIntoAVendorContract = lazy(() => import('./pages/guides/checks-to-write-into-a-vendor-contract'));
+const RecipientSecurityVendorContinuityAndFairAi = lazy(() => import('./pages/guides/recipient-security-vendor-continuity-and-fair-ai'));
+const SampleTestCasesForMissingWages = lazy(() => import('./pages/guides/sample-test-cases-for-missing-wages'));
 const VerifyWhatTheRulesRequire = lazy(() => import('./pages/guides/verify-what-the-rules-require'));
 const StateAccessOptions = lazy(() => import('./pages/guides/state-access-options'));
+const PrworaFinalRuleOperationalReadiness = lazy(() => import('./pages/guides/prwora-final-rule-operational-readiness'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Privacy = lazy(() => import('./pages/Privacy'));
+const Accessibility = lazy(() => import('./pages/Accessibility'));
 const Terms = lazy(() => import('./pages/Terms'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -39,14 +45,20 @@ const pages = {
   '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
   '/tools/source-changes': SourceChanges,
+  '/tools/rules-api-guide': RulesApiGuide,
   '/guides': Guides,
   '/guides/guardrails-that-protect-access': GuardrailsThatProtectAccess,
   '/guides/access-metrics-for-ai-tools': AccessMetricsForAiTools,
   '/guides/questions-to-ask-an-ai-vendor': QuestionsToAskAnAiVendor,
+  '/guides/checks-to-write-into-a-vendor-contract': ChecksToWriteIntoAVendorContract,
+  '/guides/recipient-security-vendor-continuity-and-fair-ai': RecipientSecurityVendorContinuityAndFairAi,
+  '/guides/sample-test-cases-for-missing-wages': SampleTestCasesForMissingWages,
   '/guides/verify-what-the-rules-require': VerifyWhatTheRulesRequire,
   '/guides/state-access-options': StateAccessOptions,
+  '/guides/prwora-final-rule-operational-readiness': PrworaFinalRuleOperationalReadiness,
   '/contact': Contact,
   '/privacy': Privacy,
+  '/accessibility': Accessibility,
   '/terms': Terms,
 } satisfies Record<PublicPath, ComponentType>;
 

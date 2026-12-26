@@ -10,7 +10,6 @@ import {
   PROGRAMS,
   SAMPLES,
   TERMS,
-  VERIFIED_ON,
   VERSION,
   checkText,
   formatPlainDate,
@@ -22,7 +21,6 @@ import {
   ruleValues,
   todayIso,
   withSourceRecord,
-  type Citation,
   type Finding,
   type Report,
   type Term,
@@ -32,22 +30,27 @@ import { ALERT_KIND, SelectField, Sources, plural, useCalmAnnouncement, type Lan
 import { groupByArea } from './glossary-areas';
 
 const TextMessageChecker = lazy(() => import('./plain-language-public-benefits-glossary-text-message'));
+const CurePacketBuilder = lazy(() => import('./plain-language-public-benefits-glossary-cure'));
 
-// Three jobs on one page, as three tabs: look up a term, check text, or check a text message. Each tab has its own
-// address (?view=check, ?view=text), so a link or the browser's Back button opens the right one. Everything runs in
-// the browser; nothing is sent.
+// Four jobs on one page, as four tabs: look up a term, check text, check a text message, or get IRS letter help.
+// Each tab has its own address (?view=check, ?view=text, ?view=cure), so a link or the browser's Back button opens
+// the right one. Everything runs in the browser; nothing is sent.
 const TOOL_NAME = 'Plain Language Benefits Glossary';
 const OFFLINE_URL = `${import.meta.env.BASE_URL}${OFFLINE_FILE}`;
 const LOOKUP = 'lookup';
 const CHECK = 'check';
 const TEXT = 'text';
-type View = typeof LOOKUP | typeof CHECK | typeof TEXT;
-const VIEWS: View[] = [LOOKUP, CHECK, TEXT];
+const CURE = 'cure';
+type View = typeof LOOKUP | typeof CHECK | typeof TEXT | typeof CURE;
+const VIEWS: View[] = [LOOKUP, CHECK, TEXT, CURE];
 type Audience = 'resident' | 'staff';
 const TAB_KEYS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 const COPIED_MESSAGE_MS = 2200;
 const SPANISH_SCORE_CAP = 100;
 const ONE_DECIMAL = 1;
+const MAX_SENTENCE_WORDS = 20;
+const MAX_GRADE = 6;
+const MIN_SPANISH_SCORE = 60;
 
 const readView = (): View => {
   const asked = new URLSearchParams(window.location.search).get('view');
@@ -241,10 +244,10 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
             <ul>
               {areas.map(({ area, groups: inArea }) => (
                 <li key={area.id}>
-                  <a href={`#area-${area.id}`} onClick={(event) => { event.preventDefault(); jumpTo(`area-${area.id}`); }}>{area.label} ({inArea.reduce((total, group) => total + group.terms.length, 0)})</a>
+                  <a href={`#area-${area.id}`} onClick={(event) => { event.preventDefault(); jumpTo(`area-${area.id}`); }}>{area.label}<span className="glossary-nowrap">{`\u00A0(${inArea.reduce((total, group) => total + group.terms.length, 0)})`}</span></a>
                   {inArea.length > 1 && (
                     <ul>
-                      {inArea.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`} data-testid={`link-program-${PROGRAMS.indexOf(group.name)}`} onClick={(event) => { event.preventDefault(); jumpTo(`program-${PROGRAMS.indexOf(group.name)}`); }}>{programLabel(group.name)} ({group.terms.length})</a></li>)}
+                      {inArea.map((group) => <li key={group.name}><a href={`#program-${PROGRAMS.indexOf(group.name)}`} data-testid={`link-program-${PROGRAMS.indexOf(group.name)}`} onClick={(event) => { event.preventDefault(); jumpTo(`program-${PROGRAMS.indexOf(group.name)}`); }}>{programLabel(group.name)}<span className="glossary-nowrap">{`\u00A0(${group.terms.length})`}</span></a></li>)}
                     </ul>
                   )}
                 </li>
@@ -275,11 +278,25 @@ function Lookup({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
 
   return (
     <>
-      <form className="glossary-controls" role="search" onSubmit={(event) => { event.preventDefault(); }}>
+      <form
+        className="glossary-controls"
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const target = document.getElementById('glossary-results-title') ?? document.querySelector('[data-testid="text-lookup-count"]');
+          if (target instanceof HTMLElement) target.scrollIntoView({ block: 'nearest' });
+        }}
+      >
         <div className="usa-form-group glossary-field glossary-search">
           <label className="usa-label" htmlFor={searchId}>Search for a word, its plain wording or a citation</label>
           <span className="usa-hint glossary-hint" id={`${searchId}-hint`}>For example: food stamps, hearing or 7 CFR 273.13</span>
-          <input className="usa-input" id={searchId} type="search" value={query} onChange={(event) => { setQuery(event.target.value); }} aria-describedby={`${searchId}-hint`} autoComplete="off" data-testid="input-lookup-search" />
+          <div className="glossary-search-row">
+            <input className="usa-input" id={searchId} type="search" value={query} onChange={(event) => { setQuery(event.target.value); }} aria-describedby={`${searchId}-hint`} autoComplete="off" data-testid="input-lookup-search" />
+            <button type="submit" className="usa-button glossary-search-button" data-testid="button-lookup-search">Search</button>
+            {query.trim() !== '' && (
+              <button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={() => { setQuery(''); }} data-testid="button-lookup-clear">Clear</button>
+            )}
+          </div>
         </div>
         <SelectField label="Jurisdiction" value={jurisdiction} onChange={setJurisdiction} testId="select-lookup-jurisdiction"><JurisdictionOptions /></SelectField>
         <SelectField label="Program" value={program} onChange={setProgram} testId="select-lookup-program">
@@ -301,15 +318,21 @@ const SEVERITY_WORDS: Record<Finding['severity'], string> = { error: 'Error', wa
 function verdict(report: Report): { tone: string; text: string } {
   const r = report.readability;
   const target = r.language === 'es' ? 'a score of 60 or higher' : 'grade 6.0 or lower';
+  // The target covers the score and the sentence length, so a good score can still miss it.
+  const scorePasses = r.language === 'es' ? r.score >= MIN_SPANISH_SCORE : r.score <= MAX_GRADE;
+  const onlyLong = scorePasses && r.avg_sentence_words > MAX_SENTENCE_WORDS;
+  const longPart = `The sentences are too long. Aim for ${MAX_SENTENCE_WORDS} words or fewer.`;
   const level = [
     { when: !r.target_applies, text: 'Staff notes have no reading level target.' },
     { when: r.meets_plain_target, text: 'The reading level meets the target.' },
+    { when: onlyLong, text: longPart },
   ].find((entry) => entry.when);
   const levelPart = level?.text ?? (r.language === 'es' ? 'The reading score is below the target of 60.' : 'The reading level is above the grade 6.0 target.');
   const explain = report.info_count ? ` ${plural(report.info_count, 'term', 'terms')} to keep and explain.` : '';
   const cases = [
     { when: report.error_count > 0, tone: 'error', text: `Fix ${plural(report.error_count, 'error', 'errors')} first, then ${plural(report.warning_count, 'warning', 'warnings')}. ${levelPart}${explain}` },
     { when: report.warning_count > 0, tone: 'warning', text: `Review ${plural(report.warning_count, 'warning', 'warnings')}. ${levelPart}${explain}` },
+    { when: !r.meets_plain_target && onlyLong, tone: 'warning', text: `No flagged words. ${longPart}${explain}` },
     { when: !r.meets_plain_target, tone: 'warning', text: `No flagged words. Use shorter sentences or shorter words to reach ${target}.${explain}` },
   ];
   return cases.find((entry) => entry.when) ?? { tone: 'pass', text: `No errors or warnings. ${levelPart}${explain}` };
@@ -383,13 +406,10 @@ function Checker({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
         </div>
         <div className="usa-form-group glossary-field">
           <label className="usa-label" htmlFor={textId}>Notice or screen text</label>
-          <span className="usa-hint glossary-hint">
-            Paste a draft, or try a{' '}
-            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.notice); }} data-testid="button-sample-notice">notice written for practice</button>
-            {' '}or a{' '}
-            <span className="glossary-nowrap">
-              <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.screen); }} data-testid="button-sample-screen">screen written for practice</button>.
-            </span>
+          <span className="usa-hint glossary-hint">Paste a draft, or load a practice example:</span>
+          <span className="glossary-sample-row">
+            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.notice); }} data-testid="button-sample-notice">Notice written for practice</button>
+            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(SAMPLES.screen); }} data-testid="button-sample-screen">Screen written for practice</button>
           </span>
           <textarea
             className="usa-textarea"
@@ -409,6 +429,9 @@ function Checker({ jurisdiction, setJurisdiction, asOf, setAsOf }: {
           {undo !== null && <button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={restore} data-testid="button-undo-fixes">Undo the swaps</button>}
           {text && <button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={() => { setText(''); setOriginal(''); setUndo(null); }}>Clear</button>}
         </p>
+        {!empty && fixes.count === 0 && (report.error_count + report.warning_count) > 0 && (
+          <p className="usa-hint glossary-hint" data-testid="text-manual-rewrite-note">The remaining items need a manual rewrite.</p>
+        )}
         <details className="glossary-compare" open={compareOpen} onToggle={(event) => { setCompareOpen(event.currentTarget.open); }}>
           <summary>Compare with the text you are rewriting</summary>
           <div className="usa-form-group glossary-field">
@@ -476,7 +499,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
   const [view, setView] = useState<View>(readView);
   const [jurisdiction, setJurisdiction] = useState('ALL');
   const [asOf, setAsOf] = useState(todayIso);
-  const tabs = useRef<Record<View, HTMLAnchorElement | null>>({ [LOOKUP]: null, [CHECK]: null, [TEXT]: null });
+  const tabs = useRef<Record<View, HTMLAnchorElement | null>>({ [LOOKUP]: null, [CHECK]: null, [TEXT]: null, [CURE]: null });
 
   useEffect(() => {
     const onPop = () => { setView(readView()); };
@@ -524,24 +547,27 @@ export default function PlainLanguagePublicBenefitsGlossary() {
           { href: viewHref(LOOKUP), label: 'Look up a term' },
           { href: viewHref(CHECK), label: 'Check text' },
           { href: viewHref(TEXT), label: 'Check a text message' },
+          { href: viewHref(CURE), label: 'IRS letter help' },
           { href: '#tool-about-title', label: 'How it works' },
         ]}
       />
       <header className="page-head glossary-head">
         <p className="eyebrow"><Link to="/tools">Tools</Link></p>
         <h1>{TOOL_NAME}</h1>
-        <p className="lede">Find the plain words for a benefits term and the rule behind it, or check a notice or a text message before it goes out.</p>
+        <p className="lede">Find the plain words for {TERMS.length} benefit and tax terms, check a notice or text message, or print a checklist for answering an IRS letter or fixing a rejected e-file. The checklist asks for no personal details.</p>
       </header>
       <div className="glossary-tabs">
         <ul role="tablist" aria-label={TOOL_NAME}>
           {tab(LOOKUP, 'Look up a term')}
           {tab(CHECK, 'Check text')}
           {tab(TEXT, 'Check a text message')}
+          {tab(CURE, 'IRS letter help')}
         </ul>
         <section id={`panel-${view}`} role="tabpanel" aria-labelledby={`tab-${view}`} className="glossary-panel">
           {view === LOOKUP && <Lookup {...shared} />}
           {view === CHECK && <Checker {...shared} />}
           {view === TEXT && <Suspense fallback={<p className="usa-hint glossary-hint">Loading the text message check.</p>}><TextMessageChecker /></Suspense>}
+          {view === CURE && <Suspense fallback={<p className="usa-hint glossary-hint">Loading IRS letter help.</p>}><CurePacketBuilder /></Suspense>}
         </section>
       </div>
       <ToolAbout>
@@ -549,10 +575,10 @@ export default function PlainLanguagePublicBenefitsGlossary() {
         <ToolWalkthrough video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} />
         <ToolFacts
           facts={[
-            { term: 'Covers', detail: `${TERMS.length} terms in ${programCount} programs, federal and ${placeCount} jurisdictions` },
-            { term: 'Checked', detail: `Version ${VERSION}, sources checked ${formatPlainDate(VERIFIED_ON)}` },
+            { term: 'Covers', detail: `${TERMS.length} terms in ${programCount} topics, federal and ${placeCount} jurisdictions` },
+            { term: 'Checked', detail: `Version ${VERSION}. Each source shows the day it was last checked` },
             { term: 'Leaves out', detail: 'Medicare, immigration law and unemployment insurance' },
-            { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the glossary as one file</a> },
+            { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the {TERMS.length} terms and the text checker as one file</a> },
           ]}
         />
         <h3>Why we built it</h3>
@@ -570,9 +596,9 @@ export default function PlainLanguagePublicBenefitsGlossary() {
         <ul>
           <li>Paste a draft into Check text. It flags hard words, passive voice and terms not used in the jurisdiction picked, and gives a plain fix with its source.</li>
           <li>Paste the text you are rewriting under Compare to catch a number, date or citation the new text drops.</li>
-          <li>Paste a draft text message into Check a text message. It counts how many messages the text takes, and checks that it says who sent it and what to do, has no shortened link, asks for no PIN or password, links only official sites and does not call itself a notice.</li>
+          <li>Paste a draft text message into Check a text message. It counts how many messages the text takes, and checks that it says who sent it and what to do, has no shortened link, asks for no PIN, password or card number, links only official sites and does not call itself a notice.</li>
           <li>Pick the date the text takes effect. A rule value that is not verified for that date is flagged, and no value is shown for it.</li>
-          <li>Look up a jurisdiction's benefit system by name, such as Pennsylvania's eCIS, in the State Benefit Systems group under How agencies work. Terms for technology, procurement, budget and audit, and data matching sit beside them.</li>
+          <li>Look up the computer system a jurisdiction uses for benefit cases, such as Pennsylvania's eCIS. The systems are under How agencies work, beside terms for technology, buying, budgets and data matching.</li>
         </ul>
         <h3>How the results are worked out</h3>
         <ul>
@@ -586,7 +612,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
           </li>
           <li>The {plural(TERMS.length, 'term', 'terms')} shown are the ones written for residents. Staff-only reporting terms stay out of the lookup; the checker still knows them.</li>
           <li>General information, not legal advice. Check the linked source and the agency's own rules.</li>
-          <li>Nothing you type is sent. Tests check every term's source link, reading level and fingerprint against version {VERSION}.</li>
+          <li>Nothing you type is sent. Tests check that every term has a source link and that the data matches version {VERSION}.</li>
         </ul>
       </ToolAbout>
     </div>

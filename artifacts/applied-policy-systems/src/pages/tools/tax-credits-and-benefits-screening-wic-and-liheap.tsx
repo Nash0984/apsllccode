@@ -42,7 +42,7 @@ function wicLead(people: { label: string }[], likely: number, cantTell: number) 
   if (likely === 0 && cantTell === inGroup) return `WIC serves ${inGroup} people in the home. The screen can't tell yet whether any of them qualify.`;
   if (likely === 0 && cantTell > 0) return `No one WIC serves here is likely to qualify on income, and the screen can't tell yet for ${cantTell} of them.`;
   if (likely === 0) return 'No one WIC serves here is likely to qualify on income.';
-  if (likely === inGroup) return `All ${inGroup} people WIC serves here may qualify for WIC.`;
+  if (likely === inGroup) return `${inGroup === 2 ? 'Both' : `All ${inGroup}`} people WIC serves here may qualify for WIC.`;
   return `${likely} of the ${inGroup} people WIC serves here may qualify for WIC.`;
 }
 
@@ -52,7 +52,7 @@ interface Props {
   who: HouseholdEvaluation;
   jurisdiction: string;
   wagesCents: number;
-  /** Part III: whether anyone in the household had income other than wages. */
+  /** Whether anyone in the household had income other than wages. */
   otherIncome: boolean;
   /** The SNAP check, when the taxpayer consented to it: whether it found the household likely to qualify and who is in it. Null when not consented. */
   snap: { likely: boolean; memberKeys: string[] } | null;

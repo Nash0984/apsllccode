@@ -5,7 +5,7 @@ import './support/qc-platform-hooks.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-const { evaluateHousehold, checkHouseholdPeople } = await import('../src/tools/tax-credits-and-benefits-screening/household.js');
+const { asksStatus, checkHouseholdPeople, evaluateHousehold, isStatusAnswer, statusLeftOpen } = await import('../src/tools/tax-credits-and-benefits-screening/household.js');
 const { earnedIncomeCredit, taxReturn } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 
 const filer = (overrides = {}) => ({ age: 34, number: 'ssn_work', ...overrides });
@@ -122,6 +122,10 @@ test('7703(a) and 6013: a married filer files jointly, and an unmarried filer ca
   const married = evaluateHousehold(household([], { maritalStatus: 'married', spouse: filer() }));
   const single = evaluateHousehold(household([]));
   assert.deepEqual(married.filingStatuses.filter((entry) => entry.allowed).map((entry) => entry.id), ['married_filing_jointly']);
+  // 26 U.S.C. 2(b)(2)(B), 2(c) and 7703(b): some married filers count as not married, so the reason is never a flat no.
+  const headOfHousehold = married.filingStatuses.find((entry) => entry.id === 'head_of_household');
+  assert.match(headOfHousehold.reason, /^Not worked out here for a married filer\. The filer may still qualify if the spouse lived apart for the last 6 months of the year or was a nonresident alien/u);
+  assert.match(JSON.stringify(headOfHousehold.source), /7703\(b\)/u);
   assert.deepEqual(single.filingStatuses.filter((entry) => entry.allowed).map((entry) => entry.id), ['single']);
 });
 
@@ -147,13 +151,24 @@ test('the household checks refuse missing or impossible entries', () => {
   assert.throws(() => checkHouseholdPeople(household(Array.from({ length: 6 }, () => child()))), /up to 5/u);
 });
 
+test('Schedule 3-A: the status question is asked only when the return can have a refundable credit it is about', () => {
+  const asked = (people, overrides) => asksStatus(evaluateHousehold(household(people, overrides)));
+  assert.equal(asked([child()]), true);
+  assert.equal(asked([]), true, 'a worker of 25 to 64 with no child can have the Earned Income Tax Credit');
+  assert.equal(asked([], { taxpayer: filer({ age: 22 }) }), false, 'too young for the credit with no child');
+  assert.equal(asked([child()], { taxpayer: filer({ number: 'itin' }) }), false, 'no work Social Security number, so no credit with a refunded part');
+  assert.equal(asked([child()], { maritalStatus: 'married', spouse: filer({ number: 'itin' }) }), true, 'one work number on a joint return keeps the Child Tax Credit');
+  assert.deepEqual(['yes', 'no', 'not_sure', null, undefined].map((statusAtFiling) => statusLeftOpen({ statusAtFiling })), [false, true, true, false, false]);
+  assert.deepEqual(['yes', 'no', 'not_sure', 'maybe', null].map(isStatusAnswer), [true, true, true, false, false]);
+});
+
 // The return itself: the counts from the household table drive the credits.
 const returnFor = (people, wagesCents, overrides = {}) => {
   const result = evaluateHousehold(household(people, overrides));
   return taxReturn({
     filingStatus: (result.filingStatuses.find((entry) => entry.allowed && entry.id === 'head_of_household') ?? result.filingStatuses.find((entry) => entry.allowed)).id,
     children: Math.min(people.length, 5), wagesCents, withheldCents: 0, rentCents: 0, childCareCents: 0,
-    eicChildren: result.eicChildren, ctcChildren: result.ctcChildren, otherDependents: result.otherDependents, earnedCreditOpen: result.earnedCreditOpen,
+    eicChildren: result.eicChildren, ctcChildren: result.ctcChildren, otherDependents: result.otherDependents, earnedCreditOpen: result.earnedCreditOpen, statusAtFiling: 'yes',
   });
 };
 
@@ -173,7 +188,7 @@ test('24(h)(4)(C): a child whose number is an ITIN gets $500 in place of the Chi
 
 test('a household table with 2 children under 17 gives the same return as a plain count of 2', () => {
   const fromTable = returnFor([child({ age: 4 }), child({ age: 7 })], 2_220_000);
-  const fromCount = taxReturn({ filingStatus: 'head_of_household', children: 2, wagesCents: 2_220_000, withheldCents: 0, rentCents: 0, childCareCents: 0 });
+  const fromCount = taxReturn({ filingStatus: 'head_of_household', children: 2, wagesCents: 2_220_000, withheldCents: 0, rentCents: 0, childCareCents: 0, statusAtFiling: 'yes' });
   for (const key of ['taxableCents', 'taxCents', 'eitcCents', 'childCreditUsedCents', 'refundableChildCreditCents', 'refundCents']) assert.equal(fromTable[key], fromCount[key], key);
 });
 
@@ -205,4 +220,14 @@ test('Publication 501: a child born during the year lived with the filer more th
   assert.equal(qualifies(baby({ monthsInHome: 3, bornOrDied: true, monthsAlive: 5 })), true, '3 of 5 months alive');
   assert.throws(() => checkHouseholdPeople(household([baby({ monthsInHome: 1, bornOrDied: true })])), /months/u);
   assert.throws(() => checkHouseholdPeople(household([baby({ monthsInHome: 3, bornOrDied: true, monthsAlive: 2 })])), /months/u);
+  // A December baby was alive one month, so the line does not read "1 of the 1 months".
+  assert.match(JSON.stringify(evaluateHousehold(household([baby({ monthsInHome: 1, bornOrDied: true, monthsAlive: 1 })]))), /The one month alive in 2026; /u);
+});
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test('a full-time student child qualifies through age 23 and not at 24 (26 U.S.C. 152(c)(3)(A)(ii))', () => {
+  const kid = (age) => ({ relationship: 'child', age, monthsInHome: 12, number: 'ssn_work', citizenOrResident: true, student: true, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false });
+  const person = (age) => evaluateHousehold({ maritalStatus: 'single', taxpayer: { age: 50, number: 'ssn_work' }, keepsUpHome: true, people: [kid(age)] }).people[0];
+  assert.equal(person(23).tests.age.pass, true);
+  assert.equal(person(24).tests.age.pass, false);
 });

@@ -1,17 +1,18 @@
 import { WalkthroughVideo } from '../components/tool-parts';
-import { QC_OVERVIEW, QC_WALKTHROUGHS, type QcVideo } from '../content/tool-videos';
+import { QC_FIRST, QC_WALKTHROUGHS, type QcVideo } from '../content/tool-videos';
 
-function Recording({ video, overview = false }: { video: QcVideo; overview?: boolean }) {
+function Recording({ video, first = false }: { video: QcVideo; first?: boolean }) {
   return (
     <WalkthroughVideo
       path={`qc-platform/${video.id}`}
       poster={`qc-platform/${video.id}.jpg`}
       title={video.title}
       seconds={video.seconds}
-      width={1440}
-      height={1024}
-      preload={overview ? 'metadata' : 'none'}
-      testId={overview ? 'video-qc-review' : `video-${video.id}`}
+      width={1920}
+      height={1366}
+      narrated
+      preload={first ? 'metadata' : 'none'}
+      testId={first ? 'video-qc-review' : `video-${video.id}`}
     />
   );
 }
@@ -19,7 +20,7 @@ function Recording({ video, overview = false }: { video: QcVideo; overview?: boo
 export function QcPlatformVideos() {
   return (
     <section aria-label="Benefits Quality Control System video walkthroughs">
-      <Recording video={QC_OVERVIEW} overview />
+      <Recording video={QC_FIRST} first />
       <p>Recorded in the Benefits Quality Control System with fictional cases.</p>
       <details className="tools-tip">
         <summary>Watch a focused walkthrough</summary>
@@ -34,13 +35,13 @@ export function QcPlatformVideos() {
         ))}
       </details>
       <details className="tools-tip">
-        <summary>Read the overview in words</summary>
+        <summary>What the system does</summary>
         <p>
-          The Benefits Quality Control System connects case records and review stages with policy guidance, quality assurance,
-          performance reporting, agency configuration and audit history. A reviewer documents and submits
-          work; a different supervisor inspects and clears it. Policy guidance remains advisory, and a
-          person makes eligibility decisions. Workspace availability depends on the staff member's assigned
-          role. Other systems connect to it with their own accounts, not a staff sign-in.
+          The Benefits Quality Control System keeps case records and review steps with the policy text. It also has
+          quality checks, reports, agency settings and a record of changes. A reviewer does the review and sends it
+          on. A different supervisor checks and clears it. Policy guidance is advice only, and people make
+          eligibility decisions. What each staff member can open depends on their role. Other systems connect with
+          their own accounts, not a staff sign-in.
         </p>
       </details>
     </section>

@@ -4,13 +4,16 @@
 # service bindings, one per entrypoint, under the names its AI code already uses.
 name = "aps-ai-rate-limits"
 main = "src/index.ts"
-compatibility_date = "2026-04-09"
+compatibility_date = "2026-12-08"
 workers_dev = false
 preview_urls = false
 
 [observability]
 enabled = true
 head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
 
 # Shared ceiling across every anonymous AI endpoint prevents route switching
 # from bypassing the overall request budget. Keep the Retry-After value in

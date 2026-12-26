@@ -1,13 +1,19 @@
-A supervisor clears a reviewer's case
+A supervisor clears the review
 
-A quality control supervisor signs in
-A password first, then a passkey. A supervisor clears the cases reviewers send.
+Marcus supervises the reviewers
+One review is waiting for Marcus to check.
 
-Open the supervisory review queue
-A reviewer's case waits here.
+Supervisory review
+Marcus opens Dana's review for Practice Household D.
 
-Open the case
-The supervisor can clear it or return it with a reason.
+The rent, side by side
+The agency used $1,350. Dana verified $1,150.
 
-Clear the case
-The case is now ready for the federal upload file.
+Dana's narrative
+Marcus reads what Dana checked and found.
+
+Marcus clears the case
+The finding is sound.
+
+Cleared
+The review is ready for the Federal upload file.

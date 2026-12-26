@@ -6,6 +6,8 @@ export const SAMPLE_FAMILY = {
   id: 'parent-and-two-children-tax-year-2026',
   taxYear: 2026,
   filingStatus: 'head_of_household',
+  /** Schedule 3-A's status question: the parent is a U.S. citizen. */
+  statusAtFiling: 'yes',
   children: 2,
   childAges: 'ages 4 and 7',
   wagesCents: 2220000,
@@ -13,7 +15,7 @@ export const SAMPLE_FAMILY = {
   /** Rent a month, with the utilities included in it, so the household pays none apart from rent. */
   rentCents: 100000,
   childCareCents: 0,
-  /** Part III: no one in the household had income other than wages, and no one gets disability benefits. */
+  /** No one in the household had income other than wages, and no one gets disability benefits. */
   otherIncome: false,
   disabilityBenefits: false,
   /** Not a destitute migrant or seasonal farmworker household. */
@@ -30,6 +32,7 @@ export const SAMPLE_FAMILY = {
 /** The household fields a visitor can set, with the sample family's values. */
 export const SAMPLE_HOUSEHOLD = {
   filingStatus: SAMPLE_FAMILY.filingStatus,
+  statusAtFiling: SAMPLE_FAMILY.statusAtFiling,
   children: SAMPLE_FAMILY.children,
   wagesCents: SAMPLE_FAMILY.wagesCents,
   withheldCents: SAMPLE_FAMILY.withheldCents,
@@ -48,7 +51,7 @@ export const WAGE_CHOICES = [
   { cents: 2220000, label: '$22,200', note: 'The sample family' },
   { cents: 900000, label: '$9,000', note: 'Part of the year' },
   { cents: 3000000, label: '$30,000', note: 'The credit gets smaller' },
-  { cents: 4500000, label: '$45,000', note: 'Over the SNAP limit for 3' },
+  { cents: 4500000, label: '$45,000', note: 'SNAP has stopped' },
 ];
 
 /** Highest monthly rent, child care, medical costs or utilities a visitor can enter. */

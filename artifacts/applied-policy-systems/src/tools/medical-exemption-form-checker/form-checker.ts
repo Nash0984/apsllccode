@@ -8,7 +8,7 @@ export type Status = 'follows' | 'asks-more' | 'leaves-out' | 'mixed';
 /** A result, or `unsure` when the visitor could not tell what the form says. */
 export type Verdict = Status | 'unsure';
 export type SourceKey = keyof typeof DATA.sources;
-/** A link to a source; `checkedOn` is the day its page was last read, from `checkedOn` in form-checks.json. */
+/** A link to a source; `checkedOn` is the day its page was last read, from its own `checkedOn` in form-checks.json or the file's. */
 export interface Link { label: string; url: string; checkedOn?: string | null }
 export interface Answer {
   id: string;
@@ -57,7 +57,7 @@ export type ProgramChoice = Program | 'both';
 /** The checks for the program picked. With no choice yet, a visitor who came by a link gets every check. */
 export const checksFor = (choice: string): Check[] => CHECKS.filter((check) => choice !== 'snap' && choice !== 'medicaid' ? true : check.programs.includes(choice));
 export const SOURCES = Object.fromEntries(
-  Object.entries(DATA.sources).map(([key, source]) => [key, { ...source, checkedOn: DATA.checkedOn }]),
+  Object.entries(DATA.sources).map(([key, source]) => [key, { checkedOn: DATA.checkedOn, ...source }]),
 ) as Record<SourceKey, Link>;
 export const MODEL_FORM = DATA.modelForm;
 export const AUDIENCES: Audience[] = DATA.audiences;
@@ -134,18 +134,21 @@ export function summarize(findings: (Finding | null)[]): string {
 /** A question needs at least a real answer and Not sure. */
 const MINIMUM_ANSWERS = 2;
 
+/** The parts of the data that checkData reads. Tests pass a changed copy to show that each gap is caught. */
+export interface CheckedData { sources: typeof SOURCES; checks: Check[]; modelForm: typeof MODEL_FORM; glossary: Term[] }
+
 /** Throws when the data has a gap: a check with no question, an answer with no result, or a link that is not https. */
-export function checkData() {
+export function checkData({ sources, checks, modelForm, glossary }: CheckedData = { sources: SOURCES, checks: CHECKS, modelForm: MODEL_FORM, glossary: GLOSSARY }) {
   const problems = [
-    ...Object.values(SOURCES).filter((source) => !source.url.startsWith('https://')).map((source) => `Not an https link: ${source.url}`),
-    ...CHECKS.filter((check) => !check.ask.question || check.ask.answers.length < MINIMUM_ANSWERS).map((check) => `${check.id} has no question`),
-    ...CHECKS.flatMap((check) => check.ask.answers
+    ...Object.values(sources).filter((source) => !source.url.startsWith('https://')).map((source) => `Not an https link: ${source.url}`),
+    ...checks.filter((check) => !check.ask.question || check.ask.answers.length < MINIMUM_ANSWERS).map((check) => `${check.id} has no question`),
+    ...checks.flatMap((check) => check.ask.answers
       .filter((answer) => (answer.status === undefined ? check.ask.type === 'radio' : !VERDICTS.includes(answer.status) || !answer.finding))
       .map((answer) => `${check.id}: ${answer.id} has no result`)),
-    ...CHECKS.filter((check) => !check.ask.answers.some((answer) => answer.status === 'unsure')).map((check) => `${check.id} has no Not sure answer`),
-    ...CHECKS.filter((check) => check.ruling && !(check.ruling.source in SOURCES)).map((check) => `Unknown ruling source for ${check.id}`),
-    ...MODEL_FORM.why.filter((item) => 'source' in item && !(String(item.source) in SOURCES)).map((item) => `Unknown source for ${item.field}`),
-    ...GLOSSARY.filter((item) => item.source !== undefined && !(item.source in SOURCES)).map((item) => `Unknown source for ${item.term}`),
+    ...checks.filter((check) => !check.ask.answers.some((answer) => answer.status === 'unsure')).map((check) => `${check.id} has no Not sure answer`),
+    ...checks.filter((check) => check.ruling && !(check.ruling.source in sources)).map((check) => `Unknown ruling source for ${check.id}`),
+    ...modelForm.why.filter((item) => 'source' in item && !(String(item.source) in sources)).map((item) => `Unknown source for ${item.field}`),
+    ...glossary.filter((item) => item.source !== undefined && !(item.source in sources)).map((item) => `Unknown source for ${item.term}`),
   ];
   if (problems.length > 0) throw new RangeError(problems.join('; '));
   return true;

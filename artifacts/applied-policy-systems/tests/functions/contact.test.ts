@@ -129,8 +129,21 @@ test("the site and its contact messages show only the public contact address", (
       if (/@(?:[\w-]+\.)*(?:example\.\w+|agency\.gov|dhs\.gov)$/.test(address)) continue; // form placeholders
       // The screening's consent forms quote Rev. Proc. 2013-14's mandatory statement word for word, with TIGTA's address.
       if (address === "complaints@tigta.treas.gov" && file.endsWith("tax-credits-and-benefits-screening-consents.tsx")) continue;
+      // The glossary's hearing terms (and the offline copy built from them) name where a jurisdiction's agency takes a written appeal, as its own rules give it.
+      if (/\.gov$/.test(address) && (file.endsWith("schema-extensions/vita-tax-and-hearings.json") || file.endsWith("public/downloads/plain-language-public-benefits-glossary.html"))) continue;
       assert.strictEqual(address, "contact@appliedpolicysystems.com", `${file} shows ${address}`);
     }
   }
   assert.match(readFileSync(join(root, "src/components/Layout.tsx"), "utf8"), /CONTACT_EMAIL = 'contact@appliedpolicysystems\.com'/);
+});
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test("a message with a bad email address or only spaces is refused before any send", async () => {
+  const m = mailer(() => Response.json({ ok: true }));
+  const handle = createContactHandler(Date.now, async () => ({ ok: true, tokenHash: fakeTokenHash }));
+  for (const body of [{ ...valid, email: "not-an-email" }, { ...valid, message: "   " }]) {
+    const res = await quietly(() => handle({ request: post("/api/contact", body), env: { MAILER: m.binding } as any }));
+    assert.strictEqual(res.status, 400, JSON.stringify(body));
+  }
+  assert.strictEqual(m.calls.length, 0);
 });

@@ -18,7 +18,3 @@ updates:
         update-types: [minor, patch]
       major-updates:
         update-types: [major]
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly

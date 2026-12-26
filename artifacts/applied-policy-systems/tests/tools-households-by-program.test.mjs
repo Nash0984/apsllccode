@@ -9,6 +9,10 @@ import { test } from 'node:test';
 const { evaluateHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/household.js');
 const { snapHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/households-by-program.js');
 const { JURISDICTIONS, STANDARDS_IDS, medicaidAndChip } = await import('../src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js');
+const { basicHealthProgramFor } = await import('../src/tools/tax-credits-and-benefits-screening/basic-health-programs.js');
+const { default: LINK_CHECKS } = await import('../src/tools/source-link-checks.json', { with: { type: 'json' } });
+const { pregnancyProgramFor, pregnancyProgramWhateverTheStatus } = await import('../src/tools/tax-credits-and-benefits-screening/pregnancy-programs.js');
+const { MEDICAID_AND_CHIP_RULES } = await import('../src/tools/benefit-and-tax-rules/rule-files.js');
 const { snapScreen, checkHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 
 const person = (overrides = {}) => ({
@@ -19,9 +23,10 @@ const roster = (people, overrides = {}) => ({ maritalStatus: 'single', taxpayer:
 const screen = (input, code) => medicaidAndChip(input, evaluateHousehold(input), code);
 const byKey = (result, key) => result.people.find((entry) => entry.key === key);
 
-test('the jurisdiction list matches the copied income standards records, one for each State and DC', () => {
+test('the copied income standards records are one for each State and DC, and three territories the screening does not offer', () => {
   assert.equal(JURISDICTIONS.length, 51);
-  assert.deepEqual(JURISDICTIONS.map((entry) => `medicaid.magi-income-standards.${entry.code.toLowerCase()}`).sort(), [...STANDARDS_IDS].sort());
+  const offered = JURISDICTIONS.map((entry) => entry.code.toLowerCase());
+  assert.deepEqual([...offered, 'gu', 'pr', 'vi'].map((code) => `medicaid.magi-income-standards.${code}`).sort(), [...STANDARDS_IDS].sort());
 });
 
 test('the sample family in Pennsylvania: the parent in the adult group, both children in Medicaid', () => {
@@ -40,7 +45,7 @@ test('the sample family in Pennsylvania: the parent in the adult group, both chi
   assert.deepEqual(byKey(result, 'person-1').household, ['The filer', 'Person 1', 'Person 2']);
 });
 
-test('with income other than wages in Part III, a pass on wages alone is "can\'t tell" and a fail on wages alone stays not likely', () => {
+test('with income other than wages on the intake, a pass on wages alone is "can\'t tell" and a fail on wages alone stays not likely', () => {
   const sample = screen(roster([person({ age: 4 }), person({ age: 7 })], { otherIncome: true }), 'PA');
   for (const entry of sample.people) {
     assert.equal(entry.result, 'cant_tell');
@@ -61,6 +66,34 @@ test('a single adult in a State without the adult group has no Medicaid group to
   assert.match(byKey(result, 'filer').reason, /Texas has no Medicaid group/);
 });
 
+test('an adult just over the Medicaid limit is pointed to the Basic Health Program where the jurisdiction runs one', () => {
+  const adult = (wagesCents, code, age = 40, people = []) => byKey(screen(roster(people, { taxpayer: { age, number: 'ssn_work' }, wagesCents }), code), 'filer');
+  // The yearly amounts each agency prints for 1 and 3 people: $31,920 and $54,640.
+  for (const [code, name] of [['DC', 'The Healthy DC Plan'], ['OR', 'OHP Bridge'], ['NY', 'The Essential Plan'], ['MN', 'MinnesotaCare']]) {
+    const over = adult(2300000, code);
+    assert.equal(over.result, 'not_likely', code);
+    assert.ok(over.reason.includes(`${name} may cover them`) && over.reason.includes('up to $31,920 a year for a family of 1'), over.reason);
+    assert.match(over.otherProgram.source.url, /^https:/u);
+    assert.equal(adult(2200000, code).otherProgram, null, `${code}: under the Medicaid limit`);
+    assert.notEqual(adult(3192000, code).otherProgram, null, `${code}: at 200 percent`);
+    assert.equal(adult(3192100, code).otherProgram, null, `${code}: over 200 percent`);
+    assert.equal(adult(5000000, code, 40, [person({ age: 4 }), person({ age: 7 })]).otherProgram.limitCents, 5464000, code);
+  }
+  assert.equal(adult(2300000, 'PA').otherProgram, null);
+  assert.equal(adult(3000000, 'DC', 65).otherProgram, null, 'the ages stop at 64');
+  assert.match(adult(2300000, 'DC').reason, /adults 21 to 64/u);
+});
+
+test('the Basic Health Program ages and percent come from the shared rules, by either record', () => {
+  const at200 = (code, age) => basicHealthProgramFor(code, { age, yearlyIncomeCents: 0, guidelineCents: 100 });
+  assert.deepEqual(['DC', 'MN', 'NY', 'OR'].map((code) => [at200(code, 40).limitCents, at200(code, 40).ages]), [[200, '21 to 64'], [200, '19 to 64'], [200, '19 to 64'], [200, '19 to 64']]);
+  assert.deepEqual([at200('DC', 20), at200('OR', 18), at200('NY', 65)], [null, null, null]);
+  const own = MEDICAID_AND_CHIP_RULES.filter((rule) => rule.id.startsWith('basic-health-program.standards.')).map((rule) => rule.id.split('.').at(-1));
+  assert.deepEqual(own, ['dc', 'or'], 'a new record means its ages can come from the shared rules too');
+  const percentIn = MEDICAID_AND_CHIP_RULES.filter((rule) => rule.versions.at(-1).value?.basic_health_program_adults_up_to !== undefined).map((rule) => rule.id.split('.').at(-1));
+  assert.deepEqual(percentIn, ['mn', 'ny']);
+});
+
 test('a pregnant woman counts herself and one expected baby: family of 2 in Pennsylvania', () => {
   const result = screen(roster([], { taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, wagesCents: 4000000 }), 'PA');
   const filer = byKey(result, 'filer');
@@ -71,11 +104,179 @@ test('a pregnant woman counts herself and one expected baby: family of 2 in Penn
   assert.equal(filer.result, 'medicaid');
 });
 
+// Until December 26, 2026 a pregnant person over the Medicaid limit was told "not likely" in the five jurisdictions whose CHIP
+// covers the pregnancy from conception at a higher limit, and nothing named the program or the insurance it allows.
+const pregnant = (wagesCents, code, overrides = {}, people = []) => byKey(screen(roster(people, { taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, wagesCents, ...overrides }), code), 'filer');
+const heldValue = (id) => MEDICAID_AND_CHIP_RULES.find((rule) => rule.id === id).versions.at(-1).value;
+
+const pregnancyPrograms = (code) => MEDICAID_AND_CHIP_RULES.find((rule) => rule.id === `pregnancy.coverage-beyond-medicaid.${code.toLowerCase()}`)?.versions.at(-1).value.programs ?? [];
+
+test('every jurisdiction whose CHIP covers a pregnancy over its Medicaid limit has its program named, and no other', () => {
+  const named = { women: [], conception: [] };
+  for (const { code } of JURISDICTIONS) {
+    const standards = heldValue(`medicaid.magi-income-standards.${code.toLowerCase()}`);
+    const program = pregnancyProgramFor(code);
+    const over = pregnancyPrograms(code).filter((entry) => entry.immigration_status_rule !== 'only_people_medicaid_leaves_out_for_status' && entry.income_up_to_percent_of_poverty > standards.medicaid_pregnant_women);
+    assert.equal(program !== null, over.length > 0, code);
+    assert.equal(program !== null && !program.fromConception, Number.isInteger(standards.chip_pregnant_women), code);
+    if (!program) continue;
+    assert.equal(program.upToPercent, over[0].income_up_to_percent_of_poverty, code);
+    if (!program.fromConception) assert.equal(program.upToPercent, standards.chip_pregnant_women, code);
+    assert.match(program.source.url, /^https:/u);
+    named[program.fromConception ? 'conception' : 'women'].push(code);
+  }
+  assert.deepEqual(named, { women: ['CO', 'KY', 'MO', 'NJ', 'RI', 'VA', 'WV'], conception: ['AL', 'CA', 'LA', 'NE', 'TX'] });
+});
+
+test('each program\'s name and place to apply read well in a sentence, with no code from the record', () => {
+  const programs = JURISDICTIONS.flatMap(({ code }) => [pregnancyProgramFor(code), pregnancyProgramWhateverTheStatus(code, (percent) => percent > 0)].filter(Boolean).map((program) => ({ code, ...program })));
+  assert.equal(new Set(programs.map((program) => program.code)).size, 29);
+  for (const { code, name, applyAt, cost, insuranceRule, source } of programs) {
+    if (code !== 'AR') assert.doesNotMatch(name, /[(),]|^The /u, code);
+    assert.doesNotMatch(cost ?? '', /^no cost/iu, `${code}: "Cost: no cost"`);
+    assert.doesNotMatch(applyAt, /^(A|The) |\.$/u, code);
+    for (const words of [cost, insuranceRule]) if (words) assert.match(words, /\.$/u, `${code}: ${words}`);
+    assert.equal(source.checkedOn, '2026-12-26', code);
+  }
+  const byCode = Object.fromEntries(programs.map((program) => [program.code, `${program.name} at ${program.applyAt}`]));
+  assert.match(byCode.AR, /^the Unborn Child \(Pregnant Woman\) program at /u, 'a program, not a child');
+  assert.equal(byCode.WI, 'the BadgerCare Plus Prenatal Program at Wisconsin ACCESS');
+  assert.equal(byCode.SD, 'the Unborn Children Prenatal Care Program at the South Dakota Department of Social Services');
+  assert.equal(byCode.MN, 'CHIP-funded Medical Assistance for pregnant people at the Department of Human Services online application, or MNsure');
+});
+
+test('with the status question open, the source shown is the one for the program named, not for the other group', () => {
+  const sourceOf = (code, percent) => pregnancyProgramWhateverTheStatus(code, (limit) => percent <= limit + 5).source;
+  assert.match(sourceOf('VA', 100).label, /M2310\.100/u);
+  assert.equal(sourceOf('CO', 100).url, 'https://hcpf.colorado.gov/coverallcoloradans');
+  assert.match(sourceOf('NJ', 100).label, /Communication 22-03/u);
+  assert.match(sourceOf('RI', 100).label, /1\.6\(A\)\(2\)\(c\)/u);
+  assert.equal(sourceOf('CA', 100).url, 'https://www.dhcs.ca.gov/isc');
+  assert.match(sourceOf('CA', 300).url, /Affordability-and-Benefit-Program/u);
+});
+
+test('where the rule prints no test on other insurance, nothing says the program has one', () => {
+  const noTest = JURISDICTIONS.map(({ code }) => code).filter((code) => pregnancyPrograms(code).some((entry) => /^No (rule|separate)|(no test|no insurance test)/u.test(entry.other_insurance_rule ?? '') && entry.immigration_status_rule !== 'citizen_or_lawfully_residing'
+    && !/covered by an employer/u.test(entry.other_insurance_rule)));
+  assert.deepEqual(noTest, ['MA', 'NJ', 'OR', 'RI', 'WA']);
+  for (const code of noTest) {
+    const { reason, pregnancyProgram } = pregnant(3000000, code, { statusAtFiling: 'not_sure' });
+    assert.equal(pregnancyProgram.insuranceRule, null, code);
+    assert.doesNotMatch(reason, /insurance/u, code);
+  }
+});
+
+test('a pregnant person over the Medicaid limit is told of the CHIP program, up to the limit each agency prints', () => {
+  // The most a year for a family of 2, from each agency's percent with the 5 points: percent x $21,640. Alabama prints $5,717 a
+  // month, Louisiana $3,860, Missouri $5,501 and Virginia $44,362 a year.
+  const limits = { AL: 317, CA: 322, CO: 265, KY: 218, LA: 214, MO: 305, NE: 202, NJ: 205, RI: 258, TX: 207, VA: 205, WV: 305 };
+  for (const [code, percent] of Object.entries(limits)) {
+    const yearCents = percent * 21640;
+    const under = pregnant(yearCents - 1200, code);
+    assert.equal(under.result, 'chip', code);
+    assert.equal(under.familySize, 2, `${code}: the expected baby counts`);
+    assert.equal(under.pregnancyProgram.name, pregnancyProgramFor(code).name);
+    assert.ok(under.reason.includes(under.pregnancyProgram.name), under.reason);
+    assert.match(under.reason, code === 'RI' ? /with or without other health insurance\./u : /only for someone with no .*This screen does not ask about other insurance\./u);
+    assert.equal(under.reason.includes(' Cost: '), pregnancyPrograms(code)[0].cost !== null, `${code}: the cost is there when a source says it`);
+    const over = pregnant(yearCents + 1200, code);
+    assert.equal(over.result, 'not_likely', code);
+    assert.equal(over.pregnancyProgram, null);
+    assert.equal(pregnant(2000000, code).result, 'medicaid', code);
+    assert.equal(pregnant(2000000, code).pregnancyProgram, null, `${code}: under the Medicaid limit`);
+  }
+  assert.match(pregnant(4500000, 'AL').reason, /^Income is over the Medicaid limit but at or under the limit for ALL Babies, Alabama's CHIP coverage in pregnancy\. It is only for someone with no comprehensive health coverage\. This screen does not ask about other insurance\. Cost: no premium; .* Sources disagree on immigration status here: .* Ask the agency\.$/u);
+  // West Virginia's premium starts over 211 percent.
+  assert.match(pregnant(6000000, 'WV').reason, /Cost: no copays; a monthly premium of \$35 \(one member\) or \$71 \(two or more\) when household income is over 211 percent of poverty\./u);
+  for (const code of ['LA', 'NE', 'TX']) assert.match(pregnant(limits[code] * 21640 - 1200, code).reason, /care for the pregnancy and the birth, not other health care/u);
+  assert.equal(pregnant(6000000, 'PA').result, 'not_likely');
+});
+
+test('the CHIP program in pregnancy is not offered after a pregnancy ends, or with other income', () => {
+  assert.equal(pregnant(6000000, 'CA', { taxpayer: { age: 28, number: 'ssn_work', postpartum: true, inPostpartumPeriod: true } }).result, 'not_likely');
+  // Missouri takes the application only before the birth; Virginia also covers the months after it.
+  const afterBirth = { taxpayer: { age: 28, number: 'ssn_work', postpartum: true, inPostpartumPeriod: true } };
+  assert.equal(pregnant(4200000, 'MO', afterBirth).result, 'not_likely');
+  // $30,000 for 1 after the birth is 188% of $15,960.
+  assert.match(pregnant(3000000, 'VA', afterBirth).reason, /limit for FAMIS MOMS, Virginia's CHIP coverage in pregnancy and after it\./u);
+  const otherIncome = pregnant(6000000, 'CA', { otherIncome: true });
+  assert.deepEqual([otherIncome.result, otherIncome.pregnancyProgram], ['cant_tell', null]);
+  assert.match(otherIncome.reason, /^Wages alone are at or under a limit they could use/u);
+});
+
+test('with the status question open or answered no, a pregnancy still leads to the program that covers it', () => {
+  const open = (wagesCents, code, answer = 'not_sure', more = {}) => pregnant(wagesCents, code, { statusAtFiling: answer, ...more });
+  for (const answer of ['not_sure', 'no']) {
+    const illinois = open(3000000, 'IL', answer);
+    assert.deepEqual([illinois.result, illinois.pregnancyProgram.name], ['cant_tell', 'Moms & Babies']);
+    assert.match(illinois.reason, /^Medicaid and CHIP depend on which immigration status a person has, and this screen does not ask that\. Moms & Babies can cover a pregnancy at this income for someone whose immigration status keeps them out of Medicaid\. Cost: no copays or premiums\.$/u);
+  }
+  // California has one program up to 208% plus 5 and another above it: $46,092 for 2.
+  assert.deepEqual([4600000, 4620000, 6000000].map((cents) => open(cents, 'CA').pregnancyProgram.name), ['Medi-Cal pregnancy coverage', 'the Medi-Cal Access Program', 'the Medi-Cal Access Program']);
+  // Over the Medicaid limit, status is not what keeps them out of Medicaid.
+  assert.match(open(6000000, 'CA').reason, /^Income is over the Medicaid limit\. The Medi-Cal Access Program can cover a pregnancy at this income whatever the person's immigration status\. Its rule on other insurance, which this screen does not ask about: cannot have other health insurance, unless/u);
+  // Texas covers people Medicaid leaves out for status from the first dollar, and stops at 202% plus 5: $44,794.
+  assert.deepEqual([open(1000000, 'TX').pregnancyProgram?.name, open(4480000, 'TX').pregnancyProgram], ['CHIP Perinatal', null]);
+  // Alabama's sources disagree, and Oklahoma's agency warns that it notifies law enforcement.
+  assert.match(open(3000000, 'AL').reason, /ALL Babies may cover a pregnancy at this income\. .*Sources disagree on immigration status here/u);
+  assert.doesNotMatch(open(3000000, 'AL').reason, /keeps them out of Medicaid/u);
+  assert.match(open(3000000, 'OK').reason, /tells law enforcement when it cannot verify a person's legal status, so talk to a legal aid office before applying\./u);
+  // Kentucky and West Virginia cover only people here lawfully, and Pennsylvania has no such program.
+  for (const code of ['KY', 'WV', 'PA']) assert.equal(open(3000000, code).pregnancyProgram, null, code);
+  // With other income the family's income is not known, and with no pregnancy there is nothing to cover.
+  assert.equal(open(3000000, 'IL', 'not_sure', { otherIncome: true }).pregnancyProgram, null);
+  assert.equal(open(3000000, 'IL', 'not_sure', { taxpayer: { age: 28, number: 'ssn_work' } }).pregnancyProgram, null);
+  // The words for "sources disagree" do not say that status does not matter.
+  assert.doesNotMatch(open(3000000, 'AL').reason, /whatever the person's immigration status/u);
+});
+
+test('every source beside a person\'s answer, and every rule under it, shows the day it was read', () => {
+  const linkChecked = new Set(LINK_CHECKS.urls);
+  for (const { code } of JURISDICTIONS) for (const statusAtFiling of ['yes', 'no']) for (const wagesCents of [2000000, 3500000, 6000000, 8000000]) {
+    const result = screen(roster([person({ age: 1 }), person({ age: 7 })], { taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, statusAtFiling, wagesCents }), code);
+    for (const { key, source, otherProgram, pregnancyProgram } of result.people) {
+      for (const shown of [source, otherProgram?.source, pregnancyProgram?.source].filter(Boolean)) assert.match(shown.checkedOn ?? '', /^\d{4}-\d{2}-\d{2}$/u, `${code} ${key}: ${shown.label}`);
+    }
+    for (const { sources } of result.rules) for (const { label, url, checkedOn } of sources) assert.ok(checkedOn || linkChecked.has(url.split('#')[0]), `${code}: ${label} has no day`);
+  }
+});
+
+test('a pregnant 16-year-old: California names the program, and Nebraska leaves the parents\' income out', () => {
+  const teen = (wagesCents, code) => byKey(screen(roster([person({ age: 16, pregnant: true })], { taxpayer: { age: 45, number: 'ssn_work' }, wagesCents }), code), 'person-0');
+  // Family of 3 with the baby: $80,000 is 293% of $27,320, over California's 266% for children and under 322%.
+  assert.equal(teen(8000000, 'CA').result, 'chip');
+  assert.equal(teen(8000000, 'CA').pregnancyProgram.name, 'the Medi-Cal Access Program');
+  const nebraska = teen(9000000, 'NE');
+  assert.equal(nebraska.result, 'cant_tell');
+  assert.match(nebraska.reason, /599 CHIP does not count the income of a pregnant minor's parents/u);
+  assert.equal(teen(9000000, 'TX').result, 'not_likely');
+  // Alabama's CHIP for children covers the 16-year-old, so no pregnancy program is needed.
+  assert.deepEqual([teen(5700000, 'AL').result, teen(5700000, 'AL').pregnancyProgram], ['chip', null]);
+});
+
+test('Nevada covers pregnant women up to 200% plus 5 since July 2025, from the shared rules', () => {
+  // 205% of $21,640 is $44,362.
+  assert.equal(pregnant(4436000, 'NV').result, 'medicaid');
+  assert.equal(pregnant(4437000, 'NV').result, 'not_likely');
+  assert.equal(screen(roster([]), 'NV').asOf, heldValue('medicaid.magi-income-standards.nv').as_of);
+});
+
 test('Alaska uses its own guideline: $2,250 a month passes 138% of $19,950', () => {
   const result = screen(roster([], { taxpayer: { age: 40, number: 'ssn_work' }, wagesCents: 2700000 }), 'AK');
   assert.equal(byKey(result, 'filer').guidelineCents, 1995000);
   assert.equal(byKey(result, 'filer').groups[0].limitMonthlyCents, 229425);
   assert.equal(byKey(result, 'filer').result, 'medicaid');
+});
+
+test('Medicaid and CHIP limits raised since 2024 are the ones used: Alaska, Arizona, North Dakota and Tennessee', () => {
+  // Pay sits between the old limit and the new one, with the 5-point disregard on both. For 2 the guideline is $21,640, and $27,050 in Alaska.
+  const pregnant = (wagesCents) => roster([], { taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, wagesCents });
+  const parent = (wagesCents) => roster([person({ age: 7 })], { wagesCents });
+  assert.equal(byKey(screen(pregnant(5800000), 'AK'), 'filer').result, 'medicaid', 'Alaska: 225 percent for pregnant women, not 200');
+  assert.equal(byKey(screen(parent(4650000), 'AZ'), 'person-0').result, 'chip', 'Arizona KidsCare: 225 percent, not 200');
+  assert.equal(byKey(screen(parent(4110000), 'ND'), 'person-0').result, 'medicaid', 'North Dakota: 200 percent for children, not 170');
+  assert.equal(byKey(screen(pregnant(5190000), 'TN'), 'filer').result, 'medicaid', 'Tennessee: 250 percent for pregnant women, not 195');
+  assert.equal(byKey(screen(parent(2050000), 'TN'), 'filer').result, 'medicaid', 'Tennessee: 100 percent for parents, not 84');
 });
 
 test('Minnesota covers infants up to age 2, so a 1-year-old uses the infant standard', () => {
@@ -172,14 +373,38 @@ test('Minnesota\'s young adults 19 and 20 read Minnesota\'s own 133% standard, w
   assert.deepEqual(groupIds(screen(roster([], { taxpayer: { age: 20, number: 'ssn_work' }, wagesCents: 1200000 }), 'PA'), 'filer'), ['adults']);
 });
 
-test('California\'s CHIP covers children under 2 statewide; the result says three counties cover them to 19', () => {
-  // California, 2 people, $60,000: the 10-year-old is over Medicaid's 261% + 5 and statewide CHIP stops at age 2.
-  const result = screen(roster([person({ age: 10 })], { wagesCents: 6000000 }), 'CA');
-  const child = byKey(result, 'person-0');
-  assert.deepEqual(groupIds(result, 'person-0'), ['children-6-to-18']);
-  assert.equal(child.result, 'not_likely');
-  assert.match(child.reason, /In three California counties, CHIP covers children under 19 up to 317% of the poverty guideline; this screen asks no county, so it uses the statewide age, under 2\./u);
-  assert.doesNotMatch(byKey(result, 'filer').reason, /three California counties/u);
+test('California\'s CHIP over the Medicaid limit covers only some children, so the answer is "can\'t tell" and says which', () => {
+  // California, 2 people ($21,640 a year in 2026): Medicaid stops at 266%, $57,562, and CHIP at 322%, $69,681.
+  const child = (age, wagesCents) => byKey(screen(roster([person({ age })], { wagesCents }), 'CA'), 'person-0');
+  assert.equal(child(10, 5756000).result, 'medicaid');
+  const ten = child(10, 6000000);
+  assert.equal(ten.result, 'cant_tell');
+  assert.equal(ten.reason, 'Income is over the Medicaid limit. In San Francisco, San Mateo and Santa Clara counties, the County Children\'s Health Initiative Program covers children under 19 up to 322% of the poverty guideline. This screen does not ask the county.');
+  assert.match(ten.source.url, /^https:\/\/www\.dhcs\.ca\.gov\//u);
+  // A baby is not covered in every county: the second program is only for a child whose parent had MCAP while pregnant.
+  for (const age of [0, 1]) {
+    assert.equal(child(age, 6000000).result, 'cant_tell', `age ${age}`);
+    assert.match(child(age, 6000000).reason, /In any county, the Medi-Cal Access Infant Program covers a child under 2 whose parent had the Medi-Cal Access Program while pregnant\. This screen does not ask about either\./u);
+  }
+  assert.doesNotMatch(child(2, 6000000).reason, /Infant/u);
+  assert.equal(child(10, 6968000).result, 'cant_tell');
+  for (const age of [1, 10]) {
+    assert.equal(child(age, 6969000).result, 'not_likely', `age ${age} over 322%`);
+    assert.equal(child(age, 6969000).source, null);
+    assert.doesNotMatch(child(age, 6969000).reason, /counties/u);
+  }
+});
+
+test('California\'s limit for a child comes from the shared rule, which names the same three counties the words do', () => {
+  const { logic } = MEDICAID_AND_CHIP_RULES.find((rule) => rule.id === 'workbook.chip-income-limit.fpl-pct.ca').versions.at(-1);
+  // San Francisco 06075, San Mateo 06081 and Santa Clara 06085.
+  assert.deepEqual([...new Set(JSON.stringify(logic).match(/06\d{3}/gu))].sort(), ['06075', '06081', '06085']);
+});
+
+test('New Mexico\'s children stop at 300% plus 5 under age 6 and 240% plus 5 from age 6, all in Medicaid', () => {
+  // 2 people, $60,000 is 277% of $21,640.
+  const child = (age) => byKey(screen(roster([person({ age })], { wagesCents: 6000000 }), 'NM'), 'person-0');
+  assert.deepEqual([0, 5, 6, 18].map((age) => child(age).result), ['medicaid', 'medicaid', 'not_likely', 'not_likely']);
 });
 
 test('a parent of an 18-year-old full-time student is a caretaker relative; of an 18-year-old who is not a student or of a 19-year-old, not', () => {

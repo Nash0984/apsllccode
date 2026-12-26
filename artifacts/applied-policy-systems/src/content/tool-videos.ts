@@ -1,11 +1,11 @@
 /**
- * Every walkthrough video on the site. The videos have no sound, so each has a caption file (.vtt) and the same
- * captions as text (.txt). A test checks each `seconds` against its MP4.
+ * Every walkthrough video on the site, each with a caption file (.vtt) and the same captions as text (.txt). Only the
+ * quality control system videos have sound. A test checks each `seconds` against its MP4.
  *
- * The five tool videos are made by scripts/record-tool-videos. Re-run the recording after a tool changes, then update
+ * The tool videos are made by scripts/record-tool-videos. Re-run the recording after a tool changes, then update
  * its seconds here. `shows` says in words what happens on screen.
  */
-export interface ToolVideo { file: string; title: string; seconds: number; shows: string }
+export interface ToolVideo { file: string; title: string; seconds: number; shows: string; narrated?: boolean }
 
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
@@ -43,6 +43,14 @@ export const TOOL_VIDEOS = {
     shows:
       'A benefits navigator in Philadelphia helps a parent of two, starting from the Tools page and opening the policy navigator. The 40-program household screener runs on Philadelphia, Pennsylvania and federal rules with explanations written for a caseworker: one parent and two children in the household roster, wages of $2,300 a month, rent of $1,100 and heat paid, the homeowner box cleared, and the IRC section 7216 tax consent form checked. Running all programs at once estimates $3,002.87 a month in recurring benefits and $11,628.76 a year in tax credits and forgiveness, shows how SNAP, tax and Medicaid rules each group the same household differently, and displays the SNAP calculation worksheet with primary sources.',
   },
+  'free-tax-prep-roundtable': {
+    file: 'free-tax-prep-roundtable',
+    title: 'Free Tax Prep Roundtable',
+    seconds: 121,
+    narrated: true,
+    shows:
+      'A VITA volunteer moves from home-page search and Command-K quick jump through role-based training steps, plain-language guides and U.S. Letter printable sheets, verified publication corrections with client-side privacy blocking, side-by-side tax numbers, IRS notices and e-file rejects, the refundable credits check under T.D. 10064, desk calculators and a live NHTSA VIN assembly lookup, audience-filtered handouts, site operations, and the cited tax law assistant.',
+  },
 } satisfies Record<string, ToolVideo>;
 
 /** The recordings of the Benefits Program Case System, in the order they are watched, under public/videos/program-cases. */
@@ -60,19 +68,14 @@ export const PROGRAM_CASE_VIDEOS: readonly ProgramCaseVideo[] = [
  */
 export interface QcVideo { id: string; title: string; seconds: number }
 
-/** The overview, shown open on the Tools page row. */
-export const QC_OVERVIEW: QcVideo = { id: '01-overview', title: 'A QC director starts the week', seconds: 40 };
+/** The first video, shown open on the Tools page row. */
+export const QC_FIRST: QcVideo = { id: '01-rent-variance', title: 'A reviewer finds a rent variance', seconds: 88 };
 
-/** The focused walkthroughs, under the overview. */
+/** The other walkthroughs, under the first, in the order they are watched. */
 export const QC_WALKTHROUGHS: readonly QcVideo[] = [
-  { id: '02-reviewer-submission', title: 'A reviewer finishes a case and sends it on', seconds: 41 },
-  { id: '03-supervisory-clearance', title: "A supervisor clears a reviewer's case", seconds: 30 },
-  { id: '04-casework', title: 'A supervisor runs the casework day', seconds: 42 },
-  { id: '05-policy', title: 'A reviewer checks policy before deciding', seconds: 30 },
-  { id: '06-quality', title: 'A director checks that reviews are accurate', seconds: 43 },
-  { id: '07-performance', title: 'A director prepares the monthly report', seconds: 51 },
-  { id: '08-administration', title: "A new system administrator's first day", seconds: 37 },
-  { id: '09-integrations-ai', title: 'A director checks connections and AI governance', seconds: 32 },
-  { id: '10-reviewer-work-queue', title: 'A reviewer works through assigned cases', seconds: 33 },
-  { id: '11-policy-reader', title: 'A reviewer reads the policy behind a rule', seconds: 24 },
+  { id: '02-rule-check', title: 'A reviewer checks the rule', seconds: 50 },
+  { id: '03-supervisory-clearance', title: 'A supervisor clears the review', seconds: 41 },
+  { id: '04-monthly-rate', title: "A director gets the month's rate", seconds: 62 },
+  { id: '05-error-actions', title: 'A director acts on the errors', seconds: 44 },
+  { id: '06-reviewer-access', title: 'An administrator gives a new reviewer access', seconds: 31 },
 ];

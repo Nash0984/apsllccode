@@ -150,3 +150,16 @@ test("mailer worker", async (t) => {
     }
   });
 });
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test("the mailer sends from the site's contact address, and refuses a bad limiter answer or recipient", async () => {
+  assert.strictEqual(SENDER.email, "contact@appliedpolicysystems.com");
+  let sends = 0;
+  const noAnswer = envWith(async () => { sends++; });
+  noAnswer.CONTACT_SEND_LIMITER = { limit: async () => ({}) as { success: boolean } };
+  assert.notStrictEqual((await worker.fetch(req(valid), noAnswer)).status, 200);
+  const twoAts = envWith(async () => { sends++; });
+  twoAts.CONTACT_RECIPIENT = "a@b@example.org";
+  assert.notStrictEqual((await worker.fetch(req(valid), twoAts)).status, 200);
+  assert.strictEqual(sends, 0);
+});

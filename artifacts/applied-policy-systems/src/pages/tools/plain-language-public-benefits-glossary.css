@@ -21,12 +21,16 @@
   .glossary-tabs > ul { flex-direction: column; gap: 0; border-bottom: 0; }
   .glossary-tabs [role="tab"] { min-height: 44px; padding: 0; border: 0; }
   .glossary-tabs li.is-selected [role="tab"] { border: 0; }
-  .glossary-tabs li.is-selected [role="tab"]::before { content: "\2014\00a0"; }
+  /* The mark shows which tab is open; its empty alternative text keeps it out of the tab's spoken name. */
+  .glossary-tabs li.is-selected [role="tab"]::before { content: "\2014\00a0" / ""; }
 }
 
 /* Controls: label over field, hint under label. */
 .glossary-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem 1.5rem; align-items: end; margin: 0 0 1rem; }
 .glossary-search { grid-column: 1 / -1; }
+.glossary-search-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem .75rem; }
+.glossary-search-row .usa-input { flex: 1 1 16rem; max-width: none; }
+.plain-glossary.uswds-tool .glossary-search-button { flex: none; margin: 0; min-height: 2.75rem; padding: 0 1.25rem; }
 .glossary-field { display: grid; gap: .25rem; min-width: 0; margin-top: 0; }
 .plain-glossary.uswds-tool .glossary-field .usa-input, .plain-glossary.uswds-tool .glossary-field .usa-select, .plain-glossary.uswds-tool .glossary-field .usa-textarea { margin-top: 0; width: 100%; }
 .glossary-count { margin: 0 0 1rem; color: var(--muted); font-size: 1rem; }
@@ -72,7 +76,8 @@
 
 /* Buttons: one primary action; the rest are underlined text buttons. */
 .glossary-nowrap { white-space: nowrap; }
-.plain-glossary.uswds-tool .glossary-inline { min-height: 0; padding: 0; font-size: inherit; }
+.glossary-sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin: 0 0 .25rem; }
+.plain-glossary.uswds-tool .glossary-inline { display: inline-flex; align-items: center; min-height: 44px; padding: .25rem 0; font-size: 1rem; line-height: 1.3; }
 .glossary-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1rem 0; }
 
 /* Checker: the text on the left, the result on the right on a wide screen; stacked on a phone. */
@@ -94,8 +99,20 @@
 .glossary-findings li.is-pass .glossary-severity { color: var(--green); }
 .glossary-finding-head q { font-weight: 700; }
 
+.cure-flags { margin-top: 1rem; border: 0; padding: 0; }
+.cure-flags legend { font-weight: 700; margin-bottom: .25rem; }
+.cure-sheet { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 4px solid var(--ink); }
+.cure-sheet h2 { margin: .25rem 0 .75rem; font-size: 1.5rem; }
+.cure-sheet h3 { margin: 1.25rem 0 .5rem; font-size: 1.15rem; }
+.cure-deadline { padding: .75rem 1rem; margin: 0 0 1rem; border-left: 4px solid var(--accent); background: var(--bg-subtle, #f7f7f7); }
+.cure-checklist { list-style: none; padding: 0; margin: 0 0 1rem; }
+.cure-checklist li { border-top: 1px solid var(--rule); padding: .6rem 0; }
+.cure-step-label { display: flex; align-items: flex-start; gap: .75rem; cursor: pointer; min-height: 44px; }
+.cure-step-label input[type="checkbox"] { width: 20px; height: 20px; margin-top: .2rem; flex: none; }
+.cure-reminder { padding: .75rem 1rem; border: 1px solid var(--rule); background: var(--bg-subtle, #f7f7f7); }
+
 @media print {
-  .glossary-tabs > ul, .glossary-controls, .glossary-actions, .glossary-copy, .glossary-jump { display: none; }
+  .glossary-tabs > ul, .glossary-controls, .glossary-actions, .glossary-copy, .glossary-jump, .cure-flags { display: none; }
 }
 
 .plain-glossary.uswds-tool .usa-form-group.glossary-field { margin-top: 0; }

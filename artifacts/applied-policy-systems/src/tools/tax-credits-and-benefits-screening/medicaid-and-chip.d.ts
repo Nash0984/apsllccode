@@ -1,5 +1,7 @@
 // Types for medicaid-and-chip.js, so the site's pages type-check against the Medicaid and CHIP rules.
 import type { RuleExplanation } from '../benefit-and-tax-rules/rule-book.js';
+import type { BasicHealthProgram } from './basic-health-programs.js';
+import type { PregnancyProgram } from './pregnancy-programs.js';
 import type { HouseholdEvaluation } from './household.js';
 import type { ScreeningIncome } from './households-by-program.js';
 
@@ -30,6 +32,14 @@ export interface PersonCoverage {
   groups: GroupTest[];
   result: CoverageResult;
   reason: string;
+  /** The Basic Health Program that may cover an adult over the Medicaid limit, or null. */
+  otherProgram: BasicHealthProgram | null;
+  /** The CHIP program that covers a pregnancy over the Medicaid limit, when this answer rests on it, or null. */
+  /** True when wages are over the limit of every Medicaid group the person fits or may fit. */
+  overMedicaid: boolean;
+  pregnancyProgram: PregnancyProgram | null;
+  /** The agency's page behind a "can't tell" on a CHIP program that covers only some children, or null. */
+  source: { label: string; url: string; detail: null; checkedOn: string } | null;
 }
 export interface MedicaidAndChip {
   jurisdiction: { code: string; name: string };

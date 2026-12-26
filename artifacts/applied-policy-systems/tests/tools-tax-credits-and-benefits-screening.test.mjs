@@ -8,14 +8,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const { SNAP_RULES_DAY, checkHousehold, earnedIncomeCredit, payCurve, snapScreen, taxFromTable, taxReturn } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
+const { SNAP_RULES_DAY, checkHousehold, earnedIncomeCredit, payCurve, refundedPortion, snapScreen, taxFromTable, taxReturn } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
+const { filerOrSpouse65 } = await import('../src/tools/tax-credits-and-benefits-screening/household.js');
 const { SAMPLE_HOUSEHOLD, WAGE_CHOICES } = await import('../src/tools/tax-credits-and-benefits-screening/sample-family.js');
+const { SNAP_RULE_BOOK, snapPlace } = await import('../src/tools/tax-credits-and-benefits-screening/snap-rules.js');
+const MEMO = JSON.parse(readFileSync(new URL('../src/tools/rules-engine/snap-figures-alaska-and-hawaii.json', import.meta.url), 'utf8'));
 const EXPECTED = JSON.parse(readFileSync(new URL('../src/tools/tax-credits-and-benefits-screening/expected-results.json', import.meta.url), 'utf8'));
 
 test('each household gives the hand-worked return and SNAP screen', () => {
   for (const expected of EXPECTED.families) {
     const result = taxReturn(expected.household);
-    for (const key of ['taxableCents', 'taxCents', 'eitcCents', 'childCreditUsedCents', 'refundableChildCreditCents', 'refundCents']) {
+    for (const key of ['taxableCents', 'taxCents', 'eitcCents', 'childCreditUsedCents', 'refundableChildCreditCents', 'refundedPortionCents', 'refundCents']) {
       assert.equal(result[key], expected[key], `${key}: ${expected.work}`);
     }
     const snap = snapScreen(expected.household);
@@ -25,9 +28,69 @@ test('each household gives the hand-worked return and SNAP screen', () => {
 });
 
 test('every wage quick pick is a hand-worked case for the sample family', () => {
-  const fields = ['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents'];
+  const fields = ['filingStatus', 'statusAtFiling', 'children', 'withheldCents', 'rentCents', 'childCareCents'];
   const sampleCases = EXPECTED.families.filter((family) => fields.every((field) => family.household[field] === SAMPLE_HOUSEHOLD[field]));
   assert.deepEqual(WAGE_CHOICES.map((choice) => choice.cents).sort(), sampleCases.map((family) => family.household.wagesCents).sort());
+});
+
+// T.D. 10064 (91 FR 85190, December 23, 2026): the refunded portion of the credits and who the IRS pays it to.
+test('the refunded portion matches the examples in 26 CFR 1.24-3(f) and 1.32-4(f)', () => {
+  // Each example gives the refundable amount under section 24(d) and the tax left after the rest of that credit. The screen
+  // follows Schedule 8812, which uses the whole Child Tax Credit against the tax first, so the inputs are the same facts in
+  // that order: tax before the credit = tax left + the part of the $2,200 credit that is not refundable.
+  const examples = [
+    ['1.24-3 Example 6: $2,200 credit, $955 refundable, $706 of tax left', { taxCents: 195100, childCreditUsedCents: 195100, refundableChildCreditCents: 24900, eitcCents: 0 }, 24900],
+    ['1.24-3 Example 7: the same with a $2,272 Earned Income Credit', { taxCents: 195100, childCreditUsedCents: 195100, refundableChildCreditCents: 24900, eitcCents: 227200 }, 252100],
+    ['1.32-4 Example 6: $2,272 credit, $1,451 of tax', { taxCents: 145100, childCreditUsedCents: 0, refundableChildCreditCents: 0, eitcCents: 227200 }, 82100],
+    ['1.32-4 Example 7: the same with a $2,200 child credit, $1,455 refundable, $706 of tax left', { taxCents: 145100, childCreditUsedCents: 145100, refundableChildCreditCents: 74900, eitcCents: 227200 }, 302100],
+  ];
+  for (const [what, amounts, portion] of examples) assert.equal(refundedPortion(amounts), portion, what);
+  assert.equal(refundedPortion({ taxCents: 300000, childCreditUsedCents: 0, refundableChildCreditCents: 0, eitcCents: 10000 }), 0, 'credits under the tax owed bring no refunded portion');
+});
+
+test('the status question decides the refunded portion and nothing else on the return', () => {
+  const sample = { ...SAMPLE_HOUSEHOLD, withheldCents: 25000 };
+  const [yes, no, open] = ['yes', 'no', 'not_sure'].map((statusAtFiling) => taxReturn({ ...sample, statusAtFiling }));
+  assert.equal(yes.refundCents, 1027100 + 25000);
+  assert.equal(yes.notPaidCents, 0);
+  // Example 8 of 26 CFR 1.32-4(f): tax withheld from pay is not part of it and still comes back.
+  assert.equal(no.refundCents, 25000);
+  assert.equal(no.notPaidCents, 1027100);
+  assert.equal(open.refundCents, 25000);
+  assert.equal(open.refundIfPaidCents, yes.refundCents);
+  for (const key of ['taxCents', 'eitcCents', 'refundableChildCreditCents', 'childCreditUsedCents', 'refundedPortionCents']) assert.ok(no[key] === yes[key] && open[key] === yes[key], key);
+  assert.ok(no.lines.some((line) => line.label === 'Refunded portion the IRS does not pay' && line.cents === 1027100));
+  assert.ok(open.lines.some((line) => /left out until the status question is answered/.test(line.label)));
+  assert.ok(!yes.lines.some((line) => /does not pay|left out/.test(line.label)));
+  // The lines add up to the refund on every answer: credits and withholding, less the tax owed and the part not paid.
+  for (const tax of [yes, no, open]) assert.equal(tax.eitcCents + tax.refundableChildCreditCents + tax.withheldCents - tax.taxOwedCents - tax.notPaidCents, tax.refundCents);
+});
+
+test('a return with a refunded portion cannot be worked without an answer to the status question', () => {
+  const { statusAtFiling, ...unanswered } = SAMPLE_HOUSEHOLD;
+  assert.equal(statusAtFiling, 'yes');
+  assert.throws(() => taxReturn(unanswered), /U\.S\. citizen, U\.S\. national or qualified alien/);
+  assert.throws(() => taxReturn({ ...SAMPLE_HOUSEHOLD, statusAtFiling: 'maybe' }), /yes, no or not sure/);
+});
+
+test('on a no, no level of pay, filing status or number of children gives back more than the tax withheld', () => {
+  for (const filingStatus of ['single', 'head_of_household', 'married_filing_jointly']) {
+    for (let children = filingStatus === 'head_of_household' ? 1 : 0; children <= 5; children += 1) {
+      for (let wagesCents = 0; wagesCents <= 10_000_000; wagesCents += 250_000) {
+        const withheldCents = Math.min(wagesCents, 100_000);
+        const tax = taxReturn({ ...SAMPLE_HOUSEHOLD, statusAtFiling: 'no', filingStatus, children, wagesCents, withheldCents });
+        assert.ok(tax.refundCents <= withheldCents, `${filingStatus}, ${children} children, ${wagesCents} cents`);
+        assert.equal(tax.crossCheck.agrees, true);
+      }
+    }
+  }
+});
+
+test('the pay curve counts the credits only up to the tax they pay off on a no', () => {
+  const single = { ...SAMPLE_HOUSEHOLD, filingStatus: 'single', children: 0, statusAtFiling: 'no' };
+  const at17k = payCurve(single).find((point) => point.wagesCents === 1700000);
+  assert.equal(at17k.eitcCents, 9100, 'the $192 credit pays the $91 of tax');
+  assert.ok(payCurve({ ...SAMPLE_HOUSEHOLD, statusAtFiling: 'no' }).every((point) => point.refundableChildCreditCents === 0));
 });
 
 test('a household that owes tax shows the amount owed', () => {
@@ -63,7 +126,8 @@ test('the screen refuses a household it cannot work', () => {
 });
 
 test('every line built on a published figure links to its primary source', () => {
-  const allowed = /^https:\/\/(www\.irs\.gov|www\.law\.cornell\.edu|www\.ecfr\.gov|www\.usda\.gov)\//;
+  // The gross income limit is Pennsylvania's own, from its agency's page and USDA's chart.
+  const allowed = /^https:\/\/(www\.irs\.gov|www\.law\.cornell\.edu|www\.ecfr\.gov|www\.usda\.gov|www\.fna\.usda\.gov|www\.pa\.gov)\//;
   const tax = taxReturn({ ...SAMPLE_HOUSEHOLD, wagesCents: 3000000 });
   for (const label of ['Income tax', 'Earned Income Tax Credit', 'Child Tax Credit paid as a refund']) {
     const sources = tax.lines.find((line) => line.label === label).sources;
@@ -81,9 +145,13 @@ test('every line built on a published figure links to its primary source', () =>
 });
 
 test('the SNAP screen stops at the gross income test when pay is over the limit', () => {
-  const snap = snapScreen({ ...SAMPLE_HOUSEHOLD, wagesCents: 4500000 });
-  assert.equal(snap.grossFail, true);
-  assert.deepEqual(snap.lines.map((line) => line.label), ['Gross monthly pay', 'Gross income limit for 3 people (130% of poverty)']);
+  // Pennsylvania's own limit for 3 is $4,554 a month, or $54,648 a year, and the federal one, used where no place is given, is $2,960.
+  const own = snapScreen({ ...SAMPLE_HOUSEHOLD, wagesCents: 5500000, liquidResourcesCents: undefined });
+  assert.equal(own.grossFail, true);
+  assert.deepEqual(own.lines.map((line) => line.label), ['Gross monthly pay', 'Gross income limit for 3 people in Pennsylvania (200% of poverty)']);
+  const federal = snapScreen({ ...SAMPLE_HOUSEHOLD, wagesCents: 4500000, jurisdiction: '', liquidResourcesCents: undefined });
+  assert.equal(federal.grossFail, true);
+  assert.deepEqual(federal.lines.map((line) => line.label), ['Gross monthly pay', 'Gross income limit for 3 people (130% of poverty)']);
 });
 
 test('the pay curve runs the same rules at every point and shows where SNAP ends', () => {
@@ -93,7 +161,34 @@ test('the pay curve runs the same rules at every point and shows where SNAP ends
   const at22k = points.find((point) => point.wagesCents === 2200000);
   assert.equal(at22k.eitcCents, taxReturn({ ...SAMPLE_HOUSEHOLD, wagesCents: 2200000 }).eitcCents);
   const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
-  assert.ok(lastWithSnap.wagesCents < 12 * 296000, 'SNAP ends below 12 times the $2,960 gross limit for 3');
+  // Worked by hand: at $43,000, $3,583.33 - $717 - $217 = $2,649.33 net, 30% is $795 and $808 - $795 = $13. At $44,000 it is $0.
+  assert.equal(lastWithSnap.wagesCents, 4300000, 'SNAP ends where it comes to $0, past the $35,520 the federal gross limit would allow');
+});
+
+test('the pay curve keeps the household\'s other answers, so it matches the results at their own pay', () => {
+  // Dec 25, 2026: the chart dropped ages, SNAP household size and utilities, so a 68-year-old in Ohio with $306 a month in
+  // the results showed no SNAP in the chart.
+  const older = {
+    ...SAMPLE_HOUSEHOLD, filingStatus: 'single', children: 0, wagesCents: 3000000, rentCents: 90000, jurisdiction: 'OH',
+    snapMemberAges: [68], snapHouseholdSize: 1, utilityKind: 'heating-and-cooling', medicalCents: 20000,
+  };
+  const threeGenerations = { ...SAMPLE_HOUSEHOLD, snapHouseholdSize: 4, snapMemberAges: [34, 4, 7, 70], utilityKind: 'heating-and-cooling' };
+  for (const household of [older, threeGenerations]) {
+    const at = payCurve({ ...household, wagesCents: 0, withheldCents: 0 }).reduce((best, point) => (Math.abs(point.wagesCents - household.wagesCents) < Math.abs(best.wagesCents - household.wagesCents) ? point : best));
+    const { benefitCents } = snapScreen({ ...household, wagesCents: at.wagesCents });
+    assert.ok(benefitCents > 0);
+    assert.equal(at.snapYearCents, benefitCents * 12);
+  }
+  // The results page passes the whole household to the chart.
+  const results = readFileSync(new URL('../src/pages/tools/tax-credits-and-benefits-screening-results.tsx', import.meta.url), 'utf8');
+  assert.match(results, /payCurve\(\{ \.\.\.household, wagesCents: 0, withheldCents: 0 \}\)/);
+});
+
+test('the note on extra deductions shows when the taxpayer or a spouse is 65 or older', () => {
+  const adult = (age) => ({ age, number: 'ssn_work' });
+  assert.equal(filerOrSpouse65({ taxpayer: adult(64) }), false);
+  assert.equal(filerOrSpouse65({ taxpayer: adult(65) }), true);
+  assert.equal(filerOrSpouse65({ taxpayer: adult(50), spouse: adult(66) }), true);
 });
 
 test('the shared rules and the IRS tables give the same return at every pay level, status and number of children', () => {
@@ -111,10 +206,17 @@ test('the shared rules and the IRS tables give the same return at every pay leve
 
 test('each line of the return names the shared rule it reads and that rule version', () => {
   const tax = taxReturn(SAMPLE_HOUSEHOLD);
-  for (const line of tax.lines.filter((entry) => entry.sources.length > 0)) {
+  assert.deepEqual(tax.lines.filter((entry) => entry.sources.length > 0 && !entry.rule), [], 'a line with a source names its rule');
+  // T.D. 10064 took effect on December 23, 2026.
+  const startOf = (line) => (line.rule.id.startsWith('federal.refundable-credits.') ? '2026-12-23' : '2026-01-01');
+  for (const line of tax.lines.filter((entry) => entry.rule)) {
     assert.match(line.rule.id, /^federal\./u, line.label);
-    assert.equal(line.rule.versionFrom, '2026-01-01', line.label);
+    assert.equal(line.rule.versionFrom, startOf(line), line.label);
   }
+  const portion = tax.lines.find((line) => line.label.startsWith('Refunded portion of these two credits'));
+  assert.equal(portion.rule.id, 'federal.refundable-credits.refunded-portion');
+  const unpaid = taxReturn({ ...SAMPLE_HOUSEHOLD, statusAtFiling: 'no' }).lines.find((line) => line.label === 'Refunded portion the IRS does not pay');
+  assert.equal(unpaid.rule.id, 'federal.refundable-credits.refunded-portion-not-paid');
 });
 
 test('the shared SNAP rules and qc_platform calc() give the same worksheet for every household size, pay, rent and child care', () => {
@@ -142,18 +244,63 @@ test('the shared SNAP rules and qc_platform calc() give the same worksheet for e
   for (const [what, count] of Object.entries(seen)) assert.ok(count > 0, `the grid has no household where ${what}`);
 });
 
+// Alaska and Hawaii have SNAP figures of their own. The second way reads them from snap-figures-alaska-and-hawaii.json, typed
+// from USDA's memorandum apart from the shared rules, so a wrong figure on either side shows as a difference.
+test('in Alaska and Hawaii the shared SNAP rules and calc() with USDA\'s memorandum figures give the same worksheet', () => {
+  const differences = [];
+  const seen = { minimum: new Set(), full: new Set(), capped: new Set() };
+  for (const place of [{ jurisdiction: 'AK', alaskaArea: 'alaska-urban' }, { jurisdiction: 'AK', alaskaArea: 'alaska-rural-1' }, { jurisdiction: 'AK', alaskaArea: 'alaska-rural-2' }, { jurisdiction: 'HI' }]) {
+    const name = place.alaskaArea ?? 'hawaii';
+    for (const snapHouseholdSize of [1, 2, 4, 7]) {
+      for (let wagesCents = 0; wagesCents <= 6_000_000; wagesCents += 100_000) {
+        for (const rentCents of [0, 250_000]) {
+          const snap = snapScreen({ filingStatus: 'single', children: 0, wagesCents, withheldCents: 0, rentCents, childCareCents: 0, snapHouseholdSize, ...place });
+          if (!snap.crossCheck.agrees) differences.push(`${name}, ${snapHouseholdSize} people, ${wagesCents} cents, rent ${rentCents}: ${snap.crossCheck.differences.join(', ')}`);
+          if (snap.eligible && snap.benefitCents === snap.maximumBenefitCents) seen.full.add(name);
+          if (snap.eligible && snapHouseholdSize <= 2 && snap.benefitCents === MEMO.areas[name]['snap.param.min_benefit']) seen.minimum.add(name);
+          if (snap.eligible && snap.lines.find((line) => line.rule?.id === 'snap.l29').cents === MEMO.areas[name === 'hawaii' ? 'hawaii' : 'alaska']['snap.param.shelter_cap']) seen.capped.add(name);
+        }
+      }
+    }
+  }
+  assert.deepEqual(differences, []);
+  assert.deepEqual([seen.full.size, seen.capped.size], [4, 4], 'the grid reaches the largest amount and the shelter cap in every area');
+  // Both places use 200 percent of poverty, so pay under that limit reaches the smallest amount in every area.
+  assert.deepEqual([...seen.minimum].sort(), ['alaska-rural-1', 'alaska-rural-2', 'alaska-urban', 'hawaii']);
+  for (const area of ['alaska-urban', 'alaska-rural-1', 'alaska-rural-2', 'hawaii']) {
+    const place = snapPlace(area === 'hawaii' ? { jurisdiction: 'HI' } : { jurisdiction: 'AK', alaskaArea: area });
+    assert.equal(SNAP_RULE_BOOK.value('snap.minimum-allotment', place, SNAP_RULES_DAY), MEMO.areas[area]['snap.param.min_benefit'], area);
+  }
+});
+
+test('the SNAP screen names whose figures it used, and Alaska needs its area', () => {
+  const at = (place) => snapScreen({ ...SAMPLE_HOUSEHOLD, ...place });
+  assert.equal(at({ jurisdiction: 'PA' }).figuresFor, 'the 48 States and DC');
+  assert.equal(at({ jurisdiction: '' }).figuresFor, 'the 48 States and DC', 'with no place given the screen uses the 48-State figures');
+  assert.equal(at({ jurisdiction: 'HI' }).figuresFor, 'Hawaii');
+  assert.equal(at({ jurisdiction: 'AK', alaskaArea: 'alaska-urban' }).figuresFor, 'Alaska');
+  assert.throws(() => at({ jurisdiction: 'AK' }), /which SNAP area of Alaska/);
+  assert.throws(() => at({ jurisdiction: 'AK', alaskaArea: 'juneau' }), /which SNAP area of Alaska/);
+  // The same family gets more in each area: USDA's largest amounts for 3 are $1,032, $1,316 and $1,602.
+  assert.deepEqual(['alaska-urban', 'alaska-rural-1', 'alaska-rural-2'].map((alaskaArea) => at({ jurisdiction: 'AK', alaskaArea }).maximumBenefitCents), [103200, 131600, 160200]);
+});
+
 test('each SNAP line names the shared rule it reads and the version in force in February 2027', () => {
   const snap = snapScreen(SAMPLE_HOUSEHOLD);
   assert.equal(SNAP_RULES_DAY, '2027-02-01');
-  // Every line but the typed rent names its rule.
-  assert.deepEqual(snap.lines.filter((line) => !line.rule).map((line) => line.label), ['Rent or mortgage']);
+  // Every line but the typed rent and Pennsylvania's own gross limit, which links its agency's page, names its rule.
+  assert.deepEqual(snap.lines.filter((line) => !line.rule).map((line) => line.label), ['Gross income limit for 3 people in Pennsylvania (200% of poverty)', 'Rent or mortgage']);
   for (const line of snap.lines.filter((entry) => entry.rule)) {
     assert.match(line.rule.id, /^snap\./u, line.label);
     assert.ok(line.rule.versionFrom <= SNAP_RULES_DAY, `${line.label}: ${line.rule.versionFrom}`);
   }
   assert.deepEqual(snap.lines.filter((line) => line.rule).map((line) => line.rule.id), [
-    'snap.l9', 'snap.l10', 'snap.l11', 'snap.l13', 'snap.l17', 'snap.l22', 'snap.l24', 'snap.l23', 'snap.l29', 'snap.l30', 'snap.l31', 'snap.l33', 'snap.l32', 'snap.allotment',
+    'snap.l9', 'snap.l11', 'snap.l13', 'snap.l17', 'snap.l22', 'snap.l24', 'snap.l23', 'snap.l29', 'snap.l30', 'snap.l31', 'snap.l33', 'snap.l32', 'snap.allotment',
   ]);
   assert.equal(snap.lines.find((line) => line.rule?.id === 'snap.l32').rule.versionFrom, '2026-10-01', 'the maximum allotment reads the fiscal year 2027 version');
   assert.deepEqual(snap.crossCheck, { agrees: true, differences: [] });
+  const federal = snapScreen({ ...SAMPLE_HOUSEHOLD, jurisdiction: '' });
+  assert.equal(federal.lines.find((line) => line.label.startsWith('Gross income limit')).rule.id, 'snap.l10', 'the federal limit names its rule');
+  // The first line has no line above it, so it says how it is worked out.
+  assert.deepEqual([snap.lines[0].label, snap.lines[0].basis], ['Gross monthly pay', 'The wages for the year, divided by 12']);
 });

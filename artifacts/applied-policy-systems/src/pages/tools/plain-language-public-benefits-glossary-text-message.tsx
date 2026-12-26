@@ -8,14 +8,16 @@ import {
   toStandardCharacters,
   type TextMessageReport,
 } from '../../tools/plain-language-public-benefits-glossary/text-message-check.ts';
+import { TEXT_SOURCES } from '../../tools/plain-language-public-benefits-glossary/text-message-sources.ts';
 import { ALERT_KIND, SelectField, Sources, plural, useCalmAnnouncement, type Language } from './plain-language-public-benefits-glossary-parts';
 
 const ALPHABET_WORDS: Record<TextMessageReport['encoding'], string> = { 'GSM-7': 'Standard', 'UCS-2': 'Other characters' };
 
 /** One plain sentence on a text message: how many of the checks it misses, or that it passes them all. */
 function textVerdict(report: TextMessageReport): { tone: string; text: string } {
-  if (report.passed) return { tone: 'pass', text: `It passes all ${report.checks.length} checks.` };
-  return { tone: 'error', text: `Fix ${plural(report.failed, 'check', 'checks')} of ${report.checks.length} before you send it.` };
+  if (report.passed) return { tone: 'pass', text: `It passes all ${report.checks.length} checks. That does not prove a text is real. If you got it, call the number on your letter or card to check.` };
+  if (report.looksLikeScam) return { tone: 'error', text: `This looks like a scam text. It misses ${plural(report.failed, 'check', 'checks')} of ${report.checks.length}.` };
+  return { tone: 'error', text: `It misses ${plural(report.failed, 'check', 'checks')} of ${report.checks.length}. Fix them before you send it.` };
 }
 
 /** What one message holds, or each part of a longer text. */
@@ -55,13 +57,10 @@ export default function TextMessageChecker() {
         </div>
         <div className="usa-form-group glossary-field">
           <label className="usa-label" htmlFor={textId}>Text message</label>
-          <span className="usa-hint glossary-hint" id={`${textId}-hint`}>
-            Paste a draft text, or try a{' '}
-            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.reminder); }} data-testid="button-sample-reminder">reminder written for practice</button>
-            {' '}or a{' '}
-            <span className="glossary-nowrap">
-              <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.risky); }} data-testid="button-sample-risky">text that looks like a scam</button>.
-            </span>
+          <span className="usa-hint glossary-hint" id={`${textId}-hint`}>Paste a text you got, or a text you plan to send. Or load a practice example:</span>
+          <span className="glossary-sample-row">
+            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.reminder); }} data-testid="button-sample-reminder">Reminder written for practice</button>
+            <button type="button" className="usa-button usa-button--unstyled glossary-text-button glossary-inline" onClick={() => { loadSample(TEXT_SAMPLES.risky); }} data-testid="button-sample-risky">Text that looks like a scam</button>
           </span>
           <textarea
             className="usa-textarea"
@@ -97,6 +96,21 @@ export default function TextMessageChecker() {
                 <p className="usa-alert__text" data-testid="text-message-verdict">{result.text}</p>
               </div>
             </div>
+            {report.looksLikeScam && (
+              <div className="usa-alert usa-alert--warning glossary-scam-advice" data-testid="text-message-scam-advice">
+                <div className="usa-alert__body">
+                  <h3 className="usa-alert__heading">If you got this text</h3>
+                  <p className="usa-alert__text">It does what scam texts do: {report.scamSigns.join('; ')}.</p>
+                  <ul className="usa-list">
+                    <li>Do not reply, tap the link or call a number in the text.</li>
+                    <li>Never send your EBT card number or PIN by text or phone.</li>
+                    <li>To check, call your benefits office at the number on your letter or the back of your card.</li>
+                    <li>Delete the text, or forward it to 7726 so your phone company can block texts like it.</li>
+                  </ul>
+                  <Sources heading="Sources" citations={[TEXT_SOURCES.scams, TEXT_SOURCES.ftcSpam]} />
+                </div>
+              </div>
+            )}
             <dl className="glossary-scores">
               <div>
                 <dt>Messages</dt>
@@ -119,7 +133,7 @@ export default function TextMessageChecker() {
                     {check.name}
                   </p>
                   <p>{check.detail}</p>
-                  {!check.passed && <p><span className="glossary-label">Plain fix</span> {check.fix}</p>}
+                  {!check.passed && <p><span className="glossary-label">If you are writing it:</span> {check.fix}</p>}
                   {check.sources.length > 0 && <Sources heading={check.sources.length > 1 ? 'Sources' : 'Source'} citations={check.sources} />}
                 </li>
               ))}
