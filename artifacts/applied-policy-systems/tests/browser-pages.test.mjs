@@ -249,9 +249,9 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
     // The answer leads with food, health and cash help in words, never with a count, as on grahamoneill.com.
     assert.match(await tool.getByTestId('text-lead').innerText(), /^Food, health and cash help under federal rules/);
-    assert.match(await tool.getByTestId('lead-snap').innerText(), /No\.$/);
-    assert.doesNotMatch(await tool.getByTestId('panel-detail').innerText(), /\d+ of 18/, 'no score');
-    assert.deepEqual(await tool.locator('.status-group h2').allInnerTexts(), ['Can get now', 'Depends on the person or the place', 'Cannot get']);
+    assert.match(await tool.getByTestId('lead-snap').innerText(), /No\.\s+In force since July 4, 2025: H\.R\. 1 closed SNAP to this status\.$/);
+    assert.doesNotMatch(await tool.getByTestId('panel-detail').innerText(), /\d+ of 1[89]/, 'no score');
+    assert.deepEqual(await tool.locator('.status-group h2').allInnerTexts(), ['Can get now', 'Depends on the person or the place', 'Cannot get', 'Other help, whatever their status']);
     await tool.goBack();
     await tool.getByTestId('input-code').waitFor();
     assert.ok(await fits(), 'the immigration lookup overflows at 390px');
@@ -366,14 +366,14 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByRole('heading', { level: 1, name: 'Benefits by Immigration Status' }).waitFor();
     const bar = await tool.locator('.tool-bar ul').evaluate((list) => ({ scroll: list.scrollWidth, client: list.clientWidth }));
     assert.ok(bar.scroll <= bar.client, `the tool bar scrolls sideways: ${bar.scroll} px in ${bar.client} px`);
-    const byline = await tool.locator('.status-byline').textContent();
+    const byline = await tool.locator('.status-byline').first().textContent();
     assert.match(byline, /Each federal answer comes from its law, rule or\s+court order, as of December 26, 2026\./u);
     assert.match(byline, /State and city rules are as of December 26, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
     await tool.goto(`${base}/tools/benefits-by-immigration-status?step=table`);
     await tool.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
     await tool.getByTestId('refund-rule-status').waitFor();
     const programLinks = tool.locator('[data-testid^="link-program-"]');
-    assert.ok(await programLinks.count() >= 18, 'one link for each program');
+    assert.ok(await programLinks.count() >= 19, 'one link for each program');
     const programBox = await programLinks.first().boundingBox();
     assert.ok(programBox && programBox.width >= 24 && programBox.height >= 24, 'a program link is on screen and at least 24 px');
     await programLinks.first().click();
