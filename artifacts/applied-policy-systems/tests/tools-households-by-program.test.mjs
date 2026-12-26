@@ -9,6 +9,8 @@ import { test } from 'node:test';
 const { evaluateHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/household.js');
 const { snapHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/households-by-program.js');
 const { JURISDICTIONS, STANDARDS_IDS, medicaidAndChip } = await import('../src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js');
+const { basicHealthProgramFor } = await import('../src/tools/tax-credits-and-benefits-screening/basic-health-programs.js');
+const { MEDICAID_AND_CHIP_RULES } = await import('../src/tools/benefit-and-tax-rules/rule-files.js');
 const { snapScreen, checkHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 
 const person = (overrides = {}) => ({
@@ -40,7 +42,7 @@ test('the sample family in Pennsylvania: the parent in the adult group, both chi
   assert.deepEqual(byKey(result, 'person-1').household, ['The filer', 'Person 1', 'Person 2']);
 });
 
-test('with income other than wages in Part III, a pass on wages alone is "can\'t tell" and a fail on wages alone stays not likely', () => {
+test('with income other than wages on the intake, a pass on wages alone is "can\'t tell" and a fail on wages alone stays not likely', () => {
   const sample = screen(roster([person({ age: 4 }), person({ age: 7 })], { otherIncome: true }), 'PA');
   for (const entry of sample.people) {
     assert.equal(entry.result, 'cant_tell');
@@ -61,6 +63,33 @@ test('a single adult in a State without the adult group has no Medicaid group to
   assert.match(byKey(result, 'filer').reason, /Texas has no Medicaid group/);
 });
 
+test('an adult just over the Medicaid limit is pointed to the Basic Health Program where the jurisdiction runs one', () => {
+  const adult = (wagesCents, code, age = 40, people = []) => byKey(screen(roster(people, { taxpayer: { age, number: 'ssn_work' }, wagesCents }), code), 'filer');
+  // The yearly amounts each agency prints for 1 and 3 people: $31,920 and $54,640.
+  for (const [code, name] of [['DC', 'The Healthy DC Plan'], ['OR', 'OHP Bridge'], ['NY', 'The Essential Plan'], ['MN', 'MinnesotaCare']]) {
+    const over = adult(2300000, code);
+    assert.equal(over.result, 'not_likely', code);
+    assert.ok(over.reason.includes(`${name} may cover them`) && over.reason.includes('up to $31,920 a year for a family of 1'), over.reason);
+    assert.match(over.otherProgram.source.url, /^https:/u);
+    assert.equal(adult(2200000, code).otherProgram, null, `${code}: under the Medicaid limit`);
+    assert.notEqual(adult(3192000, code).otherProgram, null, `${code}: at 200 percent`);
+    assert.equal(adult(3192100, code).otherProgram, null, `${code}: over 200 percent`);
+    assert.equal(adult(5000000, code, 40, [person({ age: 4 }), person({ age: 7 })]).otherProgram.limitCents, 5464000, code);
+  }
+  assert.equal(adult(2300000, 'PA').otherProgram, null);
+  assert.equal(adult(3000000, 'DC', 65).otherProgram, null, 'the ages stop at 64');
+  assert.match(adult(2300000, 'DC').reason, /adults 21 to 64/u);
+});
+
+test('the Basic Health Program percent matches the shared rules where they hold it', () => {
+  const heldFor = ['dc', 'mn', 'ny', 'or'].filter((code) => {
+    const held = MEDICAID_AND_CHIP_RULES.find((rule) => rule.id === `medicaid.magi-income-standards.${code}`).versions.at(-1).value.basic_health_program_adults_up_to;
+    if (held !== undefined) assert.equal(basicHealthProgramFor(code, { age: 40, yearlyIncomeCents: 0, guidelineCents: 100 }).limitCents, held, code);
+    return held !== undefined;
+  });
+  assert.ok(heldFor.includes('ny') && heldFor.includes('mn'), 'the shared rules hold New York\'s and Minnesota\'s');
+});
+
 test('a pregnant woman counts herself and one expected baby: family of 2 in Pennsylvania', () => {
   const result = screen(roster([], { taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, wagesCents: 4000000 }), 'PA');
   const filer = byKey(result, 'filer');
@@ -76,6 +105,17 @@ test('Alaska uses its own guideline: $2,250 a month passes 138% of $19,950', () 
   assert.equal(byKey(result, 'filer').guidelineCents, 1995000);
   assert.equal(byKey(result, 'filer').groups[0].limitMonthlyCents, 229425);
   assert.equal(byKey(result, 'filer').result, 'medicaid');
+});
+
+test('Medicaid and CHIP limits raised since 2024 are the ones used: Alaska, Arizona, North Dakota and Tennessee', () => {
+  // Pay sits between the old limit and the new one, with the 5-point disregard on both. For 2 the guideline is $21,640, and $27,050 in Alaska.
+  const pregnant = (wagesCents) => roster([], { taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, wagesCents });
+  const parent = (wagesCents) => roster([person({ age: 7 })], { wagesCents });
+  assert.equal(byKey(screen(pregnant(5800000), 'AK'), 'filer').result, 'medicaid', 'Alaska: 225 percent for pregnant women, not 200');
+  assert.equal(byKey(screen(parent(4650000), 'AZ'), 'person-0').result, 'chip', 'Arizona KidsCare: 225 percent, not 200');
+  assert.equal(byKey(screen(parent(4110000), 'ND'), 'person-0').result, 'medicaid', 'North Dakota: 200 percent for children, not 170');
+  assert.equal(byKey(screen(pregnant(5190000), 'TN'), 'filer').result, 'medicaid', 'Tennessee: 250 percent for pregnant women, not 195');
+  assert.equal(byKey(screen(parent(2050000), 'TN'), 'filer').result, 'medicaid', 'Tennessee: 100 percent for parents, not 84');
 });
 
 test('Minnesota covers infants up to age 2, so a 1-year-old uses the infant standard', () => {

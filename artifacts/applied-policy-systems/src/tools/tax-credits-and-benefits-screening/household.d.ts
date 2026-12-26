@@ -79,10 +79,13 @@ export interface HouseholdEvaluation {
   notes: string[];
 }
 export const RELATIONSHIPS: { id: RelationshipId; label: string; child: boolean }[];
+/** Who else each relationship covers, for the hint over the menu. */
+export const RELATIONSHIP_HINT: string;
 export const NUMBER_TYPES: { id: NumberTypeId; label: string }[];
 export const STATUS_ANSWERS: { id: StatusAnswer; label: string }[];
 export function isStatusAnswer(value: unknown): value is StatusAnswer;
 export function asksStatus(evaluation: Pick<HouseholdEvaluation, 'earnedCreditOpen' | 'ctcChildren'>): boolean;
+export function filerOrSpouse65(input: Pick<HouseholdInput, 'taxpayer' | 'spouse'>): boolean;
 export function statusLeftOpen(input: Pick<HouseholdInput, 'statusAtFiling'>): boolean;
 export const LIMITS: { maximumPeople: number; maximumMonths: number };
 export function checkHouseholdPeople(input: HouseholdInput): HouseholdInput;

@@ -8,7 +8,7 @@
 import { SNAP_WORKSHEET_RULES } from '../benefit-and-tax-rules/rule-files.js';
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
 import { SAMPLE_FAMILY } from './sample-family.js';
-import { NEW_YORK } from './snap-answers.js';
+import { ALASKA, NEW_YORK } from './snap-answers.js';
 
 /** February 2027, the month the family files: the day the SNAP rules are read for (fiscal year 2027 figures). */
 export const SNAP_RULES_DAY = SAMPLE_FAMILY.screeningRulesOn;
@@ -16,14 +16,27 @@ export const SNAP_RULE_BOOK = new RuleBook(SNAP_WORKSHEET_RULES);
 
 const value = (id, facts = {}) => SNAP_RULE_BOOK.value(id, facts, SNAP_RULES_DAY);
 
-export { NEW_YORK, NEW_YORK_AREAS, UTILITY_KINDS, isUtilityKind } from './snap-answers.js';
+export { ALASKA, ALASKA_AREAS, ALASKA_UTILITY_REGIONS, NEW_YORK, NEW_YORK_AREAS, UTILITY_KINDS, isUtilityKind } from './snap-answers.js';
+
+/** The place code the SNAP rules hold for the 48-State figures, for an intake that does not say where the household lives. */
+const NO_PLACE_GIVEN = 'US';
+/**
+ * Where the household lives, as the worksheet rules read it (snap.benefit-area and snap.allotment-area): Alaska and Hawaii
+ * have income limits, deductions and benefit amounts of their own, and Alaska's benefit amounts differ by area.
+ */
+export const snapPlace = ({ jurisdiction = '', alaskaArea = null }) => ({
+  jurisdiction_code: jurisdiction || NO_PLACE_GIVEN,
+  ...(jurisdiction === ALASKA ? { alaska_allotment_area: alaskaArea } : {}),
+});
+/** The set of SNAP figures that applies where the household lives (rule snap.benefit-area), such as 48-states-and-dc or hawaii. */
+export const snapBenefitArea = (jurisdiction) => value('snap.benefit-area', snapPlace({ jurisdiction }));
 
 /** The age at which a household member is elderly (rule snap.elig.elderly-age, 7 U.S.C. 2012(j)). */
 export const elderlyAge = () => value('snap.elig.elderly-age');
 
 /**
  * Whether the SNAP household has an elderly or disabled member: someone at or over the elderly age, or someone who gets
- * disability benefits. The ages come from Part II; disability benefits from Part III.
+ * disability benefits. The ages come from the household step; disability benefits from the income step.
  */
 export function elderlyOrDisabled({ memberAges = [], disabilityBenefits = false }) {
   const age = elderlyAge();
@@ -48,15 +61,15 @@ const allowanceJurisdiction = (jurisdiction, newYorkArea) => (jurisdiction === N
  * snap.standard-utility-allowance.published: false means the shared rules hold no figure for that jurisdiction, kind
  * and month, so the screen cannot tell the allowance and uses the costs the household enters.
  */
-export function utilityAllowance({ jurisdiction = '', newYorkArea = '', kind = 'none', size }) {
+export function utilityAllowance({ jurisdiction = '', newYorkArea = '', alaskaUtilityRegion = '', kind = 'none', size }) {
   if (kind === 'none') return { kind, published: false, allowanceCents: 0, facts: null };
   const facts = {
     jurisdiction_code: allowanceJurisdiction(jurisdiction, newYorkArea),
     snap_utility_allowance_kind: kind,
     hh: size,
     lives_in_nassau_or_suffolk: jurisdiction === NEW_YORK && newYorkArea === 'nassau-or-suffolk',
-    // Alaska's allowances differ by area. The shared rules hold no Alaska figure for fiscal year 2027, so no area is asked.
-    alaska_utility_area: '',
+    // Alaska's allowances differ by region. The rule reads it for Alaska alone.
+    alaska_utility_area: jurisdiction === ALASKA ? alaskaUtilityRegion ?? '' : '',
   };
   // The rule answers true or false; anything else would be a broken copy, read here as no figure held.
   const answer = value('snap.standard-utility-allowance.published', facts);
@@ -128,11 +141,24 @@ export function shownRule(id, facts = {}, keep = () => true) {
   const explained = SNAP_RULE_BOOK.explain(id, SNAP_RULES_DAY);
   const picked = pickedRules(id, facts).map((ref) => SNAP_RULE_BOOK.explain(ref, SNAP_RULES_DAY));
   const seen = new Set();
-  const sources = [explained, ...picked].flatMap((rule) => rule.sources)
+  // A rule with a figure for each jurisdiction lists every jurisdiction's notice beside the federal rule. This household needs
+  // the federal rule and its own agency's notice, which is either on the rule its figure comes from or in that list.
+  const ownPage = AGENCY_PAGES[facts.jurisdiction_code];
+  const general = facts.jurisdiction_code
+    ? { ...explained, sources: explained.sources.filter((source) => isFederalRegulation(source) || (ownPage && new URL(source.url).hostname.endsWith(ownPage))) }
+    : explained;
+  const sources = [general, ...picked].flatMap((rule) => rule.sources)
     .map((source) => ({ label: source.label.replace(/ \(eCFR, .*\)$/u, ''), url: source.url, detail: null }))
     .filter((source) => keep(source) && !seen.has(source.url) && seen.add(source.url));
   return { rule: { id: explained.id, title: explained.title, versionFrom: explained.inForceFrom }, sources };
 }
+
+const isFederalRegulation = (source) => source.label.startsWith('7 CFR');
+/** Whose page each agency notice is, for the jurisdictions whose allowance the rule holds itself, with no rule of its own. */
+const AGENCY_PAGES = {
+  AK: 'health.alaska.gov', CO: 'coloradosos.gov', DC: 'dhs.dc.gov', IN: 'in.gov', MI: 'michigan.gov', MN: 'state.mn.us', MO: 'mo.gov', MT: 'mt.gov',
+  NC: 'ncdhhs.gov', ND: 'nd.gov', NE: 'ne.gov', NH: 'nh.gov', OR: 'oregon.gov', SD: 'sd.gov', WV: 'wv.gov',
+};
 
 /** The rules a case rule's matching case reads its figure from, such as snap.state.hcsua.ca for California. */
 function pickedRules(id, facts) {

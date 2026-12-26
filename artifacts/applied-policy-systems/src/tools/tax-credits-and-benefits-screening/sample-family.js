@@ -15,7 +15,7 @@ export const SAMPLE_FAMILY = {
   /** Rent a month, with the utilities included in it, so the household pays none apart from rent. */
   rentCents: 100000,
   childCareCents: 0,
-  /** Part III: no one in the household had income other than wages, and no one gets disability benefits. */
+  /** No one in the household had income other than wages, and no one gets disability benefits. */
   otherIncome: false,
   disabilityBenefits: false,
   /** Not a destitute migrant or seasonal farmworker household. */
