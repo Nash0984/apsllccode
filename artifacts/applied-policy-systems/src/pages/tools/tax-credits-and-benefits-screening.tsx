@@ -540,7 +540,7 @@ const MONEY_TIPS: Partial<Record<Question, { summary: string; body: ReactNode }>
           Form 13614-C asks about child care but not rent. This site adds rent, utilities, medical costs, and cash and
           bank accounts for the SNAP check, as a partner site may add questions without changing the form. They change
           only the SNAP answers, never the return. Cash and bank accounts tell whether the household may get SNAP within
-          days of applying.
+          days of applying, and whether it is under the asset limit where its SNAP agency has one.
         </p>
         <p>
           SNAP deducts shelter costs over half of the household's income. Most agencies count utilities with a standard
@@ -918,10 +918,10 @@ export default function TaxCreditsAndBenefitsScreening() {
           <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} />
           <ToolFacts
             facts={[
-              { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}, with each jurisdiction's standard utility allowance where the shared rules hold it, and the 7-day expedited service tests. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines. WIC and school meals income guidelines for July 2026 to June 2027, and Summer EBT for summer 2027 with the summer 2026 amount. Federal LIHEAP limits for fiscal year 2027. TANF income limits and maximum grants by county in Pennsylvania, and TANF income limits in Ohio and Wisconsin. State earned income credits for tax year 2026 in the 26 jurisdictions the shared rules hold.` },
+              { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}, with the income and asset limits each jurisdiction's SNAP agency uses, each jurisdiction's standard utility allowance where the shared rules hold it, and the 7-day expedited service tests. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines. WIC and school meals income guidelines for July 2026 to June 2027, and Summer EBT for summer 2027 with the summer 2026 amount. Federal LIHEAP limits for fiscal year 2027. TANF income limits and maximum grants by county in Pennsylvania, and TANF income limits in Ohio and Wisconsin. State earned income credits for tax year 2026 in the 26 jurisdictions the shared rules hold.` },
               { term: 'Covers', detail: 'W-2 wages up to $100,000, the taxpayer, a spouse and up to 5 other people' },
               { term: 'Consents', detail: 'A consent to use for each benefits check and a consent to disclose for a referral, each signed with a PIN the taxpayer types' },
-              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, the amount of income other than wages, State income taxes other than the earned income credit, SNAP utility allowances the shared rules do not hold yet, SNAP resource limits, a SNAP member\'s immigration status, Medicaid for people 65 or older, the WIC nutrition risk check, LIHEAP limits a jurisdiction sets below the federal maximum, whether a State takes part in Summer EBT, TANF outside Pennsylvania, Ohio and Wisconsin, until each jurisdiction\'s income limits are confirmed, and TANF resources, work rules and time limits' },
+              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, the amount of income other than wages, State income taxes other than the earned income credit, SNAP utility allowances the shared rules do not hold yet, vehicles and other property a SNAP asset limit can count, a SNAP member\'s immigration status, Medicaid for people 65 or older, the WIC nutrition risk check, LIHEAP limits a jurisdiction sets below the federal maximum, whether a State takes part in Summer EBT, TANF outside Pennsylvania, Ohio and Wisconsin, until each jurisdiction\'s income limits are confirmed, and TANF resources, work rules and time limits' },
               { term: 'Your entries', detail: 'Stay in this browser tab. The tool loads program rules online, but sends no answers or referral.' },
             ]}
           />
