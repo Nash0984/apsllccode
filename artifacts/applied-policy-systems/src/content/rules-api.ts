@@ -6,16 +6,16 @@
 export const RULES_API = {
   origin: 'https://rules.appliedpolicysystems.com',
   checkedOn: { iso: '2026-12-26', words: 'December 26, 2026' },
-  release: '8e9063c77ca879723be87f0da8147b42186b9168',
-  rules: '7,534',
+  release: '20a9d35e3f07ddeb9143244b326b27e6b03d95c4',
+  rules: '7,740',
   jurisdictions: 61,
   /** Pairs of a program and a jurisdiction that GET /v1/decisions marks "partial"; no pair is marked complete. */
   programResults: 52,
   /** Rules whose record links to at least one source, and rules that hold a quote from one. */
-  rulesWithSourceLink: '7,035',
-  rulesWithQuote: '6,706',
+  rulesWithSourceLink: '7,243',
+  rulesWithQuote: '6,914',
   /** Rules whose active versions have all ended before `checkedOn`, such as a past year's income limit. Retired rules are not counted. */
-  rulesEnded: '928',
+  rulesEnded: '930',
 } as const;
 
 export const EXPLAIN_PATH = '/v1/rules/snap.exp.entitled/explain?on=2027-02-01';

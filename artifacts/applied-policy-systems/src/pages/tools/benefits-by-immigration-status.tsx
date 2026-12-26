@@ -2,11 +2,12 @@ import '../../styles/uswds-tools.css';
 import './benefits-by-immigration-status.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router';
+import { RefundRuleStatus, TwoStatusChecks } from '../../components/refund-rule-status';
 import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '../../components/tool-parts';
 import { TOOL_VIDEOS } from '../../content/tool-videos';
 import CROSSWALK from '../../tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
 import JURISDICTION_RULES from '../../tools/benefits-by-immigration-status/jurisdiction-rules.json' with { type: 'json' };
-import { federalAnswerOn, tablesOn, RULES_LOADED, RELEASE_COMMIT, type Basis } from '../../tools/benefits-by-immigration-status/rules-release.js';
+import { federalAnswerOn, placeRulesOn, RULES_LOADED, RELEASE_COMMIT, type Basis } from '../../tools/benefits-by-immigration-status/rules-release.js';
 import { answerInWords, hasNoStatusTest, writtenDay, ANSWER_GROUPS, type AnswerGroup, type AnswerWords } from '../../tools/benefits-by-immigration-status/answer-in-words.js';
 import { readStartDay, waitEndsOn, waitIsOver, type TypedDay } from '../../tools/benefits-by-immigration-status/five-year-wait.js';
 import sampleGreenCard from '../../tools/benefits-by-immigration-status/sample-green-card.webp';
@@ -18,19 +19,21 @@ type Program = (typeof CROSSWALK.programs)[number];
 type Status = (typeof CROSSWALK.statuses)[number];
 
 /** A source a jurisdiction's rule rests on, with its exact words and the day they were read. */
-type QuotedSource = { label: string; url: string; quote?: string; read?: string; archivedCopy?: boolean };
+type QuotedSource = { label: string; url: string; quote?: string; read?: string; archivedCopy?: boolean; notInRelease?: boolean };
 type PlaceRule = { program: string; statuses: string[]; answer: string; word: string; rule: string; opensAfterWait?: boolean; onlyDuringTheWait?: boolean; sources: QuotedSource[] };
 /** A jurisdiction rule's page words and the quotes this page holds for its sources; the statuses, the answer and the law come from the rules release. */
-type PlaceText = { id: string; word: string; rule: string; opensAfterWait?: boolean; onlyDuringTheWait?: boolean; sources: QuotedSource[] };
+type PlaceText = { id: string; answer?: string; word: string; rule: string; opensAfterWait?: boolean; onlyDuringTheWait?: boolean; sources: QuotedSource[] };
 type Unconfirmed = { program: string; statuses: string[]; reason: string };
 type SameAsFederal = { program: string; reason: string; sources: QuotedSource[] };
 type Place =
-  | { id: string; name: string; agency: string; rules: PlaceText[]; notConfirmed: Unconfirmed[]; matchesFederal?: SameAsFederal[] }
+  /** `onlyRead` names what the release answers for a jurisdiction where it does not answer all three programs. */
+  | { id: string; name: string; agency: string; onlyRead?: string; rules: PlaceText[]; notConfirmed: Unconfirmed[]; matchesFederal?: SameAsFederal[] }
   | { id: string; name: string; follows: string };
 type RuleBook = Place & { rules: PlaceText[] };
 /** What a jurisdiction says for one status and one program: its own answer, or that its rule could not be confirmed. */
 type PlaceAnswer =
-  | { kind: 'rule'; where: string; rule: PlaceRule }
+  /** `onlyRead` is true where the release answers only one thing for the jurisdiction. */
+  | { kind: 'rule'; where: string; rule: PlaceRule; onlyRead: boolean }
   | { kind: 'unconfirmed'; where: string; reason: string }
   | { kind: 'same'; where: string; same: SameAsFederal };
 
@@ -219,15 +222,14 @@ function withQuotes(basis: Basis[], held: QuotedSource[]): QuotedSource[] {
     return { label: own?.label ?? item.label, url: item.url, quote: item.quote ?? own?.quote, read: item.read ?? own?.read, archivedCopy: own?.archivedCopy };
   });
   // The release can cite a source by another address than the one this page holds. With no quote among the release's, the page's own sources show too.
-  return shown.some((source) => source.quote) ? shown : [...shown, ...held.filter((source) => !shown.some((item) => item.url === source.url))];
+  if (shown.some((source) => source.quote)) return [...shown, ...held.filter((source) => source.notInRelease)];
+  return [...shown, ...held.filter((source) => !shown.some((item) => item.url === source.url))];
 }
-/** A jurisdiction's rules on a day: each page entry joined to its rule in the release by rule id. A rule with no version in force that day is left out. */
+/** A jurisdiction's rules on a day, with the page's words for each. */
 function rulesOf(book: RuleBook, date: string): PlaceRule[] {
-  const live = new Map((tablesOn(date).places.get(book.id) ?? []).map((rule) => [rule.id, rule]));
-  return book.rules.flatMap((text) => {
-    const rule = live.get(text.id);
-    return rule ? [{ program: rule.program, statuses: rule.statuses, answer: rule.answer, word: text.word, rule: text.rule, opensAfterWait: text.opensAfterWait, onlyDuringTheWait: text.onlyDuringTheWait, sources: withQuotes(rule.sources, text.sources) }] : [];
-  });
+  return placeRulesOn(book.id, book.rules, date).map(({ rule, text }) => (
+    { program: rule.program, statuses: rule.statuses, answer: rule.answer, word: text.word, rule: text.rule, opensAfterWait: text.opensAfterWait, onlyDuringTheWait: text.onlyDuringTheWait, sources: withQuotes(rule.sources, text.sources) }
+  ));
 }
 const placeById = (id: string | undefined) => PLACES.find((place) => place.id === id);
 /** The jurisdiction whose rules apply: a city that follows its state's rules reads them from there. */
@@ -243,7 +245,10 @@ function placeAnswer(placeId: string, programId: string, statusId: string): Plac
   const book = ruleBook(placeId);
   if (!book || !('agency' in book)) return null;
   const rule = rulesOf(book, today()).find((entry) => entry.program === programId && entry.statuses.includes(statusId));
-  if (rule) return { kind: 'rule', where: book.name, rule };
+  // Texas TANF for parolees: the jurisdiction's own source says what the federal rule says.
+  const asFederal = rule?.answer === 'W' && federalAnswerOn(programId, statusId, today())?.answer === 'W';
+  if (rule && asFederal) return { kind: 'same', where: book.name, same: { program: programId, reason: rule.rule, sources: rule.sources } };
+  if (rule) return { kind: 'rule', where: book.name, rule, onlyRead: 'onlyRead' in book };
   const open = book.notConfirmed.find((entry) => entry.program === programId && entry.statuses.includes(statusId));
   if (open) return { kind: 'unconfirmed', where: book.name, reason: open.reason };
   // A program the jurisdiction's own law or manual says it runs on the federal rule: no change, but the tip says so.
@@ -275,9 +280,12 @@ function wordsFor(status: Status, program: Program, placeId: string, startDay = 
 /** "No wait for people who...": the people a program's five-year wait leaves out, or nothing where the page names none. */
 const noWaitLine = (program: Program) => ('noWaitForPeopleWho' in program ? `No wait for people who ${program.noWaitForPeopleWho}.` : null);
 
-/** What a state can ask for on top of the federal wait, shown unless this page holds that place's own rule for the person. */
+/**
+ * What a state can ask for on top of the federal wait, shown unless this page holds that place's own rule for the person. Where the
+ * release says only who has no wait, it does not say what the place asks of everyone else afterward, so the note stays.
+ */
 const stateNote = (program: Program, local: PlaceAnswer | null, answered: AnswerWords) =>
-  'statesCanAskMore' in program && !local && (answered.waitOver || answered.group === 'after-the-wait') ? program.statesCanAskMore : null;
+  'statesCanAskMore' in program && (!local || (local.kind === 'rule' && local.onlyRead && local.rule.opensAfterWait)) && (answered.waitOver || answered.group === 'after-the-wait' || answered.later) ? program.statesCanAskMore : null;
 
 /** A sentence with its full stop: most of the page's answer words are fragments that stand alone in a table cell. */
 const sentence = (words: string) => (words.endsWith('.') ? words : `${words}.`);
@@ -633,6 +641,8 @@ const PLACE_PROGRAMS = spoken(['mcd', 'snap', 'tanf'].map((id) => PROGRAMS[progr
 /** "Where do they live?": a select under the answer's title. Federal rules come first; a change redraws the answer. */
 function PlacePicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
   const id = useId();
+  const place = placeById(value);
+  const onlyRead = place && 'onlyRead' in place ? place.onlyRead : undefined;
   return (
     <div className="status-place">
       <label className="usa-label" htmlFor={id}>Where do they live?</label>
@@ -650,6 +660,14 @@ function PlacePicker({ value, onChange }: { value: string; onChange: (id: string
           </option>
         ))}
       </select>
+      {/* The status region is always on the page, so a screen reader reads the line when a choice fills it. */}
+      <div role="status">
+        {place && onlyRead && (
+          <p className="usa-hint" data-testid="text-place-only-read">
+            For {place.name}, this page has the jurisdiction's own answer on {onlyRead}. Its other answers are the federal ones.
+          </p>
+        )}
+      </div>
       <Tip label="Why ask?" testId="button-place-why">
         <p>
           Federal law lets each jurisdiction add to {PLACE_PROGRAMS}: it may cover lawfully residing children and pregnant people
@@ -1260,6 +1278,14 @@ function StatusTool() {
         {step}
       </section>
 
+      {/* The question steps stay on their one question; the notes show with the start, the answers and the full table. */}
+      {!['document', 'code', 'choose', 'list', 'program'].includes(view.step) && (
+        <>
+          <TwoStatusChecks />
+          <RefundRuleStatus />
+        </>
+      )}
+
       <ToolAbout>
 
         <h3>Watch it used</h3>
@@ -1289,7 +1315,11 @@ function StatusTool() {
         </p>
         <h3>Use it with clients</h3>
         <ul>
-          <li>Ask to see the card. The code is on the front, under Category, or on the I-94 as the Class of Admission.</li>
+          <li>For SNAP, Medicaid and other benefits, ask to see the card. The code is on the front, under Category, or on the I-94 as the Class of Admission.</li>
+          <li>
+            For a tax return, the taxpayer answers the status question on Schedule 3-A under penalty of perjury. The rule does not ask
+            a volunteer to check immigration papers or decide the answer.
+          </li>
           <li>The agency decides after it checks status in SAVE. A card's date alone does not settle it.</li>
           <li>
             Start with the food, health and cash lines at the top. Then use the groups: what to apply for now, what to come back for after
@@ -1554,7 +1584,7 @@ function LeadAnswers({ status, place, startDay, headingRef }: { status: Status; 
           const program = PROGRAMS[programIndexById(id)];
           const answered = wordsFor(status, program, place, startDay);
           const fromState = stateNote(program, place ? placeAnswer(place, id, status.id) : null, answered);
-          let more = answered.later ?? fromState ?? null;
+          let more = [answered.later && sentence(answered.later), fromState].filter(Boolean).join(' ') || null;
           if (answered.group === 'after-the-wait') more = [noWaitLine(program), fromState].filter(Boolean).join(' ');
           if (id === 'mcd' && answered.group === 'no') more = 'Emergency Medicaid is open to them';
           return (

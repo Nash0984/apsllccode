@@ -42,12 +42,19 @@ export const versionOn = (record, date) => record.versions.find((version) => ver
 /** Plain ASCII text: the zero-width marks some sources carry (word joiner, zero-width space, byte order mark) are dropped first, then the site's plain-text rule applies. */
 const clean = (text) => plain(text.replace(/[\u2060\u200b\ufeff]/gu, ''));
 
+/** A quote that is a row of a table, such as CMS's "|Washington |Children |Children and pregnant women |", as "Washington: Children; Children and pregnant women", without its footnote marks. */
+function tableRow(quote) {
+  if (!quote.includes('|')) return quote;
+  const [row, ...cells] = quote.split('|').map((cell) => cell.trim().replace(/\*+$/u, '').trim()).filter(Boolean);
+  return cells.length > 0 ? `${row}: ${cells.join('; ')}` : row;
+}
+
 /** The law behind one case, in plain ASCII: the case's own sources, else the version's. */
 function basisOf(entry, version) {
   const own = entry.legal_basis?.length ? entry.legal_basis : (version.legal_basis ?? []);
   const seen = new Set();
   return own
-    .map((item) => ({ label: clean(item.citation), url: item.url, quote: item.quote ? clean(item.quote) : undefined, read: item.retrieved_at }))
+    .map((item) => ({ label: clean(item.citation), url: item.url, quote: item.quote ? tableRow(clean(item.quote)) : undefined, read: item.retrieved_at }))
     .filter((item) => { const key = `${item.label}|${item.url}|${item.quote}`; return seen.has(key) ? false : seen.add(key); });
 }
 
@@ -66,12 +73,14 @@ export function tablesOn(date, records = IMMIGRATION_RULES) {
     if (fed) {
       for (const entry of version.logic.cases) federal.set(`${fed[1]}/${entry.when.args[1]}`, { answer: entry.then, basis: basisOf(entry, version), proposed: version.status === 'draft' });
     } else if (place) {
-      const answers = new Set(version.logic.cases.map((entry) => entry.then));
-      if (answers.size !== 1) throw new Error(`${record.id} gives more than one answer; the page reads one answer per jurisdiction rule.`);
       const list = places.get(place[2]) ?? [];
-      const seen = new Set();
-      const basis = version.logic.cases.flatMap((entry) => basisOf(entry, version)).filter((item) => { const k = `${item.label}|${item.url}|${item.quote}`; return seen.has(k) ? false : seen.add(k); });
-      list.push({ id: record.id, program: place[1], statuses: version.logic.cases.map((entry) => entry.when.args[1]), answer: [...answers][0], sources: basis });
+      // A rule can answer its statuses differently, such as California's Medi-Cal for TPS and for a U visa: one entry for each answer.
+      for (const answer of new Set(version.logic.cases.map((entry) => entry.then))) {
+        const cases = version.logic.cases.filter((entry) => entry.then === answer);
+        const seen = new Set();
+        const basis = cases.flatMap((entry) => basisOf(entry, version)).filter((item) => { const k = `${item.label}|${item.url}|${item.quote}`; return seen.has(k) ? false : seen.add(k); });
+        list.push({ id: record.id, program: place[1], statuses: cases.map((entry) => entry.when.args[1]), answer, sources: basis });
+      }
       places.set(place[2], list);
     }
   }
@@ -80,14 +89,24 @@ export function tablesOn(date, records = IMMIGRATION_RULES) {
   return built;
 }
 
+/**
+ * A jurisdiction's rules on a day, each joined to its page words (an entry of jurisdiction-rules.json) by rule id, and by `answer`
+ * where the rule gives more than one. A rule with no version in force that day is left out.
+ */
+export function placeRulesOn(placeId, texts, date) {
+  const live = tablesOn(date).places.get(placeId) ?? [];
+  return texts.flatMap((text) => live.filter((rule) => rule.id === text.id && (text.answer === undefined || text.answer === rule.answer)).map((rule) => ({ rule, text })));
+}
+
 /** The federal answer for a program and a status on a day: { answer, basis[], proposed }, or undefined when the rules have none. */
 export const federalAnswerOn = (programId, statusId, date) => tablesOn(date).federal.get(`${programId}/${statusId}`);
 
 /**
  * Whether a program opens once the federal five-year wait is over. With no rule of the jurisdiction's own, the federal answer says so.
  * A jurisdiction can cover some people during the wait, so its answer reads "some people" though the program opens to everyone in the
- * status afterward (Pennsylvania and Virginia Medicaid); its entry in jurisdiction-rules.json then carries opensAfterWait. Texas asks
- * for 40 work quarters even after five years, so its entries do not carry it.
+ * status afterward (Pennsylvania and Virginia Medicaid); its entry in jurisdiction-rules.json then carries opensAfterWait. Texas, North
+ * Dakota and South Carolina ask for 40 work quarters even after five years, and Wyoming's answer on that is not confirmed, so their
+ * entries do not carry it.
  */
 export function opensAfterTheWait(federalAnswer, placeRule) {
   if (!placeRule) return federalAnswer === 'W';

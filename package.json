@@ -18,6 +18,7 @@
     "test": "node scripts/check-node-runtime.mjs --preflight && node scripts/check-workspace-tests.mjs && node scripts/check-test-coverage.mjs && pnpm -r --workspace-concurrency=1 --if-present run test",
     "check:agent-memory": "node scripts/check-agent-memory.mjs",
     "claims:check-links": "node --experimental-strip-types scripts/check-citation-links.mjs",
+    "glossary:offline": "pnpm --filter @workspace/applied-policy-systems run glossary:offline",
     "docs:sync": "node scripts/sync-gitbook.mjs",
     "coverage": "node scripts/check-node-runtime.mjs --preflight && mkdir -p coverage && pnpm --filter @workspace/applied-policy-systems exec node --test --experimental-strip-types --experimental-test-coverage --test-coverage-exclude=\"**/tests/**\" --test-coverage-exclude=\"**/node_modules/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=../../coverage/lcov.info \"tests/**/*.test.ts\" \"../../apps/mailer/tests/**/*.test.ts\" \"../../apps/ai-rate-limits/tests/**/*.test.ts\"",
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
