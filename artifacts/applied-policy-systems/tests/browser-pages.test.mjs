@@ -225,7 +225,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.ok(heights.length >= 9, `found ${heights.length} utility answers`);
     heights.forEach((height) => { assert.ok(height >= 24, `an answer is ${height} px tall`); });
 
-    // The answers follow the visitor's day: on January 1, 2027 an asylee loses the Marketplace credit, so the count
+    // The answers follow the visitor's day: on January 1, 2027 an asylee loses the Marketplace credit, so the answer
     // below holds for 2026, as on grahamoneill.com.
     await tool.clock.setFixedTime(new Date('2026-12-26T17:00:00Z'));
     await tool.goto(`${base}/tools/benefits-by-immigration-status`);
@@ -236,10 +236,32 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.getByTestId('input-code').fill('a5');
     await tool.getByTestId('button-code-lookup').click();
     await tool.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
-    assert.match(await tool.getByTestId('text-lead').innerText(), /^14 of 18\s+federal programs they can get now$/);
+    // The answer leads with food, health and cash help in words, never with a count, as on grahamoneill.com.
+    assert.match(await tool.getByTestId('text-lead').innerText(), /^Food, health and cash help under federal rules/);
+    assert.match(await tool.getByTestId('lead-snap').innerText(), /No\.$/);
+    assert.doesNotMatch(await tool.getByTestId('panel-detail').innerText(), /\d+ of 18/, 'no score');
+    assert.deepEqual(await tool.locator('.status-group h2').allInnerTexts(), ['Can get now', 'Depends on the person or the place', 'Cannot get']);
     await tool.goBack();
     await tool.getByTestId('input-code').waitFor();
     assert.ok(await fits(), 'the immigration lookup overflows at 390px');
+
+    // A green card's Resident Since date turns the five-year wait into a day.
+    await tool.goto(`${base}/tools/benefits-by-immigration-status?step=document`);
+    await tool.getByTestId('radio-document-i551').check();
+    await tool.getByTestId('button-continue').click();
+    await tool.getByTestId('input-code').fill('IR1');
+    await tool.getByTestId('input-start-month').fill('3');
+    await tool.getByTestId('input-start-day').fill('3');
+    await tool.getByTestId('input-start-year').fill('25');
+    await tool.getByTestId('button-code-lookup').click();
+    await tool.getByTestId('text-wait-ends').filter({ hasText: 'The five-year wait ends March 3, 2030 at the latest.' }).waitFor();
+    assert.match(await tool.getByTestId('lead-snap').innerText(), /From March 3, 2030 at the latest\./);
+    await tool.getByTestId('button-change-start-day').click();
+    await tool.getByTestId('input-start-year').fill('2019');
+    await tool.getByTestId('button-show-wait').click();
+    await tool.getByTestId('text-wait-ends').filter({ hasText: 'The five-year wait ended March 3, 2024.' }).waitFor();
+    assert.equal(await tool.getByTestId('group-now').getByTestId('row-program-snap').count(), 1, 'SNAP moves to the programs they can get now');
+    assert.ok(await fits(), 'the immigration answer overflows at 390px');
 
     await tool.goto(`${base}/tools/medical-exemption-form-checker`);
     await tool.getByTestId('button-start').click();
@@ -359,7 +381,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
         const row = dated.locator('tbody tr').filter({ hasText: 'Cuban or Haitian entrant' }).first();
         return (await row.locator('td[data-label="Medicare"]').getAttribute('title')) ?? '';
       };
-      assert.match(await openMedicare('2026-12-31'), /Medicare: Some people or some places/u);
+      assert.match(await openMedicare('2026-12-31'), /Medicare: With enough Social Security work credits until January 1, 2027/u);
       assert.match(await openMedicare('2027-01-01'), /Medicare: Yes/u);
     } finally {
       await dated.close();
