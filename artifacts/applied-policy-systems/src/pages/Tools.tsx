@@ -90,7 +90,7 @@ const TOOLS: Tool[] = [
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
-    answers: 'What a benefits word means in plain words and the rule behind it, whether a notice reads plainly, and whether a text message is short enough and free of scam patterns.',
+    answers: 'What a benefits word means in plain words and the rule behind it, whether a notice reads plainly, and whether a text message is short enough and free of scam patterns. It also prints a checklist for answering an IRS letter or fixing a rejected e-file.',
     purpose: 'Hard words in notices lead people to stop reading, miss a deadline and lose help. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
     forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
     where: IN_BROWSER,
@@ -127,7 +127,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the partner reporting system',
     testId: 'link-tool-partner-change-reporting-run',
-    answers: 'A household answers one short screening and can apply for covered benefits and tax credits available where it lives, including Philadelphia city programs. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review them and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to previews of the federal return and the jurisdiction return. The previews are not ready to file.',
+    answers: 'A household answers one short screening and can apply for six programs at once, including SNAP, Medicaid, WIC and heating help, answering each question once. It also sees whether SNAP can come within 7 days. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review them and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to previews of the federal return and the jurisdiction return. The previews are not ready to file.',
     purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. This lets that organization send it to the agency only with the person\'s yes, so the person does not carry papers between them. The application asks each question once for every program, so a household does not repeat the same facts for each benefit.',
     forWhom: 'Households applying for benefits, community organizations, agency caseworkers and the people whose hours they report',
     where: OWN_SITE,
@@ -136,11 +136,12 @@ const TOOLS: Tool[] = [
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-partner-change-reporting-note">
-          Apply for benefits and the API directory are open to anyone. Organizations send reports through the signed
-          API that the directory describes, so the site has no form for sending one, and a person gives consent with a
-          one-time code. The staff screens need a staff account, and staff can review Medicaid records before asking for more. The organizations, cases and keys are sample records, the application saves the name, answers and
-          contact details you enter, and the tax return fields are real fields, so do not enter personal information
-          anywhere on the public copy.
+          Anyone can try the application with a made-up agency, and nothing typed there is saved. The API directory is
+          open to anyone too. Organizations send reports through the signed API that the directory describes, so the site
+          has no form for sending one, and a person gives consent with a one-time code. The staff screens need a staff
+          account, and staff can review Medicaid records before asking for more.
+          The organizations, cases and keys are sample records, and the tax return fields are real fields, so do not
+          enter personal information anywhere on the public copy.
         </p>
       </details>
     ),

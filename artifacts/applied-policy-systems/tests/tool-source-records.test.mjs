@@ -1,6 +1,7 @@
 // Every tool source shows the day it was last checked, and a link to an Internet Archive copy says so from a data
 // field. The Source changes page lists each change to a source, newest first, and the repository changelog matches it.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ARCHIVED_COPY_LABEL, readableDate, sourceRecordNote } from '../src/tools/source-record.ts';
@@ -10,12 +11,19 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const readJson = (path) => JSON.parse(read(path));
 const ARCHIVE_PREFIX = 'https://web.archive.org/web/';
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const TOOLS = '../src/tools/';
 
 test('the source note says when a source was checked and whether it is an archived copy', () => {
   assert.equal(readableDate('2026-12-19'), 'December 19, 2026');
   assert.equal(sourceRecordNote({ checkedOn: '2026-12-19' }), 'last checked December 19, 2026');
   assert.equal(sourceRecordNote({ checkedOn: '2026-12-19', archivedCopy: true }), `${ARCHIVED_COPY_LABEL}; last checked December 19, 2026`);
   assert.equal(sourceRecordNote({}), null);
+});
+
+test('the source record helper is the Applied Policy Systems copy, unchanged', () => {
+  // Both sites show sources the same way. This is the SHA-256 of the file in Nash0984/apsllccode, compared on
+  // 2026-12-25. A change here must also be made there; then record the new hash.
+  assert.equal(createHash('sha256').update(read(`${TOOLS}source-record.ts`)).digest('hex'), '63e6475c562383cbd05828bca22ab4d766152591333452d38dcbb736605f1010');
 });
 
 test('a source marks an Internet Archive copy in its data, never by its address alone', () => {

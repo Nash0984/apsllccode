@@ -5,7 +5,7 @@ import './support/qc-platform-hooks.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { crossEnrollment, summaryLead, PROGRAMS } from '../src/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
+import { crossEnrollment, planStep, summaryLead, PROGRAMS } from '../src/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
 import { evaluateHousehold } from '../src/tools/tax-credits-and-benefits-screening/household.js';
 import { snapHousehold } from '../src/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { SAMPLE_HOUSEHOLD } from '../src/tools/tax-credits-and-benefits-screening/sample-family.js';
@@ -47,6 +47,24 @@ test('the SNAP result opens school meals with no application, Summer EBT and WIC
   assert.match(row(summary, 'wic').opensFrom, /^Once they get SNAP, that meets WIC's income test\.$/);
 });
 
+test('an adult over the Medicaid limit in DC: the summary and the family\'s plan say where to apply', () => {
+  const alone = { maritalStatus: 'single', taxpayer: { age: 40, number: 'ssn_work' }, keepsUpHome: true, people: [] };
+  const single = row(crossEnrollment(visit({ input: { ...alone, wagesCents: 2300000, otherIncome: false }, who: evaluateHousehold(alone), jurisdiction: 'DC', county: '' })), 'medicaidAndChip');
+  assert.equal(single.outcome, 'cant_tell');
+  assert.equal(single.answer, 'income is over the Medicaid limit, but the Healthy DC Plan may cover the one person');
+  assert.equal(planStep(single), 'Apply for the Healthy DC Plan at DC Health Link.');
+  // $45,000 for 3: the children are under DC's limit and the parent is over it.
+  const family = row(crossEnrollment(visit({ input: { ...input, wagesCents: 4500000 }, jurisdiction: 'DC', county: '' })), 'medicaidAndChip');
+  assert.equal(family.outcome, 'likely');
+  assert.equal(family.answer, '2 of 3 people. The Healthy DC Plan may cover 1 of 3 people');
+  assert.match(family.nextStep, / For an adult over the Medicaid limit: apply for the Healthy DC Plan at DC Health Link\.$/u);
+  assert.match(planStep(family), /^Apply at the Medicaid office .* apply for the Healthy DC Plan at DC Health Link\.$/u);
+  // The same family elsewhere gets the usual words.
+  const elsewhere = row(crossEnrollment(visit({ input: { ...input, wagesCents: 4500000 } })), 'medicaidAndChip');
+  assert.equal(elsewhere.answer, '2 of 3 people');
+  assert.equal(planStep(elsewhere), 'Apply at the Medicaid office where you live or at HealthCare.gov.');
+});
+
 test('without the SNAP consent, no program is opened through SNAP', () => {
   const summary = crossEnrollment(visit({ uses: { ...ALL, snap: false } }));
   assert.equal(row(summary, 'snap').outcome, 'not_consented');
@@ -65,7 +83,7 @@ test('no consent to use: nothing is checked, and the lead says so', () => {
   assert.equal(summaryLead(summary), 'No benefits checks ran because the taxpayer did not consent to the site using return information for them. The tax return still goes ahead.');
 });
 
-test('no State in Part I: SNAP still runs on federal figures, and the State programs wait for the place', () => {
+test('no State in the intake: SNAP still runs on federal figures, and the State programs wait for the place', () => {
   const summary = crossEnrollment(visit({ jurisdiction: '' }));
   assert.equal(row(summary, 'snap').outcome, 'likely');
   assert.ok(summary.rows.filter((entry) => entry.id !== 'snap').every((entry) => entry.outcome === 'needs_place'));
@@ -84,12 +102,45 @@ test('a signed consent to disclose makes the referral the next step for SNAP and
   assert.equal(row(summary, 'medicaidAndChip').nextStep, `Referral ready for ${agency}, on the signed consent to disclose.`);
 });
 
-test('where the rules hold no TANF income limit yet, TANF is not checked, and the lead does not count it as can\'t tell', () => {
-  const summary = crossEnrollment(visit({ jurisdiction: 'ID', county: '' }));
+test('the family\'s plan tells the family what to do for each program, with no application where SNAP or the school does the work', () => {
+  const plan = Object.fromEntries(crossEnrollment(visit({ referralAgency: 'the agency' })).rows.map((entry) => [entry.id, planStep(entry)]));
+  assert.equal(plan.snap, 'Apply at the SNAP office where you live.');
+  assert.equal(plan.schoolMeals, 'Once you get SNAP, your child gets free school meals. You do not need to apply.');
+  assert.match(plan.summerEbt, /your child is signed up once you get SNAP/);
+  assert.ok(Object.values(plan).every((words) => !/consent|referral|the family|the household/i.test(words)));
+  const noSnap = crossEnrollment(visit({ uses: { ...ALL, snap: false } }));
+  assert.equal(planStep(row(noSnap, 'schoolMeals')), "Fill out the school meals form from your child's school.");
+});
+
+test('when SNAP is not likely, the summary gives the SNAP check\'s own reason and next step', () => {
+  const at = (extra) => {
+    const snap = snapScreen({ ...SAMPLE_HOUSEHOLD, ...extra });
+    return row(crossEnrollment(visit({ snap: { ...snapLikely, likely: snap.eligible, notLikely: snapNotLikely(snap), benefitCents: snap.benefitCents } })), 'snap');
+  };
+  const over = at({ wagesCents: 6000000 });
+  assert.deepEqual([over.outcome, over.answer, over.nextStep], ['not_likely', 'wages are over Pennsylvania\'s SNAP limit', 'The SNAP agency decides.']);
+  assert.equal(at({ wagesCents: 4500000 }).answer, 'income after costs is too high for a SNAP amount');
+  assert.equal(at({ jurisdiction: 'KS', liquidResourcesCents: 500000 }).answer, 'cash and bank accounts are over the SNAP limit');
+  const unplaced = at({ wagesCents: 4500000, jurisdiction: '' });
+  assert.match(unplaced.answer, /federal SNAP limit, but many jurisdictions use a higher one/);
+  assert.match(unplaced.nextStep, /^Apply anyway/);
+});
+
+test('where the rules hold no TANF income limit, TANF is not checked, and the lead does not count it as can\'t tell', () => {
+  // The rules hold a test for the 50 States and DC. Guam is not among the places the intake offers, so it stands in for a place with none.
+  const summary = crossEnrollment(visit({ jurisdiction: 'GU', county: '', uses: { snap: true, tanf: true } }));
   assert.equal(row(summary, 'tanf').outcome, 'not_held');
-  assert.equal(summary.checked, 6);
+  assert.equal(summary.checked, 1);
   assert.equal(summary.cantTell, 0);
-  assert.equal(summaryLead(summary), 'The intake checked 6 of 7 benefits programs: the family may qualify for 6.');
+  assert.equal(summaryLead(summary), 'The intake checked 1 of 7 benefits programs: the family may qualify for 1.');
+});
+
+test('TANF reads the rent and where in New York the family lives', () => {
+  const at = (extra) => row(crossEnrollment(visit({ input: { ...input, wagesCents: 900 * 12 * 100, ...extra }, jurisdiction: 'NY', county: '' })), 'tanf').outcome;
+  // New York City counts rent to $400 for 3: $389 + $400 + $150 off pay, so pay under $939 passes, and with no rent pay under $539.
+  assert.equal(at({ rentCents: 100000, newYorkArea: 'new-york-city' }), 'likely');
+  assert.equal(at({ rentCents: 0, newYorkArea: 'new-york-city' }), 'not_likely');
+  assert.equal(at({ rentCents: 100000, newYorkArea: 'rest-of-state' }), 'cant_tell');
 });
 
 test('a consent signed only for checks that cannot run says so, and never says no consent was signed', () => {
@@ -99,7 +150,7 @@ test('a consent signed only for checks that cannot run says so, and never says n
   assert.equal(summary.checked, 0);
   assert.equal(summary.consented, 1);
   assert.equal(summaryLead(summary), 'The taxpayer signed a consent to use, but none of the selected checks could run. Each row explains why.');
-  const onlyTanf = crossEnrollment(visit({ jurisdiction: 'ID', county: '', uses: Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'tanf'])) }));
+  const onlyTanf = crossEnrollment(visit({ jurisdiction: 'GU', county: '', uses: Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'tanf'])) }));
   assert.equal(summaryLead(onlyTanf), 'The taxpayer signed a consent to use, but none of the selected checks could run. Each row explains why.');
 });
 

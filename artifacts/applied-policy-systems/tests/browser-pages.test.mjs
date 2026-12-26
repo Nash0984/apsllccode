@@ -175,10 +175,11 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.match(await row('year-row-state'), /^Pennsylvania earned income credit\s*\$732$/);
     assert.equal(await row('text-year-total'), '$17,471');
     assert.match(await row('year-row-snap'), /SNAP, \$539 a month for 12 months\s*\$6,468/);
-    // The family's plan names each program to follow up, what to bring and where no application is needed.
-    assert.match(await row('plan-snap'), /^SNAP food benefits\. Referral ready[\s\S]*Bring: Photo ID[\s\S]*7 CFR 273\.2\(f\)\(1\)/);
-    assert.match(await row('plan-schoolMeals'), /No application once the family gets SNAP[\s\S]*Nothing to bring for that\.$/);
-    assert.match(await row('plan-liheap'), /asks the agency what to bring\.$/);
+    // The family's plan names each program to follow up, what to bring and where no application is needed. Dec 26, 2026,
+    // as on grahamoneill.com: the plan speaks to the family it is handed to.
+    assert.match(await row('plan-snap'), /^SNAP food benefits\. Apply at the SNAP office where you live\.[\s\S]*Bring: Photo ID[\s\S]*7 CFR 273\.2\(f\)\(1\)/);
+    assert.match(await row('plan-schoolMeals'), /Once you get SNAP, your child gets free school meals\. You do not need to apply\. Nothing to bring for that\.$/);
+    assert.match(await row('plan-liheap'), /Ask what to bring\. Each office sets its own list\.$/);
     assert.equal(await tool.getByTestId('plan-tanf').count(), 0, 'a program not likely is not in the plan');
     await tool.getByTestId('button-print-plan').waitFor();
     // How the results were checked: both second checks agree, the consent rule, and nothing sent.
@@ -291,7 +292,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     await tool.goBack();
     await tool.getByTestId('input-lookup-search').waitFor();
     // Dec 25, 2026, as on grahamoneill.com: a text that looks like a scam says so and tells someone who got it what to
-    // do, and the fourth tab builds a cure packet.
+    // do, and the fourth tab, IRS letter help, builds a checklist.
     await tool.goto(`${base}/tools/plain-language-public-benefits-glossary?view=text`);
     await tool.getByTestId('button-sample-risky').click();
     await tool.getByTestId('text-message-verdict').filter({ hasText: /^This looks like a scam text\. It misses 8 checks of 9\./u }).waitFor();

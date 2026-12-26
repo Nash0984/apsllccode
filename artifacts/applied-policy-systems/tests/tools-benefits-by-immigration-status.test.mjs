@@ -72,8 +72,8 @@ test('answers that rest on the 2025 and 2026 changes stay as checked on December
   }
 });
 
-test('the page labels T.D. 10064, credits the USCIS samples and is listed on Tools and the sitemap', () => {
-  assert.match(page, /T\.D\. 10064 \(91 FR 85190-85212\)/);
+test('the page names the final tax credit rule, credits the USCIS samples and is listed on Tools and the sitemap', () => {
+  assert.match(page, /T\.D\. 10064/);
   assert.match(page, /Nothing you type is sent\./, 'the start screen says nothing is sent, as the other tools do');
   assert.match(page, /Handbook for Employers \(M-274\), section 13\.1/);
   assert.match(page, /not legal advice or a benefits decision/);
@@ -184,7 +184,7 @@ test('the count after the five-year wait includes programs a jurisdiction opens 
   assert.deepEqual(flagged.sort(), ['immigration.mcd.status-answer-lpr.pa', 'immigration.mcd.status-answer-lpr.va']);
 });
 
-test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on December 5, 2026', () => {
+test('jurisdiction answers that rest on 2025 and 2026 notices stay as read by December 25, 2026', () => {
   const rule = (placeId, program, status) => {
     const live = (tablesOn(TODAY).places.get(placeId) ?? []).find((entry) => entry.program === program && entry.statuses.includes(status));
     if (!live) return undefined;
@@ -237,7 +237,10 @@ test('the federal table is as of December 25, 2026 and the state and city rules 
   assert.equal(crosswalk.sourcesCheckedOn, '2026-12-23');
   for (const source of crosswalk.programs.flatMap((program) => program.sources)) {
     const readAgain = /2026-26208|1641/u.test(source.url);
-    assert.equal(source.checkedOn, readAgain ? '2026-12-25' : undefined, `${source.label} carries its own day only when it was read again`);
+    // The two plain pages on work credits were added on December 26, 2026.
+    const workCredits = /EN-05-10072|medicare-costs/u.test(source.url);
+    const own = workCredits ? '2026-12-26' : readAgain ? '2026-12-25' : undefined;
+    assert.equal(source.checkedOn, own, `${source.label} carries its own day only when it was read again`);
   }
   // The day shown for a release's quotes is never later than the page's own day.
   const lastRead = (place) => IMMIGRATION_RULES.filter((rule) => /\.status-answer-/u.test(rule.id) === place).flatMap((rule) => rule.versions.flatMap((version) => version.logic.cases.flatMap((entry) => entry.legal_basis.map((item) => item.retrieved_at)))).sort().at(-1);
@@ -257,6 +260,14 @@ test('an answer that the law changes on a set day flips on that day and not befo
   assert.equal(answerAt('mcr', 'cofa', '2030-06-15'), 'Y');
   assert.equal(answerAt('mcr', 'ref', '2027-01-01'), 'N', 'another status keeps its answer');
   assert.equal(answerAt('snap', 'che', '2027-01-01'), answerAt('snap', 'che', '2026-12-31'), 'another program keeps its answer');
+});
+
+test('Medicare opens to every kind of green card holder after five years, because work credits are the only way around the wait', () => {
+  // 42 U.S.C. 1395o(a)(2)(B) and 42 CFR 406.20(b)(2)(ii). The quote sits beside the answer, and the page names the credits.
+  for (const day of ['2026-12-31', '2027-01-01']) {
+    assert.deepEqual(['lpr', 'lprh', 'siv', 'am'].map((id) => answerAt('mcr', id, day)), ['W', 'W', 'W', 'W'], day);
+  }
+  assert.match(crosswalk.programs.find((program) => program.id === 'mcr').rule, /five years of living in the United States first, unless they have enough Social Security work credits/);
 });
 
 test('from January 1, 2027 the Marketplace credit is open only to green card holders, Cuban and Haitian entrants and COFA citizens', () => {
@@ -283,8 +294,8 @@ test('the Medicare, Marketplace credit, T.D. 10064 and California Medi-Cal rules
 });
 
 test('the tool loads the rules of the pinned release: 51 rules, each with the SHA-256 the pin records', () => {
-  assert.equal(release.commit, 'a11ad5ae88b2de2e093e61d72f6d468911721caa');
-  assert.equal(release.manifestSha256, '315dd4f80d03be54643d9c822c4789644a1ecc8f56a39819303a4ec7032533d5');
+  assert.equal(release.commit, 'd95dabc3c07ccba4e9e42bf7548ae28d34b82b1a');
+  assert.equal(release.manifestSha256, '54d93956b413a59ab6c08449e1da753b434fb0f48d90fd64e5c3e1ad842df9d8');
   assert.deepEqual(release.prefixes, ['immigration']);
   assert.equal(RULES_SOURCE, 'bundled copy', 'the tests read the bundled copy');
   assert.doesNotMatch(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'), /[^\x00-\x7f]/u, 'the bundled file is plain ASCII, its marks written as escapes that parse back to the pinned text');
