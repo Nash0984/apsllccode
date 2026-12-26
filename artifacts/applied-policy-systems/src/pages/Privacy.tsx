@@ -52,7 +52,7 @@ export default function Privacy() {
           Free Tax Prep Roundtable runs on a separate site. Its browser checks block common taxpayer-ID, email, and
           phone patterns before searches or correction reports are sent, but they do not reliably detect names or
           addresses. Valid searches go to that site&apos;s server, and correction reports are saved there for moderator
-          review. That site&apos;s privacy notice governs information submitted there.
+          review.
         </p>
         <p>
           The Benefits Quality Control System runs on its own site, hosted by Railway. It holds practice cases. If you

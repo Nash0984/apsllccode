@@ -346,10 +346,9 @@ export function ToolWalkthrough({ video, preload }: { video: ToolVideo; preload?
       poster={`${video.file}-poster.jpg`}
       title={video.title}
       seconds={video.seconds}
-      width={video.narrated ? 1920 : 1280}
-      height={video.narrated ? 1080 : 800}
+      width={1280}
+      height={800}
       shows={video.shows}
-      narrated={video.narrated}
       preload={preload}
       testId={`video-${video.file}`}
     />

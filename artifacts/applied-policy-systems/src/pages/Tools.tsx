@@ -131,7 +131,6 @@ const TOOLS: Tool[] = [
     purpose: 'Volunteers often search separate IRS publications during a live tax-site visit. This keeps the answers, numbers, and source citations in one place, while blocking Social Security numbers, emails, and phone numbers in the browser before search or feedback is sent.',
     forWhom: 'VITA and TCE volunteers, quality reviewers, and site coordinators',
     where: OWN_SITE,
-    video: TOOL_VIDEOS['free-tax-prep-roundtable'],
     guides: ['verify-what-the-rules-require'],
     more: (
       <details className="tools-tip">

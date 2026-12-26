@@ -309,24 +309,6 @@
         "artifacts/applied-policy-systems/src/styles/uswds-theme.scss": "9f6617f040935214e86208d964ac1446e40c92bd44e3672913fb08197e2bb691",
         "artifacts/applied-policy-systems/src/styles/uswds-tools.css": "48f7eeab4518091c1cb715e73be0cb213f68ca1e7f9f536ab19fdaf4ed869b88"
       }
-    },
-    "free-tax-prep-roundtable": {
-      "recordedFrom": "16a6ee51dfcc63a873205f7b5fd20e19c84f1a63",
-      "recordedOn": "2026-12-26",
-      "files": {
-        "artifacts/applied-policy-systems/scripts/record-tool-videos/free-tax-prep-roundtable.mjs": "ce23938c8cfa4e8ed5350f1b4a441095a7b177cd9db441f1fc19f3349767e775",
-        "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs": "d68f21fce1320f2600aa64699d96bec40c3a7343184fe3680b4af036b25451e4",
-        "artifacts/applied-policy-systems/src/App.tsx": "e5276d6a07d77d1be6273fffcac060f7bb33a046b2fd81be8b5cb8a229e94ffe",
-        "artifacts/applied-policy-systems/src/components/Layout.tsx": "da81af9a7de21688d50037458268cff04d98c5919aa272e6a334dd198ed7c1bd",
-        "artifacts/applied-policy-systems/src/components/tool-parts.tsx": "b08c5ca1be4655b8bf8f2059b50f2c87c9e0e7798409d0d0653d1f014369436e",
-        "artifacts/applied-policy-systems/src/main.tsx": "037bb0327654e58329527d313ef511ad23db35fa03decd7c4e197d56ce85fa16",
-        "artifacts/applied-policy-systems/src/pages/Tools.tsx": "e80a5d223593919235a669ec296f2bbedf33d9465d3ffd6bab4e9c210a33ddb0",
-        "artifacts/applied-policy-systems/src/pages/tools/tools.css": "48c8099dc11184ca0f5a62caf183b1b57e8650101619e65fbee035d466b2859a",
-        "artifacts/applied-policy-systems/src/styles/responsive-layout.css": "283044ef9e70325e204b5574291c6a9a7db59b599e2f184fea96d50335f01493",
-        "artifacts/applied-policy-systems/src/styles/tool-pages.css": "3775ac62407c457cccd736d2d35fb8b6a2038e723ffcd5f476887eea7e482360",
-        "artifacts/applied-policy-systems/src/styles/uswds-theme.scss": "ef29b27b86caaf8cb948c1e361093d87e2750778331b6e6e3b7b9d0e6e8bd3b1",
-        "artifacts/applied-policy-systems/src/styles/uswds-tools.css": "993fad3e32fa35a4a6afaac72c1ead11d70d82c33b3715bf0e3e5f8be00285e9"
-      }
     }
   }
 }
