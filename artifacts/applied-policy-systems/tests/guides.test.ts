@@ -145,7 +145,7 @@ test('the recipient security guide has 17 tested requirements, dated facts and m
   // Printable ASCII and line breaks only: no curly quotes, en dashes or em dashes.
   assert.doesNotMatch(text + listed.title + listed.summary, /[^\x20-\x7e\n]/);
   ['$1.551 billion', '$291.3 million', '$159.3 million', 'July 1, 2018 to December 9, 2026', 'all 105 counties', 'Comments on the proposed rule closed December 22, 2026',
-    'in the preamble only', 'gives no date', 'may be affected', 'price them as options until it is final'].forEach((fact) => assert.ok(prose.includes(fact), fact));
+    'in the preamble, but not in the rule text', 'gives no date', 'may be affected', 'price them as options until it is final', 'The rest is our advice', 'Let staff use a safe contact'].forEach((fact) => assert.ok(prose.includes(fact), fact));
   // From closing public access on December 8 to the separate path on December 19 and the order on December 21.
   assert.ok(prose.includes('December 19, 11 days after') && prose.includes('order 13 days after'));
   assert.equal(text.match(/\{PROPOSED\}/g)?.length, 4, 'each EBT card requirement cites the proposal');
