@@ -217,3 +217,11 @@ test('Publication 501: a child born during the year lived with the filer more th
   assert.throws(() => checkHouseholdPeople(household([baby({ monthsInHome: 1, bornOrDied: true })])), /months/u);
   assert.throws(() => checkHouseholdPeople(household([baby({ monthsInHome: 3, bornOrDied: true, monthsAlive: 2 })])), /months/u);
 });
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test('a full-time student child qualifies through age 23 and not at 24 (26 U.S.C. 152(c)(3)(A)(ii))', () => {
+  const kid = (age) => ({ relationship: 'child', age, monthsInHome: 12, number: 'ssn_work', citizenOrResident: true, student: true, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false });
+  const person = (age) => evaluateHousehold({ maritalStatus: 'single', taxpayer: { age: 50, number: 'ssn_work' }, keepsUpHome: true, people: [kid(age)] }).people[0];
+  assert.equal(person(23).tests.age.pass, true);
+  assert.equal(person(24).tests.age.pass, false);
+});

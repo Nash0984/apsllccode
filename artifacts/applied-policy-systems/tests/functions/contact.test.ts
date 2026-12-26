@@ -136,3 +136,14 @@ test("the site and its contact messages show only the public contact address", (
   }
   assert.match(readFileSync(join(root, "src/components/Layout.tsx"), "utf8"), /CONTACT_EMAIL = 'contact@appliedpolicysystems\.com'/);
 });
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test("a message with a bad email address or only spaces is refused before any send", async () => {
+  const m = mailer(() => Response.json({ ok: true }));
+  const handle = createContactHandler(Date.now, async () => ({ ok: true, tokenHash: fakeTokenHash }));
+  for (const body of [{ ...valid, email: "not-an-email" }, { ...valid, message: "   " }]) {
+    const res = await quietly(() => handle({ request: post("/api/contact", body), env: { MAILER: m.binding } as any }));
+    assert.strictEqual(res.status, 400, JSON.stringify(body));
+  }
+  assert.strictEqual(m.calls.length, 0);
+});

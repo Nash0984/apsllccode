@@ -347,3 +347,12 @@ test('a Medicaid citation names each paragraph once', () => {
   });
   assert.equal(medicaidCitation(CHECKS.find((check) => check.id === 'signers')).label, '42 CFR 435.557(f)(1)(i)');
 });
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test('a form that leaves out one required signer does not follow the rule, and an unanswered part is counted', () => {
+  const signers = CHECKS.find((check) => check.id === 'signers');
+  const required = signers.ask.answers.filter((answer) => answer.required).map((answer) => answer.id);
+  assert.ok(required.length > 1);
+  assert.equal(evaluate(signers, required.slice(1)).verdict, 'leaves-out');
+  assert.match(summarize([pick('signers', 'no-limit'), null]), /Check 1 part on the form again\./);
+});

@@ -332,3 +332,12 @@ test('a search finds a Spanish term with or without its accent marks', () => {
   assert.ok(names('notificacion de accion tomada').includes(id));
   assert.ok(names('notificación de acción tomada').includes(id));
 });
+
+// Dec 25, 2026: a deliberate break in the code under test went unnoticed until this check was added.
+test('a .gov name inside another site is not official, and a missing sender alone is not a scam', () => {
+  assert.equal(isOfficialHost('snap.gov.example.com'), false);
+  assert.deepEqual(checkTextMessage('PA DHS SNAP reminder: renew at dhs.pa.gov.renew-now.com by Jan 15.', 'en').unofficialWebsites, ['dhs.pa.gov.renew-now.com']);
+  const plainReminder = checkTextMessage('Your renewal is due January 15.', 'en');
+  assert.equal(plainReminder.checks.find((check) => check.id === 'sender').passed, false);
+  assert.equal(plainReminder.looksLikeScam, false);
+});
