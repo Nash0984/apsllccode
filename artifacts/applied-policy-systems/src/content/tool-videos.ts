@@ -18,23 +18,23 @@ export const TOOL_VIDEOS = {
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',
     title: 'Benefits by Immigration Status',
-    seconds: 46,
+    seconds: 51,
     shows:
-      'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from the sample card, and 13 of 18 federal programs come back. Picking Pennsylvania adds its own rules, for 14 of 18. The SNAP row opens to show the rule and its primary sources.',
+      'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from the sample green card. Food, health and cash help come first, then picking Pennsylvania adds its own rules. The video shows what has to wait and who does not, and opens the SNAP row to show the rule and its primary sources.',
   },
   'medical-exemption-form-checker': {
     file: 'medical-exemption-form-checker',
     title: 'Medical Exemption Form Checker',
-    seconds: 125,
+    seconds: 110,
     shows:
-      'A clinic gets a medical exemption form for SNAP and Medicaid, starting from the Tools page. "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then the form is checked against both rules, 8 questions in all: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The review finds 4 of 8 parts don\'t fully match, gives one line for each program, opens what the rule says about a diagnosis with its source, and ends on the model form and a one-page letter a provider can sign.',
+      'A clinic checks a SNAP and Medicaid medical exemption form, starting from the Tools page. "Do I need a form?" shows ways to skip a form, each linked to its rule. Then the clinic reads a photo of a sample form locally in the browser without uploading it. The checker picks answers for 7 of 8 questions, citing the line it read, and the clinic picks the remaining answer. The review finds 7 of 8 parts of the form don\'t fully match the federal rule, shows one line for each program and the diagnosis rule with its source, and ends on the model form and a one-page letter a provider can sign.',
   },
   'plain-language-public-benefits-glossary': {
     file: 'plain-language-public-benefits-glossary',
     title: 'Plain Language Benefits Glossary',
-    seconds: 52,
+    seconds: 92,
     shows:
-      'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the primary source, then eCIS, Pennsylvania\'s benefit system. Then the draft notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source.',
+      'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the source, then eCIS, Pennsylvania\'s benefit system. The practice notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix with sources. Then the office\'s planned text message is checked, catching 3 problems: a shortened link, calling itself a notice, and a link that is not an official .gov site.',
   },
   'tax-and-benefits-policy-navigator': {
     file: 'tax-and-benefits-policy-navigator',
