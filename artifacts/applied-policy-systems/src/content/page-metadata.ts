@@ -2,8 +2,11 @@ import type { SiteMetadata } from '../../../../lib/website-metadata/page-metadat
 
 const SITE = 'Applied Policy Systems';
 
+/** Search results cut a title near 75 characters, so a long page title goes without the site's name. */
+const MAX_TITLE_LENGTH = 75;
 function page(title: string, description: string) {
-  return { title: `${title} | ${SITE}`, description };
+  const withSite = `${title} | ${SITE}`;
+  return { title: withSite.length <= MAX_TITLE_LENGTH ? withSite : title, description };
 }
 
 export const APS_METADATA = {
@@ -28,8 +31,8 @@ export const APS_METADATA = {
     '/guides/guardrails-that-protect-access': page('Guardrails that protect access', 'Where AI fits in SNAP and Medicaid eligibility work, and seven guardrails that keep eligible people enrolled, each tied to its federal rule.'),
     '/guides/access-metrics-for-ai-tools': page('Access metrics for AI tools', 'Seven measures that show whether an AI tool in a benefits program keeps eligible people enrolled, with how to count each one.'),
     '/guides/questions-to-ask-an-ai-vendor': page('Questions to ask an AI vendor', '14 questions an AI vendor should answer in writing before an agency buys a tool for SNAP or Medicaid, and the contract terms to require.'),
-    '/guides/checks-to-write-into-a-vendor-contract': page('Checks to write into a vendor contract', 'Eight checks to test before you accept a SNAP or Medicaid eligibility system or call center, each with its federal rule, plus a one-page checklist.'),
-    '/guides/sample-test-cases-for-missing-wages': page('Sample test cases for missing wages', '13 SNAP and Medicaid test cases with expected results that show why a blank wage box is not zero, with the math by hand and a one-page test sheet.'),
+    '/guides/checks-to-write-into-a-vendor-contract': page('Vendor Contract Checks for SNAP and Medicaid Systems', 'Eight checks to test before you accept a SNAP or Medicaid eligibility system or call center, each with its federal rule, plus a one-page checklist.'),
+    '/guides/sample-test-cases-for-missing-wages': page('Test Cases for Missing Wages in SNAP and Medicaid', '13 SNAP and Medicaid test cases with expected results that show why a blank wage box is not zero, with the math by hand and a one-page test sheet.'),
     '/guides/state-access-options': page('Jurisdiction choices in public benefits', 'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.'),
     '/guides/prwora-final-rule-operational-readiness': page('PRWORA final rule readiness for agencies', 'Operational readiness for Treasury\'s December 23, 2026 refundable credit rule (T.D. 10064) across revenue and human services agencies.'),
     '/guides/verify-what-the-rules-require': page('Verify what the rules require', 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.'),

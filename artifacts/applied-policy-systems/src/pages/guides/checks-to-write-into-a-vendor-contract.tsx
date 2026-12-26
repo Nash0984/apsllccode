@@ -119,7 +119,7 @@ export default function ChecksToWriteIntoAVendorContract() {
       </p>
       <p>
         Want the short version? <a href="#one-page-checklist">Go to the one-page checklist</a>. Need cases to test with?
-        Start with our <Link className="usa-link" to={guidePath('sample-test-cases-for-missing-wages')}>sample test cases for missing wages</Link>.
+        Start with our <Link className="usa-link" to={guidePath('sample-test-cases-for-missing-wages')}>Test Cases for Missing Wages in SNAP and Medicaid</Link>.
       </p>
 
       <h2 id="checks-on-the-handoff">Four checks on the handoff</h2>

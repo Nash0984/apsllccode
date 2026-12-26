@@ -36,14 +36,14 @@ export const GUIDES = [
   },
   {
     slug: 'checks-to-write-into-a-vendor-contract',
-    title: 'Checks to write into a vendor contract',
+    title: 'Vendor Contract Checks for SNAP and Medicaid Systems',
     summary:
       'Eight checks an agency can test before it accepts an eligibility system or call center, each with its SNAP and Medicaid rule, and a checklist that prints on one page.',
     forWhom: 'Procurement staff, agency IT, and eligibility and quality control managers',
   },
   {
     slug: 'sample-test-cases-for-missing-wages',
-    title: 'Sample test cases for missing wages',
+    title: 'Test Cases for Missing Wages in SNAP and Medicaid',
     summary:
       '13 SNAP and Medicaid cases with the result to expect, showing why a blank wage box is not zero, with the math worked by hand and a test sheet that prints on one page.',
     forWhom: 'Agency IT, testers, policy staff and vendors',
