@@ -121,6 +121,28 @@ const TOOLS: Tool[] = [
     ),
   },
   {
+    id: 'tool-tax-roundtable',
+    name: 'Free Tax Prep Roundtable',
+    linkId: 'taxRoundtable',
+    external: true,
+    action: 'Open the tax reference',
+    testId: 'link-tool-tax-roundtable-run',
+    answers: 'IRS-cited how-to guides, publication corrections, effective-dated tax numbers, IRS notice and e-file reject checklists, a browser-only refundable credits check, six desk calculators, printable handouts, coordinator operations, and a cited tax law assistant for VITA and TCE sites.',
+    purpose: 'Volunteers often search separate IRS publications during a live tax-site visit. This keeps the answers, numbers, and source citations in one place, while blocking Social Security numbers, emails, and phone numbers in the browser before search or feedback is sent.',
+    forWhom: 'VITA and TCE volunteers, quality reviewers, and site coordinators',
+    where: OWN_SITE,
+    guides: ['verify-what-the-rules-require'],
+    more: (
+      <details className="tools-tip">
+        <summary>Before you open it</summary>
+        <p id="tool-tax-roundtable-note">
+          This is an independent volunteer reference, not an official IRS website, and it does not prepare returns or
+          book appointments. Never enter a client&apos;s name, Social Security number, or other personal details.
+        </p>
+      </details>
+    ),
+  },
+  {
     id: 'tool-partner-change-reporting',
     name: 'Community Partner Reporting System',
     linkId: 'partnerReporting',
