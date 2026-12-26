@@ -49,10 +49,10 @@ export default function Privacy() {
           receives standard request details such as your IP address and browser type.
         </p>
         <p>
-          Free Tax Prep Roundtable runs on its own site, hosted on Google Cloud Run with its reference content in Google
-          Cloud SQL. Client-side filters block Social Security numbers, ITINs, EINs, email addresses and phone numbers
-          before search or correction reports are sent, and its interactive checks run in the browser without saving
-          taxpayer records. Google Cloud receives standard request details such as your IP address and browser type.
+          Free Tax Prep Roundtable runs on a separate site. Its browser checks block common taxpayer-ID, email, and
+          phone patterns before searches or correction reports are sent, but they do not reliably detect names or
+          addresses. Valid searches go to that site&apos;s server, and correction reports are saved there for moderator
+          review. That site&apos;s privacy notice governs information submitted there.
         </p>
         <p>
           The Benefits Quality Control System runs on its own site, hosted by Railway. It holds practice cases. If you
