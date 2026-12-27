@@ -8,8 +8,8 @@ function Recording({ video, first = false }: { video: QcVideo; first?: boolean }
       poster={`qc-platform/${video.id}.jpg`}
       title={video.title}
       seconds={video.seconds}
-      width={1920}
-      height={1366}
+      width={1440}
+      height={1024}
       narrated
       preload={first ? 'metadata' : 'none'}
       testId={first ? 'video-qc-review' : `video-${video.id}`}
