@@ -143,6 +143,30 @@ const TOOLS: Tool[] = [
     ),
   },
   {
+    id: 'tool-vita-tax-preparation',
+    name: 'VITA Tax Preparation Practice Site',
+    linkId: 'vitaTaxPreparation',
+    external: true,
+    action: 'Open the practice site',
+    testId: 'link-tool-vita-tax-preparation-run',
+    answers: 'One practice site for volunteer tax preparation, from intake and Form 1040 calculations through quality review, Form 8879 practice signing, returning-client lookup, and Pennsylvania PA-40 drafts. Supports 2025 and 2026 rules; 2026 stays marked as draft where IRS or Pennsylvania forms are not final.',
+    purpose: 'Free tax sites coordinate taxpayers, spouses, preparers, quality reviewers, and site coordinators on the same return while enforcing separation of duties and dated rule checks. This keeps each role, checklist, and practice signature in one workflow.',
+    forWhom: 'VITA site coordinators, volunteer preparers, quality reviewers, and tax-site partners',
+    where: OWN_SITE,
+    guides: ['verify-what-the-rules-require'],
+    more: (
+      <details className="tools-tip">
+        <summary>Before you open it</summary>
+        <p id="tool-vita-tax-preparation-note">
+          Use one of five practice roles: taxpayer, spouse, preparer, quality reviewer, or site coordinator. All
+          households use made-up numbers starting with 900-70. Do not enter real personal or taxpayer information, and
+          nothing is sent to the IRS or any tax agency. The site sleeps after 5 to 10 idle minutes, so the first load
+          can take a moment (reload once if needed), and practice data resets on wake and every 6 hours awake.
+        </p>
+      </details>
+    ),
+  },
+  {
     id: 'tool-partner-change-reporting',
     name: 'Community Partner Reporting System',
     linkId: 'partnerReporting',

@@ -7,7 +7,7 @@ export default function Privacy() {
     <GridContainer className="padding-y-6">
       <div className="usa-prose">
         <h1>Privacy</h1>
-        <p className="text-base-dark">Last updated December 26, 2026</p>
+        <p className="text-base-dark">Last updated December 27, 2026</p>
 
         <h2>What this site collects</h2>
         <p>
@@ -54,6 +54,12 @@ export default function Privacy() {
           addresses. Valid searches go to that site&apos;s server, and correction reports are saved there for moderator
           review. Its tax law assistant sends your question to that server, which may pass it to an outside AI
           provider.
+        </p>
+        <p>
+          The VITA Tax Preparation Practice Site runs on its own site, hosted by Railway. It uses pre-seeded practice
+          roles and 900-70 numbers, rejects real-looking Social Security numbers, and clears visitor changes on wake and
+          every 6 hours awake, so do not enter personal or taxpayer information there. Railway receives standard request
+          details such as your IP address and browser type.
         </p>
         <p>
           The Benefits Quality Control System runs on its own site, hosted by Railway. It holds practice cases. If you
