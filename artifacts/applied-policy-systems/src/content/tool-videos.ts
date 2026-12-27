@@ -2,7 +2,7 @@
  * Every walkthrough video on the site, each with a caption file (.vtt) and the same captions as text (.txt). Only the
  * quality control system videos have sound. A test checks each `seconds` against its MP4.
  *
- * The five tool videos are made by scripts/record-tool-videos. Re-run the recording after a tool changes, then update
+ * The tool videos are made by scripts/record-tool-videos. Re-run the recording after a tool changes, then update
  * its seconds here. `shows` says in words what happens on screen.
  */
 export interface ToolVideo { file: string; title: string; seconds: number; shows: string }
