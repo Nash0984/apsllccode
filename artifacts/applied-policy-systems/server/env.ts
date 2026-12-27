@@ -21,6 +21,8 @@ export interface Env {
   TOOL_URL_POLICY_NAVIGATOR?: string;
   /** Address of Free Tax Prep Roundtable. "off" or empty hides the link. */
   TOOL_URL_TAX_ROUNDTABLE?: string;
+  /** Address of the VITA tax preparation demo. "off" or empty hides the link. */
+  TOOL_URL_VITA_TAX_PREPARATION?: string;
   /** Address of the benefits quality control system. "off" or empty hides the link. */
   TOOL_URL_QC_PLATFORM?: string;
   /** Address of partner change reporting. "off" or empty hides the link. */
