@@ -7,7 +7,7 @@ export default function Privacy() {
     <GridContainer className="padding-y-6">
       <div className="usa-prose">
         <h1>Privacy</h1>
-        <p className="text-base-dark">Last updated December 25, 2026</p>
+        <p className="text-base-dark">Last updated December 26, 2026</p>
 
         <h2>What this site collects</h2>
         <p>
@@ -52,7 +52,8 @@ export default function Privacy() {
           Free Tax Prep Roundtable runs on a separate site. Its browser checks block common taxpayer-ID, email, and
           phone patterns before searches or correction reports are sent, but they do not reliably detect names or
           addresses. Valid searches go to that site&apos;s server, and correction reports are saved there for moderator
-          review.
+          review. Its tax law assistant sends your question to that server, which may pass it to an outside AI
+          provider.
         </p>
         <p>
           The Benefits Quality Control System runs on its own site, hosted by Railway. It holds practice cases. If you

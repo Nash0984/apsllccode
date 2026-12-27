@@ -20,7 +20,7 @@ export const APS_METADATA = {
     },
     '/services': page('Services', 'We map where benefit and tax cases stall, stay independent of vendors and write testable requirements your agency owns and verifies before work ships.'),
     '/about': page('About', 'We\'re a Philadelphia firm helping agencies deliver accurate benefits and tax credits through vendor-independent consulting, public tools and cited guides.'),
-    '/tools': page('Tools', 'Run the tax help and benefits intake, check benefits by immigration status or an exemption form, look up plain terms, and open 3 tools on their own sites.'),
+    '/tools': page('Tools', 'Use the tax and benefits intake, check benefits by immigration status or an exemption form, browse plain-language terms and open the Free Tax Prep Roundtable.'),
     '/tools/tax-credits-and-benefits-screening': page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, WIC, LIHEAP, school meal, Summer EBT and TANF checks, a one-year total and a take-home plan.'),
     '/tools/benefits-by-immigration-status': page('Benefits by Immigration Status', 'Find the code on a green card, I-94 or work permit and see which of 19 federal programs it opens under H.R. 1 and T.D. 10064, linked to law.'),
     '/tools/plain-language-public-benefits-glossary': page('Plain Language Benefits Glossary', 'Look up plain words for a benefits term with its rule, check a notice or screen for plain language, or check a text message for length and scam patterns.'),

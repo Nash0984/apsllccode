@@ -68,7 +68,8 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
   assert.match(pages["/contact"].description, /\bTell us\b/);
   assert.match(pages["/privacy"].description, /^What information this website collects/);
   assert.match(pages["/terms"].description, /^Terms for using the Applied Policy Systems website/);
-  assert.match(pages["/tools"].description, /^Run the tax help and benefits intake/);
+  assert.match(pages["/tools"].description, /^Use the tax and benefits intake/);
+  assert.match(pages["/tools"].description, /Free Tax Prep Roundtable/);
   assert.equal("/demos" in pages, false, "the Tools page replaced the Demos page");
   assert.equal(notFound.title, "Page not found | Applied Policy Systems");
   assert.match(notFound.description, /could not be found/);
@@ -206,6 +207,7 @@ test("the front page speaks as the firm, links only working tools and keeps to t
   assert.equal((home.match(/H\.R\.(?: |&nbsp;)1/g) ?? []).length, 1);
   assert.match(home, /href=\{PUBLIC_LAW\}/);
   assert.match(home, /congress\.gov\/119\/plaws\/publ21\/PLAW-119publ21\.htm/);
+  assert.match(home, /Free Tax Prep Roundtable/);
   assert.doesNotMatch(home.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "", /H\.R\./);
   // Every tool the page lists is a tool on the Tools page, at the same address.
   assert.equal(HOME_TOOLS.length, 4);

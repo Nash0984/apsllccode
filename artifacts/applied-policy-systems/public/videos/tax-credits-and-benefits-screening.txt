@@ -10,39 +10,37 @@ California; parent, 34, valid work SSN
 
 Single on December 31
 
-First child: age 4, 12 months in the home
+Child 1: age 4, all year
 
-Second child: age 7, 12 months in the home
+Child 2: age 7, all year
 
 7-year-old: school lunch
 
 Filing status: head of household
 
-Part III: $9,000 in W-2 wages
+Income: $9,000 in W-2 wages
 
-SNAP: no income other than wages
+No other income
 
-No disability benefits and no farm work
+No disability or farm work
 
-$1,100 a month in rent or mortgage
+$1,100 rent; separate heat adds $686 allowance
 
-California's standard utility allowance: $686 a month
+$40 in bank; SNAP within 7 days
 
-$40 in cash and bank accounts
+Both name taxpayer and site
 
-Both forms name the taxpayer and tax site
+Choose each benefit check
 
-Consent to use: choose each benefit check
+Sign consent to use with a PIN
 
-Taxpayer signs consent to use with a PIN
+Referral details are listed
 
-Consent to disclose lists the referral details
-
-The taxpayer may decline either form; tax preparation continues
+Either form may be declined
 
 They could get back about $4,585
 
-SNAP on signed consent; may arrive in 7 days
+SNAP on consent; 7-day test
 
 Medicaid and CHIP
 

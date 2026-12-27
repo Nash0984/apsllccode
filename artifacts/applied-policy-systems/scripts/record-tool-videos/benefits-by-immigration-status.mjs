@@ -25,20 +25,27 @@ export const video = {
     await r.show(card);
     await r.say('The card prints the code: IR1', [card, codeBox]);
     await r.type(codeBox, 'IR1');
-    await r.click(page.getByRole('button', { name: 'Show benefits' }), 'Food, health and cash help come first', lead);
+    await r.click(page.getByRole('button', { name: 'Show benefits' }), false);
+    await lead.waitFor();
+    await r.show(lead);
+    await r.say('Food, health and cash help come first', lead);
     const place = page.getByRole('combobox', { name: 'Where do they live?' });
+    await r.show(place);
     await r.say('Pennsylvania adds its own rules', place);
     // The pointer travels to the list while the caption is read, and the choice lands once it has been read.
     await r.pointAt(place);
     await r.readOut();
     await r.choose(place, 'Pennsylvania');
+    await r.show(lead);
     await r.say('Now the answer is for Pennsylvania', lead);
     const waiting = page.getByRole('region', { name: 'After the five-year wait' });
     await r.show(waiting);
     await r.say('What has to wait, and who does not', waiting);
     await r.markPoster();
-    await r.click(page.getByRole('button', { name: 'Why? for SNAP' }), 'SNAP: the rule and its sources',
-      page.getByText(/^Sources:/u).first());
+    const snapRow = page.getByTestId('row-program-snap');
+    await r.show(snapRow);
+    await r.click(snapRow.getByRole('button', { name: 'Why? for SNAP' }), 'SNAP: the rule and its sources',
+      snapRow.getByText(/^Sources:/u));
     // The sources stay on screen for a moment before the closing card.
     await r.pause(1000);
     await r.end({
