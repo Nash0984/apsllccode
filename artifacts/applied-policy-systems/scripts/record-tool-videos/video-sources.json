@@ -37,6 +37,9 @@
     ],
     "tax-and-benefits-policy-navigator": [
       "artifacts/applied-policy-systems/scripts/record-tool-videos/tax-and-benefits-policy-navigator.mjs"
+    ],
+    "vita-tax-preparation": [
+      "artifacts/applied-policy-systems/scripts/record-tool-videos/vita-tax-preparation.mjs"
     ]
   }
 }

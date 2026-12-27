@@ -153,6 +153,7 @@ const TOOLS: Tool[] = [
     purpose: 'Free tax sites coordinate taxpayers, spouses, preparers, quality reviewers, and site coordinators on the same return while enforcing separation of duties and dated rule checks. This keeps each role, checklist, and practice signature in one workflow.',
     forWhom: 'VITA site coordinators, volunteer preparers, quality reviewers, and tax-site partners',
     where: OWN_SITE,
+    video: TOOL_VIDEOS['vita-tax-preparation'],
     guides: ['verify-what-the-rules-require'],
     more: (
       <details className="tools-tip">
