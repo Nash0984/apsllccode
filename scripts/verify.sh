@@ -15,8 +15,12 @@ done
 
 cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ "$FULL" -eq 1 ]]; then
-  pnpm run ci:cloudflare
+  node scripts/check-node-runtime.mjs --preflight
+  pnpm --filter @workspace/applied-policy-systems exec playwright install chromium
+  pnpm run ci
+  pnpm run check:dependencies
+  bash scripts/ci/scan.sh
 else
   pnpm run ci
 fi
-echo "==> apsllccode verification passed."
+echo "==> apsllccode verification passed." 
