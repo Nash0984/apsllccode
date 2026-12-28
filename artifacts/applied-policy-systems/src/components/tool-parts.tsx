@@ -251,7 +251,7 @@ export function ToolAbout({ children }: { children: ReactNode }) {
   return (
     <details className="tool-about" open={open} onToggle={(event) => { setOpen(event.currentTarget.open); }}>
       <summary id="tool-about-title"><h2>How this tool works</h2></summary>
-      {children}
+      <div className="tool-about-panel" hidden={!open}>{children}</div>
     </details>
   );
 }
