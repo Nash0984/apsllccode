@@ -181,7 +181,7 @@ test('a newer reply removes the closed label and restarts the retention clock', 
   });
   const result = state.mock.processClosedContactEmails();
   assert.deepEqual(state.trashCalls, []);
-  assert.deepEqual(state.modificationCalls, [{
+  assert.deepEqual(JSON.parse(JSON.stringify(state.modificationCalls)), [{
     id: 'reopened-thread',
     body: { removeLabelIds: [LABEL_ID] },
   }]);

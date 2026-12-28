@@ -66,9 +66,9 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
   assert.match(pages["/about"].description, /^We're a Philadelphia firm\b/);
   assert.doesNotMatch(pages["/about"].description, /Graham|founder/i);
   assert.match(pages["/contact"].description, /\bTell us\b/);
-  assert.match(pages["/privacy"].description, /^What information this website collects/);
+  assert.match(pages["/privacy"].description, /^What this site collects/);
   assert.match(pages["/terms"].description, /^Terms for using the Applied Policy Systems website/);
-  assert.match(pages["/tools"].description, /^Run the tax help and benefits intake/);
+  assert.match(pages["/tools"].description, /^Use browser-based tax and benefits tools/);
   assert.equal("/demos" in pages, false, "the Tools page replaced the Demos page");
   assert.equal(notFound.title, "Page not found | Applied Policy Systems");
   assert.match(notFound.description, /could not be found/);
