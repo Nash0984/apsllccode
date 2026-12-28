@@ -66,7 +66,7 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
   assert.match(pages["/about"].description, /^We're a Philadelphia firm\b/);
   assert.doesNotMatch(pages["/about"].description, /Graham|founder/i);
   assert.match(pages["/contact"].description, /\bTell us\b/);
-  assert.match(pages["/privacy"].description, /^What information this website collects/);
+  assert.match(pages["/privacy"].description, /^What this site collects and how it is used/);
   assert.match(pages["/terms"].description, /^Terms for using the Applied Policy Systems website/);
   assert.match(pages["/tools"].description, /^Run the tax help and benefits intake/);
   assert.equal("/demos" in pages, false, "the Tools page replaced the Demos page");
