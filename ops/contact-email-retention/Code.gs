@@ -5,10 +5,12 @@
  * 1. Create the Gmail label "APS-Contact-Closed".
  * 2. Enable the Gmail advanced service in this Apps Script project.
  * 3. Run setupContactEmailRetention() and approve its requested scopes.
- * 4. Apply the label only when a contact conversation is closed.
+ * 4. Run processClosedContactEmails() once and review its dry-run counts.
+ * 5. Run enableContactEmailRetention() only after reviewing the results.
+ * 6. Apply the label only when a contact conversation is closed.
  *
- * The script stores only a Gmail thread ID and a closure timestamp in
- * Script Properties. It never stores or logs message bodies or headers.
+ * The script stores only a Gmail thread ID and timestamps in Script Properties.
+ * It reads message metadata, never stores or logs message bodies or headers.
  */
 const RETENTION_CONFIG = Object.freeze({
   closedLabel: "APS-Contact-Closed",
@@ -16,11 +18,11 @@ const RETENTION_CONFIG = Object.freeze({
   recipientDomain: "appliedpolicysystems.com",
   subjectPrefix: "New inquiry:",
   trashAfterDays: 58,
-  maxThreadsPerRun: 100,
   triggerHour: 2,
 });
 
 const RETENTION_PROPERTY_PREFIX = "aps_contact_closed_at_";
+const RETENTION_ACTIVE_PROPERTY = "aps_contact_retention_enabled";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
@@ -28,12 +30,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * Creates one daily trigger without duplicating an existing trigger.
  */
 function setupContactEmailRetention() {
-  const labels = Gmail.Users.Labels.list("me").labels || [];
-  if (!labels.some((label) => label.name === RETENTION_CONFIG.closedLabel)) {
-    throw new Error(
-      `Create the Gmail label "${RETENTION_CONFIG.closedLabel}" before setup.`,
-    );
-  }
+  getClosedLabel_();
 
   const triggerExists = ScriptApp.getProjectTriggers().some(
     (trigger) =>
@@ -47,7 +44,33 @@ function setupContactEmailRetention() {
       .create();
   }
 
-  processClosedContactEmails();
+  const properties = PropertiesService.getScriptProperties();
+  if (properties.getProperty(RETENTION_ACTIVE_PROPERTY) === null) {
+    properties.setProperty(RETENTION_ACTIVE_PROPERTY, "false");
+  }
+  console.log(JSON.stringify({
+    event: "contact_email_retention_setup",
+    active: properties.getProperty(RETENTION_ACTIVE_PROPERTY) === "true",
+  }));
+}
+
+/** Enable moving eligible threads to Trash after a reviewed dry run. */
+function enableContactEmailRetention() {
+  getClosedLabel_();
+  const triggerExists = ScriptApp.getProjectTriggers().some(
+    (trigger) => trigger.getHandlerFunction() === "processClosedContactEmails",
+  );
+  if (!triggerExists) {
+    throw new Error("Run setupContactEmailRetention() before enabling cleanup.");
+  }
+  PropertiesService.getScriptProperties().setProperty(RETENTION_ACTIVE_PROPERTY, "true");
+  console.log(JSON.stringify({ event: "contact_email_retention_enabled" }));
+}
+
+/** Stop future moves to Trash without removing the daily review trigger. */
+function pauseContactEmailRetention() {
+  PropertiesService.getScriptProperties().setProperty(RETENTION_ACTIVE_PROPERTY, "false");
+  console.log(JSON.stringify({ event: "contact_email_retention_paused" }));
 }
 
 /**
@@ -55,14 +78,13 @@ function setupContactEmailRetention() {
  * sender, recipient, and subject prefix are eligible to move to Trash.
  */
 function processClosedContactEmails() {
-  const query = `label:${RETENTION_CONFIG.closedLabel}`;
-  const threadIds = listClosedThreadIds(query);
+  const label = getClosedLabel_();
+  const threadIds = listClosedThreadIds_(label.name);
+  const labeledThreadIds = new Set(threadIds);
   const properties = PropertiesService.getScriptProperties();
+  const active = properties.getProperty(RETENTION_ACTIVE_PROPERTY) === "true";
   const now = Date.now();
-  let checked = 0;
-  let trashed = 0;
-  let skipped = 0;
-  let failed = 0;
+  const stats = { checked: 0, trashed: 0, wouldTrash: 0, reopened: 0, wouldReopen: 0, skipped: 0, failed: 0 };
 
   for (const threadId of threadIds) {
     const propertyKey = `${RETENTION_PROPERTY_PREFIX}${threadId}`;
@@ -71,71 +93,113 @@ function processClosedContactEmails() {
         format: "metadata",
         metadataHeaders: ["From", "To", "Subject"],
       });
-      if (!isTargetContactThread(thread)) {
-        skipped += 1;
+      if (!isTargetContactThread_(thread)) {
+        properties.deleteProperty(propertyKey);
+        stats.skipped += 1;
         continue;
       }
 
-      const lastMessageAt = getLastMessageTimestamp(thread);
-      const savedClosedAt = Number(properties.getProperty(propertyKey) || 0);
-      // A first observation starts the clock. New activity resets it so a
-      // reopened conversation cannot be removed on the old close date.
-      const closedAt = Math.max(savedClosedAt || now, lastMessageAt);
-      properties.setProperty(propertyKey, String(closedAt));
-      checked += 1;
+      const lastMessageAt = getLastMessageTimestamp_(thread);
+      const state = readClosureState_(properties.getProperty(propertyKey));
+      // A reply reopens the conversation. Remove the label so it must be
+      // applied again after the conversation is actually closed.
+      if (state && lastMessageAt > state.lastMessageAt) {
+        if (active) {
+          Gmail.Users.Threads.modify("me", threadId, { removeLabelIds: [label.id] });
+          properties.deleteProperty(propertyKey);
+          stats.reopened += 1;
+        } else {
+          stats.wouldReopen += 1;
+        }
+        continue;
+      }
+
+      const closedAt = state ? state.closedAt : now;
+      properties.setProperty(propertyKey, JSON.stringify({
+        closedAt,
+        lastMessageAt: Math.max(state ? state.lastMessageAt : 0, lastMessageAt),
+      }));
+      stats.checked += 1;
 
       if (now - closedAt >= RETENTION_CONFIG.trashAfterDays * DAY_MS) {
-        Gmail.Users.Threads.trash("me", threadId);
-        properties.deleteProperty(propertyKey);
-        trashed += 1;
+        if (active) {
+          Gmail.Users.Threads.trash("me", threadId);
+          properties.deleteProperty(propertyKey);
+          stats.trashed += 1;
+        } else {
+          stats.wouldTrash += 1;
+        }
       }
     } catch {
       // Keep failures retryable; never log thread IDs or message data.
-      failed += 1;
+      stats.failed += 1;
     }
   }
 
-  console.log(
-    JSON.stringify({
-      event: "contact_email_retention_run",
-      checked,
-      trashed,
-      skipped,
-      failed,
-    }),
-  );
+  // Remove abandoned timestamps after a label is removed. This also ensures
+  // that a later, deliberate relabel starts a new closure timer.
+  Object.keys(properties.getProperties()).forEach((key) => {
+    if (key.startsWith(RETENTION_PROPERTY_PREFIX)) {
+      const threadId = key.slice(RETENTION_PROPERTY_PREFIX.length);
+      if (!labeledThreadIds.has(threadId)) properties.deleteProperty(key);
+    }
+  });
+
+  console.log(JSON.stringify({ event: "contact_email_retention_run", active, scanned: threadIds.length, ...stats }));
+  if (stats.failed > 0) {
+    throw new Error("One or more labeled conversations could not be processed. Review the execution log and retry.");
+  }
+  return stats;
 }
 
-function listClosedThreadIds(query) {
-  const ids = [];
+function listClosedThreadIds_(labelName) {
+  const ids = new Set();
   let pageToken;
 
-  while (ids.length < RETENTION_CONFIG.maxThreadsPerRun) {
+  do {
     const page = Gmail.Users.Threads.list("me", {
-      q: query,
-      maxResults: Math.min(100, RETENTION_CONFIG.maxThreadsPerRun - ids.length),
+      q: `label:${labelName}`,
+      maxResults: 100,
       pageToken,
     });
     for (const thread of page.threads || []) {
-      if (thread.id) ids.push(thread.id);
-    }
-    if (!page.nextPageToken || ids.length >= RETENTION_CONFIG.maxThreadsPerRun) {
-      break;
+      if (thread.id) ids.add(thread.id);
     }
     pageToken = page.nextPageToken;
-  }
+  } while (pageToken);
 
-  return ids;
+  return [...ids];
 }
 
-function isTargetContactThread(thread) {
+function getClosedLabel_() {
+  const labels = Gmail.Users.Labels.list("me").labels || [];
+  const label = labels.find((item) => item.name === RETENTION_CONFIG.closedLabel);
+  if (!label) throw new Error(`Create the Gmail label "${RETENTION_CONFIG.closedLabel}" before setup.`);
+  return label;
+}
+
+function readClosureState_(raw) {
+  if (!raw) return null;
+  try {
+    const state = JSON.parse(raw);
+    if (Number.isFinite(state.closedAt) && state.closedAt > 0
+      && Number.isFinite(state.lastMessageAt) && state.lastMessageAt >= 0) {
+      return state;
+    }
+  } catch {
+    // A malformed state starts a fresh, conservative timer.
+  }
+  return null;
+}
+
+function isTargetContactThread_(thread) {
   return (thread.messages || []).some((message) => {
-    const from = getHeader(message, "From");
-    const to = getHeader(message, "To");
-    const subject = getHeader(message, "Subject");
+    const from = getHeader_(message, "From");
+    const to = getHeader_(message, "To");
+    const subject = getHeader_(message, "Subject");
     return (
-      extractEmail(from) === RETENTION_CONFIG.sender &&
-      extractEmails(to).some((email) =>
+      extractEmail_(from) === RETENTION_CONFIG.sender &&
+      extractEmails_(to).some((email) =>
         email.endsWith(`@${RETENTION_CONFIG.recipientDomain}`),
       ) &&
       subject.startsWith(RETENTION_CONFIG.subjectPrefix)
@@ -143,24 +207,24 @@ function isTargetContactThread(thread) {
   });
 }
 
-function getHeader(message, name) {
+function getHeader_(message, name) {
   const header = (message.payload?.headers || []).find(
     (item) => item.name?.toLowerCase() === name.toLowerCase(),
   );
   return header?.value || "";
 }
 
-function extractEmail(value) {
-  return extractEmails(value)[0] || "";
+function extractEmail_(value) {
+  return extractEmails_(value)[0] || "";
 }
 
-function extractEmails(value) {
+function extractEmails_(value) {
   return (
     value.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) || []
   ).map((email) => email.toLowerCase());
 }
 
-function getLastMessageTimestamp(thread) {
+function getLastMessageTimestamp_(thread) {
   return Math.max(
     0,
     ...(thread.messages || []).map((message) => Number(message.internalDate) || 0),

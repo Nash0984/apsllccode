@@ -35,7 +35,7 @@ export default function Accessibility() {
         <h2>How it was tested</h2>
         <ul>
           <li>
-            <strong>Every update:</strong> before a change can go live, tests open every page at phone and desktop width,
+            <strong>Every update:</strong> before a change can go live, tests open every page at phone, tablet and desktop widths,
             check that no tool page scrolls sideways at 320 pixels wide, and move through the glossary's tabs with the
             arrow keys.
           </li>

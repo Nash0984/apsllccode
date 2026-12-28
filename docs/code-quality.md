@@ -39,7 +39,7 @@ accessibility lint configuration.
 | --- | --- |
 | `artifacts/applied-policy-systems` | Pages Functions, validation, origin/security headers, AI budgets, mocked model/email failures, demo logic, copy and documentation |
 | `apps/mailer` | Private mail Worker validation and send behavior |
-| LLC browser smoke | Real public routes at 390px and 1280px, one main/title, runtime errors and horizontal overflow |
+| LLC browser smoke | Real public routes at 390px, 768px and 1280px, one main/title, runtime errors and horizontal overflow |
 | `artifacts/api-server` | Built service startup, `/api/healthz` contract and absent routes |
 | Root scripts | Documentation sync, retention script safety, development wiring, memory rules and dependency-license policy |
 

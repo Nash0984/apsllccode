@@ -1,4 +1,5 @@
 import type { Env } from "./env.ts";
+import { logRequestEvent } from "./observability.ts";
 
 export interface SiteEmail {
   subject: string;
@@ -14,10 +15,10 @@ export type EmailResult = { ok: true } | { ok: false; status: number; error: str
  * The Worker holds the send_email binding, so this site stores no email credentials.
  */
 export async function sendSiteEmail(
-  env: Env, message: SiteEmail,
+  env: Env, message: SiteEmail, requestId: string,
 ): Promise<EmailResult> {
   if (!env.MAILER) {
-    console.error(JSON.stringify({ event: "contact.mailer_unconfigured" }));
+    logRequestEvent("contact.mailer_unconfigured", requestId);
     return { ok: false, status: 503, error: "Email service is not configured" };
   }
   try {
@@ -33,21 +34,21 @@ export async function sendSiteEmail(
       }
     }
     if (response.status === 429) {
-      console.warn(JSON.stringify({ event: "contact.rate_limited" }));
+      logRequestEvent("contact.rate_limited", requestId, "warn");
       return { ok: false, status: 429, error: "Email rate limit exceeded" };
     }
     if (response.status === 503) {
-      console.error(JSON.stringify({ event: "contact.limiter_unavailable" }));
+      logRequestEvent("contact.limiter_unavailable", requestId);
       return { ok: false, status: 503, error: "Email service unavailable" };
     }
     if (response.status === 502) {
       // Worker owns this counter; never count the same failure twice.
-      console.error(JSON.stringify({ event: "contact.delivery_failed" }));
+      logRequestEvent("contact.delivery_failed", requestId);
     } else {
-      console.error(JSON.stringify({ event: "contact.mailer_bad_response" }));
+      logRequestEvent("contact.mailer_bad_response", requestId);
     }
   } catch {
-    console.error(JSON.stringify({ event: "contact.mailer_unreachable" }));
+    logRequestEvent("contact.mailer_unreachable", requestId);
   }
   return { ok: false, status: 502, error: "Email delivery failed" };
 }

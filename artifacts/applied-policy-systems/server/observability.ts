@@ -13,6 +13,12 @@ export function withRequestId(response: Response, requestId: string): Response {
 }
 
 /** Log only fixed event names and opaque request IDs, never request or provider contents. */
+export function logRequestEvent(event: string, requestId: string, level: "warn" | "error" = "error"): void {
+  const entry = JSON.stringify({ event, requestId });
+  if (level === "warn") console.warn(entry);
+  else console.error(entry);
+}
+
 export function logAiFailure(event: string, requestId: string): void {
-  console.error(JSON.stringify({ event, requestId }));
+  logRequestEvent(event, requestId);
 }

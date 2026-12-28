@@ -75,9 +75,9 @@ export default function Home() {
                 Try our free tools on a sample case
               </h2>
               <p className="font-body-md">
-                Four tools run right in your browser, with nothing sent to a server and every answer linked to its
-                source. Four additional systems on the Tools page cover policy lookup, community partner reporting,
-                program casework and SNAP quality control.
+                Our browser-based tools keep your entries in the browser and link answers to their sources. The Tools
+                page also lists policy lookup, tax-preparation practice and references, partner reporting and SNAP
+                quality control, plus walkthroughs for the Benefits Program Case System, which has no public address.
               </p>
               <p>
                 <Link className="usa-button usa-button--outline" to="/tools">See all tools</Link>

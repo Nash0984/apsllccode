@@ -13,7 +13,7 @@ import { chromiumExecutablePath } from './chromium-path.mjs';
 // longer than Playwright's 30 second navigation timeout on a slow build machine.
 const llcRoot = fileURLToPath(new URL('../', import.meta.url));
 
-test('APS public pages render with unique page metadata on phone and desktop', { timeout: 120_000 }, async (t) => {
+test('APS public pages render with unique metadata on phone, tablet and desktop', { timeout: 120_000 }, async (t) => {
   const outDir = await mkdtemp(join(tmpdir(), 'aps-browser-pages-'));
   t.after(() => rm(outDir, { recursive: true, force: true }));
   const config = { root: llcRoot, base: '/', build: { outDir }, logLevel: 'error' };
@@ -45,7 +45,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     args: ['--no-sandbox'],
   });
   t.after(() => browser.close());
-  for (const width of [390, 1280]) {
+  for (const width of [390, 768, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     // Vite's preview server has no contact API behind it, so the contact page's settings request gets the
     // answer the local development contact server gives, in place of a refused proxy connection.
@@ -75,8 +75,8 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await page.close();
     }
   }
-  // The three tools are the same code as grahamoneill.com's. Walk each on a phone inside this site's router,
-  // including the browser's Back button, which the tools drive with their own history entries.
+  // Walk the browser-based tools on a phone inside this site's router, including the Back button that
+  // the tools drive with their own history entries.
   const tool = await browser.newPage({ viewport: { width: 390, height: 900 } });
   const toolErrors = [];
   tool.on('pageerror', (error) => toolErrors.push(error.message));
@@ -89,6 +89,16 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'recipient-security-vendor-continuity-and-fair-ai', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'state-access-options']) {
         await tool.goto(`${base}/guides/${slug}`);
         const index = tool.getByTestId('nav-guide-index');
+        if (width < 1024) {
+          const toggle = tool.getByTestId('nav-guide-index-toggle');
+          await toggle.waitFor();
+          assert.equal(await toggle.getAttribute('aria-expanded'), 'false', `${slug}: the phone index starts closed`);
+          assert.equal(await index.isVisible(), false, `${slug}: closed links are hidden from keyboard navigation`);
+          await toggle.click();
+          assert.equal(await toggle.getAttribute('aria-expanded'), 'true', `${slug}: opening the index updates its state`);
+        } else {
+          assert.equal(await tool.getByTestId('nav-guide-index-toggle').isVisible(), false, `${slug}: desktop keeps the index visible`);
+        }
         await index.getByRole('link').first().waitFor();
         const hrefs = await index.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
         const ids = await tool.locator('.guide-body h2[id]').evaluateAll((headings) => headings.map((heading) => `#${heading.id}`));
@@ -404,10 +414,20 @@ test('APS public pages render with unique page metadata on phone and desktop', {
 
     // Dec 11, 2026: Graham asked for navigation on long pages, Tools here included. The list of tools sits above
     // the rows on a phone and beside them, in view, on a wide screen, and Back to top returns to the heading.
-    for (const [width, height] of [[390, 844], [1280, 900]]) {
+    for (const [width, height] of [[390, 844], [768, 900], [1280, 900]]) {
       await tool.setViewportSize({ width, height });
       await tool.goto(`${base}/tools`);
       const index = tool.getByTestId('nav-tools-index');
+      if (width < 1024) {
+        const toggle = tool.getByTestId('nav-tools-index-toggle');
+        await toggle.waitFor();
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'false', 'the mobile tool index starts closed');
+        assert.equal(await index.isVisible(), false, 'closed tool links are not visible or tabbable');
+        await toggle.click();
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'true', 'opening the tool index updates its state');
+      } else {
+        assert.equal(await tool.getByTestId('nav-tools-index-toggle').isVisible(), false, 'desktop keeps the tool index visible');
+      }
       await index.getByRole('link').first().waitFor();
       const hrefs = await index.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
       const ids = await tool.locator('.tools-list > li > h2').evaluateAll((headings) => headings.map((heading) => `#${heading.id}`));

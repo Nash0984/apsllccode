@@ -43,6 +43,7 @@ test("POST /api/contact", async (t) => {
   await t.test("returns 400 for invalid JSON", async () => {
     const res = await onRequestPost({ request: post("/api/contact", "{not json"), env: {} });
     assert.strictEqual(res.status, 400);
+    assert.ok(res.headers.get("x-request-id"));
   });
 
   await t.test("returns 503 and does not claim success without the MAILER binding", async () => {
@@ -70,8 +71,23 @@ test("POST /api/contact", async (t) => {
 
   await t.test("returns 502 when the mailer reports a failure", async () => {
     const m = mailer(() => new Response(JSON.stringify({ ok: false }), { status: 502 }));
-    const res = await quietly(() => onRequestPost({ request: post("/api/contact", valid), env: { MAILER: m.binding } }));
+    const lines: string[] = [];
+    const originalError = console.error;
+    console.error = (line?: unknown) => { lines.push(String(line)); };
+    let res: Response;
+    try {
+      res = await onRequestPost({ request: post("/api/contact", valid), env: { MAILER: m.binding } });
+    } finally {
+      console.error = originalError;
+    }
     assert.strictEqual(res.status, 502);
+    const requestId = res.headers.get("x-request-id");
+    assert.match(requestId ?? "", /^[0-9a-f-]{36}$/i);
+    assert.deepStrictEqual(lines.map((line) => JSON.parse(line)), [
+      { event: "contact.delivery_failed", requestId },
+    ]);
+    assert.ok(!lines.join("\n").includes(valid.email), "logs never include the contact address");
+    assert.ok(!lines.join("\n").includes(valid.name), "logs never include the contact name");
     assert.deepStrictEqual(await res.json(), {
       success: false,
       message: "We could not confirm delivery. Please email contact@appliedpolicysystems.com directly.",

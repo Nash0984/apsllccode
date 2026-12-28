@@ -305,8 +305,22 @@ test("the privacy page names each tool that asks the rules service, and the page
     .filter((name) => /loadPinned\(\{/.test(readFileSync(new URL(`../src/tools/${name}`, import.meta.url), "utf8")));
   assert.deepEqual([...new Set(callers.map((name) => name.split(/[\\/]/)[0]))].sort(), ["benefit-and-tax-rules", "benefits-by-immigration-status"]);
   assert.match(privacy, /the screening and the immigration status lookup each ask the rules service/);
-  // The accessibility page says the tests open every page at phone and desktop width.
+  // The accessibility page says the tests open every page at phone, tablet and desktop widths.
   const pageTests = readFileSync(new URL("./browser-pages.test.mjs", import.meta.url), "utf8");
   for (const path of Object.keys(APS_METADATA.pages)) assert.ok(pageTests.includes(`'${path}'`), `the page tests skip ${path}`);
+});
+
+test("public summaries do not promise inactive mailbox cleanup or stale tool counts", () => {
+  const home = readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8");
+  const metadata = readFileSync(new URL("../src/content/page-metadata.ts", import.meta.url), "utf8");
+  const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
+  assert.match(home, /policy lookup, tax-preparation practice and references, partner reporting and SNAP/);
+  assert.match(home, /Benefits Program Case System, which has no public address/);
+  assert.doesNotMatch(home, /Four additional systems/);
+  assert.doesNotMatch(metadata, /open 3 tools on their own sites/);
+  assert.match(metadata, /the status of the planned inbox cleanup/);
+  assert.match(privacy, /The cleanup is not active yet/);
+  assert.match(privacy, /Gmail normally removes\s+messages from Trash after 30 more days/);
+  assert.doesNotMatch(privacy, /retain the email for up to 90 days and then\s+delete it/);
 });
 

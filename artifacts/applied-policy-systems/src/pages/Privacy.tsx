@@ -7,7 +7,7 @@ export default function Privacy() {
     <GridContainer className="padding-y-6">
       <div className="usa-prose">
         <h1>Privacy</h1>
-        <p className="text-base-dark">Last updated December 27, 2026</p>
+        <p className="text-base-dark">Last updated December 28, 2026</p>
 
         <h2>What this site collects</h2>
         <p>
@@ -18,8 +18,10 @@ export default function Privacy() {
         <h2>Contact form</h2>
         <p>
           When you send the contact form, we receive your name, email, organization, topic and message by email. We
-          use them to reply to you. After the conversation is closed, we retain the email for up to 90 days and then
-          delete it. The website does not keep a separate contact-submission database.
+          use them to reply to you. The website does not keep a separate contact-submission database. We have prepared
+          a daily cleanup to move closed contact conversations to Gmail Trash 58 days after its first check. Gmail normally removes
+          messages from Trash after 30 more days, but Workspace retention settings or legal holds can extend that.
+          The cleanup is not active yet; until the mailbox owner authorizes it, we cannot promise a fixed deletion date.
         </p>
         <p>
           The contact form uses Cloudflare Turnstile to reduce automated abuse. Cloudflare processes browser
@@ -30,8 +32,9 @@ export default function Privacy() {
         </p>
 
         <h2>Tools</h2>
+        <h3>Tools that run in your browser</h3>
         <p>
-          Four tools run in your browser: Tax Help and Benefits in One Visit, Benefits by Immigration Status, the Medical
+          Our browser-based tools are Tax Help and Benefits in One Visit, Benefits by Immigration Status, the Medical
           Exemption Form Checker and the Plain Language Benefits Glossary. What you enter there is not sent to a
           server. The screening, the immigration status lookup and the form checker keep it in that browser tab, so
           a reload keeps it, and it clears when you close the tab. A form you have the form checker read, from a PDF or a
@@ -42,12 +45,14 @@ export default function Privacy() {
           repository for one published release by its id. That request names only the release and the rules, never
           anything you typed. If the service doesn't answer, the tool uses a copy of the same rules that this site serves.
         </p>
+        <h3>Tax and Benefits Policy Navigator</h3>
         <p>
           The Tax and Benefits Policy Navigator runs on its own site, hosted by Railway. Its public pages need no
           sign-in, so do not enter names, Social Security numbers or other personal details there. Its chat sends a
           question to an outside AI provider only when you choose that option and agree. As the host, Railway
           receives standard request details such as your IP address and browser type.
         </p>
+        <h3>Free Tax Prep Roundtable</h3>
         <p>
           Free Tax Prep Roundtable runs on a separate site. Its browser checks block common taxpayer-ID, email, and
           phone patterns before searches or correction reports are sent, but they do not reliably detect names or
@@ -55,17 +60,20 @@ export default function Privacy() {
           review. Its tax law assistant sends your question to that server, which may pass it to an outside AI
           provider.
         </p>
+        <h3>VITA Tax Preparation Practice Site</h3>
         <p>
           The VITA Tax Preparation Practice Site runs on its own site, hosted by Railway. It uses pre-seeded practice
           roles and 900-70 numbers, rejects real-looking Social Security numbers, and clears visitor changes on wake and
           every 6 hours awake, so do not enter personal or taxpayer information there. Railway receives standard request
           details such as your IP address and browser type.
         </p>
+        <h3>Benefits Quality Control System</h3>
         <p>
           The Benefits Quality Control System runs on its own site, hosted by Railway. It holds practice cases. If you
           create a practice account there, it keeps the details you enter to create it, so do not enter other personal
           information. Railway receives the same standard request details.
         </p>
+        <h3>Community Partner Reporting System</h3>
         <p>
           The Community Partner Reporting System runs on its own site, hosted by Railway, with its data in a database hosted by
           Neon. It holds only sample organizations and cases, so do not enter personal information. Its application
