@@ -183,7 +183,7 @@ const TOOLS: Tool[] = [
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-partner-change-reporting-note">
-          Anyone can try the application with a made-up agency, and nothing typed there is saved. The API directory is
+          The link opens Apply, and the top bar reaches Your case, Partners and Staff sign in. Anyone can try the application with a made-up agency, and nothing typed there is saved. The API directory is
           open to anyone too. Organizations send reports through the signed API that the directory describes, so the site
           has no form for sending one, and a person gives consent with a one-time code. The staff screens need a staff
           account, and staff can review Medicaid records before asking for more.
