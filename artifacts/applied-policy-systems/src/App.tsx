@@ -27,6 +27,7 @@ const SampleTestCasesForMissingWages = lazy(() => import('./pages/guides/sample-
 const VerifyWhatTheRulesRequire = lazy(() => import('./pages/guides/verify-what-the-rules-require'));
 const StateAccessOptions = lazy(() => import('./pages/guides/state-access-options'));
 const PrworaFinalRuleOperationalReadiness = lazy(() => import('./pages/guides/prwora-final-rule-operational-readiness'));
+const MedicaidCommunityEngagementOperationalReadiness = lazy(() => import('./pages/guides/medicaid-community-engagement-operational-readiness'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Accessibility = lazy(() => import('./pages/Accessibility'));
@@ -56,6 +57,7 @@ const pages = {
   '/guides/verify-what-the-rules-require': VerifyWhatTheRulesRequire,
   '/guides/state-access-options': StateAccessOptions,
   '/guides/prwora-final-rule-operational-readiness': PrworaFinalRuleOperationalReadiness,
+  '/guides/medicaid-community-engagement-operational-readiness': MedicaidCommunityEngagementOperationalReadiness,
   '/contact': Contact,
   '/privacy': Privacy,
   '/accessibility': Accessibility,

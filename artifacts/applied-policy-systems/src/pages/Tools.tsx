@@ -81,7 +81,7 @@ const TOOLS: Tool[] = [
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
     where: 'Runs in your browser. Nothing you type or upload is sent.',
     video: TOOL_VIDEOS['medical-exemption-form-checker'],
-    guides: ['verify-what-the-rules-require'],
+    guides: ['medicaid-community-engagement-operational-readiness', 'verify-what-the-rules-require'],
   },
   {
     id: 'tool-plain-language-glossary',
