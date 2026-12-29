@@ -32,7 +32,7 @@ description: >-
 3. Every `## \`GET /api/...\`` or `## \`POST /api/...\`` heading in `docs/api.md` must map to a handler file in `artifacts/applied-policy-systems/functions/`.
 4. Every `npm run <script>` mentioned in `docs/*.md` must exist in the target `package.json`.
 
-Run `pnpm run docs:sync` only when authorized to publish changes to GitBook.
+[`.github/workflows/gitbook-sync.yml`](../../../.github/workflows/gitbook-sync.yml) automatically syncs the 6 public pages in `docs/` to GitBook on merges to `main` using the `GITBOOK_TOKEN` repository secret (`node scripts/sync-gitbook.mjs --apply --no-lock`), and supports manual runs via `workflow_dispatch`. Locally, `pnpm run docs:sync` runs a dry-run preview; pass `--apply` only when explicitly authorized to publish to GitBook.
 
 ## No Google Drive Links
 

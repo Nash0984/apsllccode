@@ -1,0 +1,49 @@
+name: Sync GitBook
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/README.md
+      - docs/getting-started.md
+      - docs/deployment.md
+      - docs/api.md
+      - docs/demos.md
+      - docs/code-quality.md
+      - scripts/sync-gitbook.mjs
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview pages without writing to GitBook"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Sync docs to GitBook
+        env:
+          GITBOOK_TOKEN: ${{ secrets.GITBOOK_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [[ "$DRY_RUN" == "true" ]]; then
+            node scripts/sync-gitbook.mjs --no-lock
+          else
+            if [[ -z "${GITBOOK_TOKEN:-}" ]]; then
+              echo "::error::GITBOOK_TOKEN repository secret is not set. Add a GitBook personal access token under Settings > Secrets and variables > Actions, then re-run Sync GitBook."
+              exit 1
+            fi
+            node scripts/sync-gitbook.mjs --apply --no-lock
+          fi
