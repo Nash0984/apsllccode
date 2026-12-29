@@ -174,9 +174,14 @@ async function resolvePageIds() {
 // Accepts "x.md", "./x.md" and "x.md#anchor". The anchor is kept.
 function toGitBookMarkdown(text, ids) {
   const body = text.replace(/^# [^\n]*\n+/, '');
-  return body.replace(/\]\((\.\/)?([^)\s#/]+\.md)(#[^)\s]*)?\)/g, (match, _dot, file, anchor = '') =>
-    ids[file] ? `](/pages/${ids[file]}${anchor})` : match,
-  );
+  return body.replace(/\]\(([^)\s]+)\)/g, (match, rawTarget) => {
+    const target = rawTarget.startsWith('./') ? rawTarget.slice(2) : rawTarget;
+    const hashIndex = target.indexOf('#');
+    const file = hashIndex === -1 ? target : target.slice(0, hashIndex);
+    const anchor = hashIndex === -1 ? '' : target.slice(hashIndex);
+    if (!file.endsWith('.md') || file.includes('/') || !ids[file]) return match;
+    return `](/pages/${ids[file]}${anchor})`;
+  });
 }
 
 function changesFrom(docs, ids) {

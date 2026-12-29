@@ -1,7 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { GridContainer } from '@trussworks/react-uswds';
-import { ArrowUpRight } from 'lucide-react';
+import { GridContainer, Icon } from '@trussworks/react-uswds';
 import { ProgramCaseVideos } from './program-case-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { ToolWalkthrough } from '../components/tool-parts';
@@ -297,7 +296,7 @@ export default function Tools() {
             <p className="tools-action">
               <ToolLink tool={tool} links={links} className="button" testId={tool.testId}>
                 {tool.action}
-                {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
+                {tool.external && <Icon.Launch aria-hidden={true} focusable={false} className="btn-arrow" />}
               </ToolLink>
             </p>
             {(tool.video || tool.more) && (

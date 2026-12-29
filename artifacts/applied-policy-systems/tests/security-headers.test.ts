@@ -40,3 +40,12 @@ test("the form checker's offline copy may use its own style block and nothing el
   assert.match(block, /Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline';/);
   assert.doesNotMatch(block, /script-src/);
 });
+
+test("static videos carry an explicit cache header", () => {
+  const headers = readFileSync(new URL("../public/_headers", import.meta.url), "utf8");
+  const start = headers.indexOf("/videos/*");
+  assert.ok(start !== -1, "/videos/* rule exists");
+  const end = headers.indexOf("\n\n", start);
+  const block = headers.slice(start, end === -1 ? undefined : end);
+  assert.match(block, /^ {2}Cache-Control: public, max-age=604800$/m);
+});

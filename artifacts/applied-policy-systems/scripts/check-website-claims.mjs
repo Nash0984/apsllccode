@@ -74,14 +74,25 @@ for (const { relativePath, text } of files) {
     }
   }
 
-  for (const match of text.matchAll(/\{\{claim:([^}|]+)(?:\|([^}]+))?\}\}/g)) {
-    const id = match[1].trim();
-    const format = match[2]?.trim();
-    checkReference(id, format);
+  for (const match of text.matchAll(/\{\{claim:([^}]+)\}\}/g)) {
+    const [rawId, rawFormat] = match[1].split('|');
+    const id = rawId?.trim();
+    const format = rawFormat?.trim();
+    if (id) checkReference(id, format || undefined);
   }
-  for (const match of text.matchAll(/\b(?:claimText|getClaim)\(\s*["']([^"']+)["'](?:\s*,\s*["']([^"']+)["'])?\s*\)/g)) {
-    const id = match[1];
-    const format = match[2];
+  for (const match of text.matchAll(/\b(?:claimText|getClaim)\(([^)]+)\)/g)) {
+    const args = match[1].split(',').map((part) => part.trim());
+    const unquote = (value) => {
+      if (!value || value.length < 2) return null;
+      const first = value[0];
+      const last = value[value.length - 1];
+      if ((first !== '"' && first !== "'") || first !== last) return null;
+      const inner = value.slice(1, -1);
+      return inner.includes(first) ? null : inner;
+    };
+    const id = unquote(args[0]);
+    if (!id) continue;
+    const format = args.length > 1 ? unquote(args[1]) ?? undefined : undefined;
     checkReference(id, format);
   }
 }

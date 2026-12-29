@@ -5,7 +5,6 @@ import './styles/responsive-layout.css';
 import '@trussworks/react-uswds/lib/index.css';
 import './index.css';
 import './styles/tool-pages.css';
-import { ToastProvider } from './context/ToastContext';
 import App from './App.tsx';
 
 const root = document.getElementById('root');
@@ -23,9 +22,7 @@ function AppMountedMarker({ element }: { element: HTMLElement }) {
 
 createRoot(root).render(
   <StrictMode>
-    <ToastProvider>
-      <App />
-      <AppMountedMarker element={root} />
-    </ToastProvider>
+    <App />
+    <AppMountedMarker element={root} />
   </StrictMode>,
 );
