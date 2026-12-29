@@ -45,8 +45,10 @@ Inspected: instruction files, memory index, docs index, root manifest, deploymen
 getting-started, code-quality, PR template, workspace layout, recent history.
 Not read: source of `artifacts/*`, `apps/*`, `lib/*` and `packages/shared`, the
 individual memory topics, and `.codacy` configuration. No package has its own
-`AGENTS.md`. No CI workflow files exist in `.github`; the Cloudflare Pages build
-runs `ci:cloudflare` per [Code quality](code-quality.md). No command was run.
+`AGENTS.md`. The [GitHub Actions workflow](../.github/workflows/ci.yml) runs
+`bash scripts/verify.sh --full` on pushes and pull requests targeting `main`;
+the Cloudflare Pages build separately runs `ci:cloudflare` per
+[Code quality](code-quality.md). No command was run.
 
 ## Skills for later tasks
 
