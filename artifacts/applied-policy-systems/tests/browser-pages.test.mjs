@@ -22,16 +22,28 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
   // 280 KB raw after dropping the unused components and the responsive utility variants; the full package was 668 KB.
   // Every USWDS class a component names must still have a rule, or a page would silently lose its styles.
   const assets = join(outDir, 'assets');
-  const stylesheets = (await readdir(assets)).filter((file) => file.endsWith('.css'));
+  const assetFiles = await readdir(assets);
+  const stylesheets = assetFiles.filter((file) => file.endsWith('.css'));
+  assert.deepEqual(assetFiles.filter((file) => /roboto-mono/i.test(file)), [], 'no unused Roboto Mono font files are emitted');
   const css = (await Promise.all(stylesheets.map((file) => readFile(join(assets, file), 'utf8')))).join('\n');
   const mainCss = await readFile(join(assets, stylesheets.find((file) => file.startsWith('index-'))), 'utf8');
-  assert.ok(mainCss.length < 340_000, `the main stylesheet is ${mainCss.length} bytes; the budget is 340000`);
+  assert.ok(mainCss.length < 250_000, `the main stylesheet is ${mainCss.length} bytes; the budget is 250000`);
   const selectors = new Set([...css.matchAll(/\.((?:[\w-]|\\.)+)/g)].map((match) => match[1].replaceAll('\\', '')));
   const sourceFiles = (await readdir(join(llcRoot, 'src'), { recursive: true })).filter((file) => /\.tsx?$/.test(file));
   const usedClasses = new Set();
+  const uswdsUtilityPattern = /^(?:bg-base-|border-(?:base-|top-1px$)|display-|flex-align-|font-(?:body|heading)-|margin-(?:0$|top-|bottom-|y-)|measure-|padding-(?:top-|y-)|text-(?:base-|bold$|primary$))/;
   for (const file of sourceFiles) {
     const text = await readFile(join(llcRoot, 'src', file), 'utf8');
     for (const match of text.matchAll(/(?<![\w-])((?:mobile-lg|tablet-lg|tablet|desktop):[a-z0-9-]+|usa-[a-z0-9_-]+)/g)) usedClasses.add(match[1]);
+    for (const attr of text.matchAll(/className\s*=\s*(?:"([^"]+)"|'([^']+)'|\{`([^`]+)`\})/g)) {
+      const value = (attr[1] ?? attr[2] ?? attr[3] ?? '').replaceAll(/\$\{[^}]*\}/g, ' ');
+      for (const token of value.split(/\s+/)) {
+        if (uswdsUtilityPattern.test(token)) usedClasses.add(token);
+      }
+    }
+    for (const lit of text.matchAll(/'([a-z0-9-]+)'/g)) {
+      if (uswdsUtilityPattern.test(lit[1])) usedClasses.add(lit[1]);
+    }
   }
   const unstyled = [...usedClasses].filter((name) => !selectors.has(name) && !(name.endsWith('-') && [...selectors].some((s) => s.startsWith(name))));
   // usa-character-count is only a hook that react-uswds' CharacterCount styles through its own parts.

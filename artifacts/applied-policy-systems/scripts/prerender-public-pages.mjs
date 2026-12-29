@@ -207,15 +207,18 @@ function extractMainMarkdownInBrowser(rootElement, { canonicalUrl, origin }) {
   ]);
   const collapse = (text) => text.replace(/\s+/g, ' ').trim();
   const resolveHref = (raw) => {
-    if (!raw || raw.startsWith('javascript:')) return null;
+    if (!raw) return null;
     try {
       const resolved = new URL(raw, canonicalUrl);
+      if (resolved.protocol !== 'http:' && resolved.protocol !== 'https:' && resolved.protocol !== 'mailto:') {
+        return null;
+      }
       if (resolved.origin === window.location.origin) {
         return `${origin}${resolved.pathname}${resolved.search}${resolved.hash}`;
       }
       return resolved.href;
     } catch {
-      return raw;
+      return null;
     }
   };
 

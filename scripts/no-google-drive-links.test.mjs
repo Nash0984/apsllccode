@@ -11,12 +11,12 @@ const root = fileURLToPath(new URL("..", import.meta.url));
  * Rejects "https://developers.google.com/search" and "Google Drive (link removed)".
  * Tester: https://regex101.com/?regex=https%3F%3A%2F%2F%28%3F%3A%5B%5Cw-%5D%2B%5C.%29%2A%28%3F%3Adrive%5C.google%5C.com%7Cdocs%5C.google%5C.com%7Cgoogleusercontent%5C.com%29&testString=https%3A%2F%2Fdrive.google.com%2Ffile%2Fd%2Fabc%2Fview%0Ahttps%3A%2F%2Fdocs.google.com%2Fdocument%2Fd%2Fabc%2Fedit%0Ahttps%3A%2F%2Fdevelopers.google.com%2Fsearch%0AGoogle%20Drive%20%28link%20removed%29&flags=g&flavor=javascript
  */
-const DRIVE_LINK = /https?:\/\/(?:[\w-]+\.)*(?:drive\.google\.com|docs\.google\.com|googleusercontent\.com)/;
+const DRIVE_LINK_ERE = 'https?://([A-Za-z0-9-]+\\.)*(drive\\.google\\.com|docs\\.google\\.com|googleusercontent\\.com)';
 
 test("no tracked file links to the owner's Google Drive", () => {
   const search = spawnSync(
     "git",
-    ["grep", "-nIE", DRIVE_LINK.source.replaceAll("(?:", "("), "--", ".",
+    ["grep", "-nIE", DRIVE_LINK_ERE, "--", ".",
       ":!pnpm-lock.yaml", ":!scripts/no-google-drive-links.test.mjs"],
     { cwd: root, encoding: "utf8" },
   );
