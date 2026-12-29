@@ -15,7 +15,7 @@ export default function PrworaFinalRuleOperationalReadiness() {
   return (
     <GuidePage
       slug="prwora-final-rule-operational-readiness"
-      checked="Each rule and filing status was checked against its source on December 26, 2026."
+      checked="Each rule and filing status was checked against its source on December 29, 2026."
       lede="Treasury and the IRS published final rule T.D. 10064 on December 23, 2026. State revenue and human services agencies face immediate conformity, schema, withholding, and intake-messaging decisions before the rule takes effect on February 22, 2027."
       sources={[
         <Cite href={TD_10064}>Treasury and IRS, T.D. 10064, 91 FR 85190-85212 (December 23, 2026)</Cite>,
@@ -23,7 +23,7 @@ export default function PrworaFinalRuleOperationalReadiness() {
         <Cite href={cambridge.url}>{cambridge.label}</Cite>,
         <Cite href={taxpayerRights.url}>{taxpayerRights.label}</Cite>,
         <Cite href={form1040Case.url}>{form1040Case.label}</Cite>,
-        <Cite href={FORM_W4_2027}>IRS, 2027 Form W-4, Employee's Withholding Certificate (released December 21, 2026)</Cite>,
+        <Cite href={FORM_W4_2027}>IRS, 2027 Form W-4, Employee's Withholding Certificate (posted December 18, 2026)</Cite>,
         <Cite href={FORM_W4_2026}>IRS, 2026 Form W-4 (prior-year archive)</Cite>,
       ]}
     >
@@ -124,7 +124,7 @@ export default function PrworaFinalRuleOperationalReadiness() {
 
       <h2 id="withholding-and-w4">Tax year 2027 Form W-4 interaction</h2>
       <p>
-        On December 21, 2026, the IRS released the final 2027 <Cite href={FORM_W4_2027}>Form W-4</Cite> (8 pages,
+        On December 18, 2026, the IRS posted the final 2027 <Cite href={FORM_W4_2027}>Form W-4</Cite> (8 pages,
         expanded from 5 pages in the <Cite href={FORM_W4_2026}>2026 Form W-4</Cite>). Step 3 is renamed from
         "Claim Dependent and Other Credits" to "Credits", Step 3(a) Child Tax Credit rises from $2,200 (2026) to $2,300
         (2027), and a new two-page Credits Worksheet covers all four T.D. 10064 refundable credits alongside other
