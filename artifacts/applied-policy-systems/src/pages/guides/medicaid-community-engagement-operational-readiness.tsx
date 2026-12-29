@@ -128,7 +128,9 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
         In <Cite href={SOURCES.massachusettsVOz}>Commonwealth of Massachusetts v. Oz</Cite> (No. 1:26-cv-12962-RGS, D.
         Mass. Oct. 29, 2026), the court vacated as ultra vires CMS's added requirement that a person's condition
         "significantly impairs the individual's ability to comply with the community engagement requirement." <Cite href={SOURCES.cmsSmd26006}>CMS SMD #26-006 (footnote 3)</Cite>{' '}
-        confirms that States are not obligated to implement the vacated language.
+        confirms that States are not obligated to implement the vacated language. On December 22, 2026, federal
+        defendants filed a notice of appeal to the First Circuit; no stay has been requested or entered, so the
+        October 29 vacatur and injunction remain in effect.
       </Rule>
       <p>
         Only the five statutory categories in <Cite href={cfr42('435.554', '(c)(5)(i)')}>42 CFR 435.554(c)(5)(i)(A)-(E)</Cite>{' '}
