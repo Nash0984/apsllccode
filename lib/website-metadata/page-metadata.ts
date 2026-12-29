@@ -1,6 +1,7 @@
 export type PageCopy = {
   title: string;
   description: string;
+  renderMode?: 'static' | 'interactive';
 };
 
 export type SiteMetadata = {

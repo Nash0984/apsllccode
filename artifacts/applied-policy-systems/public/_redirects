@@ -1,2 +1,3 @@
-# Single-page-app fallback: every address that is not a file opens the app. The site keeps no redirects from older addresses.
-/* /index.html 200
+# Every public route is emitted as its own prerendered HTML file at build time, so no catch-all SPA rewrite is needed.
+# Unknown paths are served by 404.html with HTTP 404 (and Markdown when Accept: text/markdown is requested).
+# The site keeps no redirects from older addresses.
