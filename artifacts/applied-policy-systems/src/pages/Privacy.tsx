@@ -7,7 +7,7 @@ export default function Privacy() {
     <GridContainer className="padding-y-6">
       <div className="usa-prose">
         <h1>Privacy</h1>
-        <p className="text-base-dark">Last updated December 28, 2026</p>
+        <p className="text-base-dark">Last updated December 29, 2026</p>
 
         <h2>What this site collects</h2>
         <p>
@@ -54,11 +54,12 @@ export default function Privacy() {
         </p>
         <h3>Free Tax Prep Roundtable</h3>
         <p>
-          Free Tax Prep Roundtable runs on a separate site. Its browser checks block common taxpayer-ID, email, and
-          phone patterns before searches or correction reports are sent, but they do not reliably detect names or
-          addresses. Valid searches go to that site&apos;s server, and correction reports are saved there for moderator
-          review. Its tax law assistant sends your question to that server, which may pass it to an outside AI
-          provider.
+          Free Tax Prep Roundtable runs on its own site, hosted on Google Cloud Run. Its browser checks block common
+          taxpayer-ID, email, and phone patterns before searches or correction reports are sent, but they do not
+          reliably detect names or addresses. Valid searches go to that site&apos;s server, and correction reports are
+          saved there for moderator review. Its tax law assistant sends your question to that server, which may pass
+          it to an outside AI provider. Google Cloud receives standard request details such as your IP address and
+          browser type.
         </p>
         <h3>VITA Tax Preparation Practice Site</h3>
         <p>
@@ -79,6 +80,12 @@ export default function Privacy() {
           Neon. It holds only sample organizations and cases, so do not enter personal information. Its application
           for benefits uses a made-up agency, and nothing you enter there is saved or sent to an agency. Its audit log records the IP address of each request, and Railway receives the same
           standard request details.
+        </p>
+        <h3>Benefit and Tax Rules API</h3>
+        <p>
+          The public Benefit and Tax Rules API at rules.appliedpolicysystems.com is hosted on Cloudflare Workers. It
+          serves read-only rule definitions and accepts stateless fact payloads for rule evaluation; do not send real
+          personal records. Cloudflare receives standard request details such as your IP address and user agent.
         </p>
 
         <h2>Questions</h2>

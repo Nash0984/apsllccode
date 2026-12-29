@@ -51,7 +51,7 @@ export default function GuardrailsThatProtectAccess() {
       </Rule>
       <p>
         For Medicaid, CMS encourages automation for verification. Its November 2026 letter on the community engagement
-        requirement says states should "use available reliable data and, wherever possible, automated processes to
+        requirement says States should "use available reliable data and, wherever possible, automated processes to
         verify qualifying activities" (<Cite href={SOURCES.cmsSmd26006}>CMS SMD #26-006</Cite>). Check your own
         jurisdiction's AI and procurement laws as well.
       </p>

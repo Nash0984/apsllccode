@@ -50,7 +50,6 @@ const INTERACTIVE_SUMMARIES = {
     relatedLinks: [
       { href: '/guides/medicaid-community-engagement-operational-readiness', label: 'Agency Readiness for Medicaid Community Engagement Rules' },
       { href: '/guides/verify-what-the-rules-require', label: 'Verification Requirements in SNAP and Medicaid' },
-      { href: '/tools', label: 'Browse all tools' },
     ],
   },
   '/tools/plain-language-public-benefits-glossary': {
@@ -64,7 +63,6 @@ const INTERACTIVE_SUMMARIES = {
       'Built for residents, benefits navigators, VITA volunteers, and agency writers. Every lookup and check runs locally in your browser; nothing you enter is sent to Applied Policy Systems or any outside AI service.',
     relatedLinks: [
       { href: '/guides/guardrails-that-protect-access', label: 'Guardrails for AI in SNAP and Medicaid Eligibility' },
-      { href: '/tools', label: 'Browse all tools' },
     ],
   },
 };
@@ -446,7 +444,8 @@ export async function prerenderRoutes({
           return {
             markup: rootEl.innerHTML,
             heading: rootEl.querySelector('main h1')?.textContent?.trim() ?? '',
-            failed: rootEl.querySelector('[role="alert"] h1')?.textContent?.includes("couldn't load") ?? false,
+            failed: (rootEl.querySelector('h1')?.textContent?.toLowerCase().includes('could not load') ?? false)
+              || (rootEl.querySelector('[role="alert"] h1')?.textContent?.toLowerCase().includes("couldn't load") ?? false),
           };
         });
         result.markdown = await page.locator('#root').evaluate(extractMainMarkdownInBrowser, {

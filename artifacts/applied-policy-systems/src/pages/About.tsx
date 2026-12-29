@@ -13,12 +13,12 @@ const WORK = [
   {
     to: "/tools",
     title: "Tools",
-    text: "Free public tools for tax-and-benefits screening, immigration eligibility, medical exemption forms, plain-language notices and texts, policy lookup, partner reporting, casework and SNAP quality control.",
+    text: "Free browser-based and linked tools for tax-and-benefits screening, immigration eligibility, medical exemption forms, plain-language notices and texts, policy lookup, VITA practice, partner reporting, SNAP quality control and the Rules API, plus case-system walkthroughs.",
   },
   {
     to: "/guides",
     title: "Guides",
-    text: "Cited federal-rule guides on AI guardrails, access metrics, verification order and vendor procurement in SNAP and Medicaid.",
+    text: "Cited guides on benefit and tax rules, AI guardrails, access metrics, verification order, vendor contracts, recipient security, jurisdiction options and operational readiness.",
   },
 ];
 

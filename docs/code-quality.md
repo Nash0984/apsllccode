@@ -29,7 +29,7 @@ pnpm run licenses:report
 ```
 
 `pnpm run ci` runs the full workspace typecheck, the existing lint command,
-tests, both current website builds, and the shared API build. `lint` combines
+tests, the website build, and the shared API build. `lint` combines
 TypeScript checking with `lint:security`: a focused ESLint security baseline
 covering the site, its server, the shared API, mailer and shared helpers.
 It rejects dynamic execution, unsafe regular expressions and unsafe legacy

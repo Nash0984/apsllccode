@@ -10,13 +10,14 @@ export default function Guides() {
         <GridContainer>
           <p className="site-eyebrow site-eyebrow--dark">Guides</p>
           <h1 id="guides-title" className="font-heading-2xl margin-top-1">
-            Guides to AI in SNAP and Medicaid
+            Guides for benefits and tax agencies
           </h1>
           <p className="usa-intro measure-5">
             Short guides for agencies deciding where AI fits in eligibility work, how to buy it and how to tell whether
             it keeps eligible people enrolled. Others cover what to put in a vendor contract, how to protect people's
-            accounts and keep claims moving in an outage, cases to test a system with and the choices each jurisdiction
-            makes in the programs.
+            accounts and keep claims moving in an outage, verification order, test cases for missing wages, the choices
+            each jurisdiction makes across benefit programs, PRWORA refundable tax credit readiness and Medicaid
+            community engagement operational readiness.
           </p>
           <p className="measure-5 margin-bottom-0">
             Each point links to the rule or source behind it, and each guide gives the day we checked them.

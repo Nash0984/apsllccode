@@ -83,7 +83,7 @@ only, for standalone Wrangler development; `.dev.vars` is ignored by Git.
 
 Missing AI configuration produces an explicit unavailable response. AI demo
 inputs must be synthetic, not real case files or personal data. No new provider,
-conversation database or AI credential is required to run the rest of either site.
+conversation database or AI credential is required to run the rest of the site.
 
 ## Check the workspace
 
