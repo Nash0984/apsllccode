@@ -23,8 +23,8 @@ export function BackToTop() {
 
   const toTop = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    // The page's own scroll-behavior decides smooth or instant, so reduced motion stays instant.
-    window.scrollTo({ top: 0 });
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
     document.getElementById('main-content')?.focus({ preventScroll: true });
   };
 

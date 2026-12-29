@@ -31,11 +31,45 @@ test("functions middleware CORS", async (t) => {
     const res = await onRequestOptions({ request });
     assert.strictEqual(res.status, 204);
     assert.strictEqual(res.headers.get("Access-Control-Allow-Origin"), "https://applied-policy-systems.pages.dev");
+    assert.strictEqual(res.headers.get("Access-Control-Allow-Methods"), "GET, HEAD, POST, OPTIONS");
   });
 
   await t.test("adds the security headers to every response", async () => {
     const res = await onRequest({ request: new Request("http://localhost/"), next });
     Object.entries(SECURITY_HEADERS).forEach(([name, value]) => assert.strictEqual(res.headers.get(name), value));
+  });
+
+  await t.test("strips upstream wildcard CORS on HTML, 404, and API responses", async () => {
+    const wildcardNext = (status: number, contentType: string) => async () => new Response("body", {
+      status,
+      headers: {
+        "Content-Type": contentType,
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Credentials": "true",
+      },
+    });
+    for (const [url, status, contentType] of [
+      ["https://appliedpolicysystems.com/", 200, "text/html; charset=utf-8"],
+      ["https://appliedpolicysystems.com/missing", 404, "text/html; charset=utf-8"],
+      ["https://appliedpolicysystems.com/api/contact", 200, "application/json"],
+    ] as const) {
+      const noOrigin = await onRequest({ request: new Request(url), next: wildcardNext(status, contentType) });
+      assert.strictEqual(noOrigin.headers.get("Access-Control-Allow-Origin"), null, url);
+      assert.strictEqual(noOrigin.headers.get("Access-Control-Allow-Credentials"), null, url);
+
+      const evil = await onRequest({
+        request: new Request(url, { headers: { Origin: "https://evil.example" } }),
+        next: wildcardNext(status, contentType),
+      });
+      assert.strictEqual(evil.headers.get("Access-Control-Allow-Origin"), null, `${url} evil`);
+
+      const allowed = await onRequest({
+        request: new Request(url, { headers: { Origin: "https://appliedpolicysystems.com" } }),
+        next: wildcardNext(status, contentType),
+      });
+      assert.strictEqual(allowed.headers.get("Access-Control-Allow-Origin"), "https://appliedpolicysystems.com", `${url} allowed`);
+      assert.strictEqual(allowed.headers.get("Access-Control-Allow-Credentials"), "true", `${url} creds`);
+    }
   });
 });
 

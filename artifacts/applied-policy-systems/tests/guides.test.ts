@@ -65,6 +65,7 @@ const NOT_IN_GUIDES = [
 
 test('every guide has a route, its own metadata, a sitemap entry and a page', () => {
   const app = read('../src/App.tsx');
+  const loaders = read('../src/routes/loaders.ts');
   const sitemap = read('../public/sitemap.xml');
   const pages = APS_METADATA.pages as Record<string, { title: string; description: string } | undefined>;
   assert.ok(pages['/guides'], 'the Guides page has metadata');
@@ -72,7 +73,7 @@ test('every guide has a route, its own metadata, a sitemap entry and a page', ()
     const path = guidePath(slug);
     assert.ok(pages[path]?.title.startsWith(title.split(',')[0]), `${path} has metadata titled after the guide`);
     assert.ok(app.includes(`'${path}':`), `${path} is routed`);
-    assert.ok(app.includes(`import('./pages/guides/${slug}')`), `${path} loads its own page`);
+    assert.ok(loaders.includes(`import('../pages/guides/${slug}')`), `${path} loads its own page`);
     assert.ok(sitemap.includes(`https://appliedpolicysystems.com${path}</loc>`), `${path} is in the sitemap`);
   });
 });

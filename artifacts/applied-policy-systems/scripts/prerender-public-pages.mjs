@@ -48,6 +48,7 @@ const INTERACTIVE_SUMMARIES = {
     audienceAndPrivacy:
       'Built for people asked for a medical exemption form, medical providers, caseworkers, and agencies that draft forms. Everything runs locally in your browser; nothing you type or upload is sent to any server.',
     relatedLinks: [
+      { href: '/guides/medicaid-community-engagement-operational-readiness', label: 'Agency Readiness for Medicaid Community Engagement Rules' },
       { href: '/guides/verify-what-the-rules-require', label: 'Verification Requirements in SNAP and Medicaid' },
       { href: '/tools', label: 'Browse all tools' },
     ],

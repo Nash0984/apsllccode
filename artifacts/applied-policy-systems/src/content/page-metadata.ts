@@ -1,4 +1,5 @@
 import type { SiteMetadata } from '../../../../lib/website-metadata/page-metadata.ts';
+import { apsRouteSchema } from './route-schema.ts';
 
 const SITE = 'Applied Policy Systems';
 
@@ -9,7 +10,7 @@ function page(title: string, description: string) {
   return { title: withSite.length <= MAX_TITLE_LENGTH ? withSite : title, description };
 }
 
-export const APS_METADATA = {
+const BASE_METADATA = {
   origin: 'https://appliedpolicysystems.com',
   siteName: SITE,
   imageAlt: 'Applied Policy Systems in navy, teal and gold, with its connected-cube mark.',
@@ -56,5 +57,10 @@ export const APS_METADATA = {
     '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its tools: general information only, and tool results are not benefit decisions.'),
   },
   notFound: page('Page not found', 'The page you requested could not be found. Return to Applied Policy Systems home.'),
+} satisfies SiteMetadata;
+
+export const APS_METADATA = {
+  ...BASE_METADATA,
+  structuredData: (route: string | null) => apsRouteSchema(BASE_METADATA, route),
 } satisfies SiteMetadata;
 

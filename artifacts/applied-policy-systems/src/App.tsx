@@ -3,65 +3,37 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { GridContainer } from '@trussworks/react-uswds';
 import { Layout } from './components/Layout';
 import { Seo } from './components/Seo';
-import type { APS_METADATA } from './content/page-metadata';
 import Home from './pages/Home';
+import { NOT_FOUND_LOADER, ROUTE_LOADERS, type PublicPath } from './routes/loaders';
 
-const Services = lazy(() => import('./pages/Services'));
-const About = lazy(() => import('./pages/About'));
-const Tools = lazy(() => import('./pages/Tools'));
-// The tools are the same code as on grahamoneill.com. Each carries its rules and data, so each loads in
-// its own chunk when a visitor opens it.
-const TaxCreditsAndBenefitsScreening = lazy(() => import('./pages/tools/tax-credits-and-benefits-screening'));
-const BenefitsByImmigrationStatus = lazy(() => import('./pages/tools/benefits-by-immigration-status'));
-const MedicalExemptionFormChecker = lazy(() => import('./pages/tools/medical-exemption-form-checker'));
-const PlainLanguagePublicBenefitsGlossary = lazy(() => import('./pages/tools/plain-language-public-benefits-glossary'));
-const SourceChanges = lazy(() => import('./pages/tools/source-changes'));
-const RulesApiGuide = lazy(() => import('./pages/tools/rules-api-guide'));
-const Guides = lazy(() => import('./pages/Guides'));
-const GuardrailsThatProtectAccess = lazy(() => import('./pages/guides/guardrails-that-protect-access'));
-const AccessMetricsForAiTools = lazy(() => import('./pages/guides/access-metrics-for-ai-tools'));
-const QuestionsToAskAnAiVendor = lazy(() => import('./pages/guides/questions-to-ask-an-ai-vendor'));
-const ChecksToWriteIntoAVendorContract = lazy(() => import('./pages/guides/checks-to-write-into-a-vendor-contract'));
-const RecipientSecurityVendorContinuityAndFairAi = lazy(() => import('./pages/guides/recipient-security-vendor-continuity-and-fair-ai'));
-const SampleTestCasesForMissingWages = lazy(() => import('./pages/guides/sample-test-cases-for-missing-wages'));
-const VerifyWhatTheRulesRequire = lazy(() => import('./pages/guides/verify-what-the-rules-require'));
-const StateAccessOptions = lazy(() => import('./pages/guides/state-access-options'));
-const PrworaFinalRuleOperationalReadiness = lazy(() => import('./pages/guides/prwora-final-rule-operational-readiness'));
-const MedicaidCommunityEngagementOperationalReadiness = lazy(() => import('./pages/guides/medicaid-community-engagement-operational-readiness'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Privacy = lazy(() => import('./pages/Privacy'));
-const Accessibility = lazy(() => import('./pages/Accessibility'));
-const Terms = lazy(() => import('./pages/Terms'));
-const NotFound = lazy(() => import('./pages/NotFound'));
-
-type PublicPath = keyof typeof APS_METADATA.pages;
+const NotFound = lazy(NOT_FOUND_LOADER);
 
 const pages = {
   '/': Home,
-  '/services': Services,
-  '/about': About,
-  '/tools': Tools,
-  '/tools/tax-credits-and-benefits-screening': TaxCreditsAndBenefitsScreening,
-  '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
-  '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
-  '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
-  '/tools/source-changes': SourceChanges,
-  '/tools/rules-api-guide': RulesApiGuide,
-  '/guides': Guides,
-  '/guides/guardrails-that-protect-access': GuardrailsThatProtectAccess,
-  '/guides/access-metrics-for-ai-tools': AccessMetricsForAiTools,
-  '/guides/questions-to-ask-an-ai-vendor': QuestionsToAskAnAiVendor,
-  '/guides/checks-to-write-into-a-vendor-contract': ChecksToWriteIntoAVendorContract,
-  '/guides/recipient-security-vendor-continuity-and-fair-ai': RecipientSecurityVendorContinuityAndFairAi,
-  '/guides/sample-test-cases-for-missing-wages': SampleTestCasesForMissingWages,
-  '/guides/verify-what-the-rules-require': VerifyWhatTheRulesRequire,
-  '/guides/state-access-options': StateAccessOptions,
-  '/guides/prwora-final-rule-operational-readiness': PrworaFinalRuleOperationalReadiness,
-  '/guides/medicaid-community-engagement-operational-readiness': MedicaidCommunityEngagementOperationalReadiness,
-  '/contact': Contact,
-  '/privacy': Privacy,
-  '/accessibility': Accessibility,
-  '/terms': Terms,
+  '/services': lazy(ROUTE_LOADERS['/services']),
+  '/about': lazy(ROUTE_LOADERS['/about']),
+  '/tools': lazy(ROUTE_LOADERS['/tools']),
+  '/tools/tax-credits-and-benefits-screening': lazy(ROUTE_LOADERS['/tools/tax-credits-and-benefits-screening']),
+  '/tools/benefits-by-immigration-status': lazy(ROUTE_LOADERS['/tools/benefits-by-immigration-status']),
+  '/tools/medical-exemption-form-checker': lazy(ROUTE_LOADERS['/tools/medical-exemption-form-checker']),
+  '/tools/plain-language-public-benefits-glossary': lazy(ROUTE_LOADERS['/tools/plain-language-public-benefits-glossary']),
+  '/tools/source-changes': lazy(ROUTE_LOADERS['/tools/source-changes']),
+  '/tools/rules-api-guide': lazy(ROUTE_LOADERS['/tools/rules-api-guide']),
+  '/guides': lazy(ROUTE_LOADERS['/guides']),
+  '/guides/guardrails-that-protect-access': lazy(ROUTE_LOADERS['/guides/guardrails-that-protect-access']),
+  '/guides/access-metrics-for-ai-tools': lazy(ROUTE_LOADERS['/guides/access-metrics-for-ai-tools']),
+  '/guides/questions-to-ask-an-ai-vendor': lazy(ROUTE_LOADERS['/guides/questions-to-ask-an-ai-vendor']),
+  '/guides/checks-to-write-into-a-vendor-contract': lazy(ROUTE_LOADERS['/guides/checks-to-write-into-a-vendor-contract']),
+  '/guides/recipient-security-vendor-continuity-and-fair-ai': lazy(ROUTE_LOADERS['/guides/recipient-security-vendor-continuity-and-fair-ai']),
+  '/guides/sample-test-cases-for-missing-wages': lazy(ROUTE_LOADERS['/guides/sample-test-cases-for-missing-wages']),
+  '/guides/verify-what-the-rules-require': lazy(ROUTE_LOADERS['/guides/verify-what-the-rules-require']),
+  '/guides/state-access-options': lazy(ROUTE_LOADERS['/guides/state-access-options']),
+  '/guides/prwora-final-rule-operational-readiness': lazy(ROUTE_LOADERS['/guides/prwora-final-rule-operational-readiness']),
+  '/guides/medicaid-community-engagement-operational-readiness': lazy(ROUTE_LOADERS['/guides/medicaid-community-engagement-operational-readiness']),
+  '/contact': lazy(ROUTE_LOADERS['/contact']),
+  '/privacy': lazy(ROUTE_LOADERS['/privacy']),
+  '/accessibility': lazy(ROUTE_LOADERS['/accessibility']),
+  '/terms': lazy(ROUTE_LOADERS['/terms']),
 } satisfies Record<PublicPath, ComponentType>;
 
 export default function App() {

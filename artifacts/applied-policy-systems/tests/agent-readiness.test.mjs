@@ -49,6 +49,8 @@ test('index.html has enriched Organization JSON-LD and places noscript after #ro
   assert.equal(schema.contactPoint?.email, 'contact@appliedpolicysystems.com');
   assert.equal(schema.address?.['@type'], 'PostalAddress');
   assert.ok(Array.isArray(schema.makesOffer) && schema.makesOffer.length >= 2);
+  assert.ok(html.includes('<meta name="color-scheme" content="light" />'), 'index.html declares light color-scheme');
+  assert.ok(html.includes('<meta name="theme-color" content="#112f4e" />'), 'index.html declares brand theme-color');
   assert.ok(html.indexOf('<div id="root">') < html.indexOf('<noscript>'), 'noscript follows #root');
 });
 

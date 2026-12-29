@@ -98,3 +98,9 @@ export function onRequestGet({ env }: PagesContext): Response {
   response.headers.set("cache-control", "no-store");
   return response;
 }
+
+/** HEAD /api/contact: mirrors GET status and headers without a body. */
+export function onRequestHead(context: PagesContext): Response {
+  const response = onRequestGet(context);
+  return new Response(null, { status: response.status, headers: response.headers });
+}

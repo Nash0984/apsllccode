@@ -15,6 +15,7 @@
 
 /* Brand layer on top of USWDS. Colors match the theme in styles/uswds-theme.scss. */
 :root {
+  color-scheme: light;
   --aps-teal: #00687d;
   --aps-teal-dark: #0b4778;
   --aps-ink: #112f4e;
@@ -90,15 +91,17 @@
 
 .site-hero__title {
   margin: 0.75rem 0 1rem;
-  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-size: clamp(2.1rem, 1.4rem + 2.5vw, 3.4rem);
   line-height: 1.15;
   color: #fff;
+  text-wrap: balance;
 }
 
 .site-hero__lede {
   max-width: 40rem;
   font-size: 1.25rem;
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .site-hero__source {
@@ -145,6 +148,18 @@
   box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 6px 18px rgb(17 47 78 / 6%);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .site-card {
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .site-card:hover {
+    border-color: #b7c4cc;
+    border-top-color: var(--aps-teal-dark);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 8%), 0 10px 24px rgb(17 47 78 / 10%);
+  }
+}
+
 .service-icon {
   display: inline-flex;
   align-items: center;
@@ -155,6 +170,20 @@
   background: var(--aps-mist);
   border-radius: 50%;
 }
+
+.site-actions,
+.site-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.site-actions .usa-button,
+.site-cta__actions .usa-button {
+  margin-right: 0;
+}
+
 .site-cta {
   background: var(--aps-ink);
   color: #fff;
@@ -162,22 +191,44 @@
 
 .site-cta h2 {
   color: #fff;
+  text-wrap: balance;
 }
 
-.site-cta .usa-button {
+.site-cta .usa-button:not(.usa-button--outline) {
   color: var(--aps-ink);
   background: var(--aps-gold);
 }
 
-.site-cta .usa-button:hover {
+.site-cta .usa-button:not(.usa-button--outline):hover {
   color: var(--aps-ink);
   background: #e5a000;
+}
+
+.site-cta .usa-button--outline.usa-button--inverse {
+  color: #fff;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.site-cta .usa-button--outline.usa-button--inverse:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 12%);
+  box-shadow: inset 0 0 0 2px #fff;
 }
 
 .site-page-head {
   padding: 2.25rem 0 1.75rem;
   background: var(--aps-mist);
   border-bottom: 1px solid #c5e8ee;
+}
+
+.site-page-head h1 {
+  text-wrap: balance;
+}
+
+.site-page-head .usa-intro,
+.usa-prose p {
+  text-wrap: pretty;
 }
 
 .site-jumplinks {
@@ -287,6 +338,20 @@
   font-weight: 700;
 }
 
+.guide-body h2,
+.guide-table th {
+  text-wrap: balance;
+}
+
+.guide-body p {
+  text-wrap: pretty;
+}
+
+.guide-table th,
+.guide-table td {
+  font-variant-numeric: tabular-nums;
+}
+
 /* On this page: a long page's list of sections, after the USWDS in-page navigation and the GOV.UK contents list.
    It opens from a compact control on a phone and sits beside the content, in view, from 64rem up. */
 .page-index-layout { display: grid; gap: 1.5rem; }
@@ -342,3 +407,45 @@
   body.guide-print-one-page .guide-one-page__note { margin: 8pt 0 0; font-size: 8.5pt; }
   .guide-blank { display: inline-block; min-width: 6.5em; }
 }
+
+/* Forced colors: restore clear structural, active-state, and focus boundaries when backgrounds and shadows are stripped. */
+@media (forced-colors: active) {
+  .site-hero,
+  .site-cta {
+    border-top: 2px solid CanvasText;
+    border-bottom: 2px solid CanvasText;
+  }
+
+  .site-page-head {
+    border-bottom: 2px solid CanvasText;
+  }
+
+  .site-card,
+  .page-index {
+    border-color: CanvasText;
+  }
+
+  .service-icon {
+    border: 1px solid CanvasText;
+  }
+
+  .page-index a[aria-current] {
+    border-left-color: Highlight;
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  .back-to-top a,
+  .site-cta .usa-button {
+    border: 1px solid ButtonText;
+  }
+
+  .site-brand:focus-visible,
+  .guide-table-scroll:focus-visible,
+  .page-index-toggle:focus-visible,
+  .page-index a:focus-visible,
+  .back-to-top a:focus-visible {
+    outline-color: Highlight;
+  }
+}
+

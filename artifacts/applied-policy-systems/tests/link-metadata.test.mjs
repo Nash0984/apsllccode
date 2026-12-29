@@ -50,9 +50,21 @@ async function assertHead(page, site, path) {
   if (url) {
     assert.equal(await headValue(page, 'link[rel="canonical"]', 'href'), url);
     assert.equal(await headValue(page, 'meta[property="og:url"]', 'content'), url);
+    const routeSchemaText = await headValue(page, 'script[type="application/ld+json"][data-route-schema="true"]');
+    const routeSchema = JSON.parse(routeSchemaText ?? 'null');
+    assert.equal(routeSchema?.['@context'], 'https://schema.org', `${page.url()}: route JSON-LD @context`);
+    const hasGraph = Array.isArray(routeSchema?.['@graph']) && routeSchema['@graph'].length > 0;
+    const hasType = typeof routeSchema?.['@type'] === 'string' && routeSchema['@type'].length > 0;
+    assert.ok(hasGraph || hasType, `${page.url()}: route JSON-LD has @type or @graph`);
   } else {
     assert.equal(await page.locator('head link[rel="canonical"], head meta[property="og:url"]').count(), 0);
+    assert.equal(await page.locator('head script[type="application/ld+json"][data-route-schema="true"]').count(), 0);
   }
+  assert.equal(
+    await page.locator('head script[type="application/ld+json"]:not([data-route-schema])').count(),
+    1,
+    `${page.url()}: base Organization JSON-LD stays intact`,
+  );
 }
 
 for (const { root, name, metadata, paths, navigationPath } of sites) {

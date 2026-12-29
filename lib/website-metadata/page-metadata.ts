@@ -10,9 +10,19 @@ export type SiteMetadata = {
   siteName?: string;
   pages: Readonly<Record<string, PageCopy>>;
   notFound: PageCopy;
+  structuredData?: (route: string | null) => Record<string, unknown> | null;
 };
 
 type HeadTag = readonly [attribute: 'name' | 'property' | 'rel', key: string, value: string];
+
+export function serializeJsonLd(data: Record<string, unknown>): string {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
 
 export function pageMetadata(site: SiteMetadata, route: string | null) {
   const page = route === null ? site.notFound : site.pages[route];
@@ -48,12 +58,17 @@ export function escapeHtml(value: string) {
 
 export function renderPageMetadata(site: SiteMetadata, route: string | null) {
   const { title, tags } = pageMetadata(site, route);
-  return [
+  const schema = site.structuredData?.(route) ?? null;
+  const lines = [
     `<title>${escapeHtml(title)}</title>`,
     ...tags.map(([attribute, key, value]) => attribute === 'rel'
       ? `<link rel="${key}" href="${escapeHtml(value)}" />`
       : `<meta ${attribute}="${key}" content="${escapeHtml(value)}" />`),
-  ].join('\n    ');
+  ];
+  if (schema) {
+    lines.push(`<script type="application/ld+json" data-route-schema="true">${serializeJsonLd(schema)}</script>`);
+  }
+  return lines.join('\n    ');
 }
 
 export function applyPageMetadata(head: HTMLHeadElement, site: SiteMetadata, route: string | null) {
@@ -72,4 +87,16 @@ export function applyPageMetadata(head: HTMLHeadElement, site: SiteMetadata, rou
     tag.setAttribute(isLink ? 'href' : 'content', value);
     if (!tag.parentNode) head.append(tag);
   }
+
+  const schema = site.structuredData?.(route) ?? null;
+  const existing = head.querySelector('script[data-route-schema="true"]');
+  if (!schema) {
+    existing?.remove();
+    return;
+  }
+  const script = existing ?? head.ownerDocument.createElement('script');
+  script.setAttribute('type', 'application/ld+json');
+  script.setAttribute('data-route-schema', 'true');
+  script.textContent = serializeJsonLd(schema);
+  if (!script.parentNode) head.append(script);
 }

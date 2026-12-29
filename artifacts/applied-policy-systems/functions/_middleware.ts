@@ -33,11 +33,20 @@ function isTrustedOrigin(request: Request, origin: string): boolean {
 }
 
 /** Applies security headers, optional CORS headers, and Vary tokens consistently. */
-function applyResponseHeaders(headers: Headers, origin: string | null, varyTokens: readonly string[]): void {
+function applyResponseHeaders(
+  headers: Headers,
+  origin: string | null,
+  varyTokens: readonly string[],
+  stripWildcardCors = false,
+): void {
   headers.set("Vary", mergeVary(headers.get("Vary"), varyTokens));
   Object.entries(SECURITY_HEADERS).forEach(([name, value]) => {
     if (!headers.has(name)) headers.set(name, value);
   });
+  if (stripWildcardCors && headers.get("Access-Control-Allow-Origin") === "*") {
+    headers.delete("Access-Control-Allow-Origin");
+    headers.delete("Access-Control-Allow-Credentials");
+  }
   if (origin && ALLOWED_ORIGINS.includes(origin)) {
     headers.set("Access-Control-Allow-Origin", origin);
     headers.set("Access-Control-Allow-Credentials", "true");
@@ -71,7 +80,7 @@ function markdownResponse(
   origin: string | null,
 ): Response {
   const headers = new Headers({ "Content-Type": MARKDOWN_CONTENT_TYPE });
-  applyResponseHeaders(headers, origin, ["Origin", "Accept"]);
+  applyResponseHeaders(headers, origin, ["Origin", "Accept"], true);
   return new Response(method === "HEAD" ? null : body, { status, headers });
 }
 
@@ -79,7 +88,7 @@ export async function onRequestOptions({ request }: Pick<MiddlewareContext, "req
   const origin = request.headers.get("Origin");
 
   const headers: Record<string, string> = {
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
@@ -141,10 +150,11 @@ export async function onRequest({ request, env, next }: MiddlewareContext): Prom
 
     const newHeaders = new Headers(response.headers);
     const contentType = (newHeaders.get("Content-Type") ?? "").toLowerCase();
-    const varyTokens = isKnownPage || response.status === HTTP_NOT_FOUND || contentType.includes("text/html")
+    const isDocumentOrNotFound = isKnownPage || response.status === HTTP_NOT_FOUND || contentType.includes("text/html");
+    const varyTokens = isDocumentOrNotFound
       ? ["Origin", "Accept"]
       : ["Origin"];
-    applyResponseHeaders(newHeaders, origin, varyTokens);
+    applyResponseHeaders(newHeaders, origin, varyTokens, isDocumentOrNotFound);
 
     return new Response(response.body, {
       status: response.status,
@@ -155,7 +165,7 @@ export async function onRequest({ request, env, next }: MiddlewareContext): Prom
 
   const response = await next();
   const newHeaders = new Headers(response.headers);
-  applyResponseHeaders(newHeaders, origin, ["Origin"]);
+  applyResponseHeaders(newHeaders, origin, ["Origin"], isApiRoute);
 
   return new Response(response.body, {
     status: response.status,

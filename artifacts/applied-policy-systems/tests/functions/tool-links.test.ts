@@ -51,4 +51,21 @@ test("tool addresses come from the backend settings", async (t) => {
     assert.strictEqual(body.links.partnerReporting, "https://reports.example.gov/");
     assert.strictEqual(body.links.qcPlatform, "https://qc.appliedpolicysystems.com");
   });
+
+  await t.test("HEAD returns 200 without a body and POST returns 405 with Allow", async () => {
+    const head = await onRequest({
+      request: new Request("https://appliedpolicysystems.com/api/tool-links", { method: "HEAD" }),
+      env: {},
+    });
+    assert.strictEqual(head.status, 200);
+    assert.strictEqual(head.headers.get("cache-control"), "public, max-age=60");
+    assert.strictEqual(await head.text(), "");
+
+    const post = await onRequest({
+      request: new Request("https://appliedpolicysystems.com/api/tool-links", { method: "POST" }),
+      env: {},
+    });
+    assert.strictEqual(post.status, 405);
+    assert.strictEqual(post.headers.get("allow"), "GET, HEAD, OPTIONS");
+  });
 });
