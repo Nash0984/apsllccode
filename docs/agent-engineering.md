@@ -49,7 +49,11 @@ individual memory topics, and `.codacy` configuration. No package has its own
 `AGENTS.md`. The [GitHub Actions workflow](../.github/workflows/ci.yml) runs
 `bash scripts/verify.sh --full` on pushes and pull requests targeting `main`;
 the Cloudflare Pages build separately runs `ci:cloudflare` per
-[Code quality](code-quality.md). No command was run.
+[Code quality](code-quality.md). The separate
+[GitBook sync workflow](../.github/workflows/gitbook-sync.yml) automatically
+syncs the 6 public `docs/` pages to GitBook on pushes to `main` (and via manual
+`workflow_dispatch`) when the `GITBOOK_TOKEN` GitHub Actions secret is set. No
+command was run.
 
 ## Workspace and companion skills
 
