@@ -4,6 +4,7 @@ export default function VerifyWhatTheRulesRequire() {
   return (
     <GuidePage
       slug="verify-what-the-rules-require"
+      checked="Federal regulations were checked on December 5, 2026; the December 23, 2026 SNAP integrity executive order was checked on December 26, 2026."
       lede="Ask a person for proof only after checking the data you already have, and only for what the rules require."
       sources={[
         <Cite href={cfr7('273.2')}>7 CFR 273.2, SNAP application processing and verification</Cite>,
@@ -55,7 +56,7 @@ export default function VerifyWhatTheRulesRequire() {
         documentation unless information needed by the agency" cannot be obtained electronically or does not match (
         <Cite href={cfr42('435.952', '(c)')}>42 CFR 435.952(c)</Cite>). Renewals start from information the agency already
         has (<Cite href={cfr42('435.916', '(a)(2)')}>42 CFR 435.916(a)(2)</Cite>). For the new work requirement, CMS says
-        states should "use available reliable data and, wherever possible, automated processes to verify qualifying
+        States should "use available reliable data and, wherever possible, automated processes to verify qualifying
         activities" (<Cite href={SOURCES.cmsSmd26006}>CMS SMD #26-006</Cite>).
       </p>
 

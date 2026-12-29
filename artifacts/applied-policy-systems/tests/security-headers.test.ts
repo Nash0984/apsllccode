@@ -30,15 +30,25 @@ test("the content security policy blocks framing and other origins", () => {
   assert.ok(!csp.includes("unsafe-inline"));
 });
 
-test("the form checker's offline copy may use its own style block and nothing else", () => {
+test("the form checker and glossary offline copies keep their headers on both .html and extensionless paths", () => {
   const headers = readFileSync(new URL("../public/_headers", import.meta.url), "utf8");
-  const start = headers.indexOf("/downloads/medical-exemption-form-checker.html");
-  // The block ends at the next blank line, so a later block, such as the form reader's, is not read as this one.
-  const end = headers.indexOf("\n\n", start);
-  const block = headers.slice(start, end === -1 ? undefined : end);
-  assert.match(block, /! Content-Security-Policy/);
-  assert.match(block, /Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline';/);
-  assert.doesNotMatch(block, /script-src/);
+  for (const path of ["/downloads/medical-exemption-form-checker.html", "/downloads/medical-exemption-form-checker"]) {
+    const start = headers.indexOf(`\n${path}\n`);
+    assert.ok(start !== -1, `${path} block exists`);
+    // The block ends at the next blank line, so a later block, such as the form reader's, is not read as this one.
+    const end = headers.indexOf("\n\n", start + 1);
+    const block = headers.slice(start, end === -1 ? undefined : end);
+    assert.match(block, /! Content-Security-Policy/);
+    assert.match(block, /Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline';/);
+    assert.doesNotMatch(block, /script-src/);
+  }
+  for (const path of ["/downloads/plain-language-public-benefits-glossary.html", "/downloads/plain-language-public-benefits-glossary"]) {
+    const start = headers.indexOf(`\n${path}\n`);
+    assert.ok(start !== -1, `${path} block exists`);
+    const end = headers.indexOf("\n\n", start + 1);
+    const block = headers.slice(start, end === -1 ? undefined : end);
+    assert.match(block, /Content-Disposition: attachment; filename="plain-language-public-benefits-glossary\.html"/);
+  }
 });
 
 test("static videos carry an explicit cache header", () => {

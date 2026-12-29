@@ -95,7 +95,7 @@ export default function RulesApiGuide() {
         <p>
           On {RULES_API.checkedOn.words}, the API held {RULES_API.rules} rules on food, health, cash, housing, child care
           and energy help, tax credits and more. They come from {RULES_API.jurisdictions} jurisdictions: the federal
-          government, the 50 states, the District of Columbia, 5 territories, and Chicago, Cook County, New York City and
+          government, the 50 States, the District of Columbia, 5 territories, and Chicago, Cook County, New York City and
           Philadelphia.
         </p>
         <p>

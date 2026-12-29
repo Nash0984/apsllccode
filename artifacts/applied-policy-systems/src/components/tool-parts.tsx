@@ -263,7 +263,7 @@ export function ToolAbout({ children }: { children: ReactNode }) {
 export function ToolBar({ name, links }: { name: string; links: { href: string; label: string }[] }) {
   return (
     <nav className="tool-bar" aria-label={name}>
-      <a className="tool-bar-name" href="#main">{name}</a>
+      <a className="tool-bar-name" href="#main-content">{name}</a>
       {/* An empty list reads to a screen reader as "list, 0 items", so a tool with no parts to link leaves it out. */}
       {links.length > 0 && (
         <ul>

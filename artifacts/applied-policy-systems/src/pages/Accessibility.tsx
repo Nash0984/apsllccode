@@ -25,7 +25,7 @@ export default function Accessibility() {
         <h2>Known problems</h2>
         <ul>
           <li>The site is in English. The glossary has some Spanish, and a fluent Spanish reader hasn't checked it yet.</li>
-          <li>Most walkthrough videos have no sound. Each one has written scene descriptions, which you can read as text. The quality control system videos have spoken narration and captions.</li>
+          <li>The 10 tool and case-system walkthrough videos have no sound; each one has written scene descriptions, which you can read as text. The 11 quality control system videos have spoken narration and captions.</li>
         </ul>
         <p>
           This statement covers appliedpolicysystems.com. The <Link to="/tools">Tools</Link> page also links to systems at
@@ -47,7 +47,7 @@ export default function Accessibility() {
         <p>
           The site was tested in Chrome. Informational pages and guides can be read with JavaScript turned off;
           interactive tools and the contact form need JavaScript turned on. If your device is set to reduce motion, the
-          tools turn their animations off.
+          site and its tools turn animations and smooth scrolling off.
         </p>
 
         <h2>Report a problem</h2>

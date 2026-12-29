@@ -2,7 +2,7 @@
 
 **Bottom line:** GitHub holds the code, and Cloudflare Pages builds and serves
 the Applied Policy Systems site. Merging a pull request into `main` can publish it. Replit is no
-longer part of building, editing or hosting either site.
+longer part of building, editing or hosting the site.
 
 ## How a change reaches a site
 
@@ -28,7 +28,7 @@ longer part of building, editing or hosting either site.
 Cloudflare is the hosting target. Do not replace Pages Functions or the mail
 Worker with a generic static deployment.
 
-Both sites have successful production deployments, but a published page is not
+The site has a successful production deployment, but a published page is not
 proof that contact delivery, AI bindings or release monitoring are operational.
 Cloudflare production deployments are enabled: pushing a watched path on `main`
 can publish. Do not push a release candidate until the owner approves that exact
@@ -114,8 +114,8 @@ The repository now declares the public key and hostname list in
 Cloudflare. A public key and list are not enough to enable preview or local
 verification: the production secret must not be copied there.
 
-Cloudflare also reports that 100% of traffic to `aps-mailer` still uses the
-Nov 8 Worker version, with only the `EMAIL` binding. The newer Pages handler
+On November 21, 2026, Cloudflare reported that 100% of traffic to `aps-mailer` still used the
+Nov 8 Worker version, with only the `EMAIL` binding (later updated on December 20, 2026; see the December 23, 2026 check below). The newer Pages handler
 requires a private token claim, and the newer Worker needs the native send
 limiter and persistent budget before it can deliver safely. Restoring the
 public Pages variables alone will not make email work. No production contact

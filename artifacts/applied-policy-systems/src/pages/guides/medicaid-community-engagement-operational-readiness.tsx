@@ -176,7 +176,7 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
         When reliable data does not confirm compliance, an exception, or an exclusion, <Cite href={cfr42('435.558')}>42 CFR 435.558</Cite>{' '}
         requires a noncompliance notice giving 30 calendar days beginning on receipt. Receipt is presumed 5 days after
         the notice date unless the person shows later delivery (<Cite href={cfr42('435.558', '(c)(4)')}>435.558(c)(4)</Cite>),
-        so the standard deadline is at least notice date plus 34 days, and coverage cannot end until after day 30.
+        so with day 5 counting as day 1 of the 30-day period, the standard deadline is at least notice date plus 34 days, and coverage cannot end until after day 30.
         Before denying or terminating for noncompliance, the agency must consider all other bases of eligibility under
         42 CFR 435.911 and 435.916(f) (<Cite href={cfr42('435.558', '(d)(1)')}>435.558(d)(1)</Cite>).
       </Rule>
@@ -232,7 +232,7 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
         items={[
           <><strong>Remove the vacated frailty test:</strong> Audit eligibility logic, paper forms, online screens, notices, and staff scripts to remove any requirement that a medical condition "significantly impairs the individual's ability to comply," leaving only the five categories in 42 CFR 435.554(c)(5)(i)(A)-(E).</>,
           <><strong>Verify 12-month claims and encounter matching:</strong> Confirm ex parte jobs scan paid, pended, and denied claims plus encounter data from the preceding 12 months, and test the request route for conditions not on the State's auditable list (42 CFR 435.554(c)(5)(ii), 435.557(f)(1)).</>,
-          <><strong>Test 5+30 day notice math and other-bases screening:</strong> Verify that adverse actions never trigger before day 30 after presumed receipt (notice date plus 34 days minimum, adjusted if late delivery is shown) and that all other eligibility bases under 42 CFR 435.911 and 435.916(f) are checked before denial or closure (42 CFR 435.558).</>,
+          <><strong>Test 30-day notice math (day 5 receipt) and other-bases screening:</strong> Verify that adverse actions never trigger before day 30 starting on presumed receipt day 5 (notice date plus 34 days minimum, adjusted if late delivery is shown) and that all other eligibility bases under 42 CFR 435.911 and 435.916(f) are checked before denial or closure (42 CFR 435.558).</>,
           <><strong>Check edge-case exclusion logic:</strong> Write test cases for the 3-month reentry deemed-compliance rule (42 CFR 435.553(b)), multiple caregivers in one household (435.554(c)(3)(ii)), seasonal-worker 6-month income averaging (435.552(g)), and SNAP/TANF cross-program exclusions (435.554(c)(6)-(7)).</>,
           <><strong>Run shadow assessments during hold harmless:</strong> If operating under an approved CMS SMD #26-006 hold harmless period through June 30, 2027, log every assessment result, notice defect, and data-match failure so workflows are fixed before denials turn on.</>,
           <><strong>Prepare for the January 1, 2028 attestation shift:</strong> Track self-attestation counts per enrollment period in the data model now so systems are ready when 42 CFR 435.557(f)(1)(ii) limits penalty-of-perjury medical-frailty attestations to once per enrollment period.</>,

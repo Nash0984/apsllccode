@@ -23,7 +23,7 @@ const BASE_METADATA = {
     '/about': page('About', 'We\'re a Philadelphia firm helping agencies deliver accurate benefits and tax credits through vendor-independent consulting, public tools and cited guides.'),
     '/tools': page('Tools', 'Use browser-based tax and benefits tools, explore policy, VITA practice and tax references, and open partner reporting and SNAP quality-control systems.'),
     '/tools/tax-credits-and-benefits-screening': {
-      ...page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, WIC, LIHEAP, school meal, Summer EBT and TANF checks, a one-year total and a take-home plan.'),
+      ...page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF checks, a one-year total and a take-home plan.'),
       renderMode: 'interactive',
     },
     '/tools/benefits-by-immigration-status': {
@@ -40,7 +40,7 @@ const BASE_METADATA = {
     },
     '/tools/source-changes': page('Source changes', 'Every change to a source the tools cite, newest first, with the reason: moved links, archived copies of pages taken down, and rules that changed.'),
     '/tools/rules-api-guide': page('Rules API guide', 'How software can call our benefit and tax rules API: a first request, running a rule on facts, coverage, dated sources, limits and errors.'),
-    '/guides': page('Guides', 'Guides for agencies on AI in SNAP and Medicaid: guardrails, access measures, vendor questions and verification, each point linked to its federal rule.'),
+    '/guides': page('Guides', 'Cited guides for agencies on benefit and tax rules, vendor contracts, AI guardrails, verification and operational readiness, each linked to its rule.'),
     '/guides/guardrails-that-protect-access': page('Guardrails for AI in SNAP and Medicaid Eligibility', 'Where AI fits in SNAP and Medicaid eligibility work, and seven guardrails that keep eligible people enrolled, each tied to its federal rule.'),
     '/guides/access-metrics-for-ai-tools': page('Access Measures for AI Tools in Benefits Programs', 'Seven measures that show whether an AI tool in a benefits program keeps eligible people enrolled, with how to count each one.'),
     '/guides/questions-to-ask-an-ai-vendor': page('Questions for AI Vendors in SNAP and Medicaid', '14 questions an AI vendor should answer in writing before an agency buys a tool for SNAP or Medicaid, and the contract terms to require.'),

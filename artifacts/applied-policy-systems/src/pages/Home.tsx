@@ -105,11 +105,11 @@ export default function Home() {
             <div className="tablet-lg:grid-col-5">
               <p className="site-eyebrow site-eyebrow--dark">Guides</p>
               <h2 id="guides-title" className="font-heading-xl margin-top-1">
-                Read before you buy or adopt AI
+                Read before a rule or system ships
               </h2>
               <p className="font-body-md">
-                Practical guides for agencies evaluating AI in SNAP and Medicaid. Every guardrail, metric and vendor
-                question links directly to the federal rule behind it.
+                Practical guides for agencies putting benefit and tax rules into practice, writing vendor contracts and
+                evaluating AI. Every requirement, guardrail and question links directly to the rule behind it.
               </p>
               <p>
                 <Link className="usa-button usa-button--outline" to="/guides">See all guides</Link>
