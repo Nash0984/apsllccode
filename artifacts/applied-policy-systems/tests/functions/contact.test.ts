@@ -163,3 +163,23 @@ test("a message with a bad email address or only spaces is refused before any se
   }
   assert.strictEqual(m.calls.length, 0);
 });
+
+test("HEAD /api/contact mirrors GET status and headers without a body", async () => {
+  const { onRequestHead } = await import("../../functions/api/contact.ts");
+  const unconfigured = onRequestHead({ request: new Request("https://appliedpolicysystems.com/api/contact", { method: "HEAD" }), env: {} });
+  assert.strictEqual(unconfigured.status, 503);
+  assert.strictEqual(unconfigured.headers.get("cache-control"), "no-store");
+  assert.strictEqual(await unconfigured.text(), "");
+
+  const configured = onRequestHead({
+    request: new Request("https://appliedpolicysystems.com/api/contact", { method: "HEAD" }),
+    env: {
+      TURNSTILE_SITE_KEY: "site-key",
+      TURNSTILE_SECRET_KEY: "secret-key",
+      TURNSTILE_HOSTNAMES: "appliedpolicysystems.com",
+    },
+  });
+  assert.strictEqual(configured.status, 200);
+  assert.strictEqual(configured.headers.get("cache-control"), "no-store");
+  assert.strictEqual(await configured.text(), "");
+});

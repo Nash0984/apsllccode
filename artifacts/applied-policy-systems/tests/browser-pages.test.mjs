@@ -2,18 +2,22 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium } from 'playwright';
 import { build, preview } from 'vite';
 import { chromiumExecutablePath } from './chromium-path.mjs';
 
+const require = createRequire(import.meta.url);
+
 // Exercise the real app as visitors get it: the production build, served by Vite's preview server.
 // The dev server compiles the USWDS styles and dependencies on the first page load, which can take
 // longer than Playwright's 30 second navigation timeout on a slow build machine.
 const llcRoot = fileURLToPath(new URL('../', import.meta.url));
 
-test('APS public pages render with unique metadata on phone, tablet and desktop', { timeout: 120_000 }, async (t) => {
+test('APS public pages render with unique metadata on phone, tablet and desktop', { timeout: 240_000 }, async (t) => {
+  const axeSource = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
   const outDir = await mkdtemp(join(tmpdir(), 'aps-browser-pages-'));
   t.after(() => rm(outDir, { recursive: true, force: true }));
   const config = { root: llcRoot, base: '/', build: { outDir }, logLevel: 'error' };
@@ -59,16 +63,20 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
   t.after(() => browser.close());
   for (const width of [390, 768, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
-    // Vite's preview server has no contact API behind it, so the contact page's settings request gets the
-    // answer the local development contact server gives, in place of a refused proxy connection.
+    // Vite's preview server has no API behind it, so settings requests get local answers instead of 404 HTML.
     await page.route('**/api/contact', (route) => route.fulfill({ json: { mode: 'development' } }));
+    await page.route('**/api/tool-links', (route) => route.fulfill({ json: { links: {} } }));
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
     try {
-      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
+      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/guides/medicaid-community-engagement-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
         await page.goto(`${base}${route}`);
-        await page.getByRole('heading', { level: 1 }).waitFor();
+        await page.waitForFunction(() => (
+          document.getElementById('root')?.dataset.appMounted === 'true'
+          && Boolean(document.querySelector('#root main h1'))
+          && !document.querySelector('#root [data-page-loading]')
+        ));
         assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
         assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1, `${route}: one page title`);
         const description = page.locator('head meta[name="description"]');
@@ -81,6 +89,33 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
         assert.ok(await page.evaluate(() =>
           document.documentElement.scrollWidth <= window.innerWidth + 1,
         ), `${route} overflows at ${width}px`);
+        if (width === 390 || width === 1280) {
+          await page.evaluate(async () => {
+            await document.fonts.ready;
+            const animations = document.getAnimations().filter(
+              (animation) => animation.effect?.getComputedTiming().iterations !== Infinity,
+            );
+            await Promise.all(animations.map((animation) => animation.finished.catch(() => undefined)));
+          });
+          const hasAxe = await page.evaluate(() => Boolean(window.axe));
+          if (!hasAxe) await page.addScriptTag({ content: axeSource });
+          const results = await page.evaluate(() =>
+            window.axe.run({
+              runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+            }),
+          );
+          const summary = results.violations.map((v) => ({
+            id: v.id,
+            impact: v.impact,
+            help: v.help,
+            nodes: v.nodes.slice(0, 5).map((n) => ({ target: n.target, html: n.html.slice(0, 200) })),
+          }));
+          assert.equal(
+            results.violations.length,
+            0,
+            `${route} (${width}px) WCAG 2.2 AA violations:\n${JSON.stringify(summary, null, 2)}`,
+          );
+        }
       }
       assert.deepEqual(errors, [], `No runtime errors at ${width}px`);
     } finally {
@@ -90,6 +125,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
   // Walk the browser-based tools on a phone inside this site's router, including the Back button that
   // the tools drive with their own history entries.
   const tool = await browser.newPage({ viewport: { width: 390, height: 900 } });
+  await tool.route('**/api/tool-links', (route) => route.fulfill({ json: { links: {} } }));
   const toolErrors = [];
   tool.on('pageerror', (error) => toolErrors.push(error.message));
   const fits = () => tool.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
@@ -98,7 +134,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     // phone and beside it, in view, on a wide screen; Back to top returns to the heading from the guides and pages.
     for (const [width, height] of [[390, 844], [1280, 900]]) {
       await tool.setViewportSize({ width, height });
-      for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'recipient-security-vendor-continuity-and-fair-ai', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'state-access-options']) {
+      for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'recipient-security-vendor-continuity-and-fair-ai', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'medicaid-community-engagement-operational-readiness', 'state-access-options']) {
         await tool.goto(`${base}/guides/${slug}`);
         const index = tool.getByTestId('nav-guide-index');
         if (width < 1024) {
@@ -143,7 +179,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
       await tool.locator('.guide-body h2[id]').last().waitFor();
       const back = tool.getByTestId('link-back-to-top');
       assert.equal(await back.isVisible(), false, 'Back to top is hidden at the top');
-      await tool.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight }));
+      await tool.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
       assert.ok(await tool.evaluate(() => window.scrollY > window.innerHeight), 'the guide is longer than two screens');
       await back.waitFor({ state: 'visible' });
       await back.click();

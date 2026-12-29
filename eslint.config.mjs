@@ -33,4 +33,17 @@ export default [
       'security/detect-buffer-noassert': 'error',
     },
   },
+  {
+    files: ['**/*.{js,mjs,cjs,ts,tsx,jsx}'],
+    ignores: ['**/src/tools/**'],
+    rules: {
+      'eqeqeq': 'error',
+      'no-var': 'error',
+      'prefer-const': 'error',
+      'no-debugger': 'error',
+      'no-duplicate-case': 'error',
+      'no-unreachable': 'error',
+      'no-constant-binary-expression': 'error',
+    },
+  },
 ];

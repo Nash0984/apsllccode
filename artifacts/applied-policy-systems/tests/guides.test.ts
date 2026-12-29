@@ -65,6 +65,7 @@ const NOT_IN_GUIDES = [
 
 test('every guide has a route, its own metadata, a sitemap entry and a page', () => {
   const app = read('../src/App.tsx');
+  const loaders = read('../src/routes/loaders.ts');
   const sitemap = read('../public/sitemap.xml');
   const pages = APS_METADATA.pages as Record<string, { title: string; description: string } | undefined>;
   assert.ok(pages['/guides'], 'the Guides page has metadata');
@@ -72,7 +73,7 @@ test('every guide has a route, its own metadata, a sitemap entry and a page', ()
     const path = guidePath(slug);
     assert.ok(pages[path]?.title.startsWith(title.split(',')[0]), `${path} has metadata titled after the guide`);
     assert.ok(app.includes(`'${path}':`), `${path} is routed`);
-    assert.ok(app.includes(`import('./pages/guides/${slug}')`), `${path} loads its own page`);
+    assert.ok(loaders.includes(`import('../pages/guides/${slug}')`), `${path} loads its own page`);
     assert.ok(sitemap.includes(`https://appliedpolicysystems.com${path}</loc>`), `${path} is in the sitemap`);
   });
 });
@@ -153,4 +154,33 @@ test('the recipient security guide has 17 tested requirements, dated facts and m
   assert.equal(text.match(/\{PROPOSED\}/g)?.length, 4, 'each EBT card requirement cites the proposal');
   assert.ok(prose.includes('Calculation is not authorization.') && prose.includes('Roles in a simulation are not real authentication.'));
   ['/tools/source-changes', '/tools/plain-language-public-benefits-glossary', '/terms'].forEach((path) => assert.ok(text.includes(`to="${path}"`), path));
+});
+
+test('the Medicaid community engagement guide stays plain ASCII and covers core citations, dates and vacatur', () => {
+  const slug = 'medicaid-community-engagement-operational-readiness';
+  const text = read(`../src/pages/guides/${slug}.tsx`);
+  const prose = text.replace(/\s+/g, ' ');
+  const listed = GUIDES.find((item) => item.slug === slug);
+  assert.ok(listed, 'the guide is on the Guides page');
+  assert.doesNotMatch(text + listed.title + listed.summary + listed.forWhom, /[^\x20-\x7e\n]/);
+  [
+    '435.550', '435.551', '435.552', '435.553', '435.554', '435.555',
+    '435.556', '435.557', '435.558', '435.559', '435.560', '435.561',
+    '435.562', '435.563',
+  ].forEach((section) => assert.ok(prose.includes(`435.${section.slice(4)}`), `cites 42 CFR ${section}`));
+  [
+    '42 CFR 435.550',
+    '$580',
+    'January 1, 2027',
+    'June 30, 2027',
+    'December 31, 2028',
+    'January 1, 2028',
+    'Massachusetts v. Oz',
+    'SMD #26-006',
+    '91 FR 33348-33482',
+    '91 FR 39028',
+  ].forEach((fact) => assert.ok(prose.includes(fact), `includes ${fact}`));
+  ['/tools/medical-exemption-form-checker', '/guides/verify-what-the-rules-require'].forEach((path) =>
+    assert.ok(text.includes(`to="${path}"`), `links to ${path}`),
+  );
 });

@@ -49,3 +49,44 @@ test("static videos carry an explicit cache header", () => {
   const block = headers.slice(start, end === -1 ? undefined : end);
   assert.match(block, /^ {2}Cache-Control: public, max-age=604800$/m);
 });
+
+test("browser isolation headers and cross-origin share asset overrides are configured", () => {
+  assert.strictEqual(SECURITY_HEADERS["Cross-Origin-Opener-Policy"], "same-origin");
+  assert.strictEqual(SECURITY_HEADERS["Cross-Origin-Resource-Policy"], "same-origin");
+  assert.strictEqual(SECURITY_HEADERS["X-Permitted-Cross-Domain-Policies"], "none");
+
+  const headers = readFileSync(new URL("../public/_headers", import.meta.url), "utf8");
+  for (const path of ["/favicon.svg", "/og-image.png"]) {
+    const start = headers.indexOf(`\n${path}\n`);
+    assert.ok(start !== -1, `${path} block exists`);
+    const end = headers.indexOf("\n\n", start + 1);
+    const block = headers.slice(start, end === -1 ? undefined : end);
+    assert.match(block, /^ {2}! Cross-Origin-Resource-Policy$/m);
+    assert.match(block, /^ {2}Cross-Origin-Resource-Policy: cross-origin$/m);
+  }
+  for (const [path, maxAge] of [
+    ["/robots.txt", "3600"],
+    ["/sitemap.xml", "3600"],
+    ["/llms.txt", "3600"],
+    ["/.well-known/security.txt", "86400"],
+  ]) {
+    const start = headers.indexOf(`\n${path}\n`);
+    assert.ok(start !== -1, `${path} block exists`);
+    const end = headers.indexOf("\n\n", start + 1);
+    const block = headers.slice(start, end === -1 ? undefined : end);
+    assert.match(block, new RegExp(`^ {2}Cache-Control: public, max-age=${maxAge}$`, "m"));
+  }
+});
+
+test("public/.well-known/security.txt follows RFC 9116 with a future expiration", () => {
+  const txt = readFileSync(new URL("../public/.well-known/security.txt", import.meta.url), "utf8");
+  assert.doesNotMatch(txt, /[^\x00-\x7f]/u, "security.txt stays plain ASCII");
+  assert.match(txt, /^Contact: mailto:contact@appliedpolicysystems\.com$/m);
+  assert.match(txt, /^Preferred-Languages: en$/m);
+  assert.match(txt, /^Canonical: https:\/\/appliedpolicysystems\.com\/\.well-known\/security\.txt$/m);
+  assert.match(txt, /^Policy: https:\/\/appliedpolicysystems\.com\/privacy$/m);
+  const expiresMatch = txt.match(/^Expires: (\S+)$/m);
+  assert.ok(expiresMatch, "security.txt includes Expires");
+  const expiresMs = Date.parse(expiresMatch[1]);
+  assert.ok(Number.isFinite(expiresMs) && expiresMs > Date.now(), "Expires is a valid future ISO timestamp");
+});

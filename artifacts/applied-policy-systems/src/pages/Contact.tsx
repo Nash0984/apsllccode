@@ -145,6 +145,15 @@ export default function Contact() {
     setStatus(next);
   }
 
+  function clearFieldError(name: FieldName) {
+    setErrors((prev) => {
+      if (!prev[name]) return prev;
+      const next = { ...prev };
+      delete next[name];
+      return next;
+    });
+  }
+
   const inputClass = (invalid: boolean) => `usa-input${invalid ? ' usa-input--error' : ''}`;
 
   return (
@@ -214,6 +223,7 @@ export default function Contact() {
               required
               aria-describedby={describedBy}
               aria-invalid={invalid}
+              onChange={() => { clearFieldError('name'); }}
             />
           )}
         </Group>
@@ -225,11 +235,13 @@ export default function Contact() {
               id="email"
               name="email"
               type="email"
+              inputMode="email"
               autoComplete="email"
               maxLength={CONTACT_LIMITS.email}
               required
               aria-describedby={describedBy}
               aria-invalid={invalid}
+              onChange={() => { clearFieldError('email'); }}
             />
           )}
         </Group>
@@ -246,6 +258,7 @@ export default function Contact() {
               required
               aria-describedby={describedBy}
               aria-invalid={invalid}
+              onChange={() => { clearFieldError('organization'); }}
             />
           )}
         </Group>
@@ -260,6 +273,7 @@ export default function Contact() {
               required
               aria-describedby={describedBy}
               aria-invalid={invalid}
+              onChange={() => { clearFieldError('topic'); }}
             >
               <option value="">Choose a topic</option>
               {TOPICS.map((topic) => (
@@ -283,6 +297,7 @@ export default function Contact() {
                 className={invalid ? 'usa-input--error' : undefined}
                 aria-describedby={[describedBy, 'message-info'].filter(Boolean).join(' ')}
                 aria-invalid={invalid}
+                onChange={() => { clearFieldError('message'); }}
               />
             </div>
           )}

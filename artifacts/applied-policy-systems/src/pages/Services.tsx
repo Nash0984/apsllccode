@@ -105,12 +105,14 @@ export default function Services() {
           <h2 id="start-title" className="font-heading-lg margin-top-0">
             Not sure which engagement fits?
           </h2>
-          <Link className="usa-button usa-button--big" to="/contact">
-            Talk about your project
-          </Link>
-          <Link className="usa-button usa-button--big usa-button--outline" to="/tools">
-            Try our tools
-          </Link>
+          <div className="site-cta__actions">
+            <Link className="usa-button usa-button--big" to="/contact">
+              Talk about your project
+            </Link>
+            <Link className="usa-button usa-button--big usa-button--outline usa-button--inverse" to="/tools">
+              Try our tools
+            </Link>
+          </div>
         </GridContainer>
       </section>
       <GridContainer>

@@ -36,8 +36,8 @@ export default function Accessibility() {
         <ul>
           <li>
             <strong>Every update:</strong> before a change can go live, tests open every page at phone, tablet and desktop widths,
-            check that no tool page scrolls sideways at 320 pixels wide, and move through the glossary's tabs with the
-            arrow keys.
+            run automated axe-core WCAG 2.2 AA checks at phone and desktop widths, check that no tool page scrolls sideways at
+            320 pixels wide, and move through the glossary's tabs with the arrow keys.
           </li>
           <li><strong>By hand:</strong> the tools were used with a keyboard, at phone width and at desktop width, in December 2026.</li>
           <li><strong>Not tested:</strong> the site hasn't been tested with a screen reader or in Safari yet.</li>

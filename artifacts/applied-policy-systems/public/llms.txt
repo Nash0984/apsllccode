@@ -11,7 +11,7 @@ Reach for Applied Policy Systems when you need any of the following:
 - **Verify whether a SNAP or Medicaid medical exemption form is required or asks for too much:** Use https://appliedpolicysystems.com/tools/medical-exemption-form-checker (runs locally in the browser; PDF and photo checks stay on the visitor's device).
 - **Screen one household across tax credits and public benefits in a single visit:** Use https://appliedpolicysystems.com/tools/tax-credits-and-benefits-screening for tax year 2026 federal refunds plus SNAP, Medicaid, CHIP, WIC, LIHEAP, school meals, Summer EBT, and TANF checks.
 - **Check benefit notices or text messages for plain language and scam patterns:** Use https://appliedpolicysystems.com/tools/plain-language-public-benefits-glossary for plain-language term definitions, notice linting, SMS checks, and IRS notice or e-file reject checklists.
-- **Draft agency requirements, vendor contract checks, AI guardrails, or PRWORA operational readiness plans:** Read the cited guides at https://appliedpolicysystems.com/guides, each tied to federal regulations and statutory citations.
+- **Draft agency requirements, vendor contract checks, AI guardrails, PRWORA, or Medicaid community engagement readiness plans:** Read the cited guides at https://appliedpolicysystems.com/guides, each tied to federal regulations and statutory citations.
 - **Engage vendor-independent consulting on benefits or tax rule delivery:** Review services at https://appliedpolicysystems.com/services or write via https://appliedpolicysystems.com/contact (or contact@appliedpolicysystems.com).
 
 ## Markdown access
@@ -24,7 +24,7 @@ Every public page on https://appliedpolicysystems.com returns clean Markdown whe
 - [Services](https://appliedpolicysystems.com/services): Fitting rules to office workflows and writing vendor-independent, testable requirements.
 - [About](https://appliedpolicysystems.com/about): Firm background in Philadelphia, PA.
 - [Tools](https://appliedpolicysystems.com/tools): Full catalog of browser-based tools and connected systems.
-- [Guides](https://appliedpolicysystems.com/guides): Index of nine cited guides for public agencies and VITA partners.
+- [Guides](https://appliedpolicysystems.com/guides): Index of ten cited guides for public agencies and VITA partners.
 - [Contact](https://appliedpolicysystems.com/contact): Contact form and email details for agency and partner inquiries.
 
 ## Public Tools
@@ -54,6 +54,7 @@ Every public page on https://appliedpolicysystems.com returns clean Markdown whe
 - [Verification Requirements in SNAP and Medicaid](https://appliedpolicysystems.com/guides/verify-what-the-rules-require): Verification order, rules, and where automation and AI fit.
 - [Jurisdiction Options in Public Benefits Programs](https://appliedpolicysystems.com/guides/state-access-options): Choices and federal figures by jurisdiction across SNAP, Medicaid/CHIP, TANF, WIC, and LIHEAP.
 - [Agency Readiness for the PRWORA Refundable Credit Rule](https://appliedpolicysystems.com/guides/prwora-final-rule-operational-readiness): Operational readiness for Treasury final rule T.D. 10064 across revenue and human services agencies.
+- [Agency Readiness for Medicaid Community Engagement Rules](https://appliedpolicysystems.com/guides/medicaid-community-engagement-operational-readiness): Operational readiness for the Jan. 1, 2027 Medicaid community engagement rule (42 CFR 435.550-435.563), exclusions, Massachusetts v. Oz vacatur, and CMS SMD #26-006 hold harmless.
 
 ## Policies and Discovery
 

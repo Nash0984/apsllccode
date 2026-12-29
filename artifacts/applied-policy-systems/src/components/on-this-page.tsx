@@ -87,22 +87,16 @@ function useScrollToLinkedSection() {
   useEffect(() => {
     const id = hashTarget();
     if (!id || !('MutationObserver' in window)) return undefined;
-    let observer: MutationObserver | undefined;
-    let resizes: ResizeObserver | undefined;
-    let timer: number | undefined;
     const readerEvents = ['wheel', 'touchmove', 'keydown', 'pointerdown', 'hashchange'] as const;
-    const stop = () => {
-      observer?.disconnect();
-      resizes?.disconnect();
-      window.clearTimeout(timer);
-      readerEvents.forEach((name) => window.removeEventListener(name, stop));
-    };
     const align = () => {
       const target = document.getElementById(id);
-      if (target && Math.abs(target.getBoundingClientRect().top) > 1) target.scrollIntoView();
+      if (target && Math.abs(target.getBoundingClientRect().top) > 1) {
+        target.scrollIntoView({ behavior: 'instant' });
+      }
     };
+    let resizes: ResizeObserver | undefined;
     align();
-    observer = new MutationObserver(align);
+    const observer = new MutationObserver(align);
     observer.observe(document.body, { childList: true, subtree: true });
     // Web fonts and images move the section without changing the page's elements, so a change in the page's
     // size re-aligns it too.
@@ -110,7 +104,13 @@ function useScrollToLinkedSection() {
       resizes = new ResizeObserver(align);
       resizes.observe(document.body);
     }
-    timer = window.setTimeout(stop, SECTION_WAIT_MS);
+    const stop = () => {
+      observer.disconnect();
+      resizes?.disconnect();
+      window.clearTimeout(timer);
+      readerEvents.forEach((name) => window.removeEventListener(name, stop));
+    };
+    const timer = window.setTimeout(stop, SECTION_WAIT_MS);
     // The reader moving the page or choosing another section themselves wins over the wait.
     readerEvents.forEach((name) => window.addEventListener(name, stop, { passive: true }));
     return stop;

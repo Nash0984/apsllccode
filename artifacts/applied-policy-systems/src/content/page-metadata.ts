@@ -1,4 +1,5 @@
 import type { SiteMetadata } from '../../../../lib/website-metadata/page-metadata.ts';
+import { apsRouteSchema } from './route-schema.ts';
 
 const SITE = 'Applied Policy Systems';
 
@@ -9,7 +10,7 @@ function page(title: string, description: string) {
   return { title: withSite.length <= MAX_TITLE_LENGTH ? withSite : title, description };
 }
 
-export const APS_METADATA = {
+const BASE_METADATA = {
   origin: 'https://appliedpolicysystems.com',
   siteName: SITE,
   imageAlt: 'Applied Policy Systems in navy, teal and gold, with its connected-cube mark.',
@@ -48,6 +49,7 @@ export const APS_METADATA = {
     '/guides/sample-test-cases-for-missing-wages': page('Test Cases for Missing Wages in SNAP and Medicaid', '13 SNAP and Medicaid test cases with expected results that show why a blank wage box is not zero, with the math by hand and a one-page test sheet.'),
     '/guides/state-access-options': page('Jurisdiction Options in Public Benefits Programs', 'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.'),
     '/guides/prwora-final-rule-operational-readiness': page('Agency Readiness for the PRWORA Refundable Credit Rule', 'Operational readiness for Treasury\'s December 23, 2026 refundable credit rule (T.D. 10064) across revenue and human services agencies.'),
+    '/guides/medicaid-community-engagement-operational-readiness': page('Agency Readiness for Medicaid Community Engagement Rules', 'Operational readiness for the Jan. 1, 2027 Medicaid community engagement rule (42 CFR 435.550-435.563), exclusions, vacatur, and CMS hold harmless.'),
     '/guides/verify-what-the-rules-require': page('Verification Requirements in SNAP and Medicaid', 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.'),
     '/contact': page('Contact', 'Tell us which benefit or tax service you run, where cases get stuck and what deadline your team faces. We reply by email to discuss scope.'),
     '/privacy': page('Privacy', 'What this site collects and how it is used, including contact messages sent by email and the status of the planned inbox cleanup.'),
@@ -55,5 +57,10 @@ export const APS_METADATA = {
     '/terms': page('Terms', 'Terms for using the Applied Policy Systems website and its tools: general information only, and tool results are not benefit decisions.'),
   },
   notFound: page('Page not found', 'The page you requested could not be found. Return to Applied Policy Systems home.'),
+} satisfies SiteMetadata;
+
+export const APS_METADATA = {
+  ...BASE_METADATA,
+  structuredData: (route: string | null) => apsRouteSchema(BASE_METADATA, route),
 } satisfies SiteMetadata;
 

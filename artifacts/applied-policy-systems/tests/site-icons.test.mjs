@@ -48,12 +48,21 @@ test('the raster icons have the sizes browsers and phones ask for', () => {
 test('the manifest names icons that exist at the sizes it states', () => {
   const manifest = JSON.parse(read(pub('manifest.webmanifest')));
   assert.equal(manifest.name, 'Applied Policy Systems');
+  assert.equal(manifest.id, '/');
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.scope, '/');
+  assert.equal(manifest.display, 'browser');
+  assert.equal(manifest.lang, 'en-US');
+  assert.equal(manifest.theme_color, '#112f4e');
+  assert.equal(manifest.background_color, '#ffffff');
+  assert.ok(typeof manifest.description === 'string' && manifest.description.trim().length > 20);
   assert.ok(manifest.icons.length >= 2);
   for (const icon of manifest.icons) {
     const file = pub(icon.src.replace(/^\//, ''));
     const [width, height] = pngSize(file);
     assert.equal(icon.sizes, `${width}x${height}`, `${icon.src} is ${icon.sizes}`);
     assert.equal(icon.type, 'image/png');
+    assert.equal(icon.purpose, 'any');
   }
 });
 
