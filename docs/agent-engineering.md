@@ -15,6 +15,7 @@ It is not listed in `docs/SUMMARY.md`, so the GitBook sync does not publish it.
 | Engineering standards | Changing behavior, security, AI or data flow | [Code quality](code-quality.md), [engineering quality review](engineering-quality-review.md), [engineering review lessons](../.agents/memory/engineering-review-lessons.md) |
 | Checks | Verifying a change; working directory is the repository root | [`package.json`](../package.json) scripts (`ci`, `ci:cloudflare`, `test`, `lint`, `typecheck`), [Code quality](code-quality.md) |
 | Environment | Setting up a computer or session | [Getting started](getting-started.md), [`.nvmrc`](../.nvmrc), [`.agents/environment.json`](../.agents/environment.json), root `packageManager` and `engines` |
+| Workspace skills and hooks | Task runbooks and command safety guards | `.agents/skills/`, `.agents/hooks.json` |
 | Release and deployment | Anything that could reach `main` | [Deployment](deployment.md), [merge and release readiness](../.agents/memory/merge-release-readiness.md) |
 | Pull requests and naming | Opening or reviewing one | [PR template](../.github/pull_request_template.md), adoption record below |
 | Current repository state | Before trusting branch or release claims | [Repository verification](repository-verification.md) (dated; re-check live state) |
@@ -49,6 +50,29 @@ individual memory topics, and `.codacy` configuration. No package has its own
 `bash scripts/verify.sh --full` on pushes and pull requests targeting `main`;
 the Cloudflare Pages build separately runs `ci:cloudflare` per
 [Code quality](code-quality.md). No command was run.
+
+## Workspace and companion skills
+
+Six repository-specific Antigravity skills live in `.agents/skills/` and load on demand:
+
+| Skill | When to load |
+| --- | --- |
+| `aps-verify` | Running `lint`, `test`, Playwright browser tests, `ci`, `verify.sh --full`, or manual video checks |
+| `cloudflare-workers-pages` | Developing or troubleshooting the Pages site, Pages Functions, `aps-mailer`, `aps-ai-rate-limits`, Durable Object, Email Sending, or Turnstile |
+| `github-cloudflare-release` | Managing PRs with `gh`, conserving Cloudflare Pages build slots (`[CF-Pages-Skip]`), reading real check runs, or running post-deploy smoke checks |
+| `gemini-ai-demos` | Updating Gemini Pages Functions (`artifacts/applied-policy-systems/functions/api/ai/` and `artifacts/applied-policy-systems/server/gemini.ts`), rate limits, or `@google/genai` usage |
+| `website-claims-and-docs` | Editing `lib/website-claims` (and checking sync with `Nash0984/graham-oneill-website`), `docs/`, GitBook sync, or `.agents/memory/` |
+| `web-ui-and-a11y` | Editing USWDS/React UI, accessibility, Core Web Vitals, SPA metadata, company voice, or manual walkthrough videos |
+
+Companion plugin and platform skills onboarded for this stack:
+
+| Area | Skills | Notes |
+| --- | --- | --- |
+| GitHub | `github` | Official `gh` CLI for PRs, check runs, Actions logs, Dependabot, and cross-repo lookups |
+| Cloudflare | `cloudflare`, `wrangler`, `workers-best-practices`, `workers-development`, `durable-objects`, `cloudflare-email-service`, `turnstile-spin` | All three apps use `wrangler.toml` with locked Wrangler; do not run `cf migrate` unless asked |
+| Google | `gemini-api-dev`, `finding-google-skills` | Use `gemini-api-dev` for `@google/genai` with `GEMINI_API_KEY`; use `finding-google-skills` for on-demand catalog lookup (such as `retrieving-developer-knowledge`). Vertex AI, Firebase, Cloud Run, and GCP database skills do not apply to this Cloudflare-hosted, database-free site |
+| Web, UI, accessibility & performance | `modern-web-guidance`, `a11y-debugging`, `chrome-devtools`, `web-perf`, `debug-optimize-lcp` | Pair with `web-ui-and-a11y` for HTML/CSS/DOM, WCAG, and Core Web Vitals work |
+| Environment & customizations | `env-setup`, `agy-customizations` | Cloud setup lives in `.agents/environment.json` and `.agents/setup-env.sh`; command safety hooks live in `.agents/hooks.json` |
 
 ## Skills for later tasks
 
