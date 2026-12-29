@@ -37,17 +37,10 @@ Do not use npm workspaces or create a second lockfile.
 
 Open the repository root. [`AGENTS.md`](../AGENTS.md) is the shared project
 guide, and [`CLAUDE.md`](../CLAUDE.md) imports it without duplicating rules.
-Antigravity loads `AGENTS.md` automatically and runs
-[`.agents/environment.json`](../.agents/environment.json)
-([`.agents/setup-env.sh`](../.agents/setup-env.sh)) to install Node 26, pnpm
-10.26.1, locked workspace dependencies, and Playwright Chromium in cloud
-sessions.
-In a fresh Claude Code session, run `/context all` and check **Memory files**
-for `CLAUDE.md` and its `AGENTS.md` import. If the import is missing, check
-Claude Code's project-instruction setting and any import prompt before relying
-on the session. See [Anthropic's instruction-loading guide](https://code.claude.com/docs/en/memory#agents-md).
-[Codex loads `AGENTS.md` directly](https://developers.openai.com/codex/guides/agents-md/);
-for tools that do not load it, supply the root file explicitly.
+
+- **Google Antigravity (Remote, App, CLI `agy`, IDE/extensions)**: Automatically loads [`AGENTS.md`](../AGENTS.md), on-demand workspace skills in `.agents/skills/`, and safety hooks in `.agents/hooks.json`. In Antigravity Remote cloud sessions, [`.agents/environment.json`](../.agents/environment.json) runs [`.agents/setup-env.sh`](../.agents/setup-env.sh) to install Node 26, `pnpm@10.26.1`, locked workspace dependencies, and Playwright Chromium.
+- **Claude Code**: In a fresh session, run `/context all` and check **Memory files** for `CLAUDE.md` and its `AGENTS.md` import. If the import is missing, check Claude Code's project-instruction setting and any import prompt before relying on the session. See [Anthropic's instruction-loading guide](https://code.claude.com/docs/en/memory#agents-md).
+- **Codex / other tools**: [Codex loads `AGENTS.md` directly](https://developers.openai.com/codex/guides/agents-md/); for tools that do not load it, supply the root file explicitly.
 
 ## Local previews
 
