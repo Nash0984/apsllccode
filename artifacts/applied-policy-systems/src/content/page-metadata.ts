@@ -21,10 +21,22 @@ export const APS_METADATA = {
     '/services': page('Services', 'We map where benefit and tax cases stall, stay independent of vendors and write testable requirements your agency owns and verifies before work ships.'),
     '/about': page('About', 'We\'re a Philadelphia firm helping agencies deliver accurate benefits and tax credits through vendor-independent consulting, public tools and cited guides.'),
     '/tools': page('Tools', 'Use browser-based tax and benefits tools, explore policy, VITA practice and tax references, and open partner reporting and SNAP quality-control systems.'),
-    '/tools/tax-credits-and-benefits-screening': page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, WIC, LIHEAP, school meal, Summer EBT and TANF checks, a one-year total and a take-home plan.'),
-    '/tools/benefits-by-immigration-status': page('Benefits by Immigration Status', 'Find the code on a green card, I-94 or work permit and see which of 19 federal programs it opens under H.R. 1 and T.D. 10064, linked to law.'),
-    '/tools/plain-language-public-benefits-glossary': page('Plain Language Benefits Glossary', 'Look up plain words for a benefits term with its rule, check a notice or screen for plain language, or check a text message for length and scam patterns.'),
-    '/tools/medical-exemption-form-checker': page('Medical Exemption Form Checker', 'See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form or short letter.'),
+    '/tools/tax-credits-and-benefits-screening': {
+      ...page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, WIC, LIHEAP, school meal, Summer EBT and TANF checks, a one-year total and a take-home plan.'),
+      renderMode: 'interactive',
+    },
+    '/tools/benefits-by-immigration-status': {
+      ...page('Benefits by Immigration Status', 'Find the code on a green card, I-94 or work permit and see which of 19 federal programs it opens under H.R. 1 and T.D. 10064, linked to law.'),
+      renderMode: 'interactive',
+    },
+    '/tools/plain-language-public-benefits-glossary': {
+      ...page('Plain Language Benefits Glossary', 'Look up plain words for a benefits term with its rule, check a notice or screen for plain language, or check a text message for length and scam patterns.'),
+      renderMode: 'interactive',
+    },
+    '/tools/medical-exemption-form-checker': {
+      ...page('Medical Exemption Form Checker', 'See whether a person needs a SNAP or Medicaid medical exemption form, check a form against the federal work rules, and print a model form or short letter.'),
+      renderMode: 'interactive',
+    },
     '/tools/source-changes': page('Source changes', 'Every change to a source the tools cite, newest first, with the reason: moved links, archived copies of pages taken down, and rules that changed.'),
     '/tools/rules-api-guide': page('Rules API guide', 'How software can call our benefit and tax rules API: a first request, running a rule on facts, coverage, dated sources, limits and errors.'),
     '/guides': page('Guides', 'Guides for agencies on AI in SNAP and Medicaid: guardrails, access measures, vendor questions and verification, each point linked to its federal rule.'),

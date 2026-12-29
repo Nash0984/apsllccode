@@ -8,7 +8,7 @@ export default function Accessibility() {
     <GridContainer className="padding-y-6">
       <div className="usa-prose">
         <h1>Accessibility</h1>
-        <p className="text-base-dark">Last updated December 25, 2026</p>
+        <p className="text-base-dark">Last updated December 29, 2026</p>
         <p className="usa-intro">
           We want everyone to be able to use this site, including people who use a keyboard, a screen reader or larger
           text. If something here doesn't work for you, <a href={`mailto:${CONTACT_EMAIL}`}>email us</a> and we will work
@@ -45,8 +45,9 @@ export default function Accessibility() {
 
         <h2>What the site needs</h2>
         <p>
-          The site was tested in Chrome and needs JavaScript turned on. If your device is set to reduce motion, the tools
-          turn their animations off.
+          The site was tested in Chrome. Informational pages and guides can be read with JavaScript turned off;
+          interactive tools and the contact form need JavaScript turned on. If your device is set to reduce motion, the
+          tools turn their animations off.
         </p>
 
         <h2>Report a problem</h2>

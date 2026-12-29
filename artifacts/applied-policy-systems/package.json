@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node ../../scripts/check-node-runtime.mjs --preflight && vite --config vite.config.ts --host 0.0.0.0",
-    "build": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types scripts/check-website-claims.mjs && vite build --config vite.config.ts",
+    "build": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types scripts/check-website-claims.mjs && vite build --config vite.config.ts && node --experimental-strip-types scripts/prerender-public-pages.mjs",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "node ../../scripts/check-node-runtime.mjs --preflight && tsc --build ../../lib/website-claims && tsc -p tsconfig.json --noEmit && tsc -p scripts/record-tool-videos/film/tsconfig.json --noEmit",
     "lint": "node ../../scripts/check-node-runtime.mjs --preflight && tsc --build ../../lib/website-claims && tsc -p tsconfig.json --noEmit && tsc -p scripts/record-tool-videos/film/tsconfig.json --noEmit",

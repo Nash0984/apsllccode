@@ -143,8 +143,8 @@ export default function RulesApiGuide() {
           </li>
           <li><strong>Size:</strong> a search returns up to 200 rules a page, and a request can hold up to 64 KB.</li>
           <li>
-            <strong>Reliability:</strong> there's no promise of uptime or support, and addresses can still change. The
-            version is marked as a pre-release.
+            <strong>Reliability:</strong> there's no promise of uptime or support, and addresses and fields can still
+            change between releases.
           </li>
           <li>
             <strong>AI assistants:</strong> an MCP server, which lets an AI assistant look up the same rules, exists in the

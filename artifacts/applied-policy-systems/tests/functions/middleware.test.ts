@@ -75,3 +75,111 @@ test("a POST from a look-alike origin that only starts with the site's address i
   const res = await onRequest({ request, next: async () => new Response("ran") });
   assert.strictEqual(res.status, HTTP_FORBIDDEN);
 });
+
+test("Markdown content negotiation on public pages and 404s", async (t) => {
+  const { prefersMarkdown } = await import("../../server/contentNegotiation.ts");
+
+  await t.test("parses Accept header quality values", () => {
+    assert.strictEqual(prefersMarkdown(null), false);
+    assert.strictEqual(prefersMarkdown("text/html,application/xhtml+xml,*/*;q=0.8"), false);
+    assert.strictEqual(prefersMarkdown("*/*"), false);
+    assert.strictEqual(prefersMarkdown("text/markdown"), true);
+    assert.strictEqual(prefersMarkdown("text/markdown, text/html;q=0.9"), true);
+    assert.strictEqual(prefersMarkdown("text/markdown, text/html"), true);
+    assert.strictEqual(prefersMarkdown("text/html, text/markdown;q=0.5"), false);
+    assert.strictEqual(prefersMarkdown("text/markdown;q=0, text/html;q=0.8"), false);
+    assert.strictEqual(prefersMarkdown("text/markdown;q=0"), false);
+    assert.strictEqual(prefersMarkdown("text/markdown;q=invalid"), false);
+    assert.strictEqual(prefersMarkdown("text/markdown;q=1.5"), false);
+    assert.strictEqual(prefersMarkdown("application/json, text/markdown;q=0.7"), true);
+  });
+
+  await t.test("serves static Markdown asset when env.ASSETS provides it", async () => {
+    const requested: string[] = [];
+    const env = {
+      ASSETS: {
+        async fetch(input: RequestInfo | URL) {
+          requested.push(input instanceof URL ? input.pathname : String(input));
+          return new Response("# Services\n\nConsulting details.\n", {
+            status: 200,
+            headers: { "Content-Type": "text/markdown; charset=utf-8" },
+          });
+        },
+      },
+    };
+    const request = new Request("https://appliedpolicysystems.com/services/", {
+      headers: { Accept: "text/markdown" },
+    });
+    const res = await onRequest({ request, env, next: async () => assert.fail("next must not run") });
+    assert.strictEqual(res.status, HTTP_OK);
+    assert.strictEqual(res.headers.get("Content-Type"), "text/markdown; charset=utf-8");
+    assert.strictEqual(res.headers.get("Vary"), "Origin, Accept");
+    assert.strictEqual(res.headers.get("X-Content-Type-Options"), "nosniff");
+    assert.deepStrictEqual(requested, ["/md/services.md"]);
+    assert.match(await res.text(), /^# Services/);
+  });
+
+  await t.test("falls back to metadata Markdown when env.ASSETS is absent and leaves HEAD body empty", async () => {
+    const getReq = new Request("https://appliedpolicysystems.com/", {
+      headers: { Accept: "text/markdown, text/html;q=0.9" },
+    });
+    const getRes = await onRequest({ request: getReq, next: async () => assert.fail("next must not run") });
+    assert.strictEqual(getRes.status, HTTP_OK);
+    assert.strictEqual(getRes.headers.get("Content-Type"), "text/markdown; charset=utf-8");
+    assert.strictEqual(getRes.headers.get("Vary"), "Origin, Accept");
+    assert.match(await getRes.text(), /Applied Policy Systems/);
+
+    const headReq = new Request("https://appliedpolicysystems.com/", {
+      method: "HEAD",
+      headers: { Accept: "text/markdown" },
+    });
+    const headRes = await onRequest({ request: headReq, next: async () => assert.fail("next must not run") });
+    assert.strictEqual(headRes.status, HTTP_OK);
+    assert.strictEqual(await headRes.text(), "");
+    assert.strictEqual(headRes.headers.get("Vary"), "Origin, Accept");
+  });
+
+  await t.test("keeps HTML with Vary: Origin, Accept when Accept prefers HTML", async () => {
+    const request = new Request("https://appliedpolicysystems.com/services", {
+      headers: { Accept: "text/html, text/markdown;q=0.5" },
+    });
+    const res = await onRequest({
+      request,
+      next: async () => new Response("<html><body>ok</body></html>", { headers: { "Content-Type": "text/html; charset=utf-8" } }),
+    });
+    assert.strictEqual(res.status, HTTP_OK);
+    assert.strictEqual(res.headers.get("Content-Type"), "text/html; charset=utf-8");
+    assert.strictEqual(res.headers.get("Vary"), "Origin, Accept");
+  });
+
+  await t.test("returns Markdown 404 body with Vary: Origin, Accept for unknown paths", async () => {
+    const request = new Request("https://appliedpolicysystems.com/missing-page", {
+      headers: { Accept: "text/markdown" },
+    });
+    const res = await onRequest({
+      request,
+      next: async () => new Response("<html>404</html>", { status: 404, headers: { "Content-Type": "text/html" } }),
+    });
+    assert.strictEqual(res.status, 404);
+    assert.strictEqual(res.headers.get("Content-Type"), "text/markdown; charset=utf-8");
+    assert.strictEqual(res.headers.get("Vary"), "Origin, Accept");
+    const body = await res.text();
+    assert.match(body, /# Page not found/);
+    assert.match(body, /llms\.txt/);
+    assert.match(body, /sitemap\.xml/);
+    assert.doesNotMatch(body, /missing-page/);
+  });
+
+  await t.test("keeps API routes unchanged with Vary: Origin", async () => {
+    const request = new Request("https://appliedpolicysystems.com/api/health", {
+      headers: { Accept: "text/markdown", Origin: "https://appliedpolicysystems.com" },
+    });
+    const res = await onRequest({
+      request,
+      next: async () => new Response('{"ok":true}', { headers: { "Content-Type": "application/json" } }),
+    });
+    assert.strictEqual(res.headers.get("Content-Type"), "application/json");
+    assert.strictEqual(res.headers.get("Vary"), "Origin");
+  });
+});
+

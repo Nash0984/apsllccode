@@ -59,7 +59,7 @@ function SiteFooter() {
 /** Shown while a page's code downloads. */
 function PageLoading() {
   return (
-    <GridContainer className="padding-y-6">
+    <GridContainer className="padding-y-6" data-page-loading="true">
       <p className="font-body-md" role="status">
         Loading the page...
       </p>

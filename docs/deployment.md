@@ -224,6 +224,7 @@ and [rate-limit accuracy](https://developers.cloudflare.com/workers/runtime-apis
 
 ## Redirects
 
-The LLC's `public/_redirects` holds only the single-page-app fallback, `/* /index.html 200`. The owner decided on
-December 6, 2026 that the site keeps no redirects from older addresses, so a renamed or removed page address returns
-the site's not-found page. Rename a page by changing its address and its links together.
+The LLC's `public/_redirects` keeps no catch-all rewrite and no redirects from older addresses. Every public route is
+emitted as its own prerendered HTML file at build time, so unknown, renamed, or removed addresses are served by
+`404.html` with HTTP `404` (and a Markdown 404 body when `Accept: text/markdown` is requested). Rename a page by
+changing its address and its links together.

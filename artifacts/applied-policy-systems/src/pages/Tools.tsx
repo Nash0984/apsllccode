@@ -103,7 +103,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
-    answers: 'What a household may qualify for, what a rule says in its sources\' own words, and how a rule changed between two years, for federal rules and the jurisdictions it covers.',
+    answers: 'What a household may qualify for, exact income cliffs and the smallest set of reasons behind a denial, plain-language bilingual notices, what a rule says in its sources\' own words, and how a rule changed between two years, for federal rules and the jurisdictions it covers.',
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
@@ -113,9 +113,10 @@ const TOOLS: Tool[] = [
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-policy-navigator-note">
-          Its REST API and MCP server let other software and AI assistants ask the same questions. Its chat sends a
-          question to an outside AI provider only when you choose that option and agree. Results are estimates, and
-          the agency that runs each program decides. The first load may take a moment.
+          Its REST API and MCP server let other software and AI assistants ask the same questions, with cryptographically
+          signed verification records for partner tools. Its chat sends a question to an outside AI provider only when
+          you choose that option and agree. Results are estimates, and the agency that runs each program decides. The
+          first load may take a moment.
         </p>
       </details>
     ),
