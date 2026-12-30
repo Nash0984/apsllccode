@@ -23,7 +23,15 @@ const BASE_METADATA = {
     '/about': page('About', 'We\'re a Philadelphia firm helping agencies deliver accurate benefits and tax credits through vendor-independent consulting, public tools and cited guides.'),
     '/tools': page('Tools', 'Use browser-based tax and benefits tools, look up policy and VITA tax references, and open partner reporting and SNAP quality control systems.'),
     '/tools/tax-credits-and-benefits-screening': {
-      ...page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF checks, a one-year total and a take-home plan.'),
+      ...page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, 12-month refund asset exclusion, SNAP, Medicaid, CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF checks.'),
+      renderMode: 'interactive',
+    },
+    '/tools/benefit-cliff-explorer': {
+      ...page('Pay Raise and Benefit Change Calculator', 'SNAP and tax credits only (excludes Medicaid and child care): compare an hourly raise or extra shift against SNAP, federal tax credits and jurisdiction EITC.'),
+      renderMode: 'interactive',
+    },
+    '/tools/denial-cure-and-fair-hearing-calculator': {
+      ...page('SNAP and Medicaid Denial and Hearing Deadlines', 'Calculate SNAP and Medicaid aid-paid-pending, reopening and 90-day fair hearing deadlines, find alternative proof for common denials and print a request.'),
       renderMode: 'interactive',
     },
     '/tools/benefits-by-immigration-status': {

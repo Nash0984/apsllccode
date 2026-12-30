@@ -29,9 +29,11 @@ Every public page on https://appliedpolicysystems.com returns clean Markdown whe
 
 ## Public Tools
 
-- [Tax Help and Benefits in One Visit](https://appliedpolicysystems.com/tools/tax-credits-and-benefits-screening): Browser-based one-visit tax credit and benefits screening.
+- [Tax Help and Benefits in One Visit](https://appliedpolicysystems.com/tools/tax-credits-and-benefits-screening): Browser-based one-visit tax credit, 12-month refund asset exclusion (26 U.S.C. 6409), and benefits screening.
+- [Pay Raise and Benefit Change Calculator](https://appliedpolicysystems.com/tools/benefit-cliff-explorer): Compare an hourly raise or extra shift against SNAP, federal tax credits, and state EITC (excludes Medicaid and child care).
 - [Benefits by Immigration Status](https://appliedpolicysystems.com/tools/benefits-by-immigration-status): Card-code lookup across 19 federal programs under H.R. 1 and T.D. 10064.
 - [Medical Exemption Form Checker](https://appliedpolicysystems.com/tools/medical-exemption-form-checker): Browser-based SNAP and Medicaid medical exemption form review.
+- [SNAP and Medicaid Denial and Hearing Deadlines](https://appliedpolicysystems.com/tools/denial-cure-and-fair-hearing-calculator): Federal aid-paid-pending, reopening, and 90-day fair hearing windows with alternative proof and printable request.
 - [Plain Language Benefits Glossary](https://appliedpolicysystems.com/tools/plain-language-public-benefits-glossary): Benefit terms, notice plain-language checker, SMS check, and cure checklists.
 - [Source Changes](https://appliedpolicysystems.com/tools/source-changes): Dated changelog of source links and rule changes across tools.
 

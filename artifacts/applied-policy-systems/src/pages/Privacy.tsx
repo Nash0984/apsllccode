@@ -34,14 +34,15 @@ export default function Privacy() {
         <h2>Tools</h2>
         <h3>Tools that run in your browser</h3>
         <p>
-          Our browser-based tools are Tax Help and Benefits in One Visit, Benefits by Immigration Status, the Medical
-          Exemption Form Checker and the Plain Language Benefits Glossary. What you enter there is not sent to a
-          server. The screening, the immigration status lookup and the form checker keep it in that browser tab, so
-          a reload keeps it, and it clears when you close the tab. A form you have the form checker read, from a PDF or a
-          photo, is read in your browser with files this site serves, is never sent, and is forgotten when you leave
-          the page. The glossary keeps nothing. The one-file copies of
-          the form checker and the glossary, and anything you print, stay on your device. To get the program rules they
-          use, the screening and the immigration status lookup each ask the rules service of the benefit and tax rules
+          Our browser-based tools are Tax Help and Benefits in One Visit, Pay Raise and Benefit Change Calculator,
+          Benefits by Immigration Status, the Medical Exemption Form Checker, SNAP and Medicaid Denial and Hearing
+          Deadlines and the Plain Language Benefits Glossary. What you enter there is not sent to a server. The
+          screening, the immigration status lookup and the form checker keep it in that browser tab, so a reload keeps
+          it, and it clears when you close the tab. A form you have the form checker read, from a PDF or a photo, is
+          read in your browser with files this site serves, is never sent, and is forgotten when you leave the page.
+          The glossary and the two calculators keep nothing. The one-file copies of the form checker and the glossary,
+          and anything you print, stay on your device. To get the program rules they use, the screening, the pay-change
+          calculator and the immigration status lookup each ask the rules service of the benefit and tax rules
           repository for one published release by its id. That request names only the release and the rules, never
           anything you typed. If the service doesn't answer, the tool uses a copy of the same rules that this site serves.
         </p>
