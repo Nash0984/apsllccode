@@ -74,7 +74,7 @@ export default function RefundExclusionPanel({
         SSI, Medicaid and TANF treat the balance in {place.name}.
       </p>
       <div className="grid-row grid-gap-2">
-        <div className="tablet:grid-col-6">
+        <div className="tablet-lg:grid-col-6">
           <label className="usa-label" htmlFor={dateId}>Refund deposit date</label>
           <input
             id={dateId}
@@ -85,7 +85,7 @@ export default function RefundExclusionPanel({
             data-testid="input-refund-exclusion-date"
           />
         </div>
-        <div className="tablet:grid-col-6">
+        <div className="tablet-lg:grid-col-6">
           <label className="usa-label" htmlFor={refundId}>Federal refund ($)</label>
           <input
             id={refundId}
@@ -96,7 +96,7 @@ export default function RefundExclusionPanel({
             data-testid="input-refund-exclusion-amount"
           />
         </div>
-        <div className="tablet:grid-col-6">
+        <div className="tablet-lg:grid-col-6">
           <label className="usa-label" htmlFor={spentId}>Already spent from refund ($)</label>
           <input
             id={spentId}
@@ -107,7 +107,7 @@ export default function RefundExclusionPanel({
             data-testid="input-refund-exclusion-spent"
           />
         </div>
-        <div className="tablet:grid-col-6">
+        <div className="tablet-lg:grid-col-6">
           <label className="usa-label" htmlFor={otherId}>Other savings ($)</label>
           <input
             id={otherId}

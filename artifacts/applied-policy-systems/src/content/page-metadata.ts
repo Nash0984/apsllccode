@@ -27,7 +27,7 @@ const BASE_METADATA = {
       renderMode: 'interactive',
     },
     '/tools/benefit-cliff-explorer': {
-      ...page('Pay Raise and Benefit Change Calculator', 'SNAP and tax credits only (excludes Medicaid and child care): compare an hourly raise or extra shift against SNAP, federal tax credits and state EITC.'),
+      ...page('Pay Raise and Benefit Change Calculator', 'SNAP and tax credits only (excludes Medicaid and child care): compare an hourly raise or extra shift against SNAP, federal tax credits and jurisdiction EITC.'),
       renderMode: 'interactive',
     },
     '/tools/denial-cure-and-fair-hearing-calculator': {

@@ -64,7 +64,7 @@ const TOOLS: Tool[] = [
     href: '/tools/benefit-cliff-explorer',
     action: 'Compare a pay change',
     testId: 'link-tool-benefit-cliff-explorer-run',
-    answers: 'SNAP and tax credits only (excludes Medicaid and child care). Quick hourly wage and shift check without a full tax intake. Compares a current wage and schedule against a proposed raise or extra shift using pinned SNAP, federal tax credit, state EITC and 7.65% payroll tax rules across 50 States and DC.',
+    answers: 'SNAP and tax credits only (excludes Medicaid and child care). Quick hourly wage and shift check without a full tax intake. Compares a current wage and schedule against a proposed raise or extra shift using pinned SNAP, federal tax credit, jurisdiction EITC and 7.65% payroll tax rules across 50 States and DC.',
     purpose: 'Replaces guesswork about losing SNAP or tax credits with exact dollar changes, marginal retention per $100 earned and the wage where SNAP stops.',
     forWhom: 'Workers weighing extra shifts, benefits navigators, workforce coaches and policy staff',
     where: IN_BROWSER,
