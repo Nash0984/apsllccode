@@ -51,12 +51,23 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Open the intake',
     testId: 'link-tool-tax-credits-run',
-    answers: 'A family\'s federal refund and any earned income tax credit their jurisdiction offers where the rules support it, then a check of selected food, health, energy, school meal and cash help programs from the same intake. SNAP estimates include standard utility allowances where the shared rules hold them.',
+    answers: 'A family\'s federal refund and any earned income tax credit their jurisdiction offers where the rules support it, then a check of selected food, health, energy, school meal and cash help programs from the same intake, plus the 12-month federal tax refund asset exclusion check (26 U.S.C. 6409). SNAP estimates include standard utility allowances where the shared rules hold them.',
     purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This shows the next steps and where one program opens another, and the taxpayer chooses which checks may use their tax answers and what a referral may share. It adds up the year after the visit and gives the family a plan to take home.',
     forWhom: 'Free tax site teams and benefits outreach partners',
     where: IN_BROWSER,
     video: TOOL_VIDEOS['tax-credits-and-benefits-screening'],
     guides: ['verify-what-the-rules-require'],
+  },
+  {
+    id: 'tool-benefit-cliff-explorer',
+    name: 'Pay Raise and Benefit Change Calculator',
+    href: '/tools/benefit-cliff-explorer',
+    action: 'Compare a pay change',
+    testId: 'link-tool-benefit-cliff-explorer-run',
+    answers: 'SNAP and tax credits only (excludes Medicaid and child care). Quick hourly wage and shift check without a full tax intake. Compares a current wage and schedule against a proposed raise or extra shift using pinned SNAP, federal tax credit, state EITC and 7.65% payroll tax rules across 50 States and DC.',
+    purpose: 'Replaces guesswork about losing SNAP or tax credits with exact dollar changes, marginal retention per $100 earned and the wage where SNAP stops.',
+    forWhom: 'Workers weighing extra shifts, benefits navigators, workforce coaches and policy staff',
+    where: IN_BROWSER,
   },
   {
     id: 'tool-immigration-status',
@@ -82,6 +93,18 @@ const TOOLS: Tool[] = [
     where: 'Runs in your browser. Nothing you type or upload is sent.',
     video: TOOL_VIDEOS['medical-exemption-form-checker'],
     guides: ['medicaid-community-engagement-operational-readiness', 'verify-what-the-rules-require'],
+  },
+  {
+    id: 'tool-denial-cure-hearing',
+    name: 'SNAP and Medicaid Denial and Hearing Deadlines',
+    href: '/tools/denial-cure-and-fair-hearing-calculator',
+    action: 'Check deadlines',
+    testId: 'link-tool-denial-cure-hearing-run',
+    answers: 'Federal SNAP and Medicaid aid-paid-pending, reopening and 90-day fair hearing windows, acceptable alternative proof for 8 denial reasons and a printable hearing request.',
+    purpose: 'Gives residents and navigators the exact federal deadline and immediate cure steps before benefits stop over missing paperwork.',
+    forWhom: 'Residents facing a denial or termination, navigators, legal aid and caseworkers',
+    where: IN_BROWSER,
+    guides: ['verify-what-the-rules-require'],
   },
   {
     id: 'tool-plain-language-glossary',
@@ -266,7 +289,7 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          Tools for people who use public programs and the people who help them. In the four tools that run in your
+          Tools for people who use public programs and the people who help them. In the six tools that run in your
           browser, each answer links to its source, with the day it was last checked. <Link to="/tools/source-changes"
           data-testid="link-source-changes">Source changes</Link> lists each change to those sources. Software can call
           the same rules through our <Link to="/tools/rules-api-guide" data-testid="link-rules-api-guide">rules API</Link>.

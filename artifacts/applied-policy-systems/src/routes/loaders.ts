@@ -16,8 +16,10 @@ export const ROUTE_LOADERS = {
   // The tools are the same code as on grahamoneill.com. Each carries its rules and data, so each loads in
   // its own chunk when a visitor opens it.
   '/tools/tax-credits-and-benefits-screening': () => import('../pages/tools/tax-credits-and-benefits-screening'),
+  '/tools/benefit-cliff-explorer': () => import('../pages/tools/benefit-cliff-explorer'),
   '/tools/benefits-by-immigration-status': () => import('../pages/tools/benefits-by-immigration-status'),
   '/tools/medical-exemption-form-checker': () => import('../pages/tools/medical-exemption-form-checker'),
+  '/tools/denial-cure-and-fair-hearing-calculator': () => import('../pages/tools/denial-cure-and-fair-hearing-calculator'),
   '/tools/plain-language-public-benefits-glossary': () => import('../pages/tools/plain-language-public-benefits-glossary'),
   '/tools/source-changes': () => import('../pages/tools/source-changes'),
   '/tools/rules-api-guide': () => import('../pages/tools/rules-api-guide'),
