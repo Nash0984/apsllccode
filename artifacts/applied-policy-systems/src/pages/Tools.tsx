@@ -112,8 +112,8 @@ const TOOLS: Tool[] = [
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-policy-navigator-note">
-          Its REST API and MCP server let other software and AI assistants ask the same questions, with cryptographically
-          signed verification records for partner tools. Its chat sends a question to an outside AI provider only when
+          Its REST API and MCP server let other software and AI assistants ask the same questions, with signed
+          verification records for partner tools. Its chat sends a question to an outside AI provider only when
           you choose that option and agree. Results are estimates, and the agency that runs each program decides. The
           first load may take a moment.
         </p>
@@ -127,9 +127,9 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the tax reference',
     testId: 'link-tool-tax-roundtable-run',
-    answers: 'IRS-cited how-to guides, publication corrections, effective-dated tax numbers, IRS notice and e-file reject checklists, a browser-only refundable credits check, six desk calculators, printable handouts, coordinator operations, and a cited tax law assistant for VITA and TCE sites.',
-    purpose: 'Volunteers often search separate IRS publications during a live tax-site visit. This keeps the answers, numbers, and source citations in one place, while blocking Social Security numbers, emails, and phone numbers in the browser before search or feedback is sent.',
-    forWhom: 'VITA and TCE volunteers, quality reviewers, and site coordinators',
+    answers: 'IRS-cited how-to guides, publication corrections, effective-dated tax numbers, IRS notice and e-file reject checklists, a browser-only refundable credits check, six desk calculators, printable handouts, coordinator operations and a cited tax law assistant for VITA and TCE sites.',
+    purpose: 'Volunteers often search separate IRS publications during a live tax-site visit. This keeps the answers, numbers and source citations in one place, while blocking Social Security numbers, emails and phone numbers in the browser before search or feedback is sent.',
+    forWhom: 'VITA and TCE volunteers, quality reviewers and site coordinators',
     where: OWN_SITE,
     guides: ['verify-what-the-rules-require'],
     more: (
@@ -137,7 +137,7 @@ const TOOLS: Tool[] = [
         <summary>Before you open it</summary>
         <p id="tool-tax-roundtable-note">
           This is an independent volunteer reference, not an official IRS website, and it does not prepare returns or
-          book appointments. Never enter a client&apos;s name, Social Security number, or other personal details.
+          book appointments. Never enter a client&apos;s name, Social Security number or other personal details.
         </p>
       </details>
     ),
@@ -149,9 +149,9 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the practice site',
     testId: 'link-tool-vita-tax-preparation-run',
-    answers: 'One practice site for volunteer tax preparation, from intake and Form 1040 calculations through quality review, Form 8879 practice signing, returning-client lookup, and Pennsylvania PA-40 drafts. Supports 2025 and 2026 rules; 2026 stays marked as draft where IRS or Pennsylvania forms are not final.',
-    purpose: 'Free tax sites coordinate taxpayers, spouses, preparers, quality reviewers, and site coordinators on the same return while enforcing separation of duties and dated rule checks. This keeps each role, checklist, and practice signature in one workflow.',
-    forWhom: 'VITA site coordinators, volunteer preparers, quality reviewers, and tax-site partners',
+    answers: 'One practice site for volunteer tax preparation, from intake and Form 1040 calculations through quality review, Form 8879 practice signing, returning-client lookup and Pennsylvania PA-40 drafts. Supports 2025 and 2026 rules; 2026 stays marked as draft where IRS or Pennsylvania forms are not final.',
+    purpose: 'Free tax sites coordinate taxpayers, spouses, preparers, quality reviewers and site coordinators on the same return while enforcing separation of duties and dated rule checks. This keeps each role, checklist and practice signature in one workflow.',
+    forWhom: 'VITA site coordinators, volunteer preparers, quality reviewers and tax-site partners',
     where: OWN_SITE,
     video: TOOL_VIDEOS['vita-tax-preparation'],
     guides: ['verify-what-the-rules-require'],
@@ -159,7 +159,7 @@ const TOOLS: Tool[] = [
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-vita-tax-preparation-note">
-          Use one of five practice roles: taxpayer, spouse, preparer, quality reviewer, or site coordinator. All
+          Use one of five practice roles: taxpayer, spouse, preparer, quality reviewer or site coordinator. All
           households use made-up numbers starting with 900-70. Do not enter real personal or taxpayer information, and
           nothing is sent to the IRS or any tax agency. The site sleeps after 5 to 10 idle minutes, so the first load
           can take a moment (reload once if needed), and practice data resets on wake and every 6 hours awake.

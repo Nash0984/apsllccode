@@ -193,7 +193,7 @@ export default function Contact() {
             <div className="usa-alert__body">
               <h2 className="usa-alert__heading">Delivery not confirmed</h2>
               <p className="usa-alert__text">
-                We could not confirm whether your message was delivered. It may still have reached us. To avoid a
+                We couldn't confirm whether your message was delivered. It may still have reached us. To avoid a
                 duplicate, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> before trying again.
               </p>
             </div>
