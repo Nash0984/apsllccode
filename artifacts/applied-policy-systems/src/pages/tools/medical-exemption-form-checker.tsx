@@ -709,7 +709,7 @@ export default function MedicalExemptionFormChecker() {
           <a href={stepHref(MODEL)}>Get a blank model form</a>
         </p>
         <p className="checker-private">You can have it read the form from a file or photo. Nothing you type or upload is sent.</p>
-        <p className="checker-byline">We built this from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}.</p>
+        <p className="checker-byline">We built this from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}, and updated on {longDate(SOURCES.taylorRuling.checkedOn!)} for a recent court ruling.</p>
         <section className="checker-questions" aria-labelledby="questions-title">
           <h2 id="questions-title">Common questions</h2>
           {AUDIENCES.map((audience) => (
@@ -785,7 +785,7 @@ export default function MedicalExemptionFormChecker() {
               the limit on signed statements (<SourceLink source={SOURCES.taylorRuling} />). The rule says a State keeps a
               list of conditions and a way to ask when one is missing.
             </li>
-            <li>We read the rules on their official pages on {longDate(CHECKED_ON)}. They are the federal rules, the least any form can ask for. The agency that runs SNAP or Medicaid where you live can ask for more. Check with the agency that gave you the form.</li>
+            <li>We read the rules on their official pages on {longDate(CHECKED_ON)}, and updated this on {longDate(SOURCES.taylorRuling.checkedOn!)} for a recent court ruling. They are the federal rules, the least any form can ask for. The agency that runs SNAP or Medicaid where you live can ask for more. Check with the agency that gave you the form.</li>
             <li>
               A 2025 federal law changed the exceptions to SNAP's 3-month time limit. People whose health keeps them from
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).
