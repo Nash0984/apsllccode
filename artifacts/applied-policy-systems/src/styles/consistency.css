@@ -33,8 +33,29 @@
 .tool-page .glossary-tabs.glossary-tabs li.is-selected [role="tab"]::before { content: none; }
 
 /* The screening's filled-in example card starts level with the heading beside it. */
-.screener-start .page-head ~ aside, .screener-start aside { margin-top: 1rem; }
+.tool-page .screener-layout .screener-sample { margin-top: 2.25rem; }
 
 /* A tool page with no tool bar: the band starts right under the site header, as on the other pages. */
 .tool-page > .page-head:first-child,
 main .grid-container > .tool-page:first-child > .page-head:first-child { margin-top: -1.75rem; }
+
+/* One reading size on every page. */
+main { font-size: 1.0625rem; }
+main .usa-prose p, main .usa-prose li, main .usa-prose ul, main .usa-prose ol { font-size: 1.0625rem; line-height: 1.6; }
+
+/* Tools: a card for each tool, two across on wide screens. The long description opens on request. */
+.tool-page .tools-list { display: grid; gap: 1rem; border: 0; }
+@media (min-width: 40em) { .tool-page .tools-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tool-page .tools-list > .tools-item { display: flex; flex-direction: column; gap: .75rem; padding: 1.25rem; border: 1px solid var(--rule); border-top: 4px solid var(--aps-teal); border-radius: 4px; background: #fff; }
+.tool-page .tools-item h2 { font-size: 1.25rem; line-height: 1.3; }
+.tool-page .tools-item .tools-details > summary { min-height: 44px; display: flex; align-items: center; color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.tool-page .tools-item .tools-details > p, .tool-page .tools-item .tools-more { margin-top: .75rem; }
+.tool-page .tools-item .tools-action { order: 1; margin: auto 0 0; }
+
+/* The tool menu is a light bar, so the site header stays the one dark strip and the page title is what stands out. */
+.tool-page .tool-bar { background: #fff; box-shadow: 0 0 0 100vmax #fff; border-bottom: 1px solid var(--rule); }
+.tool-page .tool-bar .tool-bar-name, .tool-page .tool-bar.tool-bar.tool-bar ul a, .tool-page .tool-bar.tool-bar.tool-bar ul a:visited { color: #0e4f5c; }
+.tool-page .tool-bar ul a { font-weight: 700; }
+/* On a phone the heading right below already names the tool. */
+@media (max-width: 48em) { .tool-page .tool-bar .tool-bar-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+.tool-page .tools-item .tools-action { align-self: flex-start; }

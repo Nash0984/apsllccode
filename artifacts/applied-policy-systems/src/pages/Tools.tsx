@@ -312,33 +312,36 @@ export default function Tools() {
         {TOOLS.map((tool) => (
           <li key={tool.id} className="tools-item" data-page-section>
             <h2 id={tool.id}><ToolLink tool={tool} links={links}>{tool.name}</ToolLink></h2>
-            <p>{tool.answers}</p>
             <p className="tools-purpose">{tool.purpose}</p>
-            <p className="tools-for"><span>For</span> {tool.forWhom}</p>
-            <p className="tools-for"><span>Where</span> {tool.where}</p>
-            {tool.guides && (
-              <p className="tools-for">
-                <span>{tool.guides.length > 1 ? 'Guides' : 'Guide'}</span>{' '}
-                {tool.guides.map((slug, index) => (
-                  <Fragment key={slug}>
-                    {index > 0 && ', '}
-                    <Link to={guidePath(slug)}>{guide(slug).title}</Link>
-                  </Fragment>
-                ))}
-              </p>
-            )}
+            <details className="tools-details">
+              <summary>{tool.video || tool.more ? 'What it covers, with video' : 'What it covers'}</summary>
+              <p>{tool.answers}</p>
+              <p className="tools-for"><span>For</span> {tool.forWhom}</p>
+              <p className="tools-for"><span>Where</span> {tool.where}</p>
+              {tool.guides && (
+                <p className="tools-for">
+                  <span>{tool.guides.length > 1 ? 'Guides' : 'Guide'}</span>{' '}
+                  {tool.guides.map((slug, index) => (
+                    <Fragment key={slug}>
+                      {index > 0 && ', '}
+                      <Link to={guidePath(slug)}>{guide(slug).title}</Link>
+                    </Fragment>
+                  ))}
+                </p>
+              )}
+              {(tool.video || tool.more) && (
+                <div className="tools-more">
+                  {tool.more}
+                  {tool.video && <ToolWalkthrough video={tool.video} />}
+                </div>
+              )}
+            </details>
             <p className="tools-action">
               <ToolLink tool={tool} links={links} className="button" testId={tool.testId}>
                 {tool.action}
                 {tool.external && <Icon.Launch aria-hidden={true} focusable={false} className="btn-arrow" />}
               </ToolLink>
             </p>
-            {(tool.video || tool.more) && (
-              <div className="tools-more">
-                {tool.more}
-                {tool.video && <ToolWalkthrough video={tool.video} />}
-              </div>
-            )}
           </li>
         ))}
       </ul>
