@@ -291,6 +291,50 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     assert.ok(heights.length >= 9, `found ${heights.length} utility answers`);
     heights.forEach((height) => { assert.ok(height >= 24, `an answer is ${height} px tall`); });
 
+    // The EITC asks only the minimum yes/no/not-sure residence facts and keeps them in this tab.
+    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
+    await tool.getByRole('heading', { level: 1 }).waitFor();
+    const previousResults = await tool.evaluate(() => JSON.parse(window.sessionStorage.getItem('tax-credits-and-benefits-screening') ?? 'null')?.results);
+    assert.ok(previousResults, 'the filled sample has cached results before changing an answer');
+    const eitcResidence = tool.getByRole('region', { name: 'Earned Income Tax Credit residence questions' });
+    await eitcResidence.getByTestId('radio-eitc-rule4-yes').waitFor();
+    assert.equal(await eitcResidence.getByTestId('radio-eitc-rule4-yes').isChecked(), true);
+    assert.equal(await eitcResidence.getByTestId('radio-eitc-rule14-yes').isChecked(), true);
+    const childResidence = tool.getByTestId('radio-eitc-child-residence-0-yes');
+    await childResidence.waitFor();
+    assert.equal(await childResidence.isChecked(), true);
+    await tool.setViewportSize({ width: 320, height: 700 });
+    assert.ok(await fits(), 'the EITC residence questions overflow at 320px');
+    await tool.setViewportSize({ width: 390, height: 900 });
+    await tool.getByTestId('radio-eitc-child-residence-0-not_sure').check();
+    await tool.waitForFunction(() => {
+      const saved = JSON.parse(window.sessionStorage.getItem('tax-credits-and-benefits-screening') ?? 'null');
+      return saved?.answers?.household?.people?.[0]?.eitcRule8Met === 'not_sure';
+    });
+    // One unconfirmed child leaves the other child counted; an unconfirmed taxpayer test stops the whole estimate.
+    await tool.getByTestId('radio-eitc-rule4-not_sure').check();
+    await tool.waitForFunction(() => JSON.parse(window.sessionStorage.getItem('tax-credits-and-benefits-screening') ?? 'null')?.answers?.household?.eitcRule4Met === 'not_sure');
+    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening?step=review`);
+    await tool.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+    await tool.getByRole('button', { name: 'See the results' }).click();
+    await tool.getByTestId('row-eitc').getByText('Not estimated').waitFor();
+    assert.equal(await tool.getByTestId('year-row-state').count(), 0, 'a State EITC amount based on an unknown federal amount is withheld');
+    await tool.getByTestId('text-year-eitc-not-determined').waitFor();
+    assert.match(await tool.getByTestId('year-row-refund').innerText(), /Federal refund without EITC/);
+    await tool.getByTestId('pay-goes-up').getByText(/leaves the Earned Income Tax Credit out/).waitFor();
+    await tool.evaluate((oldResults) => {
+      const key = 'tax-credits-and-benefits-screening';
+      const saved = JSON.parse(window.sessionStorage.getItem(key));
+      delete saved.answers.household.eitcRule4Met;
+      delete saved.answers.household.eitcRule14Met;
+      for (const person of saved.answers.household.people) delete person.eitcRule8Met;
+      saved.results = oldResults;
+      window.sessionStorage.setItem(key, JSON.stringify(saved));
+    }, previousResults);
+    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening?step=results`);
+    await tool.getByRole('heading', { level: 1 }).waitFor();
+    assert.equal(await tool.getByTestId('text-screen-refund').count(), 0, 'a result saved before EITC residence questions is not shown');
+
     // The answers follow the visitor's day: on January 1, 2027 an asylee loses the Marketplace credit, so the answer
     // below holds for 2026, as on grahamoneill.com.
     await tool.clock.setFixedTime(new Date('2026-12-26T17:00:00Z'));

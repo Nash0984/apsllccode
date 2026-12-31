@@ -10,7 +10,7 @@ import { ReferralTable, USES, longDate, type ReferralField, type UseId } from '.
 import { WhoCounts, inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import { REFUND_DATE } from '../../tools/shared-policy-facts/policy-facts';
 import { RefundedPartNote } from './tax-credits-and-benefits-screening-status-question';
-import { filerOrSpouse65, statusLeftOpen, type HouseholdEvaluation, type HouseholdInput } from '../../tools/tax-credits-and-benefits-screening/household.js';
+import { filerOrSpouse65, statusLeftOpen, type EarnedCreditStatus, type HouseholdEvaluation, type HouseholdInput } from '../../tools/tax-credits-and-benefits-screening/household.js';
 import { OTHER_INCOME_NOT_ADDED, membersOf, snapHousehold } from '../../tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { SAMPLE_FAMILY, WAGE_CHOICES } from '../../tools/tax-credits-and-benefits-screening/sample-family.js';
 import {
@@ -126,7 +126,7 @@ function PayChart({ points, wagesCents, children }: { points: PayPoint[]; wagesC
 }
 
 /** The chart is worked out only when the visitor opens it: it runs the return and the SNAP screen 101 times. */
-function PayLevels({ household, householdSize, creditCents, snapCents, snapOverAssets, earnedCreditReason }: {
+function PayLevels({ household, householdSize, creditCents, snapCents, snapOverAssets, earnedCreditReason, earnedCreditStatus }: {
   household: Household;
   householdSize: number;
   creditCents: number;
@@ -135,10 +135,12 @@ function PayLevels({ household, householdSize, creditCents, snapCents, snapOverA
   /** Cash and bank accounts over the asset limit, which closes SNAP at every level of pay. */
   snapOverAssets: boolean;
   earnedCreditReason: string;
+  earnedCreditStatus?: EarnedCreditStatus;
 }) {
   const { wagesCents, earnedCreditOpen, statusAtFiling } = household;
   const showSnap = snapCents !== null;
-  const bands = showSnap ? BANDS : BANDS.filter((band) => band.key !== 'snapYearCents');
+  const availableBands = earnedCreditStatus === 'not_determined' ? BANDS.filter((band) => band.key !== 'eitcCents') : BANDS;
+  const bands = showSnap ? availableBands : availableBands.filter((band) => band.key !== 'snapYearCents');
   // The whole household, so the chart uses the same SNAP agency limits, costs and accounts as the results.
   const points = useMemo(
     () => payCurve({ ...household, wagesCents: 0, withheldCents: 0 })
@@ -149,19 +151,21 @@ function PayLevels({ household, householdSize, creditCents, snapCents, snapOverA
   if (points.every((point) => point.totalCents === 0)) {
     return (
       <p data-testid="text-no-pay-chart">
-        There is no chart: at every level of pay, the credits only pay off income tax, and these results give no SNAP amount.
+        {earnedCreditStatus === 'not_determined'
+          ? `There is no chart: this estimate leaves out the Earned Income Tax Credit. ${inTaxpayerWords(earnedCreditReason)}`
+          : 'There is no chart: at every level of pay, the credits only pay off income tax, and these results give no SNAP amount.'}
       </p>
     );
   }
   const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
   const anyEitc = points.some((point) => point.eitcCents > 0);
+  const chartDescription = (snapCents !== null
+    ? `Tax credits and a year of SNAP from $0 to ${money(points.at(-1)?.wagesCents ?? 0)} of pay. ${lastWithSnap ? `SNAP stops after about ${money(lastWithSnap.wagesCents)}.` : 'No SNAP at any of these levels.'} At ${money(wagesCents)} the credits are ${money(creditCents)} and SNAP is ${money(snapCents)} a month.`
+    : `Tax credits from $0 to ${money(points.at(-1)?.wagesCents ?? 0)} of pay. At ${money(wagesCents)} the credits are ${money(creditCents)}.`)
+    + (earnedCreditStatus === 'not_determined' ? ' This chart leaves out the Earned Income Tax Credit because residence answers are not confirmed.' : '');
   return (
     <figure className="screener-figure">
-      <PayChart points={points} wagesCents={wagesCents}>
-        {snapCents !== null
-          ? `Tax credits and a year of SNAP from $0 to ${money(points.at(-1)?.wagesCents ?? 0)} of pay. ${lastWithSnap ? `SNAP stops after about ${money(lastWithSnap.wagesCents)}.` : 'No SNAP at any of these levels.'} At ${money(wagesCents)} the credits are ${money(creditCents)} and SNAP is ${money(snapCents)} a month.`
-          : `Tax credits from $0 to ${money(points.at(-1)?.wagesCents ?? 0)} of pay. At ${money(wagesCents)} the credits are ${money(creditCents)}.`}
-      </PayChart>
+      <PayChart points={points} wagesCents={wagesCents}>{chartDescription}</PayChart>
       <figcaption>
         <ul className="screener-key">
           {bands.map((band) => <li key={band.key}><span className={`screener-swatch ${band.className}`} aria-hidden="true" />{band.label}</li>)}
@@ -169,7 +173,8 @@ function PayLevels({ household, householdSize, creditCents, snapCents, snapOverA
         <p>
           The line marks {money(wagesCents)}.{' '}
           {anyEitc && statusAtFiling !== 'no' && 'The Earned Income Tax Credit rises with pay, levels off, then falls.'}
-          {!anyEitc && earnedCreditOpen === false && `No Earned Income Tax Credit at any level of pay. ${inTaxpayerWords(earnedCreditReason)}`}
+          {!anyEitc && earnedCreditStatus === 'not_determined' && `The chart leaves the Earned Income Tax Credit out. ${inTaxpayerWords(earnedCreditReason)}`}
+          {!anyEitc && earnedCreditStatus !== 'not_determined' && earnedCreditOpen === false && `No Earned Income Tax Credit at any level of pay. ${inTaxpayerWords(earnedCreditReason)}`}
           {statusAtFiling === 'no' && ' The credits count only up to the income tax they pay off, because the IRS does not pay the rest as a refund.'}
           {statusAtFiling === 'not_sure' && ' The credits are shown in full, as if the taxpayer can answer yes to the citizenship and status question.'}
           {!showSnap && ' SNAP is not in the chart, because these results give no SNAP amount.'}
@@ -448,7 +453,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           </p>
         )}
         <dl className="screener-rows">
-          <div data-testid="row-eitc"><dt>Earned Income Tax Credit</dt><dd>{money(tax.eitcCents)}</dd></div>
+          <div data-testid="row-eitc"><dt>Earned Income Tax Credit</dt><dd>{who?.earnedCreditStatus === 'not_determined' ? 'Not estimated' : money(tax.eitcCents)}</dd></div>
           <div data-testid="row-child-credit"><dt>{tax.notPaidCents > 0 ? 'Child Tax Credit over the income tax owed' : 'Child Tax Credit paid as a refund'}</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
           <div data-testid="row-withheld"><dt>Federal income tax withheld</dt><dd>{money(tax.withheldCents)}</dd></div>
           {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>-{money(tax.taxOwedCents)}</dd></div>}
@@ -610,7 +615,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           </div>
         )}
         <PayLevels
-          household={household} householdSize={snap.householdSize} snapCents={snapShown ? snap.benefitCents : null} snapOverAssets={snap.failedTest === 'assets'} earnedCreditReason={who?.earnedCreditReason ?? ''}
+          household={household} householdSize={snap.householdSize} snapCents={snapShown ? snap.benefitCents : null} snapOverAssets={snap.failedTest === 'assets'} earnedCreditReason={who?.earnedCreditReason ?? ''} earnedCreditStatus={who?.earnedCreditStatus}
           creditCents={tax.eitcCents + tax.refundableChildCreditCents - (tax.statusAtFiling === 'no' ? tax.notPaidCents : 0)}
         />
         <p className="no-print">

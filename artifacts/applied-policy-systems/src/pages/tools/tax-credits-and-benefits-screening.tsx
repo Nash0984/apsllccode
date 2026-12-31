@@ -293,6 +293,12 @@ function saved(): Saved | null {
     if (!text) return null;
     const raw = JSON.parse(text) as { answers?: Partial<Answers>; results?: Household | null } | null;
     const answers = raw?.answers ?? {};
+    const storedHousehold = answers.household;
+    const storedPeople = Array.isArray(storedHousehold?.people) ? storedHousehold.people : [];
+    const hasEitcResidenceAnswers = Boolean(storedHousehold && typeof storedHousehold === 'object')
+      && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule4Met')
+      && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule14Met')
+      && storedPeople.every((person) => person && typeof person === 'object' && Object.prototype.hasOwnProperty.call(person, 'eitcRule8Met'));
     return {
       answers: {
         household: restoredHousehold(answers.household),
@@ -307,8 +313,8 @@ function saved(): Saved | null {
         alaskaUtilityRegion: answers.alaskaUtilityRegion ?? null,
         consents: restoredConsents(answers.consents),
       },
-      // Results saved before the intake asked about other income, the SNAP questions, the status question or where in Alaska, or for another place, are worked out again once those are answered.
-      results: typeof raw?.results?.otherIncome === 'boolean' && raw.results.liquidResourcesCents !== undefined && raw.results.statusAtFiling !== undefined
+      // Results from before the EITC residence answers existed are worked out again rather than shown as a complete estimate.
+      results: hasEitcResidenceAnswers && typeof raw?.results?.otherIncome === 'boolean' && raw.results.liquidResourcesCents !== undefined && raw.results.statusAtFiling !== undefined
         && raw.results.jurisdiction === (answers.household?.jurisdiction ?? '') && !(raw.results.jurisdiction === ALASKA && !raw.results.alaskaArea) ? raw.results : null,
     };
   } catch {

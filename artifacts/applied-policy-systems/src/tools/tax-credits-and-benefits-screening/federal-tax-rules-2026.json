@@ -6,6 +6,7 @@
     "revProc": { "label": "Rev. Proc. 2025-32", "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" },
     "form1040Instructions": { "label": "Instructions for Form 1040", "url": "https://www.irs.gov/instructions/i1040gi" },
     "eitcStatute": { "label": "26 U.S.C. 32", "url": "https://www.law.cornell.edu/uscode/text/26/32" },
+    "irsPublication596": { "label": "IRS Publication 596 (2026)", "url": "https://www.irs.gov/publications/p596", "checkedOn": "2026-12-31" },
     "childCreditStatute": { "label": "26 U.S.C. 24", "url": "https://www.law.cornell.edu/uscode/text/26/24" },
     "dependentStatute": { "label": "26 U.S.C. 152", "url": "https://www.law.cornell.edu/uscode/text/26/152" },
     "headOfHouseholdStatute": { "label": "26 U.S.C. 2", "url": "https://www.law.cornell.edu/uscode/text/26/2" },
