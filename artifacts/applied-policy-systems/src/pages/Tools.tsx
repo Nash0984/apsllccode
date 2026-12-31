@@ -1,5 +1,5 @@
-import { Fragment, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Fragment, useId, useMemo, type ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { GridContainer, Icon } from '@trussworks/react-uswds';
 import { ProgramCaseVideos } from './program-case-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
@@ -10,6 +10,7 @@ import { PageWithIndex } from '../components/on-this-page';
 import { BackToTop } from '../components/back-to-top';
 import { useToolLinks } from '../content/useToolLinks.ts';
 import type { ToolLinkId, ToolLinks } from '../../server/toolLinks.ts';
+import '../styles/tool-shell';
 import './tools/tools.css';
 
 // The same tools, in the same rows, as the Tools page on grahamoneill.com. Only the voice differs.
@@ -18,6 +19,23 @@ import './tools/tools.css';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site.';
+
+type RuntimeId = 'browser' | 'own-site' | 'walkthroughs';
+type AudienceId = 'residents' | 'navigators' | 'agencies';
+
+const RUNTIME_FILTERS: readonly { id: 'all' | RuntimeId; label: string }[] = [
+  { id: 'all', label: 'All (13)' },
+  { id: 'browser', label: 'In your browser (7)' },
+  { id: 'own-site', label: 'Opens on its own site (5)' },
+  { id: 'walkthroughs', label: 'Walkthrough recordings (1)' },
+];
+
+const AUDIENCE_FILTERS: readonly { id: 'all' | AudienceId; label: string }[] = [
+  { id: 'all', label: 'All audiences' },
+  { id: 'residents', label: 'Residents and workers' },
+  { id: 'navigators', label: 'Navigators and tax sites' },
+  { id: 'agencies', label: 'Agency teams' },
+];
 
 type Tool = {
   id: string;
@@ -35,6 +53,8 @@ type Tool = {
   purpose: string;
   forWhom: string;
   where: string;
+  runtime: RuntimeId;
+  audiences: readonly AudienceId[];
   /** Our guides that go deeper on what the tool shows. */
   guides?: GuideSlug[];
   /** Its walkthrough video, the same one its own page shows. */
@@ -55,6 +75,8 @@ const TOOLS: Tool[] = [
     purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This shows the next steps and where one program opens another, and the taxpayer chooses which checks may use their tax answers and what a referral may share. It adds up the year after the visit and gives the family a plan to take home.',
     forWhom: 'Free tax site teams and benefits outreach partners',
     where: IN_BROWSER,
+    runtime: 'browser',
+    audiences: ['navigators', 'residents'],
     video: TOOL_VIDEOS['tax-credits-and-benefits-screening'],
     guides: ['verify-what-the-rules-require'],
   },
@@ -68,6 +90,8 @@ const TOOLS: Tool[] = [
     purpose: 'Replaces guesswork about losing SNAP or tax credits with exact dollar changes, marginal retention per $100 earned and the wage where SNAP stops.',
     forWhom: 'Workers weighing extra shifts, benefits navigators, workforce coaches and policy staff',
     where: IN_BROWSER,
+    runtime: 'browser',
+    audiences: ['residents', 'navigators', 'agencies'],
   },
   {
     id: 'tool-immigration-status',
@@ -79,6 +103,8 @@ const TOOLS: Tool[] = [
     purpose: 'One card can mean a different answer for each program, and staff often read each rule by hand. This gives one answer for each program with its source, so a person is not turned away from help they can get.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
+    runtime: 'browser',
+    audiences: ['navigators', 'agencies'],
     video: TOOL_VIDEOS['benefits-by-immigration-status'],
   },
   {
@@ -91,6 +117,8 @@ const TOOLS: Tool[] = [
     purpose: 'H.R. 1 puts more people under SNAP and Medicaid work rules, so more people are asked for a medical exemption form. This shows the least paperwork the federal rules require, with a model form and a short letter, so no one fills in more than that.',
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
     where: 'Runs in your browser. Nothing you type or upload is sent.',
+    runtime: 'browser',
+    audiences: ['residents', 'navigators', 'agencies'],
     video: TOOL_VIDEOS['medical-exemption-form-checker'],
     guides: ['medicaid-community-engagement-operational-readiness', 'verify-what-the-rules-require'],
   },
@@ -104,6 +132,8 @@ const TOOLS: Tool[] = [
     purpose: 'Shows which handoffs the rules allow before anyone builds one.',
     forWhom: 'Agency program staff, free tax-site coordinators and policy teams',
     where: IN_BROWSER,
+    runtime: 'browser',
+    audiences: ['agencies', 'navigators'],
   },
   {
     id: 'tool-denial-cure-hearing',
@@ -115,6 +145,8 @@ const TOOLS: Tool[] = [
     purpose: 'Gives residents and navigators the exact federal deadline and immediate cure steps before benefits stop over missing paperwork.',
     forWhom: 'Residents facing a denial or termination, navigators, legal aid and caseworkers',
     where: IN_BROWSER,
+    runtime: 'browser',
+    audiences: ['residents', 'navigators', 'agencies'],
     guides: ['verify-what-the-rules-require'],
   },
   {
@@ -127,6 +159,8 @@ const TOOLS: Tool[] = [
     purpose: 'Hard words in notices lead people to stop reading, miss a deadline and lose help. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
     forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
     where: IN_BROWSER,
+    runtime: 'browser',
+    audiences: ['residents', 'navigators', 'agencies'],
     video: TOOL_VIDEOS['plain-language-public-benefits-glossary'],
   },
   {
@@ -140,6 +174,8 @@ const TOOLS: Tool[] = [
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
+    runtime: 'own-site',
+    audiences: ['navigators', 'agencies'],
     video: TOOL_VIDEOS['tax-and-benefits-policy-navigator'],
     guides: ['guardrails-that-protect-access'],
     more: (
@@ -165,6 +201,8 @@ const TOOLS: Tool[] = [
     purpose: 'Volunteers often search separate IRS publications during a live tax-site visit. This keeps the answers, numbers and source citations in one place, while blocking Social Security numbers, emails and phone numbers in the browser before search or feedback is sent.',
     forWhom: 'VITA and TCE volunteers, quality reviewers and site coordinators',
     where: OWN_SITE,
+    runtime: 'own-site',
+    audiences: ['navigators'],
     guides: ['verify-what-the-rules-require'],
     more: (
       <details className="tools-tip">
@@ -187,6 +225,8 @@ const TOOLS: Tool[] = [
     purpose: 'Free tax sites coordinate taxpayers, spouses, preparers, quality reviewers and site coordinators on the same return while enforcing separation of duties and dated rule checks. This keeps each role, checklist and practice signature in one workflow.',
     forWhom: 'VITA site coordinators, volunteer preparers, quality reviewers and tax-site partners',
     where: OWN_SITE,
+    runtime: 'own-site',
+    audiences: ['navigators'],
     video: TOOL_VIDEOS['vita-tax-preparation'],
     guides: ['verify-what-the-rules-require'],
     more: (
@@ -212,6 +252,8 @@ const TOOLS: Tool[] = [
     purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. This lets that organization send it to the agency only with the person\'s yes, so the person does not carry papers between them. The application asks each question once for every program, so a household does not repeat the same facts for each benefit.',
     forWhom: 'Households applying for benefits, community organizations, agency caseworkers and the people whose hours they report',
     where: OWN_SITE,
+    runtime: 'own-site',
+    audiences: ['residents', 'navigators', 'agencies'],
     guides: ['verify-what-the-rules-require'],
     more: (
       <details className="tools-tip">
@@ -238,6 +280,8 @@ const TOOLS: Tool[] = [
     purpose: 'Each program keeps its own case, so the facts for one program do not spill into another. Every figure ties to its source, and every decision stays with a person on staff.',
     forWhom: 'Caseworkers, residents and community partners',
     where: 'The recordings show practice records in a test version. It has no public address yet.',
+    runtime: 'walkthroughs',
+    audiences: ['residents', 'navigators', 'agencies'],
     more: (
       <>
         <details className="tools-tip">
@@ -262,6 +306,8 @@ const TOOLS: Tool[] = [
     purpose: 'Starting in fiscal year 2030, a jurisdiction\'s SNAP payment error rate sets its share of benefit costs. The first year uses the rate for fiscal year 2027, which began October 1, 2026. This keeps each review, its rules and its sign-offs in one place, so reviewers spend their time on the case instead of tracking papers.',
     forWhom: 'Agency quality control reviewers, supervisors and payment accuracy teams',
     where: OWN_SITE,
+    runtime: 'own-site',
+    audiences: ['agencies'],
     guides: ['guardrails-that-protect-access', 'access-metrics-for-ai-tools'],
     more: (
       <>
@@ -278,8 +324,13 @@ const TOOLS: Tool[] = [
   },
 ];
 
-/** The tools by name, in page order, for the list of sections beside the rows. */
-const INDEX = TOOLS.map((tool) => ({ id: tool.id, label: tool.name, testId: `link-index-${tool.id}` }));
+function parseRuntime(value: string | null): 'all' | RuntimeId {
+  return value === 'browser' || value === 'own-site' || value === 'walkthroughs' ? value : 'all';
+}
+
+function parseAudience(value: string | null): 'all' | AudienceId {
+  return value === 'residents' || value === 'navigators' || value === 'agencies' ? value : 'all';
+}
 
 function ToolLink({ tool, links, className, testId, children }: { tool: Tool; links: ToolLinks; className?: string; testId?: string; children: ReactNode }) {
   if (tool.linkId) {
@@ -293,6 +344,40 @@ function ToolLink({ tool, links, className, testId, children }: { tool: Tool; li
 
 export default function Tools() {
   const links = useToolLinks();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchId = useId();
+  const runsLabelId = useId();
+  const audienceLabelId = useId();
+
+  const activeRuns = parseRuntime(searchParams.get('runs'));
+  const activeAudience = parseAudience(searchParams.get('audience'));
+  const searchQuery = searchParams.get('q') ?? '';
+  const trimmedQuery = searchQuery.trim().toLowerCase();
+  const hasActiveFilter = activeRuns !== 'all' || activeAudience !== 'all' || trimmedQuery !== '';
+
+  function updateFilters(nextRuns: 'all' | RuntimeId, nextAudience: 'all' | AudienceId, nextQuery: string) {
+    const nextParams = new URLSearchParams();
+    if (nextRuns !== 'all') nextParams.set('runs', nextRuns);
+    if (nextAudience !== 'all') nextParams.set('audience', nextAudience);
+    if (nextQuery.trim() !== '') nextParams.set('q', nextQuery);
+    setSearchParams(nextParams, { replace: true });
+  }
+
+  const visibleTools = useMemo(() => TOOLS.filter((tool) => {
+    if (activeRuns !== 'all' && tool.runtime !== activeRuns) return false;
+    if (activeAudience !== 'all' && !tool.audiences.includes(activeAudience)) return false;
+    if (trimmedQuery !== '') {
+      const haystack = `${tool.name} ${tool.purpose} ${tool.answers} ${tool.forWhom}`.toLowerCase();
+      if (!haystack.includes(trimmedQuery)) return false;
+    }
+    return true;
+  }), [activeRuns, activeAudience, trimmedQuery]);
+
+  const visibleIndex = useMemo(
+    () => visibleTools.map((tool) => ({ id: tool.id, label: tool.name, testId: `link-index-${tool.id}` })),
+    [visibleTools],
+  );
+
   return (
     <GridContainer>
       <div className="tool-page">
@@ -307,9 +392,80 @@ export default function Tools() {
         </p>
       </header>
 
-      <PageWithIndex items={INDEX} testId="nav-tools-index">
+      <search aria-label="Filter tools" className="tools-filter-bar" data-testid="tools-filter-bar">
+        <div className="tools-filter-row" role="group" aria-labelledby={runsLabelId}>
+          <p id={runsLabelId} className="tools-filter-label">Where it runs</p>
+          {RUNTIME_FILTERS.map((filter) => (
+            <button
+              key={filter.id}
+              type="button"
+              className="tools-filter-chip"
+              aria-pressed={activeRuns === filter.id}
+              onClick={() => { updateFilters(filter.id, activeAudience, searchQuery); }}
+              data-testid={`button-filter-runs-${filter.id}`}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+        <div className="tools-filter-row" role="group" aria-labelledby={audienceLabelId}>
+          <p id={audienceLabelId} className="tools-filter-label">Who it is for</p>
+          {AUDIENCE_FILTERS.map((filter) => (
+            <button
+              key={filter.id}
+              type="button"
+              className="tools-filter-chip"
+              aria-pressed={activeAudience === filter.id}
+              onClick={() => { updateFilters(activeRuns, filter.id, searchQuery); }}
+              data-testid={`button-filter-audience-${filter.id}`}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+        <div className="tools-filter-search">
+          <label className="usa-label" htmlFor={searchId}>Search tools</label>
+          <input
+            id={searchId}
+            type="search"
+            className="usa-input"
+            value={searchQuery}
+            onChange={(event) => { updateFilters(activeRuns, activeAudience, event.target.value); }}
+            data-testid="input-tools-search"
+          />
+        </div>
+        <div className="tools-filter-meta">
+          <p role="status" aria-live="polite" data-testid="text-tools-count">
+            Showing {visibleTools.length} of {TOOLS.length} tools
+          </p>
+          {hasActiveFilter && (
+            <button
+              type="button"
+              className="usa-button usa-button--outline"
+              onClick={() => { updateFilters('all', 'all', ''); }}
+              data-testid="button-tools-reset-filters"
+            >
+              Show all tools
+            </button>
+          )}
+        </div>
+      </search>
+
+      {visibleTools.length === 0 ? (
+        <div className="tools-empty" data-testid="tools-empty">
+          <p>No tools match those filters.</p>
+          <button
+            type="button"
+            className="usa-button usa-button--outline"
+            onClick={() => { updateFilters('all', 'all', ''); }}
+          >
+            Show all tools
+          </button>
+        </div>
+      ) : (
+      <PageWithIndex items={visibleIndex} testId="nav-tools-index">
       <ul className="tools-list" aria-label="Tools">
-        {TOOLS.map((tool) => (
+        {visibleTools.map((tool) => (
           <li key={tool.id} className="tools-item" data-page-section>
             <h2 id={tool.id}><ToolLink tool={tool} links={links}>{tool.name}</ToolLink></h2>
             <p className="tools-purpose">{tool.purpose}</p>
@@ -346,6 +502,7 @@ export default function Tools() {
         ))}
       </ul>
       </PageWithIndex>
+      )}
       <BackToTop />
       </div>
     </GridContainer>

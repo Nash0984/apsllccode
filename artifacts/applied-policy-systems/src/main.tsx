@@ -4,7 +4,6 @@ import './styles/uswds-theme.scss';
 import './styles/responsive-layout.css';
 import '@trussworks/react-uswds/lib/index.css';
 import './index.css';
-import './styles/tool-pages.css';
 import './styles/consistency.css';
 import App from './App.tsx';
 

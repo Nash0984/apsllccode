@@ -1,3 +1,4 @@
+import '../../styles/tool-shell';
 import '../../styles/uswds-tools.css';
 import './plain-language-public-benefits-glossary.css';
 import { Suspense, lazy, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';

@@ -1,3 +1,4 @@
+import '../../styles/tool-shell';
 import '../../styles/uswds-tools.css';
 import './medical-exemption-form-checker.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -461,6 +462,18 @@ export default function MedicalExemptionFormChecker() {
           <button type="button" className="usa-button checker-primary" onClick={() => { window.print(); }} data-testid="button-print-review">Print the review</button>
           <a href={stepHref(MODEL)} data-testid="link-model-form">Get the model form</a>
           <a href={stepHref(PROGRAM_STEP)} data-testid="link-check-again">Check another form</a>
+        </p>
+        <p className="no-print">
+          <Link
+            to={`/tools/denial-cure-and-fair-hearing-calculator?${new URLSearchParams({
+              program,
+              reason: 'work-rule-exemption',
+              from: 'form-checker',
+            }).toString()}`}
+            data-testid="link-checker-to-hearing"
+          >
+            Received a denial or termination notice over work rules? Check federal hearing and continuation deadlines
+          </Link>
         </p>
         <h2 className="checker-review-title">Part by part</h2>
         <dl className="checker-review">

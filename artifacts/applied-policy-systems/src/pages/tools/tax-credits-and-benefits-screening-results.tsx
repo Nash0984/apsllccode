@@ -568,6 +568,17 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             </Tip>
           </>
         )}
+        <p className="no-print">
+          <Link
+            to={`/tools/denial-cure-and-fair-hearing-calculator?${new URLSearchParams({
+              program: consentToUse?.uses.snap && consentToUse?.uses.medicaidAndChip ? 'both' : consentToUse?.uses.medicaidAndChip ? 'medicaid' : 'snap',
+              from: 'screening',
+            }).toString()}`}
+            data-testid="link-handoff-hearing"
+          >
+            Facing a SNAP or Medicaid denial or cut notice? Check aid-paid-pending and fair hearing deadlines
+          </Link>
+        </p>
       </section>
 
       <Suspense fallback={null}>
@@ -602,6 +613,28 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           household={household} householdSize={snap.householdSize} snapCents={snapShown ? snap.benefitCents : null} snapOverAssets={snap.failedTest === 'assets'} earnedCreditReason={who?.earnedCreditReason ?? ''}
           creditCents={tax.eitcCents + tax.refundableChildCreditCents - (tax.statusAtFiling === 'no' ? tax.notPaidCents : 0)}
         />
+        <p className="no-print">
+          <Link
+            to={`/tools/benefit-cliff-explorer?${(() => {
+              const params = new URLSearchParams();
+              if (jurisdiction && /^[A-Z]{2}$/.test(jurisdiction)) params.set('jurisdiction', jurisdiction);
+              params.set('filing', household.filingStatus);
+              params.set('children', String(Math.max(0, Math.min(6, household.children))));
+              const annualDollars = Math.round(household.wagesCents / 100);
+              if (annualDollars > 0 && annualDollars <= 100_000) params.set('wages', String(annualDollars));
+              const rentDollars = Math.round(household.rentCents / 100);
+              if (rentDollars > 0 && rentDollars <= 10_000) params.set('rent', String(rentDollars));
+              const careDollars = Math.round(household.childCareCents / 100);
+              if (careDollars > 0 && careDollars <= 10_000) params.set('care', String(careDollars));
+              if (household.utilityKind) params.set('utility', household.utilityKind);
+              params.set('from', 'screening');
+              return params.toString();
+            })()}`}
+            data-testid="link-handoff-cliff"
+          >
+            Model a specific hourly raise or extra shift in the Pay Raise and Benefit Change Calculator
+          </Link>
+        </p>
       </section>
 
       <section aria-labelledby="benefits-checks" data-testid="benefits-checks">

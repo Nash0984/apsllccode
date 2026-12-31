@@ -28,3 +28,93 @@ figure > p > a:only-child {
 
 /* Shared .page-index* and .back-to-top styles live globally in src/index.css. */
 .page-index-main > .tools-list { border-top: 0; }
+
+/* Filter bar above the catalog: runtime, audience, and keyword filters. */
+.tools-filter-bar {
+  margin: 1.5rem 0 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.tools-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block-end: .75rem;
+}
+.tools-filter-label {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+@media (min-width: 48em) {
+  .tools-filter-label { flex: 0 0 9.5rem; }
+}
+.tools-filter-chip {
+  min-height: 44px;
+  padding: .35rem .85rem;
+  border: 2px solid #0e4f5c;
+  border-radius: 4px;
+  background: #fff;
+  color: #0e4f5c;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tools-filter-chip:hover {
+  background: var(--aps-mist);
+}
+.tools-filter-chip[aria-pressed="true"] {
+  background: #0e4f5c;
+  color: #fff;
+}
+.tools-filter-chip:focus-visible,
+.tools-filter-search input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.tools-filter-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  margin-top: .5rem;
+}
+.tools-filter-search .usa-label {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 700;
+}
+.tools-filter-search .usa-input {
+  margin: 0;
+  flex: 1 1 14rem;
+  max-width: 24rem;
+  min-height: 44px;
+}
+.tools-filter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-top: .75rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--rule);
+}
+.tools-filter-meta p {
+  margin: 0;
+  font-size: .95rem;
+  color: var(--muted);
+}
+.tools-empty {
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+}
+

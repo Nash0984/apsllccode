@@ -1,0 +1,3 @@
+// Lazy-loaded USWDS table styles (~64 KB raw), imported only by guide and tool modules that render .usa-table.
+@use "./uswds-settings";
+@forward "usa-table/src/styles";

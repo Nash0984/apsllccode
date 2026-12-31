@@ -1,5 +1,5 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { CharacterCount, GridContainer } from '@trussworks/react-uswds';
 import { CONTACT_EMAIL } from '../components/Layout';
 import { CONTACT_LIMITS, topicPrefix } from '../../server/contactLimits.ts';
@@ -11,6 +11,18 @@ const TOPICS = [
   'Requirements a vendor can build',
   'Something else',
 ];
+
+const TOPIC_BY_SLUG: Record<string, string> = {
+  'program-operations': 'Fit a rule to how the office works',
+  requirements: 'Requirements a vendor can build',
+  'rules-api': 'Something else',
+};
+
+const TOPIC_NOTES: Record<string, string> = {
+  'program-operations': 'Pre-selected topic: Fit a rule to how the office works. Share the program, where cases stall and your target date.',
+  requirements: 'Pre-selected topic: Requirements a vendor can build. Share the rule change, the vendor handoff and when work starts.',
+  'rules-api': 'Pre-selected topic: Benefit and tax rules API. Share which rule sets, jurisdictions and integration dates you are evaluating.',
+};
 
 /**
  * The server caps the whole message at CONTACT_LIMITS.message, and the form adds a topic line in
@@ -114,11 +126,21 @@ function Group({
 }
 
 export default function Contact() {
+  const [searchParams] = useSearchParams();
+  const topicSlug = searchParams.get('topic') ?? '';
+  const scopingNote = Object.hasOwn(TOPIC_NOTES, topicSlug) ? TOPIC_NOTES[topicSlug] : '';
+  const prefilledTopic = Object.hasOwn(TOPIC_BY_SLUG, topicSlug) ? TOPIC_BY_SLUG[topicSlug] : '';
+
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [errors, setErrors] = useState<Errors>({});
   const [formKey, setFormKey] = useState(0);
+  const [selectedTopic, setSelectedTopic] = useState(prefilledTopic);
   const [verificationKey, setVerificationKey] = useState(0);
   const [verification, setVerification] = useState<VerificationState>({ ready: false, token: '' });
+
+  useEffect(() => {
+    setSelectedTopic(prefilledTopic);
+  }, [prefilledTopic]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -141,7 +163,10 @@ export default function Contact() {
     // Tokens may have been consumed even when delivery fails. Never automatically resend.
     setVerification({ ready: false, token: '' });
     setVerificationKey((key) => key + 1);
-    if (next.kind === 'sent') setFormKey((key) => key + 1);
+    if (next.kind === 'sent') {
+      setFormKey((key) => key + 1);
+      setSelectedTopic('');
+    }
     setStatus(next);
   }
 
@@ -175,6 +200,25 @@ export default function Contact() {
         </a>
         .
       </p>
+
+      <div className="usa-summary-box margin-y-3 measure-5" role="region" aria-labelledby="first-note-title">
+        <h2 className="usa-summary-box__heading" id="first-note-title">What helps in a first note</h2>
+        <div className="usa-summary-box__text">
+          <ul className="usa-list">
+            <li>The program and jurisdiction you support</li>
+            <li>The rule change, notice, form or handoff slowing cases down</li>
+            <li>Your target deadline, release window or procurement schedule</li>
+          </ul>
+        </div>
+      </div>
+
+      {scopingNote && status.kind !== 'sent' && (
+        <div className="usa-alert usa-alert--info usa-alert--slim margin-y-3 measure-5" role="status" data-testid="contact-scoping-banner">
+          <div className="usa-alert__body">
+            <p className="usa-alert__text">{scopingNote}</p>
+          </div>
+        </div>
+      )}
 
       <div aria-live="polite">
         {status.kind === 'sent' && (
@@ -274,11 +318,14 @@ export default function Contact() {
               className={`usa-select${invalid ? ' usa-input--error' : ''}`}
               id="topic"
               name="topic"
-              defaultValue=""
+              value={selectedTopic}
               required
               aria-describedby={describedBy}
               aria-invalid={invalid}
-              onChange={() => { clearFieldError('topic'); }}
+              onChange={(event) => {
+                setSelectedTopic(event.target.value);
+                clearFieldError('topic');
+              }}
             >
               <option value="">Choose a topic</option>
               {TOPICS.map((topic) => (

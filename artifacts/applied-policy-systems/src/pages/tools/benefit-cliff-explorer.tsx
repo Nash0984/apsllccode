@@ -1,8 +1,10 @@
+import '../../styles/tool-shell';
 import '../../styles/uswds-tools.css';
 import './benefit-cliff-explorer.css';
-import { useId, useMemo, useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { RuleDetails, Sources, ToolAbout, ToolBar, ToolFacts, money, readDollars, writtenDay } from '../../components/tool-parts';
+import { buildCliffSummaryText, downloadTextFile } from './benefit-cliff-explorer-export';
 import { RULES_LOADED } from '../../tools/benefit-and-tax-rules/rule-files.js';
 import { JURISDICTIONS } from '../../tools/tax-credits-and-benefits-screening/jurisdictions.js';
 import {
@@ -228,10 +230,79 @@ const signedMoney = (cents: number): string => {
 
 const minusOrZero = (cents: number): string => (cents === 0 ? '$0' : `-${money(cents)}`);
 
+const FILING_STATUSES = new Set<CliffFilingStatus>(['single', 'head_of_household', 'married_filing_jointly']);
+
+function parseBoundedInt(raw: string | null, min: number, max: number): number | null {
+  if (!raw || !/^\d+$/.test(raw)) return null;
+  const value = Number(raw);
+  return Number.isSafeInteger(value) && value >= min && value <= max ? value : null;
+}
+
+function readInitialCliffParams(params: URLSearchParams): { form: FormState; handoffFrom: 'screening' | null } {
+  const from = params.get('from');
+  const next: FormState = { ...PA_PRESET };
+  const jurisdiction = params.get('jurisdiction');
+  if (jurisdiction && JURISDICTIONS.some((place) => place.code === jurisdiction)) {
+    next.jurisdiction = jurisdiction;
+  }
+  const filing = params.get('filing');
+  if (filing && FILING_STATUSES.has(filing as CliffFilingStatus)) {
+    next.filingStatus = filing as CliffFilingStatus;
+  }
+  const rawChildren = parseBoundedInt(params.get('children'), 0, 6);
+  if (rawChildren !== null) {
+    next.children = Math.min(5, rawChildren);
+  }
+  if (next.filingStatus === 'head_of_household') {
+    next.children = Math.max(1, next.children);
+  }
+  const wages = parseBoundedInt(params.get('wages'), 0, 100_000);
+  if (wages !== null && wages > 0) {
+    // Convert annual wages to a 35 hr/wk hourly rate capped so proposed +$2/hr stays within the $100,000 IRS table cap.
+    const hourly = Math.min(52, Math.max(1, wages / (35 * 52)));
+    const proposed = Math.min(54, hourly + 2);
+    next.currentHourlyText = hourly.toFixed(2);
+    next.currentHoursText = '35';
+    next.proposedHourlyText = proposed.toFixed(2);
+    next.proposedHoursText = '35';
+  }
+  const rent = parseBoundedInt(params.get('rent'), 0, 10_000);
+  if (rent !== null) next.rentText = String(rent);
+  const care = parseBoundedInt(params.get('care'), 0, 10_000);
+  if (care !== null) next.childCareText = String(care);
+  const utility = params.get('utility');
+  if (utility && UTILITY_KINDS.some((kind) => kind.id === utility)) {
+    next.utilityKind = utility as UtilityKind;
+  }
+  return { form: next, handoffFrom: from === 'screening' ? 'screening' : null };
+}
+
 export default function BenefitCliffExplorer() {
-  const [form, setForm] = useState<FormState>(PA_PRESET);
+  const [searchParams] = useSearchParams();
+  const [initial] = useState(() => readInitialCliffParams(searchParams));
+  const [form, setForm] = useState<FormState>(initial.form);
+  const [handoffFrom, setHandoffFrom] = useState<'screening' | null>(initial.handoffFrom);
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
+  const [printingSummary, setPrintingSummary] = useState(false);
+  const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [statusMessage, setStatusMessage] = useState('');
+
+  useEffect(() => {
+    document.body.classList.toggle('tool-print-sheet', printingSummary);
+    return () => { document.body.classList.remove('tool-print-sheet'); };
+  }, [printingSummary]);
+
+  useEffect(() => {
+    const clearPrint = () => { setPrintingSummary(false); };
+    window.addEventListener('afterprint', clearPrint);
+    return () => { window.removeEventListener('afterprint', clearPrint); };
+  }, []);
+
+  useEffect(() => {
+    if (copied === 'idle') return undefined;
+    const timer = window.setTimeout(() => { setCopied('idle'); }, 2200);
+    return () => { window.clearTimeout(timer); };
+  }, [copied]);
 
   const jurisdictionId = useId();
   const filingId = useId();
@@ -314,8 +385,47 @@ export default function BenefitCliffExplorer() {
 
   const applyPreset = (preset: FormState, label: string) => {
     setForm(preset);
+    setHandoffFrom(null);
     setTouched({});
     setStatusMessage(`Loaded preset: ${label}.`);
+  };
+
+  const summaryText = useMemo(() => {
+    if (!computed) return '';
+    return buildCliffSummaryText({
+      comparison: computed.comparison,
+      cutoff: computed.cutoff,
+      currentHourlyCents: computed.currentHourlyCents,
+      currentHours: computed.currentHours,
+      proposedHourlyCents: computed.proposedHourlyCents,
+      proposedHours: computed.proposedHours,
+      includeFica: form.includeFica,
+    });
+  }, [computed, form.includeFica]);
+
+  const printSummary = () => {
+    setPrintingSummary(true);
+    window.requestAnimationFrame(() => {
+      window.print();
+    });
+  };
+
+  const copySummary = async () => {
+    if (!summaryText) return;
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setCopied('copied');
+      setStatusMessage('Pay change summary copied.');
+    } catch {
+      setCopied('failed');
+      setStatusMessage('Could not copy automatically. Use Print or Download summary instead.');
+    }
+  };
+
+  const downloadSummary = () => {
+    if (!summaryText) return;
+    downloadTextFile('pay-raise-benefit-change-summary.txt', summaryText);
+    setStatusMessage('Pay change summary downloaded.');
   };
 
   return (
@@ -346,6 +456,23 @@ export default function BenefitCliffExplorer() {
           <div className="usa-alert__body">
             <h2 className="usa-alert__heading">Rules could not load</h2>
             <p className="usa-alert__text">The pinned rule files failed to load in this browser. Reload the page to try again.</p>
+          </div>
+        </div>
+      )}
+
+      {handoffFrom === 'screening' && (
+        <div className="usa-alert usa-alert--info usa-alert--slim cliff-handoff no-print" role="status" data-testid="banner-cliff-handoff">
+          <div className="usa-alert__body">
+            <p className="usa-alert__text">
+              Pre-filled from Tax Help and Benefits in One Visit. Hourly wages assume 35 hours per week with a +$2.00/hr raise to compare. Adjust the schedule to match your offer.{' '}
+              <button
+                type="button"
+                className="usa-button usa-button--unstyled"
+                onClick={() => { applyPreset(PA_PRESET, 'Single parent in Pennsylvania (200% BBCE)'); }}
+              >
+                Reset to sample
+              </button>
+            </p>
           </div>
         </div>
       )}
@@ -681,7 +808,12 @@ export default function BenefitCliffExplorer() {
           <p className="sr-only" role="status" aria-live="polite">{statusMessage}</p>
         </form>
 
-        <section className="cliff-results" id="cliff-comparison" aria-live="polite">
+        <section
+          className="cliff-results"
+          id="cliff-comparison"
+          aria-live="polite"
+          data-print-target={printingSummary ? 'true' : undefined}
+        >
           <h2>Net impact of this pay change</h2>
           {!computed ? (
             <p className="usa-alert usa-alert--warning" role="alert">
@@ -888,6 +1020,38 @@ export default function BenefitCliffExplorer() {
               </div>
 
               <RuleDetails rules={computed.comparison.current.ruleRefs} label="Rule details for this comparison" />
+
+              <div className="cliff-actions no-print">
+                <button
+                  type="button"
+                  className="usa-button"
+                  onClick={printSummary}
+                  data-testid="button-print-cliff-summary"
+                >
+                  Print summary
+                </button>
+                <button
+                  type="button"
+                  className="usa-button usa-button--outline"
+                  onClick={() => { void copySummary(); }}
+                  data-testid="button-copy-cliff-summary"
+                >
+                  {copied === 'copied' ? 'Copied summary' : copied === 'failed' ? 'Copy failed' : 'Copy summary'}
+                </button>
+                <button
+                  type="button"
+                  className="usa-button usa-button--outline"
+                  onClick={downloadSummary}
+                  data-testid="button-download-cliff-summary"
+                >
+                  Download summary (.txt)
+                </button>
+              </div>
+              <p className="no-print">
+                <Link to="/tools/tax-credits-and-benefits-screening" data-testid="link-handoff-screening">
+                  Need the full household screening with Medicaid, CHIP, WIC, LIHEAP and school meals? Open Tax Help and Benefits in One Visit
+                </Link>
+              </p>
             </>
           )}
         </section>

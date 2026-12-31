@@ -1,8 +1,10 @@
+import '../../styles/tool-shell';
 import '../../styles/uswds-tools.css';
 import './denial-cure-and-fair-hearing-calculator.css';
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { Sources, ToolAbout, ToolBar, ToolFacts } from '../../components/tool-parts';
+import { downloadTextFile } from './benefit-cliff-explorer-export';
 import {
   ALL_SOURCES,
   buildHearingRequestLines,
@@ -18,19 +20,43 @@ import {
 
 const TOOL_NAME = 'SNAP and Medicaid Denial and Hearing Deadlines';
 
+const PROGRAMS = new Set<ProgramChoice>(['snap', 'medicaid', 'both']);
+const ACTIONS = new Set<ActionType>(['reduction-or-termination', 'application-denial', 'renewal-termination']);
+
 const twoDigits = (value: number) => String(value).padStart(2, '0');
 const localTodayIso = () => {
   const now = new Date();
   return `${now.getFullYear()}-${twoDigits(now.getMonth() + 1)}-${twoDigits(now.getDate())}`;
 };
 
+function readInitialHearingParams(params: URLSearchParams): {
+  program: ProgramChoice;
+  actionType: ActionType;
+  reasonId: string;
+  handoffFrom: 'screening' | 'form-checker' | null;
+} {
+  const rawProgram = params.get('program');
+  const program: ProgramChoice = rawProgram && PROGRAMS.has(rawProgram as ProgramChoice) ? (rawProgram as ProgramChoice) : 'snap';
+  const rawAction = params.get('action');
+  const actionType: ActionType = rawAction && ACTIONS.has(rawAction as ActionType) ? (rawAction as ActionType) : 'reduction-or-termination';
+  const validReasons = reasonsForProgram(program);
+  const rawReason = params.get('reason');
+  const reasonId = rawReason && validReasons.some((item) => item.id === rawReason) ? rawReason : validReasons[0].id;
+  const rawFrom = params.get('from');
+  const handoffFrom = rawFrom === 'screening' || rawFrom === 'form-checker' ? rawFrom : null;
+  return { program, actionType, reasonId, handoffFrom };
+}
+
 export default function DenialCureAndFairHearingCalculator() {
-  const [program, setProgram] = useState<ProgramChoice>('snap');
-  const [actionType, setActionType] = useState<ActionType>('reduction-or-termination');
+  const [searchParams] = useSearchParams();
+  const [initial] = useState(() => readInitialHearingParams(searchParams));
+  const [program, setProgram] = useState<ProgramChoice>(initial.program);
+  const [actionType, setActionType] = useState<ActionType>(initial.actionType);
   const [noticeDate, setNoticeDate] = useState(localTodayIso);
   const [effectiveDate, setEffectiveDate] = useState('');
   const [applicationDate, setApplicationDate] = useState('');
-  const [reasonId, setReasonId] = useState('missing-income');
+  const [reasonId, setReasonId] = useState(initial.reasonId);
+  const [handoffFrom, setHandoffFrom] = useState<'screening' | 'form-checker' | null>(initial.handoffFrom);
   const [requestContinuation, setRequestContinuation] = useState(true);
   const [touchedNotice, setTouchedNotice] = useState(false);
   const [printingSheet, setPrintingSheet] = useState(false);
@@ -44,6 +70,11 @@ export default function DenialCureAndFairHearingCalculator() {
   const appDateId = useId();
   const reasonIdAttr = useId();
   const continueId = useId();
+
+  useEffect(() => {
+    document.body.classList.toggle('tool-print-sheet', printingSheet);
+    return () => { document.body.classList.remove('tool-print-sheet'); };
+  }, [printingSheet]);
 
   useEffect(() => {
     const clearPrint = () => { setPrintingSheet(false); };
@@ -130,6 +161,12 @@ export default function DenialCureAndFairHearingCalculator() {
     }
   };
 
+  const downloadLetter = () => {
+    if (!letter) return;
+    downloadTextFile('fair-hearing-request.txt', letter.plainText);
+    setStatusMessage('Fair hearing request downloaded.');
+  };
+
   const countdownLabel = (days: number | null) => {
     if (days === null) return '';
     if (days === 0) return 'Due today';
@@ -139,10 +176,7 @@ export default function DenialCureAndFairHearingCalculator() {
   };
 
   return (
-    <div
-      className="hearing-tool tool-page uswds-tool"
-      data-print-sheet={printingSheet ? 'true' : undefined}
-    >
+    <div className="hearing-tool tool-page uswds-tool">
       <ToolBar
         name={TOOL_NAME}
         links={[
@@ -163,6 +197,25 @@ export default function DenialCureAndFairHearingCalculator() {
           print. Always follow the exact date printed on your notice if your State sets a shorter deadline.
         </p>
       </header>
+
+      {handoffFrom && (
+        <div className="usa-alert usa-alert--info usa-alert--slim hearing-handoff no-print" role="status" data-testid="banner-hearing-handoff">
+          <div className="usa-alert__body">
+            <p className="usa-alert__text">
+              {handoffFrom === 'form-checker'
+                ? 'Pre-filled from the Medical Exemption Form Checker. Enter the notice date printed near the top of your letter to calculate federal deadlines. '
+                : 'Pre-filled from Tax Help and Benefits in One Visit. Enter the notice date printed near the top of your letter to calculate federal deadlines. '}
+              <button
+                type="button"
+                className="usa-button usa-button--unstyled"
+                onClick={() => { setHandoffFrom(null); }}
+              >
+                Dismiss
+              </button>
+            </p>
+          </div>
+        </div>
+      )}
 
       <div className="hearing-layout" id="hearing-inputs">
         <form onSubmit={onSubmit} noValidate aria-label="Notice and deadline inputs">
@@ -345,7 +398,7 @@ export default function DenialCureAndFairHearingCalculator() {
                 <p><Sources sources={selectedReason.sourceKeys.map(getSource)} /></p>
               </div>
 
-              <div className="hearing-actions">
+              <div className="hearing-actions no-print">
                 <button
                   type="button"
                   className="usa-button"
@@ -362,6 +415,14 @@ export default function DenialCureAndFairHearingCalculator() {
                 >
                   {copied === 'copied' ? 'Copied letter text' : copied === 'failed' ? 'Copy failed' : 'Copy letter text'}
                 </button>
+                <button
+                  type="button"
+                  className="usa-button usa-button--outline"
+                  onClick={downloadLetter}
+                  data-testid="button-download-hearing-request"
+                >
+                  Download letter (.txt)
+                </button>
               </div>
             </>
           )}
@@ -374,6 +435,7 @@ export default function DenialCureAndFairHearingCalculator() {
           id="hearing-letter"
           aria-labelledby="hearing-letter-title"
           data-testid="section-printable-hearing-request"
+          data-print-target={printingSheet ? 'true' : undefined}
         >
           <h2 id="hearing-letter-title">{letter.subject}</h2>
           <div className="hearing-letter-lines" aria-hidden="true">

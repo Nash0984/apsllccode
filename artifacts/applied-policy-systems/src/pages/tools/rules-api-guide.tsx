@@ -1,11 +1,13 @@
+import '../../styles/tool-shell';
 import '../../styles/uswds-tools.css';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { CONTACT_EMAIL } from '../../components/Layout';
 import { EVALUATE_ANSWER, EVALUATE_REQUEST, EXPLAIN_ANSWER, EXPLAIN_PATH, RULES_API } from '../../content/rules-api';
+import { RulesApiPlayground } from './rules-api-playground.tsx';
 
 function Code({ children }: { children: ReactNode }) {
-  return <pre className="rules-api-code"><code>{children}</code></pre>;
+  return <pre className="rules-api-code" tabIndex={0}><code>{children}</code></pre>;
 }
 
 /** One row of a two- or three-column table, with the first cell as the row's heading. */
@@ -27,7 +29,7 @@ function Rows({ caption, headers, rows }: { caption: string; headers: string[]; 
 
 export default function RulesApiGuide() {
   return (
-    <div className="tool-page rules-api-guide">
+    <div className="tool-page uswds-tool rules-api-guide">
       <header className="page-head">
         <p className="eyebrow"><Link to="/tools">Tools</Link></p>
         <h1>Rules API guide</h1>
@@ -68,6 +70,8 @@ export default function RulesApiGuide() {
           If a fact is missing, the API doesn't guess. It returns an error that lists the missing facts. The rule's full
           record, at <code>/v1/rules/snap.exp.entitled</code>, names every fact and its unit.
         </p>
+
+        <RulesApiPlayground />
 
         <h2 id="addresses">Main addresses</h2>
         <p>
@@ -173,7 +177,8 @@ export default function RulesApiGuide() {
           copy, republish or build a product on them.
         </p>
         <p>
-          If you'd like to use the rules, compare them with yours or work together on a program,
+          If you'd like to use the rules, compare them with yours or work together on a program,{' '}
+          <Link to="/contact?topic=rules-api" data-testid="link-rules-api-contact">use our contact form</Link> or
           email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Tell us the program, the jurisdiction and what you
           want to build.
         </p>

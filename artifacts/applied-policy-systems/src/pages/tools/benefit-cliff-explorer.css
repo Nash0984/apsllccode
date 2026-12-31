@@ -64,3 +64,26 @@
 .cliff-swatch { display: inline-block; width: 14px; height: 4px; background: var(--ink); }
 .cliff-swatch-snap { background: var(--green); }
 .cliff-swatch-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+.cliff-handoff { margin: 0 0 1.25rem; }
+.cliff-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .75rem; margin: 1rem 0 1.25rem; }
+
+@media print {
+  @page { margin: .5in; }
+  body.tool-print-sheet .cliff-results[data-print-target="true"] { max-width: none; font-size: 9pt; line-height: 1.25; }
+  body.tool-print-sheet .cliff-results[data-print-target="true"] h2 { font-size: 13pt; margin: 0 0 6pt; }
+  body.tool-print-sheet .cliff-results[data-print-target="true"] h3 { font-size: 10.5pt; margin: 9pt 0 3pt; }
+  body.tool-print-sheet .cliff-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6pt; margin: 0 0 6pt; }
+  body.tool-print-sheet .cliff-stat { padding: 6pt 8pt; break-inside: avoid; }
+  body.tool-print-sheet .cliff-stat dd { font-size: 12pt; }
+  body.tool-print-sheet .cliff-stat dd.cliff-stat-note { font-size: 8pt; }
+  body.tool-print-sheet .cliff-cutoff { padding: 5pt 8pt; margin: 6pt 0; break-inside: avoid; }
+  body.tool-print-sheet .cliff-table-wrap { overflow: visible; margin: 4pt 0 8pt; container-type: normal; }
+  body.tool-print-sheet .cliff-table-wrap table { font-size: 8.5pt; }
+  body.tool-print-sheet .cliff-table-wrap :is(th, td) { padding: 3pt 5pt; }
+  body.tool-print-sheet .cliff-table-wrap tr { break-inside: avoid; }
+  body.tool-print-sheet .cliff-figure { margin: 6pt 0; break-inside: avoid; }
+  body.tool-print-sheet .cliff-chart { max-height: 155pt; width: auto; max-width: 100%; margin: 0 auto; }
+  body.tool-print-sheet .cliff-legend { font-size: 8pt; margin-top: 3pt; }
+  body.tool-print-sheet .usa-hint { font-size: 8pt; margin: 4pt 0; }
+}

@@ -407,6 +407,11 @@
   body.guide-print-one-page .guide-one-page__note { margin: 8pt 0 0; font-size: 8.5pt; }
   .guide-blank { display: inline-block; min-width: 6.5em; }
 }
+@media print {
+  body.tool-print-sheet :not(:has([data-print-target="true"]), [data-print-target="true"], [data-print-target="true"] *) { display: none !important; }
+  body.tool-print-sheet, body.tool-print-sheet :has([data-print-target="true"]) { display: block; min-height: 0 !important; margin: 0; padding: 0; border: 0; }
+  body.tool-print-sheet [data-print-target="true"] .no-print { display: none !important; }
+}
 
 /* Forced colors: restore clear structural, active-state, and focus boundaries when backgrounds and shadows are stripped. */
 @media (forced-colors: active) {
