@@ -5,10 +5,15 @@ import { BackToTop } from '../components/back-to-top';
 
 export default function Accessibility() {
   return (
-    <GridContainer className="padding-y-6">
+    <>
+      <section className="site-page-head">
+        <GridContainer>
+          <h1>Accessibility</h1>
+          <p className="site-page-head__note">Last updated December 29, 2026</p>
+        </GridContainer>
+      </section>
+      <GridContainer className="padding-y-6">
       <div className="usa-prose">
-        <h1>Accessibility</h1>
-        <p className="text-base-dark">Last updated December 29, 2026</p>
         <p className="usa-intro">
           We want everyone to be able to use this site, including people who use a keyboard, a screen reader or larger
           text. If something here doesn't work for you, <a href={`mailto:${CONTACT_EMAIL}`}>email us</a> and we'll work
@@ -58,6 +63,7 @@ export default function Accessibility() {
         </p>
       </div>
       <BackToTop />
-    </GridContainer>
+      </GridContainer>
+    </>
   );
 }
