@@ -70,7 +70,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
     try {
-      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefit-cliff-explorer', '/tools/cross-enrollment-pathway-planner', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/denial-cure-and-fair-hearing-calculator', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/guides/medicaid-community-engagement-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
+      for (const route of ['/guides/snap-fy2027-admin-match-and-error-rate-triage', '/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefit-cliff-explorer', '/tools/cross-enrollment-pathway-planner', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/denial-cure-and-fair-hearing-calculator', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/guides/medicaid-community-engagement-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
         await page.goto(`${base}${route}`);
         await page.waitForFunction(() => (
           document.getElementById('root')?.dataset.appMounted === 'true'
@@ -134,7 +134,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     // phone and beside it, in view, on a wide screen; Back to top returns to the heading from the guides and pages.
     for (const [width, height] of [[390, 844], [1280, 900]]) {
       await tool.setViewportSize({ width, height });
-      for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'recipient-security-vendor-continuity-and-fair-ai', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'medicaid-community-engagement-operational-readiness', 'state-access-options']) {
+      for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'recipient-security-vendor-continuity-and-fair-ai', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'medicaid-community-engagement-operational-readiness', 'snap-fy2027-admin-match-and-error-rate-triage', 'state-access-options']) {
         await tool.goto(`${base}/guides/${slug}`);
         const index = tool.getByTestId('nav-guide-index');
         if (width < 1024) {

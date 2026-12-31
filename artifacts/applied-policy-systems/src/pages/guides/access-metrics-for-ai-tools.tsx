@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { GUIDES_CHECKED_ON } from '../../content/guides';
 import { CheckList, Cite, GuidePage, GuideTable, SOURCES, cfr7, cfr29 } from './guide-parts';
 
@@ -58,6 +59,12 @@ export default function AccessMetricsForAiTools() {
         <Cite href={SOURCES.hr11270}>H.R. 11270, sec. 4102</Cite>). That puts pressure on payment accuracy alone. A
         tool tuned only to lower the payment error rate can push procedural denials up without anyone noticing, so track
         both.
+      </p>
+
+      <p>
+        Fiscal year 2027 also brings a 25 percent federal share of SNAP administrative costs. Our{' '}
+        <Link className="usa-link" to="/guides/snap-fy2027-admin-match-and-error-rate-triage">FY 2027 triage guide</Link> ranks low-cost changes by caseworker
+        hours and payment error rate.
       </p>
 
       <h2 id="how-to-report">How to report</h2>
