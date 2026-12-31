@@ -34,7 +34,7 @@
 .cliff-stat-warning { border-left-color: var(--rust); }
 .cliff-stat dt { font-size: .9rem; color: var(--muted); font-weight: 600; margin: 0 0 .25rem; }
 .cliff-stat dd { margin: 0; font-size: 1.55rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
-.cliff-stat-note { display: block; margin-top: .25rem; font-size: .9rem; color: var(--muted); font-weight: 400; }
+.cliff-stat dd.cliff-stat-note { display: block; margin-top: .25rem; font-size: .9rem; color: var(--muted); font-weight: 400; }
 
 .cliff-alert { margin: 0 0 1.25rem; }
 .cliff-cutoff { padding: .85rem 1rem; border-left: 4px solid var(--ink); background: var(--surface); margin: 1rem 0 1.5rem; }

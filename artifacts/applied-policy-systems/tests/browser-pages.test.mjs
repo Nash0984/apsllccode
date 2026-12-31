@@ -503,6 +503,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     const caseRow = tool.locator('#tool-program-cases').locator('xpath=ancestor::li');
     assert.equal(await caseRow.getByTestId('link-tool-program-cases-run').innerText(), 'Not available right now');
     assert.equal(await caseRow.getByRole('heading', { level: 2 }).getByRole('link').count(), 0, 'the name links nowhere');
+    await caseRow.locator('.tools-details > summary').click();
     const caseVideos = caseRow.getByRole('region', { name: 'Benefits Program Case System video walkthroughs' });
     assert.equal(await caseVideos.locator('video').count(), 4);
     assert.equal(await caseVideos.getByTestId('video-pc-01-open-a-case').locator('source').getAttribute('src'), '/videos/program-cases/01-open-a-case.mp4');
