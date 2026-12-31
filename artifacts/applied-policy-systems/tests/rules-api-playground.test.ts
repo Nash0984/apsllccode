@@ -11,15 +11,35 @@ test('presets produce valid live Rules API URLs and curl commands', () => {
   assert.equal(explain.ok, true);
   if (explain.ok) {
     assert.equal(explain.method, 'GET');
+    assert.equal(explain.browserExecutable, true);
     assert.equal(explain.url, 'https://rules.appliedpolicysystems.com/v1/rules/snap.exp.entitled/explain?on=2027-02-01');
     assert.equal(explain.body, null);
     assert.match(explain.curl, /^curl 'https:\/\/rules\.appliedpolicysystems\.com\//);
   }
 
-  const evaluate = buildPlaygroundRequest(PLAYGROUND_PRESETS[1].input);
+  const rule = buildPlaygroundRequest(PLAYGROUND_PRESETS[1].input);
+  assert.equal(rule.ok, true);
+  if (rule.ok) {
+    assert.equal(rule.method, 'GET');
+    assert.equal(rule.browserExecutable, true);
+    assert.equal(rule.url, 'https://rules.appliedpolicysystems.com/v1/rules/snap.exp.entitled?on=2027-02-01');
+    assert.equal(rule.body, null);
+    assert.match(rule.curl, /^curl 'https:\/\/rules\.appliedpolicysystems\.com\//);
+  }
+
+  const search = buildPlaygroundRequest(PLAYGROUND_PRESETS[2].input);
+  assert.equal(search.ok, true);
+  if (search.ok) {
+    assert.equal(search.method, 'GET');
+    assert.equal(search.browserExecutable, true);
+    assert.equal(search.url, 'https://rules.appliedpolicysystems.com/v1/rules?program=snap&jurisdiction=PA&q=utility&limit=10');
+  }
+
+  const evaluate = buildPlaygroundRequest(PLAYGROUND_PRESETS[3].input);
   assert.equal(evaluate.ok, true);
   if (evaluate.ok) {
     assert.equal(evaluate.method, 'POST');
+    assert.equal(evaluate.browserExecutable, false);
     assert.equal(evaluate.url, 'https://rules.appliedpolicysystems.com/v1/rules/snap.exp.entitled/evaluate');
     assert.ok(evaluate.body);
     const parsed = JSON.parse(evaluate.body);
@@ -27,26 +47,20 @@ test('presets produce valid live Rules API URLs and curl commands', () => {
     assert.equal(parsed.facts['hh.monthly_gross_income'], 40000);
     assert.match(evaluate.curl, /-X POST/);
   }
-
-  const search = buildPlaygroundRequest(PLAYGROUND_PRESETS[2].input);
-  assert.equal(search.ok, true);
-  if (search.ok) {
-    assert.equal(search.method, 'GET');
-    assert.equal(search.url, 'https://rules.appliedpolicysystems.com/v1/rules?program=snap&jurisdiction=PA&q=utility&limit=10');
-  }
 });
 
 test('buildPlaygroundRequest rejects unsafe rule ids, invalid dates, non-object JSON, and out-of-range limits', () => {
   const base = PLAYGROUND_PRESETS[0].input;
   assert.equal(buildPlaygroundRequest({ ...base, ruleId: '../admin' }).ok, false);
   assert.equal(buildPlaygroundRequest({ ...base, onDate: '2027-02-30' }).ok, false);
+  assert.equal(buildPlaygroundRequest({ ...base, mode: 'rule', onDate: '2027-02-30' }).ok, false);
   assert.equal(buildPlaygroundRequest({ ...base, mode: 'evaluate', factsJson: '[1,2,3]' }).ok, false);
   assert.equal(buildPlaygroundRequest({ ...base, mode: 'evaluate', factsJson: '{bad' }).ok, false);
   assert.equal(buildPlaygroundRequest({ ...base, mode: 'search', limit: 100 }).ok, false);
   assert.equal(buildPlaygroundRequest({ ...base, mode: 'search', program: 'snap;rm' }).ok, false);
 });
 
-test('executePlaygroundRequest formats JSON responses, captures release header, and handles 422 and network errors', async () => {
+test('executePlaygroundRequest formats JSON responses, captures release header, blocks POST, and handles 422 and network errors', async () => {
   const req = buildPlaygroundRequest(PLAYGROUND_PRESETS[0].input);
   assert.equal(req.ok, true);
   if (!req.ok) return;
@@ -66,6 +80,20 @@ test('executePlaygroundRequest formats JSON responses, captures release header, 
   assert.equal(okResult.releaseCommit, '1826d6a01d961bcfd7597fb4cd83c33ccb74c6fb');
   assert.match(okResult.bodyText, /\n  "id": "snap\.exp\.entitled"/);
 
+  const evalReq = buildPlaygroundRequest(PLAYGROUND_PRESETS[3].input);
+  assert.equal(evalReq.ok, true);
+  if (evalReq.ok) {
+    let fetchCalled = false;
+    const blocked = await executePlaygroundRequest(evalReq, async () => {
+      fetchCalled = true;
+      throw new Error('fetch should not be called for server-side-only POST');
+    });
+    assert.equal(fetchCalled, false);
+    assert.equal(blocked.ok, false);
+    assert.equal(blocked.status, null);
+    assert.match(blocked.error ?? '', /server-side only/);
+  }
+
   const refused = await executePlaygroundRequest(req, async () => new Response(
     JSON.stringify({ code: 'rule_refused', missingFacts: ['liquid_resources'] }),
     { status: 422 },
@@ -77,5 +105,5 @@ test('executePlaygroundRequest formats JSON responses, captures release header, 
   const offline = await executePlaygroundRequest(req, async () => { throw new TypeError('Failed to fetch'); });
   assert.equal(offline.ok, false);
   assert.equal(offline.status, null);
-  assert.match(offline.error ?? '', /Could not reach the Rules API/);
+  assert.match(offline.error ?? '', /appliedpolicysystems\.com/);
 });

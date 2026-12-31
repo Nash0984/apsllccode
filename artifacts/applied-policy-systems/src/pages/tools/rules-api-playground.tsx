@@ -44,6 +44,11 @@ export function RulesApiPlayground() {
       setResult(null);
       return;
     }
+    if (!built.browserExecutable) {
+      setRequestError('');
+      setResult(null);
+      return;
+    }
     setRequestError('');
     setRunning(true);
     const outcome = await executePlaygroundRequest(built);
@@ -76,8 +81,9 @@ export function RulesApiPlayground() {
     >
       <h2 id={headingId}>Try the live rules API</h2>
       <p>
-        Pick a sample request or edit the fields, then select <strong>Run live request</strong> to query the read-only
-        service in your browser. Nothing runs automatically when this page opens.
+        Pick a sample request or edit the fields, then select <strong>Run live request</strong> to send a read-only
+        GET request from your browser. Evaluation examples validate JSON locally and build a <code>curl</code> command
+        for server-side use. Nothing runs automatically when this page opens.
       </p>
 
       <div className="rules-playground__presets" role="group" aria-label="Sample API requests">
@@ -109,12 +115,14 @@ export function RulesApiPlayground() {
               onChange={(event) => {
                 setInput((prev) => ({ ...prev, mode: event.target.value as PlaygroundMode }));
                 setRequestError('');
+                setResult(null);
               }}
               data-testid="select-playground-mode"
             >
               <option value="explain">Explain a rule (GET)</option>
-              <option value="evaluate">Evaluate a rule on facts (POST)</option>
+              <option value="rule">Inspect full rule record (GET)</option>
               <option value="search">Search rules (GET)</option>
+              <option value="evaluate">Build evaluate request (POST, server-side curl)</option>
             </select>
           </div>
           {input.mode !== 'search' && (
@@ -196,34 +204,52 @@ export function RulesApiPlayground() {
         )}
 
         {input.mode === 'evaluate' && (
-          <div className="rules-playground__field margin-top-2">
-            <label className="usa-label" htmlFor={factsId}>Facts JSON object (money in cents)</label>
-            <span className="usa-hint" id={`${factsId}-hint`}>
-              Use sample figures only. The API returns missingFacts if a required fact is omitted.
-            </span>
-            <textarea
-              id={factsId}
-              className="usa-textarea rules-playground__json"
-              value={input.factsJson}
-              aria-describedby={`${factsId}-hint`}
-              onChange={(event) => { setInput((prev) => ({ ...prev, factsJson: event.target.value })); }}
-              data-testid="textarea-playground-facts"
-            />
-          </div>
+          <>
+            <div
+              className="usa-alert usa-alert--info usa-alert--slim margin-top-2"
+              role="status"
+              data-testid="alert-playground-server-only"
+            >
+              <div className="usa-alert__body">
+                <p className="usa-alert__text">
+                  <code>POST /evaluate</code> is server-side only because the Rules API allows <code>GET</code> requests
+                  from browsers on appliedpolicysystems.com and requires server-side calls for <code>POST</code> so
+                  household facts are not sent cross-origin from web pages. Copy the <code>curl</code> command below to
+                  run it from a terminal or backend.
+                </p>
+              </div>
+            </div>
+            <div className="rules-playground__field margin-top-2">
+              <label className="usa-label" htmlFor={factsId}>Facts JSON object (money in cents)</label>
+              <span className="usa-hint" id={`${factsId}-hint`}>
+                Use sample figures only. The API returns missingFacts if a required fact is omitted.
+              </span>
+              <textarea
+                id={factsId}
+                className="usa-textarea rules-playground__json"
+                value={input.factsJson}
+                aria-describedby={`${factsId}-hint`}
+                onChange={(event) => { setInput((prev) => ({ ...prev, factsJson: event.target.value })); }}
+                data-testid="textarea-playground-facts"
+              />
+            </div>
+          </>
         )}
 
         <div className="rules-playground__actions">
-          <button
-            type="submit"
-            className="usa-button"
-            disabled={running}
-            data-testid="button-playground-run"
-          >
-            {running ? 'Running request...' : 'Run live request'}
-          </button>
+          {input.mode !== 'evaluate' && (
+            <button
+              type="submit"
+              className="usa-button"
+              disabled={running}
+              data-testid="button-playground-run"
+            >
+              {running ? 'Running request...' : 'Run live request'}
+            </button>
+          )}
           <button
             type="button"
-            className="usa-button usa-button--outline"
+            className={input.mode === 'evaluate' ? 'usa-button' : 'usa-button usa-button--outline'}
             disabled={!built.ok}
             onClick={() => { void handleCopyCurl(); }}
             data-testid="button-playground-copy-curl"
@@ -232,7 +258,9 @@ export function RulesApiPlayground() {
           </button>
         </div>
         <p className="rules-playground__privacy">
-          Sends your request to rules.appliedpolicysystems.com. Do not enter real names, Social Security numbers or case numbers.
+          {input.mode === 'evaluate'
+            ? 'Validates sample JSON in your browser and builds a curl command without sending a network request. Do not enter real names, Social Security numbers or case numbers.'
+            : 'Sends a read-only GET request to rules.appliedpolicysystems.com from appliedpolicysystems.com. Do not enter real names, Social Security numbers or case numbers.'}
         </p>
       </form>
 

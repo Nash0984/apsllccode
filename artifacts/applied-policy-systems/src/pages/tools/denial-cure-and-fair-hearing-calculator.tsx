@@ -4,7 +4,7 @@ import './denial-cure-and-fair-hearing-calculator.css';
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Sources, ToolAbout, ToolBar, ToolFacts } from '../../components/tool-parts';
-import { downloadTextFile } from './benefit-cliff-explorer-export';
+import { downloadTextFile } from './download-text-file';
 import {
   ALL_SOURCES,
   buildHearingRequestLines,

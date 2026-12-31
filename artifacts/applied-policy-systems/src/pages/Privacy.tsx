@@ -92,8 +92,9 @@ export default function Privacy() {
         <p>
           The public Benefit and Tax Rules API at rules.appliedpolicysystems.com is hosted on Cloudflare Workers. It
           serves read-only rule definitions and accepts stateless fact payloads for rule evaluation; do not send real
-          personal records. The interactive explorer on the Rules API guide sends a request only when you select Run
-          live request. Cloudflare receives standard request details such as your IP address and user agent.
+          personal records. The interactive explorer on the Rules API guide sends read-only GET requests only when you
+          select Run live request; POST evaluation examples build a curl command locally without sending facts from your
+          browser. Cloudflare receives standard request details such as your IP address and user agent.
         </p>
 
         <h2>Questions</h2>

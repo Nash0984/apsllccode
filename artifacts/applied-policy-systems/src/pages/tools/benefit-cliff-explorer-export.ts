@@ -11,18 +11,6 @@ type CliffComparison = ReturnType<typeof comparePayChange>;
 const signed = (cents: number): string => (cents === 0 ? '$0' : `${cents > 0 ? '+' : '-'}${money(Math.abs(cents))}`);
 const minusOrZero = (cents: number): string => (cents === 0 ? '$0' : `-${money(cents)}`);
 
-export function downloadTextFile(filename: string, text: string): void {
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  window.setTimeout(() => { URL.revokeObjectURL(url); }, 1000);
-}
-
 export function buildCliffSummaryText({
   comparison,
   cutoff,
