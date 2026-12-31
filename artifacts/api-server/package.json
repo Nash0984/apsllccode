@@ -4,27 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node ../../scripts/check-node-runtime.mjs --preflight && node ./build.mjs && node --test tests/*.test.mjs",
-    "dev": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types ./dev.mjs --email=cloudflare",
-    "build": "node ../../scripts/check-node-runtime.mjs --preflight && node ./build.mjs",
-    "start": "node --enable-source-maps ./dist/index.mjs",
-    "typecheck": "node ../../scripts/check-node-runtime.mjs --preflight && tsc -p tsconfig.json --noEmit"
-  },
-  "dependencies": {
-    "@workspace/api-zod": "workspace:*",
-    "cors": "^2.8.6",
-    "express": "^5.3.0",
-    "helmet": "^9.0.0",
-    "pino": "^10.4.0",
-    "pino-http": "^11.0.0"
-  },
-  "devDependencies": {
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
-    "@types/node": "catalog:",
-    "esbuild": "0.28.2",
-    "esbuild-plugin-pino": "^2.3.3",
-    "pino-pretty": "^13.2.0",
-    "thread-stream": "4.2.1"
+    "dev": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types ./dev.mjs --email=cloudflare"
   }
 }

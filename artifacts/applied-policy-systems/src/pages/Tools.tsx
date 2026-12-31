@@ -300,7 +300,7 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          Tools for people who use public programs and the people who help them. In the six tools that run in your
+          Tools for people who use public programs and the people who help them. In the seven tools that run in your
           browser, each answer links to its source, with the day it was last checked. <Link to="/tools/source-changes"
           data-testid="link-source-changes">Source changes</Link> lists each change to those sources. Software can call
           the same rules through our <Link to="/tools/rules-api-guide" data-testid="link-rules-api-guide">rules API</Link>.

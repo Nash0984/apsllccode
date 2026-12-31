@@ -50,18 +50,15 @@ reach WSL 2 servers at `localhost`.
 | Site | Command | Address | Purpose |
 | --- | --- | --- | --- |
 | Applied Policy Systems LLC — Business Website | `pnpm run dev:llc` | `http://localhost:5173/` | LLC site; forwards `/api` to the gateway below |
-| Applied Policy Systems Development API | `pnpm --filter @workspace/api-server run dev` | `http://localhost:5000/api/health` | Runs the LLC Pages Functions locally; needed for AI demos and the contact form |
+| Applied Policy Systems Development API | `pnpm --filter @workspace/api-server run dev` | `http://localhost:5000/api/health` | Runs the LLC Pages Functions locally; needed for the contact form |
 
 `PORT` overrides a site's port. `API_PORT` tells the LLC site where the gateway
 listens when its `PORT` is changed. Local previews are separate from the
 [public Cloudflare deployment](deployment.md).
 
-The LLC API development entrypoint is not the separately compiled Express
-service: it runs the Pages Functions locally. Those functions remain in
-`artifacts/applied-policy-systems/functions/` so Cloudflare discovers them
-alongside the LLC site. The Express service currently exposes only
-`/api/healthz`; this workspace does not identify a client that uses it, so do
-not treat it as the LLC API or as an established mobile API.
+The LLC API development entrypoint runs the Pages Functions locally. Those
+functions remain in `artifacts/applied-policy-systems/functions/` so Cloudflare
+discovers them alongside the LLC site.
 
 The API gateway command enables the development backup with `--email=cloudflare`.
 It reuses the existing private `aps-mailer` service through the installed
@@ -75,15 +72,10 @@ sends share the Worker's recipient budget. Do not send test mail without approva
 
 ## AI configuration
 
-The local gateway reads `GEMINI_API_KEY` from the shell environment, forwarding
-only that allowed credential into the local Pages runtime. Production reads it
-from the Cloudflare Pages secret. Never print secret
-values or put them in source. The committed `.dev.vars.example` contains names
-only, for standalone Wrangler development; `.dev.vars` is ignored by Git.
-
-Missing AI configuration produces an explicit unavailable response. AI demo
-inputs must be synthetic, not real case files or personal data. No new provider,
-conversation database or AI credential is required to run the rest of the site.
+The site uses no server-side AI keys. The retired `/api/ai/*` Gemini endpoints
+and `aps-ai-rate-limits` Worker code were removed on December 31, 2026. The
+committed `.dev.vars.example` documents optional tool-link overrides for
+standalone Wrangler development; `.dev.vars` is ignored by Git.
 
 ## Check the workspace
 

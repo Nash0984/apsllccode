@@ -6,8 +6,6 @@ The LLC site's API runs as Cloudflare Pages Functions in `artifacts/applied-poli
 
 * **Invalid JSON body:** HTTP 400 with `{"error": "Request body must be valid JSON"}`.
 * **Body fails validation:** HTTP 400 with `{"error": "Invalid request", "details": {...}}`. `details` is the flattened Zod error.
-* **Missing Gemini key:** every `/api/ai/*` endpoint returns HTTP 503 with `{"error": "AI service not configured"}`.
-* **Model call fails:** HTTP 502 with a generic message. The error detail is logged on the server only.
 * **CORS:** `functions/_middleware.ts` sets `Access-Control-Allow-Origin` only for the origins in `artifacts/applied-policy-systems/src/config/cors.ts`. Same-origin calls need no entry.
 * **Origin check:** a POST whose `Origin` header is another site, and not in `cors.ts`, gets HTTP 403 with `{"error": "Origin not allowed"}`. A request with no `Origin` header, such as `curl`, passes.
 * **Security headers:** the middleware adds the CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, and `X-Permitted-Cross-Domain-Policies` from `artifacts/applied-policy-systems/src/config/securityHeaders.ts` to every response. `artifacts/applied-policy-systems/public/_headers` repeats them, and a test keeps the two equal.
@@ -68,59 +66,4 @@ Emails a contact form submission to the site owner through the `aps-mailer` Work
 
 The contact page also has a hidden `website` field. Bots fill it in; when it is set, the browser reports success without calling the API.
 
-> **Note:** The five `/api/ai/*` endpoints below remain deployed and covered by automated tests, though no current page under `artifacts/applied-policy-systems/src/` calls them.
-
-## `POST /api/ai/evaluate`
-
-Scores an uploaded document against one verification rule.
-
-| Field | Rule |
-| --- | --- |
-| `fileData.mimeType` | `image/jpeg`, `image/png` or `application/pdf` |
-| `fileData.data` | base64 file content, at most 7,000,000 characters, about 5 MB of file |
-| `policyId` | rule ID, such as `SNAP-INC-05` |
-| `persona` | `worker` (default) or `client` |
-
-Returns `status`, `message` and `extractedData`, a list of `{field, value, statutorySufficiency, complianceNote}`.
-
-## `POST /api/ai/route`
-
-Matches a plain-language question to one rule node.
-
-| Field | Rule |
-| --- | --- |
-| `userMessage` | 1 to 4,000 characters |
-| `availableNodes` | optional comma-separated rule IDs, at most 4,000 characters. Defaults to every rule in the ontology |
-
-Returns `{"message": "<rule ID>"}`, or `{"message": "UNKNOWN"}` when nothing matches or the model call fails.
-
-## `POST /api/ai/extract-logic`
-
-Turns statute text into SMT-LIB2 logic and a JSON rule schema.
-
-| Field | Rule |
-| --- | --- |
-| `statutoryText` | 1 to 20,000 characters |
-
-Returns `{"formalLogic": "...", "jsonSchema": "..."}`.
-
-## `POST /api/ai/analyze-audit`
-
-Checks a demo session log for statute conflicts between events.
-
-| Field | Rule |
-| --- | --- |
-| `log` | at most 500 events of `{timestamp, type, details, statute?}`. `details` holds at most 6,000 characters |
-
-Returns `hasConflicts` and `conflicts`, a list of `{severity, description, eventsAffected}`.
-
-## `POST /api/ai/chat-detailed`
-
-Answers a policy question with the earlier turns as context.
-
-| Field | Rule |
-| --- | --- |
-| `message` | 1 to 4,000 characters |
-| `history` | at most 50 turns of `{role: "user" or "model", parts: [{text}]}`, with at most 10 parts of 20,000 characters each. Defaults to empty |
-
-Returns `{"reply": "..."}`.
+> **Note:** The five retired `/api/ai/*` endpoints (`evaluate`, `route`, `extract-logic`, `analyze-audit`, and `chat-detailed`) had no callers under `artifacts/applied-policy-systems/src/` and were removed on December 31, 2026 along with the `aps-ai-rate-limits` Worker code and Pages service bindings.

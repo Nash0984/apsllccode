@@ -12,7 +12,7 @@ export const CONTENT_SECURITY_POLICY = [
   "style-src 'self'",
   "font-src 'self'",
   "img-src 'self' data: blob:",
-  "connect-src 'self' https://challenges.cloudflare.com https://benefit-and-tax-rules-api.graham-oneill.workers.dev",
+  "connect-src 'self' https://challenges.cloudflare.com https://rules.appliedpolicysystems.com",
   "object-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",

@@ -313,8 +313,8 @@ test('the Medicare, Marketplace credit, T.D. 10064 and California Medi-Cal rules
 });
 
 test('the tool loads the rules of the pinned release: 101 rules, each with the SHA-256 the pin records', () => {
-  assert.equal(release.commit, 'a4d959c42466d5ef6bb841747ebb98606ed628f9');
-  assert.equal(release.manifestSha256, '2f4df3f7dcf873dda9496717e620eeb4dbff6f4540d32af89738ae78383dee68');
+  assert.equal(release.commit, '1826d6a01d961bcfd7597fb4cd83c33ccb74c6fb');
+  assert.equal(release.manifestSha256, 'f42c48bf9f0b59b7d32926b3a75bd7931a41376c6cd96696aaee638e72a0a15c');
   assert.deepEqual(release.prefixes, ['immigration']);
   assert.equal(RULES_SOURCE, 'bundled copy', 'the tests read the bundled copy');
   assert.doesNotMatch(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'), /[^\x00-\x7f]/u, 'the bundled file is plain ASCII, its marks written as escapes that parse back to the pinned text');

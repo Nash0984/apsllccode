@@ -85,7 +85,7 @@ function unanswered(fileRules, available) {
   return missing;
 }
 
-const ENGINE_FILES = ['rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts'];
+const ENGINE_FILES = ['rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts', 'rule-engine/jurisdiction-scope.js'];
 // With the rules clone beside this one (a working session), the copied engine must match it, and the clone must be at
 // the commit release.json names. Without it (CI), only the SHA-256 release.json records is checked. The copy is the
 // clone's file with the site's plain marks (src/tools/README.md): each dash written as two hyphens, then `plain`, which
@@ -109,7 +109,7 @@ test(hasRulesClone
 
 test('the site keeps no evaluator of its own', () => {
   const siteFiles = fs.readdirSync(folder, { recursive: true }).filter((name) => name.endsWith('.js')).map((name) => name.split(path.sep).join('/'));
-  assert.deepEqual(siteFiles.sort(), ['pinned-pack.js', 'rule-book.js', 'rule-engine/rule-book.js', 'rule-files.js', 'rules-for-the-browser.js']);
+  assert.deepEqual(siteFiles.sort(), ['pinned-pack.js', 'rule-book.js', 'rule-engine/jurisdiction-scope.js', 'rule-engine/rule-book.js', 'rule-files.js', 'rules-for-the-browser.js']);
   for (const name of ['pinned-pack.js', 'rule-files.js', 'rules-for-the-browser.js']) assert.doesNotMatch(fs.readFileSync(path.join(folder, name), 'utf8'), /\bclass\b|evaluate\(|\.value\(/u, `${name} loads and splits rules; the engine evaluates`);
   assert.doesNotMatch(fs.readFileSync(path.join(folder, 'rule-book.js'), 'utf8'), /\bclass\b|function /u, 'rule-book.js only builds the book; the engine evaluates');
 });
