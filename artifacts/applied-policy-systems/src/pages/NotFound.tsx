@@ -4,9 +4,14 @@ import { CONTACT_EMAIL } from '../components/Layout';
 
 export default function NotFound() {
   return (
-    <GridContainer className="padding-y-6">
-      <h1 className="font-heading-2xl margin-top-0">Page not found</h1>
-      <p className="usa-intro">That page doesn't exist or has moved.</p>
+    <>
+      <section className="site-page-head">
+        <GridContainer>
+          <h1>Page not found</h1>
+          <p className="usa-intro">That page doesn't exist or has moved.</p>
+        </GridContainer>
+      </section>
+      <GridContainer className="padding-y-6">
       <Link className="usa-button" to="/">
         Go to the home page
       </Link>
@@ -24,6 +29,7 @@ export default function NotFound() {
         If you followed a broken link, email{' '}
         <a className="usa-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
-    </GridContainer>
+      </GridContainer>
+    </>
   );
 }

@@ -157,11 +157,16 @@ export default function Contact() {
   const inputClass = (invalid: boolean) => `usa-input${invalid ? ' usa-input--error' : ''}`;
 
   return (
-    <GridContainer className="padding-y-6">
-      <h1 className="font-heading-2xl margin-top-0">Contact</h1>
-      <p className="usa-intro measure-5">
-        Tell us which program you run, where cases get stuck and what decision or deadline you're facing. A few sentences are enough to start.
-      </p>
+    <>
+      <section className="site-page-head">
+        <GridContainer>
+          <h1>Contact</h1>
+          <p className="usa-intro measure-5">
+            Tell us which program you run, where cases get stuck and what decision or deadline you're facing. A few sentences are enough to start.
+          </p>
+        </GridContainer>
+      </section>
+      <GridContainer className="padding-y-6">
       <p className="measure-5">
         We'll reply by email to answer your question or set up a short scoping conversation. Please don't include tax
         returns, case files or other sensitive records. You can also email{' '}
@@ -318,6 +323,7 @@ export default function Contact() {
           We use what you send only to reply to you. <Link className="usa-link" to="/privacy">Read how we handle it</Link>.
         </p>
       </form>
-    </GridContainer>
+      </GridContainer>
+    </>
   );
 }

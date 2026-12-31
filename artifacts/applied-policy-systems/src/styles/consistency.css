@@ -1,0 +1,40 @@
+/* One look for every page. Imported last, so these rules settle the differences between the site pages and the
+   tool pages: the same header band, heading size, introduction text, eyebrow, buttons and tabs. */
+.usa-nav__primary-item { list-style: none; }
+
+.site-page-head h1,
+.tool-page .page-head h1,
+.screener-start .page-head h1 { margin: .25rem 0 1rem; font-family: "Merriweather Web", Georgia, serif; font-size: clamp(2rem, 3.6vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: normal; text-wrap: balance; }
+
+.site-page-head .usa-intro,
+.tool-page .page-head .lede { font-family: "Public Sans Web", "Segoe UI", system-ui, sans-serif; font-size: 1.125rem; line-height: 1.55; }
+.site-page-head__note { margin: 0; color: #565c65; }
+
+.tool-page .eyebrow { margin: 0; color: var(--aps-teal); font-size: 1rem; font-weight: 700; letter-spacing: normal; text-transform: none; }
+
+/* The tool header gets the same tinted band as the other pages, across the whole window. */
+.tool-page .page-head { margin-top: 0; padding: 2.25rem 0 1.75rem; background: var(--aps-mist); box-shadow: 0 0 0 100vmax var(--aps-mist); clip-path: inset(0 -100vmax); border-bottom: 0; }
+.tool-page .tool-bar { margin-bottom: 0; }
+
+.usa-button:not(.usa-button--outline):not(.usa-button--unstyled):not(.usa-button--accent-warm):not(:disabled):not(.site-cta *):not(.site-hero *),
+.tool-page a.button:not(.secondary) { border-color: #0e4f5c; background-color: #0e4f5c; border-radius: 4px; }
+.usa-button--outline:not(.usa-button--inverse):not(:disabled),
+.usa-button--outline:not(.usa-button--inverse):not(:disabled):visited,
+.tool-page a.button.secondary { border-radius: 4px; color: #0e4f5c; box-shadow: inset 0 0 0 2px #0e4f5c; }
+
+/* The class is repeated to outrank each tool's own "underline every link" rule. */
+.tool-page .tool-bar.tool-bar.tool-bar ul a { text-decoration: none; }
+.tool-page .tool-bar.tool-bar.tool-bar ul a:hover { text-decoration: underline; }
+
+/* The glossary's tabs look like the planner's: bold, no underline, a bar under the open one. */
+.tool-page .glossary-tabs.glossary-tabs > ul { flex-direction: row; flex-wrap: wrap; border-bottom: 1px solid var(--rule); }
+.tool-page .glossary-tabs.glossary-tabs [role="tab"] { min-height: 48px; padding: 0 1rem; border: 0; border-bottom: 4px solid transparent; background: none; box-shadow: none; color: #1b1b1b; font-weight: 700; text-decoration: none; }
+.tool-page .glossary-tabs.glossary-tabs li.is-selected [role="tab"] { border-bottom-color: var(--aps-teal-dark); }
+.tool-page .glossary-tabs.glossary-tabs li.is-selected [role="tab"]::before { content: none; }
+
+/* The screening's filled-in example card starts level with the heading beside it. */
+.screener-start .page-head ~ aside, .screener-start aside { margin-top: 1rem; }
+
+/* A tool page with no tool bar: the band starts right under the site header, as on the other pages. */
+.tool-page > .page-head:first-child,
+main .grid-container > .tool-page:first-child > .page-head:first-child { margin-top: -1.75rem; }
