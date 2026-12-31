@@ -623,7 +623,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
               const annualDollars = Math.round(household.wagesCents / 100);
               if (annualDollars > 0 && annualDollars <= 100_000) params.set('wages', String(annualDollars));
               const rentDollars = Math.round(household.rentCents / 100);
-              if (rentDollars > 0 && rentDollars <= 10_000) params.set('rent', String(rentDollars));
+              if (rentDollars >= 0 && rentDollars <= 10_000) params.set('rent', String(rentDollars));
               const careDollars = Math.round(household.childCareCents / 100);
               if (careDollars > 0 && careDollars <= 10_000) params.set('care', String(careDollars));
               if (household.utilityKind) params.set('utility', household.utilityKind);

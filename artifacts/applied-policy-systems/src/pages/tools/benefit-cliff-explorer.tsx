@@ -4,7 +4,8 @@ import './benefit-cliff-explorer.css';
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { RuleDetails, Sources, ToolAbout, ToolBar, ToolFacts, money, readDollars, writtenDay } from '../../components/tool-parts';
-import { buildCliffSummaryText, downloadTextFile } from './benefit-cliff-explorer-export';
+import { buildCliffSummaryText } from './benefit-cliff-explorer-export';
+import { downloadTextFile } from './download-text-file';
 import { RULES_LOADED } from '../../tools/benefit-and-tax-rules/rule-files.js';
 import { JURISDICTIONS } from '../../tools/tax-credits-and-benefits-screening/jurisdictions.js';
 import {
@@ -238,7 +239,11 @@ function parseBoundedInt(raw: string | null, min: number, max: number): number |
   return Number.isSafeInteger(value) && value >= min && value <= max ? value : null;
 }
 
-function readInitialCliffParams(params: URLSearchParams): { form: FormState; handoffFrom: 'screening' | null } {
+function readInitialCliffParams(params: URLSearchParams): {
+  form: FormState;
+  handoffFrom: 'screening' | null;
+  wagesTransferred: boolean;
+} {
   const from = params.get('from');
   const next: FormState = { ...PA_PRESET };
   const jurisdiction = params.get('jurisdiction');
@@ -257,7 +262,8 @@ function readInitialCliffParams(params: URLSearchParams): { form: FormState; han
     next.children = Math.max(1, next.children);
   }
   const wages = parseBoundedInt(params.get('wages'), 0, 100_000);
-  if (wages !== null && wages > 0) {
+  const wagesTransferred = wages !== null && wages > 0;
+  if (wagesTransferred) {
     // Convert annual wages to a 35 hr/wk hourly rate capped so proposed +$2/hr stays within the $100,000 IRS table cap.
     const hourly = Math.min(52, Math.max(1, wages / (35 * 52)));
     const proposed = Math.min(54, hourly + 2);
@@ -274,7 +280,7 @@ function readInitialCliffParams(params: URLSearchParams): { form: FormState; han
   if (utility && UTILITY_KINDS.some((kind) => kind.id === utility)) {
     next.utilityKind = utility as UtilityKind;
   }
-  return { form: next, handoffFrom: from === 'screening' ? 'screening' : null };
+  return { form: next, handoffFrom: from === 'screening' ? 'screening' : null, wagesTransferred };
 }
 
 export default function BenefitCliffExplorer() {
@@ -282,6 +288,7 @@ export default function BenefitCliffExplorer() {
   const [initial] = useState(() => readInitialCliffParams(searchParams));
   const [form, setForm] = useState<FormState>(initial.form);
   const [handoffFrom, setHandoffFrom] = useState<'screening' | null>(initial.handoffFrom);
+  const [wagesTransferred, setWagesTransferred] = useState(initial.wagesTransferred);
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [printingSummary, setPrintingSummary] = useState(false);
   const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle');
@@ -386,6 +393,7 @@ export default function BenefitCliffExplorer() {
   const applyPreset = (preset: FormState, label: string) => {
     setForm(preset);
     setHandoffFrom(null);
+    setWagesTransferred(false);
     setTouched({});
     setStatusMessage(`Loaded preset: ${label}.`);
   };
@@ -464,7 +472,9 @@ export default function BenefitCliffExplorer() {
         <div className="usa-alert usa-alert--info usa-alert--slim cliff-handoff no-print" role="status" data-testid="banner-cliff-handoff">
           <div className="usa-alert__body">
             <p className="usa-alert__text">
-              Pre-filled from Tax Help and Benefits in One Visit. Hourly wages assume 35 hours per week with a +$2.00/hr raise to compare. Adjust the schedule to match your offer.{' '}
+              {wagesTransferred
+                ? 'Pre-filled from Tax Help and Benefits in One Visit. Hourly wages assume 35 hours per week with a +$2.00/hr raise to compare. Adjust the schedule to match your offer. '
+                : 'Household details pre-filled from Tax Help and Benefits in One Visit. No wages were carried over, so the sample hourly schedule is shown. Enter your current and proposed wages to compare. '}
               <button
                 type="button"
                 className="usa-button usa-button--unstyled"

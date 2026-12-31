@@ -561,8 +561,13 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
       assert.equal(rulesRequests.length, 0, 'Rules API explorer makes zero requests on initial load');
       await rulesPage.getByTestId('button-playground-run').click();
       await rulesPage.getByTestId('pre-playground-response').filter({ hasText: 'snap.exp.entitled' }).waitFor();
-      assert.equal(rulesRequests.length, 1, 'clicking Run sends one live request');
+      assert.equal(rulesRequests.length, 1, 'clicking Run sends one live GET request');
       assert.match(await rulesPage.getByTestId('text-playground-meta').innerText(), /200[\s\S]*abc12345/);
+      await rulesPage.getByTestId('button-preset-evaluate-curl').click();
+      await rulesPage.getByTestId('alert-playground-server-only').waitFor();
+      assert.equal(await rulesPage.getByTestId('button-playground-run').count(), 0, 'evaluate mode omits Run live request button');
+      assert.match(await rulesPage.getByTestId('pre-playground-curl').innerText(), /-X POST/);
+      assert.equal(rulesRequests.length, 1, 'evaluate mode sends no POST request');
     } finally {
       await rulesPage.close();
     }
@@ -592,10 +597,27 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
       await cliffPrint.waitFor({ state: 'visible' });
     }
 
-    await tool.goto(`${base}/tools/denial-cure-and-fair-hearing-calculator?program=medicaid&reason=work-rule-exemption&from=form-checker`);
-    await tool.getByTestId('banner-hearing-handoff').waitFor();
-    assert.equal(await tool.getByTestId('select-hearing-program').inputValue(), 'medicaid');
-    assert.equal(await tool.getByTestId('select-hearing-reason').inputValue(), 'work-rule-exemption');
+    // $0 rent is preserved explicitly and missing wages show accurate handoff banner copy.
+    await tool.goto(`${base}/tools/benefit-cliff-explorer?jurisdiction=PA&filing=single&children=0&rent=0&from=screening`);
+    await tool.getByTestId('banner-cliff-handoff').waitFor();
+    assert.equal(await tool.getByTestId('input-cliff-rent').inputValue(), '0');
+    assert.match(await tool.getByTestId('banner-cliff-handoff').innerText(), /No wages were carried over/);
+
+    const hearingRulesRequests = [];
+    const trackHearingRules = (route) => {
+      hearingRulesRequests.push(route.request().url());
+      return route.abort();
+    };
+    await tool.route('https://rules.appliedpolicysystems.com/**', trackHearingRules);
+    try {
+      await tool.goto(`${base}/tools/denial-cure-and-fair-hearing-calculator?program=medicaid&reason=work-rule-exemption&from=form-checker`);
+      await tool.getByTestId('banner-hearing-handoff').waitFor();
+      assert.equal(await tool.getByTestId('select-hearing-program').inputValue(), 'medicaid');
+      assert.equal(await tool.getByTestId('select-hearing-reason').inputValue(), 'work-rule-exemption');
+      assert.equal(hearingRulesRequests.length, 0, 'hearing calculator makes zero requests to rules API');
+    } finally {
+      await tool.unroute('https://rules.appliedpolicysystems.com/**', trackHearingRules);
+    }
 
     // Fair hearing request prints cleanly on strictly 1 Letter page and 1 A4 page.
     const hearingPrint = tool.getByTestId('button-print-hearing-request');

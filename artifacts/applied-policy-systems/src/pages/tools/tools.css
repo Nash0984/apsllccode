@@ -118,3 +118,23 @@ figure > p > a:only-child {
   background: var(--surface);
 }
 
+@media (forced-colors: active) {
+  .tools-filter-bar {
+    border-color: CanvasText;
+  }
+  .tools-filter-chip {
+    border-color: ButtonText;
+    color: ButtonText;
+  }
+  .tools-filter-chip[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+  .tools-filter-chip:focus-visible,
+  .tools-filter-search input:focus-visible {
+    outline-color: Highlight;
+  }
+}
+

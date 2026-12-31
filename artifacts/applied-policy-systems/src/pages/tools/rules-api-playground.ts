@@ -1,6 +1,6 @@
 import { RULES_API } from '../../content/rules-api.ts';
 
-export type PlaygroundMode = 'explain' | 'evaluate' | 'search';
+export type PlaygroundMode = 'explain' | 'rule' | 'search' | 'evaluate';
 
 export interface PlaygroundInput {
   mode: PlaygroundMode;
@@ -14,7 +14,7 @@ export interface PlaygroundInput {
 }
 
 export interface PlaygroundPreset {
-  id: 'explain-expedited' | 'evaluate-expedited' | 'search-pa-snap';
+  id: 'explain-expedited' | 'inspect-rule' | 'search-pa-snap' | 'evaluate-curl';
   label: string;
   summary: string;
   input: PlaygroundInput;
@@ -26,6 +26,7 @@ export interface BuiltPlaygroundRequest {
   url: string;
   body: string | null;
   curl: string;
+  browserExecutable: boolean;
 }
 
 export interface PlaygroundValidationError {
@@ -79,11 +80,11 @@ export const PLAYGROUND_PRESETS: readonly PlaygroundPreset[] = [
     },
   },
   {
-    id: 'evaluate-expedited',
-    label: 'Evaluate sample household',
-    summary: 'POST /v1/rules/snap.exp.entitled/evaluate',
+    id: 'inspect-rule',
+    label: 'Inspect full rule record',
+    summary: 'GET /v1/rules/snap.exp.entitled?on=2027-02-01',
     input: {
-      mode: 'evaluate',
+      mode: 'rule',
       ruleId: 'snap.exp.entitled',
       onDate: '2027-02-01',
       factsJson: DEFAULT_EVALUATE_FACTS,
@@ -99,6 +100,21 @@ export const PLAYGROUND_PRESETS: readonly PlaygroundPreset[] = [
     summary: 'GET /v1/rules?program=snap&jurisdiction=PA&q=utility&limit=10',
     input: {
       mode: 'search',
+      ruleId: 'snap.exp.entitled',
+      onDate: '2027-02-01',
+      factsJson: DEFAULT_EVALUATE_FACTS,
+      program: 'snap',
+      jurisdiction: 'PA',
+      query: 'utility',
+      limit: 10,
+    },
+  },
+  {
+    id: 'evaluate-curl',
+    label: 'Build evaluate curl (server-side)',
+    summary: 'POST /v1/rules/snap.exp.entitled/evaluate',
+    input: {
+      mode: 'evaluate',
       ruleId: 'snap.exp.entitled',
       onDate: '2027-02-01',
       factsJson: DEFAULT_EVALUATE_FACTS,
@@ -158,6 +174,7 @@ export function buildPlaygroundRequest(
       url,
       body: null,
       curl: `curl ${shellSingleQuote(url)}`,
+      browserExecutable: true,
     };
   }
 
@@ -179,6 +196,20 @@ export function buildPlaygroundRequest(
       url,
       body: null,
       curl: `curl ${shellSingleQuote(url)}`,
+      browserExecutable: true,
+    };
+  }
+
+  if (input.mode === 'rule') {
+    const params = new URLSearchParams({ on: onDate });
+    const url = `${origin}/v1/rules/${encodeURIComponent(ruleId)}?${params.toString()}`;
+    return {
+      ok: true,
+      method: 'GET',
+      url,
+      body: null,
+      curl: `curl ${shellSingleQuote(url)}`,
+      browserExecutable: true,
     };
   }
 
@@ -204,6 +235,7 @@ export function buildPlaygroundRequest(
     url,
     body,
     curl: `curl -X POST ${shellSingleQuote(url)} \\\n  -H "Content-Type: application/json" \\\n  -d ${shellSingleQuote(JSON.stringify(payload))}`,
+    browserExecutable: false,
   };
 }
 
@@ -216,6 +248,17 @@ export async function executePlaygroundRequest(
   request: BuiltPlaygroundRequest,
   fetchImpl: typeof fetch = globalThis.fetch,
 ): Promise<PlaygroundResult> {
+  if (!request.browserExecutable) {
+    return {
+      ok: false,
+      status: null,
+      releaseCommit: null,
+      bodyText: '',
+      truncated: false,
+      elapsedMs: 0,
+      error: 'POST /evaluate requests are server-side only because the Rules API allows GET requests from browsers. Copy the curl command below to run it from a terminal or backend.',
+    };
+  }
   const startedAt = Date.now();
   const controller = new AbortController();
   const timer = setTimeout(() => { controller.abort(); }, REQUEST_TIMEOUT_MS);
@@ -258,7 +301,7 @@ export async function executePlaygroundRequest(
       elapsedMs,
       error: timedOut
         ? 'The Rules API did not answer within 10 seconds. Check your connection or try the curl command.'
-        : 'Could not reach the Rules API from this browser. Try again or run the curl command from a server.',
+        : 'Could not reach the Rules API from this browser. Live browser GET requests work on appliedpolicysystems.com; from preview or other origins, copy and run the curl command from a server.',
     };
   } finally {
     clearTimeout(timer);
