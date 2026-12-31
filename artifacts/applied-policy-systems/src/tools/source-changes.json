@@ -2,6 +2,12 @@
   "$comment": "Each change to a source the tools cite, newest first: the day it was made, the tool, what changed and why. The Source changes page lists these; add an entry with every change to a tool's sources. A {{fact-name}} is read from shared-policy-facts/policy-facts.json.",
   "changes": [
     {
+      "date": "2026-12-31",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "Added a checklist of the seven parts of an adverse action notice, a tab that explains a letter you received and a Spanish view of the page. Everything runs in your browser.",
+      "reason": "Staff and residents need to check a notice for required parts and read it in Spanish."
+    },
+    {
       "date": "2026-12-30",
       "tool": "Plain Language Benefits Glossary",
       "change": "The Medicaid work rule notes now say Taylor v. Kennedy vacated the 12-month claims limit for medical frailty, and that the government appealed Massachusetts v. Oz on December 22, 2026.",

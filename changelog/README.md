@@ -28,6 +28,12 @@ layout:
 Changes to the sources that the Applied Policy Systems tools cite, newest first. The same list is on the site at [Source changes](https://appliedpolicysystems.com/tools/source-changes), and each tool shows the day its sources were last checked beside each link.
 
 {% updates format="full" %}
+{% update date="2026-12-31" tags="feature" %}
+## Source changes, December 31, 2026
+
+* **Plain Language Benefits Glossary:** Added a checklist of the seven parts of an adverse action notice, a tab that explains a letter you received and a Spanish view of the page. Everything runs in your browser.
+{% endupdate %}
+
 {% update date="2026-12-30" tags="fix" %}
 ## Source changes, December 30, 2026
 
