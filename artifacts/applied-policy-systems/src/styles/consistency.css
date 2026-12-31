@@ -1,0 +1,61 @@
+/* One look for every page. Imported last, so these rules settle the differences between the site pages and the
+   tool pages: the same header band, heading size, introduction text, eyebrow, buttons and tabs. */
+.usa-nav__primary-item { list-style: none; }
+
+.site-page-head h1,
+.tool-page .page-head h1,
+.screener-start .page-head h1 { margin: .25rem 0 1rem; font-family: "Merriweather Web", Georgia, serif; font-size: clamp(2rem, 3.6vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: normal; text-wrap: balance; }
+
+.site-page-head .usa-intro,
+.tool-page .page-head .lede { font-family: "Public Sans Web", "Segoe UI", system-ui, sans-serif; font-size: 1.125rem; line-height: 1.55; }
+.site-page-head__note { margin: 0; color: #565c65; }
+
+.tool-page .eyebrow { margin: 0; color: var(--aps-teal); font-size: 1rem; font-weight: 700; letter-spacing: normal; text-transform: none; }
+
+/* The tool header gets the same tinted band as the other pages, across the whole window. */
+.tool-page .page-head { margin-top: 0; padding: 2.25rem 0 1.75rem; background: var(--aps-mist); box-shadow: 0 0 0 100vmax var(--aps-mist); clip-path: inset(0 -100vmax); border-bottom: 0; }
+.tool-page .tool-bar { margin-bottom: 0; }
+
+.usa-button:not(.usa-button--outline):not(.usa-button--unstyled):not(.usa-button--accent-warm):not(:disabled):not(.site-cta *):not(.site-hero *),
+.tool-page a.button:not(.secondary) { border-color: #0e4f5c; background-color: #0e4f5c; border-radius: 4px; }
+.usa-button--outline:not(.usa-button--inverse):not(:disabled),
+.usa-button--outline:not(.usa-button--inverse):not(:disabled):visited,
+.tool-page a.button.secondary { border-radius: 4px; color: #0e4f5c; box-shadow: inset 0 0 0 2px #0e4f5c; }
+
+/* The class is repeated to outrank each tool's own "underline every link" rule. */
+.tool-page .tool-bar.tool-bar.tool-bar ul a { text-decoration: none; }
+.tool-page .tool-bar.tool-bar.tool-bar ul a:hover { text-decoration: underline; }
+
+/* The glossary's tabs look like the planner's: bold, no underline, a bar under the open one. */
+.tool-page .glossary-tabs.glossary-tabs > ul { flex-direction: row; flex-wrap: wrap; border-bottom: 1px solid var(--rule); }
+.tool-page .glossary-tabs.glossary-tabs [role="tab"] { min-height: 48px; padding: 0 1rem; border: 0; border-bottom: 4px solid transparent; background: none; box-shadow: none; color: #1b1b1b; font-weight: 700; text-decoration: none; }
+.tool-page .glossary-tabs.glossary-tabs li.is-selected [role="tab"] { border-bottom-color: var(--aps-teal-dark); }
+.tool-page .glossary-tabs.glossary-tabs li.is-selected [role="tab"]::before { content: none; }
+
+/* The screening's filled-in example card starts level with the heading beside it. */
+.tool-page .screener-layout .screener-sample { margin-top: 2.25rem; }
+
+/* A tool page with no tool bar: the band starts right under the site header, as on the other pages. */
+.tool-page > .page-head:first-child,
+main .grid-container > .tool-page:first-child > .page-head:first-child { margin-top: -1.75rem; }
+
+/* One reading size on every page. */
+main { font-size: 1.0625rem; }
+main .usa-prose p, main .usa-prose li, main .usa-prose ul, main .usa-prose ol { font-size: 1.0625rem; line-height: 1.6; }
+
+/* Tools: a card for each tool, two across on wide screens. The long description opens on request. */
+.tool-page .tools-list { display: grid; gap: 1rem; border: 0; }
+@media (min-width: 40em) { .tool-page .tools-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tool-page .tools-list > .tools-item { display: flex; flex-direction: column; gap: .75rem; padding: 1.25rem; border: 1px solid var(--rule); border-top: 4px solid var(--aps-teal); border-radius: 4px; background: #fff; }
+.tool-page .tools-item h2 { font-size: 1.25rem; line-height: 1.3; }
+.tool-page .tools-item .tools-details > summary { min-height: 44px; display: flex; align-items: center; color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.tool-page .tools-item .tools-details > p, .tool-page .tools-item .tools-more { margin-top: .75rem; }
+.tool-page .tools-item .tools-action { order: 1; margin: auto 0 0; }
+
+/* The tool menu is a light bar, so the site header stays the one dark strip and the page title is what stands out. */
+.tool-page .tool-bar { background: #fff; box-shadow: 0 0 0 100vmax #fff; border-bottom: 1px solid var(--rule); }
+.tool-page .tool-bar .tool-bar-name, .tool-page .tool-bar.tool-bar.tool-bar ul a, .tool-page .tool-bar.tool-bar.tool-bar ul a:visited { color: #0e4f5c; }
+.tool-page .tool-bar ul a { font-weight: 700; }
+/* On a phone the heading right below already names the tool. */
+@media (max-width: 48em) { .tool-page .tool-bar .tool-bar-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+.tool-page .tools-item .tools-action { align-self: flex-start; }

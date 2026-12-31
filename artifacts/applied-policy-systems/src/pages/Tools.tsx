@@ -1,7 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { GridContainer } from '@trussworks/react-uswds';
-import { ArrowUpRight } from 'lucide-react';
+import { GridContainer, Icon } from '@trussworks/react-uswds';
 import { ProgramCaseVideos } from './program-case-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { ToolWalkthrough } from '../components/tool-parts';
@@ -52,12 +51,23 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Open the intake',
     testId: 'link-tool-tax-credits-run',
-    answers: 'A family\'s federal refund and any earned income tax credit their jurisdiction offers where the rules support it, then a check of selected food, health, energy, school meal and cash help programs from the same intake. SNAP estimates include standard utility allowances where the shared rules hold them.',
+    answers: 'A family\'s federal refund and any earned income tax credit their jurisdiction offers where the rules support it, then a check of selected food, health, energy, school meal and cash help programs from the same intake, plus the 12-month federal tax refund asset exclusion check (26 U.S.C. 6409). SNAP estimates include standard utility allowances where the shared rules hold them.',
     purpose: 'Tax help and benefits help often mean two visits and the same questions twice. This shows the next steps and where one program opens another, and the taxpayer chooses which checks may use their tax answers and what a referral may share. It adds up the year after the visit and gives the family a plan to take home.',
     forWhom: 'Free tax site teams and benefits outreach partners',
     where: IN_BROWSER,
     video: TOOL_VIDEOS['tax-credits-and-benefits-screening'],
     guides: ['verify-what-the-rules-require'],
+  },
+  {
+    id: 'tool-benefit-cliff-explorer',
+    name: 'Pay Raise and Benefit Change Calculator',
+    href: '/tools/benefit-cliff-explorer',
+    action: 'Compare a pay change',
+    testId: 'link-tool-benefit-cliff-explorer-run',
+    answers: 'SNAP and tax credits only (excludes Medicaid and child care). Quick hourly wage and shift check without a full tax intake. Compares a current wage and schedule against a proposed raise or extra shift using pinned SNAP, federal tax credit, jurisdiction EITC and 7.65% payroll tax rules across 50 States and DC.',
+    purpose: 'Replaces guesswork about losing SNAP or tax credits with exact dollar changes, marginal retention per $100 earned and the wage where SNAP stops.',
+    forWhom: 'Workers weighing extra shifts, benefits navigators, workforce coaches and policy staff',
+    where: IN_BROWSER,
   },
   {
     id: 'tool-immigration-status',
@@ -82,6 +92,29 @@ const TOOLS: Tool[] = [
     forWhom: 'People asked for the form, the providers who sign it, caseworkers and the agencies that write it',
     where: 'Runs in your browser. Nothing you type or upload is sent.',
     video: TOOL_VIDEOS['medical-exemption-form-checker'],
+    guides: ['medicaid-community-engagement-operational-readiness', 'verify-what-the-rules-require'],
+  },
+  {
+    id: 'tool-pathway-planner',
+    name: 'Cross-Enrollment Pathway and Privacy Planner',
+    href: '/tools/cross-enrollment-pathway-planner',
+    action: 'Plan a pathway',
+    testId: 'link-tool-pathway-planner-run',
+    answers: 'Check federal tax privacy boundaries across cross-enrollment channels, model Medicaid ex parte renewal gains, compare conversion tiers, and track 2027 operational deadlines.',
+    purpose: 'Shows which handoffs the rules allow before anyone builds one.',
+    forWhom: 'Agency program staff, free tax-site coordinators and policy teams',
+    where: IN_BROWSER,
+  },
+  {
+    id: 'tool-denial-cure-hearing',
+    name: 'SNAP and Medicaid Denial and Hearing Deadlines',
+    href: '/tools/denial-cure-and-fair-hearing-calculator',
+    action: 'Check deadlines',
+    testId: 'link-tool-denial-cure-hearing-run',
+    answers: 'Federal SNAP and Medicaid aid-paid-pending, reopening and 90-day fair hearing windows, acceptable alternative proof for 8 denial reasons and a printable hearing request.',
+    purpose: 'Gives residents and navigators the exact federal deadline and immediate cure steps before benefits stop over missing paperwork.',
+    forWhom: 'Residents facing a denial or termination, navigators, legal aid and caseworkers',
+    where: IN_BROWSER,
     guides: ['verify-what-the-rules-require'],
   },
   {
@@ -103,7 +136,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
-    answers: 'What a household may qualify for, what a rule says in its sources\' own words, and how a rule changed between two years, for federal rules and the jurisdictions it covers.',
+    answers: 'What a household may qualify for, exact income cliffs and the smallest set of reasons behind a denial, plain-language bilingual notices, what a rule says in its sources\' own words, and how a rule changed between two years, for federal rules and the jurisdictions it covers.',
     purpose: 'Tax and benefit rules sit in different manuals and change on different dates. This keeps them in one place, dated and quoted, so staff check one source instead of several.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
@@ -113,9 +146,10 @@ const TOOLS: Tool[] = [
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-policy-navigator-note">
-          Its REST API and MCP server let other software and AI assistants ask the same questions. Its chat sends a
-          question to an outside AI provider only when you choose that option and agree. Results are estimates, and
-          the agency that runs each program decides. The first load may take a moment.
+          Its REST API and MCP server let other software and AI assistants ask the same questions, with signed
+          verification records for partner tools. Its chat sends a question to an outside AI provider only when
+          you choose that option and agree. Results are estimates, and the agency that runs each program decides. The
+          first load may take a moment.
         </p>
       </details>
     ),
@@ -127,9 +161,9 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the tax reference',
     testId: 'link-tool-tax-roundtable-run',
-    answers: 'IRS-cited how-to guides, publication corrections, effective-dated tax numbers, IRS notice and e-file reject checklists, a browser-only refundable credits check, six desk calculators, printable handouts, coordinator operations, and a cited tax law assistant for VITA and TCE sites.',
-    purpose: 'Volunteers often search separate IRS publications during a live tax-site visit. This keeps the answers, numbers, and source citations in one place, while blocking Social Security numbers, emails, and phone numbers in the browser before search or feedback is sent.',
-    forWhom: 'VITA and TCE volunteers, quality reviewers, and site coordinators',
+    answers: 'IRS-cited how-to guides, publication corrections, effective-dated tax numbers, IRS notice and e-file reject checklists, a browser-only refundable credits check, six desk calculators, printable handouts, coordinator operations and a cited tax law assistant for VITA and TCE sites.',
+    purpose: 'Volunteers often search separate IRS publications during a live tax-site visit. This keeps the answers, numbers and source citations in one place, while blocking Social Security numbers, emails and phone numbers in the browser before search or feedback is sent.',
+    forWhom: 'VITA and TCE volunteers, quality reviewers and site coordinators',
     where: OWN_SITE,
     guides: ['verify-what-the-rules-require'],
     more: (
@@ -137,7 +171,32 @@ const TOOLS: Tool[] = [
         <summary>Before you open it</summary>
         <p id="tool-tax-roundtable-note">
           This is an independent volunteer reference, not an official IRS website, and it does not prepare returns or
-          book appointments. Never enter a client&apos;s name, Social Security number, or other personal details.
+          book appointments. Never enter a client&apos;s name, Social Security number or other personal details.
+        </p>
+      </details>
+    ),
+  },
+  {
+    id: 'tool-vita-tax-preparation',
+    name: 'VITA Tax Preparation Practice Site',
+    linkId: 'vitaTaxPreparation',
+    external: true,
+    action: 'Open the practice site',
+    testId: 'link-tool-vita-tax-preparation-run',
+    answers: 'One practice site for volunteer tax preparation, from intake and Form 1040 calculations through quality review, Form 8879 practice signing, returning-client lookup and Pennsylvania PA-40 drafts. Supports 2025 and 2026 rules; 2026 stays marked as draft where IRS or Pennsylvania forms are not final.',
+    purpose: 'Free tax sites coordinate taxpayers, spouses, preparers, quality reviewers and site coordinators on the same return while enforcing separation of duties and dated rule checks. This keeps each role, checklist and practice signature in one workflow.',
+    forWhom: 'VITA site coordinators, volunteer preparers, quality reviewers and tax-site partners',
+    where: OWN_SITE,
+    video: TOOL_VIDEOS['vita-tax-preparation'],
+    guides: ['verify-what-the-rules-require'],
+    more: (
+      <details className="tools-tip">
+        <summary>Before you open it</summary>
+        <p id="tool-vita-tax-preparation-note">
+          Use one of five practice roles: taxpayer, spouse, preparer, quality reviewer or site coordinator. All
+          households use made-up numbers starting with 900-70. Do not enter real personal or taxpayer information, and
+          nothing is sent to the IRS or any tax agency. The site sleeps after 5 to 10 idle minutes, so the first load
+          can take a moment (reload once if needed), and practice data resets on wake and every 6 hours awake.
         </p>
       </details>
     ),
@@ -158,7 +217,7 @@ const TOOLS: Tool[] = [
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-partner-change-reporting-note">
-          Anyone can try the application with a made-up agency, and nothing typed there is saved. The API directory is
+          The link opens Apply, and the top bar reaches Your case, Community partners and Staff sign in. Anyone can try the application with a made-up agency, and nothing typed there is saved. The API directory is
           open to anyone too. Organizations send reports through the signed API that the directory describes, so the site
           has no form for sending one, and a person gives consent with a one-time code. The staff screens need a staff
           account, and staff can review Medicaid records before asking for more.
@@ -241,7 +300,7 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          Tools for people who use public programs and the people who help them. In the four tools that run in your
+          Tools for people who use public programs and the people who help them. In the six tools that run in your
           browser, each answer links to its source, with the day it was last checked. <Link to="/tools/source-changes"
           data-testid="link-source-changes">Source changes</Link> lists each change to those sources. Software can call
           the same rules through our <Link to="/tools/rules-api-guide" data-testid="link-rules-api-guide">rules API</Link>.
@@ -253,33 +312,36 @@ export default function Tools() {
         {TOOLS.map((tool) => (
           <li key={tool.id} className="tools-item" data-page-section>
             <h2 id={tool.id}><ToolLink tool={tool} links={links}>{tool.name}</ToolLink></h2>
-            <p>{tool.answers}</p>
             <p className="tools-purpose">{tool.purpose}</p>
-            <p className="tools-for"><span>For</span> {tool.forWhom}</p>
-            <p className="tools-for"><span>Where</span> {tool.where}</p>
-            {tool.guides && (
-              <p className="tools-for">
-                <span>{tool.guides.length > 1 ? 'Guides' : 'Guide'}</span>{' '}
-                {tool.guides.map((slug, index) => (
-                  <Fragment key={slug}>
-                    {index > 0 && ', '}
-                    <Link to={guidePath(slug)}>{guide(slug).title}</Link>
-                  </Fragment>
-                ))}
-              </p>
-            )}
+            <details className="tools-details">
+              <summary>{tool.video || tool.more ? 'What it covers, with video' : 'What it covers'}</summary>
+              <p>{tool.answers}</p>
+              <p className="tools-for"><span>For</span> {tool.forWhom}</p>
+              <p className="tools-for"><span>Where</span> {tool.where}</p>
+              {tool.guides && (
+                <p className="tools-for">
+                  <span>{tool.guides.length > 1 ? 'Guides' : 'Guide'}</span>{' '}
+                  {tool.guides.map((slug, index) => (
+                    <Fragment key={slug}>
+                      {index > 0 && ', '}
+                      <Link to={guidePath(slug)}>{guide(slug).title}</Link>
+                    </Fragment>
+                  ))}
+                </p>
+              )}
+              {(tool.video || tool.more) && (
+                <div className="tools-more">
+                  {tool.more}
+                  {tool.video && <ToolWalkthrough video={tool.video} />}
+                </div>
+              )}
+            </details>
             <p className="tools-action">
               <ToolLink tool={tool} links={links} className="button" testId={tool.testId}>
                 {tool.action}
-                {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
+                {tool.external && <Icon.Launch aria-hidden={true} focusable={false} className="btn-arrow" />}
               </ToolLink>
             </p>
-            {(tool.video || tool.more) && (
-              <div className="tools-more">
-                {tool.more}
-                {tool.video && <ToolWalkthrough video={tool.video} />}
-              </div>
-            )}
           </li>
         ))}
       </ul>

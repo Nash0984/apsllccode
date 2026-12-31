@@ -15,6 +15,7 @@ export default function PrworaFinalRuleOperationalReadiness() {
   return (
     <GuidePage
       slug="prwora-final-rule-operational-readiness"
+      checked="Each rule was checked against its source on December 29, 2026. Filing and court status carries its own date where it appears."
       lede="Treasury and the IRS published final rule T.D. 10064 on December 23, 2026. State revenue and human services agencies face immediate conformity, schema, withholding, and intake-messaging decisions before the rule takes effect on February 22, 2027."
       sources={[
         <Cite href={TD_10064}>Treasury and IRS, T.D. 10064, 91 FR 85190-85212 (December 23, 2026)</Cite>,
@@ -22,7 +23,7 @@ export default function PrworaFinalRuleOperationalReadiness() {
         <Cite href={cambridge.url}>{cambridge.label}</Cite>,
         <Cite href={taxpayerRights.url}>{taxpayerRights.label}</Cite>,
         <Cite href={form1040Case.url}>{form1040Case.label}</Cite>,
-        <Cite href={FORM_W4_2027}>IRS, 2027 Form W-4, Employee's Withholding Certificate (released December 21, 2026)</Cite>,
+        <Cite href={FORM_W4_2027}>IRS, 2027 Form W-4, Employee's Withholding Certificate (posted December 18, 2026)</Cite>,
         <Cite href={FORM_W4_2026}>IRS, 2026 Form W-4 (prior-year archive)</Cite>,
       ]}
     >
@@ -30,7 +31,7 @@ export default function PrworaFinalRuleOperationalReadiness() {
         Final rule <Cite href={TD_10064}>T.D. 10064</Cite> applies the Personal Responsibility and Work Opportunity
         Reconciliation Act of 1996 (PRWORA, 8 U.S.C. 1611) to the refunded portion of four federal refundable tax
         credits for taxable years ending on or after December 23, 2026. Even though the rule governs federal tax
-        refunds, its operational consequences land directly on state revenue departments, state human services agencies,
+        refunds, its operational consequences land directly on State revenue departments, State human services agencies,
         and VITA partner sites.
       </p>
 
@@ -75,31 +76,31 @@ export default function PrworaFinalRuleOperationalReadiness() {
         <p key={paragraph}>{paragraph}</p>
       ))}
 
-      <h2 id="state-revenue-risks">Operational risks for state revenue agencies</h2>
+      <h2 id="state-revenue-risks">Operational risks for State revenue agencies</h2>
       <CheckList
         items={[
           <>
-            <strong>State EITC and CTC conformity spillover:</strong> Treasury declared state tax conformity beyond
-            scope. In the more than two dozen states whose refundable state EITCs or CTCs piggyback on federal credit
+            <strong>State EITC and CTC conformity spillover:</strong> Treasury declared State tax conformity beyond
+            scope. In the more than two dozen States whose refundable State EITCs or CTCs piggyback on federal credit
             amounts or federal eligibility, a federal disallowance or Schedule 3-A opt-out will suppress or complicate
-            state credit calculations unless the state revenue department issues explicit decoupling guidance.
+            State credit calculations unless the State revenue department issues explicit decoupling guidance.
           </>,
           <>
             <strong>MeF XML and software decoupling:</strong> Because T.D. 10064 separates a credit into a nonrefundable
-            slice (governed by existing IRC SSN rules) and a refundable slice (governed by PRWORA), state Modernized
-            e-File (MeF) schemas that pull a single federal credit line need validation checks to prevent erroneous state
+            slice (governed by existing IRC SSN rules) and a refundable slice (governed by PRWORA), State Modernized
+            e-File (MeF) schemas that pull a single federal credit line need validation checks to prevent erroneous State
             rejections or underpayments.
           </>,
           <>
             <strong>SSA Numident false positives and call-center spikes:</strong> Treasury declined to publish IRS
             verification criteria or commit to deficiency procedures (IRC sections 6212-6213) over math-error
             authority. Naturalized U.S. citizens whose SSA Numident records were never updated face heightened risk of
-            automated federal refund holds, driving secondary inquiry volume to state revenue call centers.
+            automated federal refund holds, driving secondary inquiry volume to State revenue call centers.
           </>,
         ]}
       />
 
-      <h2 id="state-human-services-risks">Operational risks for state human services agencies</h2>
+      <h2 id="state-human-services-risks">Operational risks for State human services agencies</h2>
       <Rule>
         The <Cite href={TD_10064}>T.D. 10064 preamble (91 FR 85190)</Cite> confirms that IRC section 6409 remains
         unchanged: federal tax refunds are still excluded from income and countable resources for 12 months in
@@ -123,7 +124,7 @@ export default function PrworaFinalRuleOperationalReadiness() {
 
       <h2 id="withholding-and-w4">Tax year 2027 Form W-4 interaction</h2>
       <p>
-        On December 21, 2026, the IRS released the final 2027 <Cite href={FORM_W4_2027}>Form W-4</Cite> (8 pages,
+        On December 18, 2026, the IRS posted the final 2027 <Cite href={FORM_W4_2027}>Form W-4</Cite> (8 pages,
         expanded from 5 pages in the <Cite href={FORM_W4_2026}>2026 Form W-4</Cite>). Step 3 is renamed from
         "Claim Dependent and Other Credits" to "Credits", Step 3(a) Child Tax Credit rises from $2,200 (2026) to $2,300
         (2027), and a new two-page Credits Worksheet covers all four T.D. 10064 refundable credits alongside other
@@ -140,7 +141,7 @@ export default function PrworaFinalRuleOperationalReadiness() {
       <CheckList
         items={[
           <>
-            <strong>State revenue agencies:</strong> Audit statutory links between federal EITC/CTC/AOTC and state
+            <strong>State revenue agencies:</strong> Audit statutory links between federal EITC/CTC/AOTC and State
             refundable credits (computed vs. refunded credit), issue MeF vendor guidance before filing opens, and equip
             taxpayer services staff with scripts distinguishing nonrefundable offsets, Schedule 3-A opt-outs, and
             federal-only refund holds.

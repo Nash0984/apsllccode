@@ -72,8 +72,15 @@ export const GUIDES = [
     slug: 'prwora-final-rule-operational-readiness',
     title: 'Agency Readiness for the PRWORA Refundable Credit Rule',
     summary:
-      'Operational readiness for Treasury\'s December 23, 2026 refundable credit rule (T.D. 10064) across revenue and human services agencies.',
+      'What revenue and human services agencies need to do before Treasury\'s December 23, 2026 refundable credit rule (T.D. 10064) takes effect.',
     forWhom: 'Revenue agencies, human services agencies and VITA partners',
+  },
+  {
+    slug: 'medicaid-community-engagement-operational-readiness',
+    title: 'Agency Readiness for Medicaid Community Engagement Rules',
+    summary:
+      'What Medicaid agencies need for the January 1, 2027 work requirement rule (42 CFR 435.550-435.563): exclusions, court order and CMS hold harmless.',
+    forWhom: 'Medicaid agencies, eligibility systems teams, policy staff and navigators',
   },
 ] as const satisfies readonly Guide[];
 

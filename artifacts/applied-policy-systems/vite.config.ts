@@ -77,6 +77,32 @@ function offlineFormChecker(): Plugin {
   };
 }
 
+/** Preloads the two above-the-fold woff2 fonts emitted by the production build. */
+function preloadCriticalFonts(): Plugin {
+  const prefixes = ['PublicSans-Regular-', 'Latin-Merriweather-Bold-'];
+  let base = '/';
+  return {
+    name: 'preload-critical-fonts',
+    configResolved(config) {
+      base = config.base.endsWith('/') ? config.base : `${config.base}/`;
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        if (!ctx.bundle) return [];
+        const fonts = Object.keys(ctx.bundle)
+          .filter((fileName) => fileName.endsWith('.woff2') && prefixes.some((prefix) => path.basename(fileName).startsWith(prefix)))
+          .sort();
+        return fonts.map((fileName) => ({
+          tag: 'link',
+          attrs: { rel: 'preload', href: `${base}${fileName}`, as: 'font', type: 'font/woff2', crossorigin: true },
+          injectTo: 'head' as const,
+        }));
+      },
+    },
+  };
+}
+
 const uswds = path.resolve(import.meta.dirname, 'node_modules/@uswds/uswds');
 
 // Local development: the API gateway (pnpm --filter @workspace/api-server run dev)
@@ -86,7 +112,7 @@ const apiPort = Number(process.env.API_PORT || 5000);
 
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
-  plugins: [react(), publicClaimsOnly(), staticPageMetadata(APS_METADATA), offlineFormChecker(), formReaderFiles(), glossaryEngineAsScript()],
+  plugins: [react(), publicClaimsOnly(), staticPageMetadata(APS_METADATA), offlineFormChecker(), formReaderFiles(), glossaryEngineAsScript(), preloadCriticalFonts()],
   resolve: {
     alias: {
       '@': import.meta.dirname,
@@ -121,6 +147,7 @@ export default defineConfig({
             { name: 'snap-worksheet-rules', test: /\/src\/tools\/benefit-and-tax-rules\/snap-worksheet-rules\.json$/ },
             { name: 'qc-platform-snap-worksheet', test: /\/src\/tools\/rules-engine\// },
             { name: 'glossary-tax-and-hearing-terms', test: /\/src\/tools\/plain-language-public-benefits-glossary\/schema-extensions\/vita-tax-and-hearings\.json$/ },
+            { name: 'glossary-organization-functions', test: /\/src\/tools\/plain-language-public-benefits-glossary\/schema-extensions\/organization-functions\.json$/ },
           ],
         },
       },

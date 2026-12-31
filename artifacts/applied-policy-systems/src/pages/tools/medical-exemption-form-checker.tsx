@@ -27,6 +27,7 @@ import {
   needCitation,
   needMatches,
   ruleCitation,
+  laterRulingCitation,
   rulingCitation,
   type Check,
   type Finding,
@@ -117,12 +118,12 @@ function headline(findings: (Finding | null)[], total: number): { figure: string
   if (misses > 0) {
     return {
       figure: `${misses} of ${total}`,
-      words: misses === 1 ? 'parts of this form doesn\'t fully match the federal rule' : 'parts of this form don\'t fully match the federal rule',
+      words: misses === 1 ? 'part of this form doesn\'t fully match the federal rule' : 'parts of this form don\'t fully match the federal rule',
       breakdown,
       next: 'This is the federal minimum for each part. A State or agency may ask for more. Ask what the agency needs, and whether it takes the model form.',
     };
   }
-  if (open > 0) return { figure: `${open} of ${total}`, words: open === 1 ? 'parts of this form needs a second look' : 'parts of this form need a second look', breakdown, next: 'Look at the form again, then change your answer below.' };
+  if (open > 0) return { figure: `${open} of ${total}`, words: open === 1 ? 'part of this form needs a second look' : 'parts of this form need a second look', breakdown, next: 'Look at the form again, then change your answer below.' };
   return { figure: `${total} of ${total}`, words: 'parts of this form match the federal rule', breakdown, next: 'The form asks only what the rule asks.' };
 }
 
@@ -182,6 +183,7 @@ function RuleTip({ check }: { check: Check }) {
   if (!check.rule) return null;
   const medicaid = medicaidCitation(check);
   const ruling = rulingCitation(check);
+  const later = laterRulingCitation(check);
   return (
     <details className="checker-tip">
       <summary>What the rule says<span className="sr-only"> about {check.name.toLowerCase()}</span></summary>
@@ -194,6 +196,7 @@ function RuleTip({ check }: { check: Check }) {
           <>
             <p>{check.ruling.text}</p>
             <p className="checker-cite"><SourceLink source={ruling} /></p>
+            {later ? <p className="checker-cite"><SourceLink source={later} /></p> : null}
           </>
         ) : null}
         {check.medicaid && medicaid ? (
@@ -706,7 +709,7 @@ export default function MedicalExemptionFormChecker() {
           <a href={stepHref(MODEL)}>Get a blank model form</a>
         </p>
         <p className="checker-private">You can have it read the form from a file or photo. Nothing you type or upload is sent.</p>
-        <p className="checker-byline">We built this from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}.</p>
+        <p className="checker-byline">We built this from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}, and updated on {longDate(SOURCES.taylorRuling.checkedOn!)} for a recent court ruling.</p>
         <section className="checker-questions" aria-labelledby="questions-title">
           <h2 id="questions-title">Common questions</h2>
           {AUDIENCES.map((audience) => (
@@ -728,12 +731,13 @@ export default function MedicalExemptionFormChecker() {
     <div className="form-checker tool-page uswds-tool" data-screen={check ? 'question' : step || 'start'} ref={pageRef}>
       <ToolBar
         name={TOOL_NAME}
-        links={onQuestion ? [] : [
+        links={onQuestion ? [{ href: '/tools', label: 'All tools' }] : [
           { href: stepHref(PROGRAM_STEP), label: 'Check a form' },
           { href: stepHref(NEED), label: 'Need a form?' },
           { href: stepHref(LETTER_STEP), label: 'Letter' },
           { href: stepHref(MODEL), label: 'Model form' },
           { href: '#tool-about-title', label: 'How it works' },
+          { href: '/tools', label: 'All tools' },
         ]}
       />
       {screen}
@@ -776,10 +780,12 @@ export default function MedicalExemptionFormChecker() {
             <li>
               For Medicaid, a form that asks whether the person is in one of the five groups follows the rule. A form that
               also asks whether the condition limits meeting the work rule asks for more. A federal court set that test
-              aside on October 29, 2026 (<SourceLink source={{ ...SOURCES.frailRuling, label: `${SOURCES.frailRuling.label}, Doc. 147` }} />). The rule says a State keeps a list
-              of conditions and a way to ask when one is missing.
+              aside on October 29, 2026 (<SourceLink source={{ ...SOURCES.frailRuling, label: `${SOURCES.frailRuling.label}, Doc. 147` }} />). On December 28,
+              2026, a second court also vacated the 12-month claims look-back, the 5-year substance use recovery cutoff and
+              the limit on signed statements (<SourceLink source={SOURCES.taylorRuling} />). The rule says a State keeps a
+              list of conditions and a way to ask when one is missing.
             </li>
-            <li>We read the rules on their official pages on {longDate(CHECKED_ON)}. They are the federal rules, the least any form can ask for. The agency that runs SNAP or Medicaid where you live can ask for more. Check with the agency that gave you the form.</li>
+            <li>We read the rules on their official pages on {longDate(CHECKED_ON)}, and updated this on {longDate(SOURCES.taylorRuling.checkedOn!)} for a recent court ruling. They are the federal rules, the least any form can ask for. The agency that runs SNAP or Medicaid where you live can ask for more. Check with the agency that gave you the form.</li>
             <li>
               A 2025 federal law changed the exceptions to SNAP's 3-month time limit. People whose health keeps them from
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).

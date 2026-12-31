@@ -5,9 +5,10 @@
 The site has repeatable checks, including browser regressions. The Cloudflare
 Pages build runs them: its build command is `pnpm run ci:cloudflare`, which
 downloads the test browser, then runs type checks, lint, all tests, the site
-build, the dependency audit and a Trivy security scan. A failed check stops the build, so pull requests show a pass or
-fail and a failing `main` never publishes. Semaphore and GitHub Actions are no
-longer used (Actions stopped when the account's free minutes ran out).
+build, the dependency audit and a Trivy security scan. A failed check stops the
+Cloudflare build. Separately, [GitHub Actions](../.github/workflows/ci.yml) runs
+the full verifier (`bash scripts/verify.sh --full`) on pushes and pull requests
+targeting `main`. Semaphore is no longer used.
 
 ## Run the same checks locally and in CI
 
@@ -28,7 +29,7 @@ pnpm run licenses:report
 ```
 
 `pnpm run ci` runs the full workspace typecheck, the existing lint command,
-tests, both current website builds, and the shared API build. `lint` combines
+tests, the website build, and the shared API build. `lint` combines
 TypeScript checking with `lint:security`: a focused ESLint security baseline
 covering the site, its server, the shared API, mailer and shared helpers.
 It rejects dynamic execution, unsafe regular expressions and unsafe legacy
@@ -39,7 +40,7 @@ accessibility lint configuration.
 | --- | --- |
 | `artifacts/applied-policy-systems` | Pages Functions, validation, origin/security headers, AI budgets, mocked model/email failures, demo logic, copy and documentation |
 | `apps/mailer` | Private mail Worker validation and send behavior |
-| LLC browser smoke | Real public routes at 390px and 1280px, one main/title, runtime errors and horizontal overflow |
+| LLC browser smoke | Real public routes at 390px, 768px and 1280px, one main/title, runtime errors and horizontal overflow |
 | `artifacts/api-server` | Built service startup, `/api/healthz` contract and absent routes |
 | Root scripts | Documentation sync, retention script safety, development wiring, memory rules and dependency-license policy |
 

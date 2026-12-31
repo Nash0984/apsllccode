@@ -3,6 +3,8 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { GridContainer, Header, NavMenuButton, PrimaryNav, Title } from '@trussworks/react-uswds';
 import FocusTrap from 'focus-trap-react';
 import { BrandMark } from './BrandMark';
+import { RouteErrorBoundary } from './RouteErrorBoundary';
+import { prefetchRoute } from '../routes/loaders';
 
 export const NAV_ITEMS = [
   { to: '/services', label: 'Services' },
@@ -18,48 +20,53 @@ const FOOTER_ITEMS = [...NAV_ITEMS, { to: '/privacy', label: 'Privacy' }, { to: 
 
 function SiteFooter() {
   return (
-  <footer className="usa-footer usa-footer--slim">
-    <div className="usa-footer__primary-section">
-      <GridContainer>
-        <div className="grid-row grid-gap">
-          <div className="mobile-lg:grid-col-8">
-            <nav className="usa-footer__nav" aria-label="Footer navigation">
-              <ul className="grid-row grid-gap">
-                {FOOTER_ITEMS.map((item) => (
-                  <li key={item.to} className="mobile-lg:grid-col-auto usa-footer__primary-content">
-                    <Link className="usa-footer__primary-link" to={item.to}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+    <footer className="usa-footer usa-footer--slim">
+      <div className="usa-footer__primary-section">
+        <GridContainer>
+          <div className="grid-row grid-gap">
+            <div className="mobile-lg:grid-col-8">
+              <nav className="usa-footer__nav" aria-label="Footer">
+                <ul className="grid-row grid-gap">
+                  {FOOTER_ITEMS.map((item) => (
+                    <li key={item.to} className="mobile-lg:grid-col-auto usa-footer__primary-content">
+                      <Link
+                        className="usa-footer__primary-link"
+                        to={item.to}
+                        onMouseEnter={() => { prefetchRoute(item.to); }}
+                        onFocus={() => { prefetchRoute(item.to); }}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+            <div className="mobile-lg:grid-col-4">
+              <address className="usa-footer__address">
+                <div className="usa-footer__contact-info">
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                </div>
+              </address>
+            </div>
           </div>
-          <div className="mobile-lg:grid-col-4">
-            <address className="usa-footer__address">
-              <div className="usa-footer__contact-info">
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-              </div>
-            </address>
-          </div>
-        </div>
-      </GridContainer>
-    </div>
-    <div className="usa-footer__secondary-section">
-      <GridContainer>
-        <p className="margin-0">
-          Copyright {new Date().getFullYear()} Applied Policy Systems LLC, Philadelphia, Pennsylvania
-        </p>
-      </GridContainer>
-    </div>
-  </footer>
+        </GridContainer>
+      </div>
+      <div className="usa-footer__secondary-section">
+        <GridContainer>
+          <p className="margin-0">
+            Copyright {new Date().getFullYear()} Applied Policy Systems LLC, Philadelphia, Pennsylvania
+          </p>
+        </GridContainer>
+      </div>
+    </footer>
   );
 }
 
 /** Shown while a page's code downloads. */
 function PageLoading() {
   return (
-    <GridContainer className="padding-y-6">
+    <GridContainer className="padding-y-6" data-page-loading="true">
       <p className="font-body-md" role="status">
         Loading the page...
       </p>
@@ -112,6 +119,8 @@ export function Layout() {
       key={item.to}
       to={item.to}
       className={({ isActive }) => `usa-nav__link${isActive ? ' usa-current' : ''}`}
+      onMouseEnter={() => { prefetchRoute(item.to); }}
+      onFocus={() => { prefetchRoute(item.to); }}
     >
       <span>{item.label}</span>
     </NavLink>
@@ -175,7 +184,7 @@ export function Layout() {
             >
               <PrimaryNav
                 id="primary-navigation"
-                aria-label="Primary navigation"
+                aria-label="Primary"
                 items={navItems}
                 mobileExpanded={expanded}
                 onToggleMobileNav={() => { setExpanded(false); }}
@@ -186,10 +195,12 @@ export function Layout() {
       </Header>
 
       <main id="main-content" ref={mainRef} tabIndex={-1}>
-        {/* Every page except Home loads on demand, so the tools' code is not in the main bundle. */}
-        <Suspense fallback={<PageLoading />}>
-          <Outlet />
-        </Suspense>
+        <RouteErrorBoundary resetKey={location.pathname}>
+          {/* Every page except Home loads on demand, so the tools' code is not in the main bundle. */}
+          <Suspense fallback={<PageLoading />}>
+            <Outlet />
+          </Suspense>
+        </RouteErrorBoundary>
       </main>
 
       <SiteFooter />

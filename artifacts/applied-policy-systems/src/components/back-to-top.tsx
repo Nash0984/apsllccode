@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { Icon } from '@trussworks/react-uswds';
 
 /**
  * A "Back to top" link that stays at the bottom of the screen once the reader has scrolled a full screen, as the
@@ -23,15 +23,15 @@ export function BackToTop() {
 
   const toTop = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    // The page's own scroll-behavior decides smooth or instant, so reduced motion stays instant.
-    window.scrollTo({ top: 0 });
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
     document.getElementById('main-content')?.focus({ preventScroll: true });
   };
 
   return (
     <div className="back-to-top" hidden={!shown}>
       <a href="#main-content" onClick={toTop} data-testid="link-back-to-top">
-        <ArrowUp size={16} aria-hidden="true" /> Back to top
+        <Icon.ArrowUpward aria-hidden={true} focusable={false} /> Back to top
       </a>
     </div>
   );

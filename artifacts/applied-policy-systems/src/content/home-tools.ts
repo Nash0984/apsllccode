@@ -1,6 +1,6 @@
 /**
- * The four tools that run in the visitor's browser, as the front page lists them. The Tools page holds the full
- * rows, tools that open on their own sites and the program case system, which has no public address yet.
+ * The browser-based tools listed on the front page. The Tools page holds the full
+ * rows, the tools that open on their own sites and the program case system, which has no public address yet.
  * Every entry here links to a working tool, so the front page claims nothing the site cannot show. A test keeps each
  * name and address in step with the Tools page.
  */

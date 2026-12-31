@@ -87,22 +87,16 @@ function useScrollToLinkedSection() {
   useEffect(() => {
     const id = hashTarget();
     if (!id || !('MutationObserver' in window)) return undefined;
-    let observer: MutationObserver | undefined;
-    let resizes: ResizeObserver | undefined;
-    let timer: number | undefined;
     const readerEvents = ['wheel', 'touchmove', 'keydown', 'pointerdown', 'hashchange'] as const;
-    const stop = () => {
-      observer?.disconnect();
-      resizes?.disconnect();
-      window.clearTimeout(timer);
-      readerEvents.forEach((name) => window.removeEventListener(name, stop));
-    };
     const align = () => {
       const target = document.getElementById(id);
-      if (target && Math.abs(target.getBoundingClientRect().top) > 1) target.scrollIntoView();
+      if (target && Math.abs(target.getBoundingClientRect().top) > 1) {
+        target.scrollIntoView({ behavior: 'instant' });
+      }
     };
+    let resizes: ResizeObserver | undefined;
     align();
-    observer = new MutationObserver(align);
+    const observer = new MutationObserver(align);
     observer.observe(document.body, { childList: true, subtree: true });
     // Web fonts and images move the section without changing the page's elements, so a change in the page's
     // size re-aligns it too.
@@ -110,7 +104,13 @@ function useScrollToLinkedSection() {
       resizes = new ResizeObserver(align);
       resizes.observe(document.body);
     }
-    timer = window.setTimeout(stop, SECTION_WAIT_MS);
+    const stop = () => {
+      observer.disconnect();
+      resizes?.disconnect();
+      window.clearTimeout(timer);
+      readerEvents.forEach((name) => window.removeEventListener(name, stop));
+    };
+    const timer = window.setTimeout(stop, SECTION_WAIT_MS);
     // The reader moving the page or choosing another section themselves wins over the wait.
     readerEvents.forEach((name) => window.addEventListener(name, stop, { passive: true }));
     return stop;
@@ -118,15 +118,33 @@ function useScrollToLinkedSection() {
 }
 
 /**
- * The same list as on grahamoneill.com. The list of a long page's sections, after the USWDS in-page navigation and the GOV.UK contents list. It sits
- * above the content on a phone and stays beside it on a wide screen, and marks the section the reader is on.
+ * A long page's section list, after the USWDS in-page navigation and the GOV.UK contents list. On a phone it
+ * opens from a compact button; on a wide screen it stays beside the content and marks the section in view.
  */
 export function OnThisPage({ items, testId, title = 'On this page' }: { items: readonly PageIndexItem[]; testId?: string; title?: string }) {
   const current = useCurrentSection(items.map((item) => item.id));
+  const [expanded, setExpanded] = useState(false);
   useScrollToLinkedSection();
   const titleId = `${testId ?? 'page-index'}-title`;
   return (
-    <nav className="page-index" id="on-this-page" aria-labelledby={titleId} data-testid={testId}>
+    <>
+      <button
+        type="button"
+        className="page-index-toggle"
+        aria-controls="on-this-page"
+        aria-expanded={expanded}
+        data-testid={testId ? `${testId}-toggle` : undefined}
+        onClick={() => setExpanded((open) => !open)}
+      >
+        <span>{title}</span>
+        <span className="page-index-toggle-icon" aria-hidden="true" />
+      </button>
+      <nav
+        className={`page-index${expanded ? ' page-index--open' : ''}`}
+        id="on-this-page"
+        aria-labelledby={titleId}
+        data-testid={testId}
+      >
       <h2 id={titleId} className="page-index-title">{title}</h2>
       <ol>
         {items.map((item) => (
@@ -139,7 +157,8 @@ export function OnThisPage({ items, testId, title = 'On this page' }: { items: r
           </li>
         ))}
       </ol>
-    </nav>
+      </nav>
+    </>
   );
 }
 

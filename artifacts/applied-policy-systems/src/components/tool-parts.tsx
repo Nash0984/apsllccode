@@ -240,7 +240,7 @@ export function ToolFacts({ facts }: { facts: { term: string; detail: ReactNode 
  * The closing section of a tool page: how it works, what it was checked against and what it leaves out. It starts
  * closed so the tool keeps the screen, and opens when a link points at it.
  */
-export function ToolAbout({ children }: { children: ReactNode }) {
+export function ToolAbout({ children, heading = 'How this tool works', headingLang }: { children: ReactNode; heading?: string; headingLang?: string }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const openOnLink = () => { if (window.location.hash === '#tool-about-title') setOpen(true); };
@@ -250,8 +250,8 @@ export function ToolAbout({ children }: { children: ReactNode }) {
   }, []);
   return (
     <details className="tool-about" open={open} onToggle={(event) => { setOpen(event.currentTarget.open); }}>
-      <summary id="tool-about-title"><h2>How this tool works</h2></summary>
-      {children}
+      <summary id="tool-about-title" lang={headingLang}><h2>{heading}</h2></summary>
+      <div className="tool-about-panel" hidden={!open}>{children}</div>
     </details>
   );
 }
@@ -260,10 +260,10 @@ export function ToolAbout({ children }: { children: ReactNode }) {
  * The tool's own bar under the site header, after the GOV.UK service navigation pattern: the tool's name and
  * links to its parts. It stays in view while the visitor works down the page.
  */
-export function ToolBar({ name, links }: { name: string; links: { href: string; label: string }[] }) {
+export function ToolBar({ name, links, lang }: { name: string; links: { href: string; label: string }[]; lang?: string }) {
   return (
-    <nav className="tool-bar" aria-label={name}>
-      <a className="tool-bar-name" href="#main">{name}</a>
+    <nav className="tool-bar" aria-label={name} lang={lang}>
+      <a className="tool-bar-name" href="#main-content">{name}</a>
       {/* An empty list reads to a screen reader as "list, 0 items", so a tool with no parts to link leaves it out. */}
       {links.length > 0 && (
         <ul>

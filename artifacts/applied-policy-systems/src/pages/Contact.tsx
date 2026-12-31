@@ -145,14 +145,28 @@ export default function Contact() {
     setStatus(next);
   }
 
+  function clearFieldError(name: FieldName) {
+    setErrors((prev) => {
+      if (!prev[name]) return prev;
+      const next = { ...prev };
+      delete next[name];
+      return next;
+    });
+  }
+
   const inputClass = (invalid: boolean) => `usa-input${invalid ? ' usa-input--error' : ''}`;
 
   return (
-    <GridContainer className="padding-y-6">
-      <h1 className="font-heading-2xl margin-top-0">Contact</h1>
-      <p className="usa-intro measure-5">
-        Tell us which program you run, where cases get stuck and what decision or deadline you're facing. A few sentences are enough to start.
-      </p>
+    <>
+      <section className="site-page-head">
+        <GridContainer>
+          <h1>Contact</h1>
+          <p className="usa-intro measure-5">
+            Tell us which program you run, where cases get stuck and what decision or deadline you're facing. A few sentences are enough to start.
+          </p>
+        </GridContainer>
+      </section>
+      <GridContainer className="padding-y-6">
       <p className="measure-5">
         We'll reply by email to answer your question or set up a short scoping conversation. Please don't include tax
         returns, case files or other sensitive records. You can also email{' '}
@@ -184,7 +198,7 @@ export default function Contact() {
             <div className="usa-alert__body">
               <h2 className="usa-alert__heading">Delivery not confirmed</h2>
               <p className="usa-alert__text">
-                We could not confirm whether your message was delivered. It may still have reached us. To avoid a
+                We couldn't confirm whether your message was delivered. It may still have reached us. To avoid a
                 duplicate, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> before trying again.
               </p>
             </div>
@@ -214,6 +228,7 @@ export default function Contact() {
               required
               aria-describedby={describedBy}
               aria-invalid={invalid}
+              onChange={() => { clearFieldError('name'); }}
             />
           )}
         </Group>
@@ -225,11 +240,13 @@ export default function Contact() {
               id="email"
               name="email"
               type="email"
+              inputMode="email"
               autoComplete="email"
               maxLength={CONTACT_LIMITS.email}
               required
               aria-describedby={describedBy}
               aria-invalid={invalid}
+              onChange={() => { clearFieldError('email'); }}
             />
           )}
         </Group>
@@ -246,6 +263,7 @@ export default function Contact() {
               required
               aria-describedby={describedBy}
               aria-invalid={invalid}
+              onChange={() => { clearFieldError('organization'); }}
             />
           )}
         </Group>
@@ -260,6 +278,7 @@ export default function Contact() {
               required
               aria-describedby={describedBy}
               aria-invalid={invalid}
+              onChange={() => { clearFieldError('topic'); }}
             >
               <option value="">Choose a topic</option>
               {TOPICS.map((topic) => (
@@ -283,6 +302,7 @@ export default function Contact() {
                 className={invalid ? 'usa-input--error' : undefined}
                 aria-describedby={[describedBy, 'message-info'].filter(Boolean).join(' ')}
                 aria-invalid={invalid}
+                onChange={() => { clearFieldError('message'); }}
               />
             </div>
           )}
@@ -303,6 +323,7 @@ export default function Contact() {
           We use what you send only to reply to you. <Link className="usa-link" to="/privacy">Read how we handle it</Link>.
         </p>
       </form>
-    </GridContainer>
+      </GridContainer>
+    </>
   );
 }

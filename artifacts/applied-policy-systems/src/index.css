@@ -15,6 +15,7 @@
 
 /* Brand layer on top of USWDS. Colors match the theme in styles/uswds-theme.scss. */
 :root {
+  color-scheme: light;
   --aps-teal: #00687d;
   --aps-teal-dark: #0b4778;
   --aps-ink: #112f4e;
@@ -90,15 +91,17 @@
 
 .site-hero__title {
   margin: 0.75rem 0 1rem;
-  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-size: clamp(2.1rem, 1.4rem + 2.5vw, 3.4rem);
   line-height: 1.15;
   color: #fff;
+  text-wrap: balance;
 }
 
 .site-hero__lede {
   max-width: 40rem;
   font-size: 1.25rem;
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .site-hero__source {
@@ -145,6 +148,18 @@
   box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 6px 18px rgb(17 47 78 / 6%);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .site-card {
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .site-card:hover {
+    border-color: #b7c4cc;
+    border-top-color: var(--aps-teal-dark);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 8%), 0 10px 24px rgb(17 47 78 / 10%);
+  }
+}
+
 .service-icon {
   display: inline-flex;
   align-items: center;
@@ -155,6 +170,20 @@
   background: var(--aps-mist);
   border-radius: 50%;
 }
+
+.site-actions,
+.site-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.site-actions .usa-button,
+.site-cta__actions .usa-button {
+  margin-right: 0;
+}
+
 .site-cta {
   background: var(--aps-ink);
   color: #fff;
@@ -162,22 +191,44 @@
 
 .site-cta h2 {
   color: #fff;
+  text-wrap: balance;
 }
 
-.site-cta .usa-button {
+.site-cta .usa-button:not(.usa-button--outline) {
   color: var(--aps-ink);
   background: var(--aps-gold);
 }
 
-.site-cta .usa-button:hover {
+.site-cta .usa-button:not(.usa-button--outline):hover {
   color: var(--aps-ink);
   background: #e5a000;
+}
+
+.site-cta .usa-button--outline.usa-button--inverse {
+  color: #fff;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.site-cta .usa-button--outline.usa-button--inverse:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 12%);
+  box-shadow: inset 0 0 0 2px #fff;
 }
 
 .site-page-head {
   padding: 2.25rem 0 1.75rem;
   background: var(--aps-mist);
   border-bottom: 1px solid #c5e8ee;
+}
+
+.site-page-head h1 {
+  text-wrap: balance;
+}
+
+.site-page-head .usa-intro,
+.usa-prose p {
+  text-wrap: pretty;
 }
 
 .site-jumplinks {
@@ -221,39 +272,6 @@
 .usa-file-input__drag-text,
 .usa-file-input__choose {
   font-size: 1rem;
-}
-
-/* Status messages from ToastContext. */
-.site-toasts {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  left: 1rem;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
-  pointer-events: none;
-}
-
-.site-toast {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-  max-width: 28rem;
-  margin: 0;
-  padding-right: 1rem;
-  box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
-  pointer-events: auto;
-}
-
-.site-toast__close {
-  flex-shrink: 0;
-  min-height: 2.75rem;
-  min-width: 2.75rem;
 }
 
 /* The brand name stays at 16px on phones; USWDS shrinks it to 14px. */
@@ -320,11 +338,29 @@
   font-weight: 700;
 }
 
+.guide-body h2,
+.guide-table th {
+  text-wrap: balance;
+}
+
+.guide-body p {
+  text-wrap: pretty;
+}
+
+.guide-table th,
+.guide-table td {
+  font-variant-numeric: tabular-nums;
+}
+
 /* On this page: a long page's list of sections, after the USWDS in-page navigation and the GOV.UK contents list.
-   It sits above the content on a phone and beside it, in view, from 64rem up. Same list as on grahamoneill.com. */
+   It opens from a compact control on a phone and sits beside the content, in view, from 64rem up. */
 .page-index-layout { display: grid; gap: 1.5rem; }
 .page-index-main { min-width: 0; }
 .page-index { padding: 1rem 1.1rem; border: 1px solid var(--rule, #dfe1e2); border-radius: 4px; background: #fff; }
+.page-index-toggle { display: none; width: 100%; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: .75rem; padding: .65rem .8rem; border: 1px solid var(--rule, #dfe1e2); border-radius: 4px; background: #fff; color: #1b1b1b; font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1.3; text-align: left; cursor: pointer; }
+.page-index-toggle:focus-visible { outline: .25rem solid #2491ff; outline-offset: 2px; }
+.page-index-toggle-icon { width: .55rem; height: .55rem; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .15s ease; }
+.page-index-toggle[aria-expanded="true"] .page-index-toggle-icon { transform: rotate(225deg) translateY(-2px); }
 .page-index-title { margin: 0 0 .5rem; color: #565c65; font-size: .85rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .page-index ol { display: grid; gap: .1rem; margin: 0; padding: 0; list-style: none; }
 .page-index li { max-width: none; margin: 0; }
@@ -332,7 +368,16 @@
 .page-index a:hover { background: #f0f0f0; text-decoration: underline; text-underline-offset: .2em; }
 .page-index a:focus-visible { outline: .25rem solid #2491ff; outline-offset: 2px; }
 .page-index a[aria-current] { border-left-color: var(--aps-teal); background: #f0f0f0; color: #1b1b1b; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .page-index-toggle-icon { transition: none; }
+}
+@media (max-width: 63.999rem) {
+  .page-index-toggle { display: flex; }
+  .page-index { display: none; }
+  .page-index.page-index--open { display: block; }
+}
 @media (min-width: 64rem) {
+  .page-index-toggle { display: none; }
   .page-index-layout { grid-template-columns: minmax(0, 1fr) 16rem; gap: 2.5rem; align-items: start; }
   .page-index { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
   .page-index-main { grid-column: 1; grid-row: 1; }
@@ -362,3 +407,45 @@
   body.guide-print-one-page .guide-one-page__note { margin: 8pt 0 0; font-size: 8.5pt; }
   .guide-blank { display: inline-block; min-width: 6.5em; }
 }
+
+/* Forced colors: restore clear structural, active-state, and focus boundaries when backgrounds and shadows are stripped. */
+@media (forced-colors: active) {
+  .site-hero,
+  .site-cta {
+    border-top: 2px solid CanvasText;
+    border-bottom: 2px solid CanvasText;
+  }
+
+  .site-page-head {
+    border-bottom: 2px solid CanvasText;
+  }
+
+  .site-card,
+  .page-index {
+    border-color: CanvasText;
+  }
+
+  .service-icon {
+    border: 1px solid CanvasText;
+  }
+
+  .page-index a[aria-current] {
+    border-left-color: Highlight;
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  .back-to-top a,
+  .site-cta .usa-button {
+    border: 1px solid ButtonText;
+  }
+
+  .site-brand:focus-visible,
+  .guide-table-scroll:focus-visible,
+  .page-index-toggle:focus-visible,
+  .page-index a:focus-visible,
+  .back-to-top a:focus-visible {
+    outline-color: Highlight;
+  }
+}
+

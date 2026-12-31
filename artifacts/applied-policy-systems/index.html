@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#112f4e" />
     <!-- page-metadata -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -14,16 +16,53 @@
         "@type": "Organization",
         "name": "Applied Policy Systems",
         "legalName": "Applied Policy Systems LLC",
+        "description": "Philadelphia consulting firm helping public agencies put benefit and tax rules into practice, keep eligible people enrolled, and pay benefits accurately, with public tools, cited guides, and a benefit and tax rules API.",
         "url": "https://appliedpolicysystems.com/",
         "logo": "https://appliedpolicysystems.com/favicon.svg",
         "image": "https://appliedpolicysystems.com/og-image.png",
         "email": "contact@appliedpolicysystems.com",
+        "sameAs": [
+          "https://github.com/Nash0984",
+          "https://github.com/Nash0984/apsllccode"
+        ],
+        "knowsAbout": [
+          "SNAP eligibility rules",
+          "Medicaid eligibility rules",
+          "VITA tax preparation",
+          "Rules as code",
+          "Public benefits administration",
+          "Benefit and Tax Rules API"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "contact@appliedpolicysystems.com",
+          "contactType": "customer service",
+          "url": "https://appliedpolicysystems.com/contact"
+        },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Philadelphia",
           "addressRegion": "PA",
           "addressCountry": "US"
         },
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Benefit and tax rule implementation consulting",
+              "serviceType": "Public benefits and tax systems consulting"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Vendor-independent requirements and procurement verification",
+              "serviceType": "Eligibility systems requirements and testing"
+            }
+          }
+        ],
         "founder": {
           "@type": "Person",
           "name": "Graham O'Neill",
@@ -33,8 +72,8 @@
     </script>
   </head>
   <body>
-    <noscript>This site needs JavaScript. You can email contact@appliedpolicysystems.com.</noscript>
     <div id="root"><!-- page-content --></div>
+    <noscript>Interactive tools and the contact form on this site require JavaScript. Informational pages and guides are readable without it, or you can email contact@appliedpolicysystems.com.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

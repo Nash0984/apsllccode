@@ -1,75 +1,50 @@
 # Demo tools
 
-The `/demos` page leads with **two separate browser-only system simulations**.
-They represent selected source-supported workflows, not the whole source
-applications. The existing three AI experiments remain below them.
+On November 28, 2026, the `/tools` page replaced the former `/demos` page. Legacy
+redirects from `/demos` were later removed, so `/demos` now returns HTTP `404`.
+This page keeps the GitBook route alive as a current overview of `/tools` and an
+archive note for the retired `/demos` page.
 
-Use fictional data only. None of these prototypes is approved for production
-or real household records. No result is an official decision or legal advice.
+Use fictional or sample data only. None of the tools on `/tools` is an official
+eligibility decision, legal advice, or approved for real household case records.
 
-## Income verification
+## Current public tools on `/tools`
 
-The applicant selects a fictional employer record or pay stub and bounded
-household facts. An employer record supplies fixed wages of $1,200; a pay stub
-requires worker confirmation. The worker inspects evidence, a deterministic
-calculation with cited steps, and records a matching simulated approval or denial.
-Escalation, supervisor return and worker reopening are included. Actions and
-decision snapshots can be downloaded as synthetic JSON.
+Four tools run directly in the visitor's browser without sending entries to
+Applied Policy Systems or any agency:
 
-The calculation uses FY2026 source fixtures, October 1, 2025 through September
-30, 2026. Only MD/PA demo jurisdictions are offered as supported; unsupported
-dates and jurisdictions stop explicitly. The federal tables are not a complete
-state eligibility model. Rounding follows the source; citations are not legal
-validation. No nonfinancial eligibility or real employer/agency lookup occurs.
+- **Tax Help and Benefits in One Visit** (`/tools/tax-credits-and-benefits-screening`):
+  tax year 2026 federal refund estimates plus SNAP, Medicaid, CHIP, WIC, LIHEAP,
+  school meals, Summer EBT, and TANF checks.
+- **Benefits by Immigration Status** (`/tools/benefits-by-immigration-status`):
+  green card, I-94, and work-permit code lookup across 19 federal programs under
+  H.R. 1 and T.D. 10064.
+- **Medical Exemption Form Checker** (`/tools/medical-exemption-form-checker`):
+  checks SNAP and Medicaid medical exemption forms against federal rules and
+  offers a printable model form, provider letter, and offline HTML copy.
+- **Plain Language Benefits Glossary** (`/tools/plain-language-public-benefits-glossary`):
+  plain-language term definitions, notice linting, SMS checks, IRS cure
+  checklists, and an offline HTML copy.
 
-## SNAP quality control
+Five linked systems open on their own sites (Tax and Benefits Policy Navigator,
+Free Tax Prep Roundtable, VITA Tax Preparation Practice Site, Community Partner
+Reporting System, and Benefits Quality Control System). The Benefits Program
+Case System has walkthrough videos on `/tools` and no public address yet. See
+the live `/tools` page and the [API reference](api.md) for current details and
+hosting boundaries.
 
-This is the independent `qc_platform` system, not the income application or
-JAWN's QC variant. A reviewer follows Open, Field investigation, Determination
-and File assembly; a supervisor returns or clears the review; a director drafts
-and simulates release. Evidence, comparison, finding and file assembly gates
-cannot be skipped. Fresh authentication is simulated, not real authentication.
+## Retired `/demos` AI endpoints
 
-One active, equal-amount case supports a no-error finding: $144 certified and
-$144 reviewed. These are fixed synthetic amounts, not a QC benefit calculation.
-Negative cases, nonpayment errors, tolerances, learned second-look results,
-cryptographic audit verification and real transmission are not simulated.
+The former `/demos` page also linked to four browser actions backed by five
+Cloudflare Pages Functions under `artifacts/applied-policy-systems/functions/api/ai/`:
 
-The source README labels thresholds unverified placeholders. Its newer
-November 10, 2026 readiness note records checks of 16 figures but retains Kansas
-period-applicability and agency-scanner approval gaps. Neither authorizes real data.
+- `POST /api/ai/evaluate`: document analysis (JPG, PNG, or PDF under 5 MB).
+- `POST /api/ai/route`: policy question routing to a curated rule node or `UNKNOWN`.
+- `POST /api/ai/extract-logic`: statutory text to SMT-LIB2 and JSON draft output.
+- `POST /api/ai/analyze-audit`: session log conflict review.
+- `POST /api/ai/chat-detailed`: multi-turn policy question endpoint.
 
-## Browser records
-
-Each system has its own role state, records, reset and local JSON download.
-It makes no requests and stores nothing on a server. Refreshing or leaving the
-page loses the simulation; download first to retain it. Neither system uses the
-AI experiments' case ID or session log.
-
-## Focused AI experiments
-
-These send submitted content to Google's Gemini model. Set a fictional case ID
-in the experiments area before using them. The ID itself is not sent; it groups
-local activity. Changing the ID clears the log, so download first to retain it.
-
-- **Document analysis:** JPG, PNG or PDF under 5 MB. Five topics have targeted
-  prompts: identity/citizenship, residency, earned income, assets and ABAWD work.
-  Four unsupported topics are visible but disabled and rejected by the endpoint.
-  Prompts contain unverified, simplified assertions. Persona changes wording,
-  not security or statutory coverage. Scores are model estimates, not verification.
-- **Policy questions:** Gemini suggests one of three curated rules (overtime,
-  student exemptions or utility deductions), or `UNKNOWN`. Explanations are
-  preset. Service and malformed-model failures report errors, not an unmatched
-  question. Invalid requested node lists are rejected without fallback.
-- **Rule to logic:** Gemini drafts SMT-LIB2 and JSON from the pasted text. The
-  session-log reference selector labels the output and log only; it is not sent
-  to the model. No solver checks the draft. The last 20 distinct trimmed-text
-  requests are cached in memory; failures are evicted.
-- **Session log review:** optional explicit request to `POST /api/ai/analyze-audit`
-  after two events. Event contents go to Gemini, but the case ID does not.
-  Possible conflicts are an AI draft, not an audit finding.
-
-Session log download saves JSON locally and calls no endpoint.
-
-See [source selection and fidelity evidence](demos/evidence.md) for pinned
-sources, workflow mapping, exclusions and verification boundaries.
+Those five endpoints remain deployed and covered by automated tests, but no
+current page under `artifacts/applied-policy-systems/src/` calls them. See
+[source selection and fidelity evidence](demos/evidence.md) for pinned sources,
+workflow mapping, exclusions, and historical verification boundaries.

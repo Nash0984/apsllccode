@@ -2,18 +2,22 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium } from 'playwright';
 import { build, preview } from 'vite';
 import { chromiumExecutablePath } from './chromium-path.mjs';
 
+const require = createRequire(import.meta.url);
+
 // Exercise the real app as visitors get it: the production build, served by Vite's preview server.
 // The dev server compiles the USWDS styles and dependencies on the first page load, which can take
 // longer than Playwright's 30 second navigation timeout on a slow build machine.
 const llcRoot = fileURLToPath(new URL('../', import.meta.url));
 
-test('APS public pages render with unique page metadata on phone and desktop', { timeout: 120_000 }, async (t) => {
+test('APS public pages render with unique metadata on phone, tablet and desktop', { timeout: 240_000 }, async (t) => {
+  const axeSource = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
   const outDir = await mkdtemp(join(tmpdir(), 'aps-browser-pages-'));
   t.after(() => rm(outDir, { recursive: true, force: true }));
   const config = { root: llcRoot, base: '/', build: { outDir }, logLevel: 'error' };
@@ -22,16 +26,28 @@ test('APS public pages render with unique page metadata on phone and desktop', {
   // 280 KB raw after dropping the unused components and the responsive utility variants; the full package was 668 KB.
   // Every USWDS class a component names must still have a rule, or a page would silently lose its styles.
   const assets = join(outDir, 'assets');
-  const stylesheets = (await readdir(assets)).filter((file) => file.endsWith('.css'));
+  const assetFiles = await readdir(assets);
+  const stylesheets = assetFiles.filter((file) => file.endsWith('.css'));
+  assert.deepEqual(assetFiles.filter((file) => /roboto-mono/i.test(file)), [], 'no unused Roboto Mono font files are emitted');
   const css = (await Promise.all(stylesheets.map((file) => readFile(join(assets, file), 'utf8')))).join('\n');
   const mainCss = await readFile(join(assets, stylesheets.find((file) => file.startsWith('index-'))), 'utf8');
-  assert.ok(mainCss.length < 340_000, `the main stylesheet is ${mainCss.length} bytes; the budget is 340000`);
+  assert.ok(mainCss.length < 250_000, `the main stylesheet is ${mainCss.length} bytes; the budget is 250000`);
   const selectors = new Set([...css.matchAll(/\.((?:[\w-]|\\.)+)/g)].map((match) => match[1].replaceAll('\\', '')));
   const sourceFiles = (await readdir(join(llcRoot, 'src'), { recursive: true })).filter((file) => /\.tsx?$/.test(file));
   const usedClasses = new Set();
+  const uswdsUtilityPattern = /^(?:bg-base-|border-(?:base-|top-1px$)|display-|flex-align-|font-(?:body|heading)-|margin-(?:0$|top-|bottom-|y-)|measure-|padding-(?:top-|y-)|text-(?:base-|bold$|primary$))/;
   for (const file of sourceFiles) {
     const text = await readFile(join(llcRoot, 'src', file), 'utf8');
     for (const match of text.matchAll(/(?<![\w-])((?:mobile-lg|tablet-lg|tablet|desktop):[a-z0-9-]+|usa-[a-z0-9_-]+)/g)) usedClasses.add(match[1]);
+    for (const attr of text.matchAll(/className\s*=\s*(?:"([^"]+)"|'([^']+)'|\{`([^`]+)`\})/g)) {
+      const value = (attr[1] ?? attr[2] ?? attr[3] ?? '').replaceAll(/\$\{[^}]*\}/g, ' ');
+      for (const token of value.split(/\s+/)) {
+        if (uswdsUtilityPattern.test(token)) usedClasses.add(token);
+      }
+    }
+    for (const lit of text.matchAll(/'([a-z0-9-]+)'/g)) {
+      if (uswdsUtilityPattern.test(lit[1])) usedClasses.add(lit[1]);
+    }
   }
   const unstyled = [...usedClasses].filter((name) => !selectors.has(name) && !(name.endsWith('-') && [...selectors].some((s) => s.startsWith(name))));
   // usa-character-count is only a hook that react-uswds' CharacterCount styles through its own parts.
@@ -45,18 +61,22 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     args: ['--no-sandbox'],
   });
   t.after(() => browser.close());
-  for (const width of [390, 1280]) {
+  for (const width of [390, 768, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
-    // Vite's preview server has no contact API behind it, so the contact page's settings request gets the
-    // answer the local development contact server gives, in place of a refused proxy connection.
+    // Vite's preview server has no API behind it, so settings requests get local answers instead of 404 HTML.
     await page.route('**/api/contact', (route) => route.fulfill({ json: { mode: 'development' } }));
+    await page.route('**/api/tool-links', (route) => route.fulfill({ json: { links: {} } }));
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
     try {
-      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
+      for (const route of ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefit-cliff-explorer', '/tools/cross-enrollment-pathway-planner', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/denial-cure-and-fair-hearing-calculator', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/guides/medicaid-community-engagement-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
         await page.goto(`${base}${route}`);
-        await page.getByRole('heading', { level: 1 }).waitFor();
+        await page.waitForFunction(() => (
+          document.getElementById('root')?.dataset.appMounted === 'true'
+          && Boolean(document.querySelector('#root main h1'))
+          && !document.querySelector('#root [data-page-loading]')
+        ));
         assert.equal(await page.getByRole('main').count(), 1, `${route}: one main landmark`);
         assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1, `${route}: one page title`);
         const description = page.locator('head meta[name="description"]');
@@ -69,15 +89,43 @@ test('APS public pages render with unique page metadata on phone and desktop', {
         assert.ok(await page.evaluate(() =>
           document.documentElement.scrollWidth <= window.innerWidth + 1,
         ), `${route} overflows at ${width}px`);
+        if (width === 390 || width === 1280) {
+          await page.evaluate(async () => {
+            await document.fonts.ready;
+            const animations = document.getAnimations().filter(
+              (animation) => animation.effect?.getComputedTiming().iterations !== Infinity,
+            );
+            await Promise.all(animations.map((animation) => animation.finished.catch(() => undefined)));
+          });
+          const hasAxe = await page.evaluate(() => Boolean(window.axe));
+          if (!hasAxe) await page.addScriptTag({ content: axeSource });
+          const results = await page.evaluate(() =>
+            window.axe.run({
+              runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+            }),
+          );
+          const summary = results.violations.map((v) => ({
+            id: v.id,
+            impact: v.impact,
+            help: v.help,
+            nodes: v.nodes.slice(0, 5).map((n) => ({ target: n.target, html: n.html.slice(0, 200) })),
+          }));
+          assert.equal(
+            results.violations.length,
+            0,
+            `${route} (${width}px) WCAG 2.2 AA violations:\n${JSON.stringify(summary, null, 2)}`,
+          );
+        }
       }
       assert.deepEqual(errors, [], `No runtime errors at ${width}px`);
     } finally {
       await page.close();
     }
   }
-  // The three tools are the same code as grahamoneill.com's. Walk each on a phone inside this site's router,
-  // including the browser's Back button, which the tools drive with their own history entries.
+  // Walk the browser-based tools on a phone inside this site's router, including the Back button that
+  // the tools drive with their own history entries.
   const tool = await browser.newPage({ viewport: { width: 390, height: 900 } });
+  await tool.route('**/api/tool-links', (route) => route.fulfill({ json: { links: {} } }));
   const toolErrors = [];
   tool.on('pageerror', (error) => toolErrors.push(error.message));
   const fits = () => tool.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
@@ -86,9 +134,19 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // phone and beside it, in view, on a wide screen; Back to top returns to the heading from the guides and pages.
     for (const [width, height] of [[390, 844], [1280, 900]]) {
       await tool.setViewportSize({ width, height });
-      for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'recipient-security-vendor-continuity-and-fair-ai', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'state-access-options']) {
+      for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'recipient-security-vendor-continuity-and-fair-ai', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'medicaid-community-engagement-operational-readiness', 'state-access-options']) {
         await tool.goto(`${base}/guides/${slug}`);
         const index = tool.getByTestId('nav-guide-index');
+        if (width < 1024) {
+          const toggle = tool.getByTestId('nav-guide-index-toggle');
+          await toggle.waitFor();
+          assert.equal(await toggle.getAttribute('aria-expanded'), 'false', `${slug}: the phone index starts closed`);
+          assert.equal(await index.isVisible(), false, `${slug}: closed links are hidden from keyboard navigation`);
+          await toggle.click();
+          assert.equal(await toggle.getAttribute('aria-expanded'), 'true', `${slug}: opening the index updates its state`);
+        } else {
+          assert.equal(await tool.getByTestId('nav-guide-index-toggle').isVisible(), false, `${slug}: desktop keeps the index visible`);
+        }
         await index.getByRole('link').first().waitFor();
         const hrefs = await index.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
         const ids = await tool.locator('.guide-body h2[id]').evaluateAll((headings) => headings.map((heading) => `#${heading.id}`));
@@ -121,7 +179,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
       await tool.locator('.guide-body h2[id]').last().waitFor();
       const back = tool.getByTestId('link-back-to-top');
       assert.equal(await back.isVisible(), false, 'Back to top is hidden at the top');
-      await tool.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight }));
+      await tool.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
       assert.ok(await tool.evaluate(() => window.scrollY > window.innerHeight), 'the guide is longer than two screens');
       await back.waitFor({ state: 'visible' });
       await back.click();
@@ -232,6 +290,47 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     assert.ok(heights.length >= 9, `found ${heights.length} utility answers`);
     heights.forEach((height) => { assert.ok(height >= 24, `an answer is ${height} px tall`); });
 
+    // The EITC asks only the minimum yes/no/not-sure residence facts and keeps them in this tab.
+    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
+    await tool.getByRole('heading', { level: 1 }).waitFor();
+    const previousResults = await tool.evaluate(() => JSON.parse(window.sessionStorage.getItem('tax-credits-and-benefits-screening') ?? 'null')?.results);
+    assert.ok(previousResults, 'the filled sample has cached results before changing an answer');
+    const eitcResidence = tool.getByRole('region', { name: 'Earned Income Tax Credit residence questions' });
+    await eitcResidence.getByTestId('radio-eitc-rule4-yes').waitFor();
+    assert.equal(await eitcResidence.getByTestId('radio-eitc-rule4-yes').isChecked(), true);
+    assert.equal(await eitcResidence.getByTestId('radio-eitc-rule14-yes').isChecked(), true);
+    const childResidence = tool.getByTestId('radio-eitc-child-residence-0-yes');
+    await childResidence.waitFor();
+    assert.equal(await childResidence.isChecked(), true);
+    await tool.setViewportSize({ width: 320, height: 700 });
+    assert.ok(await fits(), 'the EITC residence questions overflow at 320px');
+    await tool.setViewportSize({ width: 390, height: 900 });
+    await tool.getByTestId('radio-eitc-child-residence-0-not_sure').check();
+    await tool.waitForFunction(() => {
+      const saved = JSON.parse(window.sessionStorage.getItem('tax-credits-and-benefits-screening') ?? 'null');
+      return saved?.answers?.household?.people?.[0]?.eitcRule8Met === 'not_sure';
+    });
+    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening?step=review`);
+    await tool.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
+    await tool.getByRole('button', { name: 'See the results' }).click();
+    await tool.getByTestId('row-eitc').getByText('Not estimated').waitFor();
+    assert.equal(await tool.getByTestId('year-row-state').count(), 0, 'a State EITC amount based on an unknown federal amount is withheld');
+    await tool.getByTestId('text-year-eitc-not-determined').waitFor();
+    assert.match(await tool.getByTestId('year-row-refund').innerText(), /Federal refund without EITC/);
+    await tool.getByTestId('pay-goes-up').getByText(/leaves the Earned Income Tax Credit out/).waitFor();
+    await tool.evaluate((oldResults) => {
+      const key = 'tax-credits-and-benefits-screening';
+      const saved = JSON.parse(window.sessionStorage.getItem(key));
+      delete saved.answers.household.eitcRule4Met;
+      delete saved.answers.household.eitcRule14Met;
+      for (const person of saved.answers.household.people) delete person.eitcRule8Met;
+      saved.results = oldResults;
+      window.sessionStorage.setItem(key, JSON.stringify(saved));
+    }, previousResults);
+    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening?step=results`);
+    await tool.getByRole('heading', { level: 1 }).waitFor();
+    assert.equal(await tool.getByTestId('text-screen-refund').count(), 0, 'a result saved before EITC residence questions is not shown');
+
     // The answers follow the visitor's day: on January 1, 2027 an asylee loses the Marketplace credit, so the answer
     // below holds for 2026, as on grahamoneill.com.
     await tool.clock.setFixedTime(new Date('2026-12-26T17:00:00Z'));
@@ -301,21 +400,22 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // The browse list starts as five closed areas, so the page is short; a link to a program opens its area and
     // lands on it, an address with a fragment does the same, and printing opens every area.
     await tool.goto(`${base}/tools/plain-language-public-benefits-glossary`);
-    const areas = tool.locator('details.glossary-area');
+    const areas = tool.locator('section.glossary-area');
+    const openTriggers = tool.locator('.glossary-area-trigger[aria-expanded="true"]');
     await areas.first().waitFor({ state: 'attached' });
     assert.equal(await areas.count(), 5, 'five areas');
-    assert.equal(await tool.locator('details.glossary-area[open]').count(), 0, 'every area starts closed');
+    assert.equal(await openTriggers.count(), 0, 'every area starts closed');
     assert.ok(await tool.evaluate(() => document.documentElement.scrollHeight) < 5000, 'the browse page starts short');
     await tool.getByRole('link', { name: /^Home Energy Help/ }).click();
-    assert.equal(await tool.locator('details.glossary-area[open]').count(), 1, 'the link opens only its area');
+    assert.equal(await openTriggers.count(), 1, 'the link opens only its area');
     assert.ok(await tool.evaluate(() => {
       const target = document.getElementById(window.location.hash.slice(1));
       return document.activeElement === target && target.getBoundingClientRect().top >= 0 && target.getBoundingClientRect().top < window.innerHeight;
     }), 'the link lands on its program');
     await tool.goto(`${base}/tools/plain-language-public-benefits-glossary#area-tax`);
-    await tool.waitForFunction(() => document.getElementById('area-tax').closest('details').open);
+    await tool.waitForFunction(() => document.querySelector('#area-tax > button')?.getAttribute('aria-expanded') === 'true');
     await tool.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
-    assert.equal(await tool.locator('details.glossary-area[open]').count(), 5, 'printing opens every area');
+    assert.equal(await openTriggers.count(), 5, 'printing opens every area');
 
     await tool.goto(`${base}/tools/plain-language-public-benefits-glossary`);
     await tool.getByTestId('input-lookup-search').fill('food stamps');
@@ -345,7 +445,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     // WCAG 1.4.10: at 320 CSS px (a 1280 px window at 400% zoom) the tool pages must not scroll sideways. The sticky
     // tool bar's name once kept its full width and pushed two pages out by 17 and 9 px.
     await tool.setViewportSize({ width: 320, height: 700 });
-    for (const route of ['/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary']) {
+    for (const route of ['/tools/tax-credits-and-benefits-screening', '/tools/benefit-cliff-explorer', '/tools/cross-enrollment-pathway-planner', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/denial-cure-and-fair-hearing-calculator', '/tools/plain-language-public-benefits-glossary']) {
       await tool.goto(`${base}${route}`);
       await tool.getByRole('heading', { level: 1 }).waitFor();
       assert.ok(await fits(), `${route} overflows at 320px`);
@@ -404,10 +504,20 @@ test('APS public pages render with unique page metadata on phone and desktop', {
 
     // Dec 11, 2026: Graham asked for navigation on long pages, Tools here included. The list of tools sits above
     // the rows on a phone and beside them, in view, on a wide screen, and Back to top returns to the heading.
-    for (const [width, height] of [[390, 844], [1280, 900]]) {
+    for (const [width, height] of [[390, 844], [768, 900], [1280, 900]]) {
       await tool.setViewportSize({ width, height });
       await tool.goto(`${base}/tools`);
       const index = tool.getByTestId('nav-tools-index');
+      if (width < 1024) {
+        const toggle = tool.getByTestId('nav-tools-index-toggle');
+        await toggle.waitFor();
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'false', 'the mobile tool index starts closed');
+        assert.equal(await index.isVisible(), false, 'closed tool links are not visible or tabbable');
+        await toggle.click();
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'true', 'opening the tool index updates its state');
+      } else {
+        assert.equal(await tool.getByTestId('nav-tools-index-toggle').isVisible(), false, 'desktop keeps the tool index visible');
+      }
       await index.getByRole('link').first().waitFor();
       const hrefs = await index.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
       const ids = await tool.locator('.tools-list > li > h2').evaluateAll((headings) => headings.map((heading) => `#${heading.id}`));
@@ -434,6 +544,7 @@ test('APS public pages render with unique page metadata on phone and desktop', {
     const caseRow = tool.locator('#tool-program-cases').locator('xpath=ancestor::li');
     assert.equal(await caseRow.getByTestId('link-tool-program-cases-run').innerText(), 'Not available right now');
     assert.equal(await caseRow.getByRole('heading', { level: 2 }).getByRole('link').count(), 0, 'the name links nowhere');
+    await caseRow.locator('.tools-details > summary').click();
     const caseVideos = caseRow.getByRole('region', { name: 'Benefits Program Case System video walkthroughs' });
     assert.equal(await caseVideos.locator('video').count(), 4);
     assert.equal(await caseVideos.getByTestId('video-pc-01-open-a-case').locator('source').getAttribute('src'), '/videos/program-cases/01-open-a-case.mp4');

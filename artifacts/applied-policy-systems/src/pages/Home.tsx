@@ -75,9 +75,9 @@ export default function Home() {
                 Try our free tools on a sample case
               </h2>
               <p className="font-body-md">
-                Four tools run right in your browser, with nothing sent to a server and every answer linked to its
-                source. Other entries on the Tools page cover the Free Tax Prep Roundtable, policy lookup, community
-                partner reporting, program casework and SNAP quality control.
+                Our browser-based tools keep your entries in the browser and link answers to their sources. The Tools
+                page also lists policy lookup, tax-preparation practice and references, partner reporting and SNAP
+                quality control, plus walkthroughs for the Benefits Program Case System, which has no public address.
               </p>
               <p>
                 <Link className="usa-button usa-button--outline" to="/tools">See all tools</Link>
@@ -105,11 +105,11 @@ export default function Home() {
             <div className="tablet-lg:grid-col-5">
               <p className="site-eyebrow site-eyebrow--dark">Guides</p>
               <h2 id="guides-title" className="font-heading-xl margin-top-1">
-                Read before you buy or adopt AI
+                Read before a rule or system ships
               </h2>
               <p className="font-body-md">
-                Practical guides for agencies evaluating AI in SNAP and Medicaid. Every guardrail, metric and vendor
-                question links directly to the federal rule behind it.
+                Practical guides for agencies putting benefit and tax rules into practice, writing vendor contracts and
+                evaluating AI. Every requirement, guardrail and question links directly to the rule behind it.
               </p>
               <p>
                 <Link className="usa-button usa-button--outline" to="/guides">See all guides</Link>

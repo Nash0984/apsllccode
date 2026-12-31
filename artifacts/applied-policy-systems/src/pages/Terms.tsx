@@ -5,10 +5,15 @@ import { BackToTop } from '../components/back-to-top';
 
 export default function Terms() {
   return (
-    <GridContainer className="padding-y-6">
+    <>
+      <section className="site-page-head">
+        <GridContainer>
+          <h1>Terms of use</h1>
+          <p className="site-page-head__note">Last updated December 29, 2026</p>
+        </GridContainer>
+      </section>
+      <GridContainer className="padding-y-6">
       <div className="usa-prose">
-        <h1>Terms of use</h1>
-        <p className="text-base-dark">Last updated December 2026</p>
 
         <h2>Information on this site</h2>
         <p>
@@ -32,8 +37,9 @@ export default function Terms() {
 
         <h2>Links to other sites</h2>
         <p>
-          Some pages link to sites we don't run, including grahamoneill.com and tools that open on their own hosts.
-          Their terms and privacy practices are their own.
+          Some pages link to external sites we don't run, including grahamoneill.com and government sources; their
+          terms and privacy practices are their own. Tools that open on their own hosts or subdomains of
+          appliedpolicysystems.com are covered by the hosting and data-handling notes on our privacy page.
         </p>
 
         <h2>Engagements</h2>
@@ -67,6 +73,7 @@ export default function Terms() {
         </p>
       </div>
       <BackToTop />
-    </GridContainer>
+      </GridContainer>
+    </>
   );
 }

@@ -95,7 +95,7 @@ export default function RulesApiGuide() {
         <p>
           On {RULES_API.checkedOn.words}, the API held {RULES_API.rules} rules on food, health, cash, housing, child care
           and energy help, tax credits and more. They come from {RULES_API.jurisdictions} jurisdictions: the federal
-          government, the 50 states, the District of Columbia, 5 territories, and Chicago, Cook County, New York City and
+          government, the 50 States, the District of Columbia, 5 territories, and Chicago, Cook County, New York City and
           Philadelphia.
         </p>
         <p>
@@ -143,8 +143,8 @@ export default function RulesApiGuide() {
           </li>
           <li><strong>Size:</strong> a search returns up to 200 rules a page, and a request can hold up to 64 KB.</li>
           <li>
-            <strong>Reliability:</strong> there's no promise of uptime or support, and addresses can still change. The
-            version is marked as a pre-release.
+            <strong>Reliability:</strong> there's no promise of uptime or support, and addresses and fields can still
+            change between releases.
           </li>
           <li>
             <strong>AI assistants:</strong> an MCP server, which lets an AI assistant look up the same rules, exists in the

@@ -292,6 +292,12 @@ function saved(): Saved | null {
     if (!text) return null;
     const raw = JSON.parse(text) as { answers?: Partial<Answers>; results?: Household | null } | null;
     const answers = raw?.answers ?? {};
+    const storedHousehold = answers.household;
+    const storedPeople = Array.isArray(storedHousehold?.people) ? storedHousehold.people : [];
+    const hasEitcResidenceAnswers = Boolean(storedHousehold && typeof storedHousehold === 'object')
+      && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule4Met')
+      && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule14Met')
+      && storedPeople.every((person) => person && typeof person === 'object' && Object.prototype.hasOwnProperty.call(person, 'eitcRule8Met'));
     return {
       answers: {
         household: restoredHousehold(answers.household),
@@ -306,8 +312,8 @@ function saved(): Saved | null {
         alaskaUtilityRegion: answers.alaskaUtilityRegion ?? null,
         consents: restoredConsents(answers.consents),
       },
-      // Results saved before the intake asked about other income, the SNAP questions, the status question or where in Alaska, or for another place, are worked out again once those are answered.
-      results: typeof raw?.results?.otherIncome === 'boolean' && raw.results.liquidResourcesCents !== undefined && raw.results.statusAtFiling !== undefined
+      // Results from before the EITC residence answers existed are worked out again rather than shown as a complete estimate.
+      results: hasEitcResidenceAnswers && typeof raw?.results?.otherIncome === 'boolean' && raw.results.liquidResourcesCents !== undefined && raw.results.statusAtFiling !== undefined
         && raw.results.jurisdiction === (answers.household?.jurisdiction ?? '') && !(raw.results.jurisdiction === ALASKA && !raw.results.alaskaArea) ? raw.results : null,
     };
   } catch {
@@ -739,7 +745,7 @@ export default function TaxCreditsAndBenefitsScreening() {
     <div className="tool-page screener uswds-tool">
       <ToolBar
         name={TOOL_NAME}
-        links={screen === 'start' || screen === 'results' ? [{ href: '#refund-rule-status', label: 'Refund rule' }, { href: '#tool-about-title', label: 'How it works' }] : []}
+        links={screen === 'start' || screen === 'results' ? [{ href: '#refund-rule-status', label: 'Refund rule' }, { href: '#tool-about-title', label: 'How it works' }] : [{ href: '/tools', label: 'All tools' }]}
       />
 
       <div id="screener" key={screen} className={`screener-screen${question ? ' screener-screen-intake' : ' screener-screen-wide'}${moved ? ' screener-screen-moved' : ''}`}>
@@ -992,8 +998,10 @@ const OTHER_TOOLS = [
   { id: 'tool-immigration-status', name: 'Benefits by Immigration Status', does: 'shows which of 19 federal programs a person can get from the code on their green card, I-94 or work permit.' },
   { id: 'tool-form-checker', name: 'Medical Exemption Form Checker', does: 'shows whether a person needs a SNAP or Medicaid medical exemption form, and whether a form asks for more than the federal rules.' },
   { id: 'tool-plain-language-glossary', name: 'Plain Language Benefits Glossary', does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
+  { id: 'tool-pathway-planner', name: 'Cross-Enrollment Pathway and Privacy Planner', does: 'checks which handoffs between tax and benefits offices federal privacy rules allow, and tracks 2027 deadlines.' },
   { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules for federal programs and the jurisdictions it covers, in their sources\' own words.' },
   { id: 'tool-tax-roundtable', name: 'Free Tax Prep Roundtable', does: 'gives VITA and TCE volunteers IRS-cited guides, tax numbers, notice and reject checklists, desk calculators, and a cited tax law assistant.' },
+  { id: 'tool-vita-tax-preparation', name: 'VITA Tax Preparation Practice Site', does: 'walks a practice tax return across taxpayer, spouse, preparer, quality reviewer, and site coordinator roles through Form 8879 signing and Pennsylvania PA-40 drafts.' },
   { id: 'tool-partner-change-reporting', name: 'Community Partner Reporting System', does: 'takes one application for six benefit programs, and checks whether an organization\'s report of a person\'s SNAP or Medicaid work hours or exemption can count.' },
   { id: 'tool-program-cases', name: 'Benefits Program Case System', does: 'follows one program case from the facts a resident files to a staff decision, with each figure tied to its source.' },
   { id: 'tool-quality-control', name: 'Benefits Quality Control System', does: 'keeps a SNAP quality control review in one place, from the case record to supervisor clearance.' },
@@ -1020,7 +1028,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <p className="screener-start-actions">
           <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
         </p>
-        <p className="usa-hint screener-hint">6 steps: household, filing status, income, expenses, consents and quality review. Nothing you type is sent.</p>
+        <p className="usa-hint screener-hint">6 steps: household, filing status, income, expenses, consents and quality review. Built for a tax-site volunteer sitting with a family, or you can try it yourself with your own numbers or the sample household. Nothing you type is sent.</p>
         <h2 className="screener-start-title">What the taxpayer brings</h2>
         <ul className="usa-list screener-bring">
           <li>Every Form W-2 from {TAX_YEAR}</li>

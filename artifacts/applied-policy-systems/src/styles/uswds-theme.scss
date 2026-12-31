@@ -25,6 +25,7 @@
   $theme-color-base-family: "gray-cool",
   $theme-font-type-sans: "public-sans",
   $theme-font-type-serif: "merriweather",
+  $theme-font-type-mono: false,
   $theme-font-role-heading: "serif",
   $theme-font-role-body: "sans",
   $theme-font-role-ui: "sans",
@@ -33,9 +34,9 @@
   $theme-global-link-styles: true,
   $theme-global-paragraph-styles: true,
   $theme-global-content-styles: true,
-  // No responsive utility variants (mobile-lg:, tablet:, desktop: and so on): each one repeats every utility at
-  // another breakpoint, about 55 KiB of CSS apiece. The few columns that change at a breakpoint are written by hand
-  // in styles/responsive-layout.css.
+  // Responsive utility variants are off (each repeats every utility at another breakpoint, ~55 KiB apiece).
+  // The few columns that change at a breakpoint are written by hand in styles/responsive-layout.css, and only
+  // the 32 USWDS utility classes used across src/ are emitted below instead of the full ~82 KiB utility sheet.
   $theme-utility-breakpoints: (
     "card": false,
     "card-lg": false,
@@ -54,7 +55,6 @@
 @forward "uswds-global";
 @forward "uswds-helpers";
 @forward "uswds-typography";
-@forward "usa-accordion/src/styles";
 @forward "usa-alert/src/styles";
 @forward "usa-button/src/styles";
 @forward "usa-button-group/src/styles";
@@ -83,7 +83,40 @@
 @forward "usa-label";
 @forward "usa-select";
 @forward "usa-textarea";
-@forward "uswds-utilities/src/styles";
+
+// Exact USWDS utility classes used in src/, generated via USWDS core tokens.
+.bg-base-lightest { background-color: uswds-core.color("base-lightest"); }
+.border-base-light { border-color: uswds-core.color("base-light"); }
+.border-base-lighter { border-color: uswds-core.color("base-lighter"); }
+.border-top-1px { border-top: 1px solid; }
+.display-block { display: block; }
+.flex-align-center { align-items: center; }
+.font-body-md { font-size: uswds-core.font-size("body", "md"); }
+.font-heading-md { font-size: uswds-core.font-size("heading", "md"); }
+.font-heading-lg { font-size: uswds-core.font-size("heading", "lg"); }
+.font-heading-xl { font-size: uswds-core.font-size("heading", "xl"); }
+.font-heading-2xl { font-size: uswds-core.font-size("heading", "2xl"); }
+.margin-0 { margin: 0; }
+.margin-bottom-0 { margin-bottom: 0; }
+.margin-bottom-1 { margin-bottom: uswds-core.units(1); }
+.margin-top-0 { margin-top: 0; }
+.margin-top-05 { margin-top: uswds-core.units(0.5); }
+.margin-top-1 { margin-top: uswds-core.units(1); }
+.margin-top-2 { margin-top: uswds-core.units(2); }
+.margin-top-3 { margin-top: uswds-core.units(3); }
+.margin-top-4 { margin-top: uswds-core.units(4); }
+.margin-top-6 { margin-top: uswds-core.units(6); }
+.margin-y-0 { margin-top: 0; margin-bottom: 0; }
+.margin-y-3 { margin-top: uswds-core.units(3); margin-bottom: uswds-core.units(3); }
+.measure-5 { max-width: uswds-core.measure(5); }
+.padding-top-3 { padding-top: uswds-core.units(3); }
+.padding-y-2 { padding-top: uswds-core.units(2); padding-bottom: uswds-core.units(2); }
+.padding-y-3 { padding-top: uswds-core.units(3); padding-bottom: uswds-core.units(3); }
+.padding-y-5 { padding-top: uswds-core.units(5); padding-bottom: uswds-core.units(5); }
+.padding-y-6 { padding-top: uswds-core.units(6); padding-bottom: uswds-core.units(6); }
+.text-base-dark { color: uswds-core.color("base-dark"); }
+.text-bold { font-weight: 700; }
+.text-primary { color: uswds-core.color("primary"); }
 
 // Aim for 44px-high controls (WCAG 2.2 SC 2.5.5, enhanced/AAA).
 // The AA target-size criterion is SC 2.5.8; height alone does not establish conformance.

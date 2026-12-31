@@ -32,7 +32,8 @@ test('all active manifests and the resolved workspace lockfile are platform-inde
 
 test('active code, tests and CI do not require a platform CLI, SDK, identity or browser path', () => {
   const checks = [
-    [/(?:from|import|require)\s*(?:\(\s*)?["']@replit\//, 'SDK import'],
+    [/(?:from|import)\s+["']@replit\//, 'SDK import'],
+    [/(?:import|require)\(\s*["']@replit\//, 'SDK import'],
     [/\b(?:execFile|exec|spawn)(?:Sync)?\(\s*["']replit["']/, 'platform CLI'],
     [/https?:\/\/(?:connectors\.replit\.com|github\.replit\.internal)/, 'platform service'],
     [/\bprocess\.env\.(?:REPLIT_[A-Z0-9_]+|REPL_ID)\b/, 'platform environment'],

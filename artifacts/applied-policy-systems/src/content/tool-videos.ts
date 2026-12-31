@@ -13,7 +13,7 @@ export const TOOL_VIDEOS = {
     title: 'Tax Help and Benefits in One Visit',
     seconds: 148,
     shows:
-      'A tax site volunteer helps a single parent of two, starting from the Tools page. The household questions come first: California, a parent who is 34 with a Social Security number valid for work, single on December 31, and children aged 4 and 7 who lived there all year, one at a school that serves meals. Filing status becomes head of household, then $9,000 in wages, $1,100 rent with the state utility allowance, and $40 in the bank are entered. The taxpayer signs a consent to use with a PIN and a separate consent to disclose, and may decline either. The results show about $4,585 back, $808 a month in SNAP with the 7-day test, Medicaid or CHIP for all 3 people, WIC for the 4-year-old, and free school meals for the 7-year-old.',
+      'A tax site volunteer helps a single parent of two, starting from the Tools page. The household questions come first: California, a parent who is 34 with a Social Security number valid for work, single on December 31, and children aged 4 and 7 who lived there all year, one at a school that serves meals. Filing status becomes head of household, then $9,000 in wages, $1,100 rent with the jurisdiction\'s utility allowance, and $40 in the bank are entered. The taxpayer signs a consent to use with a PIN and a separate consent to disclose, and may decline either. The results show about $4,585 back, $808 a month in SNAP with the 7-day test, Medicaid or CHIP for all 3 people, WIC for the 4-year-old, and free school meals for the 7-year-old.',
   },
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',
@@ -43,6 +43,13 @@ export const TOOL_VIDEOS = {
     shows:
       'A benefits navigator in Philadelphia helps a parent of two, starting from the Tools page and opening the policy navigator. The 40-program household screener runs on Philadelphia, Pennsylvania and federal rules with explanations written for a caseworker: one parent and two children in the household roster, wages of $2,300 a month, rent of $1,100 and heat paid, the homeowner box cleared, and the IRC section 7216 tax consent form checked. Running all programs at once estimates $3,002.87 a month in recurring benefits and $11,628.76 a year in tax credits and forgiveness, shows how SNAP, tax and Medicaid rules each group the same household differently, and displays the SNAP calculation worksheet with primary sources.',
   },
+  'vita-tax-preparation': {
+    file: 'vita-tax-preparation',
+    title: 'VITA Tax Preparation Practice Site',
+    seconds: 75,
+    shows:
+      'A site coordinator opens the VITA Tax Preparation Practice Site from the Tools page, reviews the practice-only safeguard banner and five separate roles, opens the Pat Practice-Single intake with its 900-70 practice SSN and Pennsylvania wages, checks separation of duties and disabled IRS transmission on the quality review queue, opens returning-client blind-index lookup and dated tax rules with nonfinal 2026 forms marked draft, and finishes on the site coordinator dashboard.',
+  },
 } satisfies Record<string, ToolVideo>;
 
 /** The recordings of the Benefits Program Case System, in the order they are watched, under public/videos/program-cases. */
@@ -61,13 +68,18 @@ export const PROGRAM_CASE_VIDEOS: readonly ProgramCaseVideo[] = [
 export interface QcVideo { id: string; title: string; seconds: number }
 
 /** The first video, shown open on the Tools page row. */
-export const QC_FIRST: QcVideo = { id: '01-rent-variance', title: 'A reviewer finds a rent variance', seconds: 88 };
+export const QC_FIRST: QcVideo = { id: '01-overview', title: 'A QC director starts the week', seconds: 41 };
 
 /** The other walkthroughs, under the first, in the order they are watched. */
 export const QC_WALKTHROUGHS: readonly QcVideo[] = [
-  { id: '02-rule-check', title: 'A reviewer checks the rule', seconds: 50 },
-  { id: '03-supervisory-clearance', title: 'A supervisor clears the review', seconds: 41 },
-  { id: '04-monthly-rate', title: "A director gets the month's rate", seconds: 62 },
-  { id: '05-error-actions', title: 'A director acts on the errors', seconds: 44 },
-  { id: '06-reviewer-access', title: 'An administrator gives a new reviewer access', seconds: 31 },
+  { id: '02-reviewer-submission', title: 'A reviewer finishes a case and sends it on', seconds: 32 },
+  { id: '03-supervisory-clearance', title: "A supervisor clears a reviewer's case", seconds: 21 },
+  { id: '04-casework', title: 'A supervisor runs the casework day', seconds: 34 },
+  { id: '05-policy', title: 'A reviewer checks policy before deciding', seconds: 22 },
+  { id: '06-quality', title: 'A director checks that reviews are accurate', seconds: 34 },
+  { id: '07-performance', title: 'A director prepares the monthly report', seconds: 42 },
+  { id: '08-administration', title: "A new system administrator's first day", seconds: 28 },
+  { id: '09-integrations-ai', title: 'A director checks connections and AI governance', seconds: 23 },
+  { id: '10-reviewer-work-queue', title: 'A reviewer works through assigned cases', seconds: 25 },
+  { id: '11-policy-reader', title: 'A reviewer reads the policy behind a rule', seconds: 15 },
 ];

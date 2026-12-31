@@ -349,6 +349,24 @@
         "artifacts/applied-policy-systems/src/styles/uswds-theme.scss": "9f6617f040935214e86208d964ac1446e40c92bd44e3672913fb08197e2bb691",
         "artifacts/applied-policy-systems/src/styles/uswds-tools.css": "48f7eeab4518091c1cb715e73be0cb213f68ca1e7f9f536ab19fdaf4ed869b88"
       }
+    },
+    "vita-tax-preparation": {
+      "recordedFrom": "ecc3f7f87e3b858e317797ec845a45f9a98eba30",
+      "recordedOn": "2026-12-27",
+      "files": {
+        "artifacts/applied-policy-systems/scripts/record-tool-videos/recording.mjs": "d68f21fce1320f2600aa64699d96bec40c3a7343184fe3680b4af036b25451e4",
+        "artifacts/applied-policy-systems/scripts/record-tool-videos/vita-tax-preparation.mjs": "304813e074c5746514ff8fd8c43b7bcd44232fdd6883ff479c459e35cceb2afb",
+        "artifacts/applied-policy-systems/src/App.tsx": "e5276d6a07d77d1be6273fffcac060f7bb33a046b2fd81be8b5cb8a229e94ffe",
+        "artifacts/applied-policy-systems/src/components/Layout.tsx": "da81af9a7de21688d50037458268cff04d98c5919aa272e6a334dd198ed7c1bd",
+        "artifacts/applied-policy-systems/src/components/tool-parts.tsx": "cf206ddb7f9d04a63c1da1d484f102717f9c3a814e1cb89d536c7d517e77941d",
+        "artifacts/applied-policy-systems/src/main.tsx": "037bb0327654e58329527d313ef511ad23db35fa03decd7c4e197d56ce85fa16",
+        "artifacts/applied-policy-systems/src/pages/Tools.tsx": "aa639409a311f42e41d24baee387e7eeae4f4ffe8b4d0704f14353d2b64cad0c",
+        "artifacts/applied-policy-systems/src/pages/tools/tools.css": "48c8099dc11184ca0f5a62caf183b1b57e8650101619e65fbee035d466b2859a",
+        "artifacts/applied-policy-systems/src/styles/responsive-layout.css": "283044ef9e70325e204b5574291c6a9a7db59b599e2f184fea96d50335f01493",
+        "artifacts/applied-policy-systems/src/styles/tool-pages.css": "3775ac62407c457cccd736d2d35fb8b6a2038e723ffcd5f476887eea7e482360",
+        "artifacts/applied-policy-systems/src/styles/uswds-theme.scss": "ef29b27b86caaf8cb948c1e361093d87e2750778331b6e6e3b7b9d0e6e8bd3b1",
+        "artifacts/applied-policy-systems/src/styles/uswds-tools.css": "993fad3e32fa35a4a6afaac72c1ead11d70d82c33b3715bf0e3e5f8be00285e9"
+      }
     }
   }
 }

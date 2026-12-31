@@ -23,6 +23,7 @@ This repository builds appliedpolicysystems.com, the Applied Policy Systems LLC 
 | `artifacts/applied-policy-systems/` | **Applied Policy Systems LLC — Business Website**; workspace preview `/` |
 | `artifacts/api-server/` | LLC Pages development gateway plus a separate Express service that currently exposes only `/api/healthz` |
 | `apps/mailer/` | Contact-delivery Cloudflare Worker |
+| `apps/ai-rate-limits/` | AI endpoint rate-limiter Cloudflare Worker |
 | `packages/shared/`, `lib/` | Shared helpers, claims and workspace libraries |
 | `scripts/` | Development adapters, validation and documentation tooling |
 | `docs/`, `ops/` | Technical/evidence records and operational procedures |

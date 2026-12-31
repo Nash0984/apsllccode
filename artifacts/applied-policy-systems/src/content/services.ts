@@ -41,12 +41,12 @@ export const SERVICES: Service[] = [
       'Align front-line checklists, plain-language notices and supervisor review steps so staff apply the same rule the same way.',
     ],
     deliverables: [
-      'An end-to-end case map from application through notice',
+      'A step-by-step case map from application through notice',
       'A prioritized list of broken handoffs, each tied to a specific rule, form or screen',
       'Concrete operational changes ordered by effort and impact on payment accuracy',
     ],
     forWhom: 'Program leaders, local office managers and VITA coordinators.',
-    guides: ['verify-what-the-rules-require'],
+    guides: ['medicaid-community-engagement-operational-readiness', 'verify-what-the-rules-require'],
   },
   {
     id: 'requirements',
@@ -59,7 +59,7 @@ export const SERVICES: Service[] = [
     details: [
       'Write plain-language test cases with expected results covering standard households, missing evidence and mid-year rule changes.',
       'Your agency keeps full ownership of the requirements and test suite so staff can independently verify vendor releases.',
-      'Work alongside vendor engineering teams as SNAP and Medicaid eligibility and quality control subject-matter experts.',
+      'Work alongside vendor engineering teams on SNAP and Medicaid eligibility and quality control rules.',
     ],
     deliverables: [
       'Requirements tied to rule, jurisdiction and effective date',

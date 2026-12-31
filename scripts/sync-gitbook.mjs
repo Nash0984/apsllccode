@@ -9,9 +9,11 @@
  * Usage:
  *   GITBOOK_TOKEN=... node scripts/sync-gitbook.mjs            # dry run (default)
  *   GITBOOK_TOKEN=... node scripts/sync-gitbook.mjs --apply    # write to GitBook
+ *   GITBOOK_TOKEN=... node scripts/sync-gitbook.mjs --apply --no-lock  # CI mode (used by .github/workflows/gitbook-sync.yml)
  *
  * Idempotent: scripts/gitbook-sync.lock.json stores the hash of the synced
- * docs/. When the hash matches, the script exits without writing.
+ * docs/. When the hash matches, the script exits without writing. Pass
+ * --no-lock in CI where branch protection prevents committing the lock file.
  *
  * Environment:
  *   GITBOOK_TOKEN  personal access token from https://app.gitbook.com/account/developer
@@ -51,6 +53,7 @@ const PUBLIC_CHECK_URLS = [
 ];
 
 const apply = process.argv.includes('--apply');
+const noLock = process.argv.includes('--no-lock');
 
 async function readDocs() {
   // Only explicit public pages are sent to GitBook. Local guides and internal
@@ -171,9 +174,14 @@ async function resolvePageIds() {
 // Accepts "x.md", "./x.md" and "x.md#anchor". The anchor is kept.
 function toGitBookMarkdown(text, ids) {
   const body = text.replace(/^# [^\n]*\n+/, '');
-  return body.replace(/\]\((\.\/)?([^)\s#/]+\.md)(#[^)\s]*)?\)/g, (match, _dot, file, anchor = '') =>
-    ids[file] ? `](/pages/${ids[file]}${anchor})` : match,
-  );
+  return body.replace(/\]\(([^)\s]+)\)/g, (match, rawTarget) => {
+    const target = rawTarget.startsWith('./') ? rawTarget.slice(2) : rawTarget;
+    const hashIndex = target.indexOf('#');
+    const file = hashIndex === -1 ? target : target.slice(0, hashIndex);
+    const anchor = hashIndex === -1 ? '' : target.slice(hashIndex);
+    if (!file.endsWith('.md') || file.includes('/') || !ids[file]) return match;
+    return `](/pages/${ids[file]}${anchor})`;
+  });
 }
 
 function changesFrom(docs, ids) {
@@ -211,41 +219,47 @@ async function writeLock(state) {
   await writeFile(LOCK_FILE, JSON.stringify(state, null, 2) + '\n');
 }
 
-async function main() {
+async function runSync({ apply: shouldApply = false, noLock: bypassLock = false, checkDelays } = {}) {
   const docs = await readDocs();
   const hash = hashDocs(docs);
-  const lock = await readLock();
 
-  // status "merged": the change is live but the publication check has not passed yet.
-  // Re-run the check only. Do not open another change request for the same docs.
-  if (sameHash(hash, lock?.sha256) && lock.status === 'merged') {
-    console.log('docs/ was merged earlier. Re-checking the published site.');
-    if (!apply) {
-      console.log('Dry run. Re-run with --apply to re-check.');
-      return;
+  if (bypassLock) {
+    console.log(`Syncing docs/ (${docs.length} pages, lock file bypassed).`);
+  } else {
+    const lock = await readLock();
+
+    // status "merged": the change is live but the publication check has not passed yet.
+    // Re-run the check only. Do not open another change request for the same docs.
+    if (sameHash(hash, lock?.sha256) && lock.status === 'merged') {
+      console.log('docs/ was merged earlier. Re-checking the published site.');
+      if (!shouldApply) {
+        console.log('Dry run. Re-run with --apply to re-check.');
+        return { status: 'dry-run', pages: docs.length, hash };
+      }
+      const failures = await checkPublished(checkDelays);
+      if (failures.length) {
+        console.error('Published site check failed:\n  ' + failures.join('\n  '));
+        process.exitCode = 1;
+        return { status: 'check-failed', failures, pages: docs.length, hash };
+      }
+      await writeLock({ sha256: hash, pages: docs.length, status: 'verified' });
+      console.log('Published site checked. Lock file set to verified.');
+      return { status: 'verified', pages: docs.length, hash };
     }
-    const failures = await checkPublished();
-    if (failures.length) {
-      console.error('Published site check failed:\n  ' + failures.join('\n  '));
-      process.exitCode = 1;
-      return;
+
+    if (sameHash(hash, lock?.sha256)) {
+      console.log('GitBook is up to date with docs/. Nothing to do.');
+      return { status: 'up-to-date', pages: docs.length, hash };
     }
-    await writeLock({ sha256: hash, pages: docs.length, status: 'verified' });
-    console.log('Published site checked. Lock file set to verified.');
-    return;
+
+    console.log(`docs/ changed since last sync (${docs.length} pages).`);
   }
 
-  if (sameHash(hash, lock?.sha256)) {
-    console.log('GitBook is up to date with docs/. Nothing to do.');
-    return;
-  }
-
-  console.log(`docs/ changed since last sync (${docs.length} pages).`);
   for (const { file } of docs) console.log(`  update ${file} -> ${PAGE_PATHS[file]}`);
 
-  if (!apply) {
+  if (!shouldApply) {
     console.log('Dry run. Re-run with --apply to write to GitBook.');
-    return;
+    return { status: 'dry-run', pages: docs.length, hash };
   }
   if (!process.env.GITBOOK_TOKEN) throw new Error('GITBOOK_TOKEN is not set.');
 
@@ -268,19 +282,32 @@ async function main() {
   }
 
   // Record the merge before the publication check, so a failed check does not cause a second merge.
-  await writeLock({ sha256: hash, pages: docs.length, status: 'merged' });
-
-  const failures = await checkPublished();
-  if (failures.length) {
-    console.error('Published site check failed:\n  ' + failures.join('\n  '));
-    console.error('Lock stays at "merged". Re-run with --apply to re-check without re-merging.');
-    process.exitCode = 1;
-    return;
+  if (!bypassLock) {
+    await writeLock({ sha256: hash, pages: docs.length, status: 'merged' });
   }
 
-  await writeLock({ sha256: hash, pages: docs.length, status: 'verified' });
-  console.log(`Published site checked: ${PUBLIC_CHECK_URLS.length} URLs return HTTP 200.`);
-  console.log('Lock file set to verified. Commit scripts/gitbook-sync.lock.json.');
+  const failures = await checkPublished(checkDelays);
+  if (failures.length) {
+    console.error('Published site check failed:\n  ' + failures.join('\n  '));
+    if (!bypassLock) {
+      console.error('Lock stays at "merged". Re-run with --apply to re-check without re-merging.');
+    }
+    process.exitCode = 1;
+    return { status: 'check-failed', failures, pages: docs.length, hash };
+  }
+
+  if (!bypassLock) {
+    await writeLock({ sha256: hash, pages: docs.length, status: 'verified' });
+    console.log(`Published site checked: ${PUBLIC_CHECK_URLS.length} URLs return HTTP 200.`);
+    console.log('Lock file set to verified. Commit scripts/gitbook-sync.lock.json.');
+  } else {
+    console.log(`Published site checked: ${PUBLIC_CHECK_URLS.length} URLs return HTTP 200.`);
+  }
+  return { status: 'verified', pages: docs.length, hash };
+}
+
+async function main() {
+  await runSync({ apply, noLock });
 }
 
 // Run main only when this file is the entry point, so tests can import the helpers.
@@ -291,4 +318,4 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   });
 }
 
-export { PAGE_PATHS, changesFrom, createChangeRequest, flattenPages, hashDocs, pathId, resolvePageIds, richText, sameHash, toGitBookMarkdown };
+export { PAGE_PATHS, PUBLIC_CHECK_URLS, changesFrom, createChangeRequest, flattenPages, hashDocs, pathId, resolvePageIds, richText, runSync, sameHash, toGitBookMarkdown };

@@ -2,8 +2,10 @@
 // No network and no GitBook token: fetch is replaced by a mock where needed.
 import { afterEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import {
   PAGE_PATHS,
+  PUBLIC_CHECK_URLS,
   changesFrom,
   createChangeRequest,
   flattenPages,
@@ -11,6 +13,7 @@ import {
   pathId,
   resolvePageIds,
   richText,
+  runSync,
   sameHash,
   toGitBookMarkdown,
 } from './sync-gitbook.mjs';
@@ -143,5 +146,119 @@ describe('createChangeRequest payload', () => {
     assert.equal(sent.subject, 'Subject');
     assert.equal(sent.description.object, 'document');
     assert.equal(sent.description.nodes[0].nodes[0].leaves[0].text, 'Body text');
+  });
+});
+
+describe('runSync with --no-lock', () => {
+  const realFetch = globalThis.fetch;
+  const realToken = process.env.GITBOOK_TOKEN;
+  const realExitCode = process.exitCode;
+  const lockUrl = new URL('./gitbook-sync.lock.json', import.meta.url);
+
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+    if (realToken === undefined) delete process.env.GITBOOK_TOKEN;
+    else process.env.GITBOOK_TOKEN = realToken;
+    process.exitCode = realExitCode;
+  });
+
+  test('dry-run with noLock does not call fetch or modify the lock file', async () => {
+    const lockBefore = await readFile(lockUrl, 'utf8');
+    let fetchCalls = 0;
+    globalThis.fetch = async () => {
+      fetchCalls += 1;
+      throw new Error('fetch must not be called during dry run');
+    };
+
+    const result = await runSync({ apply: false, noLock: true });
+    assert.equal(result.status, 'dry-run');
+    assert.equal(result.pages, Object.keys(PAGE_PATHS).length);
+    assert.equal(fetchCalls, 0);
+    assert.equal(await readFile(lockUrl, 'utf8'), lockBefore);
+  });
+
+  test('apply with noLock rejects when GITBOOK_TOKEN is unset', async () => {
+    delete process.env.GITBOOK_TOKEN;
+    await assert.rejects(
+      runSync({ apply: true, noLock: true, checkDelays: [0] }),
+      /GITBOOK_TOKEN is not set\./,
+    );
+  });
+
+  test('apply with noLock syncs all pages, verifies public URLs, and leaves lock file untouched', async () => {
+    process.env.GITBOOK_TOKEN = 'test-token';
+    const lockBefore = await readFile(lockUrl, 'utf8');
+    const calls = [];
+    const pages = Object.entries(PAGE_PATHS).map(([, pagePath], i) => ({
+      id: `ID${i}`,
+      path: pagePath,
+      pages: [],
+    }));
+
+    globalThis.fetch = async (url, opts = {}) => {
+      const method = opts.method ?? 'GET';
+      calls.push(`${method} ${url}`);
+      if (url.endsWith('/spaces/bsAW6Zw1RLMHEQ5f9NYm')) {
+        return new Response(JSON.stringify({ revision: 'REV1' }), { status: 200 });
+      }
+      if (url.endsWith('/revisions/REV1')) {
+        return new Response(JSON.stringify({ pages }), { status: 200 });
+      }
+      if (method === 'POST' && url.endsWith('/change-requests')) {
+        return new Response(JSON.stringify({ id: 'CR1', number: 1 }), { status: 200 });
+      }
+      if (method === 'POST' && url.endsWith('/change-requests/CR1/content?compat=false')) {
+        return new Response(JSON.stringify({}), { status: 200 });
+      }
+      if (method === 'POST' && url.endsWith('/change-requests/CR1/merge')) {
+        return new Response(JSON.stringify({}), { status: 200 });
+      }
+      if (PUBLIC_CHECK_URLS.includes(url)) {
+        return new Response('ok', { status: 200 });
+      }
+      return new Response('unexpected', { status: 404 });
+    };
+
+    const result = await runSync({ apply: true, noLock: true, checkDelays: [0] });
+    assert.equal(result.status, 'verified');
+    assert.equal(result.pages, Object.keys(PAGE_PATHS).length);
+    assert.equal(await readFile(lockUrl, 'utf8'), lockBefore);
+    assert.deepEqual(calls.slice(0, 5), [
+      'GET https://api.gitbook.com/v1/spaces/bsAW6Zw1RLMHEQ5f9NYm',
+      'GET https://api.gitbook.com/v1/spaces/bsAW6Zw1RLMHEQ5f9NYm/revisions/REV1',
+      'POST https://api.gitbook.com/v1/spaces/bsAW6Zw1RLMHEQ5f9NYm/change-requests',
+      'POST https://api.gitbook.com/v1/spaces/bsAW6Zw1RLMHEQ5f9NYm/change-requests/CR1/content?compat=false',
+      'POST https://api.gitbook.com/v1/spaces/bsAW6Zw1RLMHEQ5f9NYm/change-requests/CR1/merge',
+    ]);
+    assert.deepEqual(
+      calls.slice(5),
+      PUBLIC_CHECK_URLS.map((url) => `GET ${url}`),
+    );
+  });
+});
+
+describe('gitbook-sync workflow drift guard', () => {
+  test('workflow triggers on main pushes for every PAGE_PATHS doc with least privilege and pinned actions', async () => {
+    const workflowUrl = new URL('../.github/workflows/gitbook-sync.yml', import.meta.url);
+    const yaml = await readFile(workflowUrl, 'utf8');
+
+    assert.match(yaml, /^\s*push:\s*\n\s*branches:\s*\[main\]/m);
+    assert.doesNotMatch(yaml, /^\s*pull_request:/m);
+    assert.match(yaml, /^\s*workflow_dispatch:/m);
+    assert.match(yaml, /^\s*cancel-in-progress:\s*false$/m);
+    assert.match(yaml, /^\s*contents:\s*read$/m);
+
+    for (const file of Object.keys(PAGE_PATHS)) {
+      assert.ok(
+        yaml.includes(`- docs/${file}`),
+        `Expected .github/workflows/gitbook-sync.yml paths to include docs/${file}`,
+      );
+    }
+
+    const usesMatches = [...yaml.matchAll(/uses:\s*([^\s#]+)/g)];
+    assert.ok(usesMatches.length >= 2);
+    for (const [, ref] of usesMatches) {
+      assert.match(ref, /@[0-9a-f]{40}$/, `Action reference must be SHA-pinned: ${ref}`);
+    }
   });
 });

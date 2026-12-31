@@ -8,9 +8,14 @@ test("tool addresses come from the backend settings", async (t) => {
     assert.deepStrictEqual(readToolLinks({}), DEFAULT_TOOL_LINKS);
     assert.strictEqual(DEFAULT_TOOL_LINKS.qcPlatform, "https://qc.appliedpolicysystems.com");
     assert.strictEqual(DEFAULT_TOOL_LINKS.policyNavigator, "https://navigator.appliedpolicysystems.com");
+    assert.strictEqual(DEFAULT_TOOL_LINKS.vitaTaxPreparation, "https://vita.appliedpolicysystems.com");
     // Dec 26, 2026: the link opens the Apply page, the part a visitor can use with no sign-in.
     assert.strictEqual(DEFAULT_TOOL_LINKS.partnerReporting, "https://verify.appliedpolicysystems.com/apply");
     assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(" "), /onrender\.com|vercel\.app|up\.railway\.app/);
+  });
+
+  await t.test("vitaTaxPreparation can be overridden by TOOL_URL_VITA_TAX_PREPARATION", () => {
+    assert.strictEqual(readToolLinks({ TOOL_URL_VITA_TAX_PREPARATION: "https://vita.example.org/" }).vitaTaxPreparation, "https://vita.example.org/");
   });
 
   await t.test("the program case system has no address until a setting names one", () => {
@@ -45,5 +50,22 @@ test("tool addresses come from the backend settings", async (t) => {
     const body = await res.json();
     assert.strictEqual(body.links.partnerReporting, "https://reports.example.gov/");
     assert.strictEqual(body.links.qcPlatform, "https://qc.appliedpolicysystems.com");
+  });
+
+  await t.test("HEAD returns 200 without a body and POST returns 405 with Allow", async () => {
+    const head = await onRequest({
+      request: new Request("https://appliedpolicysystems.com/api/tool-links", { method: "HEAD" }),
+      env: {},
+    });
+    assert.strictEqual(head.status, 200);
+    assert.strictEqual(head.headers.get("cache-control"), "public, max-age=60");
+    assert.strictEqual(await head.text(), "");
+
+    const post = await onRequest({
+      request: new Request("https://appliedpolicysystems.com/api/tool-links", { method: "POST" }),
+      env: {},
+    });
+    assert.strictEqual(post.status, 405);
+    assert.strictEqual(post.headers.get("allow"), "GET, HEAD, OPTIONS");
   });
 });

@@ -66,10 +66,9 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
   assert.match(pages["/about"].description, /^We're a Philadelphia firm\b/);
   assert.doesNotMatch(pages["/about"].description, /Graham|founder/i);
   assert.match(pages["/contact"].description, /\bTell us\b/);
-  assert.match(pages["/privacy"].description, /^What information this website collects/);
+  assert.match(pages["/privacy"].description, /^What this site collects/);
   assert.match(pages["/terms"].description, /^Terms for using the Applied Policy Systems website/);
-  assert.match(pages["/tools"].description, /^Use the tax and benefits intake/);
-  assert.match(pages["/tools"].description, /Free Tax Prep Roundtable/);
+  assert.match(pages["/tools"].description, /^Use browser-based tax and benefits tools/);
   assert.equal("/demos" in pages, false, "the Tools page replaced the Demos page");
   assert.equal(notFound.title, "Page not found | Applied Policy Systems");
   assert.match(notFound.description, /could not be found/);
@@ -207,7 +206,6 @@ test("the front page speaks as the firm, links only working tools and keeps to t
   assert.equal((home.match(/H\.R\.(?: |&nbsp;)1/g) ?? []).length, 1);
   assert.match(home, /href=\{PUBLIC_LAW\}/);
   assert.match(home, /congress\.gov\/119\/plaws\/publ21\/PLAW-119publ21\.htm/);
-  assert.match(home, /Free Tax Prep Roundtable/);
   assert.doesNotMatch(home.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "", /H\.R\./);
   // Every tool the page lists is a tool on the Tools page, at the same address.
   assert.equal(HOME_TOOLS.length, 4);
@@ -277,8 +275,8 @@ test("Tools rows state only what the tools do: program scope, SNAP limits, polic
   assert.ok(privacyPage.includes("Its application\n          for benefits uses a made-up agency, and nothing you enter there is saved or sent to an agency."));
   assert.ok(!privacyPage.includes("can see what you send"));
   assert.doesNotMatch(partner, /quiet spell|Maryland/);
-  // Dec 19, 2026: external tools on their own sites each say OWN_SITE (Policy Navigator, Free Tax Prep Roundtable, Partner Reporting, Quality Control).
-  assert.equal((tools.match(/where: OWN_SITE,/g) ?? []).length, 4);
+  // Dec 27, 2026: external tools on their own sites each say OWN_SITE (Policy Navigator, Free Tax Prep Roundtable, VITA Tax Preparation Practice Site, Partner Reporting, Quality Control).
+  assert.equal((tools.match(/where: OWN_SITE,/g) ?? []).length, 5);
 });
 
 // Dec 25, 2026: H.R. 11270 (signed Dec. 23, 2026), sec. 4102, starts the SNAP State cost share in fiscal year 2030, uses the
@@ -306,9 +304,23 @@ test("the privacy page names each tool that asks the rules service, and the page
     .filter((name) => /\.js$/.test(name))
     .filter((name) => /loadPinned\(\{/.test(readFileSync(new URL(`../src/tools/${name}`, import.meta.url), "utf8")));
   assert.deepEqual([...new Set(callers.map((name) => name.split(/[\\/]/)[0]))].sort(), ["benefit-and-tax-rules", "benefits-by-immigration-status"]);
-  assert.match(privacy, /the screening and the immigration status lookup each ask the rules service/);
-  // The accessibility page says the tests open every page at phone and desktop width.
+  assert.match(privacy, /the screening, the pay-change\s+calculator and the immigration status lookup each ask the rules service/);
+  // The accessibility page says the tests open every page at phone, tablet and desktop widths.
   const pageTests = readFileSync(new URL("./browser-pages.test.mjs", import.meta.url), "utf8");
   for (const path of Object.keys(APS_METADATA.pages)) assert.ok(pageTests.includes(`'${path}'`), `the page tests skip ${path}`);
+});
+
+test("public summaries do not promise inactive mailbox cleanup or stale tool counts", () => {
+  const home = readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8");
+  const metadata = readFileSync(new URL("../src/content/page-metadata.ts", import.meta.url), "utf8");
+  const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
+  assert.match(home, /policy lookup, tax-preparation practice and references, partner reporting and SNAP/);
+  assert.match(home, /Benefits Program Case System, which has no public address/);
+  assert.doesNotMatch(home, /Four additional systems/);
+  assert.doesNotMatch(metadata, /open 3 tools on their own sites/);
+  assert.match(metadata, /the status of the planned inbox cleanup/);
+  assert.match(privacy, /The cleanup is not active yet/);
+  assert.match(privacy, /Gmail normally removes\s+messages from Trash after 30 more days/);
+  assert.doesNotMatch(privacy, /retain the email for up to 90 days and then\s+delete it/);
 });
 
