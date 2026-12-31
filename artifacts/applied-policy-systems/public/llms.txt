@@ -34,6 +34,7 @@ Every public page on https://appliedpolicysystems.com returns clean Markdown whe
 - [Benefits by Immigration Status](https://appliedpolicysystems.com/tools/benefits-by-immigration-status): Card-code lookup across 19 federal programs under H.R. 1 and T.D. 10064.
 - [Medical Exemption Form Checker](https://appliedpolicysystems.com/tools/medical-exemption-form-checker): Browser-based SNAP and Medicaid medical exemption form review.
 - [SNAP and Medicaid Denial and Hearing Deadlines](https://appliedpolicysystems.com/tools/denial-cure-and-fair-hearing-calculator): Federal aid-paid-pending, reopening, and 90-day fair hearing windows with alternative proof and printable request.
+- [Cross-Enrollment Pathway and Privacy Planner](https://appliedpolicysystems.com/tools/cross-enrollment-pathway-planner): Tax privacy boundaries for cross-enrollment, Medicaid ex parte renewal model, and 2027 checklist.
 - [Plain Language Benefits Glossary](https://appliedpolicysystems.com/tools/plain-language-public-benefits-glossary): Benefit terms, notice plain-language checker, SMS check, and cure checklists.
 - [Source Changes](https://appliedpolicysystems.com/tools/source-changes): Dated changelog of source links and rule changes across tools.
 

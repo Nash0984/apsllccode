@@ -15,7 +15,7 @@ export default function PrworaFinalRuleOperationalReadiness() {
   return (
     <GuidePage
       slug="prwora-final-rule-operational-readiness"
-      checked="Each rule and filing status was checked against its source on December 29, 2026."
+      checked="Each rule was checked against its source on December 29, 2026. Filing and court status carries its own date where it appears."
       lede="Treasury and the IRS published final rule T.D. 10064 on December 23, 2026. State revenue and human services agencies face immediate conformity, schema, withholding, and intake-messaging decisions before the rule takes effect on February 22, 2027."
       sources={[
         <Cite href={TD_10064}>Treasury and IRS, T.D. 10064, 91 FR 85190-85212 (December 23, 2026)</Cite>,

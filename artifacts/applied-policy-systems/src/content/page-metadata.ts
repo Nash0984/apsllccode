@@ -26,6 +26,10 @@ const BASE_METADATA = {
       ...page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, 12-month refund asset exclusion, SNAP, Medicaid, CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF checks.'),
       renderMode: 'interactive',
     },
+    '/tools/cross-enrollment-pathway-planner': {
+      ...page('Cross-Enrollment Pathway and Privacy Planner', 'Check tax privacy rules for cross-enrollment, model Medicaid ex parte renewal gains, compare conversion rates and track 2027 deadlines.'),
+      renderMode: 'interactive',
+    },
     '/tools/benefit-cliff-explorer': {
       ...page('Pay Raise and Benefit Change Calculator', 'SNAP and tax credits only (excludes Medicaid and child care): compare an hourly raise or extra shift against SNAP, federal tax credits and jurisdiction EITC.'),
       renderMode: 'interactive',

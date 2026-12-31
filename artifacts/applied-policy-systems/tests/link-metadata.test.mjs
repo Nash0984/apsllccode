@@ -92,7 +92,7 @@ for (const { root, name, metadata, paths, navigationPath } of sites) {
       browser,
     });
     assert.equal(rendered.prerendered + rendered.interactive, Object.keys(metadata.pages).length);
-    assert.equal(rendered.interactive, 6);
+    assert.equal(rendered.interactive, 7);
 
     const notFoundMd = await readFile(join(outDir, 'md', '404.md'), 'utf8');
     assert.ok(notFoundMd.length > 150, '404.md has helpful body');

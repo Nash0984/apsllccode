@@ -11,6 +11,7 @@ export const SOURCES = {
   cmsSmd26006: 'https://www.medicaid.gov/federal-policy-guidance/downloads/smd26006.pdf',
   cmsCeIfr: 'https://www.govinfo.gov/content/pkg/FR-2026-06-03/pdf/2026-11094.pdf',
   cmsCeIfrCorrection: 'https://www.govinfo.gov/content/pkg/FR-2026-06-29/pdf/C1-2026-11094.pdf',
+  taylorVKennedy: 'https://www.govinfo.gov/content/pkg/USCOURTS-mdd-1_26-cv-03705/pdf/USCOURTS-mdd-1_26-cv-03705-0.pdf',
   massachusettsVOz: 'https://www.govinfo.gov/content/pkg/USCOURTS-mad-1_26-cv-12962/pdf/USCOURTS-mad-1_26-cv-12962-1.pdf',
   cmsCeMacproGuide: 'https://www.medicaid.gov/resources-for-states/downloads/macpro-ig-community-engagement-certain-adults.pdf',
   cmsCeVerificationSupplement: 'https://www.medicaid.gov/resources-for-states/downloads/magi-verification-plan-supplement-ce.pdf',
