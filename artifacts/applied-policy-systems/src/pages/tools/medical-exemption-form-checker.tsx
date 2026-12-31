@@ -709,7 +709,7 @@ export default function MedicalExemptionFormChecker() {
           <a href={stepHref(MODEL)}>Get a blank model form</a>
         </p>
         <p className="checker-private">You can have it read the form from a file or photo. Nothing you type or upload is sent.</p>
-        <p className="checker-byline">We built this from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}.</p>
+        <p className="checker-byline">We built this from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}, and updated on {longDate(SOURCES.taylorRuling.checkedOn!)} for a recent court ruling.</p>
         <section className="checker-questions" aria-labelledby="questions-title">
           <h2 id="questions-title">Common questions</h2>
           {AUDIENCES.map((audience) => (
