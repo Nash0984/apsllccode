@@ -15,6 +15,7 @@ const pages = {
   '/tools': lazy(ROUTE_LOADERS['/tools']),
   '/tools/tax-credits-and-benefits-screening': lazy(ROUTE_LOADERS['/tools/tax-credits-and-benefits-screening']),
   '/tools/benefit-cliff-explorer': lazy(ROUTE_LOADERS['/tools/benefit-cliff-explorer']),
+  '/tools/cross-enrollment-pathway-planner': lazy(ROUTE_LOADERS['/tools/cross-enrollment-pathway-planner']),
   '/tools/benefits-by-immigration-status': lazy(ROUTE_LOADERS['/tools/benefits-by-immigration-status']),
   '/tools/medical-exemption-form-checker': lazy(ROUTE_LOADERS['/tools/medical-exemption-form-checker']),
   '/tools/denial-cure-and-fair-hearing-calculator': lazy(ROUTE_LOADERS['/tools/denial-cure-and-fair-hearing-calculator']),

@@ -24,6 +24,18 @@ const INTERACTIVE_SUMMARIES = {
       { href: '/tools/rules-api-guide', label: 'Rules API guide' },
     ],
   },
+  '/tools/cross-enrollment-pathway-planner': {
+    covers: [
+      'Checks which cross-enrollment handoffs federal tax privacy rules allow, and says when a combination needs legal review.',
+      'Models Medicaid ex parte renewal gains, compares conversion tiers and tracks 2027 operational deadlines, with the source beside each result.',
+    ],
+    audienceAndPrivacy:
+      'Built for agency program staff, free tax-site coordinators and policy teams. It runs in your browser. Nothing you choose is sent to Applied Policy Systems. It is a planning aid, not legal advice.',
+    relatedLinks: [
+      { href: '/tools/tax-credits-and-benefits-screening', label: 'Tax Help and Benefits in One Visit' },
+      { href: '/tools/source-changes', label: 'Source changes' },
+    ],
+  },
   '/tools/benefit-cliff-explorer': {
     covers: [
       'Compares a current hourly wage and weekly schedule against a proposed raise or extra shift using pinned SNAP, federal tax credit, jurisdiction EITC, and 7.65% payroll tax rules across 50 States and DC.',

@@ -992,6 +992,7 @@ const OTHER_TOOLS = [
   { id: 'tool-immigration-status', name: 'Benefits by Immigration Status', does: 'shows which of 19 federal programs a person can get from the code on their green card, I-94 or work permit.' },
   { id: 'tool-form-checker', name: 'Medical Exemption Form Checker', does: 'shows whether a person needs a SNAP or Medicaid medical exemption form, and whether a form asks for more than the federal rules.' },
   { id: 'tool-plain-language-glossary', name: 'Plain Language Benefits Glossary', does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
+  { id: 'tool-pathway-planner', name: 'Cross-Enrollment Pathway and Privacy Planner', does: 'checks which handoffs between tax and benefits offices federal privacy rules allow, and tracks 2027 deadlines.' },
   { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules for federal programs and the jurisdictions it covers, in their sources\' own words.' },
   { id: 'tool-tax-roundtable', name: 'Free Tax Prep Roundtable', does: 'gives VITA and TCE volunteers IRS-cited guides, tax numbers, notice and reject checklists, desk calculators, and a cited tax law assistant.' },
   { id: 'tool-vita-tax-preparation', name: 'VITA Tax Preparation Practice Site', does: 'walks a practice tax return across taxpayer, spouse, preparer, quality reviewer, and site coordinator roles through Form 8879 signing and Pennsylvania PA-40 drafts.' },

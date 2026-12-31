@@ -95,6 +95,17 @@ const TOOLS: Tool[] = [
     guides: ['medicaid-community-engagement-operational-readiness', 'verify-what-the-rules-require'],
   },
   {
+    id: 'tool-pathway-planner',
+    name: 'Cross-Enrollment Pathway and Privacy Planner',
+    href: '/tools/cross-enrollment-pathway-planner',
+    action: 'Plan a pathway',
+    testId: 'link-tool-pathway-planner-run',
+    answers: 'Check federal tax privacy boundaries across cross-enrollment channels, model Medicaid ex parte renewal gains, compare conversion tiers, and track 2027 operational deadlines.',
+    purpose: 'Shows which handoffs the rules allow before anyone builds one.',
+    forWhom: 'Agency program staff, free tax-site coordinators and policy teams',
+    where: IN_BROWSER,
+  },
+  {
     id: 'tool-denial-cure-hearing',
     name: 'SNAP and Medicaid Denial and Hearing Deadlines',
     href: '/tools/denial-cure-and-fair-hearing-calculator',
