@@ -1,3 +1,4 @@
+import '../../styles/tool-shell';
 import '../../styles/uswds-tools.css';
 import './cross-enrollment-pathway-planner.css';
 import { useState, type KeyboardEvent } from 'react';

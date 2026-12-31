@@ -41,3 +41,18 @@
 .planner-progress { display: block; width: 100%; accent-color: var(--green); }
 .planner-tasks li { margin-block-end: .75rem; }
 .planner-copy { margin-top: 1rem; }
+.planner-actions { display: flex; flex-wrap: wrap; gap: .6rem .75rem; margin-top: 1rem; }
+
+@media print {
+  @page { margin: .5in; }
+  body.tool-print-sheet .planner-checklist[data-print-target="true"] { font-size: 9pt; line-height: 1.25; }
+  body.tool-print-sheet .planner-checklist[data-print-target="true"] h2 { font-size: 13pt; margin: 0 0 4pt; }
+  body.tool-print-sheet .planner-checklist[data-print-target="true"] .planner-progress { height: 6pt; margin: 2pt 0 6pt; }
+  body.tool-print-sheet .planner-checklist[data-print-target="true"] .planner-tasks { margin: 4pt 0 0; }
+  body.tool-print-sheet .planner-checklist[data-print-target="true"] .planner-tasks li { margin-block-end: 5pt; break-inside: avoid; }
+  body.tool-print-sheet .planner-checklist[data-print-target="true"] .usa-checkbox__label { font-size: 8.75pt; line-height: 1.25; margin: 0; }
+  body.tool-print-sheet .planner-checklist[data-print-target="true"] .planner-hint { font-size: 7.75pt; margin: 1pt 0 0 1.75rem; }
+  body.tool-print-sheet .planner-checklist[data-print-target="true"] .planner-filters,
+  body.tool-print-sheet .planner-checklist[data-print-target="true"] .planner-actions,
+  body.tool-print-sheet .planner-checklist[data-print-target="true"] .planner-copy { display: none !important; }
+}

@@ -1,3 +1,4 @@
+import '../../styles/uswds-table.scss';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { PageWithIndex, type PageIndexItem } from '../../components/on-this-page';
 import { BackToTop } from '../../components/back-to-top';

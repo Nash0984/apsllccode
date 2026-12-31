@@ -1,3 +1,4 @@
+import '../../styles/uswds-table.scss';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { guidePath } from '../../content/guides';

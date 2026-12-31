@@ -1,5 +1,6 @@
 // The Medicaid and CHIP part of the screening's results. It loads only when the results show it, with the copied
 // Medicaid and CHIP income standards of every jurisdiction, so the rest of the results stays small.
+import '../../styles/uswds-table.scss';
 import { useMemo } from 'react';
 import { SourceLink, money } from '../../components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';

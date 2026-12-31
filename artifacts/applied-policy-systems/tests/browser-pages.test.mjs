@@ -30,8 +30,9 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
   const stylesheets = assetFiles.filter((file) => file.endsWith('.css'));
   assert.deepEqual(assetFiles.filter((file) => /roboto-mono/i.test(file)), [], 'no unused Roboto Mono font files are emitted');
   const css = (await Promise.all(stylesheets.map((file) => readFile(join(assets, file), 'utf8')))).join('\n');
+  // Table styles (uswds-table.scss) and tool shell CSS (tool-shell.ts) split out lazily, keeping index CSS under 200 KB.
   const mainCss = await readFile(join(assets, stylesheets.find((file) => file.startsWith('index-'))), 'utf8');
-  assert.ok(mainCss.length < 250_000, `the main stylesheet is ${mainCss.length} bytes; the budget is 250000`);
+  assert.ok(mainCss.length < 200_000, `the main stylesheet is ${mainCss.length} bytes; the budget is 200000`);
   const selectors = new Set([...css.matchAll(/\.((?:[\w-]|\\.)+)/g)].map((match) => match[1].replaceAll('\\', '')));
   const sourceFiles = (await readdir(join(llcRoot, 'src'), { recursive: true })).filter((file) => /\.tsx?$/.test(file));
   const usedClasses = new Set();
@@ -512,6 +513,120 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     const dec26 = await tool.getByTestId('section-changes-2026-12-26').innerText();
     assert.ok(dec26.includes('91 FR 85190'), 'Source changes fills shared policy facts');
     assert.doesNotMatch(dec26, /\{\{/, 'Source changes leaves no unfilled tokens');
+
+    // Phase 1 checks: /tools runtime filter, /contact topic prefill, Rules API explorer (no auto-fetch),
+    // cross-tool handoffs, and Letter/A4 print pagination for the 3 newer tools.
+    await tool.setViewportSize({ width: 1280, height: 900 });
+    await tool.goto(`${base}/tools`);
+    await tool.getByRole('heading', { level: 1 }).waitFor();
+    await tool.getByTestId('button-filter-runs-browser').click();
+    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 7 of 13 tools' }).waitFor();
+    assert.equal(await tool.locator('.tools-list > li').count(), 7, 'browser filter shows 7 tool cards');
+    assert.equal(await tool.getByTestId('nav-tools-index').getByRole('link').count(), 7, 'index updates to 7 links');
+    await tool.getByTestId('button-tools-reset-filters').click();
+    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 13 of 13 tools' }).waitFor();
+    assert.equal(await tool.locator('.tools-list > li').count(), 13, 'reset shows all 13 tool cards');
+
+    await tool.route('**/api/contact', (route) => route.fulfill({ json: { mode: 'development' } }));
+    for (const [slug, expectedTopic] of [
+      ['requirements', 'Requirements a vendor can build'],
+      ['program-operations', 'Fit a rule to how the office works'],
+    ]) {
+      await tool.goto(`${base}/contact?topic=${slug}`);
+      await tool.getByRole('heading', { level: 1, name: 'Contact' }).waitFor();
+      assert.equal(await tool.locator('#topic').inputValue(), expectedTopic, `/contact?topic=${slug} prefills topic`);
+      assert.equal(await tool.getByTestId('contact-scoping-banner').isVisible(), true, `/contact?topic=${slug} shows banner`);
+    }
+    await tool.unroute('**/api/contact');
+
+    const rulesRequests = [];
+    const rulesPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await rulesPage.route('**/api/tool-links', (route) => route.fulfill({ json: { links: {} } }));
+    await rulesPage.route('https://rules.appliedpolicysystems.com/**', (route) => {
+      rulesRequests.push(route.request().url());
+      return route.fulfill({
+        status: 200,
+        headers: {
+          'content-type': 'application/json',
+          'Rules-Release-Commit': 'abc1234567890abcdef',
+          'access-control-expose-headers': 'Rules-Release-Commit',
+        },
+        body: JSON.stringify({ rule: { id: 'snap.exp.entitled', title: 'SNAP Expedited Service' } }),
+      });
+    });
+    try {
+      await rulesPage.goto(`${base}/tools/rules-api-guide`);
+      await rulesPage.getByRole('heading', { level: 1 }).waitFor();
+      await rulesPage.getByTestId('section-rules-playground').waitFor();
+      assert.equal(rulesRequests.length, 0, 'Rules API explorer makes zero requests on initial load');
+      await rulesPage.getByTestId('button-playground-run').click();
+      await rulesPage.getByTestId('pre-playground-response').filter({ hasText: 'snap.exp.entitled' }).waitFor();
+      assert.equal(rulesRequests.length, 1, 'clicking Run sends one live request');
+      assert.match(await rulesPage.getByTestId('text-playground-meta').innerText(), /200[\s\S]*abc12345/);
+    } finally {
+      await rulesPage.close();
+    }
+
+    // Cross-tool handoffs: screening -> cliff explorer, and form checker -> hearing calculator.
+    await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
+    await tool.getByRole('heading', { level: 1, name: 'Tax Help and Benefits in One Visit' }).waitFor();
+    await tool.getByTestId('button-sample-signed').click();
+    await tool.getByTestId('link-handoff-cliff').waitFor();
+    await tool.getByTestId('link-handoff-cliff').click();
+    await tool.getByTestId('banner-cliff-handoff').waitFor();
+    assert.equal(await tool.getByTestId('select-cliff-jurisdiction').inputValue(), 'PA');
+    assert.equal(await tool.getByTestId('select-cliff-filing').inputValue(), 'head_of_household');
+    assert.equal(await tool.getByTestId('select-cliff-children').inputValue(), '2');
+
+    // Benefit cliff summary prints cleanly on 1 to 2 Letter and A4 pages and restores screen UI.
+    const cliffPrint = tool.getByTestId('button-print-cliff-summary');
+    await cliffPrint.waitFor();
+    await tool.evaluate(() => { window.print = () => {}; });
+    for (const format of ['Letter', 'A4']) {
+      await cliffPrint.click();
+      await tool.waitForFunction(() => document.body.classList.contains('tool-print-sheet') && Boolean(document.querySelector('[data-print-target="true"]')));
+      const printed = (await tool.pdf({ format, margin: { top: '0.5in', right: '0.5in', bottom: '0.5in', left: '0.5in' } })).toString('latin1');
+      const pages = printed.match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+      assert.ok(pages >= 1 && pages <= 2, `cliff summary prints on 1-2 ${format} pages (got ${pages})`);
+      await tool.waitForFunction(() => !document.body.classList.contains('tool-print-sheet'));
+      await cliffPrint.waitFor({ state: 'visible' });
+    }
+
+    await tool.goto(`${base}/tools/denial-cure-and-fair-hearing-calculator?program=medicaid&reason=work-rule-exemption&from=form-checker`);
+    await tool.getByTestId('banner-hearing-handoff').waitFor();
+    assert.equal(await tool.getByTestId('select-hearing-program').inputValue(), 'medicaid');
+    assert.equal(await tool.getByTestId('select-hearing-reason').inputValue(), 'work-rule-exemption');
+
+    // Fair hearing request prints cleanly on strictly 1 Letter page and 1 A4 page.
+    const hearingPrint = tool.getByTestId('button-print-hearing-request');
+    await hearingPrint.waitFor();
+    await tool.evaluate(() => { window.print = () => {}; });
+    for (const format of ['Letter', 'A4']) {
+      await hearingPrint.click();
+      await tool.waitForFunction(() => document.body.classList.contains('tool-print-sheet') && Boolean(document.querySelector('[data-print-target="true"]')));
+      const printed = (await tool.pdf({ format, margin: { top: '0.5in', right: '0.5in', bottom: '0.5in', left: '0.5in' } })).toString('latin1');
+      const pages = printed.match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+      assert.equal(pages, 1, `hearing request prints on 1 ${format} page (got ${pages})`);
+      await tool.waitForFunction(() => !document.body.classList.contains('tool-print-sheet'));
+      await hearingPrint.waitFor({ state: 'visible' });
+    }
+
+    // 2027 Readiness Checklist prints cleanly on 1 to 2 Letter and A4 pages and restores screen UI.
+    await tool.goto(`${base}/tools/cross-enrollment-pathway-planner`);
+    await tool.getByRole('heading', { level: 1, name: 'Cross-Enrollment Pathway and Privacy Planner' }).waitFor();
+    await tool.getByRole('tab', { name: '2027 Readiness Checklist' }).click();
+    const plannerPrint = tool.getByTestId('button-planner-print');
+    await plannerPrint.waitFor();
+    await tool.evaluate(() => { window.print = () => {}; });
+    for (const format of ['Letter', 'A4']) {
+      await plannerPrint.click();
+      await tool.waitForFunction(() => document.body.classList.contains('tool-print-sheet') && Boolean(document.querySelector('[data-print-target="true"]')));
+      const printed = (await tool.pdf({ format, margin: { top: '0.5in', right: '0.5in', bottom: '0.5in', left: '0.5in' } })).toString('latin1');
+      const pages = printed.match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+      assert.ok(pages >= 1 && pages <= 2, `readiness checklist prints on 1-2 ${format} pages (got ${pages})`);
+      await tool.waitForFunction(() => !document.body.classList.contains('tool-print-sheet'));
+      await plannerPrint.waitFor({ state: 'visible' });
+    }
 
     // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.
     await tool.goto(`${base}/tools/screen-a-family-for-tax-credits-and-snap`);

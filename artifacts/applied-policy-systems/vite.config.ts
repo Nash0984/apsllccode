@@ -136,15 +136,24 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
+    // Pinned offline-fallback JSON rule packs (snap-worksheet-rules.json ~597 kB, tanf-rules.json ~519 kB)
+    // load lazily only when the live Rules API fails; keep the warning threshold just above them.
+    chunkSizeWarningLimit: 650,
     rolldownOptions: {
       output: {
         codeSplitting: {
           // The screening results read the shared SNAP worksheet rules and check them with qc_platform's copied rules
-          // engine. Each loads beside the results in a chunk of its own, so no chunk passes the 500 kB warning
+          // engine. Each loads beside the results in a chunk of its own, so no chunk holds unrelated program data
           // (Vite 8 chunking strategy: rolldownOptions.output.codeSplitting), as on grahamoneill.com. The glossary's tax
-          // and hearing terms load beside the glossary in a chunk of their own for the same reason.
+          // and hearing terms and shared vendor libraries load in their own cacheable chunks.
           groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](?:react|react-dom|react-router|scheduler)[\\/]/ },
+            { name: 'uswds-react', test: /node_modules[\\/](?:@trussworks[\\/]react-uswds|focus-trap-react)[\\/]/ },
             { name: 'snap-worksheet-rules', test: /\/src\/tools\/benefit-and-tax-rules\/snap-worksheet-rules\.json$/ },
+            { name: 'tanf-rules', test: /\/src\/tools\/benefit-and-tax-rules\/tanf-rules\.json$/ },
+            { name: 'medicaid-and-chip-rules', test: /\/src\/tools\/benefit-and-tax-rules\/medicaid-and-chip-rules\.json$/ },
+            { name: 'wic-and-liheap-rules', test: /\/src\/tools\/benefit-and-tax-rules\/wic-and-liheap-rules\.json$/ },
+            { name: 'state-eitc-rules', test: /\/src\/tools\/benefit-and-tax-rules\/state-eitc-rules\.json$/ },
             { name: 'qc-platform-snap-worksheet', test: /\/src\/tools\/rules-engine\// },
             { name: 'glossary-tax-and-hearing-terms', test: /\/src\/tools\/plain-language-public-benefits-glossary\/schema-extensions\/vita-tax-and-hearings\.json$/ },
             { name: 'glossary-organization-functions', test: /\/src\/tools\/plain-language-public-benefits-glossary\/schema-extensions\/organization-functions\.json$/ },

@@ -47,15 +47,14 @@
 .hearing-letter-sign { display: grid; gap: .75rem; margin-top: 1.25rem; }
 @media (min-width: 36em) { .hearing-letter-sign { grid-template-columns: 2fr 1fr; } }
 
+.hearing-handoff { margin: 0 0 1.25rem; }
+
 @media print {
-  .hearing-tool[data-print-sheet="true"] .page-head,
-  .hearing-tool[data-print-sheet="true"] .hearing-layout,
-  .hearing-tool[data-print-sheet="true"] .hearing-actions,
-  .hearing-tool[data-print-sheet="true"] .tool-about { display: none !important; }
-  .hearing-tool[data-print-sheet="true"] .hearing-letter { margin: 0; padding: 0; border: 0; background: #fff; font-size: 10.5pt; line-height: 1.4; }
-  .hearing-tool[data-print-sheet="true"] .hearing-letter h2 { font-size: 14pt; margin-bottom: 8pt; padding-bottom: 4pt; }
-  .hearing-tool[data-print-sheet="true"] .hearing-letter-lines { gap: 8pt; margin: 6pt 0 10pt; }
-  .hearing-tool[data-print-sheet="true"] .hearing-letter p { margin: 0 0 8pt; }
-  .hearing-tool[data-print-sheet="true"] .hearing-letter-sign { grid-template-columns: 2fr 1fr; margin-top: 16pt; }
-  @page { size: letter; margin: .5in; }
+  @page { margin: .5in; }
+  body.tool-print-sheet .hearing-letter[data-print-target="true"] { margin: 0; padding: 0; border: 0; background: #fff; font-size: 9.75pt; line-height: 1.35; }
+  body.tool-print-sheet .hearing-letter[data-print-target="true"] h2 { font-size: 13pt; margin: 0 0 6pt; padding-bottom: 3pt; border-bottom: 2px solid #1b1b1b; }
+  body.tool-print-sheet .hearing-letter[data-print-target="true"] .hearing-letter-lines { gap: 6pt; margin: 5pt 0 8pt; }
+  body.tool-print-sheet .hearing-letter[data-print-target="true"] .hearing-letter-line { font-size: 9.5pt; padding-bottom: 2pt; }
+  body.tool-print-sheet .hearing-letter[data-print-target="true"] p { margin: 0 0 6pt; }
+  body.tool-print-sheet .hearing-letter[data-print-target="true"] .hearing-letter-sign { grid-template-columns: 2fr 1fr; gap: 12pt; margin-top: 12pt; }
 }

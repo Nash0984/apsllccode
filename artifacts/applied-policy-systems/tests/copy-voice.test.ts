@@ -208,7 +208,7 @@ test("the front page speaks as the firm, links only working tools and keeps to t
   assert.match(home, /congress\.gov\/119\/plaws\/publ21\/PLAW-119publ21\.htm/);
   assert.doesNotMatch(home.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "", /H\.R\./);
   // Every tool the page lists is a tool on the Tools page, at the same address.
-  assert.equal(HOME_TOOLS.length, 4);
+  assert.equal(HOME_TOOLS.length, 7);
   for (const tool of HOME_TOOLS) {
     assert.ok(tools.includes(`name: '${tool.name}'`), `${tool.name} is on the Tools page`);
     assert.ok(tools.includes(`href: '${tool.href}'`), `${tool.href} is the Tools page address`);

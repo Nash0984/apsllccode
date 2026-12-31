@@ -1,0 +1,48 @@
+// Shared USWDS theme settings imported by both the main shell stylesheet and
+// the lazy-loaded table stylesheet so color, font, and utility settings match.
+@forward "uswds-core" with (
+  $theme-font-path: "@uswds-dist/fonts",
+  $theme-image-path: "@uswds-dist/img",
+  $theme-show-notifications: false,
+  $theme-show-compile-warnings: false,
+  $theme-color-primary-family: "cyan",
+  $theme-color-primary-lighter: "cyan-5",
+  $theme-color-primary-light: "cyan-20",
+  $theme-color-primary: "cyan-70v",
+  $theme-color-primary-vivid: "cyan-60v",
+  $theme-color-primary-dark: "cyan-80v",
+  $theme-color-primary-darker: "blue-cool-80",
+  $theme-color-secondary-family: "gold",
+  $theme-color-secondary-lighter: "gold-5v",
+  $theme-color-secondary-light: "gold-10v",
+  $theme-color-secondary: "gold-20v",
+  $theme-color-secondary-dark: "gold-30v",
+  $theme-color-secondary-darker: "gold-50v",
+  $theme-color-accent-warm: "gold-20v",
+  $theme-color-base-family: "gray-cool",
+  $theme-font-type-sans: "public-sans",
+  $theme-font-type-serif: "merriweather",
+  $theme-font-type-mono: false,
+  $theme-font-role-heading: "serif",
+  $theme-font-role-body: "sans",
+  $theme-font-role-ui: "sans",
+  $theme-body-font-size: "sm",
+  $theme-style-body-element: true,
+  $theme-global-link-styles: true,
+  $theme-global-paragraph-styles: true,
+  $theme-global-content-styles: true,
+  // Responsive utility variants are off (each repeats every utility at another breakpoint, ~55 KiB apiece).
+  // The few columns that change at a breakpoint are written by hand in styles/responsive-layout.css, and only
+  // the 32 USWDS utility classes used across src/ are emitted in uswds-theme.scss instead of the full ~82 KiB utility sheet.
+  $theme-utility-breakpoints: (
+    "card": false,
+    "card-lg": false,
+    "mobile": false,
+    "mobile-lg": false,
+    "tablet": false,
+    "tablet-lg": false,
+    "desktop": false,
+    "desktop-lg": false,
+    "widescreen": false
+  )
+);
