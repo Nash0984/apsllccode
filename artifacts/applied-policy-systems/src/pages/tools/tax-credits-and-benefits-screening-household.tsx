@@ -660,7 +660,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
       {evaluation?.earnedCreditPotential && (
         <section className="screener-site-question screener-household-section" aria-labelledby={fieldId('eitc-residence-title')}>
           <h2 id={fieldId('eitc-residence-title')} className="screener-section-title">Earned Income Tax Credit residence questions</h2>
-          <p className="usa-hint screener-hint">These questions are not sent to APS. Answers stay in this browser tab. If you choose Not sure or leave a question unanswered, the screen will not estimate EITC.</p>
+          <p className="usa-hint screener-hint">These questions are not sent to APS. Answers stay in this browser tab. If a question about the taxpayer is Not sure or unanswered, the screen will not estimate EITC. A child whose residence is not confirmed is not counted.</p>
           <StatusRadios
             id={fieldId('eitc-rule4')} testId="radio-eitc-rule4" value={answers.eitcRule4Met}
             onChange={(eitcRule4Met) => { set({ eitcRule4Met }); }}

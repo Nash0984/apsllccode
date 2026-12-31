@@ -58,6 +58,7 @@
 /* USWDS hides the step names below 40em; the visit keeps them, smaller, so a phone shows where each step sits. */
 @media (max-width: 39.99em) {
   .screener.uswds-tool .usa-step-indicator__segment-label { display: block; margin-top: calc(.5rem + 8px); padding-right: .25rem; font-size: .75rem; line-height: 1.2; overflow-wrap: normal; hyphens: auto; }
+@media (max-width: 22em) { .screener.uswds-tool .usa-step-indicator__segment-label { padding-right: 0; font-size: .6875rem; overflow-wrap: anywhere; } }
 }
 
 /* Start and results layout: the same 40rem column as the intake, with a sidebar beside it on wide screens (USWDS

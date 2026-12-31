@@ -310,6 +310,9 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
       const saved = JSON.parse(window.sessionStorage.getItem('tax-credits-and-benefits-screening') ?? 'null');
       return saved?.answers?.household?.people?.[0]?.eitcRule8Met === 'not_sure';
     });
+    // One unconfirmed child leaves the other child counted; an unconfirmed taxpayer test stops the whole estimate.
+    await tool.getByTestId('radio-eitc-rule4-not_sure').check();
+    await tool.waitForFunction(() => JSON.parse(window.sessionStorage.getItem('tax-credits-and-benefits-screening') ?? 'null')?.answers?.household?.eitcRule4Met === 'not_sure');
     await tool.goto(`${base}/tools/tax-credits-and-benefits-screening?step=review`);
     await tool.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor();
     await tool.getByRole('button', { name: 'See the results' }).click();
