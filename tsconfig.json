@@ -4,9 +4,6 @@
   "files": [],
   "references": [
     {
-      "path": "./lib/api-zod"
-    },
-    {
       "path": "./lib/website-claims"
     }
   ]

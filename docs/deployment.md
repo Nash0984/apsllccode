@@ -45,8 +45,6 @@ commit.
 | Supported repository runtime | Node 26, pnpm 10.26.1 |
 | Node selection | The app `.nvmrc` selects Node 26; no `NODE_VERSION` variable is set |
 | Watch paths | `path_includes: ["*"]`; `path_excludes: ["docs/*", ".agents/*", ".github/*", "AGENTS.md", "CLAUDE.md", "README.md", "PROJECT-RECORD.md", ".gitignore"]`; `preview_branch_excludes: ["ci/*", "dependabot/*"]` (verified December 23, 2026) |
-| Required AI secret | `GEMINI_API_KEY` |
-| Optional model override | `GEMINI_MODEL` |
 | Contact service | `MAILER` to `aps-mailer`, declared in the LLC Wrangler config |
 
 **Runtime alignment:** the repository targets Node `>=26 <27`. The Pages
@@ -61,9 +59,8 @@ checks, lint, tests, the build, the dependency audit and the Trivy scan. A
 failed check stops the build, so a failing `main` never publishes and the last
 good deployment stays live.
 
-AI endpoints return an explicit unavailable response when required secrets or
-limiter bindings are missing. Their inputs must be synthetic; a successful
-website build does not test paid model calls.
+The retired `/api/ai/*` Gemini endpoints and `aps-ai-rate-limits` Worker code
+were removed from this repository on December 31, 2026.
 
 ## Contact form email
 
@@ -140,24 +137,14 @@ bindings, while preview omits `MAILER` and Turnstile variables. A read-only
 `GET https://appliedpolicysystems.com/api/contact` returned HTTP `200` with
 active Turnstile configuration. No test contact submission or email was sent.
 
-## AI rate limits: Worker `aps-ai-rate-limits`
+## AI rate limits (removed)
 
-Cloudflare Pages does not support `[[ratelimits]]` bindings: the Pages build
-log warned "Unexpected fields found in top-level field: ratelimits" and the
-project had no limiter bindings, so the AI middleware answered 503 to every AI
-request. Since November 24, 2026 the three limits (shared 10 per minute,
-lightweight route 10 per minute, costly routes 3 per minute, per visitor IP)
-live in the private Worker `aps-ai-rate-limits` (`apps/ai-rate-limits`). The
-LLC Wrangler config binds its three entrypoints as `AI_RATE_LIMITER`,
-`AI_LIGHTWEIGHT_RATE_LIMITER` and `AI_EXPENSIVE_RATE_LIMITER`, so the
-middleware code is unchanged. The Worker has no public or `workers.dev` URL.
-Deploy it before any Pages build that binds it:
+The retired `/api/ai/*` Gemini endpoints and the private `aps-ai-rate-limits`
+Worker code and Pages bindings were removed from this repository on
+December 31, 2026. The owner may remove the unused `aps-ai-rate-limits` Worker
+and `GEMINI_API_KEY` Pages secret from the Cloudflare dashboard after release.
 
-```sh
-pnpm --filter @aps/ai-rate-limits run deploy
-```
-
-The Worker reference command is:
+The mail Worker reference command is:
 
 ```sh
 pnpm --filter @aps/mailer run deploy

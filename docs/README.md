@@ -6,9 +6,8 @@ portfolio moved to [its own repository](https://github.com/Nash0984/graham-oneil
 | Location | Responsibility |
 | --- | --- |
 | `artifacts/applied-policy-systems` | **Applied Policy Systems LLC — Business Website**; USWDS interface and Cloudflare Pages Functions |
-| `artifacts/api-server` | LLC Pages development gateway; separate Express service currently exposing only `/api/healthz` |
+| `artifacts/api-server` | LLC Pages development gateway |
 | `apps/mailer` | Contact email Worker |
-| `apps/ai-rate-limits` | AI endpoint rate-limiter Cloudflare Worker |
 | `packages/shared`, `lib` | Reusable code and shared factual claims |
 
 ## Pages in this guide

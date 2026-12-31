@@ -384,8 +384,8 @@ These are GitHub's findings against its current main, not proof that changes
 have been integrated with the unpublished local main. Any accepted updates must
 preserve the local runtime guard and other newer workflow changes.
 
-PR 41's test expects exception details in an error response. The current
-`artifacts/applied-policy-systems/functions/api/ai/chat-detailed.ts` deliberately
+PR 41's test expects exception details in an error response. The former
+chat-detailed.ts Pages Function (removed December 31, 2026) deliberately
 returns a fixed `502` error instead; missing AI configuration returns `503`.
 Do not transplant stale expectations that would require weakening that boundary.
 This is a defect in the proposed test contract, not a claim that the PR itself

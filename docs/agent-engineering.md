@@ -62,9 +62,9 @@ Six repository-specific Antigravity skills live in `.agents/skills/` and load on
 | Skill | When to load |
 | --- | --- |
 | `aps-verify` | Running `lint`, `test`, Playwright browser tests, `ci`, `verify.sh --full`, or manual video checks |
-| `cloudflare-workers-pages` | Developing or troubleshooting the Pages site, Pages Functions, `aps-mailer`, `aps-ai-rate-limits`, Durable Object, Email Sending, or Turnstile |
+| `cloudflare-workers-pages` | Developing or troubleshooting the Pages site, Pages Functions, `aps-mailer`, Durable Object, Email Sending, or Turnstile |
 | `github-cloudflare-release` | Managing PRs with `gh`, conserving Cloudflare Pages build slots (`[CF-Pages-Skip]`), reading real check runs, or running post-deploy smoke checks |
-| `gemini-ai-demos` | Updating Gemini Pages Functions (`artifacts/applied-policy-systems/functions/api/ai/` and `artifacts/applied-policy-systems/server/gemini.ts`), rate limits, or `@google/genai` usage |
+| `review-before-shipping` | Required pre-commit, pre-PR, pre-merge, and pre-release readiness gate outputting a plain GO / NO-GO summary |
 | `website-claims-and-docs` | Editing `lib/website-claims` (and checking sync with `Nash0984/graham-oneill-website`), `docs/`, GitBook sync, or `.agents/memory/` |
 | `web-ui-and-a11y` | Editing USWDS/React UI, accessibility, Core Web Vitals, SPA metadata, company voice, or manual walkthrough videos |
 
@@ -73,8 +73,8 @@ Companion plugin and platform skills onboarded for this stack:
 | Area | Skills | Notes |
 | --- | --- | --- |
 | GitHub | `github` | Official `gh` CLI for PRs, check runs, Actions logs, Dependabot, and cross-repo lookups |
-| Cloudflare | `cloudflare`, `wrangler`, `workers-best-practices`, `workers-development`, `durable-objects`, `cloudflare-email-service`, `turnstile-spin` | All three apps use `wrangler.toml` with locked Wrangler; do not run `cf migrate` unless asked |
-| Google | `gemini-api-dev`, `finding-google-skills` | Use `gemini-api-dev` for `@google/genai` with `GEMINI_API_KEY`; use `finding-google-skills` for on-demand catalog lookup (such as `retrieving-developer-knowledge`). Vertex AI, Firebase, Cloud Run, and GCP database skills do not apply to this Cloudflare-hosted, database-free site |
+| Cloudflare | `cloudflare`, `wrangler`, `workers-best-practices`, `workers-development`, `durable-objects`, `cloudflare-email-service`, `turnstile-spin` | Both apps use `wrangler.toml` with locked Wrangler; do not run `cf migrate` unless asked |
+| Google | `finding-google-skills` | On-demand catalog lookup for Google products/docs (such as `retrieving-developer-knowledge`). Vertex AI, Firebase, Cloud Run, and GCP database skills do not apply to this Cloudflare-hosted, database-free site |
 | Web, UI, accessibility & performance | `modern-web-guidance`, `a11y-debugging`, `chrome-devtools`, `web-perf`, `debug-optimize-lcp` | Pair with `web-ui-and-a11y` for HTML/CSS/DOM, WCAG, and Core Web Vitals work |
 | Environment & customizations | `env-setup`, `agy-customizations` | Cloud setup lives in `.agents/environment.json` and `.agents/setup-env.sh`; command safety hooks live in `.agents/hooks.json` |
 

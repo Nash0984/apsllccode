@@ -1,7 +1,5 @@
-# Copy to .dev.vars for local development with `npm run dev:api`.
+# Copy to .dev.vars for local development with `pnpm --filter @workspace/applied-policy-systems run dev:api`.
 # In production, set these in Cloudflare Pages > apsllccode > Settings > Variables and Secrets.
-GEMINI_API_KEY=
-# GEMINI_MODEL=gemini-3.5-flash
 # Contact form email needs no variables. It goes through the aps-mailer Worker service binding.
 # Addresses of the tools that open on their own site. Unset uses the default in server/toolLinks.ts.
 # Set to "off" (or leave empty) to hide a tool's link until it has a live address. Must be https.

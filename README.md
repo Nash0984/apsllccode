@@ -21,9 +21,8 @@ This repository builds appliedpolicysystems.com, the Applied Policy Systems LLC 
 | Location | Responsibility |
 | --- | --- |
 | `artifacts/applied-policy-systems/` | **Applied Policy Systems LLC — Business Website**; workspace preview `/` |
-| `artifacts/api-server/` | LLC Pages development gateway plus a separate Express service that currently exposes only `/api/healthz` |
+| `artifacts/api-server/` | LLC Pages development gateway |
 | `apps/mailer/` | Contact-delivery Cloudflare Worker |
-| `apps/ai-rate-limits/` | AI endpoint rate-limiter Cloudflare Worker |
 | `packages/shared/`, `lib/` | Shared helpers, claims and workspace libraries |
 | `scripts/` | Development adapters, validation and documentation tooling |
 | `docs/`, `ops/` | Technical/evidence records and operational procedures |
@@ -49,8 +48,7 @@ pnpm run check:licenses
 pnpm run check:agent-memory
 ```
 
-`ci` runs type checks, security lint, tests, the site build and the compiled API
-build.
+`ci` runs type checks, security lint, tests and the site build.
 License inventory and memory checks are separate commands, not silently included
 in `ci`. Recorded license approvals apply only to the exact reviewed versions.
 
@@ -65,16 +63,14 @@ site's command and address. Code is changed on GitHub branches and pull
 requests; Cloudflare Pages builds `main`. Replit is no longer used.
 
 The LLC's Vite server forwards `/api` requests to the Pages development
-gateway. The separate Express service currently exposes only
-`/api/healthz`; this workspace does not establish which client, if any, is
-intended to use it. See [getting started](docs/getting-started.md) before
-running development commands outside managed workflows.
+gateway. See [getting started](docs/getting-started.md) before running
+development commands outside managed workflows.
 
 ## Safety and release boundaries
 
-Existing Gemini calls use the server-side `GEMINI_API_KEY`. Keep secrets out of
-source, browser bundles and logs. Provider changes require deliberate integration
-and privacy review; adding an AI blueprint does not upgrade the existing demos.
+The retired `/api/ai/*` Gemini endpoints and `aps-ai-rate-limits` Worker code
+were removed on December 31, 2026. Keep secrets out of source, browser bundles
+and logs.
 
 Contact delivery is restricted to the configured recipient. Local tests use fake
 providers; do not send real test email without approval. Do not enable inbound

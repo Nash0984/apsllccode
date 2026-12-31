@@ -27,7 +27,6 @@ const handleContact = createDevelopmentContactHandler(mailSession.mailer);
 console.info(JSON.stringify({
   event: "development_services",
   mailerMode: mailSession.mailer ? "cloudflare" : emailEnabled ? "unavailable" : "disabled",
-  aiConfigured: Boolean(process.env.GEMINI_API_KEY),
 }));
 
 const pages = spawn(process.execPath, [
