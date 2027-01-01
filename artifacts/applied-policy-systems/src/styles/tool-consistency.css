@@ -32,9 +32,13 @@
 main .grid-container > .tool-page:first-child > .page-head:first-child { margin-top: -1.75rem; }
 
 /* Tools: a card for each tool, two across on wide screens. The long description opens on request. */
-.tool-page .tools-list { display: grid; gap: 1rem; border: 0; }
+.tool-page .tools-list { display: grid; gap: 1.25rem; border: 0; }
 @media (min-width: 40em) { .tool-page .tools-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.tool-page .tools-list > .tools-item { display: flex; flex-direction: column; gap: .75rem; padding: 1.25rem; border: 1px solid var(--rule); border-top: 4px solid var(--aps-teal); border-radius: 4px; background: #fff; }
+.tool-page .tools-list > .tools-item { display: flex; flex-direction: column; gap: .75rem; padding: 1.5rem; border: 1px solid var(--aps-border); border-top: 4px solid var(--aps-teal); border-radius: var(--aps-radius-md); background: var(--aps-surface); box-shadow: var(--aps-shadow-sm); }
+@media (prefers-reduced-motion: no-preference) {
+  .tool-page .tools-list > .tools-item { transition: border-color .18s ease, box-shadow .18s ease; }
+  .tool-page .tools-list > .tools-item:hover { border-color: var(--aps-border-strong); border-top-color: var(--aps-teal-deep); box-shadow: var(--aps-shadow-md); }
+}
 .tool-page .tools-item h2 { font-size: 1.25rem; line-height: 1.3; }
 .tool-page .tools-item .tools-details > summary { min-height: 44px; display: flex; align-items: center; color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .tool-page .tools-item .tools-details > p, .tool-page .tools-item .tools-more { margin-top: .75rem; }

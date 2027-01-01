@@ -2,10 +2,11 @@
 
 .guides-filter-bar {
   margin: 0 0 2rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid #dfe1e2;
-  border-radius: 4px;
-  background: #f9fafb;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--aps-border);
+  border-radius: var(--aps-radius-md);
+  background: var(--aps-surface-subtle);
+  box-shadow: var(--aps-shadow-sm);
 }
 
 .guides-filter-toggle {
@@ -15,11 +16,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: .6rem .75rem;
-  border: 2px solid #0e4f5c;
-  border-radius: 4px;
-  background: #fff;
-  color: #0e4f5c;
+  padding: .6rem .85rem;
+  border: 2px solid var(--aps-teal-deep);
+  border-radius: var(--aps-radius-sm);
+  background: var(--aps-surface);
+  color: var(--aps-teal-deep);
   font: inherit;
   font-weight: 700;
   text-align: left;
@@ -36,7 +37,7 @@
 }
 
 .guides-filter-toggle-hint {
-  color: #3d4551;
+  color: var(--aps-text-muted);
   font-size: .9rem;
   font-weight: 400;
   white-space: nowrap;
@@ -55,24 +56,24 @@
   margin: 0;
   font-size: .95rem;
   font-weight: 700;
-  color: #112f4e;
+  color: var(--aps-ink);
 }
 
 @media (min-width: 48em) {
   .guides-filter-label {
-    flex: 0 0 6rem;
+    flex: 0 0 3.5rem;
   }
 }
 
 .guides-filter-chip {
   min-height: 44px;
-  padding: .35rem .85rem;
-  border: 2px solid #0e4f5c;
-  border-radius: 4px;
-  background: #fff;
-  color: #0e4f5c;
+  padding: .35rem .8rem;
+  border: 2px solid var(--aps-teal-deep);
+  border-radius: var(--aps-radius-pill);
+  background: var(--aps-surface);
+  color: var(--aps-teal-deep);
   font: inherit;
-  font-size: .95rem;
+  font-size: .9rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -82,7 +83,7 @@
 }
 
 .guides-filter-chip[aria-pressed="true"] {
-  background: #0e4f5c;
+  background: var(--aps-teal-deep);
   color: #fff;
 }
 
@@ -119,15 +120,15 @@
   align-items: center;
   justify-content: space-between;
   gap: .5rem 1rem;
-  margin-top: .75rem;
-  padding-top: .75rem;
-  border-top: 1px solid #dfe1e2;
+  margin-top: .85rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--aps-border);
 }
 
 .guides-filter-meta p {
   margin: 0;
   font-size: .95rem;
-  color: #3d4551;
+  color: var(--aps-text-muted);
 }
 
 @media (max-width: 63.999rem) {
@@ -147,33 +148,125 @@
 
 .guides-empty {
   padding: 1.5rem;
-  border: 1px solid #dfe1e2;
-  border-radius: 4px;
-  background: #f9fafb;
+  border: 1px solid var(--aps-border);
+  border-radius: var(--aps-radius-md);
+  background: var(--aps-surface-subtle);
+}
+
+.guides-card-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .guides-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.guides-card-item {
+  display: flex;
+  max-width: none;
+}
+
+.guide-card {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  background: var(--aps-surface);
+  border: 1px solid var(--aps-border);
+  border-top: 4px solid var(--aps-teal);
+  border-radius: var(--aps-radius-md);
+  box-shadow: var(--aps-shadow-sm);
+}
+
+.guide-card__title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.guide-card__summary {
+  margin: 0;
+  color: var(--aps-text);
+  line-height: 1.55;
+}
+
+.guide-card__for {
+  margin: auto 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--aps-border);
+  color: var(--aps-text-muted);
+  font-size: 0.95rem;
+}
+
+.guide-card a.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.guide-card a.card-link:focus-visible {
+  outline: none;
+}
+
+.guide-card:has(a.card-link:focus-visible) {
+  outline: 0.25rem solid #2491ff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .guide-card {
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .guide-card:has(a.card-link:hover) {
+    border-color: var(--aps-border-strong);
+    border-top-color: var(--aps-teal-deep);
+    box-shadow: var(--aps-shadow-md);
+  }
 }
 
 .guides-topic-tag {
-  margin: 0 0 .35rem;
-  font-size: .85rem;
+  align-self: flex-start;
+  display: inline-block;
+  margin: 0;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--aps-radius-pill);
+  background: var(--aps-surface-tint);
+  color: var(--aps-teal-deep);
+  font-size: .8rem;
   font-weight: 700;
-  color: #0e4f5c;
-  text-transform: uppercase;
-  letter-spacing: .04em;
+  line-height: 1.3;
+}
+
+.guide-head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
 }
 
 .guide-next-steps {
   margin-top: 3rem;
-  padding: 1.5rem;
-  border: 1px solid #c9d2d8;
-  border-left: 4px solid #0e4f5c;
-  border-radius: 4px;
-  background: #f9fafb;
-  color: #1b1b1b;
+  padding: 1.75rem;
+  border: 1px solid var(--aps-border);
+  border-left: 4px solid var(--aps-teal-deep);
+  border-radius: 0 var(--aps-radius-md) var(--aps-radius-md) 0;
+  background: var(--aps-surface-subtle);
+  box-shadow: var(--aps-shadow-sm);
+  color: var(--aps-text);
 }
 
 .guide-next-steps__grid {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
   margin-top: 1rem;
 }
 
@@ -183,15 +276,133 @@
   }
 }
 
+.guide-next-steps__panel {
+  padding: 1.15rem 1.25rem;
+  background: var(--aps-surface);
+  border: 1px solid var(--aps-border);
+  border-radius: var(--aps-radius-sm);
+}
+
 .guide-next-steps h3 {
   margin: 0 0 .5rem;
   font-size: 1.05rem;
-  color: #112f4e;
+  color: var(--aps-ink);
 }
 
 .guide-next-steps p {
   margin: 0 0 1rem;
+  color: var(--aps-text-muted);
+}
+
+.guide-other-grid {
+  display: grid;
+  gap: 0.65rem 1.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .guide-other-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.guide-other-grid li {
+  max-width: none;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--aps-border);
+}
+
+/* Guides: a cited rule sits under its point, set off by a left rule so the eye can skip or find it. */
+.guide-rule {
+  margin: 0.85rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  background: #f5f9fa;
+  border-left: 4px solid var(--aps-teal-deep);
+  border-radius: 0 var(--aps-radius-sm) var(--aps-radius-sm) 0;
   color: #3d4551;
+}
+
+.guide-rule__label {
+  font-weight: 700;
+  color: var(--aps-ink);
+}
+
+/* Advice of the firm's own, told apart from a rule by its label and a lighter line. */
+.guide-rule--practice {
+  background: #f7f8f9;
+  border-left-color: #71767a;
+}
+
+/* The prose styles set a tight gap between list items; a numbered point with its rule needs room before the next. */
+.guide-body .guide-steps > li {
+  margin-bottom: 1.5rem;
+}
+
+.guide-steps > li > p:first-child {
+  margin-top: 0;
+}
+
+/* The prose column caps line length; tables and checklists use the full content width. */
+.guide-body a {
+  overflow-wrap: anywhere;
+}
+
+.guide-body .guide-table {
+  width: 100%;
+  max-width: none;
+}
+
+/* A table wider than the guide's column scrolls inside its own box, never under the On this page list. */
+.guide-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.guide-table-scroll:focus-visible {
+  outline: .25rem solid #2491ff;
+  outline-offset: 2px;
+}
+
+.guide-table-scroll > .guide-table {
+  margin-top: 0;
+}
+
+.guide-table caption {
+  text-align: left;
+  font-weight: 700;
+}
+
+.guide-body h2,
+.guide-table th {
+  text-wrap: balance;
+}
+
+.guide-body p {
+  text-wrap: pretty;
+}
+
+.guide-table th,
+.guide-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A guide's sheet that prints on one Letter or A4 page. The Print button puts guide-print-one-page on the body, and
+   print then keeps only the sheet and the elements around it. */
+.guide-one-page--print-only { display: none; }
+.guide-one-page__note { max-width: none; color: #3d4551; font-size: .9rem; }
+@media print {
+  body.guide-print-one-page :not(:has(.guide-one-page), .guide-one-page, .guide-one-page *) { display: none !important; }
+  /* The main landmark carries an inline screen-tall minimum, which would print a blank second page. */
+  body.guide-print-one-page, body.guide-print-one-page :has(.guide-one-page) { display: block; min-height: 0 !important; margin: 0; padding: 0; border: 0; }
+  body.guide-print-one-page .guide-one-page--print-only { display: block; }
+  body.guide-print-one-page .guide-one-page table { margin: 0; font-size: 9.5pt; line-height: 1.25; }
+  body.guide-print-one-page .guide-one-page :is(th, td) { padding: 5pt 6pt; border: 1px solid #71767a; }
+  body.guide-print-one-page .guide-one-page tr { break-inside: avoid; }
+  body.guide-print-one-page .guide-one-page caption { font-size: 13pt; }
+  body.guide-print-one-page .guide-one-page__note { margin: 8pt 0 0; font-size: 8.5pt; }
+  .guide-blank { display: inline-block; min-width: 6.5em; }
 }
 
 @media print {
@@ -203,8 +414,15 @@
 @media (forced-colors: active) {
   .guides-filter-bar,
   .guides-empty,
-  .guide-next-steps {
-    border-color: CanvasText;
+  .guide-card,
+  .guides-topic-tag,
+  .guide-next-steps,
+  .guide-next-steps__panel {
+    border: 1px solid CanvasText;
+  }
+
+  .guide-rule {
+    border-left-color: CanvasText;
   }
 
   .guides-filter-chip,
@@ -222,7 +440,9 @@
 
   .guides-filter-chip:focus-visible,
   .guides-filter-toggle:focus-visible,
-  .guides-filter-search input:focus-visible {
+  .guides-filter-search input:focus-visible,
+  .guide-table-scroll:focus-visible,
+  .guide-card:has(a.card-link:focus-visible) {
     outline-color: Highlight;
   }
 }

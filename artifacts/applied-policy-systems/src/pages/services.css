@@ -1,0 +1,104 @@
+/* Lazy-loaded styles for /services. */
+
+.services-summary-card,
+.services-details-card {
+  height: 100%;
+  padding: 1.75rem;
+  background: var(--aps-surface);
+  border: 1px solid var(--aps-border);
+  border-radius: var(--aps-radius-md);
+  box-shadow: var(--aps-shadow-sm);
+}
+
+.services-summary-card {
+  border-top: 4px solid var(--aps-teal);
+}
+
+.services-details-card {
+  border-top: 4px solid var(--aps-ink);
+}
+
+.services-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.services-step-pill {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--aps-radius-pill);
+  background: var(--aps-surface-tint);
+  color: var(--aps-teal-deep);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.services-meta {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--aps-border);
+}
+
+.services-deliverables {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--aps-surface-subtle);
+  border: 1px solid var(--aps-border);
+  border-left: 4px solid var(--aps-teal);
+  border-radius: 0 var(--aps-radius-sm) var(--aps-radius-sm) 0;
+}
+
+.services-deliverables .usa-icon-list {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+.site-jumplinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-jumplinks a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border: 1px solid #b9d6dc;
+  border-radius: var(--aps-radius-pill);
+  background: var(--aps-surface);
+  color: var(--aps-teal-deep);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-jumplinks a:hover {
+  background: var(--aps-mist);
+  border-color: var(--aps-teal-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.site-jumplinks a:focus-visible {
+  outline: 0.25rem solid #2491ff;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .services-summary-card,
+  .services-details-card,
+  .services-deliverables,
+  .services-step-pill,
+  .site-jumplinks a {
+    border: 1px solid CanvasText;
+  }
+
+  .site-jumplinks a:focus-visible {
+    outline-color: Highlight;
+  }
+}

@@ -141,17 +141,19 @@ export default function Guides() {
             </button>
           </div>
         ) : (
-          <ul className="usa-list usa-list--unstyled" aria-label="Guides">
+          <ul className="guides-card-grid" aria-label="Guides">
             {visibleGuides.map((item) => (
-              <li key={item.slug} className="border-top-1px border-base-lighter padding-y-3">
-                <p className="guides-topic-tag">{guideTopicLabel(item.topic)}</p>
-                <h2 className="font-heading-lg margin-0">
-                  <Link className="usa-link" to={guidePath(item.slug)}>{item.title}</Link>
-                </h2>
-                <p className="margin-top-1 margin-bottom-0 measure-5">{item.summary}</p>
-                <p className="margin-top-1 margin-bottom-0 text-base-dark">
-                  <strong>For:</strong> {item.forWhom}
-                </p>
+              <li key={item.slug} className="guides-card-item">
+                <article className="guide-card">
+                  <p className="guides-topic-tag">{guideTopicLabel(item.topic)}</p>
+                  <h2 className="guide-card__title">
+                    <Link className="usa-link card-link" to={guidePath(item.slug)}>{item.title}</Link>
+                  </h2>
+                  <p className="guide-card__summary">{item.summary}</p>
+                  <p className="guide-card__for">
+                    <strong>For:</strong> {item.forWhom}
+                  </p>
+                </article>
               </li>
             ))}
           </ul>

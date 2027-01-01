@@ -17,12 +17,12 @@ export default function NotFound() {
       </Link>
       <nav aria-label="Helpful pages" className="margin-top-4">
         <h2 className="font-heading-md margin-top-0">Where you can go next</h2>
-        <ul className="usa-list">
-          <li><Link className="usa-link" to="/services">Services</Link></li>
-          <li><Link className="usa-link" to="/tools">Tools</Link></li>
-          <li><Link className="usa-link" to="/guides">Guides</Link></li>
-          <li><Link className="usa-link" to="/about">About</Link></li>
-          <li><Link className="usa-link" to="/contact">Contact</Link></li>
+        <ul className="site-notfound-grid">
+          <li><Link to="/services">Services</Link></li>
+          <li><Link to="/tools">Tools</Link></li>
+          <li><Link to="/guides">Guides</Link></li>
+          <li><Link to="/about">About</Link></li>
+          <li><Link to="/contact">Contact</Link></li>
         </ul>
       </nav>
       <p className="margin-top-3">

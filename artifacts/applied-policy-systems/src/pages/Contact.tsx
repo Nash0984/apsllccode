@@ -1,3 +1,4 @@
+import './contact.css';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { CharacterCount, GridContainer } from '@trussworks/react-uswds';
@@ -185,191 +186,207 @@ export default function Contact() {
     <>
       <section className="site-page-head">
         <GridContainer>
-          <h1>Contact</h1>
+          <p className="site-eyebrow site-eyebrow--dark">Contact</p>
+          <h1 className="font-heading-2xl margin-top-1">Contact</h1>
           <p className="usa-intro measure-5">
             Tell us which program you run, where cases get stuck and what decision or deadline you're facing. A few sentences are enough to start.
           </p>
         </GridContainer>
       </section>
       <GridContainer className="padding-y-6">
-      <p className="measure-5">
-        We'll reply by email to answer your question or set up a short scoping conversation. Please don't include tax
-        returns, case files or other sensitive records. You can also email{' '}
-        <a className="usa-link" href={`mailto:${CONTACT_EMAIL}`}>
-          {CONTACT_EMAIL}
-        </a>
-        .
-      </p>
+        <div className="contact-layout">
+          <div className="contact-form-card">
+            <p className="contact-form-note">
+              Please don't include tax returns, case files or other sensitive records. You can also email{' '}
+              <a className="usa-link" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
 
-      <div className="usa-summary-box margin-y-3 measure-5" role="region" aria-labelledby="first-note-title">
-        <h2 className="usa-summary-box__heading" id="first-note-title">What helps in a first note</h2>
-        <div className="usa-summary-box__text">
-          <ul className="usa-list">
-            <li>The program and jurisdiction you support</li>
-            <li>The rule change, notice, form or handoff slowing cases down</li>
-            <li>Your target deadline, release window or procurement schedule</li>
-          </ul>
-        </div>
-      </div>
+            {scopingNote && status.kind !== 'sent' && (
+              <div className="usa-alert usa-alert--info usa-alert--slim margin-y-3" role="status" data-testid="contact-scoping-banner">
+                <div className="usa-alert__body">
+                  <p className="usa-alert__text">{scopingNote}</p>
+                </div>
+              </div>
+            )}
 
-      {scopingNote && status.kind !== 'sent' && (
-        <div className="usa-alert usa-alert--info usa-alert--slim margin-y-3 measure-5" role="status" data-testid="contact-scoping-banner">
-          <div className="usa-alert__body">
-            <p className="usa-alert__text">{scopingNote}</p>
-          </div>
-        </div>
-      )}
-
-      <div aria-live="polite">
-        {status.kind === 'sent' && (
-          <div className="usa-alert usa-alert--success margin-y-3">
-            <div className="usa-alert__body">
-              <h2 className="usa-alert__heading">Message submitted</h2>
-              <p className="usa-alert__text">Our email service accepted your message. Thank you. We'll reply by email.</p>
+            <div aria-live="polite">
+              {status.kind === 'sent' && (
+                <div className="usa-alert usa-alert--success margin-y-3">
+                  <div className="usa-alert__body">
+                    <h2 className="usa-alert__heading">Message submitted</h2>
+                    <p className="usa-alert__text">Our email service accepted your message. Thank you. We'll reply by email.</p>
+                  </div>
+                </div>
+              )}
+              {status.kind === 'error' && (
+                <div className="usa-alert usa-alert--error margin-y-3" role="alert">
+                  <div className="usa-alert__body">
+                    <h2 className="usa-alert__heading">Message not sent</h2>
+                    <p className="usa-alert__text">{status.message}</p>
+                  </div>
+                </div>
+              )}
+              {status.kind === 'unconfirmed' && (
+                <div className="usa-alert usa-alert--warning margin-y-3" role="alert">
+                  <div className="usa-alert__body">
+                    <h2 className="usa-alert__heading">Delivery not confirmed</h2>
+                    <p className="usa-alert__text">
+                      We couldn't confirm whether your message was delivered. It may still have reached us. To avoid a
+                      duplicate, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> before trying again.
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
-        )}
-        {status.kind === 'error' && (
-          <div className="usa-alert usa-alert--error margin-y-3" role="alert">
-            <div className="usa-alert__body">
-              <h2 className="usa-alert__heading">Message not sent</h2>
-              <p className="usa-alert__text">{status.message}</p>
-            </div>
-          </div>
-        )}
-        {status.kind === 'unconfirmed' && (
-          <div className="usa-alert usa-alert--warning margin-y-3" role="alert">
-            <div className="usa-alert__body">
-              <h2 className="usa-alert__heading">Delivery not confirmed</h2>
-              <p className="usa-alert__text">
-                We couldn't confirm whether your message was delivered. It may still have reached us. To avoid a
-                duplicate, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> before trying again.
-              </p>
-            </div>
-          </div>
-        )}
-      </div>
 
-      <form
-        key={formKey}
-        className="usa-form usa-form--large"
-        noValidate
-        onSubmit={(event) => {
-          void handleSubmit(event);
-        }}
-      >
-        <p className="usa-hint">All fields are required.</p>
-
-        <Group id="name" label="Name" error={errors.name}>
-          {(describedBy, invalid) => (
-            <input
-              className={inputClass(invalid)}
-              id="name"
-              name="name"
-              type="text"
-              autoComplete="name"
-              maxLength={CONTACT_LIMITS.name}
-              required
-              aria-describedby={describedBy}
-              aria-invalid={invalid}
-              onChange={() => { clearFieldError('name'); }}
-            />
-          )}
-        </Group>
-
-        <Group id="email" label="Work email" error={errors.email}>
-          {(describedBy, invalid) => (
-            <input
-              className={inputClass(invalid)}
-              id="email"
-              name="email"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              maxLength={CONTACT_LIMITS.email}
-              required
-              aria-describedby={describedBy}
-              aria-invalid={invalid}
-              onChange={() => { clearFieldError('email'); }}
-            />
-          )}
-        </Group>
-
-        <Group id="organization" label="Organization" error={errors.organization}>
-          {(describedBy, invalid) => (
-            <input
-              className={inputClass(invalid)}
-              id="organization"
-              name="organization"
-              type="text"
-              autoComplete="organization"
-              maxLength={CONTACT_LIMITS.organization}
-              required
-              aria-describedby={describedBy}
-              aria-invalid={invalid}
-              onChange={() => { clearFieldError('organization'); }}
-            />
-          )}
-        </Group>
-
-        <Group id="topic" label="Topic" error={errors.topic}>
-          {(describedBy, invalid) => (
-            <select
-              className={`usa-select${invalid ? ' usa-input--error' : ''}`}
-              id="topic"
-              name="topic"
-              value={selectedTopic}
-              required
-              aria-describedby={describedBy}
-              aria-invalid={invalid}
-              onChange={(event) => {
-                setSelectedTopic(event.target.value);
-                clearFieldError('topic');
+            <form
+              key={formKey}
+              className="usa-form usa-form--large"
+              noValidate
+              onSubmit={(event) => {
+                void handleSubmit(event);
               }}
             >
-              <option value="">Choose a topic</option>
-              {TOPICS.map((topic) => (
-                <option key={topic} value={topic}>
-                  {topic}
-                </option>
-              ))}
-            </select>
-          )}
-        </Group>
+              <p className="usa-hint margin-top-0">All fields are required.</p>
 
-        <Group id="message" label="Message" error={errors.message}>
-          {(describedBy, invalid) => (
-            <div className="usa-character-count">
-              <CharacterCount
-                id="message"
-                name="message"
-                isTextArea
-                maxLength={MESSAGE_MAX}
-                required
-                className={invalid ? 'usa-input--error' : undefined}
-                aria-describedby={[describedBy, 'message-info'].filter(Boolean).join(' ')}
-                aria-invalid={invalid}
-                onChange={() => { clearFieldError('message'); }}
-              />
+              <Group id="name" label="Name" error={errors.name}>
+                {(describedBy, invalid) => (
+                  <input
+                    className={inputClass(invalid)}
+                    id="name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    maxLength={CONTACT_LIMITS.name}
+                    required
+                    aria-describedby={describedBy}
+                    aria-invalid={invalid}
+                    onChange={() => { clearFieldError('name'); }}
+                  />
+                )}
+              </Group>
+
+              <Group id="email" label="Work email" error={errors.email}>
+                {(describedBy, invalid) => (
+                  <input
+                    className={inputClass(invalid)}
+                    id="email"
+                    name="email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    maxLength={CONTACT_LIMITS.email}
+                    required
+                    aria-describedby={describedBy}
+                    aria-invalid={invalid}
+                    onChange={() => { clearFieldError('email'); }}
+                  />
+                )}
+              </Group>
+
+              <Group id="organization" label="Organization" error={errors.organization}>
+                {(describedBy, invalid) => (
+                  <input
+                    className={inputClass(invalid)}
+                    id="organization"
+                    name="organization"
+                    type="text"
+                    autoComplete="organization"
+                    maxLength={CONTACT_LIMITS.organization}
+                    required
+                    aria-describedby={describedBy}
+                    aria-invalid={invalid}
+                    onChange={() => { clearFieldError('organization'); }}
+                  />
+                )}
+              </Group>
+
+              <Group id="topic" label="Topic" error={errors.topic}>
+                {(describedBy, invalid) => (
+                  <select
+                    className={`usa-select${invalid ? ' usa-input--error' : ''}`}
+                    id="topic"
+                    name="topic"
+                    value={selectedTopic}
+                    required
+                    aria-describedby={describedBy}
+                    aria-invalid={invalid}
+                    onChange={(event) => {
+                      setSelectedTopic(event.target.value);
+                      clearFieldError('topic');
+                    }}
+                  >
+                    <option value="">Choose a topic</option>
+                    {TOPICS.map((topic) => (
+                      <option key={topic} value={topic}>
+                        {topic}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Group>
+
+              <Group id="message" label="Message" error={errors.message}>
+                {(describedBy, invalid) => (
+                  <div className="usa-character-count">
+                    <CharacterCount
+                      id="message"
+                      name="message"
+                      isTextArea
+                      maxLength={MESSAGE_MAX}
+                      required
+                      className={invalid ? 'usa-input--error' : undefined}
+                      aria-describedby={[describedBy, 'message-info'].filter(Boolean).join(' ')}
+                      aria-invalid={invalid}
+                      onChange={() => { clearFieldError('message'); }}
+                    />
+                  </div>
+                )}
+              </Group>
+
+              <div className="usa-sr-only" aria-hidden="true">
+                <label htmlFor="website">Leave this field empty</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
+
+              <ContactVerification key={verificationKey} onChange={setVerification} />
+
+              <button className="usa-button margin-top-3" type="submit" disabled={status.kind === 'sending' || !verification.ready}>
+                {status.kind === 'sending' ? 'Sending...' : 'Send message'}
+              </button>
+              <p className="margin-top-2 margin-bottom-0">
+                By sending this message you agree to the <Link className="usa-link" to="/terms">terms of use</Link>.{' '}
+                We use what you send only to reply to you. <Link className="usa-link" to="/privacy">Read how we handle it</Link>.
+              </p>
+            </form>
+          </div>
+
+          <aside className="contact-aside" aria-label="Before you write">
+            <div className="usa-summary-box" role="region" aria-labelledby="first-note-title">
+              <h2 className="usa-summary-box__heading" id="first-note-title">What helps in a first note</h2>
+              <div className="usa-summary-box__text">
+                <ul className="usa-list">
+                  <li>The program and jurisdiction you support</li>
+                  <li>The rule change, notice, form or handoff slowing cases down</li>
+                  <li>Your target deadline, release window or procurement schedule</li>
+                </ul>
+              </div>
             </div>
-          )}
-        </Group>
 
-        <div className="usa-sr-only" aria-hidden="true">
-          <label htmlFor="website">Leave this field empty</label>
-          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+            <div className="contact-direct-card">
+              <h2>Direct email</h2>
+              <p>
+                We'll reply by email to answer your question or set up a short scoping conversation. Prefer email over the form?
+              </p>
+              <a className="usa-link contact-direct-email" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+          </aside>
         </div>
-
-        <ContactVerification key={verificationKey} onChange={setVerification} />
-
-        <button className="usa-button margin-top-3" type="submit" disabled={status.kind === 'sending' || !verification.ready}>
-          {status.kind === 'sending' ? 'Sending...' : 'Send message'}
-        </button>
-        <p className="margin-top-2">
-          By sending this message you agree to the <Link className="usa-link" to="/terms">terms of use</Link>.{' '}
-          We use what you send only to reply to you. <Link className="usa-link" to="/privacy">Read how we handle it</Link>.
-        </p>
-      </form>
       </GridContainer>
     </>
   );
