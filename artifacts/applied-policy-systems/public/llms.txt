@@ -58,6 +58,7 @@ Every public page on https://appliedpolicysystems.com returns clean Markdown whe
 - [Jurisdiction Options in Public Benefits Programs](https://appliedpolicysystems.com/guides/state-access-options): Choices and federal figures by jurisdiction across SNAP, Medicaid/CHIP, TANF, WIC, and LIHEAP.
 - [Agency Readiness for the PRWORA Refundable Credit Rule](https://appliedpolicysystems.com/guides/prwora-final-rule-operational-readiness): What revenue and human services agencies need to do before Treasury's December 23, 2026 refundable credit rule (T.D. 10064) takes effect.
 - [Agency Readiness for Medicaid Community Engagement Rules](https://appliedpolicysystems.com/guides/medicaid-community-engagement-operational-readiness): What Medicaid agencies need for the January 1, 2027 work requirement rule (42 CFR 435.550-435.563): exclusions, court order in Massachusetts v. Oz and CMS SMD #26-006 hold harmless.
+- [SNAP FY 2027 Triage: Lowering Error Rates Under a 75 Percent Admin Share](https://appliedpolicysystems.com/guides/snap-fy2027-admin-match-and-error-rate-triage): Six low-cost changes ranked by caseworker hours and payment error rate, what to verify before each, and questions for vendors.
 
 ## Policies and Discovery
 

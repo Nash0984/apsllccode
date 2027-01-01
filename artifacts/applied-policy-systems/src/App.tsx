@@ -30,6 +30,7 @@ const pages = {
   '/guides/recipient-security-vendor-continuity-and-fair-ai': lazy(ROUTE_LOADERS['/guides/recipient-security-vendor-continuity-and-fair-ai']),
   '/guides/sample-test-cases-for-missing-wages': lazy(ROUTE_LOADERS['/guides/sample-test-cases-for-missing-wages']),
   '/guides/verify-what-the-rules-require': lazy(ROUTE_LOADERS['/guides/verify-what-the-rules-require']),
+  '/guides/snap-fy2027-admin-match-and-error-rate-triage': lazy(ROUTE_LOADERS['/guides/snap-fy2027-admin-match-and-error-rate-triage']),
   '/guides/state-access-options': lazy(ROUTE_LOADERS['/guides/state-access-options']),
   '/guides/prwora-final-rule-operational-readiness': lazy(ROUTE_LOADERS['/guides/prwora-final-rule-operational-readiness']),
   '/guides/medicaid-community-engagement-operational-readiness': lazy(ROUTE_LOADERS['/guides/medicaid-community-engagement-operational-readiness']),

@@ -32,6 +32,7 @@ export const ROUTE_LOADERS = {
   '/guides/recipient-security-vendor-continuity-and-fair-ai': () => import('../pages/guides/recipient-security-vendor-continuity-and-fair-ai'),
   '/guides/sample-test-cases-for-missing-wages': () => import('../pages/guides/sample-test-cases-for-missing-wages'),
   '/guides/verify-what-the-rules-require': () => import('../pages/guides/verify-what-the-rules-require'),
+  '/guides/snap-fy2027-admin-match-and-error-rate-triage': () => import('../pages/guides/snap-fy2027-admin-match-and-error-rate-triage'),
   '/guides/state-access-options': () => import('../pages/guides/state-access-options'),
   '/guides/prwora-final-rule-operational-readiness': () => import('../pages/guides/prwora-final-rule-operational-readiness'),
   '/guides/medicaid-community-engagement-operational-readiness': () => import('../pages/guides/medicaid-community-engagement-operational-readiness'),

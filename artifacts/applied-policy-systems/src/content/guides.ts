@@ -82,6 +82,12 @@ export const GUIDES = [
       'What Medicaid agencies need for the January 1, 2027 work requirement rule (42 CFR 435.550-435.563): exclusions, court order and CMS hold harmless.',
     forWhom: 'Medicaid agencies, eligibility systems teams, policy staff and navigators',
   },
+  {
+    slug: 'snap-fy2027-admin-match-and-error-rate-triage',
+    title: 'SNAP FY 2027 Triage: Lowering Error Rates Under a 75 Percent Admin Share',
+    summary: 'Six low-cost changes ranked by caseworker hours and payment error rate, what to verify before each, and questions for vendors.',
+    forWhom: 'SNAP directors, county administrators, quality control managers and eligibility supervisors',
+  },
 ] as const satisfies readonly Guide[];
 
 export type GuideSlug = (typeof GUIDES)[number]['slug'];
