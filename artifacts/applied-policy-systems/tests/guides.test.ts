@@ -36,12 +36,14 @@ const OFFICIAL_HOSTS = new Set([
 ]);
 
 /**
- * The only two pages from outside government. AP carries the Social Security Administration's statement, which the
- * agency gave to reporters. The owner named the Carnegie paper as a source (Dec 26, 2026).
+ * The named non-government pages linked from guides. AP carries the Social Security Administration's statement, which
+ * the agency gave to reporters. The owner named the Carnegie paper as a source (Dec 26, 2026) and added the companion
+ * essay on grahamoneill.com for the recipient security guide (Jan 1, 2027).
  */
 const OTHER_SOURCES = new Set([
   'https://apnews.com/article/90ae60c2ee614593815484c1bacf6930',
   'https://carnegieendowment.org/research/2026/12/load-bearing-a-resilience-agenda-for-ai-use-in-critical-infrastructure',
+  'https://grahamoneill.com/notes/when-a-benefits-system-goes-down',
 ]);
 
 /**
@@ -154,6 +156,9 @@ test('the recipient security guide has 17 tested requirements, dated facts and m
   assert.equal(text.match(/\{PROPOSED\}/g)?.length, 4, 'each EBT card requirement cites the proposal');
   assert.ok(prose.includes('Calculation is not authorization.') && prose.includes('Roles in a simulation are not real authentication.'));
   ['/tools/source-changes', '/tools/plain-language-public-benefits-glossary', '/terms'].forEach((path) => assert.ok(text.includes(`to="${path}"`), path));
+  const companionUrl = 'https://grahamoneill.com/notes/when-a-benefits-system-goes-down';
+  assert.equal(text.split(companionUrl).length - 1, 1, 'links once to the companion essay');
+  assert.ok(prose.includes('Background and further reading'), 'includes Background and further reading heading');
 });
 
 test('the Medicaid community engagement guide stays plain ASCII and covers core citations, dates and vacatur', () => {
