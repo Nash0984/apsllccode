@@ -14,11 +14,6 @@ import { onRequest as handleMiddleware, onRequestOptions as handleOptions } from
 import { onRequest as handleHealth } from './functions/api/health.ts';
 import { onRequest as handleToolLinks } from './functions/api/tool-links.ts';
 import { createContactHandler } from './functions/api/contact.ts';
-import { onRequestPost as handleAiRoute } from './functions/api/ai/route.ts';
-import { onRequestPost as handleAiEvaluate } from './functions/api/ai/evaluate.ts';
-import { onRequestPost as handleAiAnalyzeAudit } from './functions/api/ai/analyze-audit.ts';
-import { onRequestPost as handleAiChatDetailed } from './functions/api/ai/chat-detailed.ts';
-import { onRequestPost as handleAiExtractLogic } from './functions/api/ai/extract-logic.ts';
 import { prefersMarkdown } from './server/contentNegotiation.ts';
 
 /**
@@ -139,19 +134,8 @@ function localApiRoutes(): Plugin {
     },
   };
 
-  const AI_POST_HANDLERS: Record<string, typeof handleAiRoute> = {
-    '/api/ai/route': handleAiRoute,
-    '/api/ai/evaluate': handleAiEvaluate,
-    '/api/ai/analyze-audit': handleAiAnalyzeAudit,
-    '/api/ai/chat-detailed': handleAiChatDetailed,
-    '/api/ai/extract-logic': handleAiExtractLogic,
-  };
-
   const ROUTE_MAX_BYTES: Record<string, number> = {
     '/api/contact': 128 * 1024,
-    '/api/ai/evaluate': 8 * 1024 * 1024,
-    '/api/ai/analyze-audit': 4 * 1024 * 1024,
-    '/api/ai/chat-detailed': 1024 * 1024,
   };
   const DEFAULT_MAX_BYTES = 256 * 1024;
 
@@ -170,14 +154,18 @@ function localApiRoutes(): Plugin {
     return Buffer.concat(chunks);
   }
 
-  function buildRequestUrl(req: IncomingMessage): URL {
-    const forwardedProto = req.headers['x-forwarded-proto'];
-    const protoValue = Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto;
-    const protocol = protoValue?.split(',')[0]?.trim() === 'https' ? 'https' : 'http';
-    const forwardedHost = req.headers['x-forwarded-host'];
-    const hostValue = Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost;
-    const host = hostValue?.split(',')[0]?.trim() || req.headers.host || 'localhost:3000';
-    return new URL(req.url ?? '/', `${protocol}://${host}`);
+  function buildRequestUrl(req: IncomingMessage): URL | null {
+    try {
+      const forwardedProto = req.headers['x-forwarded-proto'];
+      const protoValue = Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto;
+      const protocol = protoValue?.split(',')[0]?.trim() === 'https' ? 'https' : 'http';
+      const forwardedHost = req.headers['x-forwarded-host'];
+      const hostValue = Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost;
+      const host = hostValue?.split(',')[0]?.trim() || req.headers.host || 'localhost:3000';
+      return new URL(req.url ?? '/', `${protocol}://${host}`);
+    } catch {
+      return null;
+    }
   }
 
   function buildHeaders(req: IncomingMessage): Headers {
@@ -199,19 +187,23 @@ function localApiRoutes(): Plugin {
   }
 
   async function handleLocal(req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) {
-    const url = buildRequestUrl(req);
-    const method = (req.method || 'GET').toUpperCase();
-    const isApi = url.pathname === '/api' || url.pathname.startsWith('/api/');
-    const acceptHeader = typeof req.headers.accept === 'string' ? req.headers.accept : null;
-    const isMarkdownDocumentRequest =
-      !isApi && (method === 'GET' || method === 'HEAD') && prefersMarkdown(acceptHeader);
-
-    if (!isApi && !isMarkdownDocumentRequest) {
-      next();
-      return;
-    }
-
     try {
+      const url = buildRequestUrl(req);
+      if (!url) {
+        next();
+        return;
+      }
+      const method = (req.method || 'GET').toUpperCase();
+      const isApi = url.pathname === '/api' || url.pathname.startsWith('/api/');
+      const acceptHeader = typeof req.headers.accept === 'string' ? req.headers.accept : null;
+      const isMarkdownDocumentRequest =
+        !isApi && (method === 'GET' || method === 'HEAD') && prefersMarkdown(acceptHeader);
+
+      if (!isApi && !isMarkdownDocumentRequest) {
+        next();
+        return;
+      }
+
       const headers = buildHeaders(req);
 
       if (method === 'OPTIONS') {
@@ -280,17 +272,6 @@ function localApiRoutes(): Plugin {
               headers: { 'content-type': 'application/json', allow: 'GET, HEAD, POST, OPTIONS' },
             });
           }
-          if (Object.hasOwn(AI_POST_HANDLERS, url.pathname)) {
-            if (method !== 'POST') {
-              return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-                status: 405,
-                headers: { 'content-type': 'application/json', allow: 'POST, OPTIONS', 'cache-control': 'no-store' },
-              });
-            }
-            const aiRes = await AI_POST_HANDLERS[url.pathname]({ request: webReq, env });
-            aiRes.headers.set('cache-control', 'no-store');
-            return aiRes;
-          }
           return new Response(JSON.stringify({ error: 'Not found' }), {
             status: 404,
             headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
@@ -347,15 +328,24 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
+    // Pinned offline-fallback JSON rule packs (snap-worksheet-rules.json ~597 kB, tanf-rules.json ~519 kB)
+    // load lazily only when the live Rules API fails; keep the warning threshold just above them.
+    chunkSizeWarningLimit: 650,
     rolldownOptions: {
       output: {
         codeSplitting: {
           // The screening results read the shared SNAP worksheet rules and check them with qc_platform's copied rules
-          // engine. Each loads beside the results in a chunk of its own, so no chunk passes the 500 kB warning
+          // engine. Each loads beside the results in a chunk of its own, so no chunk holds unrelated program data
           // (Vite 8 chunking strategy: rolldownOptions.output.codeSplitting), as on grahamoneill.com. The glossary's tax
-          // and hearing terms load beside the glossary in a chunk of their own for the same reason.
+          // and hearing terms and shared vendor libraries load in their own cacheable chunks.
           groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](?:react|react-dom|react-router|scheduler)[\\/]/ },
+            { name: 'uswds-react', test: /node_modules[\\/](?:@trussworks[\\/]react-uswds|focus-trap-react)[\\/]/ },
             { name: 'snap-worksheet-rules', test: /\/src\/tools\/benefit-and-tax-rules\/snap-worksheet-rules\.json$/ },
+            { name: 'tanf-rules', test: /\/src\/tools\/benefit-and-tax-rules\/tanf-rules\.json$/ },
+            { name: 'medicaid-and-chip-rules', test: /\/src\/tools\/benefit-and-tax-rules\/medicaid-and-chip-rules\.json$/ },
+            { name: 'wic-and-liheap-rules', test: /\/src\/tools\/benefit-and-tax-rules\/wic-and-liheap-rules\.json$/ },
+            { name: 'state-eitc-rules', test: /\/src\/tools\/benefit-and-tax-rules\/state-eitc-rules\.json$/ },
             { name: 'qc-platform-snap-worksheet', test: /\/src\/tools\/rules-engine\// },
             { name: 'glossary-tax-and-hearing-terms', test: /\/src\/tools\/plain-language-public-benefits-glossary\/schema-extensions\/vita-tax-and-hearings\.json$/ },
             { name: 'glossary-organization-functions', test: /\/src\/tools\/plain-language-public-benefits-glossary\/schema-extensions\/organization-functions\.json$/ },

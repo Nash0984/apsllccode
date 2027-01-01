@@ -5,14 +5,15 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
   return (
     <GuidePage
       slug="medicaid-community-engagement-operational-readiness"
-      checked="Each rule was checked against its official source on December 29, 2026."
-      lede="P.L. 119-21 and CMS-2454-IFC require Medicaid community engagement implementation no later than January 1, 2027. Agencies must screen out excluded groups first, check reliable data before sending notices, remove the vacated medical-frailty compliance test after Massachusetts v. Oz, and run full compliance assessments even under an approved CMS hold harmless period through June 30, 2027."
+      checked="Each rule was checked against its official source on December 29, 2026, and the medical frailty rules again on December 30 after Taylor v. Kennedy."
+      lede="P.L. 119-21 and CMS-2454-IFC require Medicaid community engagement implementation no later than January 1, 2027. Agencies must screen out excluded groups first, check reliable data before sending notices, remove the medical-frailty limits vacated in Massachusetts v. Oz and Taylor v. Kennedy, and run full compliance assessments even under an approved CMS hold harmless period through June 30, 2027."
       sources={[
         <Cite href={SOURCES.pl11921}>P.L. 119-21, sec. 71119(a), adding Social Security Act sec. 1902(xx) (42 U.S.C. 1396a(xx))</Cite>,
         <Cite href={SOURCES.cmsCeIfr}>CMS-2454-IFC, 91 FR 33348-33482 (June 3, 2026)</Cite>,
         <Cite href={SOURCES.cmsCeIfrCorrection}>CMS-2454-IFC Correction, 91 FR 39028-39029 (June 29, 2026)</Cite>,
         <><Cite href={cfr42('435.550')}>42 CFR 435.550</Cite>, <Cite href={cfr42('435.551')}>435.551</Cite>, <Cite href={cfr42('435.552')}>435.552</Cite>, <Cite href={cfr42('435.553')}>435.553</Cite>, <Cite href={cfr42('435.554')}>435.554</Cite>, <Cite href={cfr42('435.555')}>435.555</Cite>, <Cite href={cfr42('435.556')}>435.556</Cite>, <Cite href={cfr42('435.557')}>435.557</Cite>, <Cite href={cfr42('435.558')}>435.558</Cite>, <Cite href={cfr42('435.559')}>435.559</Cite>, <Cite href={cfr42('435.560')}>435.560</Cite>, <Cite href={cfr42('435.561')}>435.561</Cite>, <Cite href={cfr42('435.562')}>435.562</Cite> and <Cite href={cfr42('435.563')}>435.563</Cite></>,
         <Cite href={SOURCES.massachusettsVOz}>Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962-RGS (D. Mass. Oct. 29, 2026)</Cite>,
+        <Cite href={SOURCES.taylorVKennedy}>Taylor v. Kennedy, No. 1:26-cv-03705-GLR (D. Md. Dec. 28, 2026)</Cite>,
         <Cite href={SOURCES.cmsSmd26006}>CMS State Medicaid Director Letter #26-006 (November 13, 2026)</Cite>,
         <Cite href={SOURCES.cmsCeMacproGuide}>CMS MACPro Implementation Guide: Community Engagement for Certain Adults</Cite>,
         <Cite href={SOURCES.cmsCeVerificationSupplement}>CMS MAGI Verification Plan Supplement: Community Engagement Guidance and Template</Cite>,
@@ -22,7 +23,7 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
         We wrote this guide for Medicaid agencies, eligibility systems teams, policy staff, and navigators preparing for
         the federal community engagement requirement. Every rule below cites the statute, the June 2026 interim final
         rule and correction, the federal regulations in 42 CFR Part 435, the October 29, 2026 federal court order in{' '}
-        <em>Massachusetts v. Oz</em>, or CMS State Medicaid Director Letter #26-006.
+        <em>Massachusetts v. Oz</em>, the December 28, 2026 order in <em>Taylor v. Kennedy</em>, or CMS State Medicaid Director Letter #26-006.
       </p>
 
       <h2 id="rule-summary">What the federal rule requires and when it starts</h2>
@@ -123,7 +124,7 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
         process for adverse determinations (<Cite href={cfr42('435.555', '(c)(2)')}>42 CFR 435.555(c)(2)</Cite>).
       </p>
 
-      <h2 id="medical-frailty-vacatur">Medical frailty after Massachusetts v. Oz</h2>
+      <h2 id="medical-frailty-vacatur">Medical frailty after Massachusetts v. Oz and Taylor v. Kennedy</h2>
       <Rule>
         In <Cite href={SOURCES.massachusettsVOz}>Commonwealth of Massachusetts v. Oz</Cite> (No. 1:26-cv-12962-RGS, D.
         Mass. Oct. 29, 2026), the court vacated as ultra vires CMS's added requirement that a person's condition
@@ -132,13 +133,19 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
         defendants filed a notice of appeal to the First Circuit; no stay has been requested or entered, so the
         October 29 vacatur and injunction remain in effect.
       </Rule>
+      <Rule>
+        On December 28, 2026, in <Cite href={SOURCES.taylorVKennedy}>Taylor v. Kennedy</Cite> (No. 1:26-cv-03705-GLR,
+        D. Md.), the court vacated four provisions of the interim final rule: the significant impairment requirement,
+        the exclusion of people in stable recovery from substance use disorder, the limit on self-attestation from
+        January 1, 2028, and the limit of claims and encounter data to the preceding 12 months.
+      </Rule>
       <p>
         Only the five statutory categories in <Cite href={cfr42('435.554', '(c)(5)(i)')}>42 CFR 435.554(c)(5)(i)(A)-(E)</Cite>{' '}
         govern medical frailty or special medical needs:
       </p>
       <ul>
         <li>Blind or disabled as defined in Social Security Act sec. 1614;</li>
-        <li>Substance use disorder, excluding stable recovery of 5 or more years;</li>
+        <li>Substance use disorder;</li>
         <li>Disabling mental disorder;</li>
         <li>Physical, intellectual, or developmental disability that significantly impairs one or more activities of daily living; or</li>
         <li>Serious or complex medical condition.</li>
@@ -149,16 +156,14 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
         condition to request consideration (<Cite href={cfr42('435.554', '(c)(5)(ii)')}>42 CFR 435.554(c)(5)(ii)</Cite>).
       </p>
       <p>
-        <strong>Claims-first verification and the January 1, 2028 transition:</strong> Under{' '}
+        <strong>Claims-first verification:</strong> Under{' '}
         <Cite href={cfr42('435.557', '(f)(1)')}>42 CFR 435.557(f)(1)</Cite>, the agency must first check reliable
-        information it already holds, including adjudicated Medicaid claims from the preceding 12 months (paid, pended,
-        or denied) and encounter data. Before January 1, 2028, when no reliable data exists or it is not reasonably
-        compatible, the State may accept a statement under penalty of perjury each time medical frailty is verified (
-        <Cite href={cfr42('435.557', '(f)(1)(i)')}>435.557(f)(1)(i)</Cite>). Beginning January 1, 2028, a statement under
-        penalty of perjury may be accepted only once during an enrollment period, and the agency must verify using
-        reliable data or submitted documentation at the first regularly scheduled redetermination after that statement (
-        <Cite href={cfr42('435.557', '(f)(1)(ii)')}>435.557(f)(1)(ii)</Cite>). Status verified through reliable data or
-        documents must be reverified at least every 12 months (<Cite href={cfr42('435.557', '(f)(1)(iii)')}>435.557(f)(1)(iii)</Cite>).
+        information it already holds, including adjudicated Medicaid claims (paid, pended or denied) and encounter
+        data. When no reliable data exists or it is not reasonably compatible, the State may accept a statement under
+        penalty of perjury (<Cite href={cfr42('435.557', '(f)(1)(i)')}>435.557(f)(1)(i)</Cite>). Status verified through
+        reliable data or documents must be reverified at least every 12 months (
+        <Cite href={cfr42('435.557', '(f)(1)(iii)')}>435.557(f)(1)(iii)</Cite>). The published regulation text still shows
+        the 12-month data limit and the 2028 attestation limit that <em>Taylor v. Kennedy</em> vacated.
       </p>
       <p>
         Use the <Link className="usa-link" to="/tools/medical-exemption-form-checker">Medical Exemption Form Checker</Link>{' '}
@@ -233,11 +238,11 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
       <CheckList
         items={[
           <><strong>Remove the vacated frailty test:</strong> Audit eligibility logic, paper forms, online screens, notices, and staff scripts to remove any requirement that a medical condition "significantly impairs the individual's ability to comply," leaving only the five categories in 42 CFR 435.554(c)(5)(i)(A)-(E).</>,
-          <><strong>Verify 12-month claims and encounter matching:</strong> Confirm ex parte jobs scan paid, pended, and denied claims plus encounter data from the preceding 12 months, and test the request route for conditions not on the State's auditable list (42 CFR 435.554(c)(5)(ii), 435.557(f)(1)).</>,
+          <><strong>Verify claims and encounter matching:</strong> Confirm ex parte jobs scan paid, pended, and denied claims plus encounter data, without a 12-month cutoff, and test the request route for conditions not on the State's auditable list (42 CFR 435.554(c)(5)(ii), 435.557(f)(1)).</>,
           <><strong>Test 30-day notice math (day 5 receipt) and other-bases screening:</strong> Verify that adverse actions never trigger before day 30 starting on presumed receipt day 5 (notice date plus 34 days minimum, adjusted if late delivery is shown) and that all other eligibility bases under 42 CFR 435.911 and 435.916(f) are checked before denial or closure (42 CFR 435.558).</>,
           <><strong>Check edge-case exclusion logic:</strong> Write test cases for the 3-month reentry deemed-compliance rule (42 CFR 435.553(b)), multiple caregivers in one household (435.554(c)(3)(ii)), seasonal-worker 6-month income averaging (435.552(g)), and SNAP/TANF cross-program exclusions (435.554(c)(6)-(7)).</>,
           <><strong>Run shadow assessments during hold harmless:</strong> If operating under an approved CMS SMD #26-006 hold harmless period through June 30, 2027, log every assessment result, notice defect, and data-match failure so workflows are fixed before denials turn on.</>,
-          <><strong>Prepare for the January 1, 2028 attestation shift:</strong> Track self-attestation counts per enrollment period in the data model now so systems are ready when 42 CFR 435.557(f)(1)(ii) limits penalty-of-perjury medical-frailty attestations to once per enrollment period.</>,
+          <><strong>Remove the other vacated limits:</strong> Audit eligibility logic for a 5-year substance use recovery cutoff and a 2028 limit on signed statements for medical frailty, and remove both.</>,
           <><strong>Align front-line tools and test cases:</strong> Share the <Link className="usa-link" to="/tools/medical-exemption-form-checker">Medical Exemption Form Checker</Link> with navigators and providers, and pair system testing with <Link className="usa-link" to="/guides/sample-test-cases-for-missing-wages">Test Cases for Missing Wages in SNAP and Medicaid</Link> so blank income or hours fields never turn into zero.</>,
         ]}
       />

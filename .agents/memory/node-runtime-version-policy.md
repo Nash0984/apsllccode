@@ -21,8 +21,8 @@ Check the package runner's Node separately from the shell and the app.
 
 **How to apply:** Verify the interpreter of the actual running processes before changing runtime requirements or investigating a version mismatch.
 
-The bundled Node toolchain's shared-library links can become stale independently of its version.
+The bundled Node toolchain may need native libraries added to the local process environment before it can start; browser tests need additional native libraries beyond the runtime's `libatomic.so.1` dependency.
 
-**Why:** In this workspace, Node 26.13.1 failed before startup because the toolchain's `libatomic.so.1` link pointed to a missing Nix path.
+**Why:** In this workspace, Node 26.13.1 failed before startup when its required `libatomic.so.1` library was not on `LD_LIBRARY_PATH`. The browser suite also needed the available Nix browser libraries.
 
-**How to apply:** Check the failing library and available compatible system libraries, then add a compatible library directory only to the local command environment. Do not change project runtime requirements or add platform-specific files for a shell-only issue.
+**How to apply:** Check the failing library and available compatible system libraries, then add compatible library directories only to the local command environment. Do not change project runtime requirements or add platform-specific files for a shell-only issue.

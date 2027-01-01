@@ -1,3 +1,4 @@
+import './services.css';
 import { Fragment } from 'react';
 import { Link } from 'react-router';
 import { GridContainer } from '@trussworks/react-uswds';
@@ -30,7 +31,7 @@ export default function Services() {
             <ul className="site-jumplinks">
               {SERVICES.map((service) => (
                 <li key={service.id}>
-                  <a className="usa-link" href={`#${service.id}`}>
+                  <a href={`#${service.id}`}>
                     {service.title}
                   </a>
                 </li>
@@ -50,55 +51,74 @@ export default function Services() {
           <GridContainer>
             <div className="grid-row grid-gap-lg">
               <div className="tablet-lg:grid-col-5">
-                <ServiceIcon name={service.icon} />
-                <h2 id={`${service.id}-title`} className="font-heading-xl margin-top-2">
-                  {service.title}
-                </h2>
-                <p className="font-body-md">{service.example}</p>
-                <p>
-                  <span className="text-bold">{service.guides.length === 1 ? 'Our guide: ' : 'Our guides: '}</span>
-                  {service.guides.map((slug, position) => (
-                    <Fragment key={slug}>
-                      {position > 0 && ' and '}
-                      <Link className="usa-link" to={guidePath(slug)}>{guide(slug).title}</Link>
-                    </Fragment>
-                  ))}
-                </p>
-                <p className="text-base-dark">
-                  <strong>For:</strong> {service.forWhom}
-                </p>
+                <div className="services-summary-card">
+                  <div className="services-card-top">
+                    <ServiceIcon name={service.icon} />
+                    <span className="services-step-pill">Engagement {String(index + 1).padStart(2, '0')}</span>
+                  </div>
+                  <h2 id={`${service.id}-title`} className="font-heading-xl margin-top-2 margin-bottom-1">
+                    {service.title}
+                  </h2>
+                  <p className="font-body-md">{service.example}</p>
+                  <div className="services-meta">
+                    <p className="margin-top-0">
+                      <span className="text-bold">{service.guides.length === 1 ? 'Our guide: ' : 'Our guides: '}</span>
+                      {service.guides.map((slug, position) => (
+                        <Fragment key={slug}>
+                          {position > 0 && (position === service.guides.length - 1 ? ' and ' : ', ')}
+                          <Link className="usa-link" to={guidePath(slug)}>{guide(slug).title}</Link>
+                        </Fragment>
+                      ))}
+                    </p>
+                    <p className="text-base-dark margin-bottom-0">
+                      <strong>For:</strong> {service.forWhom}
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div className="tablet-lg:grid-col-7">
-                <h3 className="font-heading-md margin-top-0">What we do</h3>
-                <ul className="usa-list">
-                  {service.details.map((detail) => (
-                    <li key={detail}>{detail}</li>
-                  ))}
-                </ul>
-                <h3 className="font-heading-md">What you get</h3>
-                <ul className="usa-icon-list">
-                  {service.deliverables.map((item) => (
-                    <li key={item} className="usa-icon-list__item">
-                      <div className="usa-icon-list__icon text-primary">
-                        <svg className="usa-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-                          <path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                        </svg>
-                      </div>
-                      <div className="usa-icon-list__content">
-                        {item}
-                        {service.sample?.deliverable === item && (
-                          <>. <Link className="usa-link" to={guidePath(service.sample.guide)}>{service.sample.linkText}</Link></>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+              <div className="tablet-lg:grid-col-7 margin-top-3 tablet-lg:margin-top-0">
+                <div className="services-details-card">
+                  <h3 className="font-heading-md margin-top-0">What we do</h3>
+                  <ul className="usa-list">
+                    {service.details.map((detail) => (
+                      <li key={detail}>{detail}</li>
+                    ))}
+                  </ul>
+                  <div className="services-deliverables">
+                    <h3 className="font-heading-md margin-top-0 margin-bottom-0">What you get</h3>
+                    <ul className="usa-icon-list">
+                      {service.deliverables.map((item) => (
+                        <li key={item} className="usa-icon-list__item">
+                          <div className="usa-icon-list__icon text-primary">
+                            <svg className="usa-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                              <path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                            </svg>
+                          </div>
+                          <div className="usa-icon-list__content">
+                            {item}
+                            {service.sample?.deliverable === item && (
+                              <>. <Link className="usa-link" to={guidePath(service.sample.guide)}>{service.sample.linkText}</Link></>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <p className="margin-top-3 margin-bottom-0">
+                    <Link
+                      className="usa-button"
+                      to={`/contact?topic=${service.id}`}
+                      data-testid={`link-service-contact-${service.id}`}
+                    >
+                      Ask about this engagement
+                    </Link>
+                  </p>
+                </div>
               </div>
             </div>
           </GridContainer>
         </section>
       ))}
-
 
       <section className="site-cta padding-y-5" aria-labelledby="start-title">
         <GridContainer>

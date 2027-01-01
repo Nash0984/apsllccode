@@ -1,11 +1,12 @@
 /**
  * Every walkthrough video on the site, each with a caption file (.vtt) and the same captions as text (.txt). Only the
- * quality control system videos have sound. A test checks each `seconds` against its MP4.
+ * quality control system videos and the tool videos marked `narrated` have sound. A test checks each `seconds` against its MP4.
  *
  * The tool videos are made by scripts/record-tool-videos. Re-run the recording after a tool changes, then update
- * its seconds here. `shows` says in words what happens on screen.
+ * its seconds here. Give a video that replaces another a new `file` that ends in its date, so no browser plays a saved copy
+ * of the old one. `shows` says in words what happens on screen.
  */
-export interface ToolVideo { file: string; title: string; seconds: number; shows: string }
+export interface ToolVideo { file: string; title: string; seconds: number; shows: string; /** It has spoken narration, its captions are part of the picture, and it is 1920 by 1080. */ narrated?: true }
 
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
@@ -23,11 +24,12 @@ export const TOOL_VIDEOS = {
       'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from the sample green card. Food, health and cash help come first, then picking Pennsylvania adds its own rules. The video shows what has to wait and who does not, and opens the SNAP row to show the rule and its primary sources.',
   },
   'medical-exemption-form-checker': {
-    file: 'medical-exemption-form-checker',
+    file: 'medical-exemption-form-checker-2027-01-01',
     title: 'Medical Exemption Form Checker',
-    seconds: 110,
+    seconds: 42,
+    narrated: true,
     shows:
-      'A clinic checks a SNAP and Medicaid medical exemption form, starting from the Tools page. "Do I need a form?" shows ways to skip a form, each linked to its rule. Then the clinic reads a photo of a sample form locally in the browser without uploading it. The checker picks answers for 7 of 8 questions, citing the line it read, and the clinic picks the remaining answer. The review finds 7 of 8 parts of the form don\'t fully match the federal rule, shows one line for each program and the diagnosis rule with its source, and ends on the model form and a one-page letter a provider can sign.',
+      'A clinic gets a medical form that asks for a diagnosis. The clinic picks SNAP and Medicaid and answers short questions about the form. The review finds that 7 of 8 parts of the form don\'t fully match the federal rule. It opens what the SNAP rule says about a diagnosis, with a link to the regulation, and ends on a model form where a diagnosis is not required.',
   },
   'plain-language-public-benefits-glossary': {
     file: 'plain-language-public-benefits-glossary',
@@ -36,6 +38,7 @@ export const TOOL_VIDEOS = {
     shows:
       'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the source, then eCIS, Pennsylvania\'s benefit system. The practice notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix with sources. Then the office\'s planned text message is checked, catching 3 problems: a shortened link, calling itself a notice, and a link that is not an official .gov site.',
   },
+  // Off the site since January 1, 2027: the rebuilt navigator gives different totals. Its files stay, and it comes back once it is filmed again and the owner approves it.
   'tax-and-benefits-policy-navigator': {
     file: 'tax-and-benefits-policy-navigator',
     title: 'Tax and Benefits Policy Navigator',
@@ -43,6 +46,7 @@ export const TOOL_VIDEOS = {
     shows:
       'A benefits navigator in Philadelphia helps a parent of two, starting from the Tools page and opening the policy navigator. The 40-program household screener runs on Philadelphia, Pennsylvania and federal rules with explanations written for a caseworker: one parent and two children in the household roster, wages of $2,300 a month, rent of $1,100 and heat paid, the homeowner box cleared, and the IRC section 7216 tax consent form checked. Running all programs at once estimates $3,002.87 a month in recurring benefits and $11,628.76 a year in tax credits and forgiveness, shows how SNAP, tax and Medicaid rules each group the same household differently, and displays the SNAP calculation worksheet with primary sources.',
   },
+  // Off the site since January 1, 2027: the practice site no longer opens with a choice of five roles. Its files stay, and it comes back once it is filmed again and the owner approves it.
   'vita-tax-preparation': {
     file: 'vita-tax-preparation',
     title: 'VITA Tax Preparation Practice Site',

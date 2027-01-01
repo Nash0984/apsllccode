@@ -101,7 +101,7 @@ test('each service and the matching tool rows link to a guide', () => {
   });
   const tools = read('../src/pages/Tools.tsx');
   assert.ok(tools.includes("guides: ['verify-what-the-rules-require'],"));
-  assert.ok(tools.includes("guides: ['guardrails-that-protect-access', 'access-metrics-for-ai-tools'],"));
+  assert.ok(tools.includes("guides: ['snap-fy2027-admin-match-and-error-rate-triage', 'guardrails-that-protect-access', 'access-metrics-for-ai-tools'],"));
   // These lines match grahamoneill.com's Tools page (Dec 19, 2026).
   // Dec 19, 2026: the policy navigator runs on Railway's paid Hobby plan, so no row says "free host".
   assert.ok(!tools.includes("free host"));
@@ -183,4 +183,22 @@ test('the Medicaid community engagement guide stays plain ASCII and covers core 
   ['/tools/medical-exemption-form-checker', '/guides/verify-what-the-rules-require'].forEach((path) =>
     assert.ok(text.includes(`to="${path}"`), `links to ${path}`),
   );
+});
+
+test('the FY 2027 SNAP triage guide stays plain ASCII, ranks six changes and marks the ratings as judgment', () => {
+  const slug = 'snap-fy2027-admin-match-and-error-rate-triage';
+  const text = read(`../src/pages/guides/${slug}.tsx`);
+  const prose = text.replace(/\s+/g, ' ');
+  const listed = GUIDES.find((item) => item.slug === slug);
+  assert.ok(listed, 'the guide is on the Guides page');
+  assert.equal(GUIDES.length, 11);
+  // 7 CFR 273.13(a)(2), read December 31, 2026: every item an adequate adverse action notice explains.
+  ['fair hearing', 'phone number', 'whether benefits can continue', 'overissuance', 'free legal representation'].forEach((item) =>
+    assert.ok(prose.includes(item), `the notice check covers ${item}`));
+  assert.doesNotMatch(text + listed.title + listed.summary + listed.forWhom, /[^\x20-\x7e\n]/);
+  assert.equal(text.match(/^ {10}\['[1-6]\. /gm)?.length, 6, 'six ranked changes');
+  ['Sources checked date: December 31, 2026.', 'October 1, 2026', '25 percent', '75 percent', 'fiscal year 2030', 'not measured results',
+    '/guides/checks-to-write-into-a-vendor-contract', '/guides/access-metrics-for-ai-tools'].forEach((fact) => assert.ok(prose.includes(fact), fact));
+  ['access-metrics-for-ai-tools', 'verify-what-the-rules-require'].forEach((from) =>
+    assert.ok(read(`../src/pages/guides/${from}.tsx`).includes(`to="${guidePath(slug)}"`), `${from} links the triage guide`));
 });

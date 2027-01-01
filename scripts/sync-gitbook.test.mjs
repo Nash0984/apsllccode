@@ -261,4 +261,15 @@ describe('gitbook-sync workflow drift guard', () => {
       assert.match(ref, /@[0-9a-f]{40}$/, `Action reference must be SHA-pinned: ${ref}`);
     }
   });
+
+  test('workflow falls back to dry-run on push without GITBOOK_TOKEN while keeping manual apply strict', async () => {
+    const workflowUrl = new URL('../.github/workflows/gitbook-sync.yml', import.meta.url);
+    const yaml = await readFile(workflowUrl, 'utf8');
+
+    assert.match(yaml, /EVENT_NAME:\s*\$\{\{\s*github\.event_name\s*\}\}/);
+    assert.match(yaml, /elif \[\[ -z "\$\{GITBOOK_TOKEN:-\}" && "\$EVENT_NAME" == "push" \]\]; then/);
+    assert.match(yaml, /::notice::GITBOOK_TOKEN repository secret is not set\./);
+    assert.match(yaml, /::error::GITBOOK_TOKEN repository secret is not set\./);
+    assert.match(yaml, /exit 1/);
+  });
 });

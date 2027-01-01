@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createDevelopmentMailer } from './development-mail.mjs';
+
+test('the local API server defaults to email-disabled development mode', () => {
+  const packageJson = JSON.parse(readFileSync(new URL('../artifacts/api-server/package.json', import.meta.url), 'utf8'));
+  assert.match(packageJson.scripts.dev, /dev\.mjs$/);
+  assert.doesNotMatch(packageJson.scripts.dev, /--email=cloudflare/);
+});
 
 test('backup uses the existing private binding and probes with GET only', async () => {
   const calls = [];

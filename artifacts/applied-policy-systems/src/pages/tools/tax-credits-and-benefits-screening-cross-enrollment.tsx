@@ -63,13 +63,13 @@ export function YearTotal(props: SummaryProps & {
   const { roster, who, jurisdiction, refundCents, openCreditCents, federalEitcCents, eitcChildren, snap, uses } = props;
   const summary = useSummary(props);
   const state = useMemo(
-    () => (jurisdiction ? stateEitc(jurisdiction, federalEitcCents, eitcChildren, roster && who ? hasDependentUnderThree(roster, who) : false) : null),
+    () => (jurisdiction && who?.earnedCreditStatus !== 'not_determined' ? stateEitc(jurisdiction, federalEitcCents, eitcChildren, roster && who ? hasDependentUnderThree(roster, who) : false) : null),
     [jurisdiction, federalEitcCents, eitcChildren, roster, who],
   );
   const snapRow = summary.rows.find((row) => row.id === 'snap');
   const snapCounts = uses?.snap === true && snapRow?.outcome === 'likely' && !snap.otherIncome && !snap.noncitizen;
   const lines = [
-    ...(refundCents > 0 ? [{ id: 'refund', label: 'Federal refund', cents: refundCents }] : []),
+    ...(refundCents > 0 ? [{ id: 'refund', label: who?.earnedCreditStatus === 'not_determined' ? 'Federal refund without EITC' : 'Federal refund', cents: refundCents }] : []),
     ...(state && state.cents !== null && state.cents > 0 && state.refundable !== false ? [{ id: 'state', label: `${state.jurisdiction.name} earned income credit`, cents: state.cents }] : []),
     ...(snapCounts ? [{ id: 'snap', label: `SNAP, ${money(snap.benefitCents)} a month for 12 months`, cents: snap.benefitCents * MONTHS_IN_YEAR }] : []),
   ].map((line) => ({ ...line, cents: toWholeDollars(line.cents) }));
@@ -78,7 +78,7 @@ export function YearTotal(props: SummaryProps & {
   return (
     <section aria-labelledby="year-total" className="screener-year-total" data-testid="year-total">
       <h2 id="year-total" className="screener-answer">
-        {totalCents === 0 ? 'No refund or benefit dollars to count for the year after this visit' : (
+        {totalCents === 0 ? (who?.earnedCreditStatus === 'not_determined' ? 'No year total yet: EITC eligibility questions are unresolved' : 'No refund or benefit dollars to count for the year after this visit') : (
           <>In the year after this visit, about{' '}<span className="screener-answer-figure" data-testid="text-year-total">{money(totalCents)}</span></>
         )}
       </h2>
@@ -90,6 +90,11 @@ export function YearTotal(props: SummaryProps & {
       {others.length > 0 && (
         <p className="screener-year-others" data-testid="text-year-others">
           Also may qualify, not counted in dollars: {others.map((row) => `${row.program} (${row.answer})`).join('; ')}.
+        </p>
+      )}
+      {who?.earnedCreditStatus === 'not_determined' && (
+        <p data-testid="text-year-eitc-not-determined">
+          The federal Earned Income Tax Credit was not estimated because required answers are not confirmed. The federal refund and year total leave it out. Any State EITC amount based on the federal credit is also not estimated.
         </p>
       )}
       {openCreditCents > 0 && (

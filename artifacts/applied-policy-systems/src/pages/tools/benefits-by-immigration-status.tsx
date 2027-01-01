@@ -1,3 +1,4 @@
+import '../../styles/tool-shell';
 import '../../styles/uswds-tools.css';
 import './benefits-by-immigration-status.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
@@ -5,6 +6,7 @@ import { Link } from 'react-router';
 import { RefundRuleStatus, TwoStatusChecks } from '../../components/refund-rule-status';
 import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '../../components/tool-parts';
 import { TOOL_VIDEOS } from '../../content/tool-videos';
+import { downloadTextFile } from './download-text-file';
 import CROSSWALK from '../../tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
 import JURISDICTION_RULES from '../../tools/benefits-by-immigration-status/jurisdiction-rules.json' with { type: 'json' };
 import RULE_CHANGES from '../../tools/benefits-by-immigration-status/rule-changes.json' with { type: 'json' };
@@ -1800,6 +1802,38 @@ function AnswerSheet({
       <button type="button" className="usa-button usa-button--outline" onClick={() => window.print()} data-testid="button-print-sheet">
         Print this answer
       </button>
+      {status && (
+        <button
+          type="button"
+          className="usa-button usa-button--outline"
+          onClick={() => {
+            const selectedPlace = place ? placeById(place) : null;
+            const lines = [
+              `Benefits by Immigration Status: ${status.name}`,
+              `Date checked: ${writtenDay(today())}`,
+              selectedPlace ? `Rules shown for: ${selectedPlace.name} (plus federal rules where no local rule is held)` : 'Rules shown for: Federal rules only',
+            ];
+            if (startDay) lines.push(`Five-year wait start date: ${writtenDay(startDay)}`);
+            lines.push(
+              '',
+              'Note: General information only. No personal details are saved or sent. Each program agency decides eligibility.',
+              '',
+            );
+            const orderedPrograms = [...PROGRAMS.filter((p) => !openToAll(p.id)), ...PROGRAMS.filter((p) => openToAll(p.id))];
+            for (const program of orderedPrograms) {
+              const answered = wordsFor(status, program, place, startDay);
+              const detail = [answered.words, answered.later].filter(Boolean).join('. ');
+              const sourceLabels = program.sources.map((src) => src.label).join('; ');
+              lines.push(`${program.name}: ${detail}${detail.endsWith('.') ? '' : '.'}`);
+              if (sourceLabels) lines.push(`  Sources: ${sourceLabels}`);
+            }
+            downloadTextFile('benefits-by-immigration-status-summary.txt', `${lines.join('\n')}\n`);
+          }}
+          data-testid="button-download-immigration-summary"
+        >
+          Download summary (.txt)
+        </button>
+      )}
       <a
         className="status-text-action"
         href={addressFor(PAPERS)}
@@ -1880,6 +1914,13 @@ function AnswerSheet({
             );
           }}
         </AnswerGroups>
+        <p className="no-print" data-testid="text-immigration-related-links">
+          Related:{' '}
+          <Link to="/tools/tax-credits-and-benefits-screening">Tax Help and Benefits in One Visit</Link> for a combined
+          tax and benefits screening, and{' '}
+          <Link to="/guides/prwora-final-rule-operational-readiness">Agency Readiness for the PRWORA Refundable Credit Rule</Link>{' '}
+          for Treasury&apos;s T.D. 10064 operational steps.
+        </p>
         <OtherHelp />
         <HowSure status={status} />
       </>

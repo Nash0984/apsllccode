@@ -1,3 +1,4 @@
+import '../../styles/tool-shell';
 import '../../styles/uswds-tools.css';
 import './medical-exemption-form-checker.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -27,6 +28,7 @@ import {
   needCitation,
   needMatches,
   ruleCitation,
+  laterRulingCitation,
   rulingCitation,
   type Check,
   type Finding,
@@ -182,6 +184,7 @@ function RuleTip({ check }: { check: Check }) {
   if (!check.rule) return null;
   const medicaid = medicaidCitation(check);
   const ruling = rulingCitation(check);
+  const later = laterRulingCitation(check);
   return (
     <details className="checker-tip">
       <summary>What the rule says<span className="sr-only"> about {check.name.toLowerCase()}</span></summary>
@@ -194,6 +197,7 @@ function RuleTip({ check }: { check: Check }) {
           <>
             <p>{check.ruling.text}</p>
             <p className="checker-cite"><SourceLink source={ruling} /></p>
+            {later ? <p className="checker-cite"><SourceLink source={later} /></p> : null}
           </>
         ) : null}
         {check.medicaid && medicaid ? (
@@ -459,6 +463,18 @@ export default function MedicalExemptionFormChecker() {
           <a href={stepHref(MODEL)} data-testid="link-model-form">Get the model form</a>
           <a href={stepHref(PROGRAM_STEP)} data-testid="link-check-again">Check another form</a>
         </p>
+        <p className="no-print">
+          <Link
+            to={`/tools/denial-cure-and-fair-hearing-calculator?${new URLSearchParams({
+              program,
+              reason: 'work-rule-exemption',
+              from: 'form-checker',
+            }).toString()}`}
+            data-testid="link-checker-to-hearing"
+          >
+            Received a denial or termination notice over work rules? Check federal hearing and continuation deadlines
+          </Link>
+        </p>
         <h2 className="checker-review-title">Part by part</h2>
         <dl className="checker-review">
           {checks.map((entry, index) => {
@@ -706,7 +722,7 @@ export default function MedicalExemptionFormChecker() {
           <a href={stepHref(MODEL)}>Get a blank model form</a>
         </p>
         <p className="checker-private">You can have it read the form from a file or photo. Nothing you type or upload is sent.</p>
-        <p className="checker-byline">We built this from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}.</p>
+        <p className="checker-byline">We built this from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}, and updated on {longDate(SOURCES.taylorRuling.checkedOn!)} for a recent court ruling.</p>
         <section className="checker-questions" aria-labelledby="questions-title">
           <h2 id="questions-title">Common questions</h2>
           {AUDIENCES.map((audience) => (
@@ -777,16 +793,18 @@ export default function MedicalExemptionFormChecker() {
             <li>
               For Medicaid, a form that asks whether the person is in one of the five groups follows the rule. A form that
               also asks whether the condition limits meeting the work rule asks for more. A federal court set that test
-              aside on October 29, 2026 (<SourceLink source={{ ...SOURCES.frailRuling, label: `${SOURCES.frailRuling.label}, Doc. 147` }} />). The rule says a State keeps a list
-              of conditions and a way to ask when one is missing.
+              aside on October 29, 2026 (<SourceLink source={{ ...SOURCES.frailRuling, label: `${SOURCES.frailRuling.label}, Doc. 147` }} />). On December 28,
+              2026, a second court also vacated the 12-month claims look-back, the 5-year substance use recovery cutoff and
+              the limit on signed statements (<SourceLink source={SOURCES.taylorRuling} />). The rule says a State keeps a
+              list of conditions and a way to ask when one is missing.
             </li>
-            <li>We read the rules on their official pages on {longDate(CHECKED_ON)}. They are the federal rules, the least any form can ask for. The agency that runs SNAP or Medicaid where you live can ask for more. Check with the agency that gave you the form.</li>
+            <li>We read the rules on their official pages on {longDate(CHECKED_ON)}, and updated this on {longDate(SOURCES.taylorRuling.checkedOn!)} for a recent court ruling. They are the federal rules, the least any form can ask for. The agency that runs SNAP or Medicaid where you live can ask for more. Check with the agency that gave you the form.</li>
             <li>
               A 2025 federal law changed the exceptions to SNAP's 3-month time limit. People whose health keeps them from
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).
             </li>
             <li>
-              Medicaid's work rule starts by January 1, 2027, or sooner if the State chooses
+              Medicaid's work rule started January 1, 2027, or earlier in States that chose to start sooner
               (<SourceLink source={SOURCES.frailCategories} />). CMS can give a State more time, up to December 31, 2028, if
               the State shows a good faith effort to start it
               (<SourceLink source={{ ...SOURCES.goodFaith, label: `${SOURCES.goodFaith.label}(c)` }} />). With CMS's approval, a State can also hold off on denying or ending

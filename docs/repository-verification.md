@@ -1,6 +1,36 @@
 # Repository verification
 
-## Current baseline — November 19, 2026 (America/New_York)
+## Current baseline — December 31, 2026 (America/New_York)
+
+**Bottom line:** the `fix/aps-repository-quality` branch is based on GitHub
+`main` at `59b384f38453a57f194b62342cc7bee6a66a6327`. The website, privacy,
+tests and supporting documentation changes have not been merged or deployed.
+The production site still serves that `main` commit.
+
+### Current verification and live state
+
+- The full `scripts/verify.sh --full` run passed on Node 26. It included
+  typechecking, lint, the complete test suite, browser/accessibility checks,
+  project builds and dependency checks. No dependency or lockfile changed.
+- The public-pages browser suite exercised phone, tablet and desktop layouts,
+  including the mobile tool-filter interaction and EITC residence-question
+  paths. No personal-portfolio files changed.
+- A read-only `pnpm run smoke:aps-domains` check passed for both public APS
+  domains. Each page returned HTTP 200 and `GET /api/contact` reported active
+  Turnstile settings. No form was submitted and no email was sent.
+- Cloudflare's latest production deployment was successful on `main` at
+  `59b384f38453a57f194b62342cc7bee6a66a6327`. The production Pages config binds
+  `MAILER` to `aps-mailer`; preview has no mailer or Turnstile configuration.
+- The production Pages project still lists `GEMINI_API_KEY`, and Cloudflare
+  still lists `aps-ai-rate-limits`. The APS source has no runtime reference to
+  either. No secret value was read, and neither external resource was changed.
+  Check for other consumers and obtain owner approval before removal.
+- The contact-email cleanup script is prepared, but its mailbox installation
+  and activation status are unverified. No mailbox access or message changes
+  occurred. The privacy page says the status is unverified and describes the
+  script's stored metadata, broad scope and remaining reply race.
+
+## Historical snapshot — November 19, 2026
 
 **Bottom line:** local `main` is four commits ahead of refreshed `origin/main`;
 four documentation files are modified but uncommitted. The refreshed remote has
@@ -384,8 +414,8 @@ These are GitHub's findings against its current main, not proof that changes
 have been integrated with the unpublished local main. Any accepted updates must
 preserve the local runtime guard and other newer workflow changes.
 
-PR 41's test expects exception details in an error response. The current
-`artifacts/applied-policy-systems/functions/api/ai/chat-detailed.ts` deliberately
+PR 41's test expects exception details in an error response. The former
+chat-detailed.ts Pages Function (removed December 31, 2026) deliberately
 returns a fixed `502` error instead; missing AI configuration returns `503`.
 Do not transplant stale expectations that would require weakening that boundary.
 This is a defect in the proposed test contract, not a claim that the PR itself

@@ -17,6 +17,7 @@
 // - spm_unit: U.S. Census Supplemental Poverty Measure (related family + cohabiting partners & their children)
 // - household: all individuals sharing the residence
 // - person: each individual member
+import { indexJurisdictionScope } from './jurisdiction-scope.js';
 
 export const VALID_ENTITIES = Object.freeze([
   'person',
@@ -523,12 +524,6 @@ function assertIsoDate(value, what = 'day') {
   return value;
 }
 
-/** True when `parent` is US and `child` is not, or `parent` is the State that `child` sits in (a code "XX" or "XX-..."). Same rule as rule-checks/check-quotes-and-solver.py. */
-function jurisdictionIsAbove(parent, child) {
-  if (typeof parent !== 'string' || typeof child !== 'string' || parent === child) return false;
-  return parent === 'US' || (parent.length === 2 && child.startsWith(`${parent}-`));
-}
-
 const isNumber = (value) => typeof value === 'number' && Number.isFinite(value);
 function number(value, what) {
   if (!isNumber(value)) throw new RuleError(`${what} must be a number, not ${JSON.stringify(value)}`);
@@ -811,12 +806,23 @@ function buildOverrideRule(id, override, baseRule) {
 
 export class RuleBook {
   /** records: the rule records to run. includeDrafts: read a draft version when no active one covers the day. overrides: temporary non-mutating rule overrides. */
-  constructor(records, { includeDrafts = false, overrides = null } = {}) {
+  constructor(records, { includeDrafts = false, overrides = null, jurisdictionHierarchy = null } = {}) {
     if (!Array.isArray(records)) throw new RuleError('RuleBook needs an array of rule records');
     this.baseRecords = records;
     this.rules = new Map(records.map((rule) => [rule.id, rule]));
     this.includeDrafts = includeDrafts;
     this.overrides = normalizeOverrides(overrides);
+    this.jurisdictionHierarchy = jurisdictionHierarchy;
+    this.jurisdictionScope = jurisdictionHierarchy
+      ? indexJurisdictionScope(jurisdictionHierarchy, jurisdictionHierarchy)
+      : null;
+    if (this.jurisdictionScope) {
+      for (const rule of records) {
+        if (!this.jurisdictionScope.ancestors.has(rule.jurisdiction)) {
+          throw new RuleError(`rule ${rule.id} names jurisdiction ${rule.jurisdiction} outside the loaded jurisdiction hierarchy`);
+        }
+      }
+    }
     for (const [id, spec] of this.overrides) {
       this.rules.set(id, buildOverrideRule(id, spec, this.rules.get(id)));
     }
@@ -826,7 +832,11 @@ export class RuleBook {
   withOverrides(overrides) {
     const merged = new Map(this.overrides);
     for (const [id, spec] of normalizeOverrides(overrides)) merged.set(id, spec);
-    return new RuleBook(this.baseRecords, { includeDrafts: this.includeDrafts, overrides: merged });
+    return new RuleBook(this.baseRecords, {
+      includeDrafts: this.includeDrafts,
+      overrides: merged,
+      jurisdictionHierarchy: this.jurisdictionHierarchy,
+    });
   }
 
   rule(id) {
@@ -1200,8 +1210,10 @@ export class RuleBook {
         const replaced = this.rules.get(replaces);
         if (!replaced) {
           problems.push(`${id}: authority.replaces targets missing rule ${replaces}`);
-        } else if (!jurisdictionIsAbove(replaced.jurisdiction, rule.jurisdiction)) {
-          problems.push(`${id}: authority.replaces targets ${replaces} of jurisdiction ${replaced.jurisdiction}, which is not above ${rule.jurisdiction} (a rule replaces a rule of US or of its own State)`);
+        } else if (!this.jurisdictionScope) {
+          problems.push(`${id}: jurisdiction hierarchy is required to validate authority.replaces`);
+        } else if (!this.jurisdictionScope.isAncestor(replaced.jurisdiction, rule.jurisdiction)) {
+          problems.push(`${id}: authority.replaces targets ${replaces} of jurisdiction ${replaced.jurisdiction}, which is not an ancestor of ${rule.jurisdiction}`);
         }
         if (typeof rule.authority.type !== 'string' || !rule.authority.type.trim()) {
           problems.push(`${id}: a rule that replaces ${replaces} must name its authority type`);

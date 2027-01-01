@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { GUIDES_CHECKED_ON } from '../../content/guides';
 import { CheckList, Cite, GuidePage, GuideTable, SOURCES, cfr7, cfr29 } from './guide-parts';
 
@@ -13,8 +14,9 @@ export default function AccessMetricsForAiTools() {
         <Cite href={SOURCES.fnsCaperFy2025}>FNS, SNAP case and procedural error rates for fiscal year 2025 (dated June 24, 2026)</Cite>,
         <Cite href={SOURCES.pl11921}>Public Law 119-21, section 10105</Cite>,
         <Cite href={SOURCES.hr11270}>H.R. 11270, section 4102 (signed December 23, 2026)</Cite>,
+        <Cite href={SOURCES.irsEitcParticipation2021}>IRS and Census Bureau, EITC Participation Results, Tax Year 2021 (December 2024)</Cite>,
       ]}
-      checked={`Each rule was checked against its source on ${GUIDES_CHECKED_ON}. The SNAP cost share dates were checked on December 25, 2026.`}
+      checked={`Each rule was checked against its source on ${GUIDES_CHECKED_ON}. The SNAP cost share dates were checked on December 25, 2026, and the EITC figures on December 26, 2026.`}
     >
       <p>
         These seven measures show whether a tool keeps eligible people enrolled. Count each one for six months before
@@ -58,6 +60,18 @@ export default function AccessMetricsForAiTools() {
         <Cite href={SOURCES.hr11270}>H.R. 11270, sec. 4102</Cite>). That puts pressure on payment accuracy alone. A
         tool tuned only to lower the payment error rate can push procedural denials up without anyone noticing, so track
         both.
+      </p>
+      <p>
+        A take-up rate is only useful when it says who counts as eligible and what counts as taking part. The IRS and
+        the Census Bureau, for example, put Earned Income Tax Credit participation for tax year 2021 at 78 percent of
+        eligible taxpayers and 81 percent of eligible dollars (
+        <Cite href={SOURCES.irsEitcParticipation2021}>IRS and Census Bureau, tax year 2021</Cite>).
+      </p>
+
+      <p>
+        Fiscal year 2027 also brings a 25 percent federal share of SNAP administrative costs. Our{' '}
+        <Link className="usa-link" to="/guides/snap-fy2027-admin-match-and-error-rate-triage">FY 2027 triage guide</Link> ranks low-cost changes by caseworker
+        hours and payment error rate.
       </p>
 
       <h2 id="how-to-report">How to report</h2>

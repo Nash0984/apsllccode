@@ -1,3 +1,4 @@
+import '../../styles/tool-shell';
 import '../../styles/uswds-tools.css';
 import './tax-credits-and-benefits-screening.css';
 import { Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react';
@@ -292,6 +293,14 @@ function saved(): Saved | null {
     if (!text) return null;
     const raw = JSON.parse(text) as { answers?: Partial<Answers>; results?: Household | null } | null;
     const answers = raw?.answers ?? {};
+    const storedHousehold = answers.household;
+    const storedPeople = Array.isArray(storedHousehold?.people) ? storedHousehold.people : [];
+    const hasEitcResidenceAnswers = Boolean(storedHousehold && typeof storedHousehold === 'object')
+      && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule4Met')
+      && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule5Met')
+      && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule6Met')
+      && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule14Met')
+      && storedPeople.every((person) => person && typeof person === 'object' && Object.prototype.hasOwnProperty.call(person, 'eitcRule8Met'));
     return {
       answers: {
         household: restoredHousehold(answers.household),
@@ -306,8 +315,8 @@ function saved(): Saved | null {
         alaskaUtilityRegion: answers.alaskaUtilityRegion ?? null,
         consents: restoredConsents(answers.consents),
       },
-      // Results saved before the intake asked about other income, the SNAP questions, the status question or where in Alaska, or for another place, are worked out again once those are answered.
-      results: typeof raw?.results?.otherIncome === 'boolean' && raw.results.liquidResourcesCents !== undefined && raw.results.statusAtFiling !== undefined
+      // Results from before the EITC eligibility answers existed are worked out again rather than shown as a complete estimate.
+      results: hasEitcResidenceAnswers && typeof raw?.results?.otherIncome === 'boolean' && raw.results.liquidResourcesCents !== undefined && raw.results.statusAtFiling !== undefined
         && raw.results.jurisdiction === (answers.household?.jurisdiction ?? '') && !(raw.results.jurisdiction === ALASKA && !raw.results.alaskaArea) ? raw.results : null,
     };
   } catch {
@@ -992,6 +1001,7 @@ const OTHER_TOOLS = [
   { id: 'tool-immigration-status', name: 'Benefits by Immigration Status', does: 'shows which of 19 federal programs a person can get from the code on their green card, I-94 or work permit.' },
   { id: 'tool-form-checker', name: 'Medical Exemption Form Checker', does: 'shows whether a person needs a SNAP or Medicaid medical exemption form, and whether a form asks for more than the federal rules.' },
   { id: 'tool-plain-language-glossary', name: 'Plain Language Benefits Glossary', does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
+  { id: 'tool-pathway-planner', name: 'Cross-Enrollment Pathway and Privacy Planner', does: 'checks which handoffs between tax and benefits offices federal privacy rules allow, and tracks 2027 deadlines.' },
   { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules for federal programs and the jurisdictions it covers, in their sources\' own words.' },
   { id: 'tool-tax-roundtable', name: 'Free Tax Prep Roundtable', does: 'gives VITA and TCE volunteers IRS-cited guides, tax numbers, notice and reject checklists, desk calculators, and a cited tax law assistant.' },
   { id: 'tool-vita-tax-preparation', name: 'VITA Tax Preparation Practice Site', does: 'walks a practice tax return across taxpayer, spouse, preparer, quality reviewer, and site coordinator roles through Form 8879 signing and Pennsylvania PA-40 drafts.' },

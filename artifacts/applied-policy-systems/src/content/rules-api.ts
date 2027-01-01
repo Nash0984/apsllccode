@@ -5,8 +5,8 @@
  */
 export const RULES_API = {
   origin: 'https://rules.appliedpolicysystems.com',
-  checkedOn: { iso: '2026-12-29', words: 'December 29, 2026' },
-  release: 'a4d959c42466d5ef6bb841747ebb98606ed628f9',
+  checkedOn: { iso: '2026-12-30', words: 'December 30, 2026' },
+  release: '1826d6a01d961bcfd7597fb4cd83c33ccb74c6fb',
   rules: '7,746',
   jurisdictions: 61,
   /** Pairs of a program and a jurisdiction that GET /v1/decisions marks "partial"; no pair is marked complete. */

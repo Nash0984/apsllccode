@@ -21,9 +21,21 @@ const BASE_METADATA = {
     },
     '/services': page('Services', 'We map where benefit and tax cases stall, stay independent of vendors and write testable requirements your agency owns and verifies before work ships.'),
     '/about': page('About', 'We\'re a Philadelphia firm helping agencies deliver accurate benefits and tax credits through vendor-independent consulting, public tools and cited guides.'),
-    '/tools': page('Tools', 'Use browser-based tax and benefits tools, explore policy, VITA practice and tax references, and open partner reporting and SNAP quality-control systems.'),
+    '/tools': page('Tools', 'Use tax and benefits tools in your browser, visit the Free Tax Prep Roundtable, and explore VITA practice, policy, partner reporting and SNAP quality control.'),
     '/tools/tax-credits-and-benefits-screening': {
-      ...page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, SNAP, Medicaid, CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF checks, a one-year total and a take-home plan.'),
+      ...page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, 12-month refund asset exclusion, SNAP, Medicaid, CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF checks.'),
+      renderMode: 'interactive',
+    },
+    '/tools/cross-enrollment-pathway-planner': {
+      ...page('Cross-Enrollment Pathway and Privacy Planner', 'Check tax privacy rules for cross-enrollment, model Medicaid ex parte renewal gains, compare conversion rates and track 2027 deadlines.'),
+      renderMode: 'interactive',
+    },
+    '/tools/benefit-cliff-explorer': {
+      ...page('Pay Raise and Benefit Change Calculator', 'SNAP and tax credits only (excludes Medicaid and child care): compare an hourly raise or extra shift against SNAP, federal tax credits and jurisdiction EITC.'),
+      renderMode: 'interactive',
+    },
+    '/tools/denial-cure-and-fair-hearing-calculator': {
+      ...page('SNAP and Medicaid Denial and Hearing Deadlines', 'Calculate SNAP and Medicaid aid-paid-pending, reopening and 90-day fair hearing deadlines, find alternative proof for common denials and print a request.'),
       renderMode: 'interactive',
     },
     '/tools/benefits-by-immigration-status': {
@@ -48,8 +60,9 @@ const BASE_METADATA = {
     '/guides/recipient-security-vendor-continuity-and-fair-ai': page('Recipient-Side Security, Vendor Continuity, and Fair AI', '17 requirements to write into a benefits system contract, each with a test: safer sign-in, EBT card controls, outage plans and human review of AI.'),
     '/guides/sample-test-cases-for-missing-wages': page('Test Cases for Missing Wages in SNAP and Medicaid', '13 SNAP and Medicaid test cases with expected results that show why a blank wage box is not zero, with the math by hand and a one-page test sheet.'),
     '/guides/state-access-options': page('Jurisdiction Options in Public Benefits Programs', 'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.'),
-    '/guides/prwora-final-rule-operational-readiness': page('Agency Readiness for the PRWORA Refundable Credit Rule', 'Operational readiness for Treasury\'s December 23, 2026 refundable credit rule (T.D. 10064) across revenue and human services agencies.'),
-    '/guides/medicaid-community-engagement-operational-readiness': page('Agency Readiness for Medicaid Community Engagement Rules', 'Operational readiness for the Jan. 1, 2027 Medicaid community engagement rule (42 CFR 435.550-435.563), exclusions, vacatur, and CMS hold harmless.'),
+    '/guides/prwora-final-rule-operational-readiness': page('Agency Readiness for the PRWORA Refundable Credit Rule', 'What revenue and human services agencies need to do before Treasury\'s December 23, 2026 refundable credit rule (T.D. 10064) takes effect.'),
+    '/guides/medicaid-community-engagement-operational-readiness': page('Agency Readiness for Medicaid Community Engagement Rules', 'What Medicaid agencies need for the January 1, 2027 work requirement rule (42 CFR 435.550-435.563): exclusions, court order and CMS hold harmless.'),
+    '/guides/snap-fy2027-admin-match-and-error-rate-triage': page('SNAP FY 2027 Triage: Lowering Error Rates Under a 75 Percent Admin Share', 'Six low-cost SNAP changes ranked by caseworker hours and payment error rate, with what to verify first as the federal admin share falls to 25 percent.'),
     '/guides/verify-what-the-rules-require': page('Verification Requirements in SNAP and Medicaid', 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.'),
     '/contact': page('Contact', 'Tell us which benefit or tax service you run, where cases get stuck and what deadline your team faces. We reply by email to discuss scope.'),
     '/privacy': page('Privacy', 'What this site collects and how it is used, including contact messages sent by email and the status of the planned inbox cleanup.'),

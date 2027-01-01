@@ -51,13 +51,13 @@ test("the form checker and glossary offline copies keep their headers on both .h
   }
 });
 
-test("static videos carry an explicit cache header", () => {
+test("static videos are checked for a newer copy each time", () => {
   const headers = readFileSync(new URL("../public/_headers", import.meta.url), "utf8");
   const start = headers.indexOf("/videos/*");
   assert.ok(start !== -1, "/videos/* rule exists");
   const end = headers.indexOf("\n\n", start);
   const block = headers.slice(start, end === -1 ? undefined : end);
-  assert.match(block, /^ {2}Cache-Control: public, max-age=604800$/m);
+  assert.match(block, /^ {2}Cache-Control: public, max-age=0, must-revalidate$/m);
 });
 
 test("browser isolation headers and cross-origin share asset overrides are configured", () => {

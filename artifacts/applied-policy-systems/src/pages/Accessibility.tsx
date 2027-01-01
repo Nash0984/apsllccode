@@ -5,27 +5,32 @@ import { BackToTop } from '../components/back-to-top';
 
 export default function Accessibility() {
   return (
-    <GridContainer className="padding-y-6">
+    <>
+      <section className="site-page-head">
+        <GridContainer>
+          <h1>Accessibility</h1>
+          <p className="site-page-head__note">Last updated December 29, 2026</p>
+        </GridContainer>
+      </section>
+      <GridContainer className="padding-y-6">
       <div className="usa-prose">
-        <h1>Accessibility</h1>
-        <p className="text-base-dark">Last updated December 29, 2026</p>
         <p className="usa-intro">
           We want everyone to be able to use this site, including people who use a keyboard, a screen reader or larger
-          text. If something here doesn't work for you, <a href={`mailto:${CONTACT_EMAIL}`}>email us</a> and we will work
+          text. If something here doesn't work for you, <a href={`mailto:${CONTACT_EMAIL}`}>email us</a> and we'll work
           to fix it.
         </p>
 
         <h2>The standard</h2>
         <p>
           The goal is the <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a>,
-          level AA. The site partially conforms, which means some parts don't meet the standard yet. That is our own
+          level AA. The site partially conforms, which means some parts don't meet the standard yet. That's our own
           assessment. No outside group has audited the site.
         </p>
 
         <h2>Known problems</h2>
         <ul>
           <li>The site is in English. The glossary has some Spanish, and a fluent Spanish reader hasn't checked it yet.</li>
-          <li>The 10 tool and case-system walkthrough videos have no sound; each one has written scene descriptions, which you can read as text. The 11 quality control system videos have spoken narration and captions.</li>
+          <li>Seven tool and case-system walkthrough videos have no sound; each one has written scene descriptions, which you can read as text. The form checker video and the 11 quality control system videos have spoken narration and captions.</li>
         </ul>
         <p>
           This statement covers appliedpolicysystems.com. The <Link to="/tools">Tools</Link> page also links to systems at
@@ -58,6 +63,7 @@ export default function Accessibility() {
         </p>
       </div>
       <BackToTop />
-    </GridContainer>
+      </GridContainer>
+    </>
   );
 }

@@ -7,6 +7,7 @@ import { Tip } from './tax-credits-and-benefits-screening';
 import { inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import { RuleList } from './tax-credits-and-benefits-screening-rule-list';
 import type { HouseholdEvaluation, HouseholdInput } from '../../tools/tax-credits-and-benefits-screening/household.js';
+import { JURISDICTIONS } from '../../tools/tax-credits-and-benefits-screening/jurisdictions.js';
 import { hasDependentUnderThree, stateEitc } from '../../tools/tax-credits-and-benefits-screening/state-eitc.js';
 
 interface Props {
@@ -18,9 +19,11 @@ interface Props {
   who: HouseholdEvaluation | null;
 }
 
+const stateName = (code: string) => JURISDICTIONS.find((entry) => entry.code === code)?.name ?? code;
+
 function useStateEitc({ jurisdiction, federalEitcCents, eitcChildren, roster, who }: Props) {
   return useMemo(
-    () => stateEitc(jurisdiction, federalEitcCents, eitcChildren, roster && who ? hasDependentUnderThree(roster, who) : false),
+    () => (who?.earnedCreditStatus === 'not_determined' ? null : stateEitc(jurisdiction, federalEitcCents, eitcChildren, roster && who ? hasDependentUnderThree(roster, who) : false)),
     [jurisdiction, federalEitcCents, eitcChildren, roster, who],
   );
 }
@@ -30,8 +33,8 @@ export function StateEitcRow(props: Props) {
   const credit = useStateEitc(props);
   return (
     <div data-testid="row-state-eitc">
-      <dt>{credit.jurisdiction.name} earned income credit{credit.refundable === false ? ', up to' : ''}</dt>
-      <dd>{credit.cents === null ? 'No figure' : money(toWholeDollars(credit.cents))}</dd>
+      <dt>{credit ? `${credit.jurisdiction.name} earned income credit${credit.refundable === false ? ', up to' : ''}` : `${stateName(props.jurisdiction)} earned income credit`}</dt>
+      <dd>{credit ? credit.cents === null ? 'No figure' : money(toWholeDollars(credit.cents)) : 'Not estimated'}</dd>
     </div>
   );
 }
@@ -39,6 +42,14 @@ export function StateEitcRow(props: Props) {
 /** How the State credit is worked out, with each rule, the day it took its current form and its sources. */
 export function StateEitcDetail(props: Props) {
   const credit = useStateEitc(props);
+  const name = stateName(props.jurisdiction);
+  if (!credit) {
+    return (
+      <Tip summary={`Why is the ${name} earned income credit not estimated?`} testId="tip-state-eitc">
+        <p data-testid="text-state-eitc">The federal Earned Income Tax Credit is not determined from the confirmed answers, so this screen cannot estimate a State credit amount that depends on it.</p>
+      </Tip>
+    );
+  }
   return (
     <Tip summary={`How is the ${credit.jurisdiction.name} credit worked out?`} testId="tip-state-eitc">
       {credit.published ? (

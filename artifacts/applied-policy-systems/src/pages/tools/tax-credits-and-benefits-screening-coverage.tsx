@@ -1,5 +1,6 @@
 // The Medicaid and CHIP part of the screening's results. It loads only when the results show it, with the copied
 // Medicaid and CHIP income standards of every jurisdiction, so the rest of the results stays small.
+import '../../styles/uswds-table.scss';
 import { useMemo } from 'react';
 import { SourceLink, money } from '../../components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
@@ -67,8 +68,8 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents, 
       <p>To apply, the household can contact the State Medicaid agency or start at <SourceLink source={MEDICAID_AND_CHIP_HELP} />.</p>
       {coverage.people.some((person) => person.result === 'medicaid' && person.age >= 19 && person.age <= 64) && (
         <p data-testid="text-medicaid-work-rule">
-          Some adults 19 to 64 will also have to meet Medicaid's work rule. It starts by January 1, 2027, unless the jurisdiction
-          gets more time from CMS. This screen doesn't check it.
+          Some adults 19 to 64 also have to meet Medicaid's work rule. It started January 1, 2027, unless the jurisdiction
+          got more time from CMS. This screen doesn't check it.
         </p>
       )}
       <Tip summary="How is this worked out?" testId="tip-coverage">

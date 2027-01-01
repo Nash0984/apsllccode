@@ -9,8 +9,9 @@
  * 5. Run enableContactEmailRetention() only after reviewing the results.
  * 6. Apply the label only when a contact conversation is closed.
  *
- * The script stores only a Gmail thread ID and timestamps in Script Properties.
- * It reads message metadata, never stores or logs message bodies or headers.
+ * Script Properties hold Gmail thread IDs, message timestamps, and two control
+ * flags. The script reads message metadata but never stores or logs message
+ * bodies, header values, names, or email addresses.
  */
 const RETENTION_CONFIG = Object.freeze({
   closedLabel: "APS-Contact-Closed",
@@ -19,10 +20,12 @@ const RETENTION_CONFIG = Object.freeze({
   subjectPrefix: "New inquiry:",
   trashAfterDays: 58,
   triggerHour: 2,
+  lockTimeoutMs: 5000,
 });
 
 const RETENTION_PROPERTY_PREFIX = "aps_contact_closed_at_";
 const RETENTION_ACTIVE_PROPERTY = "aps_contact_retention_enabled";
+const RETENTION_DRY_RUN_PROPERTY = "aps_contact_retention_dry_run_completed";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
@@ -48,6 +51,9 @@ function setupContactEmailRetention() {
   if (properties.getProperty(RETENTION_ACTIVE_PROPERTY) === null) {
     properties.setProperty(RETENTION_ACTIVE_PROPERTY, "false");
   }
+  if (properties.getProperty(RETENTION_DRY_RUN_PROPERTY) === null) {
+    properties.setProperty(RETENTION_DRY_RUN_PROPERTY, "false");
+  }
   console.log(JSON.stringify({
     event: "contact_email_retention_setup",
     active: properties.getProperty(RETENTION_ACTIVE_PROPERTY) === "true",
@@ -56,21 +62,45 @@ function setupContactEmailRetention() {
 
 /** Enable moving eligible threads to Trash after a reviewed dry run. */
 function enableContactEmailRetention() {
-  getClosedLabel_();
-  const triggerExists = ScriptApp.getProjectTriggers().some(
-    (trigger) => trigger.getHandlerFunction() === "processClosedContactEmails",
-  );
-  if (!triggerExists) {
-    throw new Error("Run setupContactEmailRetention() before enabling cleanup.");
-  }
-  PropertiesService.getScriptProperties().setProperty(RETENTION_ACTIVE_PROPERTY, "true");
-  console.log(JSON.stringify({ event: "contact_email_retention_enabled" }));
+  withRetentionLock_(() => {
+    const properties = PropertiesService.getScriptProperties();
+    if (properties.getProperty(RETENTION_DRY_RUN_PROPERTY) !== "true") {
+      throw new Error("Run a successful dry run and review its counts before enabling cleanup.");
+    }
+    const triggerExists = ScriptApp.getProjectTriggers().some(
+      (trigger) => trigger.getHandlerFunction() === "processClosedContactEmails",
+    );
+    if (!triggerExists) {
+      throw new Error("Run setupContactEmailRetention() before enabling cleanup.");
+    }
+    getClosedLabel_();
+    properties.setProperty(RETENTION_ACTIVE_PROPERTY, "true");
+    console.log(JSON.stringify({ event: "contact_email_retention_enabled" }));
+  });
 }
 
-/** Stop future moves to Trash without removing the daily review trigger. */
+/** Finish any active run, then stop future moves without removing the daily trigger. */
 function pauseContactEmailRetention() {
-  PropertiesService.getScriptProperties().setProperty(RETENTION_ACTIVE_PROPERTY, "false");
-  console.log(JSON.stringify({ event: "contact_email_retention_paused" }));
+  withRetentionLock_(() => {
+    const properties = PropertiesService.getScriptProperties();
+    properties.setProperty(RETENTION_ACTIVE_PROPERTY, "false");
+    properties.setProperty(RETENTION_DRY_RUN_PROPERTY, "false");
+    console.log(JSON.stringify({ event: "contact_email_retention_paused" }));
+  });
+}
+
+function withRetentionLock_(operation) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(RETENTION_CONFIG.lockTimeoutMs)) {
+    console.log(JSON.stringify({ event: "contact_email_retention_lock_busy" }));
+    throw new Error("Another retention operation is active. Try again after it finishes.");
+  }
+
+  try {
+    return operation();
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /**
@@ -78,11 +108,16 @@ function pauseContactEmailRetention() {
  * sender, recipient, and subject prefix are eligible to move to Trash.
  */
 function processClosedContactEmails() {
+  return withRetentionLock_(processClosedContactEmailsWithLock_);
+}
+
+function processClosedContactEmailsWithLock_() {
   const label = getClosedLabel_();
   const threadIds = listClosedThreadIds_(label.name);
   const labeledThreadIds = new Set(threadIds);
   const properties = PropertiesService.getScriptProperties();
   const active = properties.getProperty(RETENTION_ACTIVE_PROPERTY) === "true";
+  if (!active) properties.setProperty(RETENTION_DRY_RUN_PROPERTY, "false");
   const now = Date.now();
   const stats = { checked: 0, trashed: 0, wouldTrash: 0, reopened: 0, wouldReopen: 0, skipped: 0, failed: 0 };
 
@@ -123,6 +158,29 @@ function processClosedContactEmails() {
 
       if (now - closedAt >= RETENTION_CONFIG.trashAfterDays * DAY_MS) {
         if (active) {
+          // Recheck immediately before trashing so a reply noticed during the
+          // run removes the closed label instead of moving the conversation.
+          // Gmail does not make this read-and-trash sequence atomic.
+          const latestThread = Gmail.Users.Threads.get("me", threadId, {
+            format: "metadata",
+            metadataHeaders: ["From", "To", "Subject"],
+          });
+          if (!isTargetContactThread_(latestThread)) {
+            properties.deleteProperty(propertyKey);
+            stats.skipped += 1;
+            continue;
+          }
+          if (!hasClosedLabel_(latestThread, label.id)) {
+            properties.deleteProperty(propertyKey);
+            stats.skipped += 1;
+            continue;
+          }
+          if (getLastMessageTimestamp_(latestThread) > lastMessageAt) {
+            Gmail.Users.Threads.modify("me", threadId, { removeLabelIds: [label.id] });
+            properties.deleteProperty(propertyKey);
+            stats.reopened += 1;
+            continue;
+          }
           Gmail.Users.Threads.trash("me", threadId);
           properties.deleteProperty(propertyKey);
           stats.trashed += 1;
@@ -147,8 +205,9 @@ function processClosedContactEmails() {
 
   console.log(JSON.stringify({ event: "contact_email_retention_run", active, scanned: threadIds.length, ...stats }));
   if (stats.failed > 0) {
-    throw new Error("One or more labeled conversations could not be processed. Review the execution log and retry.");
+    throw new Error("One or more labeled conversations could not be processed. Review the aggregate count and run the cleanup again.");
   }
+  if (!active) properties.setProperty(RETENTION_DRY_RUN_PROPERTY, "true");
   return stats;
 }
 
@@ -205,6 +264,12 @@ function isTargetContactThread_(thread) {
       subject.startsWith(RETENTION_CONFIG.subjectPrefix)
     );
   });
+}
+
+function hasClosedLabel_(thread, labelId) {
+  return (thread.messages || []).some((message) =>
+    (message.labelIds || []).includes(labelId),
+  );
 }
 
 function getHeader_(message, name) {

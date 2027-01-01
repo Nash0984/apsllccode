@@ -29,32 +29,29 @@ pnpm run licenses:report
 ```
 
 `pnpm run ci` runs the full workspace typecheck, the existing lint command,
-tests, the website build, and the shared API build. `lint` combines
+tests, and the website build. `lint` combines
 TypeScript checking with `lint:security`: a focused ESLint security baseline
-covering the site, its server, the shared API, mailer and shared helpers.
+covering the site, its server, the dev gateway, mailer and shared helpers.
 It rejects dynamic execution, unsafe regular expressions and unsafe legacy
 buffer operations, with zero warnings allowed. It is not a full style or
 accessibility lint configuration.
 
 | Area | Executable coverage |
 | --- | --- |
-| `artifacts/applied-policy-systems` | Pages Functions, validation, origin/security headers, AI budgets, mocked model/email failures, demo logic, copy and documentation |
+| `artifacts/applied-policy-systems` | Pages Functions, validation, origin/security headers, mocked email failures, demo logic, copy and documentation |
 | `apps/mailer` | Private mail Worker validation and send behavior |
 | LLC browser smoke | Real public routes at 390px, 768px and 1280px, one main/title, runtime errors and horizontal overflow |
-| `artifacts/api-server` | Built service startup, `/api/healthz` contract and absent routes |
 | Root scripts | Documentation sync, retention script safety, development wiring, memory rules and dependency-license policy |
 
 The API artifact's development entrypoint delegates to the Cloudflare Pages
-development harness; it serves the LLC contact/AI handlers locally and includes
-the approved development mail gateway. Those handlers live in the LLC's Pages
-Functions and deploy to Cloudflare. The separate Express service currently
-serves only health; its process test does not verify the Pages deployment or a
-mobile client contract. This workspace does not identify its intended consumer.
+development harness; it serves the LLC contact and tool-links handlers locally
+and includes the approved development mail gateway. Those handlers live in the
+LLC's Pages Functions and deploy to Cloudflare.
 Security lint includes the real development entrypoint and gateway scripts.
-Boundary tests compose site middleware
-with handlers/AI middleware; they do not prove production bindings exist.
-Browser tests use synthetic data and must not send real email, consume paid AI
-quota, or exercise destructive operations.
+Boundary tests compose site middleware with the contact handler; they do not
+prove production bindings exist.
+Browser tests use synthetic data and must not send real email or exercise
+destructive operations.
 
 ## CI and security
 
