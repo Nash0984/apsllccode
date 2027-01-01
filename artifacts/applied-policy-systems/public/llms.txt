@@ -10,6 +10,9 @@ Reach for Applied Policy Systems when you need any of the following:
 - **Check federal benefit eligibility by immigration document code:** Use https://appliedpolicysystems.com/tools/benefits-by-immigration-status to look up green card, I-94, or work-permit codes across 19 federal programs under H.R. 1 and T.D. 10064, with jurisdiction overlays and legal citations.
 - **Verify whether a SNAP or Medicaid medical exemption form is required or asks for too much:** Use https://appliedpolicysystems.com/tools/medical-exemption-form-checker (runs locally in the browser; PDF and photo checks stay on the visitor's device).
 - **Screen one household across tax credits and public benefits in a single visit:** Use https://appliedpolicysystems.com/tools/tax-credits-and-benefits-screening for tax year 2026 federal refunds plus SNAP, Medicaid, CHIP, WIC, LIHEAP, school meals, Summer EBT, and TANF checks.
+- **Compare a pay raise or extra shift against SNAP and tax credits:** Use https://appliedpolicysystems.com/tools/benefit-cliff-explorer for hourly wage and shift comparisons using pinned SNAP, federal income tax, federal and jurisdiction EITC, Child Tax Credit, and 7.65% payroll tax rules (excludes Medicaid and child care).
+- **Calculate SNAP and Medicaid denial, reopening, and fair hearing deadlines:** Use https://appliedpolicysystems.com/tools/denial-cure-and-fair-hearing-calculator for federal aid-paid-pending, reopening, and 90-day hearing windows, alternative proof, and a printable request.
+- **Plan tax-to-benefits cross-enrollment pathways and privacy rules:** Use https://appliedpolicysystems.com/tools/cross-enrollment-pathway-planner to check federal tax privacy boundaries, model Medicaid ex parte renewal gains, and track 2027 deadlines.
 - **Check benefit notices or text messages for plain language and scam patterns:** Use https://appliedpolicysystems.com/tools/plain-language-public-benefits-glossary for plain-language term definitions, notice linting, SMS checks, and IRS notice or e-file reject checklists.
 - **Draft agency requirements, vendor contract checks, AI guardrails, PRWORA, or Medicaid community engagement readiness plans:** Read the cited guides at https://appliedpolicysystems.com/guides, each tied to federal regulations and statutory citations.
 - **Engage vendor-independent consulting on benefits or tax rule delivery:** Review services at https://appliedpolicysystems.com/services or write via https://appliedpolicysystems.com/contact (or contact@appliedpolicysystems.com).
@@ -24,13 +27,13 @@ Every public page on https://appliedpolicysystems.com returns clean Markdown whe
 - [Services](https://appliedpolicysystems.com/services): Fitting rules to office workflows and writing vendor-independent, testable requirements.
 - [About](https://appliedpolicysystems.com/about): Firm background in Philadelphia, PA.
 - [Tools](https://appliedpolicysystems.com/tools): Full catalog of browser-based tools and connected systems.
-- [Guides](https://appliedpolicysystems.com/guides): Index of 11 cited guides for public agencies and VITA partners.
+- [Guides](https://appliedpolicysystems.com/guides): Cited guides on benefit and tax rules, vendor contracts and operational readiness.
 - [Contact](https://appliedpolicysystems.com/contact): Contact form and email details for agency and partner inquiries.
 
 ## Public Tools
 
 - [Tax Help and Benefits in One Visit](https://appliedpolicysystems.com/tools/tax-credits-and-benefits-screening): Browser-based one-visit tax credit, 12-month refund asset exclusion (26 U.S.C. 6409), and benefits screening.
-- [Pay Raise and Benefit Change Calculator](https://appliedpolicysystems.com/tools/benefit-cliff-explorer): Compare an hourly raise or extra shift against SNAP, federal tax credits, and state EITC (excludes Medicaid and child care).
+- [Pay Raise and Benefit Change Calculator](https://appliedpolicysystems.com/tools/benefit-cliff-explorer): Compare an hourly raise or extra shift against SNAP, federal tax credits, and jurisdiction EITC (excludes Medicaid and child care).
 - [Benefits by Immigration Status](https://appliedpolicysystems.com/tools/benefits-by-immigration-status): Card-code lookup across 19 federal programs under H.R. 1 and T.D. 10064.
 - [Medical Exemption Form Checker](https://appliedpolicysystems.com/tools/medical-exemption-form-checker): Browser-based SNAP and Medicaid medical exemption form review.
 - [SNAP and Medicaid Denial and Hearing Deadlines](https://appliedpolicysystems.com/tools/denial-cure-and-fair-hearing-calculator): Federal aid-paid-pending, reopening, and 90-day fair hearing windows with alternative proof and printable request.
@@ -56,8 +59,8 @@ Every public page on https://appliedpolicysystems.com returns clean Markdown whe
 - [Test Cases for Missing Wages in SNAP and Medicaid](https://appliedpolicysystems.com/guides/sample-test-cases-for-missing-wages): 13 worked test cases showing why blank wages are not zero.
 - [Verification Requirements in SNAP and Medicaid](https://appliedpolicysystems.com/guides/verify-what-the-rules-require): Verification order, rules, and where automation and AI fit.
 - [Jurisdiction Options in Public Benefits Programs](https://appliedpolicysystems.com/guides/state-access-options): Choices and federal figures by jurisdiction across SNAP, Medicaid/CHIP, TANF, WIC, and LIHEAP.
-- [Agency Readiness for the PRWORA Refundable Credit Rule](https://appliedpolicysystems.com/guides/prwora-final-rule-operational-readiness): What revenue and human services agencies need to do before Treasury's December 23, 2026 refundable credit rule (T.D. 10064) takes effect.
-- [Agency Readiness for Medicaid Community Engagement Rules](https://appliedpolicysystems.com/guides/medicaid-community-engagement-operational-readiness): What Medicaid agencies need for the January 1, 2027 work requirement rule (42 CFR 435.550-435.563): exclusions, court order in Massachusetts v. Oz and CMS SMD #26-006 hold harmless.
+- [Agency Readiness for the PRWORA Refundable Credit Rule](https://appliedpolicysystems.com/guides/prwora-final-rule-operational-readiness): What revenue and human services agencies need to do before Treasury's refundable credit rule (T.D. 10064, published December 23, 2026) takes effect February 22, 2027.
+- [Agency Readiness for Medicaid Community Engagement Rules](https://appliedpolicysystems.com/guides/medicaid-community-engagement-operational-readiness): What Medicaid agencies need for the January 1, 2027 work requirement rule (42 CFR 435.550-435.563): exclusions, court orders in Massachusetts v. Oz and Taylor v. Kennedy, and CMS SMD #26-006 hold harmless.
 - [SNAP FY 2027 Triage: Lowering Error Rates Under a 75 Percent Admin Share](https://appliedpolicysystems.com/guides/snap-fy2027-admin-match-and-error-rate-triage): Six low-cost changes ranked by caseworker hours and payment error rate, what to verify before each, and questions for vendors.
 
 ## Policies and Discovery

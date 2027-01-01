@@ -23,7 +23,7 @@ export default function Home() {
       <section className="site-hero" aria-labelledby="hero-title">
         <GridContainer>
           <div className="site-hero__grid">
-            <div>
+            <div className="site-hero__content">
               <p className="site-eyebrow">For benefit agencies, free tax programs and their delivery partners</p>
               <h1 id="hero-title" className="site-hero__title">
                 We help agencies put new benefit and tax rules into practice.
@@ -53,15 +53,36 @@ export default function Home() {
               </h2>
               <ul className="site-hero__paths">
                 <li className="site-hero__path">
-                  <p className="site-hero__path-title"><Link to="/services">Fix where a rule change breaks intake or renewals</Link></p>
+                  <p className="site-hero__path-title">
+                    <Link to="/services" className="site-hero__path-link">
+                      <span>Fix where policy updates break intake or renewals</span>
+                      <svg className="site-hero__path-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                      </svg>
+                    </Link>
+                  </p>
                   <p>Map where cases stall, align notices and checklists, and write testable vendor requirements.</p>
                 </li>
                 <li className="site-hero__path">
-                  <p className="site-hero__path-title"><Link to="/tools">Test a sample case against the rules</Link></p>
-                  <p>Estimate tax credits and benefits, check medical exemption forms, look up immigration rules or calculate hearing deadlines in your browser.</p>
+                  <p className="site-hero__path-title">
+                    <Link to="/tools" className="site-hero__path-link">
+                      <span>Test a sample case in your browser</span>
+                      <svg className="site-hero__path-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                      </svg>
+                    </Link>
+                  </p>
+                  <p>Estimate tax credits and benefits, check medical exemption forms, look up immigration eligibility or calculate hearing deadlines in your browser.</p>
                 </li>
                 <li className="site-hero__path">
-                  <p className="site-hero__path-title"><Link to="/guides">Check federal rules before a policy or vendor ships</Link></p>
+                  <p className="site-hero__path-title">
+                    <Link to="/guides" className="site-hero__path-link">
+                      <span>Check federal requirements before work ships</span>
+                      <svg className="site-hero__path-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                      </svg>
+                    </Link>
+                  </p>
                   <p>Medicaid work-rule readiness, SNAP error-rate triage, verification order and vendor contract checks.</p>
                 </li>
               </ul>
@@ -221,7 +242,7 @@ export default function Home() {
         <GridContainer>
           <div className="site-cta__grid">
             <h2 id="cta-title" className="font-heading-lg margin-0">
-              Have a rule change or service bottleneck to solve?
+              Need to fix a bottleneck or update a program?
             </h2>
             <div className="site-cta__actions margin-top-0">
               <Link className="usa-button usa-button--big" to="/contact">

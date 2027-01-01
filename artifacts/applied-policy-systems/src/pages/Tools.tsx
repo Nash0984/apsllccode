@@ -233,7 +233,7 @@ const TOOLS: Tool[] = [
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-vita-tax-preparation-note">
-          Use one of five practice roles: taxpayer, spouse, preparer, quality reviewer or site coordinator. All
+          Includes pre-seeded practice roles for taxpayer, spouse, preparer, quality reviewer and site coordinator. All
           households use made-up numbers starting with 900-70. Do not enter real personal or taxpayer information, and
           nothing is sent to the IRS or any tax agency. The site sleeps after 5 to 10 idle minutes, so the first load
           can take a moment (reload once if needed), and practice data resets on wake and every 6 hours awake.
@@ -542,6 +542,20 @@ export default function Tools() {
       </ul>
       </PageWithIndex>
       )}
+      <section className="tools-next-step" aria-labelledby="tools-next-step-title">
+        <h2 id="tools-next-step-title">Need help bringing this into your office?</h2>
+        <p>
+          Talk with us about using our public API or setting up a short operations or vendor review for your agency.
+        </p>
+        <div className="tools-next-step__actions">
+          <Link className="button" to="/contact?topic=rules-api&option=rules-api-evaluation">
+            Ask about the API
+          </Link>
+          <Link className="button secondary" to="/services#starting-options">
+            See starting options
+          </Link>
+        </div>
+      </section>
       <BackToTop />
       </div>
     </GridContainer>

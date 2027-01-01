@@ -79,3 +79,125 @@ export const SERVICES: Service[] = [
     guides: ['checks-to-write-into-a-vendor-contract', 'questions-to-ask-an-ai-vendor'],
   },
 ];
+
+export type StartingAudienceId = 'operations' | 'procurement' | 'partners';
+
+export interface StartingOption {
+  id: string;
+  title: string;
+  focus: string;
+  description: string;
+  deliverable: string;
+  contactTopic: 'program-operations' | 'requirements' | 'rules-api';
+  contactOption: string;
+  relatedLink: { to: string; label: string };
+}
+
+export interface StartingAudienceGroup {
+  id: StartingAudienceId;
+  label: string;
+  summary: string;
+  options: readonly StartingOption[];
+}
+
+export const STARTING_AUDIENCE_GROUPS: readonly StartingAudienceGroup[] = [
+  {
+    id: 'operations',
+    label: 'Program leaders and operations',
+    summary: 'Short reviews for agency directors, eligibility supervisors and policy staff.',
+    options: [
+      {
+        id: 'rule-readiness-trace',
+        title: 'Intake-to-notice review',
+        focus: '2 to 3 weeks',
+        description:
+          'We follow one program change from application through final notice so staff know which documents to request and where cases stall.',
+        deliverable: 'Annotated case map and ranked list of fixes.',
+        contactTopic: 'program-operations',
+        contactOption: 'rule-readiness-trace',
+        relatedLink: { to: '/guides/medicaid-community-engagement-operational-readiness', label: 'Medicaid readiness guide' },
+      },
+      {
+        id: 'notice-form-audit',
+        title: 'Notice, form and accessibility check',
+        focus: 'Plain language and WCAG 2.2 AA',
+        description:
+          'We check client letters, medical exemption forms and text reminders for reading clarity, minimum paperwork and screen-reader access.',
+        deliverable: 'Marked-up form and notice packet with legal citations.',
+        contactTopic: 'program-operations',
+        contactOption: 'notice-form-audit',
+        relatedLink: { to: '/tools/medical-exemption-form-checker', label: 'Try Form Checker' },
+      },
+    ],
+  },
+  {
+    id: 'procurement',
+    label: 'Procurement and IT teams',
+    summary: 'Independent checks for contracting staff, product owners and engineers before you buy or release updates.',
+    options: [
+      {
+        id: 'rfp-contract-review',
+        title: 'RFP and contract review',
+        focus: 'Before you post an RFP or renew',
+        description:
+          'We write vendor-neutral system requirements, AI vendor questions and exit terms so your agency avoids contractor lock-in.',
+        deliverable: 'Contract clauses, vendor questions and scoring guide.',
+        contactTopic: 'requirements',
+        contactOption: 'rfp-contract-review',
+        relatedLink: { to: '/guides/questions-to-ask-an-ai-vendor', label: 'AI vendor questions guide' },
+      },
+      {
+        id: 'acceptance-test-suite',
+        title: 'Vendor release testing',
+        focus: 'Before an update goes live',
+        description:
+          'We prepare worked test cases for missing wages, pay changes and eligibility shifts so staff can check vendor math independently.',
+        deliverable: 'Agency-owned test workbook with expected results.',
+        contactTopic: 'requirements',
+        contactOption: 'acceptance-test-suite',
+        relatedLink: { to: '/guides/sample-test-cases-for-missing-wages', label: 'See 13 sample test cases' },
+      },
+      {
+        id: 'rules-api-evaluation',
+        title: 'Benefit and Tax API evaluation',
+        focus: 'Read-only catalog and dated endpoints',
+        description:
+          'We walk your engineers through our public API, check coverage for your programs and see how dated endpoints fit your setup.',
+        deliverable: 'Coverage summary, sample queries and integration plan.',
+        contactTopic: 'rules-api',
+        contactOption: 'rules-api-evaluation',
+        relatedLink: { to: '/tools/rules-api-guide', label: 'Read the API guide' },
+      },
+    ],
+  },
+  {
+    id: 'partners',
+    label: 'VITA and delivery partners',
+    summary: 'Practical steps for free tax coalitions, legal aid and community partners connecting families across programs.',
+    options: [
+      {
+        id: 'vita-cross-enrollment',
+        title: 'Tax-to-benefits intake steps',
+        focus: 'Tax season and year-round help',
+        description:
+          'We design shared tax and benefits intake steps that respect tax disclosure consent, cover refundable credit updates and cut repeat questions.',
+        deliverable: 'Consent steps, referral tracking plan and staff script.',
+        contactTopic: 'program-operations',
+        contactOption: 'vita-cross-enrollment',
+        relatedLink: { to: '/tools/cross-enrollment-pathway-planner', label: 'Open Pathway Planner' },
+      },
+      {
+        id: 'navigator-training-kit',
+        title: 'VITA and navigator checklists',
+        focus: 'Intake, review and follow-up',
+        description:
+          'We align tax-site review roles, denial cure steps and partner referrals so volunteers and navigators give consistent answers.',
+        deliverable: 'Role checklists, denial steps and source list.',
+        contactTopic: 'program-operations',
+        contactOption: 'navigator-training-kit',
+        relatedLink: { to: '/tools/denial-cure-and-fair-hearing-calculator', label: 'Check denial deadlines' },
+      },
+    ],
+  },
+];
+

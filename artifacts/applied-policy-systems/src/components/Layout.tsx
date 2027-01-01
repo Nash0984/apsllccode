@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { GridContainer, Header, NavMenuButton, PrimaryNav, Title } from '@trussworks/react-uswds';
 import FocusTrap from 'focus-trap-react';
 import { BrandMark } from './BrandMark';
+import { Breadcrumbs } from './Breadcrumbs';
 import { RouteErrorBoundary } from './RouteErrorBoundary';
 import { prefetchRoute } from '../routes/loaders';
 
@@ -225,6 +226,8 @@ export function Layout() {
           </FocusTrap>
         </div>
       </Header>
+
+      <Breadcrumbs />
 
       <main id="main-content" ref={mainRef} tabIndex={-1}>
         <RouteErrorBoundary resetKey={location.pathname}>

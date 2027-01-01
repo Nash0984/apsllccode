@@ -6,24 +6,28 @@ import { CONTACT_EMAIL } from '../components/Layout';
 import { CONTACT_LIMITS, topicPrefix } from '../../server/contactLimits.ts';
 import { ContactVerification, type VerificationState } from '../components/ContactVerification';
 import { DeliveryNotConfirmedError, postContactForm } from '../components/contactRequest';
+import { STARTING_AUDIENCE_GROUPS } from '../content/services';
 
 const TOPICS = [
   'Fit a rule to how the office works',
   'Requirements a vendor can build',
+  'Benefit and tax rules API',
   'Something else',
 ];
 
 const TOPIC_BY_SLUG: Record<string, string> = {
   'program-operations': 'Fit a rule to how the office works',
   requirements: 'Requirements a vendor can build',
-  'rules-api': 'Something else',
+  'rules-api': 'Benefit and tax rules API',
 };
 
 const TOPIC_NOTES: Record<string, string> = {
   'program-operations': 'Pre-selected topic: Fit a rule to how the office works. Share the program, where cases stall and your target date.',
-  requirements: 'Pre-selected topic: Requirements a vendor can build. Share the rule change, the vendor handoff and when work starts.',
-  'rules-api': 'Pre-selected topic: Benefit and tax rules API. Share which rule sets, jurisdictions and integration dates you are evaluating.',
+  requirements: 'Pre-selected topic: Requirements a vendor can build. Share the policy change, the vendor handoff and when work starts.',
+  'rules-api': 'Pre-selected topic: Benefit and tax rules API. Share which programs, jurisdictions and target dates you are looking at.',
 };
+
+const STARTING_OPTIONS = STARTING_AUDIENCE_GROUPS.flatMap((group) => group.options);
 
 /**
  * The server caps the whole message at CONTACT_LIMITS.message, and the form adds a topic line in
@@ -129,8 +133,10 @@ function Group({
 export default function Contact() {
   const [searchParams] = useSearchParams();
   const topicSlug = searchParams.get('topic') ?? '';
-  const scopingNote = Object.hasOwn(TOPIC_NOTES, topicSlug) ? TOPIC_NOTES[topicSlug] : '';
-  const prefilledTopic = Object.hasOwn(TOPIC_BY_SLUG, topicSlug) ? TOPIC_BY_SLUG[topicSlug] : '';
+  const optionParam = searchParams.get('option')?.trim().toLowerCase() ?? '';
+  const matchedOption = STARTING_OPTIONS.find((option) => option.id === optionParam);
+  const resolvedTopicSlug = matchedOption?.contactTopic ?? topicSlug;
+  const prefilledTopic = Object.hasOwn(TOPIC_BY_SLUG, resolvedTopicSlug) ? TOPIC_BY_SLUG[resolvedTopicSlug] : '';
 
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [errors, setErrors] = useState<Errors>({});
@@ -142,6 +148,10 @@ export default function Contact() {
   useEffect(() => {
     setSelectedTopic(prefilledTopic);
   }, [prefilledTopic]);
+
+  const scopingNote = matchedOption
+    ? `Selected starting option: ${matchedOption.title}. Share your program, jurisdiction and target date below.`
+    : (Object.hasOwn(TOPIC_NOTES, resolvedTopicSlug) ? TOPIC_NOTES[resolvedTopicSlug] : '');
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

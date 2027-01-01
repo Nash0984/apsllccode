@@ -14,12 +14,12 @@ const WORK = [
   {
     to: "/tools",
     title: "Tools",
-    text: "Free browser-based and linked tools for tax-and-benefits screening, immigration eligibility, medical exemption forms, plain-language notices and texts, policy lookup, VITA practice, partner reporting, SNAP quality control and the Rules API, plus case-system walkthroughs.",
+    text: "Free browser-based and linked tools for tax-and-benefits screening, pay-change checks, immigration eligibility, medical exemption forms, cross-enrollment privacy planning, denial and hearing deadlines, plain-language notices and texts, policy lookup, Free Tax Prep Roundtable, VITA practice, partner reporting, SNAP quality control and the Rules API, plus case-system walkthroughs.",
   },
   {
     to: "/guides",
     title: "Guides",
-    text: "Cited guides on benefit and tax rules, AI guardrails, access metrics, verification order, vendor contracts, recipient security, jurisdiction options and operational readiness.",
+    text: "Cited guides on benefit and tax rules, AI guardrails, access measures, verification order, vendor contracts, recipient security, jurisdiction options and operational readiness.",
   },
 ];
 

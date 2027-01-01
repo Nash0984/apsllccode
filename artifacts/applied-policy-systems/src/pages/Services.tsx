@@ -1,9 +1,9 @@
 import './services.css';
-import { Fragment } from 'react';
+import { Fragment, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { GridContainer } from '@trussworks/react-uswds';
 import { ServiceIcon } from '../components/ServiceIcon';
-import { SERVICES } from '../content/services';
+import { SERVICES, STARTING_AUDIENCE_GROUPS, type StartingAudienceId } from '../content/services';
 import { guide, guidePath } from '../content/guides';
 import { BackToTop } from '../components/back-to-top';
 
@@ -11,6 +11,25 @@ import { BackToTop } from '../components/back-to-top';
 const isShadedBand = (index: number) => index % 2 === 1;
 
 export default function Services() {
+  const [activeAudience, setActiveAudience] = useState<StartingAudienceId>('operations');
+  const tabBaseId = useId();
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const activeGroup = STARTING_AUDIENCE_GROUPS.find((group) => group.id === activeAudience) ?? STARTING_AUDIENCE_GROUPS[0];
+
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = STARTING_AUDIENCE_GROUPS.length;
+    let nextIndex = -1;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = count - 1;
+    if (nextIndex === -1) return;
+    event.preventDefault();
+    const target = STARTING_AUDIENCE_GROUPS[nextIndex];
+    setActiveAudience(target.id);
+    tabRefs.current[nextIndex]?.focus();
+  }
+
   return (
     <>
       <section className="site-page-head" aria-labelledby="services-title">
@@ -29,6 +48,9 @@ export default function Services() {
           </p>
           <nav aria-label="Services on this page">
             <ul className="site-jumplinks">
+              <li>
+                <a href="#starting-options">Starting options</a>
+              </li>
               {SERVICES.map((service) => (
                 <li key={service.id}>
                   <a href={`#${service.id}`}>
@@ -38,6 +60,84 @@ export default function Services() {
               ))}
             </ul>
           </nav>
+        </GridContainer>
+      </section>
+
+      <section id="starting-options" className="padding-y-5 bg-base-lightest" aria-labelledby="starting-options-title">
+        <GridContainer>
+          <div className="services-options-head">
+            <h2 id="starting-options-title" className="font-heading-xl margin-top-0 margin-bottom-1">
+              Where agencies start
+            </h2>
+            <p className="measure-5 margin-top-0 text-base-dark">
+              Pick your team&apos;s role to compare small starting projects and what you leave with.
+            </p>
+          </div>
+
+          <div
+            className="services-tablist"
+            role="tablist"
+            aria-label="Choose your team role"
+            data-testid="services-audience-tablist"
+          >
+            {STARTING_AUDIENCE_GROUPS.map((group, index) => {
+              const selected = group.id === activeAudience;
+              return (
+                <button
+                  key={group.id}
+                  ref={(node) => { tabRefs.current[index] = node; }}
+                  id={`${tabBaseId}-tab-${group.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls={`${tabBaseId}-panel-${group.id}`}
+                  tabIndex={selected ? 0 : -1}
+                  className="services-tab"
+                  onClick={() => { setActiveAudience(group.id); }}
+                  onKeyDown={(event) => { handleTabKeyDown(event, index); }}
+                  data-testid={`tab-services-audience-${group.id}`}
+                >
+                  {group.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            id={`${tabBaseId}-panel-${activeGroup.id}`}
+            role="tabpanel"
+            aria-labelledby={`${tabBaseId}-tab-${activeGroup.id}`}
+            className="services-tabpanel"
+            data-testid={`panel-services-audience-${activeGroup.id}`}
+          >
+            <p className="services-tabpanel__summary">{activeGroup.summary}</p>
+            <ul className="services-option-grid" aria-label={activeGroup.label}>
+              {activeGroup.options.map((option) => (
+                <li key={option.id}>
+                  <article className="services-option-card">
+                    <p className="services-option-card__kicker">{option.focus}</p>
+                    <h3 className="services-option-card__title">{option.title}</h3>
+                    <p className="services-option-card__desc">{option.description}</p>
+                    <p className="services-option-card__deliverable">
+                      <strong>You leave with:</strong> {option.deliverable}
+                    </p>
+                    <div className="services-option-card__actions">
+                      <Link
+                        className="usa-button"
+                        to={`/contact?topic=${option.contactTopic}&option=${option.id}`}
+                        data-testid={`link-option-contact-${option.id}`}
+                      >
+                        Ask about this option
+                      </Link>
+                      <Link className="usa-link text-bold" to={option.relatedLink.to}>
+                        {option.relatedLink.label}
+                      </Link>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </div>
         </GridContainer>
       </section>
 
@@ -54,7 +154,7 @@ export default function Services() {
                 <div className="services-summary-card">
                   <div className="services-card-top">
                     <ServiceIcon name={service.icon} />
-                    <span className="services-step-pill">Engagement {String(index + 1).padStart(2, '0')}</span>
+                    <span className="services-step-pill">{service.label}</span>
                   </div>
                   <h2 id={`${service.id}-title`} className="font-heading-xl margin-top-2 margin-bottom-1">
                     {service.title}

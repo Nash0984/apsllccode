@@ -35,7 +35,7 @@ export const HOME_TOOLS: readonly HomeTool[] = [
   {
     name: 'Pay Raise and Benefit Change Calculator',
     href: '/tools/benefit-cliff-explorer',
-    does: 'Compare a raise or extra shift against SNAP, federal income tax, refundable tax credits and payroll tax to see how much of each dollar stays.',
+    does: 'Compare a raise or extra shift against SNAP, federal income tax, federal and jurisdiction tax credits and payroll tax (excludes Medicaid and child care).',
   },
   {
     name: 'Cross-Enrollment Pathway and Privacy Planner',
