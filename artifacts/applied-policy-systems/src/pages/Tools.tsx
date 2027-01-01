@@ -121,6 +121,7 @@ const TOOLS: Tool[] = [
     where: 'Runs in your browser. Nothing you type or upload is sent.',
     runtime: 'browser',
     audiences: ['residents', 'navigators', 'agencies'],
+    video: TOOL_VIDEOS['medical-exemption-form-checker'],
     guides: ['medicaid-community-engagement-operational-readiness', 'verify-what-the-rules-require'],
   },
   {
