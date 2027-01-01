@@ -78,7 +78,7 @@ export function YearTotal(props: SummaryProps & {
   return (
     <section aria-labelledby="year-total" className="screener-year-total" data-testid="year-total">
       <h2 id="year-total" className="screener-answer">
-        {totalCents === 0 ? (who?.earnedCreditStatus === 'not_determined' ? 'No year total yet: EITC residence questions are unresolved' : 'No refund or benefit dollars to count for the year after this visit') : (
+        {totalCents === 0 ? (who?.earnedCreditStatus === 'not_determined' ? 'No year total yet: EITC eligibility questions are unresolved' : 'No refund or benefit dollars to count for the year after this visit') : (
           <>In the year after this visit, about{' '}<span className="screener-answer-figure" data-testid="text-year-total">{money(totalCents)}</span></>
         )}
       </h2>
@@ -94,7 +94,7 @@ export function YearTotal(props: SummaryProps & {
       )}
       {who?.earnedCreditStatus === 'not_determined' && (
         <p data-testid="text-year-eitc-not-determined">
-          The federal Earned Income Tax Credit was not estimated because residence answers are not confirmed. The federal refund and year total leave it out. Any State EITC amount based on the federal credit is also not estimated.
+          The federal Earned Income Tax Credit was not estimated because required answers are not confirmed. The federal refund and year total leave it out. Any State EITC amount based on the federal credit is also not estimated.
         </p>
       )}
       {openCreditCents > 0 && (
