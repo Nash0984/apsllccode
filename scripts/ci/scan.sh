@@ -23,10 +23,34 @@ done
 tar -xzf "$tools/$archive" -C "$tools" trivy
 mkdir -p generated-artifacts/quality
 
+# Fetch the vulnerability database before the scan. Trivy falls back from its
+# first database mirror only on a timeout or server error, so a 404 from a cold
+# mirror cache stops the build (CI on main, January 1, 2027). Try each official
+# source up to three times, then scan against the copy that arrived. If none
+# arrives, the scan fails as before.
+cache="$tools/cache"
+db_ready=0
+for repository in mirror.gcr.io/aquasec/trivy-db:2 ghcr.io/aquasecurity/trivy-db:2; do
+  for attempt in 1 2 3; do
+    if "$tools/trivy" fs --cache-dir "$cache" --download-db-only --no-progress \
+      --db-repository "$repository"; then
+      db_ready=1
+      break 2
+    fi
+    echo "Vulnerability database download from $repository failed (attempt $attempt of 3)." >&2
+    if [[ "$attempt" -lt 3 ]]; then sleep $((attempt * 10)); fi
+  done
+done
+if [[ "$db_ready" -ne 1 ]]; then
+  echo "Could not download the Trivy vulnerability database from any official source." >&2
+  exit 1
+fi
+
 # Never publish raw secret matches, source snippets or application credentials.
 report="generated-artifacts/quality/trivy-private.json"
 status=0
-"$tools/trivy" fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL \
+"$tools/trivy" fs --cache-dir "$cache" --skip-db-update \
+  --scanners vuln,secret,misconfig --severity HIGH,CRITICAL \
   --exit-code 1 --ignore-unfixed=false --format json --output "$report" \
   --skip-dirs .git,node_modules,generated-artifacts,.local,.cache . || status=$?
 if [[ -f "$report" ]]; then
