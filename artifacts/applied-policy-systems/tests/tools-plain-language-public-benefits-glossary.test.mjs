@@ -36,8 +36,9 @@ test('the six data files match the v3 fingerprints, file by file and as one bund
   // The v3 package as published had bundle fingerprint 1b23b735b9a93dc2236052d13815960f638fed8a3c7043fd205c96571ddab96b.
   // The copy here differs from it only by the 2026-12-19 source fixes in bindings.json and lint_spec.json, and by
   // the last_verified_date added to each rule value shown on a term card in parameters.json (read 2026-12-19),
-  // and the 2026-12-30 Taylor v. Kennedy update to one note in bindings.json.
-  assert.equal(BUNDLE_FINGERPRINT, '2157eb5b49ccd6ec820b4a8f6e34a0b37ab93356f009df23cbc6bf5a0ef141c9');
+  // the 2026-12-30 Taylor v. Kennedy update to one note in bindings.json, and the 2027-01-01 update of the Medicaid
+  // work rule's staff note in bindings.json to say the rule started January 1, 2027.
+  assert.equal(BUNDLE_FINGERPRINT, '5f46b98a59ec87948d0ebcf5c908c2d961cc5b3732f812544a886f0c9809936a');
   assert.equal(manifest.schema_version, '3.0.0');
 });
 
