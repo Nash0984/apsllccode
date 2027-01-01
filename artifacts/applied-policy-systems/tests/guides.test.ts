@@ -192,6 +192,9 @@ test('the FY 2027 SNAP triage guide stays plain ASCII, ranks six changes and mar
   const listed = GUIDES.find((item) => item.slug === slug);
   assert.ok(listed, 'the guide is on the Guides page');
   assert.equal(GUIDES.length, 11);
+  // 7 CFR 273.13(a)(2), read December 31, 2026: every item an adequate adverse action notice explains.
+  ['fair hearing', 'phone number', 'whether benefits can continue', 'overissuance', 'free legal representation'].forEach((item) =>
+    assert.ok(prose.includes(item), `the notice check covers ${item}`));
   assert.doesNotMatch(text + listed.title + listed.summary + listed.forWhom, /[^\x20-\x7e\n]/);
   assert.equal(text.match(/^ {10}\['[1-6]\. /gm)?.length, 6, 'six ranked changes');
   ['Sources checked date: December 31, 2026.', 'October 1, 2026', '25 percent', '75 percent', 'fiscal year 2030', 'not measured results',
