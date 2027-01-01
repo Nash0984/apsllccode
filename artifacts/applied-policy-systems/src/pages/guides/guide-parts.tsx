@@ -26,6 +26,7 @@ export const SOURCES = {
   snapIntegrityOrder: 'https://www.whitehouse.gov/presidential-actions/2026/12/protecting-the-integrity-of-the-supplemental-nutrition-assistance-program/',
   fnsMeasures: 'https://www.fns.usda.gov/snap/qc/efficiency-effectiveness-measures',
   fnsCaperFy2025: 'https://www.fns.usda.gov/sites/default/files/resource-files/snap-qcfy25-caper.pdf',
+  irsEitcParticipation2021: 'https://www.irs.gov/pub/irs-soi/24rpeitcunderclaimsty2021census.pdf',
   pl11921: 'https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm',
   hr11270: 'https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/xhtml/BILLS-119hr11270enr.html',
   fnsTolerance: 'https://www.fns.usda.gov/snap/qc/ett',

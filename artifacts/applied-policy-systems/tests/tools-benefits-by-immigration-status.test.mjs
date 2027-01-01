@@ -550,3 +550,11 @@ test('each program with a five-year wait names the people it leaves out, and the
   const open = crosswalk.programs.filter((program) => hasNoStatusTest(crosswalk, program.id, (id, statusId) => answerAt(id, statusId))).map((program) => program.id);
   assert.deepEqual(open, ['meals', 'emc', 'hs']);
 });
+
+test("the lookup's old address sends visitors to the tool, as on grahamoneill.com", () => {
+  // Cloudflare Pages applies public/_redirects; Vite's preview server does not, so the browser tests cannot follow it.
+  const lines = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8').split('\n');
+  for (const from of ['/tools/look-up-benefits-by-immigration-status', '/tools/look-up-benefits-by-immigration-status/']) {
+    assert.ok(lines.includes(`${from} /tools/benefits-by-immigration-status 301`), `${from} redirects to the tool`);
+  }
+});

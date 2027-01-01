@@ -812,6 +812,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     await tool.getByTestId('text-immigration-related-links').waitFor();
 
     // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.
+    // The one exception, the immigration lookup's old address, is a Cloudflare redirect that Vite's preview server does not apply.
     await tool.goto(`${base}/tools/screen-a-family-for-tax-credits-and-snap`);
     await tool.getByRole('heading', { level: 1, name: /not found/i }).waitFor();
     assert.deepEqual(toolErrors, [], 'No runtime errors in the tools');

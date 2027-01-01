@@ -2,6 +2,12 @@
   "$comment": "Each change to a source the tools cite, newest first: the day it was made, the tool, what changed and why. The Source changes page lists these; add an entry with every change to a tool's sources. A {{fact-name}} is read from shared-policy-facts/policy-facts.json.",
   "changes": [
     {
+      "date": "2027-01-01",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "The lost IP PIN help links to the IRS page for a missing or lost IP PIN. The help for IRS letters and rejected returns now covers the credit for other dependents on Form 8862, the mailed return needed to challenge a 2-year or 10-year ban, the IRS online IP PIN tool being offline until mid-January 2027, and reject codes IND-517-01 and IND-517-02, as on grahamoneill.com.",
+      "reason": "The old IRS address no longer opened, and the two sites' glossaries should give the same help."
+    },
+    {
       "date": "2026-12-31",
       "tool": "Plain Language Benefits Glossary",
       "change": "Added a checklist of the seven parts of an adverse action notice, a tab that explains a letter you received and a Spanish view of the page. Everything runs in your browser.",
