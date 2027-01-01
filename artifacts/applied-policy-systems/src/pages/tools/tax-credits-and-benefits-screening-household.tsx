@@ -607,7 +607,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
                   label={`Did ${personName(person, index)} live with the taxpayer in the United States for ${residencePeriod}?`}
                   value={person.eitcRule8Met}
                   onChange={(eitcRule8Met) => { setPerson(index, { eitcRule8Met }); }}
-                  hint={<>The IRS counts the 50 states and D.C. Publication 596 allows exceptions for temporary absences, birth, death, foster or adoption placement, and kidnapping. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">Rule 8</a><span className="sr-only"> (opens in a new tab)</span>.</>}
+                  hint={<>The IRS counts the 50 states and D.C. Publication 596 has special rules for temporary absences, birth, death, foster or adoption placement, kidnapping, and U.S. military on extended active duty overseas. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">Rule 8</a><span className="sr-only"> (opens in a new tab)</span>.</>}
                 />
               )}
               <div className="screener-checks">

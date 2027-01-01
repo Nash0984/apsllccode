@@ -49,7 +49,7 @@ export default function SnapFy2027Triage() {
           ['3. Targeted missing-wage checks', 'Medium', 'High', 'A blank wage is treated as unknown, never as zero. Selection rules do not single out households for extra proof in a way 7 CFR 273.2(f) bars.'],
           ['4. 12-month certification periods', 'High', 'Medium', 'The period fits how predictable the household is. Most households stop at 12 months, and households whose adults are all elderly or disabled may get 24. Reporting rules match the period.'],
           ['5. Online self-service case management', 'Medium', 'Low to medium', 'Identity checks, phone and paper paths, language and disability access, and that a submitted change reaches the case on the date received.'],
-          ['6. Plain-language notice fixes', 'Low to medium', 'Low', 'Each notice states the action, the reason, hearing rights, a phone number and continued benefits in easily understandable language.'],
+          ['6. Plain-language notice fixes', 'Low to medium', 'Low', 'Each notice explains, in easily understandable language, the action, the reason, the right to a fair hearing, the SNAP office phone number, whether benefits can continue, and that the household owes any overissuance received while waiting if it loses the hearing. Where free legal representation is available, the notice says so.'],
         ]}
       />
       <p>
