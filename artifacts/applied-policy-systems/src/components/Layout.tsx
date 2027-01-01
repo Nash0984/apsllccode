@@ -16,75 +16,43 @@ export const NAV_ITEMS = [
 
 export const CONTACT_EMAIL = 'contact@appliedpolicysystems.com';
 
-const PRACTICE_FOOTER_ITEMS = NAV_ITEMS;
-const RESOURCE_FOOTER_ITEMS = [
-  { to: '/tools/rules-api-guide', label: 'Rules API guide' },
-  { to: '/tools/source-changes', label: 'Source changes' },
-  { to: '/privacy', label: 'Privacy' },
-  { to: '/accessibility', label: 'Accessibility' },
-  { to: '/terms', label: 'Terms' },
-];
+const FOOTER_ITEMS = [...NAV_ITEMS, { to: '/privacy', label: 'Privacy' }, { to: '/accessibility', label: 'Accessibility' }, { to: '/terms', label: 'Terms' }];
 
 function SiteFooter() {
   return (
-    <footer className="usa-footer site-footer">
-      <div className="usa-footer__primary-section site-footer__primary">
+    <footer className="usa-footer usa-footer--slim">
+      <div className="usa-footer__primary-section">
         <GridContainer>
-          <div className="site-footer__grid">
-            <div className="site-footer__brand">
-              <Link to="/" className="site-footer__brand-link">
-                <BrandMark />
-                <span className="site-brand__wordmark">
-                  <span className="site-brand__name">Applied Policy</span>
-                  <span className="site-brand__suffix">Systems LLC</span>
-                </span>
-              </Link>
-              <p className="site-footer__summary">
-                Vendor-independent consulting, browser-based tools and cited guides for benefit and tax agencies.
-              </p>
-              <address className="site-footer__address">
-                <span>Philadelphia, Pennsylvania</span>
-                <a className="site-footer__email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <div className="grid-row grid-gap">
+            <div className="mobile-lg:grid-col-8">
+              <nav className="usa-footer__nav" aria-label="Footer">
+                <ul className="grid-row grid-gap">
+                  {FOOTER_ITEMS.map((item) => (
+                    <li key={item.to} className="mobile-lg:grid-col-auto usa-footer__primary-content">
+                      <Link
+                        className="usa-footer__primary-link"
+                        to={item.to}
+                        onMouseEnter={() => { prefetchRoute(item.to); }}
+                        onFocus={() => { prefetchRoute(item.to); }}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+            <div className="mobile-lg:grid-col-4">
+              <address className="usa-footer__address">
+                <div className="usa-footer__contact-info">
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                </div>
               </address>
             </div>
-            <nav className="site-footer__col" aria-label="Footer">
-              <h2 className="site-footer__heading">Practice</h2>
-              <ul className="site-footer__list">
-                {PRACTICE_FOOTER_ITEMS.map((item) => (
-                  <li key={item.to}>
-                    <Link
-                      className="site-footer__link"
-                      to={item.to}
-                      onMouseEnter={() => { prefetchRoute(item.to); }}
-                      onFocus={() => { prefetchRoute(item.to); }}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <nav className="site-footer__col" aria-label="Resources and legal">
-              <h2 className="site-footer__heading">Resources and legal</h2>
-              <ul className="site-footer__list">
-                {RESOURCE_FOOTER_ITEMS.map((item) => (
-                  <li key={item.to}>
-                    <Link
-                      className="site-footer__link"
-                      to={item.to}
-                      onMouseEnter={() => { prefetchRoute(item.to); }}
-                      onFocus={() => { prefetchRoute(item.to); }}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
           </div>
         </GridContainer>
       </div>
-      <div className="usa-footer__secondary-section site-footer__secondary">
+      <div className="usa-footer__secondary-section">
         <GridContainer>
           <p className="margin-0">
             Copyright {new Date().getFullYear()} Applied Policy Systems LLC, Philadelphia, Pennsylvania
@@ -150,7 +118,7 @@ export function Layout() {
     <NavLink
       key={item.to}
       to={item.to}
-      className={({ isActive }) => `usa-nav__link${item.to === '/contact' ? ' site-nav__cta' : ''}${isActive ? ' usa-current' : ''}`}
+      className={({ isActive }) => `usa-nav__link${isActive ? ' usa-current' : ''}`}
       onMouseEnter={() => { prefetchRoute(item.to); }}
       onFocus={() => { prefetchRoute(item.to); }}
     >
@@ -168,15 +136,15 @@ export function Layout() {
         aria-hidden="true"
         onClick={() => setExpanded(false)}
       />
-      <Header basic className="site-header">
+      <Header basic>
         <div className="usa-nav-container">
           <div className="usa-navbar">
             <Title>
               <Link to="/" title="Applied Policy Systems home" className="site-brand">
                 <BrandMark />
                 <span className="site-brand__wordmark">
-                  <span className="site-brand__name">Applied Policy</span>
-                  <span className="site-brand__suffix">Systems LLC</span>
+                  <span>Applied Policy</span>
+                  <span>Systems LLC</span>
                 </span>
               </Link>
             </Title>

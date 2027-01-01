@@ -21,22 +21,12 @@ const scanned = [
 const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.json', '.html', '.css', '.svg', '.vtt', '.txt']);
 const marks = /[^\x00-\x7f]/u;
 // Spanish text keeps its own spelling, as on grahamoneill.com since December 25, 2026: in the files that hold the
-// glossary's Spanish (the cure packets, the tax and hearing terms, and the Spanish view, decoder and notice checklist), the letters and marks of Spanish words are
+// glossary's Spanish (the cure packets and the tax and hearing terms), the letters and marks of Spanish words are
 // allowed, and every other mark, a dash or a curly quote, still fails.
 const spanishFiles = new Set([
   'src/pages/tools/plain-language-public-benefits-glossary-cure.tsx',
   'src/tools/plain-language-public-benefits-glossary/cure-packets.ts',
   'src/tools/plain-language-public-benefits-glossary/schema-extensions/vita-tax-and-hearings.json',
-  'src/pages/tools/plain-language-public-benefits-glossary.tsx',
-  'src/pages/tools/plain-language-public-benefits-glossary-decode.tsx',
-  'src/pages/tools/plain-language-public-benefits-glossary-text-message.tsx',
-  'src/tools/plain-language-public-benefits-glossary/adverse-action-check.ts',
-  'src/tools/plain-language-public-benefits-glossary/adverse-action-rules.json',
-  'src/tools/plain-language-public-benefits-glossary/notice-decoder.ts',
-  'src/tools/plain-language-public-benefits-glossary/notice-decoder-data.json',
-  'src/tools/plain-language-public-benefits-glossary/spanish-support.ts',
-  'src/tools/plain-language-public-benefits-glossary/spanish-terms.json',
-  'src/tools/plain-language-public-benefits-glossary/spanish-lint-rules.json',
 ].map((file) => path.join(root, file)));
 const marksBesideSpanish = /[^\x00-\x7f\u00c1\u00c9\u00cd\u00d1\u00d3\u00da\u00dc\u00e1\u00e9\u00ed\u00f1\u00f3\u00fa\u00fc\u00a1\u00bf]/u;
 

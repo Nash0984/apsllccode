@@ -15,7 +15,7 @@ const sites = [
     root: fileURLToPath(new URL('..', import.meta.url)),
     name: 'APS',
     metadata: APS_METADATA,
-    paths: ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/guides/medicaid-community-engagement-operational-readiness', '/guides/snap-fy2027-admin-match-and-error-rate-triage', '/contact', '/privacy', '/accessibility', '/terms'],
+    paths: ['/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/guides/medicaid-community-engagement-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms'],
     navigationPath: '/services',
   },
 ];
@@ -92,7 +92,7 @@ for (const { root, name, metadata, paths, navigationPath } of sites) {
       browser,
     });
     assert.equal(rendered.prerendered + rendered.interactive, Object.keys(metadata.pages).length);
-    assert.equal(rendered.interactive, 7);
+    assert.equal(rendered.interactive, 4);
 
     const notFoundMd = await readFile(join(outDir, 'md', '404.md'), 'utf8');
     assert.ok(notFoundMd.length > 150, '404.md has helpful body');

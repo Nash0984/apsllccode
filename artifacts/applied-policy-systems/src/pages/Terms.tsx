@@ -5,15 +5,10 @@ import { BackToTop } from '../components/back-to-top';
 
 export default function Terms() {
   return (
-    <>
-      <section className="site-page-head">
-        <GridContainer>
-          <h1>Terms of use</h1>
-          <p className="site-page-head__note">Last updated December 29, 2026</p>
-        </GridContainer>
-      </section>
-      <GridContainer className="padding-y-6">
+    <GridContainer className="padding-y-6">
       <div className="usa-prose">
+        <h1>Terms of use</h1>
+        <p className="text-base-dark">Last updated December 29, 2026</p>
 
         <h2>Information on this site</h2>
         <p>
@@ -73,7 +68,6 @@ export default function Terms() {
         </p>
       </div>
       <BackToTop />
-      </GridContainer>
-    </>
+    </GridContainer>
   );
 }

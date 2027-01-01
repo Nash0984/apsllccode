@@ -4,6 +4,12 @@ import { fileURLToPath } from "node:url";
 import { unstable_readConfig } from "wrangler";
 import { createContactHandler, onRequestGet } from "../../functions/api/contact.ts";
 
+const AI_RATE_LIMIT_BINDINGS = [
+  "AI_EXPENSIVE_RATE_LIMITER",
+  "AI_LIGHTWEIGHT_RATE_LIMITER",
+  "AI_RATE_LIMITER",
+];
+
 test("Pages production declares public contact settings without enabling secretless previews", async () => {
   const config = fileURLToPath(new URL("../../wrangler.toml", import.meta.url));
   const { vars, services } = unstable_readConfig({ config, env: "production" });
@@ -16,10 +22,9 @@ test("Pages production declares public contact settings without enabling secretl
   ]);
   assert.equal(Object.hasOwn(vars, "TURNSTILE_SECRET_KEY"), false);
   assert.ok(services?.some(({ binding, service }) => binding === "MAILER" && service === "aps-mailer"));
-  assert.equal(
-    services?.some(({ service }) => service === "aps-ai-rate-limits") ?? false,
-    false,
-    "production environment must not bind removed aps-ai-rate-limits Worker",
+  assert.deepEqual(
+    services?.filter(({ service }) => service === "aps-ai-rate-limits").map(({ binding }) => binding).sort(),
+    AI_RATE_LIMIT_BINDINGS,
   );
 
   const request = new Request("https://appliedpolicysystems.com/api/contact");
@@ -38,10 +43,9 @@ test("Pages preview omits MAILER and fails closed so preview tests cannot send r
     false,
     "preview environment must not bind MAILER or reference aps-mailer",
   );
-  assert.equal(
-    services?.some(({ service }) => service === "aps-ai-rate-limits") ?? false,
-    false,
-    "preview environment must not bind removed aps-ai-rate-limits Worker",
+  assert.deepEqual(
+    services?.filter(({ service }) => service === "aps-ai-rate-limits").map(({ binding }) => binding).sort(),
+    AI_RATE_LIMIT_BINDINGS,
   );
   assert.equal(Object.hasOwn(vars, "TURNSTILE_SECRET_KEY"), false);
   assert.equal(Object.hasOwn(vars, "TURNSTILE_SITE_KEY"), false);

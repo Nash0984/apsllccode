@@ -32,19 +32,4 @@ export const HOME_TOOLS: readonly HomeTool[] = [
     href: '/tools/plain-language-public-benefits-glossary',
     does: 'Look up a benefits term in plain words, check that a notice reads plainly, or check a text message for length and scam patterns.',
   },
-  {
-    name: 'Pay Raise and Benefit Change Calculator',
-    href: '/tools/benefit-cliff-explorer',
-    does: 'Compare a raise or extra shift against SNAP, federal income tax, refundable tax credits and payroll tax to see how much of each dollar stays.',
-  },
-  {
-    name: 'Cross-Enrollment Pathway and Privacy Planner',
-    href: '/tools/cross-enrollment-pathway-planner',
-    does: 'Compare federal data-sharing pathways, consent rules and 2027 readiness tasks across benefit and tax programs.',
-  },
-  {
-    name: 'SNAP and Medicaid Denial and Hearing Deadlines',
-    href: '/tools/denial-cure-and-fair-hearing-calculator',
-    does: 'Enter a notice date to check federal aid-paid-pending, reopening and fair hearing deadlines, cure options and a printable request letter.',
-  },
 ];

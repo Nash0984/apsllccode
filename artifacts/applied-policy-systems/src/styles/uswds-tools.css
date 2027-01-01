@@ -17,5 +17,3 @@
 .uswds-tool .usa-error-message { font-size: 1rem; }
 .uswds-tool .usa-alert, .uswds-tool .usa-alert__body, .uswds-tool .usa-alert__text, .uswds-tool .usa-alert__heading { max-width: none; }
 .uswds-tool .usa-alert__text { font-size: 1rem; margin-block: 0; }
-.uswds-tool .refund-exclusion-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
-

@@ -17,6 +17,7 @@ const manifests = [
   "artifacts/api-server/package.json",
   "artifacts/applied-policy-systems/package.json",
   "apps/mailer/package.json",
+  "lib/api-spec/package.json",
   "scripts/package.json",
 ];
 const checkCommands = manifests.flatMap((manifest) => {
@@ -247,7 +248,7 @@ test("root build and CI stop at a failed prerequisite and run in order on succes
     ["ci", "test", ["typecheck", "lint", "test"]],
     ["ci", "build-llc", ["typecheck", "lint", "test", "build-llc"]],
     ["build", "", ["typecheck", "api-build"]],
-    ["ci", "", ["typecheck", "lint", "test", "build-llc"]],
+    ["ci", "", ["typecheck", "lint", "test", "build-llc", "api-build"]],
   ];
   for (const [index, [command, failStage, expectedStages]] of cases.entries()) {
     const marker = path.join(fixture, `stages-${index}.log`);
@@ -270,9 +271,9 @@ test("root build and CI stop at a failed prerequisite and run in order on succes
   }
 });
 
-test("lint and typecheck invoke tools only on supported Node versions", (t) => {
+test("lint, typecheck, and codegen invoke tools only on supported Node versions", (t) => {
   // Use the actual manifest commands in an isolated workspace. Tool stand-ins
-  // prove reachability without compiling the repo.
+  // prove reachability without regenerating API files or compiling the repo.
   const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
   const major = Number(fs.readFileSync(path.join(rootDir, ".nvmrc"), "utf8").trim());
   const fixture = makeFixture(t, { engine: manifest.engines.node });
@@ -296,7 +297,7 @@ test("lint and typecheck invoke tools only on supported Node versions", (t) => {
   const binDir = path.join(fixture, "bin");
   fs.mkdirSync(binDir);
   const marker = path.join(fixture, "tools-ran");
-  for (const tool of ["tsc", "eslint"]) {
+  for (const tool of ["tsc", "eslint", "orval"]) {
     fs.writeFileSync(path.join(binDir, tool),
       `#!/bin/sh\nprintf '%s\\n' '${tool}' >> "$NODE_RUNTIME_TOOL_MARKER"\n`,
       { mode: 0o755 });
@@ -324,6 +325,9 @@ test("lint and typecheck invoke tools only on supported Node versions", (t) => {
       if (supported) {
         assert.equal(result.status, 0, context);
         assert.ok(fs.existsSync(marker), `Tools must run: ${context}`);
+        if (args.at(-1) === "codegen") {
+          assert.equal(fs.readFileSync(marker, "utf8"), "orval\ntsc\n", context);
+        }
       } else {
         assert.notEqual(result.status, 0, context);
         assert.match(result.stderr, /Unsupported Node.js runtime/u, context);

@@ -1,4 +1,3 @@
-import '../../styles/tool-shell';
 import '../../styles/uswds-tools.css';
 import { Link } from 'react-router';
 import SOURCE_CHANGES from '../../tools/source-changes.json' with { type: 'json' };

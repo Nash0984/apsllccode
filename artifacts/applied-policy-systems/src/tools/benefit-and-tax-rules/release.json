@@ -1,10 +1,10 @@
 {
   "repository": "Nash0984/rules-jawn",
-  "commit": "1826d6a01d961bcfd7597fb4cd83c33ccb74c6fb",
+  "commit": "a4d959c42466d5ef6bb841747ebb98606ed628f9",
   "branch": "main",
   "version": "1.2.0",
-  "api": "https://rules.appliedpolicysystems.com",
-  "manifestSha256": "f42c48bf9f0b59b7d32926b3a75bd7931a41376c6cd96696aaee638e72a0a15c",
+  "api": "https://benefit-and-tax-rules-api.graham-oneill.workers.dev",
+  "manifestSha256": "2f4df3f7dcf873dda9496717e620eeb4dbff6f4540d32af89738ae78383dee68",
   "prefixes": [
     "medicaid.magi-income-standards.",
     "snap.categorical-eligibility-limits.",
@@ -161,9 +161,8 @@
   "tanfRulesJsonSha256": "6c97387e37f2cbb8db18d2de3fe565931bb424b6348faf3c429b47762acdc955",
   "stateEitcRulesJsonSha256": "26503811dfe3515bcfb2077ec92b18f7a4fa5c9038007e59d95d48f5afd7b21e",
   "engineSha256": {
-    "rule-engine/rule-book.js": "6f426efe2bc8949d55298bce659e3f7ae6e59aacee185329bb44287d0418bd66",
-    "rule-engine/rule-book.d.ts": "ae04ccf38ad25aea4e0cf4e171627b67da8e2c8d86b3bc2a7bf2628ca7d6cbda",
-    "rule-engine/jurisdiction-scope.js": "3d89819f38387caf4c6b1cc7f3986aa67fbd97f09207d6e08ae1274668411261"
+    "rule-engine/rule-book.js": "a20747a8e9cbd1a4a23ddcfdbe333b937ddc51b249f8749b5a7e11360a4d0fb5",
+    "rule-engine/rule-book.d.ts": "ae04ccf38ad25aea4e0cf4e171627b67da8e2c8d86b3bc2a7bf2628ca7d6cbda"
   },
   "workedExamplesJsonSha256": "d36a2c310bd8706a848eda03dcba838de95855ddba2915413a770e5fa8db1f72",
   "runningSha256": {

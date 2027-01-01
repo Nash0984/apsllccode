@@ -10,12 +10,10 @@ const { earnedIncomeCredit, taxReturn } = await import('../src/tools/tax-credits
 
 const filer = (overrides = {}) => ({ age: 34, number: 'ssn_work', ...overrides });
 const child = (overrides = {}) => ({
-  relationship: 'child', age: 6, monthsInHome: 12, number: 'ssn_work', eitcRule8Met: 'yes', citizenOrResident: true,
+  relationship: 'child', age: 6, monthsInHome: 12, number: 'ssn_work', citizenOrResident: true,
   student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, ...overrides,
 });
-const household = (people, overrides = {}) => ({
-  maritalStatus: 'single', taxpayer: filer(), keepsUpHome: true, eitcRule4Met: 'yes', eitcRule5Met: 'yes', eitcRule6Met: 'yes', eitcRule14Met: 'yes', people, ...overrides,
-});
+const household = (people, overrides = {}) => ({ maritalStatus: 'single', taxpayer: filer(), keepsUpHome: true, people, ...overrides });
 
 test('a child under 17 with a work Social Security number counts for both credits', () => {
   const result = evaluateHousehold(household([child({ age: 4 }), child({ age: 7 })]));
@@ -28,70 +26,6 @@ test('a child under 17 with a work Social Security number counts for both credit
 test('152(c)(1)(B): the child must live with the filer for more than half the year, so 6 months fails and 7 passes', () => {
   assert.equal(evaluateHousehold(household([child({ monthsInHome: 6 })])).people[0].qualifyingChild, false);
   assert.equal(evaluateHousehold(household([child({ monthsInHome: 7 })])).people[0].qualifyingChild, true);
-});
-
-test('Publication 596, Rule 8: household months alone do not prove a child lived in the United States', () => {
-  const result = evaluateHousehold(household([child({ eitcRule8Met: 'no' })]));
-  assert.equal(result.people[0].qualifyingChild, true);
-  assert.equal(result.people[0].eicChild, false);
-  assert.equal(result.eicChildren, 0);
-  assert.equal(result.ctcChildren, 1, 'the separate CTC tests do not change');
-  assert.equal(result.people[0].eicChildTests.find((entry) => entry.id === 'childRule8').pass, false);
-});
-
-test('an unconfirmed child residence does not become a zero or a self-only EITC estimate', () => {
-  const result = evaluateHousehold(household([child({ label: 'Maya', eitcRule8Met: 'not_sure' })], { taxpayer: filer({ age: 23 }) }));
-  assert.equal(result.earnedCreditPotential, true);
-  assert.equal(result.earnedCreditStatus, 'not_determined');
-  assert.equal(result.earnedCreditOpen, false);
-  assert.equal(result.eicChildren, 0);
-  assert.match(result.earnedCreditReason, /EITC not estimated[\s\S]*Maya[\s\S]*Rule 8/u);
-  assert.equal(result.people[0].eicChildTests.find((entry) => entry.id === 'childRule8').pass, null);
-});
-
-test('Publication 596, Rules 4 and 14: the taxpayer meets each filer-level residence test', () => {
-  const rule4No = evaluateHousehold(household([child()], { maritalStatus: 'married', spouse: filer(), eitcRule4Met: 'no' }));
-  assert.equal(rule4No.earnedCreditStatus, 'not_eligible');
-  assert.equal(rule4No.eicChildren, 0);
-  assert.equal(rule4No.ctcChildren, 1);
-  assert.match(rule4No.earnedCreditReason, /Rule 4/u);
-  const homeNo = evaluateHousehold(household([child()], { eitcRule14Met: 'no' }));
-  assert.equal(homeNo.earnedCreditStatus, 'not_eligible');
-  assert.equal(homeNo.eicChildren, 0);
-  assert.match(homeNo.earnedCreditReason, /Rule 14/u);
-  const unknown = evaluateHousehold(household([child()], { eitcRule4Met: 'not_sure' }));
-  assert.equal(unknown.earnedCreditStatus, 'not_determined');
-  assert.match(unknown.earnedCreditReason, /EITC not estimated[\s\S]*Rule 4/u);
-});
-
-test('Publication 596 Rule 4 yes can represent a qualifying joint-return exception', () => {
-  const result = evaluateHousehold(household([child()], { maritalStatus: 'married', spouse: filer(), eitcRule4Met: 'yes' }));
-  assert.equal(result.people[0].eicChildTests.find((entry) => entry.id === 'filerRule4').pass, true);
-  assert.equal(result.earnedCreditStatus, 'included');
-});
-
-test('Publication 596 Rule 8 uses the time alive for a child born or who died in 2026', () => {
-  const result = evaluateHousehold(household([child({ bornOrDied: true, monthsAlive: 3, monthsInHome: 2, eitcRule8Met: 'yes' })]));
-  const rule8 = result.people[0].eicChildTests.find((entry) => entry.id === 'childRule8');
-  assert.equal(result.people[0].eicChild, true);
-  assert.match(rule8.label, /more than half of the time .* was alive in 2026/u);
-});
-
-test('a child outside the EITC residence test can leave the self-only credit open for an age-qualified filer', () => {
-  const result = evaluateHousehold(household([child({ eitcRule8Met: 'no' })], { taxpayer: filer({ age: 30 }) }));
-  assert.equal(result.earnedCreditStatus, 'included');
-  assert.equal(result.earnedCreditOpen, true);
-  assert.equal(result.eicChildren, 0);
-});
-
-test('a qualifying child or self-only path remains eligible despite another child\'s unknown residence', () => {
-  const withQualifiedChild = evaluateHousehold(household([child({ eitcRule8Met: 'yes' }), child({ eitcRule8Met: 'not_sure' })]));
-  assert.equal(withQualifiedChild.eicChildren, 1);
-  assert.equal(withQualifiedChild.earnedCreditStatus, 'included');
-  const selfOnly = evaluateHousehold(household([child({ eitcRule8Met: 'not_sure' })], { taxpayer: filer({ age: 30 }) }));
-  assert.equal(selfOnly.eicChildren, 0);
-  assert.equal(selfOnly.earnedCreditStatus, 'included');
-  assert.equal(selfOnly.earnedCreditOpen, true);
 });
 
 test('24(c)(1): a 17-year-old is a qualifying child for the Earned Income Credit but not the Child Tax Credit, and earns the $500 credit', () => {
@@ -211,8 +145,6 @@ test('every test names its statute and links to it', () => {
 
 test('the household checks refuse missing or impossible entries', () => {
   assert.throws(() => checkHouseholdPeople({ ...household([]), maritalStatus: undefined }), /married/u);
-  assert.throws(() => checkHouseholdPeople(household([], { eitcRule4Met: 'maybe' })), /yes, no or not sure/u);
-  assert.throws(() => checkHouseholdPeople(household([child({ eitcRule8Met: 'maybe' })])), /yes, no or not sure/u);
   assert.throws(() => checkHouseholdPeople(household([], { taxpayer: filer({ age: 12 }) })), /age/u);
   assert.throws(() => checkHouseholdPeople(household([child({ relationship: 'cousin' })])), /related/u);
   assert.throws(() => checkHouseholdPeople(household([child({ monthsInHome: 13 })])), /months/u);
@@ -298,21 +230,4 @@ test('a full-time student child qualifies through age 23 and not at 24 (26 U.S.C
   const person = (age) => evaluateHousehold({ maritalStatus: 'single', taxpayer: { age: 50, number: 'ssn_work' }, keepsUpHome: true, people: [kid(age)] }).people[0];
   assert.equal(person(23).tests.age.pass, true);
   assert.equal(person(24).tests.age.pass, false);
-});
-
-test('Publication 596, Rules 5 and 6: Form 2555 or investment income over the limit bars the credit', () => {
-  for (const [key, rule] of [['eitcRule5Met', /Form 2555[\s\S]*Rule 5/u], ['eitcRule6Met', /\$12,200[\s\S]*Rule 6/u]]) {
-    const no = evaluateHousehold(household([child()], { [key]: 'no' }));
-    assert.equal(no.earnedCreditStatus, 'not_eligible', key);
-    assert.equal(no.eicChildren, 0);
-    assert.equal(no.ctcChildren, 1, 'the separate CTC tests do not change');
-    assert.match(no.earnedCreditReason, rule);
-    for (const answer of ['not_sure', null]) {
-      const unknown = evaluateHousehold(household([child()], { [key]: answer }));
-      assert.equal(unknown.earnedCreditStatus, 'not_determined', key);
-      assert.match(unknown.earnedCreditReason, /EITC not estimated/u);
-    }
-    assert.equal(evaluateHousehold(household([], { [key]: 'no' })).earnedCreditOpen, false, 'the self-only credit is barred too');
-    assert.throws(() => checkHouseholdPeople(household([], { [key]: 'maybe' })), /yes, no or not sure/u);
-  }
 });

@@ -37,12 +37,8 @@ jobs:
         env:
           GITBOOK_TOKEN: ${{ secrets.GITBOOK_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
-          EVENT_NAME: ${{ github.event_name }}
         run: |
           if [[ "$DRY_RUN" == "true" ]]; then
-            node scripts/sync-gitbook.mjs --no-lock
-          elif [[ -z "${GITBOOK_TOKEN:-}" && "$EVENT_NAME" == "push" ]]; then
-            echo "::notice::GITBOOK_TOKEN repository secret is not set. Running GitBook sync dry-run preview on push."
             node scripts/sync-gitbook.mjs --no-lock
           else
             if [[ -z "${GITBOOK_TOKEN:-}" ]]; then

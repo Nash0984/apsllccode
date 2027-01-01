@@ -12,8 +12,6 @@ export interface PersonInput {
   bornOrDied?: boolean;
   monthsAlive?: number;
   number: NumberTypeId;
-  /** Whether the child met Publication 596 Rule 8's U.S. residency test, including its stated exceptions, for EITC only. */
-  eitcRule8Met?: StatusAnswer | null;
   citizenOrResident: boolean;
   student: boolean;
   disabled: boolean;
@@ -39,19 +37,11 @@ export interface PersonInput {
   runawayChild?: boolean;
   headStart?: boolean;
 }
-/** A yes/no answer that can preserve uncertainty instead of treating it as yes or no. */
+/** The answer to Schedule 3-A's status question for the filer or, on a joint return, either spouse. */
 export type StatusAnswer = 'yes' | 'no' | 'not_sure';
 export interface AdultInput { age: number; number: NumberTypeId; pregnant?: boolean; breastfeeding?: boolean; postpartum?: boolean; inPostpartumPeriod?: boolean }
 export interface HouseholdInput {
   maritalStatus: 'single' | 'married';
-  /** Whether Publication 596 Rule 4 is met, including any applicable joint-return exception. */
-  eitcRule4Met?: StatusAnswer | null;
-  /** Whether Publication 596 Rule 5 is met: the return does not include Form 2555. */
-  eitcRule5Met?: StatusAnswer | null;
-  /** Whether Publication 596 Rule 6 is met: investment income is within the limit. */
-  eitcRule6Met?: StatusAnswer | null;
-  /** Whether Publication 596 Rule 14's U.S. home test is met, including its stated exceptions. */
-  eitcRule14Met?: StatusAnswer | null;
   taxpayer: AdultInput;
   spouse?: AdultInput;
   keepsUpHome: boolean;
@@ -59,7 +49,7 @@ export interface HouseholdInput {
   statusAtFiling?: StatusAnswer | null;
   people: PersonInput[];
 }
-export interface RuleTest { id: string; label: string; pass: boolean | null; detail: string; source: Source }
+export interface RuleTest { id: string; label: string; pass: boolean; detail: string; source: Source }
 export interface PersonResult {
   index: number;
   label: string;
@@ -67,8 +57,6 @@ export interface PersonResult {
   qualifyingChild: boolean;
   eicChildTests: RuleTest[];
   eicStatutoryChild: boolean;
-  /** Meets the child relationship, age and home tests and has a work-valid SSN, before U.S. residence is confirmed. */
-  eicChildCandidate: boolean;
   eicChild: boolean;
   ctcTests: RuleTest[];
   ctcChild: boolean;
@@ -77,7 +65,6 @@ export interface PersonResult {
   outcome: string;
 }
 export interface FilingStatusResult { id: FilingStatus; label: string; allowed: boolean; reason: string; source: Source }
-export type EarnedCreditStatus = 'included' | 'not_eligible' | 'not_determined';
 export interface HouseholdEvaluation {
   people: PersonResult[];
   filingStatuses: FilingStatusResult[];
@@ -86,11 +73,7 @@ export interface HouseholdEvaluation {
   otherDependents: number;
   householdChildren: number;
   earnedCreditOpen: boolean;
-  /** Whether the remaining non-residence tests leave any EITC path open. */
-  earnedCreditPotential: boolean;
-  /** Whether the return estimate includes EITC, rules it out, or cannot determine it from confirmed residence answers. */
-  earnedCreditStatus: EarnedCreditStatus;
-  /** Why the Earned Income Tax Credit is closed or not determined, or empty when nothing is unusual. */
+  /** Why the Earned Income Tax Credit is closed or smaller, with its statute, or an empty string when nothing is unusual. */
   earnedCreditReason: string;
   childCreditOpen: boolean;
   notes: string[];

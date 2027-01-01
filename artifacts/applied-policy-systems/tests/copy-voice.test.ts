@@ -68,9 +68,7 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
   assert.match(pages["/contact"].description, /\bTell us\b/);
   assert.match(pages["/privacy"].description, /^What this site collects/);
   assert.match(pages["/terms"].description, /^Terms for using the Applied Policy Systems website/);
-  assert.match(pages["/tools"].description, /^Use tax and benefits tools in your browser/);
-  assert.match(pages["/tools"].description, /Free Tax Prep Roundtable/);
-  assert.match(pages["/tools"].description, /VITA practice/);
+  assert.match(pages["/tools"].description, /^Use browser-based tax and benefits tools/);
   assert.equal("/demos" in pages, false, "the Tools page replaced the Demos page");
   assert.equal(notFound.title, "Page not found | Applied Policy Systems");
   assert.match(notFound.description, /could not be found/);
@@ -208,11 +206,9 @@ test("the front page speaks as the firm, links only working tools and keeps to t
   assert.equal((home.match(/H\.R\.(?: |&nbsp;)1/g) ?? []).length, 1);
   assert.match(home, /href=\{PUBLIC_LAW\}/);
   assert.match(home, /congress\.gov\/119\/plaws\/publ21\/PLAW-119publ21\.htm/);
-  assert.match(home, /Free Tax Prep Roundtable/);
-  assert.match(home, /VITA Tax Preparation Practice Site/);
   assert.doesNotMatch(home.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "", /H\.R\./);
   // Every tool the page lists is a tool on the Tools page, at the same address.
-  assert.equal(HOME_TOOLS.length, 7);
+  assert.equal(HOME_TOOLS.length, 4);
   for (const tool of HOME_TOOLS) {
     assert.ok(tools.includes(`name: '${tool.name}'`), `${tool.name} is on the Tools page`);
     assert.ok(tools.includes(`href: '${tool.href}'`), `${tool.href} is the Tools page address`);
@@ -246,14 +242,6 @@ test("Tools lists partner change reporting at its live address, with its sample 
   assert.ok(!privacy.includes("offline, so this site does not link to it"));
   assert.ok(!privacy.includes("Render"));
   assert.ok(!tools.includes("The public copy runs on a"));
-});
-
-test("Privacy explains local tool downloads and safe Rules API share links", () => {
-  const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
-  assert.match(privacy, /Files you download or print from these tools stay on\s+your device and are not sent to us\./);
-  assert.match(privacy, /The Benefits by Immigration Status summary includes the status you selected/);
-  assert.match(privacy, /Anyone with\s+access to the downloaded file can read it\./);
-  assert.match(privacy, /Copied settings links leave out typed search text and household facts\./);
 });
 
 test("Tools rows state only what the tools do: program scope, SNAP limits, policy navigator note and VITA previews", () => {
@@ -316,7 +304,7 @@ test("the privacy page names each tool that asks the rules service, and the page
     .filter((name) => /\.js$/.test(name))
     .filter((name) => /loadPinned\(\{/.test(readFileSync(new URL(`../src/tools/${name}`, import.meta.url), "utf8")));
   assert.deepEqual([...new Set(callers.map((name) => name.split(/[\\/]/)[0]))].sort(), ["benefit-and-tax-rules", "benefits-by-immigration-status"]);
-  assert.match(privacy, /the screening, the pay-change\s+calculator and the immigration status lookup each ask the rules service/);
+  assert.match(privacy, /the screening and the immigration status lookup each ask the rules service/);
   // The accessibility page says the tests open every page at phone, tablet and desktop widths.
   const pageTests = readFileSync(new URL("./browser-pages.test.mjs", import.meta.url), "utf8");
   for (const path of Object.keys(APS_METADATA.pages)) assert.ok(pageTests.includes(`'${path}'`), `the page tests skip ${path}`);
@@ -326,19 +314,13 @@ test("public summaries do not promise inactive mailbox cleanup or stale tool cou
   const home = readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8");
   const metadata = readFileSync(new URL("../src/content/page-metadata.ts", import.meta.url), "utf8");
   const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
-  assert.match(home, /Free Tax Prep Roundtable[\s\S]*VITA Tax Preparation Practice Site[\s\S]*policy lookup[\s\S]*partner reporting and SNAP quality control/);
-  assert.match(home, /Benefits Program Case\s+System,\s+which has no public address/);
+  assert.match(home, /policy lookup, tax-preparation practice and references, partner reporting and SNAP/);
+  assert.match(home, /Benefits Program Case System, which has no public address/);
   assert.doesNotMatch(home, /Four additional systems/);
   assert.doesNotMatch(metadata, /open 3 tools on their own sites/);
   assert.match(metadata, /the status of the planned inbox cleanup/);
-  assert.match(privacy, /Mailbox cleanup status is unverified/);
-  assert.match(privacy, /cannot currently verify whether cleanup is installed or enabled/);
-  assert.match(privacy, /If installed and used, the script stores matching Gmail thread IDs and message timestamps, plus flags showing\s+whether cleanup is active and whether a dry run completed/);
-  assert.match(privacy, /does not store message bodies, header values,\s+names or email addresses/);
-  assert.match(privacy, /If authorized, its Gmail permission applies to the whole mailbox and includes reading, composing and sending\s+messages/);
-  assert.match(privacy, /only modifies matching, labeled\s+conversations/);
-  assert.match(privacy, /Gmail normally removes messages from Trash after 30 more days/);
-  assert.match(privacy, /reply that arrives\s+after that final check could still be moved/);
+  assert.match(privacy, /The cleanup is not active yet/);
+  assert.match(privacy, /Gmail normally removes\s+messages from Trash after 30 more days/);
   assert.doesNotMatch(privacy, /retain the email for up to 90 days and then\s+delete it/);
 });
 

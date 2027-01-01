@@ -50,40 +50,40 @@ reach WSL 2 servers at `localhost`.
 | Site | Command | Address | Purpose |
 | --- | --- | --- | --- |
 | Applied Policy Systems LLC — Business Website | `pnpm run dev:llc` | `http://localhost:5173/` | LLC site; forwards `/api` to the gateway below |
-| Applied Policy Systems Development API | `pnpm --filter @workspace/api-server run dev` | `http://localhost:5000/api/health` | Runs the LLC Pages Functions locally; needed for the contact form |
+| Applied Policy Systems Development API | `pnpm --filter @workspace/api-server run dev` | `http://localhost:5000/api/health` | Runs the LLC Pages Functions locally; needed for AI demos and the contact form |
 
 `PORT` overrides a site's port. `API_PORT` tells the LLC site where the gateway
 listens when its `PORT` is changed. Local previews are separate from the
 [public Cloudflare deployment](deployment.md).
 
-The LLC API development entrypoint runs the Pages Functions locally. Those
-functions remain in `artifacts/applied-policy-systems/functions/` so Cloudflare
-discovers them alongside the LLC site.
+The LLC API development entrypoint is not the separately compiled Express
+service: it runs the Pages Functions locally. Those functions remain in
+`artifacts/applied-policy-systems/functions/` so Cloudflare discovers them
+alongside the LLC site. The Express service currently exposes only
+`/api/healthz`; this workspace does not identify a client that uses it, so do
+not treat it as the LLC API or as an established mobile API.
 
-The API gateway starts with contact email disabled. To opt into the private
-Cloudflare mailer, run this command:
-
-```sh
-pnpm --filter @workspace/api-server run dev -- --email=cloudflare
-```
-
-This uses the existing Wrangler tooling and Cloudflare authentication; it adds
-no dependency or email provider. Startup checks the private binding with a GET
-request that does not send email. If access is unavailable, the API stays up
-and reports that delivery is unavailable. Email enabled this way shares the
-Worker's recipient budget. Do not enable it or send test mail without owner
-approval.
+The API gateway command enables the development backup with `--email=cloudflare`.
+It reuses the existing private `aps-mailer` service through the installed
+Wrangler tooling and standard Cloudflare authentication, not a platform CLI
+or connector SDK. No additional dependency or email provider is required.
+Startup uses a non-sending GET readiness check; missing access is reported
+explicitly, leaves contact delivery unavailable and does not take the API down.
+Omitting the flag disables development delivery and returns an honest
+unavailable response. Production mailer bindings are unchanged; development
+sends share the Worker's recipient budget. Do not send test mail without approval.
 
 ## AI configuration
 
-The repository has no server-side AI endpoints or runtime use of
-`GEMINI_API_KEY`; the retired `/api/ai/*` endpoints and `aps-ai-rate-limits`
-Worker code were removed from the repository on December 31, 2026. Cloudflare
-production still lists a `GEMINI_API_KEY` variable and an `aps-ai-rate-limits`
-Worker. This repository check did not read the key value or change either
-resource; verify other consumers and obtain owner approval before removing them.
-The committed `.dev.vars.example` documents optional tool-link overrides for
-standalone Wrangler development; `.dev.vars` is ignored by Git.
+The local gateway reads `GEMINI_API_KEY` from the shell environment, forwarding
+only that allowed credential into the local Pages runtime. Production reads it
+from the Cloudflare Pages secret. Never print secret
+values or put them in source. The committed `.dev.vars.example` contains names
+only, for standalone Wrangler development; `.dev.vars` is ignored by Git.
+
+Missing AI configuration produces an explicit unavailable response. AI demo
+inputs must be synthetic, not real case files or personal data. No new provider,
+conversation database or AI credential is required to run the rest of the site.
 
 ## Check the workspace
 

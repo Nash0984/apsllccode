@@ -19,7 +19,7 @@ test('docs/', async (t) => {
 
   await t.test('every endpoint in api.md has a function that handles its method', () => {
     const endpoints = [...read('api.md').matchAll(/^## `(GET|POST) (\/api\/[\w/-]+)`/gm)];
-    assert.ok(endpoints.length >= 3);
+    assert.ok(endpoints.length >= 7);
     for (const [, method, path] of endpoints) {
       const file = `${root}artifacts/applied-policy-systems/functions${path}.ts`;
       assert.ok(existsSync(file), `${path} has no file at ${file}`);

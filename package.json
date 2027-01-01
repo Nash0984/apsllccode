@@ -3,33 +3,30 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "ci": "node scripts/check-node-runtime.mjs --preflight && pnpm run typecheck && pnpm run lint && pnpm test && pnpm run build:llc",
-    "ci:cloudflare": "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/applied-policy-systems exec playwright install chromium && pnpm run ci && pnpm run check:dependencies && bash scripts/ci/scan.sh",
-    "check:dependencies": "pnpm audit --audit-level=high",
+    "dev": "npm run dev --workspace=@workspace/applied-policy-systems",
+    "build": "npm run typecheck:libs && npm run build --workspace=@workspace/applied-policy-systems",
+    "serve": "npm run serve --workspace=@workspace/applied-policy-systems",
+    "ci": "npm run typecheck && npm run lint && npm test && npm run build:llc && npm run build --workspace=@workspace/api-server",
     "check:licenses": "node scripts/check-licenses.mjs",
     "check:node-runtime": "node scripts/check-node-runtime.mjs",
     "licenses:report": "node scripts/check-licenses.mjs --report-only",
-    "dev:llc": "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/applied-policy-systems run dev",
-    "build:llc": "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/applied-policy-systems run build",
+    "dev:llc": "npm run dev --workspace=@workspace/applied-policy-systems",
+    "build:llc": "npm run build --workspace=@workspace/applied-policy-systems",
     "smoke:aps-domains": "node scripts/smoke-test-aps-domains.mjs",
-    "smoke:release-link-previews": "node scripts/check-node-runtime.mjs --preflight && node scripts/smoke-test-release-link-previews.mjs",
-    "lint": "node scripts/check-node-runtime.mjs --preflight && pnpm --filter @workspace/applied-policy-systems run lint && pnpm --filter @aps/mailer run lint && pnpm run lint:security",
-    "lint:security": "node scripts/check-node-runtime.mjs --preflight && eslint artifacts/applied-policy-systems/src artifacts/applied-policy-systems/functions artifacts/applied-policy-systems/server artifacts/applied-policy-systems/scripts/*.mjs artifacts/api-server/dev.mjs scripts/*.mjs apps/mailer/src packages/shared --max-warnings=0",
-    "test": "node scripts/check-node-runtime.mjs --preflight && node scripts/check-workspace-tests.mjs && node scripts/check-test-coverage.mjs && pnpm -r --workspace-concurrency=1 --if-present run test",
+    "smoke:release-link-previews": "node scripts/smoke-test-release-link-previews.mjs",
+    "lint": "npm run lint --workspace=@workspace/applied-policy-systems && npm run lint --workspace=@aps/mailer && npm run lint --workspace=@aps/ai-rate-limits && npm run lint:security",
+    "lint:security": "eslint artifacts/applied-policy-systems/src artifacts/applied-policy-systems/functions artifacts/applied-policy-systems/server artifacts/applied-policy-systems/scripts/*.mjs artifacts/api-server/src artifacts/api-server/dev.mjs scripts/*.mjs apps/mailer/src apps/ai-rate-limits/src packages/shared --max-warnings=0",
+    "test": "node scripts/check-workspace-tests.mjs && node scripts/check-test-coverage.mjs && npm run test --workspace=@workspace/applied-policy-systems",
     "check:agent-memory": "node scripts/check-agent-memory.mjs",
     "claims:check-links": "node --experimental-strip-types scripts/check-citation-links.mjs",
-    "glossary:offline": "pnpm --filter @workspace/applied-policy-systems run glossary:offline",
+    "glossary:offline": "npm run glossary:offline --workspace=@workspace/applied-policy-systems",
     "docs:sync": "node scripts/sync-gitbook.mjs",
-    "coverage": "node scripts/check-node-runtime.mjs --preflight && mkdir -p coverage && pnpm --filter @workspace/applied-policy-systems exec node --test --experimental-strip-types --experimental-test-coverage --test-coverage-exclude=\"**/tests/**\" --test-coverage-exclude=\"**/node_modules/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=../../coverage/lcov.info \"tests/**/*.test.ts\" \"../../apps/mailer/tests/**/*.test.ts\"",
-    "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
-    "build": "node scripts/check-node-runtime.mjs --preflight && pnpm run typecheck && pnpm -r --if-present run build",
-    "typecheck:libs": "node scripts/check-node-runtime.mjs --preflight && tsc --build",
-    "typecheck": "node scripts/check-node-runtime.mjs --preflight && pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
+    "typecheck:libs": "tsc --build",
+    "typecheck": "npm run typecheck:libs && npm run typecheck --workspace=@workspace/applied-policy-systems"
   },
   "private": true,
-  "packageManager": "pnpm@10.26.1",
   "engines": {
-    "node": ">=26 <27"
+    "node": ">=22 <23"
   },
   "devDependencies": {
     "@eslint/compat": "^2.1.1",
@@ -39,5 +36,15 @@
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0"
+  },
+  "workspaces": [
+    "artifacts/*",
+    "lib/*",
+    "packages/*",
+    "apps/*",
+    "scripts"
+  ],
+  "overrides": {
+    "esbuild": "0.28.2"
   }
 }

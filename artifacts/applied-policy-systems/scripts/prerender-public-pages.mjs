@@ -24,44 +24,6 @@ const INTERACTIVE_SUMMARIES = {
       { href: '/tools/rules-api-guide', label: 'Rules API guide' },
     ],
   },
-  '/tools/cross-enrollment-pathway-planner': {
-    covers: [
-      'Checks which cross-enrollment handoffs federal tax privacy rules allow, and says when a combination needs legal review.',
-      'Models Medicaid ex parte renewal gains, compares conversion tiers and tracks 2027 operational deadlines, with the source beside each result.',
-    ],
-    audienceAndPrivacy:
-      'Built for agency program staff, free tax-site coordinators and policy teams. It runs in your browser. Nothing you choose is sent to Applied Policy Systems. It is a planning aid, not legal advice.',
-    relatedLinks: [
-      { href: '/tools/tax-credits-and-benefits-screening', label: 'Tax Help and Benefits in One Visit' },
-      { href: '/tools/source-changes', label: 'Source changes' },
-    ],
-  },
-  '/tools/benefit-cliff-explorer': {
-    covers: [
-      'Compares a current hourly wage and weekly schedule against a proposed raise or extra shift using pinned SNAP, federal tax credit, jurisdiction EITC, and 7.65% payroll tax rules across 50 States and DC.',
-      'Reports exact dollar changes, marginal retention per $100 earned, and the hourly wage where SNAP stops, without requiring a full tax intake.',
-      'Clearly excludes Medicaid and child care subsidies so staff and residents know what the estimate leaves out.',
-    ],
-    audienceAndPrivacy:
-      'Built for workers weighing extra shifts, benefits navigators, workforce coaches, and policy staff. Calculations run locally in your browser using pinned rules from the Benefit and Tax Rules API (with a bundled fallback copy). Nothing you enter is stored or sent to Applied Policy Systems.',
-    relatedLinks: [
-      { href: '/tools/tax-credits-and-benefits-screening', label: 'Tax Help and Benefits in One Visit' },
-      { href: '/tools/rules-api-guide', label: 'Rules API guide' },
-    ],
-  },
-  '/tools/denial-cure-and-fair-hearing-calculator': {
-    covers: [
-      'Calculates federal SNAP and Medicaid aid-paid-pending, reopening, and 90-day fair hearing deadlines from a notice date and effective date.',
-      'Lists acceptable alternative proof for 8 common denial reasons before benefits stop over missing paperwork.',
-      'Builds a printable fair hearing request citing the applicable federal rules.',
-    ],
-    audienceAndPrivacy:
-      'Built for residents facing a denial or termination, navigators, legal aid, and caseworkers. Everything runs locally in your browser; nothing you enter is stored or sent to Applied Policy Systems.',
-    relatedLinks: [
-      { href: '/tools/medical-exemption-form-checker', label: 'Medical Exemption Form Checker' },
-      { href: '/guides/verify-what-the-rules-require', label: 'Verification Requirements in SNAP and Medicaid' },
-    ],
-  },
   '/tools/benefits-by-immigration-status': {
     covers: [
       'Matches green card, I-94, and work-permit codes against 23 immigration statuses and 19 federal programs, including SNAP, Medicaid and CHIP, TANF, WIC, school meals, child care assistance, Medicare, and refundable tax credits.',
@@ -236,7 +198,7 @@ function buildNotFoundMarkdown(origin) {
 
 function extractMainMarkdownInBrowser(rootElement, { canonicalUrl, origin }) {
   const main = rootElement.querySelector('main') ?? rootElement;
-  const skippedTags = new Set(['SCRIPT', 'STYLE', 'SVG', 'NOSCRIPT', 'IFRAME', 'CANVAS', 'VIDEO', 'AUDIO', 'SEARCH']);
+  const skippedTags = new Set(['SCRIPT', 'STYLE', 'SVG', 'NOSCRIPT', 'IFRAME', 'CANVAS', 'VIDEO', 'AUDIO']);
   const blockTags = new Set([
     'P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'UL', 'OL',
     'TABLE', 'PRE', 'BLOCKQUOTE', 'DETAILS', 'SUMMARY', 'DL', 'DT', 'DD',

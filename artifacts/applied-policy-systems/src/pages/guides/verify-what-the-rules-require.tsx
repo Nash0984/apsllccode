@@ -1,4 +1,3 @@
-import { Link } from 'react-router';
 import { Cite, GuidePage, GuideTable, Rule, SOURCES, cfr7, cfr42 } from './guide-parts';
 
 export default function VerifyWhatTheRulesRequire() {
@@ -73,11 +72,6 @@ export default function VerifyWhatTheRulesRequire() {
         <li>Ask the person only for what is still missing, and help them get it.</li>
         <li>When the data is silent, treat it as an open question. Never deny or close on silence alone.</li>
       </ol>
-
-      <p>
-        To choose which verification changes to make first in fiscal year 2027, see our{' '}
-        <Link className="usa-link" to="/guides/snap-fy2027-admin-match-and-error-rate-triage">SNAP FY 2027 triage guide</Link>.
-      </p>
 
       <h2 id="how-snap-treats-data-matches">How SNAP treats data matches</h2>
       <GuideTable

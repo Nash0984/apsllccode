@@ -28,31 +28,6 @@ layout:
 Changes to the sources that the Applied Policy Systems tools cite, newest first. The same list is on the site at [Source changes](https://appliedpolicysystems.com/tools/source-changes), and each tool shows the day its sources were last checked beside each link.
 
 {% updates format="full" %}
-{% update date="2027-01-01" tags="fix" %}
-## Source changes, January 1, 2027
-
-* **Benefits by Immigration Status:** The Medicare change notice for Cuban and Haitian entrants and COFA citizens now says that before January 1, 2027 the status needed enough Social Security work credits.
-* **Plain Language Benefits Glossary:** The Medicaid work rule's staff note and its rule value line now say agencies had to start by January 1, 2027, and that CMS can give a jurisdiction more time, up to December 31, 2028.
-* **Plain Language Benefits Glossary:** The lost IP PIN help links to the IRS page for a missing or lost IP PIN. The help for IRS letters and rejected returns now covers the credit for other dependents on Form 8862, the mailed return needed to challenge a 2-year or 10-year ban, the IRS online IP PIN tool being offline until mid-January 2027, and reject codes IND-517-01 and IND-517-02, as on grahamoneill.com.
-* **All tools:** Kansas Executive Order 26-08 links to the governor's press release page for the December 21, 2026 release, as on grahamoneill.com.
-{% endupdate %}
-
-{% update date="2026-12-31" tags="feature" %}
-## Source changes, December 31, 2026
-
-* **Plain Language Benefits Glossary:** Added a checklist of the seven parts of an adverse action notice, a tab that explains a letter you received and a Spanish view of the page. Everything runs in your browser.
-{% endupdate %}
-
-{% update date="2026-12-30" tags="fix" %}
-## Source changes, December 30, 2026
-
-* **Plain Language Benefits Glossary:** The Medicaid work rule notes now say Taylor v. Kennedy vacated the 12-month claims limit for medical frailty, and that the government appealed Massachusetts v. Oz on December 22, 2026.
-* **Cross-Enrollment Pathway and Privacy Planner:** Corrected the IRS Publication 1075 citation for taxpayer-supplied papers to the definition of Federal Tax Information, named the age group in the SNAP help trial and added a caution on large simulator changes.
-* **Medical Exemption Form Checker:** Added Taylor v. Kennedy, No. 1:26-cv-03705-GLR (December 28, 2026). The checker no longer states a 12-month claims look-back, a 5-year substance use recovery cutoff or a limit on signed statements for medical frailty.
-* **Cross-Enrollment Pathway and Privacy Planner:** Added a browser planner for tax privacy pathways, ex parte renewal estimates, conversion benchmarks and 2027 dates.
-* **Benefits by Immigration Status:** The December 26 count of 37 jurisdictions and the Tools page count of 33 more describe the same rules. The 37 are those 33, New Mexico and three territories the lookup does not offer.
-{% endupdate %}
-
 {% update date="2026-12-26" tags="fix" %}
 ## Source changes, December 26, 2026
 

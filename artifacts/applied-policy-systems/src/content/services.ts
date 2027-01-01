@@ -34,19 +34,19 @@ export const SERVICES: Service[] = [
     summary:
       'We work directly with caseworkers, quality control reviewers and VITA preparers to fix the forms, notices and handoffs that break under a rule change.',
     example:
-      'The federal Medicaid work requirement took effect January 1, 2027. CMS can give a jurisdiction more time, up to December 31, 2028. With CMS approval, an agency can also hold off on denying or closing cases under it for applications and renewals that start through June 30, 2027. We map every exemption to the proof a caseworker can actually obtain and to the notice the person receives.',
+      'The federal Medicaid work requirement takes effect January 1, 2027, unless CMS grants a jurisdiction more time through December 31, 2028. With CMS approval, an agency can also hold off on denying or closing cases under it for applications and renewals that start through June 30, 2027. We map every exemption to the proof a caseworker can actually obtain and to the notice the person receives.',
     details: [
       'Trace a real case end to end from application to notice, capturing every handoff, rework loop and unnecessary document request.',
       'For free tax sites, separate referrals to in-person, remote and assisted self-preparation from completed returns so coordinators see where families drop off.',
       'Align front-line checklists, plain-language notices and supervisor review steps so staff apply the same rule the same way.',
     ],
     deliverables: [
-      'A step-by-step case map from application through notice',
+      'An end-to-end case map from application through notice',
       'A prioritized list of broken handoffs, each tied to a specific rule, form or screen',
       'Concrete operational changes ordered by effort and impact on payment accuracy',
     ],
     forWhom: 'Program leaders, local office managers and VITA coordinators.',
-    guides: ['medicaid-community-engagement-operational-readiness', 'snap-fy2027-admin-match-and-error-rate-triage', 'verify-what-the-rules-require'],
+    guides: ['medicaid-community-engagement-operational-readiness', 'verify-what-the-rules-require'],
   },
   {
     id: 'requirements',
@@ -59,7 +59,7 @@ export const SERVICES: Service[] = [
     details: [
       'Write plain-language test cases with expected results covering standard households, missing evidence and mid-year rule changes.',
       'Your agency keeps full ownership of the requirements and test suite so staff can independently verify vendor releases.',
-      'Work alongside vendor engineering teams on SNAP and Medicaid eligibility and quality control rules.',
+      'Work alongside vendor engineering teams as SNAP and Medicaid eligibility and quality control subject-matter experts.',
     ],
     deliverables: [
       'Requirements tied to rule, jurisdiction and effective date',

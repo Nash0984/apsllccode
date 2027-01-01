@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Compare release.json pins against /v1/releases/latest
         env:
-          RULES_API: https://rules.appliedpolicysystems.com
+          RULES_API: https://benefit-and-tax-rules-api.graham-oneill.workers.dev
         run: |
           python3 - <<'EOF'
           import json, os, pathlib, sys, urllib.request

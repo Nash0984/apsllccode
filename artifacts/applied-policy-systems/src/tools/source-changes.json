@@ -2,66 +2,6 @@
   "$comment": "Each change to a source the tools cite, newest first: the day it was made, the tool, what changed and why. The Source changes page lists these; add an entry with every change to a tool's sources. A {{fact-name}} is read from shared-policy-facts/policy-facts.json.",
   "changes": [
     {
-      "date": "2027-01-01",
-      "tool": "Benefits by Immigration Status",
-      "change": "The Medicare change notice for Cuban and Haitian entrants and COFA citizens now says that before January 1, 2027 the status needed enough Social Security work credits.",
-      "reason": "The change took effect January 1, 2027, so the notice speaks of it in the past."
-    },
-    {
-      "date": "2027-01-01",
-      "tool": "Plain Language Benefits Glossary",
-      "change": "The Medicaid work rule's staff note and its rule value line now say agencies had to start by January 1, 2027, and that CMS can give a jurisdiction more time, up to December 31, 2028.",
-      "reason": "The note said agencies start by January 1, 2027, which is now past."
-    },
-    {
-      "date": "2027-01-01",
-      "tool": "Plain Language Benefits Glossary",
-      "change": "The lost IP PIN help links to the IRS page for a missing or lost IP PIN. The help for IRS letters and rejected returns now covers the credit for other dependents on Form 8862, the mailed return needed to challenge a 2-year or 10-year ban, the IRS online IP PIN tool being offline until mid-January 2027, and reject codes IND-517-01 and IND-517-02, as on grahamoneill.com.",
-      "reason": "The old IRS address no longer opened, and the two sites' glossaries should give the same help."
-    },
-    {
-      "date": "2027-01-01",
-      "tool": "All tools",
-      "change": "Kansas Executive Order 26-08 links to the governor's press release page for the December 21, 2026 release, as on grahamoneill.com.",
-      "reason": "The two sites linked two addresses for the same release."
-    },
-    {
-      "date": "2026-12-31",
-      "tool": "Plain Language Benefits Glossary",
-      "change": "Added a checklist of the seven parts of an adverse action notice, a tab that explains a letter you received and a Spanish view of the page. Everything runs in your browser.",
-      "reason": "Staff and residents need to check a notice for required parts and read it in Spanish."
-    },
-    {
-      "date": "2026-12-30",
-      "tool": "Plain Language Benefits Glossary",
-      "change": "The Medicaid work rule notes now say Taylor v. Kennedy vacated the 12-month claims limit for medical frailty, and that the government appealed Massachusetts v. Oz on December 22, 2026.",
-      "reason": "The earlier notes said the limit stood and that no appeal had been filed."
-    },
-    {
-      "date": "2026-12-30",
-      "tool": "Cross-Enrollment Pathway and Privacy Planner",
-      "change": "Corrected the IRS Publication 1075 citation for taxpayer-supplied papers to the definition of Federal Tax Information, named the age group in the SNAP help trial and added a caution on large simulator changes.",
-      "reason": "Section 1.4 covers state tax agency limits, and the trial enrolled people 60 and older."
-    },
-    {
-      "date": "2026-12-30",
-      "tool": "Medical Exemption Form Checker",
-      "change": "Added Taylor v. Kennedy, No. 1:26-cv-03705-GLR (December 28, 2026). The checker no longer states a 12-month claims look-back, a 5-year substance use recovery cutoff or a limit on signed statements for medical frailty.",
-      "reason": "The court vacated those limits in 91 FR 33348."
-    },
-    {
-      "date": "2026-12-30",
-      "tool": "Cross-Enrollment Pathway and Privacy Planner",
-      "change": "Added a browser planner for tax privacy pathways, ex parte renewal estimates, conversion benchmarks and 2027 dates.",
-      "reason": "Program staff need to see which handoffs the rules allow before they build one."
-    },
-    {
-      "date": "2026-12-30",
-      "tool": "Benefits by Immigration Status",
-      "change": "The December 26 count of 37 jurisdictions and the Tools page count of 33 more describe the same rules. The 37 are those 33, New Mexico and three territories the lookup does not offer.",
-      "reason": "The two pages counted different sets without saying so."
-    },
-    {
       "date": "2026-12-26",
       "tool": "Tax Help and Benefits in One Visit",
       "change": "The page now says where the tax refund rule stands: the final rule, the form and the two lawsuits, each on its own.",
@@ -149,13 +89,13 @@
       "date": "2026-12-26",
       "tool": "Tax Help and Benefits in One Visit",
       "change": "The screening reads shared rules release 20a9d35e: pregnancy coverage beyond Medicaid in 29 jurisdictions (including cost and immigration status notes), SNAP income and asset limits from the shared rules with agency net income tests applied, DC and Oregon Basic Health Program standards, California CHIP limit for children, and TANF child-care and housing cost caps.",
-      "reason": "The screen had used older SNAP limits and left out some pregnancy programs. Limits, pregnancy programs and agency net income tests now come from one dated release of the shared rules."
+      "reason": "Brings the APS screener level with grahamoneill.com PRs 289 and 294 so limits, pregnancy programs and agency-specific net tests come from one shared rules release."
     },
     {
       "date": "2026-12-26",
       "tool": "Benefits by Immigration Status",
       "change": "The lookup reads 101 pinned immigration rules from release 20a9d35e, showing which green card holders get Medicaid or CHIP with no five-year wait in 37 jurisdictions, multi-answer California rules, Texas time limits for cash help and adult Medicaid, and Wyoming settled.",
-      "reason": "The lookup had covered fewer jurisdictions and older rules. Each jurisdiction rule cites its primary source or CMS option table, read December 26, 2026."
+      "reason": "Brings the APS immigration lookup level with grahamoneill.com PRs 289 and 294. Each jurisdiction rule cites its primary source or CMS option table, read December 26, 2026."
     },
     {
       "date": "2026-12-26",

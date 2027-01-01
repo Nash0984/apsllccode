@@ -25,29 +25,8 @@ mkdir -p generated-artifacts/quality
 
 # Never publish raw secret matches, source snippets or application credentials.
 report="generated-artifacts/quality/trivy-private.json"
-cache_dir="$tools/trivy-cache"
-mkdir -p "$cache_dir"
-# Pre-download the vulnerability DB across official Aqua mirrors because Trivy
-# does not fall back from mirror.gcr.io on a plain HTTP 404.
-db_downloaded=0
-for repo in \
-  "ghcr.io/aquasecurity/trivy-db:2" \
-  "public.ecr.aws/aquasecurity/trivy-db:2" \
-  "mirror.gcr.io/aquasec/trivy-db:2"; do
-  if "$tools/trivy" image --download-db-only --cache-dir "$cache_dir" --db-repository "$repo"; then
-    db_downloaded=1
-    break
-  fi
-  echo "Failed to download Trivy vulnerability DB from $repo; trying next mirror." >&2
-done
-if [[ "$db_downloaded" -ne 1 ]]; then
-  echo "Failed to download Trivy vulnerability DB from all configured mirrors." >&2
-  exit 1
-fi
-
 status=0
-"$tools/trivy" fs --cache-dir "$cache_dir" --skip-db-update \
-  --scanners vuln,secret,misconfig --severity HIGH,CRITICAL \
+"$tools/trivy" fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL \
   --exit-code 1 --ignore-unfixed=false --format json --output "$report" \
   --skip-dirs .git,node_modules,generated-artifacts,.local,.cache . || status=$?
 if [[ -f "$report" ]]; then

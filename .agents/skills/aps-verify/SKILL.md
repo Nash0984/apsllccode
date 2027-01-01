@@ -12,7 +12,7 @@ Run verification commands from the repository root on Node 26 (`>=26 <27`) with 
 
 ## Fast Iteration Checks
 
-- **Typecheck + security lint** (`--max-warnings=0` on site, Functions, server, dev gateway, mailer, and shared helpers):
+- **Typecheck + security lint** (`--max-warnings=0` on site, Functions, server, API gateway, mailer, rate-limiter, and shared helpers):
   ```bash
   pnpm run lint
   ```
@@ -32,9 +32,14 @@ Run verification commands from the repository root on Node 26 (`>=26 <27`) with 
   pnpm --filter @workspace/applied-policy-systems exec node --test --test-concurrency=1 --experimental-strip-types tests/<name>.test.mjs
   ```
   Use `.ts` or `tests/functions/<name>.test.ts` as needed. Browser tests (`tests/browser-pages.test.mjs`, `tests/immigration-answer-browser.test.mjs`) use headless Chromium and synthetic data.
-- **Private Worker**:
+- **Private Workers**:
   ```bash
   pnpm --filter @aps/mailer test
+  pnpm --filter @aps/ai-rate-limits test
+  ```
+- **API development gateway / Express health service**:
+  ```bash
+  pnpm --filter @workspace/api-server test
   ```
 - **Repo-wide guards** (key guards: `no-google-drive-links`, `platform-portability`, `check-agent-memory`, `workspace-test-guards`, `security-lint`, `check-node-runtime`, `check-licenses`, `pre-tool-guard`):
   ```bash

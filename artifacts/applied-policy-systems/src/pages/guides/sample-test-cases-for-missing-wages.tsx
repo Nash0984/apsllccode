@@ -1,4 +1,3 @@
-import '../../styles/uswds-table.scss';
 import { Link } from 'react-router';
 import { guidePath } from '../../content/guides';
 import { CASES_CHECKED_ON, MEDICAID_CASES, SNAP_CASES, SNAP_FIGURES } from '../../content/missing-wages-test-cases';

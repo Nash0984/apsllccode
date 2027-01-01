@@ -1,4 +1,3 @@
-import "./about.css";
 import { Link } from "react-router";
 import { GridContainer } from "@trussworks/react-uswds";
 import { claimText } from "@workspace/website-claims";
@@ -56,60 +55,54 @@ export default function About() {
       </section>
       <GridContainer className="padding-y-6">
         <section aria-labelledby="work-title">
-          <h2 id="work-title" className="font-heading-xl margin-top-0 margin-bottom-0">
+          <h2 id="work-title" className="font-heading-xl margin-top-0">
             Our work
           </h2>
-          <ul className="about-card-grid" aria-label="Our work">
+          <ul className="usa-list usa-list--unstyled">
             {WORK.map((item) => (
-              <li key={item.to}>
-                <article className="about-card">
-                  <h3 className="about-card__title">
-                    <Link className="usa-link card-link" to={item.to}>{item.title}</Link>
-                  </h3>
-                  <p className="about-card__body">{item.text}</p>
-                </article>
+              <li key={item.to} className="border-top-1px border-base-lighter padding-y-2">
+                <p className="margin-0 text-bold">
+                  <Link className="usa-link" to={item.to}>{item.title}</Link>
+                </p>
+                <p className="margin-top-05 margin-bottom-0 text-base-dark measure-5">{item.text}</p>
               </li>
             ))}
           </ul>
         </section>
 
         <section className="margin-top-6" aria-labelledby="accountability-title">
-          <h2 id="accountability-title" className="font-heading-xl margin-top-0 margin-bottom-0">
+          <h2 id="accountability-title" className="font-heading-xl margin-top-0">
             How we stay accountable
           </h2>
-          <ul className="about-card-grid" aria-label="How we stay accountable">
-            {COMMITMENTS.map((item, index) => (
-              <li key={item.title}>
-                <article className="about-card about-card--principle">
-                  <span className="about-card__num">{String(index + 1).padStart(2, "0")}</span>
-                  <h3 className="about-card__title">{item.title}</h3>
-                  <p className="about-card__body">{item.text}</p>
-                </article>
+          <ul className="usa-list usa-list--unstyled">
+            {COMMITMENTS.map((item) => (
+              <li key={item.title} className="border-top-1px border-base-lighter padding-y-2">
+                <p className="margin-0 text-bold">{item.title}</p>
+                <p className="margin-top-05 margin-bottom-0 text-base-dark measure-5">{item.text}</p>
               </li>
             ))}
           </ul>
         </section>
 
         <section className="margin-top-6" aria-labelledby="founder-title">
-          <div className="about-lead-card">
-            <h2 id="founder-title" className="font-heading-lg margin-top-0">
-              Who leads the firm
-            </h2>
-            <p className="measure-5">
-              {claimText("identity.founder-name")} founded the firm and leads its work. He spent{" "}
-              {claimText("career.experience-years")} running benefits and free tax programs before starting it.{" "}
-              <a className="usa-link" href="https://grahamoneill.com/">
-                Read his background on grahamoneill.com
-              </a>
-              .
-            </p>
-            <p className="margin-top-3 margin-bottom-0">
-              <Link className="usa-button" to="/contact">
-                Talk about your project
-              </Link>
-            </p>
-          </div>
+          <h2 id="founder-title" className="font-heading-lg margin-top-0">
+            Who leads the firm
+          </h2>
+          <p className="measure-5">
+            {claimText("identity.founder-name")} founded the firm and leads its work. He spent{" "}
+            {claimText("career.experience-years")} running benefits and free tax programs before starting it.{" "}
+            <a className="usa-link" href="https://grahamoneill.com/">
+              Read his background on grahamoneill.com
+            </a>
+            .
+          </p>
         </section>
+
+        <p className="margin-top-4">
+          <Link className="usa-button" to="/contact">
+            Talk about your project
+          </Link>
+        </p>
       </GridContainer>
       <GridContainer>
         <BackToTop />

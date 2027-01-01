@@ -39,8 +39,6 @@ export interface PersonAnswers {
   paysOwnSupport: boolean;
   filesJoint: boolean;
   marriedAtYearEnd: boolean;
-  /** Asked only when this person is a possible EITC child. */
-  eitcRule8Met: StatusAnswer | null;
   pregnant: boolean;
   breastfeeding: boolean;
   postpartum: boolean;
@@ -80,24 +78,17 @@ export interface HouseholdAnswers {
    * Credit or the Child Tax Credit, or null before it is answered.
    */
   statusAtFiling: StatusAnswer | null;
-  /** Whether the taxpayer and, on a joint return, spouse met the EITC all-year U.S. tax-residency test. */
-  eitcRule4Met: StatusAnswer | null;
-  /** Whether the return leaves out Form 2555, and whether investment income is within the EITC limit. */
-  eitcRule5Met: StatusAnswer | null;
-  eitcRule6Met: StatusAnswer | null;
-  /** Whether the taxpayer and spouse, if filing jointly, had a U.S. main home for over half of the tax year. */
-  eitcRule14Met: StatusAnswer | null;
   people: PersonAnswers[];
 }
 export type HouseholdErrors = Partial<Record<string, string>>;
 
 export const BLANK_PERSON: PersonAnswers = {
   name: '', relationship: '', age: '', monthsInHome: '12', bornOrDied: false, monthsAlive: '', number: '', citizenOrResident: true,
-  student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, eitcRule8Met: null, pregnant: false, breastfeeding: false, postpartum: false, inPostpartumPeriod: false, buysFoodTogether: true,
+  student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, pregnant: false, breastfeeding: false, postpartum: false, inPostpartumPeriod: false, buysFoodTogether: true,
   inSchoolWithMeals: false, fosterChild: false, homelessChild: false, migrantChild: false, runawayChild: false, headStart: false,
 };
 export const BLANK_HOUSEHOLD: HouseholdAnswers = {
-  jurisdiction: '', pennsylvaniaCounty: '', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, statusAtFiling: null, eitcRule4Met: null, eitcRule5Met: null, eitcRule6Met: null, eitcRule14Met: null, people: [],
+  jurisdiction: '', pennsylvaniaCounty: '', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, statusAtFiling: null, people: [],
 };
 
 /**
@@ -105,10 +96,10 @@ export const BLANK_HOUSEHOLD: HouseholdAnswers = {
  * 7-year-old goes to a school that serves school meals; the 4-year-old is not in school.
  */
 export const SAMPLE_HOUSEHOLD_ANSWERS: HouseholdAnswers = {
-  jurisdiction: 'PA', pennsylvaniaCounty: 'philadelphia', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false, statusAtFiling: 'yes', eitcRule4Met: 'yes', eitcRule5Met: 'yes', eitcRule6Met: 'yes', eitcRule14Met: 'yes',
+  jurisdiction: 'PA', pennsylvaniaCounty: 'philadelphia', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false, statusAtFiling: 'yes',
   people: [
-    { ...BLANK_PERSON, name: 'Maya', relationship: 'child', age: '4', number: 'ssn_work', eitcRule8Met: 'yes' },
-    { ...BLANK_PERSON, name: 'Leo', relationship: 'child', age: '7', number: 'ssn_work', eitcRule8Met: 'yes', inSchoolWithMeals: true },
+    { ...BLANK_PERSON, name: 'Maya', relationship: 'child', age: '4', number: 'ssn_work' },
+    { ...BLANK_PERSON, name: 'Leo', relationship: 'child', age: '7', number: 'ssn_work', inSchoolWithMeals: true },
   ],
 };
 
@@ -156,10 +147,6 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
   const filerAge = readAge(answers.filerAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) ?? 0;
   const input: HouseholdInput = {
     maritalStatus: answers.maritalStatus,
-    eitcRule4Met: isStatusAnswer(answers.eitcRule4Met) ? answers.eitcRule4Met : null,
-    eitcRule5Met: isStatusAnswer(answers.eitcRule5Met) ? answers.eitcRule5Met : null,
-    eitcRule6Met: isStatusAnswer(answers.eitcRule6Met) ? answers.eitcRule6Met : null,
-    eitcRule14Met: isStatusAnswer(answers.eitcRule14Met) ? answers.eitcRule14Met : null,
     taxpayer: {
       age: filerAge, number: answers.filerNumber as NumberTypeId, pregnant: Boolean(answers.filerPregnant),
       breastfeeding: Boolean(answers.filerBreastfeeding), postpartum: Boolean(answers.filerPostpartum),
@@ -178,7 +165,6 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
       monthsInHome: Number(person.monthsInHome),
       ...(person.bornOrDied ? { bornOrDied: true, monthsAlive: Number(person.monthsAlive) } : {}),
       number: person.number as NumberTypeId,
-      eitcRule8Met: isStatusAnswer(person.eitcRule8Met) ? person.eitcRule8Met : null,
       citizenOrResident: person.citizenOrResident,
       student: person.student,
       disabled: person.disabled,
@@ -238,19 +224,7 @@ export function restoredHousehold(saved: unknown): HouseholdAnswers {
   if (!saved || typeof saved !== 'object') return BLANK_HOUSEHOLD;
   const household = saved as Partial<HouseholdAnswers>;
   const people = Array.isArray(household.people) ? household.people : [];
-  const status = (answer: unknown): StatusAnswer | null => (isStatusAnswer(answer) ? answer : null);
-  return {
-    ...BLANK_HOUSEHOLD, ...household,
-    statusAtFiling: status(household.statusAtFiling),
-    eitcRule4Met: status(household.eitcRule4Met),
-    eitcRule5Met: status(household.eitcRule5Met),
-    eitcRule6Met: status(household.eitcRule6Met),
-    eitcRule14Met: status(household.eitcRule14Met),
-    people: people.map((person) => {
-      const entry: Partial<PersonAnswers> = person && typeof person === 'object' ? person : {};
-      return { ...BLANK_PERSON, ...entry, eitcRule8Met: status(entry.eitcRule8Met) };
-    }),
-  };
+  return { ...BLANK_HOUSEHOLD, ...household, statusAtFiling: isStatusAnswer(household.statusAtFiling) ? household.statusAtFiling : null, people: people.map((person) => ({ ...BLANK_PERSON, ...person })) };
 }
 
 // "the filer" and "a filer" in the rules' own sentences, so they read as the intake does: "the taxpayer".
@@ -308,32 +282,6 @@ export function Check({ id, label, checked, onChange, hint, error, testId }: { i
       {hint && <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>}
       {error && <p id={`${id}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{error}</p>}
     </div>
-  );
-}
-
-function StatusRadios({ id, label, value, onChange, hint, testId }: { id: string; label: ReactNode; value: StatusAnswer | null; onChange: (answer: StatusAnswer) => void; hint: ReactNode; testId: string }) {
-  const options: { id: StatusAnswer; label: string }[] = [
-    { id: 'yes', label: 'Yes' }, { id: 'no', label: 'No' }, { id: 'not_sure', label: 'Not sure / prefer not to answer' },
-  ];
-  return (
-    <fieldset className="usa-fieldset screener-eitc-question" aria-describedby={`${id}-hint`}>
-      <legend className="usa-legend">{label}</legend>
-      <div className="screener-radios">
-        {options.map((option) => {
-          const inputId = `${id}-${option.id}`;
-          return (
-            <div className="usa-radio screener-radio" key={option.id}>
-              <input
-                className="usa-radio__input usa-radio__input--tile" type="radio" id={inputId} name={id} value={option.id}
-                checked={value === option.id} onChange={() => { onChange(option.id); }} aria-describedby={`${id}-hint`} data-testid={`${testId}-${option.id}`}
-              />
-              <label className="usa-radio__label" htmlFor={inputId}>{option.label}</label>
-            </div>
-          );
-        })}
-      </div>
-      <p id={`${id}-hint`} className="usa-hint screener-hint">{hint}</p>
-    </fieldset>
   );
 }
 
@@ -432,7 +380,6 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
     set({ people: answers.people.map((person, position) => (position === index ? { ...person, ...patch } : person)) });
   };
   const married = answers.maritalStatus === 'married';
-  const evaluation = evaluationFrom(answers);
   // After "Add a person", focus moves to the new row's first question, so a keyboard or screen reader user lands on it.
   const addedRow = useRef<number | null>(null);
   useEffect(() => {
@@ -499,16 +446,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
               <input
                 className="usa-radio__input usa-radio__input--tile"
                 type="radio" id={index === 0 ? fieldId('maritalStatus') : `${fieldId('maritalStatus')}-${value}`} name="marital-status"
-                checked={answers.maritalStatus === value} onChange={() => {
-                  const changed = answers.maritalStatus !== value;
-                  set({
-                    maritalStatus: value, statusAtFiling: statusAfterMaritalChange(answers, value),
-                    eitcRule4Met: changed ? null : answers.eitcRule4Met,
-                    eitcRule5Met: changed ? null : answers.eitcRule5Met,
-                    eitcRule6Met: changed ? null : answers.eitcRule6Met,
-                    eitcRule14Met: changed ? null : answers.eitcRule14Met,
-                  });
-                }} data-testid={`button-marital-${value}`}
+                checked={answers.maritalStatus === value} onChange={() => { set({ maritalStatus: value, statusAtFiling: statusAfterMaritalChange(answers, value) }); }} data-testid={`button-marital-${value}`}
               />
               <label className="usa-radio__label" htmlFor={index === 0 ? fieldId('maritalStatus') : `${fieldId('maritalStatus')}-${value}`}>
                 {value === 'single' ? 'Not married' : 'Married'}
@@ -572,7 +510,6 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
         )}
         {answers.people.map((person, index) => {
           const key = (name: string) => fieldId(`person-${index}-${name}`);
-          const residencePeriod = person.bornOrDied ? `more than half the time ${personName(person, index)} was alive in ${TAX_YEAR}` : `more than half of ${TAX_YEAR}`;
           return (
             <fieldset className="usa-fieldset screener-person" key={key('card')}>
               <legend className="usa-legend">Person {index + 1}</legend>
@@ -610,15 +547,6 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
               <Field id={key('number')} label="Their identification number" hint="A child needs a Social Security number valid for work to count for the Earned Income Tax Credit and the Child Tax Credit." error={errors[`person-${index}-number`]}>
                 <NumberSelect id={key('number')} value={person.number} error={errors[`person-${index}-number`]} onChange={(number) => { setPerson(index, { number }); }} />
               </Field>
-              {evaluation?.people[index]?.eicChildCandidate && [answers.eitcRule4Met, answers.eitcRule5Met, answers.eitcRule6Met, answers.eitcRule14Met].every((answer) => answer === 'yes') && (
-                <StatusRadios
-                  id={key('eitcRule8Met')} testId={`radio-eitc-child-residence-${index}`}
-                  label={`Did ${personName(person, index)} live with the taxpayer in the United States for ${residencePeriod}?`}
-                  value={person.eitcRule8Met}
-                  onChange={(eitcRule8Met) => { setPerson(index, { eitcRule8Met }); }}
-                  hint={<>The IRS counts the 50 states and D.C. Publication 596 has special rules for temporary absences, birth, death, foster or adoption placement, kidnapping, and U.S. military on extended active duty overseas. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">Rule 8</a><span className="sr-only"> (opens in a new tab)</span>.</>}
-                />
-              )}
               <div className="screener-checks">
                 <Check id={key('marriedAtYearEnd')} label="Was married on December 31" checked={person.marriedAtYearEnd} onChange={(marriedAtYearEnd) => { setPerson(index, { marriedAtYearEnd }); }} />
                 <Check id={key('citizenOrResident')} label="Is a U.S. citizen or national, or lived in the United States, Canada or Mexico" checked={person.citizenOrResident} onChange={(citizenOrResident) => { setPerson(index, { citizenOrResident }); }} />
@@ -666,38 +594,6 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
           Add a person
         </button>
       </section>
-      {evaluation?.earnedCreditPotential && (
-        <section className="screener-site-question screener-household-section" aria-labelledby={fieldId('eitc-residence-title')}>
-          <h2 id={fieldId('eitc-residence-title')} className="screener-section-title">Earned Income Tax Credit eligibility questions</h2>
-          <p className="usa-hint screener-hint">These questions are not sent to APS. Answers stay in this browser tab. If a question about the taxpayer is Not sure or unanswered, the screen will not estimate EITC. A child whose residence is not confirmed is not counted.</p>
-          <StatusRadios
-            id={fieldId('eitc-rule4')} testId="radio-eitc-rule4" value={answers.eitcRule4Met}
-            onChange={(eitcRule4Met) => { set({ eitcRule4Met }); }}
-            label={`Does the taxpayer meet Earned Income Credit Rule 4 for ${TAX_YEAR}?`}
-            hint={answers.maritalStatus === 'married'
-              ? <>Usually, each spouse must be a U.S. citizen or resident alien all year. The IRS has a limited joint-return exception when one spouse is a nonresident alien for part of the year, the other spouse is a U.S. citizen or resident alien, and they elect to treat the nonresident spouse as a U.S. resident. With this election, both spouses are taxed on worldwide income. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">Publication 596, Rule 4</a><span className="sr-only"> (opens in a new tab)</span> and <a href="https://www.irs.gov/publications/p519" target="_blank" rel="noreferrer">Publication 519</a><span className="sr-only"> (opens in a new tab)</span>.</>
-              : <>Usually, this means the taxpayer was a U.S. citizen or resident alien all year. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">IRS Publication 596, Rule 4</a><span className="sr-only"> (opens in a new tab)</span>.</>}
-          />
-          <StatusRadios
-            id={fieldId('eitc-rule5')} testId="radio-eitc-rule5" value={answers.eitcRule5Met}
-            onChange={(eitcRule5Met) => { set({ eitcRule5Met }); }}
-            label={`Will the ${TAX_YEAR} return be filed without Form 2555, foreign earned income?`}
-            hint={<>Form 2555 excludes income earned in a foreign country. Answer No if the taxpayer, or spouse on a joint return, files it. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">Publication 596, Rule 5</a><span className="sr-only"> (opens in a new tab)</span>.</>}
-          />
-          <StatusRadios
-            id={fieldId('eitc-rule6')} testId="radio-eitc-rule6" value={answers.eitcRule6Met}
-            onChange={(eitcRule6Met) => { set({ eitcRule6Met }); }}
-            label={`Is investment income for ${TAX_YEAR} $12,200 or less?`}
-            hint={<>Investment income includes interest, dividends, capital gains, and some rental, royalty and passive income. On a joint return, count both spouses. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">Publication 596, Rule 6</a><span className="sr-only"> (opens in a new tab)</span>.</>}
-          />
-          <StatusRadios
-            id={fieldId('eitc-rule14')} testId="radio-eitc-rule14" value={answers.eitcRule14Met}
-            onChange={(eitcRule14Met) => { set({ eitcRule14Met }); }}
-            label={`Did the taxpayer, and spouse on a joint return, meet the U.S. home test for more than half of ${TAX_YEAR}?`}
-            hint={<>The IRS counts the 50 states and D.C. A regular home may be a homeless shelter; U.S. military on extended active duty overseas has an exception. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">Publication 596, Rule 14</a><span className="sr-only"> (opens in a new tab)</span>.</>}
-          />
-        </section>
-      )}
     </div>
   );
 }
@@ -742,7 +638,7 @@ export function WhoCounts({ evaluation }: { evaluation: HouseholdEvaluation }) {
                     <ul>
                       {group.rows.map((row) => (
                         <li key={row.id}>
-                          <strong>{row.pass === null ? (row.detail.startsWith('Not checked:') ? 'Not checked' : 'Not confirmed') : row.pass ? 'Met' : 'Not met'}:</strong> {inTaxpayerWords(row.label)}. {inTaxpayerWords(row.detail)}.{' '}
+                          <strong>{row.pass ? 'Met' : 'Not met'}:</strong> {inTaxpayerWords(row.label)}. {inTaxpayerWords(row.detail)}.{' '}
                           <a href={row.source.url} target="_blank" rel="noreferrer">{citationText(row.source)}<span className="sr-only"> (opens in a new tab)</span></a>
                           <SourceRecord source={row.source} />
                         </li>

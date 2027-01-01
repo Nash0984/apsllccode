@@ -29,14 +29,14 @@ GitHub (`Nash0984/apsllccode`, branch `main`) is the single source of truth. Cod
 ## Service And Release Safety
 
 - Handle one owner-authorized site or package at a time; do not change neighboring projects without direction.
-- The retired `/api/ai/*` Gemini endpoints and `aps-ai-rate-limits` Worker code were removed on December 31, 2026. Never log secrets or write them to files.
+- Gemini uses the existing `GEMINI_API_KEY` secret through the Pages binding allow-list. Never log secrets or write them to files. A missing AI key returns an explicit 503.
 - Contact delivery uses the private `aps-mailer` Worker. Keep the fixed sender and recipient, no automatic send retries, validation, Origin policy and safe failures. Do not send real test email without approval, and do not log submissions, provider bodies or credentials.
 - Do not enable inbound Cloudflare Email Routing on `appliedpolicysystems.com`: it would replace the domain's Google Workspace MX records.
 - Merging into `main` can publish a site. Do not merge, publish, purchase domains, change DNS or create production credentials without the owner's decision.
 - Career facts live in `lib/website-claims`. The portfolio repository keeps its own copy of the facts it shows; when a shared fact changes, change both copies.
 - Do not link to the owner's Google Drive (Drive, Docs, Sheets or file downloads) from any file in this repository. `scripts/no-google-drive-links.test.mjs` fails the tests if one appears.
 - The sites use no database; do not add database dependencies or run a schema push.
-- Known imported behavior: `public/_redirects` keeps no catch-all rewrite. Local-preview analytics beacon failures are not a regression.
+- Known imported behavior: Wrangler warns about the existing catch-all redirect. Neither it nor a local-preview analytics beacon failure is a regression.
 
 ## Before You Push
 
