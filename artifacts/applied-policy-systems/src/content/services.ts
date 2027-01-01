@@ -104,65 +104,54 @@ export const STARTING_AUDIENCE_GROUPS: readonly StartingAudienceGroup[] = [
   {
     id: 'operations',
     label: 'Program leaders and operations',
-    summary: 'Short reviews for agency directors, eligibility supervisors and policy staff.',
+    summary: 'Focused reviews of client forms, letters and appeal drop-offs.',
     options: [
-      {
-        id: 'rule-readiness-trace',
-        title: 'Intake-to-notice review',
-        focus: '2 to 3 weeks',
-        description:
-          'We follow one program change from application through final notice so staff know which documents to request and where cases stall.',
-        deliverable: 'Annotated case map and ranked list of fixes.',
-        contactTopic: 'program-operations',
-        contactOption: 'rule-readiness-trace',
-        relatedLink: { to: '/guides/medicaid-community-engagement-operational-readiness', label: 'Medicaid readiness guide' },
-      },
       {
         id: 'notice-form-audit',
         title: 'Notice, form and accessibility check',
         focus: 'Plain language and WCAG 2.2 AA',
         description:
-          'We check client letters, medical exemption forms and text reminders for reading clarity, minimum paperwork and screen-reader access.',
+          'We trim client letters, medical exemption forms and text reminders down to required fields, plain wording and screen-reader access.',
         deliverable: 'Marked-up form and notice packet with legal citations.',
         contactTopic: 'program-operations',
         contactOption: 'notice-form-audit',
         relatedLink: { to: '/tools/medical-exemption-form-checker', label: 'Try Form Checker' },
+      },
+      {
+        id: 'denial-appeal-check',
+        title: 'Denial and hearing workflow check',
+        focus: 'SNAP and Medicaid re-enrollment',
+        description:
+          'We find why households lose coverage between a denial letter and a fair hearing or reopening, and align alternative proof options for staff.',
+        deliverable: 'Proof checklist and notice timing fixes.',
+        contactTopic: 'program-operations',
+        contactOption: 'denial-appeal-check',
+        relatedLink: { to: '/tools/denial-cure-and-fair-hearing-calculator', label: 'Check denial deadlines' },
       },
     ],
   },
   {
     id: 'procurement',
     label: 'Procurement and IT teams',
-    summary: 'Independent checks for contracting staff, product owners and engineers before you buy or release updates.',
+    summary: 'Independent checks before your agency posts an RFP, renews a contract or integrates our API.',
     options: [
       {
         id: 'rfp-contract-review',
-        title: 'RFP and contract review',
+        title: 'AI vendor and contract review',
         focus: 'Before you post an RFP or renew',
         description:
-          'We write vendor-neutral system requirements, AI vendor questions and exit terms so your agency avoids contractor lock-in.',
+          'We write clear system requirements, written AI vendor questions and exit terms so your agency keeps ownership and avoids contractor lock-in.',
         deliverable: 'Contract clauses, vendor questions and scoring guide.',
         contactTopic: 'requirements',
         contactOption: 'rfp-contract-review',
         relatedLink: { to: '/guides/questions-to-ask-an-ai-vendor', label: 'AI vendor questions guide' },
       },
       {
-        id: 'acceptance-test-suite',
-        title: 'Vendor release testing',
-        focus: 'Before an update goes live',
-        description:
-          'We prepare worked test cases for missing wages, pay changes and eligibility shifts so staff can check vendor math independently.',
-        deliverable: 'Agency-owned test workbook with expected results.',
-        contactTopic: 'requirements',
-        contactOption: 'acceptance-test-suite',
-        relatedLink: { to: '/guides/sample-test-cases-for-missing-wages', label: 'See 13 sample test cases' },
-      },
-      {
         id: 'rules-api-evaluation',
         title: 'Benefit and Tax API evaluation',
         focus: 'Read-only catalog and dated endpoints',
         description:
-          'We walk your engineers through our public API, check coverage for your programs and see how dated endpoints fit your setup.',
+          'We walk your engineers through our public API, check coverage for your programs and plan how dated endpoints fit your setup.',
         deliverable: 'Coverage summary, sample queries and integration plan.',
         contactTopic: 'rules-api',
         contactOption: 'rules-api-evaluation',
@@ -177,10 +166,10 @@ export const STARTING_AUDIENCE_GROUPS: readonly StartingAudienceGroup[] = [
     options: [
       {
         id: 'vita-cross-enrollment',
-        title: 'Tax-to-benefits intake steps',
+        title: 'Tax-to-benefits shared intake',
         focus: 'Tax season and year-round help',
         description:
-          'We design shared tax and benefits intake steps that respect tax disclosure consent, cover refundable credit updates and cut repeat questions.',
+          'We design shared tax and benefits screening steps that follow tax disclosure consent, cover refundable credit updates and cut repeat questions.',
         deliverable: 'Consent steps, referral tracking plan and staff script.',
         contactTopic: 'program-operations',
         contactOption: 'vita-cross-enrollment',
@@ -191,11 +180,11 @@ export const STARTING_AUDIENCE_GROUPS: readonly StartingAudienceGroup[] = [
         title: 'VITA and navigator checklists',
         focus: 'Intake, review and follow-up',
         description:
-          'We align tax-site review roles, denial cure steps and partner referrals so volunteers and navigators give consistent answers.',
-        deliverable: 'Role checklists, denial steps and source list.',
+          'We align tax-site separation of duties, partner referrals and quality-review steps so volunteers and navigators give consistent answers.',
+        deliverable: 'Role checklists and shared reference guide.',
         contactTopic: 'program-operations',
         contactOption: 'navigator-training-kit',
-        relatedLink: { to: '/tools/denial-cure-and-fair-hearing-calculator', label: 'Check denial deadlines' },
+        relatedLink: { to: '/tools/tax-credits-and-benefits-screening', label: 'Open Tax and Benefits tool' },
       },
     ],
   },

@@ -159,12 +159,9 @@ export default function Guides() {
           </ul>
         )}
         <section className="guides-cta" aria-labelledby="guides-cta-title">
-          <h2 id="guides-cta-title" className="font-heading-lg margin-top-0 margin-bottom-1">
+          <h2 id="guides-cta-title" className="font-heading-lg margin-top-0 margin-bottom-2">
             Need help applying a guide?
           </h2>
-          <p className="measure-5 margin-top-0 text-base-dark">
-            Tell us which program or deadline you are working on, or see how we start small projects with agencies.
-          </p>
           <div className="guides-cta__actions">
             <Link className="usa-button" to="/contact">
               Talk about your project

@@ -54,25 +54,25 @@ export default function Home() {
               <ul className="site-hero__paths">
                 <li className="site-hero__path">
                   <p className="site-hero__path-title">
-                    <Link to="/services" className="site-hero__path-link">
-                      <span>Fix where policy updates break intake or renewals</span>
+                    <Link to="/services#starting-options" className="site-hero__path-link">
+                      <span>Compare small starting options by role</span>
                       <svg className="site-hero__path-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
                         <path fill="currentColor" d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
                       </svg>
                     </Link>
                   </p>
-                  <p>Map where cases stall, align notices and checklists, and write testable vendor requirements.</p>
+                  <p>Notice and form checks, RFP clauses, VITA workflows and API evaluations.</p>
                 </li>
                 <li className="site-hero__path">
                   <p className="site-hero__path-title">
                     <Link to="/tools" className="site-hero__path-link">
-                      <span>Test a sample case in your browser</span>
+                      <span>Open a browser tool on a sample case</span>
                       <svg className="site-hero__path-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
                         <path fill="currentColor" d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
                       </svg>
                     </Link>
                   </p>
-                  <p>Estimate tax credits and benefits, check medical exemption forms, look up immigration eligibility or calculate hearing deadlines in your browser.</p>
+                  <p>Check credits, immigration status, exemption forms or fair hearing deadlines privately.</p>
                 </li>
                 <li className="site-hero__path">
                   <p className="site-hero__path-title">
@@ -83,7 +83,7 @@ export default function Home() {
                       </svg>
                     </Link>
                   </p>
-                  <p>Medicaid work-rule readiness, SNAP error-rate triage, verification order and vendor contract checks.</p>
+                  <p>2027 Medicaid and SNAP readiness, verification order and vendor checklists.</p>
                 </li>
               </ul>
             </aside>

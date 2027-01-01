@@ -9,17 +9,17 @@ const WORK = [
   {
     to: "/services",
     title: "Services",
-    text: "Operational mapping, acceptance test suites and vendor-ready requirements for benefits and free tax programs.",
+    text: "Operations reviews, plain-language form and notice checks, and vendor requirements for public agencies and tax sites.",
   },
   {
     to: "/tools",
     title: "Tools",
-    text: "Free browser-based and linked tools for tax-and-benefits screening, pay-change checks, immigration eligibility, medical exemption forms, cross-enrollment privacy planning, denial and hearing deadlines, plain-language notices and texts, policy lookup, Free Tax Prep Roundtable, VITA practice, partner reporting, SNAP quality control and the Rules API, plus case-system walkthroughs.",
+    text: "Browser-based benefits and tax calculators, linked volunteer and policy references, API documentation and case-system walkthroughs.",
   },
   {
     to: "/guides",
     title: "Guides",
-    text: "Cited guides on benefit and tax rules, AI guardrails, access measures, verification order, vendor contracts, recipient security, jurisdiction options and operational readiness.",
+    text: "Practical agency guides on 2027 readiness, verification order, vendor contracts and AI oversight, each linked to federal sources.",
   },
 ];
 
