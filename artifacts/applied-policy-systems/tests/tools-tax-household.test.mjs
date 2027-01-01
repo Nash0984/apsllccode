@@ -14,7 +14,7 @@ const child = (overrides = {}) => ({
   student: false, disabled: false, paysOwnSupport: false, filesJoint: false, marriedAtYearEnd: false, ...overrides,
 });
 const household = (people, overrides = {}) => ({
-  maritalStatus: 'single', taxpayer: filer(), keepsUpHome: true, eitcRule4Met: 'yes', eitcRule14Met: 'yes', people, ...overrides,
+  maritalStatus: 'single', taxpayer: filer(), keepsUpHome: true, eitcRule4Met: 'yes', eitcRule5Met: 'yes', eitcRule6Met: 'yes', eitcRule14Met: 'yes', people, ...overrides,
 });
 
 test('a child under 17 with a work Social Security number counts for both credits', () => {
@@ -298,4 +298,21 @@ test('a full-time student child qualifies through age 23 and not at 24 (26 U.S.C
   const person = (age) => evaluateHousehold({ maritalStatus: 'single', taxpayer: { age: 50, number: 'ssn_work' }, keepsUpHome: true, people: [kid(age)] }).people[0];
   assert.equal(person(23).tests.age.pass, true);
   assert.equal(person(24).tests.age.pass, false);
+});
+
+test('Publication 596, Rules 5 and 6: Form 2555 or investment income over the limit bars the credit', () => {
+  for (const [key, rule] of [['eitcRule5Met', /Form 2555[\s\S]*Rule 5/u], ['eitcRule6Met', /\$12,200[\s\S]*Rule 6/u]]) {
+    const no = evaluateHousehold(household([child()], { [key]: 'no' }));
+    assert.equal(no.earnedCreditStatus, 'not_eligible', key);
+    assert.equal(no.eicChildren, 0);
+    assert.equal(no.ctcChildren, 1, 'the separate CTC tests do not change');
+    assert.match(no.earnedCreditReason, rule);
+    for (const answer of ['not_sure', null]) {
+      const unknown = evaluateHousehold(household([child()], { [key]: answer }));
+      assert.equal(unknown.earnedCreditStatus, 'not_determined', key);
+      assert.match(unknown.earnedCreditReason, /EITC not estimated/u);
+    }
+    assert.equal(evaluateHousehold(household([], { [key]: 'no' })).earnedCreditOpen, false, 'the self-only credit is barred too');
+    assert.throws(() => checkHouseholdPeople(household([], { [key]: 'maybe' })), /yes, no or not sure/u);
+  }
 });

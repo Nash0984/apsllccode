@@ -296,10 +296,12 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     await tool.getByRole('heading', { level: 1 }).waitFor();
     const previousResults = await tool.evaluate(() => JSON.parse(window.sessionStorage.getItem('tax-credits-and-benefits-screening') ?? 'null')?.results);
     assert.ok(previousResults, 'the filled sample has cached results before changing an answer');
-    const eitcResidence = tool.getByRole('region', { name: 'Earned Income Tax Credit residence questions' });
+    const eitcResidence = tool.getByRole('region', { name: 'Earned Income Tax Credit eligibility questions' });
     await eitcResidence.getByTestId('radio-eitc-rule4-yes').waitFor();
     assert.equal(await eitcResidence.getByTestId('radio-eitc-rule4-yes').isChecked(), true);
     assert.equal(await eitcResidence.getByTestId('radio-eitc-rule14-yes').isChecked(), true);
+    assert.equal(await eitcResidence.getByTestId('radio-eitc-rule5-yes').isChecked(), true);
+    assert.equal(await eitcResidence.getByTestId('radio-eitc-rule6-yes').isChecked(), true);
     const childResidence = tool.getByTestId('radio-eitc-child-residence-0-yes');
     await childResidence.waitFor();
     assert.equal(await childResidence.isChecked(), true);
@@ -326,6 +328,8 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
       const key = 'tax-credits-and-benefits-screening';
       const saved = JSON.parse(window.sessionStorage.getItem(key));
       delete saved.answers.household.eitcRule4Met;
+      delete saved.answers.household.eitcRule5Met;
+      delete saved.answers.household.eitcRule6Met;
       delete saved.answers.household.eitcRule14Met;
       for (const person of saved.answers.household.people) delete person.eitcRule8Met;
       saved.results = oldResults;

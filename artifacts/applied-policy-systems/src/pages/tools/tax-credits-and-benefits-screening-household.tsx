@@ -82,6 +82,9 @@ export interface HouseholdAnswers {
   statusAtFiling: StatusAnswer | null;
   /** Whether the taxpayer and, on a joint return, spouse met the EITC all-year U.S. tax-residency test. */
   eitcRule4Met: StatusAnswer | null;
+  /** Whether the return leaves out Form 2555, and whether investment income is within the EITC limit. */
+  eitcRule5Met: StatusAnswer | null;
+  eitcRule6Met: StatusAnswer | null;
   /** Whether the taxpayer and spouse, if filing jointly, had a U.S. main home for over half of the tax year. */
   eitcRule14Met: StatusAnswer | null;
   people: PersonAnswers[];
@@ -94,7 +97,7 @@ export const BLANK_PERSON: PersonAnswers = {
   inSchoolWithMeals: false, fosterChild: false, homelessChild: false, migrantChild: false, runawayChild: false, headStart: false,
 };
 export const BLANK_HOUSEHOLD: HouseholdAnswers = {
-  jurisdiction: '', pennsylvaniaCounty: '', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, statusAtFiling: null, eitcRule4Met: null, eitcRule14Met: null, people: [],
+  jurisdiction: '', pennsylvaniaCounty: '', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, statusAtFiling: null, eitcRule4Met: null, eitcRule5Met: null, eitcRule6Met: null, eitcRule14Met: null, people: [],
 };
 
 /**
@@ -102,7 +105,7 @@ export const BLANK_HOUSEHOLD: HouseholdAnswers = {
  * 7-year-old goes to a school that serves school meals; the 4-year-old is not in school.
  */
 export const SAMPLE_HOUSEHOLD_ANSWERS: HouseholdAnswers = {
-  jurisdiction: 'PA', pennsylvaniaCounty: 'philadelphia', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false, statusAtFiling: 'yes', eitcRule4Met: 'yes', eitcRule14Met: 'yes',
+  jurisdiction: 'PA', pennsylvaniaCounty: 'philadelphia', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false, statusAtFiling: 'yes', eitcRule4Met: 'yes', eitcRule5Met: 'yes', eitcRule6Met: 'yes', eitcRule14Met: 'yes',
   people: [
     { ...BLANK_PERSON, name: 'Maya', relationship: 'child', age: '4', number: 'ssn_work', eitcRule8Met: 'yes' },
     { ...BLANK_PERSON, name: 'Leo', relationship: 'child', age: '7', number: 'ssn_work', eitcRule8Met: 'yes', inSchoolWithMeals: true },
@@ -154,6 +157,8 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
   const input: HouseholdInput = {
     maritalStatus: answers.maritalStatus,
     eitcRule4Met: isStatusAnswer(answers.eitcRule4Met) ? answers.eitcRule4Met : null,
+    eitcRule5Met: isStatusAnswer(answers.eitcRule5Met) ? answers.eitcRule5Met : null,
+    eitcRule6Met: isStatusAnswer(answers.eitcRule6Met) ? answers.eitcRule6Met : null,
     eitcRule14Met: isStatusAnswer(answers.eitcRule14Met) ? answers.eitcRule14Met : null,
     taxpayer: {
       age: filerAge, number: answers.filerNumber as NumberTypeId, pregnant: Boolean(answers.filerPregnant),
@@ -238,6 +243,8 @@ export function restoredHousehold(saved: unknown): HouseholdAnswers {
     ...BLANK_HOUSEHOLD, ...household,
     statusAtFiling: status(household.statusAtFiling),
     eitcRule4Met: status(household.eitcRule4Met),
+    eitcRule5Met: status(household.eitcRule5Met),
+    eitcRule6Met: status(household.eitcRule6Met),
     eitcRule14Met: status(household.eitcRule14Met),
     people: people.map((person) => {
       const entry: Partial<PersonAnswers> = person && typeof person === 'object' ? person : {};
@@ -497,6 +504,8 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
                   set({
                     maritalStatus: value, statusAtFiling: statusAfterMaritalChange(answers, value),
                     eitcRule4Met: changed ? null : answers.eitcRule4Met,
+                    eitcRule5Met: changed ? null : answers.eitcRule5Met,
+                    eitcRule6Met: changed ? null : answers.eitcRule6Met,
                     eitcRule14Met: changed ? null : answers.eitcRule14Met,
                   });
                 }} data-testid={`button-marital-${value}`}
@@ -601,7 +610,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
               <Field id={key('number')} label="Their identification number" hint="A child needs a Social Security number valid for work to count for the Earned Income Tax Credit and the Child Tax Credit." error={errors[`person-${index}-number`]}>
                 <NumberSelect id={key('number')} value={person.number} error={errors[`person-${index}-number`]} onChange={(number) => { setPerson(index, { number }); }} />
               </Field>
-              {evaluation?.people[index]?.eicChildCandidate && answers.eitcRule4Met === 'yes' && answers.eitcRule14Met === 'yes' && (
+              {evaluation?.people[index]?.eicChildCandidate && [answers.eitcRule4Met, answers.eitcRule5Met, answers.eitcRule6Met, answers.eitcRule14Met].every((answer) => answer === 'yes') && (
                 <StatusRadios
                   id={key('eitcRule8Met')} testId={`radio-eitc-child-residence-${index}`}
                   label={`Did ${personName(person, index)} live with the taxpayer in the United States for ${residencePeriod}?`}
@@ -659,7 +668,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
       </section>
       {evaluation?.earnedCreditPotential && (
         <section className="screener-site-question screener-household-section" aria-labelledby={fieldId('eitc-residence-title')}>
-          <h2 id={fieldId('eitc-residence-title')} className="screener-section-title">Earned Income Tax Credit residence questions</h2>
+          <h2 id={fieldId('eitc-residence-title')} className="screener-section-title">Earned Income Tax Credit eligibility questions</h2>
           <p className="usa-hint screener-hint">These questions are not sent to APS. Answers stay in this browser tab. If a question about the taxpayer is Not sure or unanswered, the screen will not estimate EITC. A child whose residence is not confirmed is not counted.</p>
           <StatusRadios
             id={fieldId('eitc-rule4')} testId="radio-eitc-rule4" value={answers.eitcRule4Met}
@@ -668,6 +677,18 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
             hint={answers.maritalStatus === 'married'
               ? <>Usually, each spouse must be a U.S. citizen or resident alien all year. The IRS has a limited joint-return exception when one spouse is a nonresident alien for part of the year, the other spouse is a U.S. citizen or resident alien, and they elect to treat the nonresident spouse as a U.S. resident. With this election, both spouses are taxed on worldwide income. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">Publication 596, Rule 4</a><span className="sr-only"> (opens in a new tab)</span> and <a href="https://www.irs.gov/publications/p519" target="_blank" rel="noreferrer">Publication 519</a><span className="sr-only"> (opens in a new tab)</span>.</>
               : <>Usually, this means the taxpayer was a U.S. citizen or resident alien all year. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">IRS Publication 596, Rule 4</a><span className="sr-only"> (opens in a new tab)</span>.</>}
+          />
+          <StatusRadios
+            id={fieldId('eitc-rule5')} testId="radio-eitc-rule5" value={answers.eitcRule5Met}
+            onChange={(eitcRule5Met) => { set({ eitcRule5Met }); }}
+            label={`Will the ${TAX_YEAR} return be filed without Form 2555, foreign earned income?`}
+            hint={<>Form 2555 excludes income earned in a foreign country. Answer No if the taxpayer, or spouse on a joint return, files it. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">Publication 596, Rule 5</a><span className="sr-only"> (opens in a new tab)</span>.</>}
+          />
+          <StatusRadios
+            id={fieldId('eitc-rule6')} testId="radio-eitc-rule6" value={answers.eitcRule6Met}
+            onChange={(eitcRule6Met) => { set({ eitcRule6Met }); }}
+            label={`Is investment income for ${TAX_YEAR} $12,200 or less?`}
+            hint={<>Investment income includes interest, dividends, capital gains, and some rental, royalty and passive income. On a joint return, count both spouses. See <a href="https://www.irs.gov/publications/p596" target="_blank" rel="noreferrer">Publication 596, Rule 6</a><span className="sr-only"> (opens in a new tab)</span>.</>}
           />
           <StatusRadios
             id={fieldId('eitc-rule14')} testId="radio-eitc-rule14" value={answers.eitcRule14Met}

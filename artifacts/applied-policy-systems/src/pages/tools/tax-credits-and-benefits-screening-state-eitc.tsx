@@ -46,7 +46,7 @@ export function StateEitcDetail(props: Props) {
   if (!credit) {
     return (
       <Tip summary={`Why is the ${name} earned income credit not estimated?`} testId="tip-state-eitc">
-        <p data-testid="text-state-eitc">The federal Earned Income Tax Credit is not determined from the confirmed residence answers, so this screen cannot estimate a State credit amount that depends on it.</p>
+        <p data-testid="text-state-eitc">The federal Earned Income Tax Credit is not determined from the confirmed answers, so this screen cannot estimate a State credit amount that depends on it.</p>
       </Tip>
     );
   }

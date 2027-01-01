@@ -297,6 +297,8 @@ function saved(): Saved | null {
     const storedPeople = Array.isArray(storedHousehold?.people) ? storedHousehold.people : [];
     const hasEitcResidenceAnswers = Boolean(storedHousehold && typeof storedHousehold === 'object')
       && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule4Met')
+      && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule5Met')
+      && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule6Met')
       && Object.prototype.hasOwnProperty.call(storedHousehold, 'eitcRule14Met')
       && storedPeople.every((person) => person && typeof person === 'object' && Object.prototype.hasOwnProperty.call(person, 'eitcRule8Met'));
     return {
@@ -313,7 +315,7 @@ function saved(): Saved | null {
         alaskaUtilityRegion: answers.alaskaUtilityRegion ?? null,
         consents: restoredConsents(answers.consents),
       },
-      // Results from before the EITC residence answers existed are worked out again rather than shown as a complete estimate.
+      // Results from before the EITC eligibility answers existed are worked out again rather than shown as a complete estimate.
       results: hasEitcResidenceAnswers && typeof raw?.results?.otherIncome === 'boolean' && raw.results.liquidResourcesCents !== undefined && raw.results.statusAtFiling !== undefined
         && raw.results.jurisdiction === (answers.household?.jurisdiction ?? '') && !(raw.results.jurisdiction === ALASKA && !raw.results.alaskaArea) ? raw.results : null,
     };

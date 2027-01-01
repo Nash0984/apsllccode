@@ -46,6 +46,10 @@ export interface HouseholdInput {
   maritalStatus: 'single' | 'married';
   /** Whether Publication 596 Rule 4 is met, including any applicable joint-return exception. */
   eitcRule4Met?: StatusAnswer | null;
+  /** Whether Publication 596 Rule 5 is met: the return does not include Form 2555. */
+  eitcRule5Met?: StatusAnswer | null;
+  /** Whether Publication 596 Rule 6 is met: investment income is within the limit. */
+  eitcRule6Met?: StatusAnswer | null;
   /** Whether Publication 596 Rule 14's U.S. home test is met, including its stated exceptions. */
   eitcRule14Met?: StatusAnswer | null;
   taxpayer: AdultInput;

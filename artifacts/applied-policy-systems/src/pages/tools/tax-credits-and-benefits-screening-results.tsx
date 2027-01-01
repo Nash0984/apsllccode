@@ -162,7 +162,7 @@ function PayLevels({ household, householdSize, creditCents, snapCents, snapOverA
   const chartDescription = (snapCents !== null
     ? `Tax credits and a year of SNAP from $0 to ${money(points.at(-1)?.wagesCents ?? 0)} of pay. ${lastWithSnap ? `SNAP stops after about ${money(lastWithSnap.wagesCents)}.` : 'No SNAP at any of these levels.'} At ${money(wagesCents)} the credits are ${money(creditCents)} and SNAP is ${money(snapCents)} a month.`
     : `Tax credits from $0 to ${money(points.at(-1)?.wagesCents ?? 0)} of pay. At ${money(wagesCents)} the credits are ${money(creditCents)}.`)
-    + (earnedCreditStatus === 'not_determined' ? ' This chart leaves out the Earned Income Tax Credit because residence answers are not confirmed.' : '');
+    + (earnedCreditStatus === 'not_determined' ? ' This chart leaves out the Earned Income Tax Credit because required answers are not confirmed.' : '');
   return (
     <figure className="screener-figure">
       <PayChart points={points} wagesCents={wagesCents}>{chartDescription}</PayChart>

@@ -72,7 +72,7 @@ export function checkHouseholdPeople(input) {
   };
   checkAdult(taxpayer, 'the filer\'s');
   if (maritalStatus === 'married') checkAdult(spouse, 'the spouse\'s');
-  for (const [answer, who] of [[input.eitcRule4Met, 'the all-year tax-status answer'], [input.eitcRule14Met, 'the U.S. home answer']]) {
+  for (const [answer, who] of [[input.eitcRule4Met, 'the all-year tax-status answer'], [input.eitcRule5Met, 'the Form 2555 answer'], [input.eitcRule6Met, 'the investment income answer'], [input.eitcRule14Met, 'the U.S. home answer']]) {
     if (answer !== undefined && answer !== null && !isStatusAnswer(answer)) throw new RangeError(`Choose yes, no or not sure for ${who}.`);
   }
   if (!Array.isArray(people) || people.length > LIMITS.maximumPeople) throw new RangeError(`List up to ${LIMITS.maximumPeople} other people.`);
@@ -138,16 +138,21 @@ export function evaluateHousehold(input) {
   const filerNumberWords = missing.length === 0 ? '' : `${missing.join(' and ')} ${missing.length === 1 ? 'has' : 'have'} no Social Security number valid for work`;
   const rule4Met = input.eitcRule4Met ?? null;
   const rule14Met = input.eitcRule14Met ?? null;
+  const rule5Met = input.eitcRule5Met ?? null;
+  const rule6Met = input.eitcRule6Met ?? null;
+  const investmentLimit = `$${(RULES.eitcInvestmentIncomeLimitCents / 100).toLocaleString('en-US')}`;
   const eitcStatusTest = (id, label, answer, rule) => test(
     id, label, answer === 'yes' ? true : answer === 'no' ? false : null,
     answer === 'yes' ? `${rule}: yes` : answer === 'no' ? `${rule}: no` : `${rule}: not confirmed`,
     cite(SOURCE.irsPublication596, rule),
   );
-  const filerResidenceTests = [
+  const filerRuleTests = [
     eitcStatusTest('filerRule4', 'Met Earned Income Tax Credit Rule 4, including any applicable joint-return exception', rule4Met, 'Publication 596, Rule 4'),
+    eitcStatusTest('filerRule5', 'Does not file Form 2555 (foreign earned income)', rule5Met, 'Publication 596, Rule 5'),
+    eitcStatusTest('filerRule6', `Has investment income of ${investmentLimit} or less`, rule6Met, 'Publication 596, Rule 6'),
     eitcStatusTest('filerRule14', 'Met the United States home test', rule14Met, 'Publication 596, Rule 14'),
   ];
-  const childResidenceRequired = rule4Met === 'yes' && rule14Met === 'yes';
+  const childResidenceRequired = filerRuleTests.every((entry) => entry.pass === true);
 
   const evaluated = people.map((person, index) => {
     const tests = childTests(person, married ? [taxpayer.age, spouse.age] : [taxpayer.age]);
@@ -165,7 +170,7 @@ export function evaluateHousehold(input) {
       ? eitcStatusTest('childRule8', childResidenceLabel, rule8Met, 'Publication 596, Rule 8')
       : test('childRule8', childResidenceLabel, null, 'Not checked: the taxpayer tests are not both confirmed as yes', cite(SOURCE.irsPublication596, 'Publication 596, Rule 8'));
     const eicChildTests = [
-      ...(eicChildCandidate ? filerResidenceTests : []), tests.relationship, tests.home, tests.age, tests.jointReturn,
+      ...(eicChildCandidate ? filerRuleTests : []), tests.relationship, tests.home, tests.age, tests.jointReturn,
       ...(eicChildCandidate ? [childUsResidenceTest] : []),
       test('marriedChild', 'Was not married at the end of the year, unless the filer can claim them as a dependent', !marriedChild,
         marriedChild ? 'Married at the end of the year; this screen does not count them' : 'Not married', cite(sources.eitc, '32(c)(3)(B)')),
@@ -174,7 +179,7 @@ export function evaluateHousehold(input) {
       test('filerNumbers', married ? 'The taxpayer and the spouse each have a Social Security number valid for work' : 'The filer has a Social Security number valid for work',
         filerNumbersWork, filerNumbersWork ? 'Met' : filerNumberWords, cite(sources.eitc, '32(c)(1)(E) and (m)')),
     ];
-    const eicChild = eicChildCandidate && rule8Met === 'yes' && filerResidenceTests.every((entry) => entry.pass === true);
+    const eicChild = eicChildCandidate && rule8Met === 'yes' && filerRuleTests.every((entry) => entry.pass === true);
 
     const ctcTests = [
       test('qualifyingChild', 'Passes every qualifying child test', qualifyingChild, qualifyingChild ? 'All five tests met' : 'At least one qualifying child test is not met', cite(sources.ctc, '24(c)(1); 152(c)')),
@@ -191,10 +196,10 @@ export function evaluateHousehold(input) {
     const otherDependent = dependentChild && !ctcChild;
 
     let outcome;
-    const filerResidenceFailed = filerResidenceTests.some((entry) => entry.pass === false);
-    const filerResidenceUnknown = filerResidenceTests.some((entry) => entry.pass === null);
+    const filerRuleFailed = filerRuleTests.some((entry) => entry.pass === false);
+    const filerRuleUnknown = filerRuleTests.some((entry) => entry.pass === null);
     const eicWords = eicChild ? 'Counts for the Earned Income Tax Credit.'
-      : eicChildCandidate && !filerResidenceFailed && (filerResidenceUnknown || childUsResidenceTest.pass === null) ? 'Not counted yet for the Earned Income Tax Credit: one or more required residence answers are not confirmed.'
+      : eicChildCandidate && !filerRuleFailed && (filerRuleUnknown || childUsResidenceTest.pass === null) ? 'Not counted yet for the Earned Income Tax Credit: one or more required answers are not confirmed.'
         : eicStatutoryChild && tinWorks(person.number) && !filerNumbersWork ? `Does not count for the Earned Income Tax Credit: ${filerNumberWords}.`
           : 'Does not count for the Earned Income Tax Credit; see the tests.';
     if (ctcChild) outcome = `Child Tax Credit: $2,200. ${eicWords}`;
@@ -217,26 +222,30 @@ export function evaluateHousehold(input) {
   const childlessAgeOk = filerAgeInRange(taxpayer) || (married && filerAgeInRange(spouse));
   const eicChildCandidates = evaluated.filter((entry) => entry.eicChildCandidate).length;
   const earnedCreditPotential = filerNumbersWork && (eicChildCandidates > 0 || childlessAgeOk);
-  const filerResidenceFailed = rule4Met === 'no' || rule14Met === 'no';
-  const filerResidenceUnknown = !['yes', 'no'].includes(rule4Met) || !['yes', 'no'].includes(rule14Met);
+  const filerRuleFailed = filerRuleTests.some((entry) => entry.pass === false);
+  const filerRuleUnknown = filerRuleTests.some((entry) => entry.pass === null);
   const childResidenceUnknown = childResidenceRequired && evaluated.some((entry) => entry.eicChildCandidate && entry.eicChildTests.find((item) => item.id === 'childRule8')?.pass === null);
-  const earnedCreditStatus = !earnedCreditPotential || filerResidenceFailed ? 'not_eligible'
-    : filerResidenceUnknown ? 'not_determined'
+  const earnedCreditStatus = !earnedCreditPotential || filerRuleFailed ? 'not_eligible'
+    : filerRuleUnknown ? 'not_determined'
       : eicChildren > 0 || childlessAgeOk ? 'included'
         : childResidenceUnknown ? 'not_determined' : 'not_eligible';
   const earnedCreditOpen = earnedCreditStatus === 'included';
   let earnedCreditReason = '';
   if (!filerNumbersWork) {
     earnedCreditReason = `No Earned Income Tax Credit: ${filerNumberWords}. The credit needs one for the taxpayer${married ? ' and for the spouse on a joint return' : ''}; an ITIN or a number marked "not valid for employment" does not count (26 U.S.C. 32(c)(1)(E) and 32(m)).`;
-  } else if (earnedCreditPotential && filerResidenceFailed) {
+  } else if (earnedCreditPotential && filerRuleFailed) {
     const failedRules = [
       rule4Met === 'no' && 'the taxpayer did not meet Publication 596 Rule 4, which includes a limited joint-return exception',
+      rule5Met === 'no' && 'the return includes Form 2555, which Publication 596 Rule 5 does not allow',
+      rule6Met === 'no' && `investment income is over the ${investmentLimit} limit in Publication 596 Rule 6`,
       rule14Met === 'no' && 'the taxpayer, and spouse on a joint return, did not meet the U.S. home test in Publication 596 Rule 14',
     ].filter(Boolean);
     earnedCreditReason = `No Earned Income Tax Credit: ${failedRules.join('; ')}.`;
   } else if (earnedCreditStatus === 'not_determined') {
     const missingRules = [
       rule4Met !== 'yes' && rule4Met !== 'no' && 'whether the taxpayer met Publication 596 Rule 4, including any applicable joint-return exception',
+      rule5Met !== 'yes' && rule5Met !== 'no' && 'whether the return leaves out Form 2555 (Publication 596, Rule 5)',
+      rule6Met !== 'yes' && rule6Met !== 'no' && `whether investment income is ${investmentLimit} or less (Publication 596, Rule 6)`,
       rule14Met !== 'yes' && rule14Met !== 'no' && 'whether the taxpayer, and spouse on a joint return, met the U.S. home test in Publication 596 Rule 14',
     ];
     if (childResidenceRequired) {
