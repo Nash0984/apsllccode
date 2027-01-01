@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -14,13 +16,30 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const DRIVE_LINK_ERE = 'https?://([A-Za-z0-9-]+\\.)*(drive\\.google\\.com|docs\\.google\\.com|googleusercontent\\.com)';
 
 test("no tracked file links to the owner's Google Drive", () => {
-  const search = spawnSync(
-    "git",
-    ["grep", "-nIE", DRIVE_LINK_ERE, "--", ".",
-      ":!pnpm-lock.yaml", ":!scripts/no-google-drive-links.test.mjs"],
-    { cwd: root, encoding: "utf8" },
-  );
-  // git grep exits 1 when nothing matches and 2 or more on an error.
+  const inGitRepo = existsSync(path.join(root, ".git"));
+  const search = inGitRepo
+    ? spawnSync(
+        "git",
+        ["grep", "-nIE", DRIVE_LINK_ERE, "--", ".",
+          ":!pnpm-lock.yaml", ":!scripts/no-google-drive-links.test.mjs"],
+        { cwd: root, encoding: "utf8" },
+      )
+    : spawnSync(
+        "grep",
+        [
+          "-rnIE",
+          "--exclude-dir=node_modules",
+          "--exclude-dir=dist",
+          "--exclude-dir=.git",
+          "--exclude=pnpm-lock.yaml",
+          "--exclude=package-lock.json",
+          "--exclude=no-google-drive-links.test.mjs",
+          DRIVE_LINK_ERE,
+          ".",
+        ],
+        { cwd: root, encoding: "utf8" },
+      );
+  // Both git grep and grep exit 1 when nothing matches and 2 or more on an error.
   assert.ok(search.status === 0 || search.status === 1, search.stderr);
   assert.equal(search.stdout.trim(), "", `Google Drive links found:\n${search.stdout}`);
 });

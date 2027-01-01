@@ -10,6 +10,7 @@ import { APS_METADATA } from './src/content/page-metadata.ts';
 import { OFFLINE_FILE } from './src/tools/medical-exemption-form-checker/form-checker.ts';
 import { apsOfflinePage } from './src/pages/tools/medical-exemption-form-checker-download.ts';
 import { FORM_READER_FILES, FORM_READER_FOLDER } from './src/tools/medical-exemption-form-checker/form-reader-files.ts';
+import { onRequest as handleMiddleware, onRequestOptions as handleOptions } from './functions/_middleware.ts';
 import { onRequest as handleHealth } from './functions/api/health.ts';
 import { onRequest as handleToolLinks } from './functions/api/tool-links.ts';
 import { createContactHandler } from './functions/api/contact.ts';
@@ -18,6 +19,7 @@ import { onRequestPost as handleAiEvaluate } from './functions/api/ai/evaluate.t
 import { onRequestPost as handleAiAnalyzeAudit } from './functions/api/ai/analyze-audit.ts';
 import { onRequestPost as handleAiChatDetailed } from './functions/api/ai/chat-detailed.ts';
 import { onRequestPost as handleAiExtractLogic } from './functions/api/ai/extract-logic.ts';
+import { prefersMarkdown } from './server/contentNegotiation.ts';
 
 /**
  * The glossary engine (src/tools/plain-language-public-benefits-glossary/lint_engine.js) is a copied script that
@@ -112,86 +114,191 @@ function preloadCriticalFonts(): Plugin {
   };
 }
 
-/** Handles /api/* routes locally inside Vite dev and preview servers so everything runs on port 3000. */
+/**
+ * Handles /api/* routes and Accept: text/markdown negotiation locally inside Vite dev and preview
+ * servers, reusing functions/_middleware.ts for Origin checks, CORS preflight, and security headers.
+ */
 function localApiRoutes(): Plugin {
   const devContactPost = createContactHandler(Date.now, async () => ({
     ok: true,
     tokenHash: '0'.repeat(64),
   }));
   const mockMailer = {
-    fetch: async () => new Response(null, { status: 204 }),
+    fetch: async (input: RequestInfo | URL) => {
+      const target = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (target.endsWith('/_contact/challenge/claim')) {
+        return new Response(null, { status: 204 });
+      }
+      if (target.endsWith('/send')) {
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }
+      return new Response(null, { status: 404 });
+    },
   };
 
-  async function readNodeBody(req: IncomingMessage): Promise<Buffer> {
+  const AI_POST_HANDLERS: Record<string, typeof handleAiRoute> = {
+    '/api/ai/route': handleAiRoute,
+    '/api/ai/evaluate': handleAiEvaluate,
+    '/api/ai/analyze-audit': handleAiAnalyzeAudit,
+    '/api/ai/chat-detailed': handleAiChatDetailed,
+    '/api/ai/extract-logic': handleAiExtractLogic,
+  };
+
+  const ROUTE_MAX_BYTES: Record<string, number> = {
+    '/api/contact': 128 * 1024,
+    '/api/ai/evaluate': 8 * 1024 * 1024,
+    '/api/ai/analyze-audit': 4 * 1024 * 1024,
+    '/api/ai/chat-detailed': 1024 * 1024,
+  };
+  const DEFAULT_MAX_BYTES = 256 * 1024;
+
+  async function readNodeBody(req: IncomingMessage, maxBytes: number): Promise<Buffer | null> {
     const chunks: Buffer[] = [];
+    let total = 0;
     for await (const chunk of req) {
-      chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+      const buf = typeof chunk === 'string' ? Buffer.from(chunk) : chunk;
+      total += buf.byteLength;
+      if (total > maxBytes) {
+        req.resume();
+        return null;
+      }
+      chunks.push(buf);
     }
     return Buffer.concat(chunks);
   }
 
-  async function handleApi(req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) {
-    const rawUrl = req.url ?? '/';
-    const url = new URL(rawUrl, `http://${req.headers.host || 'localhost:3000'}`);
-    if (!url.pathname.startsWith('/api/')) {
+  function buildRequestUrl(req: IncomingMessage): URL {
+    const forwardedProto = req.headers['x-forwarded-proto'];
+    const protoValue = Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto;
+    const protocol = protoValue?.split(',')[0]?.trim() === 'https' ? 'https' : 'http';
+    const forwardedHost = req.headers['x-forwarded-host'];
+    const hostValue = Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost;
+    const host = hostValue?.split(',')[0]?.trim() || req.headers.host || 'localhost:3000';
+    return new URL(req.url ?? '/', `${protocol}://${host}`);
+  }
+
+  function buildHeaders(req: IncomingMessage): Headers {
+    const headers = new Headers();
+    for (const [k, v] of Object.entries(req.headers)) {
+      if (v !== undefined) headers.set(k, Array.isArray(v) ? v.join(', ') : v);
+    }
+    headers.set('CF-Connecting-IP', req.socket.remoteAddress || 'unknown');
+    return headers;
+  }
+
+  async function sendWebResponse(res: ServerResponse, webRes: Response, method: string): Promise<void> {
+    res.statusCode = webRes.status;
+    webRes.headers.forEach((value, key) => {
+      res.setHeader(key, value);
+    });
+    const buf = Buffer.from(await webRes.arrayBuffer());
+    res.end(method === 'HEAD' ? undefined : buf);
+  }
+
+  async function handleLocal(req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) {
+    const url = buildRequestUrl(req);
+    const method = (req.method || 'GET').toUpperCase();
+    const isApi = url.pathname === '/api' || url.pathname.startsWith('/api/');
+    const acceptHeader = typeof req.headers.accept === 'string' ? req.headers.accept : null;
+    const isMarkdownDocumentRequest =
+      !isApi && (method === 'GET' || method === 'HEAD') && prefersMarkdown(acceptHeader);
+
+    if (!isApi && !isMarkdownDocumentRequest) {
       next();
       return;
     }
 
     try {
-      const headers = new Headers();
-      for (const [k, v] of Object.entries(req.headers)) {
-        if (v !== undefined) headers.set(k, Array.isArray(v) ? v.join(', ') : v);
-      }
-      const method = (req.method || 'GET').toUpperCase();
-      const hasBody = method !== 'GET' && method !== 'HEAD';
-      const body = hasBody ? await readNodeBody(req) : undefined;
-      const webReq = new Request(url.href, {
-        method,
-        headers,
-        ...(hasBody ? { body: new Uint8Array(body ?? []) } : {}),
-      });
-      const env = { ...process.env, MAILER: mockMailer };
+      const headers = buildHeaders(req);
 
-      let webRes: Response;
-      if (url.pathname === '/api/health') {
-        webRes = await handleHealth({ request: webReq });
-      } else if (url.pathname === '/api/tool-links') {
-        webRes = await handleToolLinks({ request: webReq, env });
-      } else if (url.pathname === '/api/contact') {
-        if (method === 'GET' || method === 'HEAD') {
-          webRes = new Response(method === 'HEAD' ? null : JSON.stringify({ mode: 'development' }), {
-            status: 200,
+      if (method === 'OPTIONS') {
+        const optRes = await handleOptions({ request: new Request(url.href, { method, headers }) });
+        await sendWebResponse(res, optRes, method);
+        return;
+      }
+
+      if (isMarkdownDocumentRequest) {
+        const webReq = new Request(url.href, { method, headers });
+        const mdRes = await handleMiddleware({
+          request: webReq,
+          next: async () => new Response('Not found', { status: 404 }),
+        });
+        await sendWebResponse(res, mdRes, method);
+        return;
+      }
+
+      const env = { ...process.env, MAILER: mockMailer };
+      const policyReq = new Request(url.href, { method, headers });
+
+      const webRes = await handleMiddleware({
+        request: policyReq,
+        next: async () => {
+          const hasBody = method !== 'GET' && method !== 'HEAD';
+          const maxBytes = ROUTE_MAX_BYTES[url.pathname] ?? DEFAULT_MAX_BYTES;
+          const body = hasBody ? await readNodeBody(req, maxBytes) : undefined;
+          if (hasBody && body === null) {
+            return new Response(JSON.stringify({ error: 'Request body is too large' }), {
+              status: 413,
+              headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+            });
+          }
+          const webReq = new Request(url.href, {
+            method,
+            headers,
+            ...(hasBody ? { body: new Uint8Array(body ?? []) } : {}),
+          });
+
+          if (url.pathname === '/api/health') {
+            if (method !== 'GET' && method !== 'HEAD') {
+              return new Response(JSON.stringify({ error: 'Method not allowed' }), {
+                status: 405,
+                headers: { 'content-type': 'application/json', allow: 'GET, HEAD, OPTIONS' },
+              });
+            }
+            return handleHealth({ request: webReq });
+          }
+          if (url.pathname === '/api/tool-links') {
+            return handleToolLinks({ request: webReq, env });
+          }
+          if (url.pathname === '/api/contact') {
+            if (method === 'GET' || method === 'HEAD') {
+              return new Response(method === 'HEAD' ? null : JSON.stringify({ mode: 'development' }), {
+                status: 200,
+                headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+              });
+            }
+            if (method === 'POST') {
+              const contactRes = await devContactPost({ request: webReq, env });
+              contactRes.headers.set('cache-control', 'no-store');
+              return contactRes;
+            }
+            return new Response(JSON.stringify({ error: 'Method not allowed' }), {
+              status: 405,
+              headers: { 'content-type': 'application/json', allow: 'GET, HEAD, POST, OPTIONS' },
+            });
+          }
+          if (Object.hasOwn(AI_POST_HANDLERS, url.pathname)) {
+            if (method !== 'POST') {
+              return new Response(JSON.stringify({ error: 'Method not allowed' }), {
+                status: 405,
+                headers: { 'content-type': 'application/json', allow: 'POST, OPTIONS', 'cache-control': 'no-store' },
+              });
+            }
+            const aiRes = await AI_POST_HANDLERS[url.pathname]({ request: webReq, env });
+            aiRes.headers.set('cache-control', 'no-store');
+            return aiRes;
+          }
+          return new Response(JSON.stringify({ error: 'Not found' }), {
+            status: 404,
             headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
           });
-        } else if (method === 'POST') {
-          webRes = await devContactPost({ request: webReq, env });
-        } else {
-          webRes = new Response(JSON.stringify({ error: 'Method not allowed' }), { status: 405 });
-        }
-      } else if (url.pathname === '/api/ai/route' && method === 'POST') {
-        webRes = await handleAiRoute({ request: webReq, env });
-      } else if (url.pathname === '/api/ai/evaluate' && method === 'POST') {
-        webRes = await handleAiEvaluate({ request: webReq, env });
-      } else if (url.pathname === '/api/ai/analyze-audit' && method === 'POST') {
-        webRes = await handleAiAnalyzeAudit({ request: webReq, env });
-      } else if (url.pathname === '/api/ai/chat-detailed' && method === 'POST') {
-        webRes = await handleAiChatDetailed({ request: webReq, env });
-      } else if (url.pathname === '/api/ai/extract-logic' && method === 'POST') {
-        webRes = await handleAiExtractLogic({ request: webReq, env });
-      } else {
-        webRes = new Response(JSON.stringify({ error: 'Not found' }), {
-          status: 404,
-          headers: { 'content-type': 'application/json' },
-        });
-      }
-
-      res.statusCode = webRes.status;
-      webRes.headers.forEach((value, key) => {
-        res.setHeader(key, value);
+        },
       });
-      const buf = Buffer.from(await webRes.arrayBuffer());
-      res.end(method === 'HEAD' ? undefined : buf);
+
+      await sendWebResponse(res, webRes, method);
     } catch (error) {
       next(error);
     }
@@ -201,12 +308,12 @@ function localApiRoutes(): Plugin {
     name: 'local-api-routes',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        void handleApi(req, res, next);
+        void handleLocal(req, res, next);
       });
     },
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
-        void handleApi(req, res, next);
+        void handleLocal(req, res, next);
       });
     },
   };
