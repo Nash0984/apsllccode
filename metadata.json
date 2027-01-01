@@ -2,7 +2,5 @@
   "name": "Applied Policy Systems",
   "description": "Philadelphia consulting firm helping public agencies put benefit and tax rules into practice, keep eligible people enrolled, and pay benefits accurately, with public tools, cited guides, and a benefit and tax rules API.",
   "prompt": "Applied Policy Systems public benefits and tax rules tools and guides.",
-  "capabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "requestFramePermissions": []
 }
