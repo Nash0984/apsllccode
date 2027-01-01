@@ -170,7 +170,7 @@ function isValidCalendarDate(value: string): boolean {
   return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day;
 }
 
-/** Reads explorer settings from URL parameters while never reading household facts from the URL. */
+/** Reads structured explorer settings while ignoring free-text search and household facts in the URL. */
 export function readPlaygroundParams(params: URLSearchParams): PlaygroundInput {
   const base = PLAYGROUND_PRESETS[0].input;
   const rawMode = params.get('mode');
@@ -191,8 +191,7 @@ export function readPlaygroundParams(params: URLSearchParams): PlaygroundInput {
   const jurisdiction = params.has('jurisdiction') && CODE_PATTERN.test(rawJurisdiction) && rawJurisdiction.length <= 16
     ? rawJurisdiction
     : base.jurisdiction;
-  const rawQuery = params.get('q')?.trim() ?? '';
-  const query = params.has('q') && rawQuery.length <= 120 ? rawQuery : base.query;
+  const query = mode === 'search' ? '' : base.query;
   const rawLimit = Number(params.get('limit'));
   const limit = Number.isFinite(rawLimit) && rawLimit >= 1 && rawLimit <= 25
     ? Math.trunc(rawLimit)
@@ -210,7 +209,7 @@ export function readPlaygroundParams(params: URLSearchParams): PlaygroundInput {
   };
 }
 
-/** Serializes only non-sensitive query fields to URL parameters; never includes factsJson. */
+/** Serializes only structured settings; never includes free-text search or factsJson. */
 export function writePlaygroundParams(input: PlaygroundInput): URLSearchParams {
   const params = new URLSearchParams();
   if (input.mode === 'explain' && input.ruleId === 'snap.exp.entitled' && input.onDate === '2027-02-01') {
@@ -218,12 +217,21 @@ export function writePlaygroundParams(input: PlaygroundInput): URLSearchParams {
   }
   params.set('mode', input.mode);
   if (input.mode === 'explain' || input.mode === 'rule' || input.mode === 'evaluate') {
-    if (input.ruleId.trim()) params.set('rule', input.ruleId.trim());
-    if (input.onDate.trim()) params.set('on', input.onDate.trim());
+    const ruleId = input.ruleId.trim();
+    if (ruleId && ruleId.length <= MAX_RULE_ID_LENGTH && RULE_ID_PATTERN.test(ruleId)) {
+      params.set('rule', ruleId);
+    }
+    const onDate = input.onDate.trim();
+    if (isValidCalendarDate(onDate)) params.set('on', onDate);
   } else if (input.mode === 'search') {
-    if (input.program.trim()) params.set('program', input.program.trim());
-    if (input.jurisdiction.trim()) params.set('jurisdiction', input.jurisdiction.trim().toUpperCase());
-    if (input.query.trim()) params.set('q', input.query.trim());
+    const program = input.program.trim();
+    if (program && CODE_PATTERN.test(program) && program.length <= 40) {
+      params.set('program', program);
+    }
+    const jurisdiction = input.jurisdiction.trim().toUpperCase();
+    if (jurisdiction && CODE_PATTERN.test(jurisdiction) && jurisdiction.length <= 16) {
+      params.set('jurisdiction', jurisdiction);
+    }
     params.set('limit', String(Math.min(25, Math.max(1, Math.trunc(input.limit) || 10))));
   }
   return params;

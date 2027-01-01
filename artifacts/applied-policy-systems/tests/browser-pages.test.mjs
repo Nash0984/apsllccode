@@ -125,7 +125,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
   }
   // Walk the browser-based tools on a phone inside this site's router, including the Back button that
   // the tools drive with their own history entries.
-  const tool = await browser.newPage({ viewport: { width: 390, height: 900 } });
+  const tool = await browser.newPage({ viewport: { width: 390, height: 900 }, acceptDownloads: true });
   await tool.route('**/api/tool-links', (route) => route.fulfill({ json: { links: {} } }));
   const toolErrors = [];
   tool.on('pageerror', (error) => toolErrors.push(error.message));
@@ -672,6 +672,9 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
       await rulesPage.getByTestId('button-playground-download-response').waitFor();
 
       await rulesPage.getByTestId('button-preset-search-pa-snap').click();
+      await rulesPage.getByTestId('input-playground-query').fill('sample utility search');
+      assert.equal(new URL(rulesPage.url()).searchParams.has('q'), false, 'typed search text stays out of the address');
+      assert.equal(await rulesPage.getByRole('button', { name: 'Copy settings link' }).count(), 1);
       await rulesPage.getByTestId('button-playground-run').click();
       await rulesPage.getByTestId('list-playground-search-hits').waitFor();
       await rulesPage.getByTestId('button-hit-explain-snap.state.hcsua.pa').click();
@@ -795,7 +798,17 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     await tool.getByTestId('select-status').selectOption('lpr');
     await tool.getByTestId('button-show-status').click();
     await tool.getByTestId('text-detail-title').waitFor();
-    await tool.getByTestId('button-download-immigration-summary').waitFor();
+    const statusName = await tool.getByTestId('text-detail-title').innerText();
+    const summaryDownloadPromise = tool.waitForEvent('download');
+    await tool.getByTestId('button-download-immigration-summary').click();
+    const summaryDownload = await summaryDownloadPromise;
+    assert.equal(summaryDownload.suggestedFilename(), 'benefits-by-immigration-status-summary.txt');
+    const summaryPath = join(outDir, summaryDownload.suggestedFilename());
+    await summaryDownload.saveAs(summaryPath);
+    const summaryText = await readFile(summaryPath, 'utf8');
+    assert.ok(summaryText.includes(`Benefits by Immigration Status: ${statusName}`));
+    assert.match(summaryText, /^Date checked: /m);
+    assert.match(summaryText, /^Rules shown for: Federal rules only$/m);
     await tool.getByTestId('text-immigration-related-links').waitFor();
 
     // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.

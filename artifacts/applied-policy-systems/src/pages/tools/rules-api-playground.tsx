@@ -131,7 +131,7 @@ export function RulesApiPlayground() {
     setDownloadStatus('Downloaded JSON');
   }
 
-  function queryShareUrl(): string {
+  function settingsShareUrl(): string {
     const qs = writePlaygroundParams(input).toString();
     return `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ''}#try-live`;
   }
@@ -336,10 +336,10 @@ export function RulesApiPlayground() {
               <button
                 type="button"
                 className="usa-button usa-button--outline"
-                onClick={() => { void copyText('link', queryShareUrl()); }}
+                onClick={() => { void copyText('link', settingsShareUrl()); }}
                 data-testid="button-playground-copy-link"
               >
-                Copy query link
+                Copy settings link
               </button>
               <span className="rules-playground__copy-status" role="status">
                 {copyState?.slot === 'link' ? copyState.text : ''}
@@ -350,7 +350,9 @@ export function RulesApiPlayground() {
         <p className="rules-playground__privacy">
           {input.mode === 'evaluate'
             ? 'Validates sample JSON in your browser and builds a curl command without sending a network request. Facts JSON is never written to the URL. Do not enter real names, Social Security numbers or case numbers.'
-            : 'Sends a read-only GET request to rules.appliedpolicysystems.com from appliedpolicysystems.com. Do not enter real names, Social Security numbers or case numbers.'}
+            : input.mode === 'search'
+              ? 'Sends a read-only GET request to rules.appliedpolicysystems.com from appliedpolicysystems.com only when you select Run. Typed search text is not included in the address or copied settings links. Do not enter real names, Social Security numbers or case numbers.'
+              : 'Sends a read-only GET request to rules.appliedpolicysystems.com from appliedpolicysystems.com. Do not enter real names, Social Security numbers or case numbers.'}
         </p>
       </form>
 

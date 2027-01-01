@@ -1827,8 +1827,7 @@ function AnswerSheet({
               lines.push(`${program.name}: ${detail}${detail.endsWith('.') ? '' : '.'}`);
               if (sourceLabels) lines.push(`  Sources: ${sourceLabels}`);
             }
-            const safeSlug = status.id.replace(/[^a-z0-9-]+/gi, '-').toLowerCase();
-            downloadTextFile(`benefits-by-immigration-status-${safeSlug}.txt`, `${lines.join('\n')}\n`);
+            downloadTextFile('benefits-by-immigration-status-summary.txt', `${lines.join('\n')}\n`);
           }}
           data-testid="button-download-immigration-summary"
         >

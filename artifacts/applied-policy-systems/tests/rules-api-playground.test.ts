@@ -81,7 +81,7 @@ test('buildPlaygroundRequest rejects unsafe rule ids, invalid dates, non-object 
   assert.equal(buildPlaygroundRequest({ ...base, mode: 'search', program: 'snap;rm' }).ok, false);
 });
 
-test('URL param helpers round-trip query fields and never serialize or read factsJson', () => {
+test('URL param helpers share structured settings without free-text queries or factsJson', () => {
   const searchParams = writePlaygroundParams({
     ...PLAYGROUND_PRESETS[2].input,
     program: 'medicaid',
@@ -90,7 +90,8 @@ test('URL param helpers round-trip query fields and never serialize or read fact
     limit: 5,
     factsJson: '{"secret":"never"}',
   });
-  assert.equal(searchParams.toString(), 'mode=search&program=medicaid&jurisdiction=NY&q=income&limit=5');
+  assert.equal(searchParams.toString(), 'mode=search&program=medicaid&jurisdiction=NY&limit=5');
+  assert.equal(searchParams.has('q'), false);
   assert.equal(searchParams.has('facts'), false);
 
   const evalParams = writePlaygroundParams({
@@ -100,11 +101,11 @@ test('URL param helpers round-trip query fields and never serialize or read fact
   assert.equal(evalParams.toString(), 'mode=evaluate&rule=snap.exp.entitled&on=2027-02-01');
   assert.equal(evalParams.has('facts'), false);
 
-  const parsed = readPlaygroundParams(new URLSearchParams('mode=search&program=snap&jurisdiction=pa&q=heat&limit=4&facts=%7B%22x%22%3A1%7D'));
+  const parsed = readPlaygroundParams(new URLSearchParams('mode=search&program=snap&jurisdiction=pa&q=private%20text&limit=4&facts=%7B%22x%22%3A1%7D'));
   assert.equal(parsed.mode, 'search');
   assert.equal(parsed.program, 'snap');
   assert.equal(parsed.jurisdiction, 'PA');
-  assert.equal(parsed.query, 'heat');
+  assert.equal(parsed.query, '');
   assert.equal(parsed.limit, 4);
   assert.equal(parsed.factsJson.includes('"x"'), false);
 
