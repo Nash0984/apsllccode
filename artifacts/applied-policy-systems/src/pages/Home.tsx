@@ -76,8 +76,9 @@ export default function Home() {
               </h2>
               <p className="font-body-md">
                 Our browser-based tools keep your entries in the browser and link answers to their sources. The Tools
-                page also lists policy lookup, tax-preparation practice and references, partner reporting and SNAP
-                quality control, plus walkthroughs for the Benefits Program Case System, which has no public address.
+                page also links to the Free Tax Prep Roundtable, the VITA Tax Preparation Practice Site, policy lookup,
+                partner reporting and SNAP quality control. It includes walkthroughs for the Benefits Program Case
+                System, which has no public address.
               </p>
               <p>
                 <Link className="usa-button usa-button--outline" to="/tools">See all tools</Link>
