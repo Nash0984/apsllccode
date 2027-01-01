@@ -8,7 +8,7 @@ export default function Privacy() {
       <section className="site-page-head">
         <GridContainer>
           <h1>Privacy</h1>
-          <p className="site-page-head__note">Last updated December 29, 2026</p>
+          <p className="site-page-head__note">Last updated December 31, 2026</p>
         </GridContainer>
       </section>
       <GridContainer className="padding-y-6">
@@ -23,11 +23,43 @@ export default function Privacy() {
         <h2>Contact form</h2>
         <p>
           When you send the contact form, we receive your name, email, organization, topic and message by email. We
-          use them to reply to you. The website does not keep a separate contact-submission database. We have prepared
-          a daily cleanup to move closed contact conversations to Gmail Trash 58 days after its first check. Gmail normally removes
-          messages from Trash after 30 more days, but Workspace retention settings or legal holds can extend that.
-          The cleanup is not active yet; until the mailbox owner authorizes it, we cannot promise a fixed deletion date.
+          use them to reply to you. The website does not keep a separate contact-submission database.
         </p>
+        <aside
+          className="usa-alert usa-alert--info margin-y-3"
+          aria-labelledby="contact-retention-heading"
+          data-testid="contact-retention-status"
+        >
+          <div className="usa-alert__body">
+            <h3 className="usa-alert__heading" id="contact-retention-heading">Email cleanup is not active</h3>
+            <p className="usa-alert__text">
+              We have prepared a daily cleanup, but the mailbox owner has not activated it. We cannot promise a fixed
+              deletion date until the owner authorizes the script.
+            </p>
+          </div>
+        </aside>
+        <h3>What the prepared cleanup would do</h3>
+        <ul className="usa-list">
+          <li>
+            If activated, the script would move matching, labeled contact conversations to Gmail Trash 58 days after
+            their first daily check. Gmail normally removes messages from Trash after 30 more days, but Workspace
+            retention settings or legal holds can extend that period.
+          </li>
+          <li>
+            The script stores matching Gmail thread IDs and message timestamps, plus flags showing whether cleanup is
+            active and whether a dry run completed. It does not store message bodies, header values, names or email
+            addresses.
+          </li>
+          <li>
+            Its Gmail permission applies to the whole mailbox and includes reading, composing and sending messages.
+            This script only reads message headers and timestamps and only modifies matching, labeled conversations; it
+            does not compose or send mail.
+          </li>
+          <li>
+            The script checks message metadata again before moving an aged conversation to Trash. A reply that arrives
+            after that final check could still be moved with the conversation.
+          </li>
+        </ul>
         <p>
           The contact form uses Cloudflare Turnstile to reduce automated abuse. Cloudflare processes browser
           and device signals for this security check; we send its verification token, not your message or

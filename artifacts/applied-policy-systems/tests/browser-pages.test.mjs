@@ -563,6 +563,27 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     await tool.setViewportSize({ width: 1280, height: 900 });
     await tool.goto(`${base}/tools`);
     await tool.getByRole('heading', { level: 1 }).waitFor();
+    const filtersToggle = tool.getByTestId('button-toggle-tool-filters');
+    const filtersPanel = tool.getByTestId('tools-filter-controls');
+    await tool.setViewportSize({ width: 390, height: 900 });
+    assert.equal(await filtersToggle.isVisible(), true, 'phone filter control is compact');
+    assert.equal(await filtersToggle.getAttribute('aria-expanded'), 'false', 'phone filters start closed');
+    assert.equal(await filtersPanel.isVisible(), false, 'closed filters leave the tool list visible sooner');
+    await filtersToggle.click();
+    assert.equal(await filtersToggle.getAttribute('aria-expanded'), 'true', 'opening filters updates their state');
+    assert.equal(await filtersPanel.isVisible(), true, 'the search and filter controls open together');
+    assert.equal(await tool.getByTestId('input-tools-search').isVisible(), true, 'search remains available in the panel');
+    await tool.getByTestId('button-filter-runs-browser').click();
+    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 7 of 13 tools' }).waitFor();
+    assert.equal(await tool.locator('.tools-list > li').count(), 7, 'the mobile filter updates the results');
+
+    await tool.setViewportSize({ width: 1280, height: 900 });
+    assert.equal(await filtersToggle.isVisible(), false, 'desktop keeps the filters expanded without a toggle');
+    assert.equal(await filtersPanel.isVisible(), true, 'desktop keeps all filter controls visible');
+    await tool.getByTestId('button-tools-reset-filters').click();
+    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 13 of 13 tools' }).waitFor();
+    assert.equal(await tool.locator('.tools-list > li').count(), 13, 'reset shows all 13 tool cards');
+    await tool.setViewportSize({ width: 1280, height: 900 });
     await tool.getByTestId('button-filter-runs-browser').click();
     await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 7 of 13 tools' }).waitFor();
     assert.equal(await tool.locator('.tools-list > li').count(), 7, 'browser filter shows 7 tool cards');

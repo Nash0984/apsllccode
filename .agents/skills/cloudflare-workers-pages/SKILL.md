@@ -40,7 +40,11 @@ Load the matching plugin skill alongside this runbook:
   ```bash
   node --experimental-strip-types scripts/dev-llc.mjs
   ```
-  Do not rely on `pnpm --filter @workspace/api-server run dev` for routine tests without awareness: it passes `--email=cloudflare` to connect to the live private `aps-mailer` service (shares the recipient budget). Never send live test mail without approval.
+  `pnpm --filter @workspace/api-server run dev` also starts with email disabled.
+  To explicitly connect it to the live private `aps-mailer`, run
+  `pnpm --filter @workspace/api-server run dev -- --email=cloudflare`. This
+  uses the shared recipient budget; never enable it or send live test mail
+  without owner approval.
 - **Worker unit and local Miniflare/workerd SQLite tests (fake email sink only)**:
   ```bash
   pnpm --filter @aps/mailer test

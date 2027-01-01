@@ -17,6 +17,7 @@ function contactThread(id, timestamp) {
   return {
     id,
     messages: [{
+      labelIds: [LABEL_ID],
       internalDate: String(timestamp),
       payload: {
         headers: [
@@ -29,7 +30,14 @@ function contactThread(id, timestamp) {
   };
 }
 
-function harness({ threads = [], properties = {}, now = 100 * DAY_MS, failedIds = [] } = {}) {
+function harness({
+  threads = [],
+  properties = {},
+  now = 100 * DAY_MS,
+  failedIds = [],
+  lockAvailable = true,
+  onGet,
+} = {}) {
   const propertyValues = new Map(Object.entries(properties));
   const triggerList = [];
   const logEntries = [];
@@ -37,6 +45,8 @@ function harness({ threads = [], properties = {}, now = 100 * DAY_MS, failedIds 
   const getCalls = [];
   const trashCalls = [];
   const modificationCalls = [];
+  const lockCalls = [];
+  let releasedLocks = 0;
   const failed = new Set(failedIds);
   const scriptDate = class extends Date {
     static now() { return now; }
@@ -61,10 +71,12 @@ function harness({ threads = [], properties = {}, now = 100 * DAY_MS, failedIds 
               ...(next ? { nextPageToken: next } : {}),
             };
           },
-          get(_userId, id) {
-            getCalls.push(id);
+          get(_userId, id, options) {
+            getCalls.push({ id, options });
             if (failed.has(id)) throw new Error('private message data must not be logged');
-            return threads.find((thread) => thread.id === id);
+            const thread = threads.find((item) => item.id === id);
+            onGet?.(getCalls.length, thread);
+            return thread;
           },
           modify(_userId, id, body) { modificationCalls.push({ id, body }); },
           trash(_userId, id) { trashCalls.push(id); },
@@ -95,6 +107,14 @@ function harness({ threads = [], properties = {}, now = 100 * DAY_MS, failedIds 
         return trigger;
       },
     },
+    LockService: {
+      getScriptLock() {
+        return {
+          tryLock(timeout) { lockCalls.push(timeout); return lockAvailable; },
+          releaseLock() { releasedLocks += 1; },
+        };
+      },
+    },
     Date: scriptDate,
     console: { log(value) { logEntries.push(JSON.parse(value)); } },
   };
@@ -109,6 +129,8 @@ function harness({ threads = [], properties = {}, now = 100 * DAY_MS, failedIds 
     getCalls,
     trashCalls,
     modificationCalls,
+    lockCalls,
+    get releasedLocks() { return releasedLocks; },
   };
 }
 
@@ -120,6 +142,7 @@ test('retention setup creates one daily trigger and leaves cleanup disabled', ()
   assert.equal(state.triggerList[0].days, 1);
   assert.equal(state.triggerList[0].hour, 2);
   assert.equal(state.propertyValues.get('aps_contact_retention_enabled'), 'false');
+  assert.equal(state.propertyValues.get('aps_contact_retention_dry_run_completed'), 'false');
   assert.equal(state.getCalls.length, 0, 'setup does not inspect or move mailbox threads');
   assert.deepEqual(state.logEntries.at(-1), {
     event: 'contact_email_retention_setup',
@@ -145,6 +168,11 @@ test('disabled processing records a dry run without moving aged threads', () => 
   assert.equal(result.trashed, 0);
   assert.deepEqual(state.trashCalls, []);
   assert.equal(state.logEntries[0].active, false);
+  assert.equal(state.propertyValues.get('aps_contact_retention_dry_run_completed'), 'true');
+  assert.deepEqual(JSON.parse(JSON.stringify(state.getCalls[0].options)), {
+    format: 'metadata',
+    metadataHeaders: ['From', 'To', 'Subject'],
+  });
 });
 
 test('enabled processing moves only an aged matching thread to Trash', () => {
@@ -164,6 +192,58 @@ test('enabled processing moves only an aged matching thread to Trash', () => {
   assert.deepEqual(state.trashCalls, ['closed-thread']);
   assert.equal(result.trashed, 1);
   assert.equal(state.propertyValues.has('aps_contact_closed_at_closed-thread'), false);
+  assert.equal(state.getCalls.length, 2, 'an aged thread is checked again before moving to Trash');
+});
+
+test('a reply found in the final metadata check removes the closed label instead of trashing', () => {
+  const now = 100 * DAY_MS;
+  const state = harness({
+    now,
+    threads: [contactThread('reopened-thread', now - 58 * DAY_MS)],
+    properties: {
+      aps_contact_retention_enabled: 'true',
+      'aps_contact_closed_at_reopened-thread': JSON.stringify({
+        closedAt: now - 58 * DAY_MS,
+        lastMessageAt: now - 58 * DAY_MS,
+      }),
+    },
+    onGet(callNumber, thread) {
+      if (callNumber === 2) {
+        thread.messages.push(contactThread('reply', now - 1).messages[0]);
+      }
+    },
+  });
+
+  const result = state.mock.processClosedContactEmails();
+  assert.deepEqual(state.trashCalls, []);
+  assert.deepEqual(JSON.parse(JSON.stringify(state.modificationCalls)), [{
+    id: 'reopened-thread',
+    body: { removeLabelIds: [LABEL_ID] },
+  }]);
+  assert.equal(result.reopened, 1);
+});
+
+test('removing the closed label before the final check prevents moving the thread to Trash', () => {
+  const now = 100 * DAY_MS;
+  const state = harness({
+    now,
+    threads: [contactThread('unlabeled-thread', now - 58 * DAY_MS)],
+    properties: {
+      aps_contact_retention_enabled: 'true',
+      'aps_contact_closed_at_unlabeled-thread': JSON.stringify({
+        closedAt: now - 58 * DAY_MS,
+        lastMessageAt: now - 58 * DAY_MS,
+      }),
+    },
+    onGet(callNumber, thread) {
+      if (callNumber === 2) thread.messages.forEach((message) => { message.labelIds = []; });
+    },
+  });
+
+  const result = state.mock.processClosedContactEmails();
+  assert.deepEqual(state.trashCalls, []);
+  assert.equal(result.skipped, 1);
+  assert.equal(state.propertyValues.has('aps_contact_closed_at_unlabeled-thread'), false);
 });
 
 test('a newer reply removes the closed label and restarts the retention clock', () => {
@@ -208,6 +288,31 @@ test('dry-run processing never changes Gmail labels', () => {
   assert.deepEqual(state.trashCalls, []);
 });
 
+test('a concurrent run fails before it reads Gmail and does not release an unacquired lock', () => {
+  const state = harness({ lockAvailable: false });
+  assert.throws(() => state.mock.processClosedContactEmails(), /another cleanup run is active/i);
+  assert.deepEqual(state.lockCalls, [5000]);
+  assert.equal(state.listCalls.length, 0);
+  assert.equal(state.releasedLocks, 0);
+  assert.deepEqual(state.logEntries, [{ event: 'contact_email_retention_lock_busy' }]);
+});
+
+test('enabling cleanup requires a successful dry run; pausing requires another dry run', () => {
+  const state = harness();
+  state.mock.setupContactEmailRetention();
+  assert.throws(() => state.mock.enableContactEmailRetention(), /successful dry run/i);
+  assert.equal(state.propertyValues.get('aps_contact_retention_enabled'), 'false');
+
+  state.mock.processClosedContactEmails();
+  state.mock.enableContactEmailRetention();
+  assert.equal(state.propertyValues.get('aps_contact_retention_enabled'), 'true');
+
+  state.mock.pauseContactEmailRetention();
+  assert.equal(state.propertyValues.get('aps_contact_retention_enabled'), 'false');
+  assert.equal(state.propertyValues.get('aps_contact_retention_dry_run_completed'), 'false');
+  assert.throws(() => state.mock.enableContactEmailRetention(), /successful dry run/i);
+});
+
 test('removing the label clears its stored closure timestamp', () => {
   const state = harness({
     threads: [],
@@ -239,6 +344,8 @@ test('thread failures are visible without logging thread IDs or message content'
   const log = JSON.stringify(state.logEntries);
   assert.match(log, /"failed":1/);
   assert.doesNotMatch(log, /private-thread-id|private message data/);
+  assert.equal(state.propertyValues.get('aps_contact_retention_dry_run_completed'), 'false');
+  assert.equal(state.releasedLocks, 1);
 });
 
 test('manifest requests only the scopes needed to read, move matching mail and schedule a trigger', () => {
