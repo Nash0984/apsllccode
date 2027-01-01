@@ -29,7 +29,7 @@ export default function SnapFy2027Triage() {
         States cover the other 75 percent. In county-administered systems, check how State law splits it with counties.
       </p>
       <p>
-        The same staff also face new Medicaid work. Renewals for adults in the expansion group moved to every 6 months
+        The same staff also face new Medicaid work. Adults in the expansion group now renew every 6 months,
         for renewals scheduled on or after January 1, 2027 (<Cite href={SOURCES.pl11921}>P.L. 119-21, sec. 71107</Cite>). The work
         requirement also began January 1, 2027, with exceptions for some States. See our{' '}
         <Link className="usa-link" to="/guides/medicaid-community-engagement-operational-readiness">Medicaid work requirement guide</Link>.

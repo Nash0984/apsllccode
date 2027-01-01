@@ -5,7 +5,7 @@ Each tool's code lives under `src/tools`; its page sits in `src/pages/tools`. Th
 - Source records (December 19, 2026): `source-record.ts`, `source-changes.json`, the `checkedOn` and archived-copy fields described under "Sources" below, and the source fixes listed in `source-changes.json`.
 - The glossary's `schema/parameters.json` gives each rule value a term card shows a `last_verified_date`, the day it was read in its primary source (2026-12-19), and `text-message-sources.ts` gives each text message source its `checkedOn`.
 - The form checker's offline copy and page say "the agency that runs SNAP or Medicaid where you live can ask for more" in place of naming States and counties.
-- January 1, 2027: the Medicare rule in `benefits-by-immigration-status/crosswalk.json`, the Medicaid work rule entry in `medical-exemption-form-checker/form-checks.json` and the community engagement staff note in the glossary's `schema/bindings.json` say in the past tense that the January 1, 2027 dates have come.
+- January 1, 2027: the Medicare rule in `benefits-by-immigration-status/crosswalk.json` and the Medicaid work rule entry in `medical-exemption-form-checker/form-checks.json` say in the past tense that the January 1, 2027 dates have come.
 
 
 ## Copied code
