@@ -337,6 +337,12 @@ function parseAudience(value: string | null): 'all' | AudienceId {
   return value === 'residents' || value === 'navigators' || value === 'agencies' ? value : 'all';
 }
 
+const RUNTIME_BADGE_LABELS: Record<RuntimeId, string> = {
+  browser: 'In your browser',
+  'own-site': 'Opens on its own site',
+  walkthroughs: 'Walkthrough recordings',
+};
+
 function ToolLink({ tool, links, className, testId, children }: { tool: Tool; links: ToolLinks; className?: string; testId?: string; children: ReactNode }) {
   if (tool.linkId) {
     const address = links[tool.linkId];
@@ -493,6 +499,11 @@ export default function Tools() {
       <ul className="tools-list" aria-label="Tools">
         {visibleTools.map((tool) => (
           <li key={tool.id} className="tools-item" data-page-section>
+            <p className="tools-card-badges">
+              <span className={`tools-badge tools-badge--${tool.runtime}`}>
+                {RUNTIME_BADGE_LABELS[tool.runtime]}
+              </span>
+            </p>
             <h2 id={tool.id}><ToolLink tool={tool} links={links}>{tool.name}</ToolLink></h2>
             <p className="tools-purpose">{tool.purpose}</p>
             <details className="tools-details">

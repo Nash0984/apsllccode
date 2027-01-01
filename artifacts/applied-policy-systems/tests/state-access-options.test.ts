@@ -371,7 +371,7 @@ test('the guide does not claim every value is quoted or that a missing jurisdict
 });
 
 test('long source addresses in the guide wrap, so the page needs no sideways scrolling at 320 px', () => {
-  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/pages/guides/guides.css', import.meta.url), 'utf8');
   const rule = css.slice(css.indexOf('.guide-body a {'));
   assert.ok(css.includes('.guide-body a {'));
   assert.ok(rule.slice(0, rule.indexOf('}')).includes('overflow-wrap: anywhere'));

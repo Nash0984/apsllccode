@@ -1,11 +1,12 @@
 /* Interactive Rules API explorer on /tools/rules-api-guide. */
 .rules-playground {
   margin: 2rem 0;
-  padding: 1.5rem;
-  border: 1px solid var(--rule);
+  padding: 1.65rem;
+  border: 1px solid var(--aps-border);
   border-top: 4px solid var(--aps-teal);
-  border-radius: 4px;
-  background: var(--surface);
+  border-radius: var(--aps-radius-md);
+  background: var(--aps-surface);
+  box-shadow: var(--aps-shadow-sm);
 }
 .rules-playground h2 {
   margin-top: 0;
@@ -93,7 +94,7 @@
 .rules-playground__copy-status {
   font-size: .9rem;
   font-weight: 700;
-  color: #0e4f5c;
+  color: var(--aps-teal-deep);
   min-width: 0;
 }
 .rules-playground__hits {

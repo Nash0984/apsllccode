@@ -7,9 +7,11 @@
 .site-page-head .usa-intro { font-family: "Public Sans Web", "Segoe UI", system-ui, sans-serif; font-size: 1.125rem; line-height: 1.55; }
 .site-page-head__note { margin: 0; color: #565c65; }
 
-.usa-button:not(.usa-button--outline):not(.usa-button--unstyled):not(.usa-button--accent-warm):not(:disabled):not(.site-cta *):not(.site-hero *) { border-color: #0e4f5c; background-color: #0e4f5c; border-radius: 4px; }
+.usa-button:not(.usa-button--outline):not(.usa-button--unstyled):not(.usa-button--accent-warm):not(:disabled):not(.site-cta *):not(.site-hero *) { border-color: var(--aps-teal-deep); background-color: var(--aps-teal-deep); border-radius: var(--aps-radius-sm); }
+.usa-button:not(.usa-button--outline):not(.usa-button--unstyled):not(.usa-button--accent-warm):not(:disabled):not(.site-cta *):not(.site-hero *):hover { border-color: var(--aps-teal-deep-hover); background-color: var(--aps-teal-deep-hover); }
 .usa-button--outline:not(.usa-button--inverse):not(:disabled),
-.usa-button--outline:not(.usa-button--inverse):not(:disabled):visited { border-radius: 4px; color: #0e4f5c; box-shadow: inset 0 0 0 2px #0e4f5c; }
+.usa-button--outline:not(.usa-button--inverse):not(:disabled):visited { border-radius: var(--aps-radius-sm); color: var(--aps-teal-deep); box-shadow: inset 0 0 0 2px var(--aps-teal-deep); }
+.usa-button--outline:not(.usa-button--inverse):not(:disabled):hover { color: var(--aps-teal-deep-hover); background-color: var(--aps-surface-tint); box-shadow: inset 0 0 0 2px var(--aps-teal-deep-hover); }
 
 /* One reading size on every page. */
 main { font-size: 1.0625rem; }
