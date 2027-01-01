@@ -2,10 +2,10 @@
 
 ## Current baseline — December 31, 2026 (America/New_York)
 
-**Bottom line:** the local `fix/aps-repository-quality` branch is based on
-GitHub `main` at `59b384f38453a57f194b62342cc7bee6a66a6327`. The website,
-privacy, tests and documentation changes remain local and uncommitted. No
-pull request, push, merge or deployment was made for this work.
+**Bottom line:** the `fix/aps-repository-quality` branch is based on GitHub
+`main` at `59b384f38453a57f194b62342cc7bee6a66a6327`. The website, privacy,
+tests and supporting documentation changes have not been merged or deployed.
+The production site still serves that `main` commit.
 
 ### Current verification and live state
 

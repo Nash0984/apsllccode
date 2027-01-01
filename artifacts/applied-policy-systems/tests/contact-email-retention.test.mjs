@@ -290,11 +290,44 @@ test('dry-run processing never changes Gmail labels', () => {
 
 test('a concurrent run fails before it reads Gmail and does not release an unacquired lock', () => {
   const state = harness({ lockAvailable: false });
-  assert.throws(() => state.mock.processClosedContactEmails(), /another cleanup run is active/i);
+  assert.throws(() => state.mock.processClosedContactEmails(), /another retention operation is active/i);
   assert.deepEqual(state.lockCalls, [5000]);
   assert.equal(state.listCalls.length, 0);
   assert.equal(state.releasedLocks, 0);
   assert.deepEqual(state.logEntries, [{ event: 'contact_email_retention_lock_busy' }]);
+});
+
+test('pause does not report success while a cleanup run holds the script lock', () => {
+  const state = harness({
+    lockAvailable: false,
+    properties: {
+      aps_contact_retention_enabled: 'true',
+      aps_contact_retention_dry_run_completed: 'true',
+    },
+  });
+
+  assert.throws(() => state.mock.pauseContactEmailRetention(), /another retention operation is active/i);
+  assert.equal(state.propertyValues.get('aps_contact_retention_enabled'), 'true');
+  assert.equal(state.propertyValues.get('aps_contact_retention_dry_run_completed'), 'true');
+  assert.deepEqual(state.lockCalls, [5000]);
+  assert.equal(state.releasedLocks, 0);
+});
+
+test('enable does not change state while a cleanup run holds the script lock', () => {
+  const state = harness({
+    lockAvailable: false,
+    properties: {
+      aps_contact_retention_enabled: 'false',
+      aps_contact_retention_dry_run_completed: 'true',
+    },
+  });
+  state.mock.setupContactEmailRetention();
+
+  assert.throws(() => state.mock.enableContactEmailRetention(), /another retention operation is active/i);
+  assert.equal(state.propertyValues.get('aps_contact_retention_enabled'), 'false');
+  assert.equal(state.propertyValues.get('aps_contact_retention_dry_run_completed'), 'true');
+  assert.deepEqual(state.lockCalls, [5000]);
+  assert.equal(state.releasedLocks, 0);
 });
 
 test('enabling cleanup requires a successful dry run; pausing requires another dry run', () => {

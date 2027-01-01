@@ -21,10 +21,13 @@ messages or labels have been changed.
   after its first daily check. A new reply removes the closed label and resets
   the timer; apply the label again only after the conversation is closed.
 - The script uses a script-wide lock to prevent overlapping cleanup runs. It
-  checks an aged conversation's metadata again immediately before moving it to
-  Trash. Gmail does not make that read-and-trash sequence atomic, so a reply
-  arriving after the final check can still race with the move. If that risk is
-  unacceptable, do not enable automatic cleanup.
+  applies the same lock to enable and pause actions, so a successful pause
+  waits for an active run to finish before disabling future moves. If the lock
+  stays busy for five seconds, the control action fails without changing state.
+  It also checks an aged conversation's metadata again immediately before
+  moving it to Trash. Gmail does not make that read-and-trash sequence atomic,
+  so a reply arriving after the final check can still race with the move. If
+  that risk is unacceptable, do not enable automatic cleanup.
 - Gmail normally purges Trash after 30 days, but Workspace retention settings
   and legal holds can extend that period. The script itself does not permanently
   delete messages.
@@ -62,7 +65,9 @@ messages or labels have been changed.
 7. Only after those counts look right, choose `enableContactEmailRetention` and
    select **Run**. The script refuses to enable cleanup until a dry run
    completes successfully. Run `pauseContactEmailRetention` to stop future
-   moves; pausing requires another dry run before re-enabling.
+   moves. A successful pause waits for any active run to finish; if the lock
+   remains busy, the function fails visibly and you must run it again. Pausing
+   requires another dry run before re-enabling.
 8. After activation, apply `APS-Contact-Closed` only when a new contact
    conversation is resolved. A new reply removes the label; apply it again only
    after the conversation is closed.

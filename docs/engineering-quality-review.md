@@ -2,10 +2,10 @@
 
 ## Current baseline — December 31, 2026
 
-**Bottom line:** the APS public-site changes are complete on a local branch and
-passed the full local verification run. The branch is based on current GitHub
-`main` at `59b384f38453a57f194b62342cc7bee6a66a6327`; the changes are not pushed
-or deployed. The live production site still serves that `main` commit.
+**Bottom line:** the APS public-site changes are on a feature branch and passed
+the full local verification run. The branch is based on GitHub `main` at
+`59b384f38453a57f194b62342cc7bee6a66a6327`; the changes are not merged or
+deployed. The live production site still serves that `main` commit.
 
 ### Current site and data flows
 
@@ -13,7 +13,7 @@ or deployed. The live production site still serves that `main` commit.
 | --- | --- | --- |
 | APS public site | The site has no tracking cookies or analytics scripts. Contact submissions go through Turnstile and the private `aps-mailer` Worker; the site has no contact-submission database. | Cloudflare keeps standard request logs. The production `GEMINI_API_KEY` variable remains configured but has no runtime reference in this repository. |
 | EITC residence questions | Residence answers are handled in the browser; the tests cover eligible, ineligible, and unresolved paths. Unresolved answers do not become a false eligibility result. | The residence tests passed, but this is not a tax return or a substitute for the IRS rules. |
-| Prepared email cleanup | The Apps Script is not installed or active. It reads metadata for labeled contact threads and, if enabled after a reviewed dry run, moves eligible threads to Trash. | No mailbox was accessed. The broad Gmail permission and a non-atomic reply-versus-Trash race remain material risks; the privacy page says cleanup is inactive and makes no fixed deletion promise. |
+| Prepared email cleanup | The Apps Script is not installed or active. It reads metadata for labeled contact threads and, if enabled after a reviewed dry run, moves eligible threads to Trash. Cleanup and its enable/pause controls share a script lock; eligible threads get a final metadata check. | No mailbox was accessed. The broad Gmail permission and non-atomic reply-versus-Trash race remain material risks; the privacy page says cleanup is inactive and makes no fixed deletion promise. |
 | Legacy AI resources | The repository no longer contains the retired `/api/ai/*` routes or their Worker code. | Cloudflare still lists the `aps-ai-rate-limits` Worker and a production `GEMINI_API_KEY` variable. The APS Pages project has no service binding to that Worker. Do not remove external resources without checking other consumers and owner approval. |
 | Production contact configuration | Cloudflare's production Pages config binds `MAILER` to `aps-mailer`; the Worker lists the email, recipient-budget and rate-limit bindings. Both public domains returned HTTP 200, and `GET /api/contact` reported active Turnstile settings. | Preview has no mailer or Turnstile configuration and is designed to fail closed. The live check used GET requests only; no contact submission or email was sent. |
 
@@ -35,8 +35,8 @@ or deployed. The live production site still serves that `main` commit.
 - `pnpm run smoke:aps-domains` passed for both production domains. The script
   made read-only GET requests; it did not submit the contact form.
 - No dependency or lockfile changed. No personal-portfolio files changed.
-- No Cloudflare configuration, secret, Worker, mailbox, remote GitHub branch or
-  deployment was modified by this review.
+- No Cloudflare configuration, secret, Worker, mailbox or production deployment
+  was modified by this review.
 
 ## Historical record
 

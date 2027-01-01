@@ -20,6 +20,7 @@
 - [Node runtime version policy](node-runtime-version-policy.md) — target the current suitable LTS everywhere; keep the runtime guard on every package command.
 - [Contact alert scope](contact-alert-privacy.md) — owner does not want a separate webhook-based contact alert destination; do not add one unless requested.
 - [Contact verification limits](contact-verification-boundaries.md) — managed challenges reduce abuse; provider token reuse detection is not a globally atomic replay barrier.
+- [Contact retention locking](contact-retention-locking.md) — serialize cleanup, enable and pause through the same Apps Script lock; a pause must not return during a move-capable run.
 - [Print pagination validation](print-pagination-validation.md) — verify actual A4 and Letter PDF pages; screen geometry and keep-together CSS alone do not prove pagination.
 - [JAWN rule-body inventory](rule-body-inventory.md) — the user expects 5,000–10,000 rule bodies to find; record this as scope, not as a verified count.
 - [Current-source review](source-review-freshness.md) — use today's code captures; older code snapshots need approval, not historical non-code context; today is America/New_York.

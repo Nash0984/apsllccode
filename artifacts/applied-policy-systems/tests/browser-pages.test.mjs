@@ -569,11 +569,14 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     assert.equal(await filtersToggle.isVisible(), true, 'phone filter control is compact');
     assert.equal(await filtersToggle.getAttribute('aria-expanded'), 'false', 'phone filters start closed');
     assert.equal(await filtersPanel.isVisible(), false, 'closed filters leave the tool list visible sooner');
-    await filtersToggle.click();
+    await filtersToggle.focus();
+    await tool.keyboard.press('Enter');
     assert.equal(await filtersToggle.getAttribute('aria-expanded'), 'true', 'opening filters updates their state');
     assert.equal(await filtersPanel.isVisible(), true, 'the search and filter controls open together');
     assert.equal(await tool.getByTestId('input-tools-search').isVisible(), true, 'search remains available in the panel');
-    await tool.getByTestId('button-filter-runs-browser').click();
+    const browserFilter = tool.getByTestId('button-filter-runs-browser');
+    await browserFilter.focus();
+    await tool.keyboard.press('Space');
     await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 7 of 13 tools' }).waitFor();
     assert.equal(await tool.locator('.tools-list > li').count(), 7, 'the mobile filter updates the results');
 

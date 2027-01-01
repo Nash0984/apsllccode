@@ -20,6 +20,7 @@ const RETENTION_CONFIG = Object.freeze({
   subjectPrefix: "New inquiry:",
   trashAfterDays: 58,
   triggerHour: 2,
+  lockTimeoutMs: 5000,
 });
 
 const RETENTION_PROPERTY_PREFIX = "aps_contact_closed_at_";
@@ -61,27 +62,45 @@ function setupContactEmailRetention() {
 
 /** Enable moving eligible threads to Trash after a reviewed dry run. */
 function enableContactEmailRetention() {
-  const properties = PropertiesService.getScriptProperties();
-  if (properties.getProperty(RETENTION_DRY_RUN_PROPERTY) !== "true") {
-    throw new Error("Run a successful dry run and review its counts before enabling cleanup.");
-  }
-  const triggerExists = ScriptApp.getProjectTriggers().some(
-    (trigger) => trigger.getHandlerFunction() === "processClosedContactEmails",
-  );
-  if (!triggerExists) {
-    throw new Error("Run setupContactEmailRetention() before enabling cleanup.");
-  }
-  getClosedLabel_();
-  properties.setProperty(RETENTION_ACTIVE_PROPERTY, "true");
-  console.log(JSON.stringify({ event: "contact_email_retention_enabled" }));
+  withRetentionLock_(() => {
+    const properties = PropertiesService.getScriptProperties();
+    if (properties.getProperty(RETENTION_DRY_RUN_PROPERTY) !== "true") {
+      throw new Error("Run a successful dry run and review its counts before enabling cleanup.");
+    }
+    const triggerExists = ScriptApp.getProjectTriggers().some(
+      (trigger) => trigger.getHandlerFunction() === "processClosedContactEmails",
+    );
+    if (!triggerExists) {
+      throw new Error("Run setupContactEmailRetention() before enabling cleanup.");
+    }
+    getClosedLabel_();
+    properties.setProperty(RETENTION_ACTIVE_PROPERTY, "true");
+    console.log(JSON.stringify({ event: "contact_email_retention_enabled" }));
+  });
 }
 
-/** Stop future moves to Trash without removing the daily review trigger. */
+/** Finish any active run, then stop future moves without removing the daily trigger. */
 function pauseContactEmailRetention() {
-  const properties = PropertiesService.getScriptProperties();
-  properties.setProperty(RETENTION_ACTIVE_PROPERTY, "false");
-  properties.setProperty(RETENTION_DRY_RUN_PROPERTY, "false");
-  console.log(JSON.stringify({ event: "contact_email_retention_paused" }));
+  withRetentionLock_(() => {
+    const properties = PropertiesService.getScriptProperties();
+    properties.setProperty(RETENTION_ACTIVE_PROPERTY, "false");
+    properties.setProperty(RETENTION_DRY_RUN_PROPERTY, "false");
+    console.log(JSON.stringify({ event: "contact_email_retention_paused" }));
+  });
+}
+
+function withRetentionLock_(operation) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(RETENTION_CONFIG.lockTimeoutMs)) {
+    console.log(JSON.stringify({ event: "contact_email_retention_lock_busy" }));
+    throw new Error("Another retention operation is active. Try again after it finishes.");
+  }
+
+  try {
+    return operation();
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /**
@@ -89,17 +108,7 @@ function pauseContactEmailRetention() {
  * sender, recipient, and subject prefix are eligible to move to Trash.
  */
 function processClosedContactEmails() {
-  const lock = LockService.getScriptLock();
-  if (!lock.tryLock(5000)) {
-    console.log(JSON.stringify({ event: "contact_email_retention_lock_busy" }));
-    throw new Error("Another cleanup run is active. Run this function again after it finishes.");
-  }
-
-  try {
-    return processClosedContactEmailsWithLock_();
-  } finally {
-    lock.releaseLock();
-  }
+  return withRetentionLock_(processClosedContactEmailsWithLock_);
 }
 
 function processClosedContactEmailsWithLock_() {
