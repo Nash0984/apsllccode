@@ -59,6 +59,15 @@ checks, lint, tests, the build, the dependency audit and the Trivy scan. A
 failed check stops the build, so a failing `main` never publishes and the last
 good deployment stays live.
 
+**Read-only production check — December 31, 2026:** Cloudflare reported a
+successful production deployment from `main` at commit
+`59b384f38453a57f194b62342cc7bee6a66a6327`. The local
+`pnpm run smoke:aps-domains` check returned HTTP 200 for both public domains and
+confirmed active Turnstile settings through `GET /api/contact`. It sent no
+contact submission or email. Production has the `MAILER` service binding to
+`aps-mailer`; preview has no `MAILER` binding or Turnstile variables and fails
+closed.
+
 The retired `/api/ai/*` Gemini endpoints and `aps-ai-rate-limits` Worker code
 were removed from this repository on December 31, 2026.
 
@@ -137,12 +146,16 @@ bindings, while preview omits `MAILER` and Turnstile variables. A read-only
 `GET https://appliedpolicysystems.com/api/contact` returned HTTP `200` with
 active Turnstile configuration. No test contact submission or email was sent.
 
-## AI rate limits (removed)
+## Retired AI resources
 
-The retired `/api/ai/*` Gemini endpoints and the private `aps-ai-rate-limits`
-Worker code and Pages bindings were removed from this repository on
-December 31, 2026. The owner may remove the unused `aps-ai-rate-limits` Worker
-and `GEMINI_API_KEY` Pages secret from the Cloudflare dashboard after release.
+The `/api/ai/*` endpoints, `aps-ai-rate-limits` Worker code and APS Pages
+service bindings were removed from this repository on December 31, 2026. A
+read-only Cloudflare check on that date found the `aps-ai-rate-limits` Worker
+still registered, and the production Pages project still listed `GEMINI_API_KEY`.
+The current repository has no runtime reference to that variable or Worker.
+The check did not read the key value or inspect unrelated projects. Do not
+remove either Cloudflare resource until the owner confirms that no other
+consumer depends on it and approves the change.
 
 The mail Worker reference command is:
 

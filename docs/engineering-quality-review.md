@@ -1,6 +1,46 @@
 # Engineering quality review
 
-## Current baseline — November 19, 2026
+## Current baseline — December 31, 2026
+
+**Bottom line:** the APS public-site changes are on a feature branch and passed
+the full local verification run. The branch is based on GitHub `main` at
+`59b384f38453a57f194b62342cc7bee6a66a6327`; the changes are not merged or
+deployed. The live production site still serves that `main` commit.
+
+### Current site and data flows
+
+| Area | Verified behavior | Current boundary |
+| --- | --- | --- |
+| APS public site | The site has no tracking cookies or analytics scripts. Contact submissions go through Turnstile and the private `aps-mailer` Worker; the site has no contact-submission database. | Cloudflare keeps standard request logs. The production `GEMINI_API_KEY` variable remains configured but has no runtime reference in this repository. |
+| EITC residence questions | Residence answers are handled in the browser; the tests cover eligible, ineligible, and unresolved paths. Unresolved answers do not become a false eligibility result. | The residence tests passed, but this is not a tax return or a substitute for the IRS rules. |
+| Prepared email cleanup | The Apps Script reads metadata for labeled contact threads and, if enabled after a reviewed dry run, moves eligible threads to Trash. Cleanup and its enable/pause controls share a script lock; eligible threads get a final metadata check. | The mailbox installation and activation status are unverified; no mailbox was accessed. The broad Gmail permission and non-atomic reply-versus-Trash race remain material risks. The privacy page labels the status unverified and makes no fixed deletion promise. |
+| Legacy AI resources | The repository no longer contains the retired `/api/ai/*` routes or their Worker code. | Cloudflare still lists the `aps-ai-rate-limits` Worker and a production `GEMINI_API_KEY` variable. The APS Pages project has no service binding to that Worker. Do not remove external resources without checking other consumers and owner approval. |
+| Production contact configuration | Cloudflare's production Pages config binds `MAILER` to `aps-mailer`; the Worker lists the email, recipient-budget and rate-limit bindings. Both public domains returned HTTP 200, and `GET /api/contact` reported active Turnstile settings. | Preview has no mailer or Turnstile configuration and is designed to fail closed. The live check used GET requests only; no contact submission or email was sent. |
+
+### User experience and accessibility evidence
+
+- The tool filters now open from a compact, 44-pixel mobile control; desktop
+  filter controls remain visible. Category counts come from the actual tool list.
+- The public-pages browser suite passed at phone, tablet and desktop sizes,
+  including keyboard filter interaction, reset behavior, responsive layout and
+  automated accessibility checks. This is evidence, not a complete WCAG 2.2 AA
+  or assistive-technology conformance audit.
+- The privacy page names the inactive cleanup status, Gmail scope, stored
+  metadata, Trash retention limits and the remaining reply race.
+
+### Verification
+
+- `scripts/verify.sh --full` passed on Node 26, including type checks, lint,
+  tests, browser checks, builds and dependency checks.
+- `pnpm run smoke:aps-domains` passed for both production domains. The script
+  made read-only GET requests; it did not submit the contact form.
+- No dependency or lockfile changed. No personal-portfolio files changed.
+- No Cloudflare configuration, secret, Worker, mailbox or production deployment
+  was modified by this review.
+
+## Historical record
+
+### November 19, 2026 review
 
 **Bottom line:** the local engineering checks pass, but the workspace is not
 ready for a new production contact-email release. The live APS Pages handler
@@ -78,7 +118,7 @@ add no Replit runtime or CI dependency.
 - No deployment, push, merge, branch deletion, real document upload, model call,
   or real email test was performed.
 
-## Historical review record
+### Earlier historical review record
 
 The following records earlier reviews and their then-current evidence. Statements
 about absent hosting, deployment, package counts, contact activation, or unpushed

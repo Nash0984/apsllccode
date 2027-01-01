@@ -7,7 +7,7 @@ export function createDevelopmentContactHandler(mailer) {
   const onRequestPost = createContactHandler(Date.now, async () => ({
     ok: true,
     // Development has no shared Durable Object; this fingerprint is accepted only
-    // by the no-op preflight wrapper below and is never persisted or sent to Gmail.
+    // by the no-op preflight wrapper below and is never persisted or sent to the private mailer.
     tokenHash: "0".repeat(64),
   }));
   const developmentMailer = mailer ? {

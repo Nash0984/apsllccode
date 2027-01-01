@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types ./dev.mjs --email=cloudflare"
+    "dev": "node ../../scripts/check-node-runtime.mjs --preflight && node --experimental-strip-types ./dev.mjs"
   }
 }

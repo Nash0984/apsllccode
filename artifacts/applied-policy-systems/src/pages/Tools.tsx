@@ -1,4 +1,4 @@
-import { Fragment, useId, useMemo, type ReactNode } from 'react';
+import { Fragment, useId, useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { GridContainer, Icon } from '@trussworks/react-uswds';
 import { ProgramCaseVideos } from './program-case-videos';
@@ -24,10 +24,10 @@ type RuntimeId = 'browser' | 'own-site' | 'walkthroughs';
 type AudienceId = 'residents' | 'navigators' | 'agencies';
 
 const RUNTIME_FILTERS: readonly { id: 'all' | RuntimeId; label: string }[] = [
-  { id: 'all', label: 'All (13)' },
-  { id: 'browser', label: 'In your browser (7)' },
-  { id: 'own-site', label: 'Opens on its own site (5)' },
-  { id: 'walkthroughs', label: 'Walkthrough recordings (1)' },
+  { id: 'all', label: 'All' },
+  { id: 'browser', label: 'In your browser' },
+  { id: 'own-site', label: 'Opens on its own site' },
+  { id: 'walkthroughs', label: 'Walkthrough recordings' },
 ];
 
 const AUDIENCE_FILTERS: readonly { id: 'all' | AudienceId; label: string }[] = [
@@ -324,6 +324,10 @@ const TOOLS: Tool[] = [
   },
 ];
 
+function runtimeFilterCount(id: 'all' | RuntimeId) {
+  return id === 'all' ? TOOLS.length : TOOLS.filter((tool) => tool.runtime === id).length;
+}
+
 function parseRuntime(value: string | null): 'all' | RuntimeId {
   return value === 'browser' || value === 'own-site' || value === 'walkthroughs' ? value : 'all';
 }
@@ -345,9 +349,11 @@ function ToolLink({ tool, links, className, testId, children }: { tool: Tool; li
 export default function Tools() {
   const links = useToolLinks();
   const [searchParams, setSearchParams] = useSearchParams();
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const searchId = useId();
   const runsLabelId = useId();
   const audienceLabelId = useId();
+  const filtersPanelId = useId();
 
   const activeRuns = parseRuntime(searchParams.get('runs'));
   const activeAudience = parseAudience(searchParams.get('audience'));
@@ -393,46 +399,65 @@ export default function Tools() {
       </header>
 
       <search aria-label="Filter tools" className="tools-filter-bar" data-testid="tools-filter-bar">
-        <div className="tools-filter-row" role="group" aria-labelledby={runsLabelId}>
-          <p id={runsLabelId} className="tools-filter-label">Where it runs</p>
-          {RUNTIME_FILTERS.map((filter) => (
-            <button
-              key={filter.id}
-              type="button"
-              className="tools-filter-chip"
-              aria-pressed={activeRuns === filter.id}
-              onClick={() => { updateFilters(filter.id, activeAudience, searchQuery); }}
-              data-testid={`button-filter-runs-${filter.id}`}
-            >
-              {filter.label}
-            </button>
-          ))}
-        </div>
-        <div className="tools-filter-row" role="group" aria-labelledby={audienceLabelId}>
-          <p id={audienceLabelId} className="tools-filter-label">Who it is for</p>
-          {AUDIENCE_FILTERS.map((filter) => (
-            <button
-              key={filter.id}
-              type="button"
-              className="tools-filter-chip"
-              aria-pressed={activeAudience === filter.id}
-              onClick={() => { updateFilters(activeRuns, filter.id, searchQuery); }}
-              data-testid={`button-filter-audience-${filter.id}`}
-            >
-              {filter.label}
-            </button>
-          ))}
-        </div>
-        <div className="tools-filter-search">
-          <label className="usa-label" htmlFor={searchId}>Search tools</label>
-          <input
-            id={searchId}
-            type="search"
-            className="usa-input"
-            value={searchQuery}
-            onChange={(event) => { updateFilters(activeRuns, activeAudience, event.target.value); }}
-            data-testid="input-tools-search"
-          />
+        <button
+          type="button"
+          className="tools-filter-toggle"
+          aria-expanded={mobileFiltersOpen}
+          aria-controls={filtersPanelId}
+          onClick={() => { setMobileFiltersOpen((open) => !open); }}
+          data-testid="button-toggle-tool-filters"
+        >
+          <span>Filter and search tools</span>
+          <span className="tools-filter-toggle-hint" aria-hidden="true">
+            {hasActiveFilter ? 'Filters active' : 'Choose filters'}
+          </span>
+        </button>
+        <div
+          id={filtersPanelId}
+          className={`tools-filter-controls${mobileFiltersOpen ? ' tools-filter-controls--open' : ''}`}
+          data-testid="tools-filter-controls"
+        >
+          <div className="tools-filter-row" role="group" aria-labelledby={runsLabelId}>
+            <p id={runsLabelId} className="tools-filter-label">Where it runs</p>
+            {RUNTIME_FILTERS.map((filter) => (
+              <button
+                key={filter.id}
+                type="button"
+                className="tools-filter-chip"
+                aria-pressed={activeRuns === filter.id}
+                onClick={() => { updateFilters(filter.id, activeAudience, searchQuery); }}
+                data-testid={`button-filter-runs-${filter.id}`}
+              >
+                {filter.label} ({runtimeFilterCount(filter.id)})
+              </button>
+            ))}
+          </div>
+          <div className="tools-filter-row" role="group" aria-labelledby={audienceLabelId}>
+            <p id={audienceLabelId} className="tools-filter-label">Who it is for</p>
+            {AUDIENCE_FILTERS.map((filter) => (
+              <button
+                key={filter.id}
+                type="button"
+                className="tools-filter-chip"
+                aria-pressed={activeAudience === filter.id}
+                onClick={() => { updateFilters(activeRuns, filter.id, searchQuery); }}
+                data-testid={`button-filter-audience-${filter.id}`}
+              >
+                {filter.label}
+              </button>
+            ))}
+          </div>
+          <div className="tools-filter-search">
+            <label className="usa-label" htmlFor={searchId}>Search tools</label>
+            <input
+              id={searchId}
+              type="search"
+              className="usa-input"
+              value={searchQuery}
+              onChange={(event) => { updateFilters(activeRuns, activeAudience, event.target.value); }}
+              data-testid="input-tools-search"
+            />
+          </div>
         </div>
         <div className="tools-filter-meta">
           <p role="status" aria-live="polite" data-testid="text-tools-count">

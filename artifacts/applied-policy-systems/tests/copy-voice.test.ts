@@ -319,8 +319,14 @@ test("public summaries do not promise inactive mailbox cleanup or stale tool cou
   assert.doesNotMatch(home, /Four additional systems/);
   assert.doesNotMatch(metadata, /open 3 tools on their own sites/);
   assert.match(metadata, /the status of the planned inbox cleanup/);
-  assert.match(privacy, /The cleanup is not active yet/);
-  assert.match(privacy, /Gmail normally removes\s+messages from Trash after 30 more days/);
+  assert.match(privacy, /Mailbox cleanup status is unverified/);
+  assert.match(privacy, /cannot currently verify whether cleanup is installed or enabled/);
+  assert.match(privacy, /If installed and used, the script stores matching Gmail thread IDs and message timestamps, plus flags showing\s+whether cleanup is active and whether a dry run completed/);
+  assert.match(privacy, /does not store message bodies, header values,\s+names or email addresses/);
+  assert.match(privacy, /If authorized, its Gmail permission applies to the whole mailbox and includes reading, composing and sending\s+messages/);
+  assert.match(privacy, /only modifies matching, labeled\s+conversations/);
+  assert.match(privacy, /Gmail normally removes messages from Trash after 30 more days/);
+  assert.match(privacy, /reply that arrives\s+after that final check could still be moved/);
   assert.doesNotMatch(privacy, /retain the email for up to 90 days and then\s+delete it/);
 });
 

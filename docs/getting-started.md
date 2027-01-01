@@ -60,21 +60,29 @@ The LLC API development entrypoint runs the Pages Functions locally. Those
 functions remain in `artifacts/applied-policy-systems/functions/` so Cloudflare
 discovers them alongside the LLC site.
 
-The API gateway command enables the development backup with `--email=cloudflare`.
-It reuses the existing private `aps-mailer` service through the installed
-Wrangler tooling and standard Cloudflare authentication, not a platform CLI
-or connector SDK. No additional dependency or email provider is required.
-Startup uses a non-sending GET readiness check; missing access is reported
-explicitly, leaves contact delivery unavailable and does not take the API down.
-Omitting the flag disables development delivery and returns an honest
-unavailable response. Production mailer bindings are unchanged; development
-sends share the Worker's recipient budget. Do not send test mail without approval.
+The API gateway starts with contact email disabled. To opt into the private
+Cloudflare mailer, run this command:
+
+```sh
+pnpm --filter @workspace/api-server run dev -- --email=cloudflare
+```
+
+This uses the existing Wrangler tooling and Cloudflare authentication; it adds
+no dependency or email provider. Startup checks the private binding with a GET
+request that does not send email. If access is unavailable, the API stays up
+and reports that delivery is unavailable. Email enabled this way shares the
+Worker's recipient budget. Do not enable it or send test mail without owner
+approval.
 
 ## AI configuration
 
-The site uses no server-side AI keys. The retired `/api/ai/*` Gemini endpoints
-and `aps-ai-rate-limits` Worker code were removed on December 31, 2026. The
-committed `.dev.vars.example` documents optional tool-link overrides for
+The repository has no server-side AI endpoints or runtime use of
+`GEMINI_API_KEY`; the retired `/api/ai/*` endpoints and `aps-ai-rate-limits`
+Worker code were removed from the repository on December 31, 2026. Cloudflare
+production still lists a `GEMINI_API_KEY` variable and an `aps-ai-rate-limits`
+Worker. This repository check did not read the key value or change either
+resource; verify other consumers and obtain owner approval before removing them.
+The committed `.dev.vars.example` documents optional tool-link overrides for
 standalone Wrangler development; `.dev.vars` is ignored by Git.
 
 ## Check the workspace

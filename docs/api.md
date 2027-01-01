@@ -44,9 +44,11 @@ Emails a contact form submission to the site owner through the `aps-mailer` Work
 * **Bot verification:** before MAILER dispatch, server-side Siteverify must accept
   the token with action `contact` and an exact configured hostname. Missing,
   invalid, expired or duplicate tokens return `400`; unconfigured/unavailable
-  verification returns `503`. Both provide direct-email guidance. The approved
-  Gmail development gateway omits Cloudflare verification explicitly in code,
-  never through a request-controlled flag.
+  verification returns `503`. Both provide direct-email guidance. The local
+  development gateway omits Cloudflare verification explicitly in code,
+  never through a request-controlled flag. Its email delivery is disabled by
+  default; see [Getting started](getting-started.md#local-previews) for the
+  explicit live-mail option and its safety boundary.
 * **Public widget configuration:** `GET /api/contact` (and `HEAD /api/contact`)
   returns `{"mode":"turnstile","siteKey":"<public key>"}` without secrets, or
   `503` when unavailable. The development gateway returns
