@@ -59,6 +59,8 @@ type Tool = {
   guides?: GuideSlug[];
   /** Its walkthrough video, the same one its own page shows. */
   video?: ToolVideo;
+  /** Set when `more` holds recordings, so the row says it has video. */
+  recordings?: true;
   /** Closed notes and media under the row: what to know before opening it, or its recordings. */
   more?: ReactNode;
 };
@@ -119,7 +121,6 @@ const TOOLS: Tool[] = [
     where: 'Runs in your browser. Nothing you type or upload is sent.',
     runtime: 'browser',
     audiences: ['residents', 'navigators', 'agencies'],
-    video: TOOL_VIDEOS['medical-exemption-form-checker'],
     guides: ['medicaid-community-engagement-operational-readiness', 'verify-what-the-rules-require'],
   },
   {
@@ -176,7 +177,6 @@ const TOOLS: Tool[] = [
     where: OWN_SITE,
     runtime: 'own-site',
     audiences: ['navigators', 'agencies'],
-    video: TOOL_VIDEOS['tax-and-benefits-policy-navigator'],
     guides: ['guardrails-that-protect-access'],
     more: (
       <details className="tools-tip">
@@ -227,7 +227,6 @@ const TOOLS: Tool[] = [
     where: OWN_SITE,
     runtime: 'own-site',
     audiences: ['navigators'],
-    video: TOOL_VIDEOS['vita-tax-preparation'],
     guides: ['verify-what-the-rules-require'],
     more: (
       <details className="tools-tip">
@@ -282,6 +281,7 @@ const TOOLS: Tool[] = [
     where: 'The recordings show practice records in a test version. It has no public address yet.',
     runtime: 'walkthroughs',
     audiences: ['residents', 'navigators', 'agencies'],
+    recordings: true,
     more: (
       <>
         <details className="tools-tip">
@@ -309,6 +309,7 @@ const TOOLS: Tool[] = [
     runtime: 'own-site',
     audiences: ['agencies'],
     guides: ['snap-fy2027-admin-match-and-error-rate-triage', 'guardrails-that-protect-access', 'access-metrics-for-ai-tools'],
+    recordings: true,
     more: (
       <>
         <details className="tools-tip">
@@ -335,6 +336,12 @@ function parseRuntime(value: string | null): 'all' | RuntimeId {
 function parseAudience(value: string | null): 'all' | AudienceId {
   return value === 'residents' || value === 'navigators' || value === 'agencies' ? value : 'all';
 }
+
+const RUNTIME_BADGE_LABELS: Record<RuntimeId, string> = {
+  browser: 'In your browser',
+  'own-site': 'Opens on its own site',
+  walkthroughs: 'Walkthrough recordings',
+};
 
 function ToolLink({ tool, links, className, testId, children }: { tool: Tool; links: ToolLinks; className?: string; testId?: string; children: ReactNode }) {
   if (tool.linkId) {
@@ -492,10 +499,15 @@ export default function Tools() {
       <ul className="tools-list" aria-label="Tools">
         {visibleTools.map((tool) => (
           <li key={tool.id} className="tools-item" data-page-section>
+            <p className="tools-card-badges">
+              <span className={`tools-badge tools-badge--${tool.runtime}`}>
+                {RUNTIME_BADGE_LABELS[tool.runtime]}
+              </span>
+            </p>
             <h2 id={tool.id}><ToolLink tool={tool} links={links}>{tool.name}</ToolLink></h2>
             <p className="tools-purpose">{tool.purpose}</p>
             <details className="tools-details">
-              <summary>{tool.video || tool.more ? 'What it covers, with video' : 'What it covers'}</summary>
+              <summary>{tool.video || tool.recordings ? 'What it covers, with video' : 'What it covers'}</summary>
               <p>{tool.answers}</p>
               <p className="tools-for"><span>For</span> {tool.forWhom}</p>
               <p className="tools-for"><span>Where</span> {tool.where}</p>

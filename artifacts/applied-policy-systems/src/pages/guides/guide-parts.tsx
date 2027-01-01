@@ -5,7 +5,7 @@ import { PageWithIndex, type PageIndexItem } from '../../components/on-this-page
 import { BackToTop } from '../../components/back-to-top';
 import { Link } from 'react-router';
 import { GridContainer } from '@trussworks/react-uswds';
-import { GUIDES, GUIDES_CHECKED_ON, guide, guidePath, type GuideSlug } from '../../content/guides';
+import { GUIDES, GUIDES_CHECKED_ON, guide, guidePath, guideTopicLabel, type GuideSlug } from '../../content/guides';
 
 /** The official pages the guides cite, one address each, so every guide links a rule the same way. */
 export const SOURCES = {
@@ -229,9 +229,12 @@ export function GuidePage({ slug, lede, sources, checked, children }: {
     <>
       <section className="site-page-head" aria-labelledby={titleId}>
         <GridContainer>
-          <p className="site-eyebrow site-eyebrow--dark">
-            <Link className="usa-link" to="/guides">Guides</Link>
-          </p>
+          <div className="guide-head-meta">
+            <p className="site-eyebrow site-eyebrow--dark">
+              <Link className="usa-link" to="/guides">Guides</Link>
+            </p>
+            <span className="guides-topic-tag">{guideTopicLabel(current.topic)}</span>
+          </div>
           <h1 id={titleId} className="font-heading-2xl margin-top-1">{current.title}</h1>
           <p className="usa-intro measure-5">{lede}</p>
           <p className="text-base-dark margin-bottom-0">
@@ -256,7 +259,7 @@ export function GuidePage({ slug, lede, sources, checked, children }: {
         >
           <h2 id="guide-next-steps-title" className="font-heading-md margin-top-0">Put this guide to work</h2>
           <div className="guide-next-steps__grid">
-            <div>
+            <div className="guide-next-steps__panel">
               <h3>Related tools</h3>
               <ul className="usa-list margin-top-0 margin-bottom-0">
                 {current.relatedTools.map((tool) => (
@@ -268,7 +271,7 @@ export function GuidePage({ slug, lede, sources, checked, children }: {
                 ))}
               </ul>
             </div>
-            <div>
+            <div className="guide-next-steps__panel">
               <h3>Work with us</h3>
               <p>
                 {current.contactTopic === 'requirements'
@@ -287,9 +290,9 @@ export function GuidePage({ slug, lede, sources, checked, children }: {
         </section>
         <nav className="margin-top-6 border-top-1px border-base-lighter padding-top-3" aria-label="Other guides">
           <h2 className="font-heading-md margin-top-0">Other guides</h2>
-          <ul className="usa-list usa-list--unstyled">
+          <ul className="guide-other-grid">
             {GUIDES.filter((item) => item.slug !== slug).map((item) => (
-              <li key={item.slug} className="margin-bottom-1">
+              <li key={item.slug}>
                 <Link className="usa-link" to={guidePath(item.slug)}>{item.title}</Link>
               </li>
             ))}

@@ -7,7 +7,7 @@
 .tools-tip > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tools-tip > p { margin: .5rem 0 0; padding-left: 1rem; border-left: 4px solid var(--rule); max-width: var(--measure-narrow); }
 /* The row actions match the tools' own primary button: 48px tall with a 6px radius. */
-.tools-action .button { min-height: 48px; padding: 0 1.5rem; border-radius: 6px; }
+.tools-action .button { min-height: 48px; padding: .55rem 1.25rem; border-radius: 6px; }
 .tools-action .button:hover { transform: none; }
 
 /* A video inside "Watch a focused walkthrough" uses the site's disclosure triangle, which turns when open, in place of the tip's "i". */
@@ -31,11 +31,12 @@ figure > p > a:only-child {
 
 /* Filter bar above the catalog: runtime, audience, and keyword filters. */
 .tools-filter-bar {
-  margin: 1.5rem 0 1rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  background: var(--surface);
+  margin: 1.5rem 0 1.25rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--aps-border);
+  border-radius: var(--aps-radius-md);
+  background: var(--aps-surface-subtle);
+  box-shadow: var(--aps-shadow-sm);
 }
 .tools-filter-toggle {
   display: none;
@@ -44,11 +45,11 @@ figure > p > a:only-child {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: .6rem .75rem;
-  border: 2px solid #0e4f5c;
-  border-radius: 4px;
-  background: #fff;
-  color: #0e4f5c;
+  padding: .6rem .85rem;
+  border: 2px solid var(--aps-teal-deep);
+  border-radius: var(--aps-radius-sm);
+  background: var(--aps-surface);
+  color: var(--aps-teal-deep);
   font: inherit;
   font-weight: 700;
   text-align: left;
@@ -86,11 +87,11 @@ figure > p > a:only-child {
 }
 .tools-filter-chip {
   min-height: 44px;
-  padding: .35rem .85rem;
-  border: 2px solid #0e4f5c;
-  border-radius: 4px;
-  background: #fff;
-  color: #0e4f5c;
+  padding: .35rem .95rem;
+  border: 2px solid var(--aps-teal-deep);
+  border-radius: var(--aps-radius-pill);
+  background: var(--aps-surface);
+  color: var(--aps-teal-deep);
   font: inherit;
   font-size: .95rem;
   font-weight: 700;
@@ -100,7 +101,7 @@ figure > p > a:only-child {
   background: var(--aps-mist);
 }
 .tools-filter-chip[aria-pressed="true"] {
-  background: #0e4f5c;
+  background: var(--aps-teal-deep);
   color: #fff;
 }
 .tools-filter-chip:focus-visible,
@@ -132,14 +133,40 @@ figure > p > a:only-child {
   align-items: center;
   justify-content: space-between;
   gap: .5rem 1rem;
-  margin-top: .75rem;
-  padding-top: .75rem;
-  border-top: 1px solid var(--rule);
+  margin-top: .85rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--aps-border);
 }
 .tools-filter-meta p {
   margin: 0;
   font-size: .95rem;
   color: var(--muted);
+}
+.tools-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+}
+.tools-badge {
+  display: inline-block;
+  padding: .2rem .65rem;
+  border-radius: var(--aps-radius-pill);
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.tools-badge--browser {
+  background: var(--aps-surface-tint);
+  color: var(--aps-teal-deep);
+}
+.tools-badge--own-site {
+  background: #edf1f5;
+  color: var(--aps-ink);
+}
+.tools-badge--walkthroughs {
+  background: #fff5d6;
+  color: #5c4300;
 }
 @media (max-width: 63.999rem) {
   .tools-filter-toggle {
@@ -155,14 +182,16 @@ figure > p > a:only-child {
 }
 .tools-empty {
   padding: 1.5rem;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  background: var(--surface);
+  border: 1px solid var(--aps-border);
+  border-radius: var(--aps-radius-md);
+  background: var(--aps-surface-subtle);
 }
 
 @media (forced-colors: active) {
-  .tools-filter-bar {
-    border-color: CanvasText;
+  .tools-filter-bar,
+  .tools-empty,
+  .tools-badge {
+    border: 1px solid CanvasText;
   }
   .tools-filter-chip {
     border-color: ButtonText;
