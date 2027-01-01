@@ -22,6 +22,7 @@ export const TOOL_VIDEOS = {
     shows:
       'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from the sample green card. Food, health and cash help come first, then picking Pennsylvania adds its own rules. The video shows what has to wait and who does not, and opens the SNAP row to show the rule and its primary sources.',
   },
+  // Off the site since January 1, 2027: it shows a 5-year recovery rule that a court set aside on December 28, 2026. Its files stay, and it comes back once it is filmed again and the owner approves it.
   'medical-exemption-form-checker': {
     file: 'medical-exemption-form-checker',
     title: 'Medical Exemption Form Checker',
@@ -36,6 +37,7 @@ export const TOOL_VIDEOS = {
     shows:
       'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the source, then eCIS, Pennsylvania\'s benefit system. The practice notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix with sources. Then the office\'s planned text message is checked, catching 3 problems: a shortened link, calling itself a notice, and a link that is not an official .gov site.',
   },
+  // Off the site since January 1, 2027: the rebuilt navigator gives different totals. Its files stay, and it comes back once it is filmed again and the owner approves it.
   'tax-and-benefits-policy-navigator': {
     file: 'tax-and-benefits-policy-navigator',
     title: 'Tax and Benefits Policy Navigator',
@@ -43,6 +45,7 @@ export const TOOL_VIDEOS = {
     shows:
       'A benefits navigator in Philadelphia helps a parent of two, starting from the Tools page and opening the policy navigator. The 40-program household screener runs on Philadelphia, Pennsylvania and federal rules with explanations written for a caseworker: one parent and two children in the household roster, wages of $2,300 a month, rent of $1,100 and heat paid, the homeowner box cleared, and the IRC section 7216 tax consent form checked. Running all programs at once estimates $3,002.87 a month in recurring benefits and $11,628.76 a year in tax credits and forgiveness, shows how SNAP, tax and Medicaid rules each group the same household differently, and displays the SNAP calculation worksheet with primary sources.',
   },
+  // Off the site since January 1, 2027: the practice site no longer opens with a choice of five roles. Its files stay, and it comes back once it is filmed again and the owner approves it.
   'vita-tax-preparation': {
     file: 'vita-tax-preparation',
     title: 'VITA Tax Preparation Practice Site',
