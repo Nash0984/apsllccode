@@ -3,7 +3,8 @@
  * quality control system videos and the tool videos marked `narrated` have sound. A test checks each `seconds` against its MP4.
  *
  * The tool videos are made by scripts/record-tool-videos. Re-run the recording after a tool changes, then update
- * its seconds here. `shows` says in words what happens on screen.
+ * its seconds here. Give a video that replaces another a new `file` that ends in its date, so no browser plays a saved copy
+ * of the old one. `shows` says in words what happens on screen.
  */
 export interface ToolVideo { file: string; title: string; seconds: number; shows: string; /** It has spoken narration, its captions are part of the picture, and it is 1920 by 1080. */ narrated?: true }
 
@@ -23,7 +24,7 @@ export const TOOL_VIDEOS = {
       'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from the sample green card. Food, health and cash help come first, then picking Pennsylvania adds its own rules. The video shows what has to wait and who does not, and opens the SNAP row to show the rule and its primary sources.',
   },
   'medical-exemption-form-checker': {
-    file: 'medical-exemption-form-checker',
+    file: 'medical-exemption-form-checker-2027-01-01',
     title: 'Medical Exemption Form Checker',
     seconds: 42,
     narrated: true,

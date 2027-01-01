@@ -40,7 +40,7 @@ test('buildVtt joins a caption that comes straight back and drops one shown for 
 test('every tool video on the site has a recording script and its files', () => {
   assert.deepEqual(VIDEOS.map((video) => video.name).sort(), Object.keys(TOOL_VIDEOS).sort());
   for (const [name, video] of Object.entries(TOOL_VIDEOS)) {
-    assert.equal(video.file, name);
+    assert.equal(video.file.replace(/-\d{4}-\d{2}-\d{2}$/u, ''), name);
     for (const file of [`${name}.mp4`, `${name}-poster.jpg`, `${name}.vtt`, `${name}.txt`]) {
       assert.ok(existsSync(path.join(videoDir, file)), `${file} is missing from public/videos`);
     }

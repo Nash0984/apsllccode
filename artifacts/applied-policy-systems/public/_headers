@@ -39,8 +39,9 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
   Cache-Control: public, max-age=86400
 
+# A video is checked for a newer copy each time, so a replaced one shows at once. A replaced video also gets a new, dated file name.
 /videos/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=0, must-revalidate
 
 /favicon.ico
   Cache-Control: public, max-age=604800
