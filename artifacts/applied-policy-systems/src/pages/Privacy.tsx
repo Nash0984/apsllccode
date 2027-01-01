@@ -79,8 +79,10 @@ export default function Privacy() {
           it, and it clears when you close the tab. A form you have the form checker read, from a PDF or a photo, is
           read in your browser with files this site serves, is never sent, and is forgotten when you leave the page.
           The glossary and the two calculators keep nothing. The planner keeps only which checklist items you ticked, in your
-          browser, until you choose Reset or clear this site's data. The one-file copies of the form checker and the glossary,
-          and anything you print, stay on your device. To get the program rules they use, the screening, the pay-change
+          browser, until you choose Reset or clear this site's data. Files you download or print from these tools stay on
+          your device and are not sent to us. The Benefits by Immigration Status summary includes the status you selected,
+          the jurisdiction if you chose one, any five-year-wait start date, program answers and source labels. Anyone with
+          access to the downloaded file can read it. To get the program rules they use, the screening, the pay-change
           calculator and the immigration status lookup each ask the rules service of the benefit and tax rules
           repository for one published release by its id. That request names only the release and the rules, never
           anything you typed. If the service doesn't answer, the tool uses a copy of the same rules that this site serves.
@@ -126,8 +128,9 @@ export default function Privacy() {
           The public Benefit and Tax Rules API at rules.appliedpolicysystems.com is hosted on Cloudflare Workers. It
           serves read-only rule definitions and accepts stateless fact payloads for rule evaluation; do not send real
           personal records. The interactive explorer on the Rules API guide sends read-only GET requests only when you
-          select Run live request; POST evaluation examples build a curl command locally without sending facts from your
-          browser. Cloudflare receives standard request details such as your IP address and user agent.
+          select Run live request. Copied settings links leave out typed search text and household facts. POST evaluation
+          examples build a curl command locally without sending facts from your browser. Cloudflare receives standard
+          request details such as your IP address and user agent.
         </p>
 
         <h2>Questions</h2>

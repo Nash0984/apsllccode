@@ -9,8 +9,13 @@ import { BackToTop } from '../components/back-to-top';
 /** The enacted law, Public Law 119-21. The Medicaid work requirement and the SNAP cost share both come from it. */
 const PUBLIC_LAW = 'https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm';
 
-/** The two guides a first-time visitor is most likely to need: what to verify, and what to ask a vendor. */
-const FEATURED_GUIDES = ['verify-what-the-rules-require', 'questions-to-ask-an-ai-vendor'] as const;
+/** The guides a first-time visitor is most likely to need right now: 2027 readiness, verification and vendor review. */
+const FEATURED_GUIDES = [
+  'medicaid-community-engagement-operational-readiness',
+  'snap-fy2027-admin-match-and-error-rate-triage',
+  'verify-what-the-rules-require',
+  'questions-to-ask-an-ai-vendor',
+] as const;
 
 export default function Home() {
   return (

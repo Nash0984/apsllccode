@@ -236,7 +236,7 @@ function buildNotFoundMarkdown(origin) {
 
 function extractMainMarkdownInBrowser(rootElement, { canonicalUrl, origin }) {
   const main = rootElement.querySelector('main') ?? rootElement;
-  const skippedTags = new Set(['SCRIPT', 'STYLE', 'SVG', 'NOSCRIPT', 'IFRAME', 'CANVAS', 'VIDEO', 'AUDIO']);
+  const skippedTags = new Set(['SCRIPT', 'STYLE', 'SVG', 'NOSCRIPT', 'IFRAME', 'CANVAS', 'VIDEO', 'AUDIO', 'SEARCH']);
   const blockTags = new Set([
     'P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'UL', 'OL',
     'TABLE', 'PRE', 'BLOCKQUOTE', 'DETAILS', 'SUMMARY', 'DL', 'DT', 'DD',

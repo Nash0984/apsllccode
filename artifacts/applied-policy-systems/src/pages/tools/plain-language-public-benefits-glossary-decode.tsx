@@ -279,16 +279,27 @@ export default function DecodeNoticeTab({
               </p>
             )}
 
-            {decoded.signals.includes('adverse_or_denial') && (
-              <p className="decode-jump-callout">
-                {isEs
-                  ? '¿Necesita calcular fechas límite para apelar o mantener beneficios? '
-                  : 'Need to calculate deadlines to appeal and keep benefits during an appeal? '}
-                <Link to="/tools/denial-cure-and-fair-hearing-calculator">
-                  {isEs ? 'Abrir Fechas límite para denegaciones y audiencias de SNAP y Medicaid' : 'Open SNAP and Medicaid Denial and Hearing Deadlines'}
-                </Link>
-              </p>
-            )}
+            {decoded.signals.includes('adverse_or_denial') && (() => {
+              const mentionsSnap = /\b(snap|food stamps?|ebt|7\s*c\.?f\.?r\.?\s*273)\b/i.test(text);
+              const mentionsMedicaid = /\b(medicaid|chip|42\s*c\.?f\.?r\.?\s*43[15])\b/i.test(text);
+              const hearingParams = new URLSearchParams({ from: 'glossary' });
+              if (mentionsSnap && mentionsMedicaid) hearingParams.set('program', 'both');
+              else if (mentionsSnap) hearingParams.set('program', 'snap');
+              else if (mentionsMedicaid) hearingParams.set('program', 'medicaid');
+              return (
+                <p className="decode-jump-callout">
+                  {isEs
+                    ? '¿Necesita calcular fechas límite para apelar o mantener beneficios? '
+                    : 'Need to calculate deadlines to appeal and keep benefits during an appeal? '}
+                  <Link
+                    to={`/tools/denial-cure-and-fair-hearing-calculator?${hearingParams.toString()}`}
+                    data-testid="link-decode-hearing-handoff"
+                  >
+                    {isEs ? 'Abrir Fechas límite para denegaciones y audiencias de SNAP y Medicaid' : 'Open SNAP and Medicaid Denial and Hearing Deadlines'}
+                  </Link>
+                </p>
+              );
+            })()}
 
             <h3>{isEs ? 'En palabras sencillas' : 'Plain-word reading'}</h3>
             <p className="decode-plain-reading" lang={textLang} data-testid="text-decode-plain-reading">

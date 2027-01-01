@@ -248,6 +248,14 @@ test("Tools lists partner change reporting at its live address, with its sample 
   assert.ok(!tools.includes("The public copy runs on a"));
 });
 
+test("Privacy explains local tool downloads and safe Rules API share links", () => {
+  const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
+  assert.match(privacy, /Files you download or print from these tools stay on\s+your device and are not sent to us\./);
+  assert.match(privacy, /The Benefits by Immigration Status summary includes the status you selected/);
+  assert.match(privacy, /Anyone with\s+access to the downloaded file can read it\./);
+  assert.match(privacy, /Copied settings links leave out typed search text and household facts\./);
+});
+
 test("Tools rows state only what the tools do: program scope, SNAP limits, policy navigator note and VITA previews", () => {
   // Dec 11, 2026: each claim below was checked against the tool's data or code.
   const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");

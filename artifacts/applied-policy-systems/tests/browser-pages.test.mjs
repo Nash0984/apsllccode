@@ -125,7 +125,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
   }
   // Walk the browser-based tools on a phone inside this site's router, including the Back button that
   // the tools drive with their own history entries.
-  const tool = await browser.newPage({ viewport: { width: 390, height: 900 } });
+  const tool = await browser.newPage({ viewport: { width: 390, height: 900 }, acceptDownloads: true });
   await tool.route('**/api/tool-links', (route) => route.fulfill({ json: { links: {} } }));
   const toolErrors = [];
   tool.on('pageerror', (error) => toolErrors.push(error.message));
@@ -611,11 +611,44 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     }
     await tool.unroute('**/api/contact');
 
+    // Phase 2: /guides topic chips, keyword search, mobile toggle, and guide next-steps callout.
+    await tool.setViewportSize({ width: 390, height: 900 });
+    await tool.goto(`${base}/guides`);
+    await tool.getByRole('heading', { level: 1, name: 'Guides for benefits and tax agencies' }).waitFor();
+    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 11 of 11 guides' }).waitFor();
+    const guidesToggle = tool.getByTestId('button-toggle-guide-filters');
+    assert.equal(await guidesToggle.isVisible(), true, 'mobile shows collapsed guides filter toggle');
+    await guidesToggle.click();
+    assert.equal(await guidesToggle.getAttribute('aria-expanded'), 'true');
+    await tool.getByTestId('button-guide-topic-readiness').click();
+    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 3 of 11 guides' }).waitFor();
+    assert.match(tool.url(), /topic=readiness/);
+    await tool.getByTestId('input-guides-search').fill('PRWORA');
+    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 1 of 11 guides' }).waitFor();
+    await tool.getByTestId('button-guides-reset-filters').click();
+    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 11 of 11 guides' }).waitFor();
+
+    await tool.goto(`${base}/guides/snap-fy2027-admin-match-and-error-rate-triage`);
+    await tool.getByRole('heading', { level: 1 }).waitFor();
+    const guideNext = tool.getByTestId('section-guide-next-steps');
+    await guideNext.waitFor();
+    assert.ok(await guideNext.getByTestId('link-guide-related-tool').count() >= 1, 'guide lists related tools');
+    assert.equal(await guideNext.getByTestId('link-guide-contact').getAttribute('href'), '/contact?topic=program-operations');
+
     const rulesRequests = [];
     const rulesPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await rulesPage.route('**/api/tool-links', (route) => route.fulfill({ json: { links: {} } }));
     await rulesPage.route('https://rules.appliedpolicysystems.com/**', (route) => {
-      rulesRequests.push(route.request().url());
+      const reqUrl = route.request().url();
+      rulesRequests.push(reqUrl);
+      const body = reqUrl.includes('/v1/releases/latest')
+        ? { version: '1.2.0', commit: '1826d6a01d961bcfd7597fb4cd83c33ccb74c6fb' }
+        : reqUrl.includes('/v1/rules?')
+          ? {
+            total: 1,
+            rules: [{ id: 'snap.state.hcsua.pa', title: 'Pennsylvania heating standard utility allowance (HSUA)' }],
+          }
+          : { rule: { id: 'snap.exp.entitled', title: 'SNAP Expedited Service' } };
       return route.fulfill({
         status: 200,
         headers: {
@@ -623,7 +656,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
           'Rules-Release-Commit': 'abc1234567890abcdef',
           'access-control-expose-headers': 'Rules-Release-Commit',
         },
-        body: JSON.stringify({ rule: { id: 'snap.exp.entitled', title: 'SNAP Expedited Service' } }),
+        body: JSON.stringify(body),
       });
     });
     try {
@@ -635,16 +668,45 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
       await rulesPage.getByTestId('pre-playground-response').filter({ hasText: 'snap.exp.entitled' }).waitFor();
       assert.equal(rulesRequests.length, 1, 'clicking Run sends one live GET request');
       assert.match(await rulesPage.getByTestId('text-playground-meta').innerText(), /200[\s\S]*abc12345/);
+      await rulesPage.getByTestId('button-playground-copy-response').waitFor();
+      await rulesPage.getByTestId('button-playground-download-response').waitFor();
+
+      await rulesPage.getByTestId('button-preset-search-pa-snap').click();
+      await rulesPage.getByTestId('input-playground-query').fill('sample utility search');
+      assert.equal(new URL(rulesPage.url()).searchParams.has('q'), false, 'typed search text stays out of the address');
+      assert.equal(await rulesPage.getByRole('button', { name: 'Copy settings link' }).count(), 1);
+      await rulesPage.getByTestId('button-playground-run').click();
+      await rulesPage.getByTestId('list-playground-search-hits').waitFor();
+      await rulesPage.getByTestId('button-hit-explain-snap.state.hcsua.pa').click();
+      await rulesPage.getByTestId('pre-playground-response').filter({ hasText: 'snap.exp.entitled' }).waitFor();
+      assert.ok(rulesRequests.some((reqUrl) => reqUrl.includes('/v1/rules/snap.state.hcsua.pa/explain')), 'clicking Explain fetches that rule');
+
       await rulesPage.getByTestId('button-preset-evaluate-curl').click();
       await rulesPage.getByTestId('alert-playground-server-only').waitFor();
       assert.equal(await rulesPage.getByTestId('button-playground-run').count(), 0, 'evaluate mode omits Run live request button');
       assert.match(await rulesPage.getByTestId('pre-playground-curl').innerText(), /-X POST/);
-      assert.equal(rulesRequests.length, 1, 'evaluate mode sends no POST request');
+      assert.equal(rulesPage.url().includes('facts='), false, 'evaluate mode never puts facts JSON in URL');
+      assert.equal(rulesRequests.length, 3, 'evaluate mode sends no POST request');
+
+      await rulesPage.goto(`${base}/tools/rules-api-guide?mode=release`);
+      await rulesPage.getByTestId('section-rules-playground').waitFor();
+      assert.equal(await rulesPage.getByTestId('select-playground-mode').inputValue(), 'release');
+      await rulesPage.getByTestId('button-playground-run').click();
+      await rulesPage.getByTestId('pre-playground-response').filter({ hasText: '"version": "1.2.0"' }).waitFor();
+      assert.ok(rulesRequests.some((reqUrl) => reqUrl.endsWith('/v1/releases/latest')), 'release mode fetches /v1/releases/latest');
     } finally {
       await rulesPage.close();
     }
 
-    // Cross-tool handoffs: screening -> cliff explorer, and form checker -> hearing calculator.
+    // Cross-tool handoffs: screening -> cliff explorer, glossary decoder -> hearing calculator, form checker -> hearing calculator.
+    await tool.goto(`${base}/tools/plain-language-public-benefits-glossary?view=decode`);
+    await tool.getByRole('heading', { level: 1 }).waitFor();
+    await tool.getByTestId('button-decode-sample-snapEn').click();
+    await tool.getByTestId('link-decode-hearing-handoff').waitFor();
+    const decodeHandoffHref = await tool.getByTestId('link-decode-hearing-handoff').getAttribute('href');
+    assert.match(decodeHandoffHref ?? '', /from=glossary/);
+    assert.match(decodeHandoffHref ?? '', /program=snap/);
+
     await tool.goto(`${base}/tools/tax-credits-and-benefits-screening`);
     await tool.getByRole('heading', { level: 1, name: 'Tax Help and Benefits in One Visit' }).waitFor();
     await tool.getByTestId('button-sample-signed').click();
@@ -682,6 +744,11 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     };
     await tool.route('https://rules.appliedpolicysystems.com/**', trackHearingRules);
     try {
+      await tool.goto(`${base}/tools/denial-cure-and-fair-hearing-calculator?program=snap&from=glossary`);
+      await tool.getByTestId('banner-hearing-handoff').waitFor();
+      assert.equal(await tool.getByTestId('select-hearing-program').inputValue(), 'snap');
+      assert.match(await tool.getByTestId('banner-hearing-handoff').innerText(), /Plain Language Benefits Glossary/);
+
       await tool.goto(`${base}/tools/denial-cure-and-fair-hearing-calculator?program=medicaid&reason=work-rule-exemption&from=form-checker`);
       await tool.getByTestId('banner-hearing-handoff').waitFor();
       assert.equal(await tool.getByTestId('select-hearing-program').inputValue(), 'medicaid');
@@ -705,10 +772,11 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
       await hearingPrint.waitFor({ state: 'visible' });
     }
 
-    // 2027 Readiness Checklist prints cleanly on 1 to 2 Letter and A4 pages and restores screen UI.
-    await tool.goto(`${base}/tools/cross-enrollment-pathway-planner`);
+    // 2027 Readiness Checklist opens directly from ?tab=readiness, syncs URL tabs, and prints cleanly on 1 to 2 pages.
+    await tool.goto(`${base}/tools/cross-enrollment-pathway-planner?tab=readiness`);
     await tool.getByRole('heading', { level: 1, name: 'Cross-Enrollment Pathway and Privacy Planner' }).waitFor();
-    await tool.getByRole('tab', { name: '2027 Readiness Checklist' }).click();
+    const readinessTab = tool.getByRole('tab', { name: '2027 Readiness Checklist' });
+    assert.equal(await readinessTab.getAttribute('aria-selected'), 'true', 'deep link opens readiness tab');
     const plannerPrint = tool.getByTestId('button-planner-print');
     await plannerPrint.waitFor();
     await tool.evaluate(() => { window.print = () => {}; });
@@ -721,6 +789,27 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
       await tool.waitForFunction(() => !document.body.classList.contains('tool-print-sheet'));
       await plannerPrint.waitFor({ state: 'visible' });
     }
+    await tool.getByRole('tab', { name: 'Ex Parte Simulator' }).click();
+    assert.match(tool.url(), /tab=simulator/);
+
+    // Benefits by Immigration Status status answers expose plain-text summary download.
+    await tool.goto(`${base}/tools/benefits-by-immigration-status?step=list`);
+    await tool.getByTestId('select-status').waitFor();
+    await tool.getByTestId('select-status').selectOption('lpr');
+    await tool.getByTestId('button-show-status').click();
+    await tool.getByTestId('text-detail-title').waitFor();
+    const statusName = await tool.getByTestId('text-detail-title').innerText();
+    const summaryDownloadPromise = tool.waitForEvent('download');
+    await tool.getByTestId('button-download-immigration-summary').click();
+    const summaryDownload = await summaryDownloadPromise;
+    assert.equal(summaryDownload.suggestedFilename(), 'benefits-by-immigration-status-summary.txt');
+    const summaryPath = join(outDir, summaryDownload.suggestedFilename());
+    await summaryDownload.saveAs(summaryPath);
+    const summaryText = await readFile(summaryPath, 'utf8');
+    assert.ok(summaryText.includes(`Benefits by Immigration Status: ${statusName}`));
+    assert.match(summaryText, /^Date checked: /m);
+    assert.match(summaryText, /^Rules shown for: Federal rules only$/m);
+    await tool.getByTestId('text-immigration-related-links').waitFor();
 
     // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.
     await tool.goto(`${base}/tools/screen-a-family-for-tax-credits-and-snap`);

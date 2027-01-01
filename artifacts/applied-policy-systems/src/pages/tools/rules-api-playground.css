@@ -84,3 +84,100 @@
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+.rules-playground__copy-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.rules-playground__copy-status {
+  font-size: .9rem;
+  font-weight: 700;
+  color: #0e4f5c;
+  min-width: 0;
+}
+.rules-playground__hits {
+  margin: 1rem 0 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #fff;
+}
+.rules-playground__hits-title {
+  margin: 0 0 .5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.rules-playground__hit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .65rem 0;
+  border-top: 1px solid var(--rule);
+}
+.rules-playground__hit:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.rules-playground__hit:last-child {
+  padding-bottom: 0;
+}
+.rules-playground__hit-copy {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  min-width: 0;
+  flex: 1 1 14rem;
+}
+.rules-playground__hit-id {
+  font-size: .9rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.rules-playground__hit-title {
+  font-size: .95rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.rules-playground__hit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.rules-playground__hit-actions .usa-button,
+.rules-playground__response-actions .usa-button {
+  margin-right: 0;
+}
+.rules-playground__response-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: .5rem;
+}
+.rules-playground__response-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+@media (forced-colors: active) {
+  .rules-playground,
+  .rules-playground__hits {
+    border-color: CanvasText;
+  }
+  .rules-playground__hit {
+    border-top-color: CanvasText;
+  }
+  .rules-playground__copy-status {
+    color: CanvasText;
+  }
+  .rules-playground__pre:focus-visible,
+  .rules-api-code:focus-visible {
+    outline-color: Highlight;
+  }
+}

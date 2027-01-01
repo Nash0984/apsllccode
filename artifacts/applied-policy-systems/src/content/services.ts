@@ -46,7 +46,7 @@ export const SERVICES: Service[] = [
       'Concrete operational changes ordered by effort and impact on payment accuracy',
     ],
     forWhom: 'Program leaders, local office managers and VITA coordinators.',
-    guides: ['medicaid-community-engagement-operational-readiness', 'verify-what-the-rules-require'],
+    guides: ['medicaid-community-engagement-operational-readiness', 'snap-fy2027-admin-match-and-error-rate-triage', 'verify-what-the-rules-require'],
   },
   {
     id: 'requirements',

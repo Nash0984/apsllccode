@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { GUIDES, guidePath } from '../src/content/guides.ts';
+import { HOME_TOOLS } from '../src/content/home-tools.ts';
 import { APS_METADATA } from '../src/content/page-metadata.ts';
 
 const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
@@ -15,9 +16,21 @@ test('public/llms.txt provides when-to-use guidance, canonical links, plain ASCI
   assert.match(llms, /https:\/\/rules\.appliedpolicysystems\.com/);
   assert.match(llms, /https:\/\/github\.com\/Nash0984\/apsllccode/);
   assert.match(llms, /https:\/\/appliedpolicysystems\.com\/sitemap\.xml/);
+  assert.ok(llms.includes(`Index of ${GUIDES.length} cited guides`), `llms.txt guide count matches ${GUIDES.length}`);
   for (const guide of GUIDES) {
     assert.ok(llms.includes(`https://appliedpolicysystems.com${guidePath(guide.slug)}`), `llms.txt lists ${guide.slug}`);
   }
+  for (const tool of HOME_TOOLS) {
+    assert.ok(llms.includes(`https://appliedpolicysystems.com${tool.href}`), `llms.txt lists ${tool.href}`);
+  }
+  for (const route of ['/tools/rules-api-guide', '/tools/source-changes']) {
+    assert.ok(llms.includes(`https://appliedpolicysystems.com${route}`), `llms.txt lists ${route}`);
+  }
+});
+
+test('public Markdown prerenderer skips <search> filter controls', () => {
+  const prerender = read('scripts/prerender-public-pages.mjs');
+  assert.match(prerender, /skippedTags = new Set\(\[[^\]]*'SEARCH'[^\]]*\]\)/);
 });
 
 test('public/sitemap.xml covers every route and carries lastmod dates on every url entry', () => {
