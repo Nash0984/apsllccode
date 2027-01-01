@@ -147,7 +147,7 @@ const TOOLS: Tool[] = [
     where: IN_BROWSER,
     runtime: 'browser',
     audiences: ['residents', 'navigators', 'agencies'],
-    guides: ['verify-what-the-rules-require'],
+    guides: ['verify-what-the-rules-require', 'snap-fy2027-admin-match-and-error-rate-triage'],
   },
   {
     id: 'tool-plain-language-glossary',
@@ -308,7 +308,7 @@ const TOOLS: Tool[] = [
     where: OWN_SITE,
     runtime: 'own-site',
     audiences: ['agencies'],
-    guides: ['guardrails-that-protect-access', 'access-metrics-for-ai-tools'],
+    guides: ['snap-fy2027-admin-match-and-error-rate-triage', 'guardrails-that-protect-access', 'access-metrics-for-ai-tools'],
     more: (
       <>
         <details className="tools-tip">

@@ -1,20 +1,33 @@
 import './rules-api-playground.css';
-import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router';
+import { downloadTextFile } from './download-text-file';
 import {
   PLAYGROUND_PRESETS,
   buildPlaygroundRequest,
   executePlaygroundRequest,
+  extractSearchRuleHits,
+  readPlaygroundParams,
+  writePlaygroundParams,
   type PlaygroundInput,
   type PlaygroundMode,
   type PlaygroundResult,
 } from './rules-api-playground.ts';
 
+type CopySlot = 'curl' | 'response' | 'link';
+type CopyState = { slot: CopySlot; ok: boolean; text: string } | null;
+
+const COPY_CLEAR_MS = 2200;
+
 export function RulesApiPlayground() {
-  const [input, setInput] = useState<PlaygroundInput>(PLAYGROUND_PRESETS[0].input);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [input, setInput] = useState<PlaygroundInput>(() => readPlaygroundParams(searchParams));
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<PlaygroundResult | null>(null);
   const [requestError, setRequestError] = useState('');
-  const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [copyState, setCopyState] = useState<CopyState>(null);
+  const [downloadStatus, setDownloadStatus] = useState('');
+  const lastCopyTextRef = useRef('');
 
   const headingId = useId();
   const modeId = useId();
@@ -27,50 +40,103 @@ export function RulesApiPlayground() {
   const limitId = useId();
   const responseCaptionId = useId();
   const curlCaptionId = useId();
+  const hitsHeadingId = useId();
 
   useEffect(() => {
-    if (copied === 'idle') return undefined;
-    const timer = window.setTimeout(() => { setCopied('idle'); }, 2200);
+    if (!copyState) return undefined;
+    const timer = window.setTimeout(() => { setCopyState(null); }, COPY_CLEAR_MS);
     return () => { window.clearTimeout(timer); };
-  }, [copied]);
+  }, [copyState]);
+
+  useEffect(() => {
+    if (!downloadStatus) return undefined;
+    const timer = window.setTimeout(() => { setDownloadStatus(''); }, COPY_CLEAR_MS);
+    return () => { window.clearTimeout(timer); };
+  }, [downloadStatus]);
 
   const built = useMemo(() => buildPlaygroundRequest(input), [input]);
+  const searchHits = useMemo(() => (
+    result?.ok && input.mode === 'search' ? extractSearchRuleHits(result.bodyText) : []
+  ), [result, input.mode]);
 
-  async function handleRun(event: FormEvent) {
-    event.preventDefault();
-    if (running) return;
-    if (!built.ok) {
-      setRequestError(built.error);
+  function updateInput(next: PlaygroundInput) {
+    setInput(next);
+    setSearchParams(writePlaygroundParams(next), { replace: true });
+  }
+
+  function announceCopy(slot: CopySlot, ok: boolean) {
+    let text = ok ? 'Copied' : 'Copy failed';
+    if (text === lastCopyTextRef.current) text += '\u00A0';
+    lastCopyTextRef.current = text;
+    setCopyState({ slot, ok, text });
+  }
+
+  async function copyText(slot: CopySlot, value: string) {
+    if (!value) return;
+    try {
+      await navigator.clipboard.writeText(value);
+      announceCopy(slot, true);
+    } catch {
+      announceCopy(slot, false);
+    }
+  }
+
+  async function executeForInput(nextInput: PlaygroundInput) {
+    const nextBuilt = buildPlaygroundRequest(nextInput);
+    if (!nextBuilt.ok) {
+      setRequestError(nextBuilt.error);
       setResult(null);
       return;
     }
-    if (!built.browserExecutable) {
+    if (!nextBuilt.browserExecutable) {
       setRequestError('');
       setResult(null);
       return;
     }
     setRequestError('');
     setRunning(true);
-    const outcome = await executePlaygroundRequest(built);
+    const outcome = await executePlaygroundRequest(nextBuilt);
     setResult(outcome);
     setRunning(false);
   }
 
-  async function handleCopyCurl() {
-    if (!built.ok) return;
-    try {
-      await navigator.clipboard.writeText(built.curl);
-      setCopied('copied');
-    } catch {
-      setCopied('failed');
-    }
+  async function handleRun(event: FormEvent) {
+    event.preventDefault();
+    if (running) return;
+    await executeForInput(input);
   }
 
   function applyPreset(presetInput: PlaygroundInput) {
-    setInput(presetInput);
+    updateInput(presetInput);
     setRequestError('');
     setResult(null);
   }
+
+  function handleInspectHit(ruleId: string, mode: 'explain' | 'rule') {
+    const nextInput: PlaygroundInput = { ...input, mode, ruleId };
+    updateInput(nextInput);
+    void executeForInput(nextInput);
+  }
+
+  function handleDownloadResponse() {
+    if (!result?.bodyText) return;
+    const base = input.mode === 'release'
+      ? 'rules-api-latest-release'
+      : input.mode === 'decisions'
+        ? 'rules-api-decisions'
+        : input.mode === 'search'
+          ? 'rules-api-search'
+          : `rules-api-${input.ruleId.trim().replace(/[^a-z0-9._-]+/gi, '-') || 'rule'}-${input.mode}`;
+    downloadTextFile(`${base}.json`, result.bodyText);
+    setDownloadStatus('Downloaded JSON');
+  }
+
+  function queryShareUrl(): string {
+    const qs = writePlaygroundParams(input).toString();
+    return `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ''}#try-live`;
+  }
+
+  const needsRuleFields = input.mode === 'explain' || input.mode === 'rule' || input.mode === 'evaluate';
 
   return (
     <section
@@ -113,7 +179,7 @@ export function RulesApiPlayground() {
               className="usa-select"
               value={input.mode}
               onChange={(event) => {
-                setInput((prev) => ({ ...prev, mode: event.target.value as PlaygroundMode }));
+                updateInput({ ...input, mode: event.target.value as PlaygroundMode });
                 setRequestError('');
                 setResult(null);
               }}
@@ -122,10 +188,12 @@ export function RulesApiPlayground() {
               <option value="explain">Explain a rule (GET)</option>
               <option value="rule">Inspect full rule record (GET)</option>
               <option value="search">Search rules (GET)</option>
+              <option value="release">Latest release metadata (GET)</option>
+              <option value="decisions">Program and jurisdiction coverage (GET)</option>
               <option value="evaluate">Build evaluate request (POST, server-side curl)</option>
             </select>
           </div>
-          {input.mode !== 'search' && (
+          {needsRuleFields && (
             <div className="rules-playground__field">
               <label className="usa-label" htmlFor={dateId}>Effective day (YYYY-MM-DD)</label>
               <input
@@ -133,14 +201,14 @@ export function RulesApiPlayground() {
                 type="date"
                 className="usa-input"
                 value={input.onDate}
-                onChange={(event) => { setInput((prev) => ({ ...prev, onDate: event.target.value })); }}
+                onChange={(event) => { updateInput({ ...input, onDate: event.target.value }); }}
                 data-testid="input-playground-date"
               />
             </div>
           )}
         </div>
 
-        {input.mode !== 'search' ? (
+        {needsRuleFields && (
           <div className="rules-playground__field margin-top-2">
             <label className="usa-label" htmlFor={ruleIdAttr}>Rule id</label>
             <input
@@ -148,11 +216,13 @@ export function RulesApiPlayground() {
               type="text"
               className="usa-input"
               value={input.ruleId}
-              onChange={(event) => { setInput((prev) => ({ ...prev, ruleId: event.target.value })); }}
+              onChange={(event) => { updateInput({ ...input, ruleId: event.target.value }); }}
               data-testid="input-playground-rule-id"
             />
           </div>
-        ) : (
+        )}
+
+        {input.mode === 'search' && (
           <div className="rules-playground__grid rules-playground__grid--three">
             <div className="rules-playground__field">
               <label className="usa-label" htmlFor={programId}>Program code</label>
@@ -161,7 +231,7 @@ export function RulesApiPlayground() {
                 type="text"
                 className="usa-input"
                 value={input.program}
-                onChange={(event) => { setInput((prev) => ({ ...prev, program: event.target.value })); }}
+                onChange={(event) => { updateInput({ ...input, program: event.target.value }); }}
                 data-testid="input-playground-program"
               />
             </div>
@@ -172,7 +242,7 @@ export function RulesApiPlayground() {
                 type="text"
                 className="usa-input"
                 value={input.jurisdiction}
-                onChange={(event) => { setInput((prev) => ({ ...prev, jurisdiction: event.target.value })); }}
+                onChange={(event) => { updateInput({ ...input, jurisdiction: event.target.value }); }}
                 data-testid="input-playground-jurisdiction"
               />
             </div>
@@ -185,7 +255,7 @@ export function RulesApiPlayground() {
                 max={25}
                 className="usa-input"
                 value={input.limit}
-                onChange={(event) => { setInput((prev) => ({ ...prev, limit: Number(event.target.value) })); }}
+                onChange={(event) => { updateInput({ ...input, limit: Number(event.target.value) }); }}
                 data-testid="input-playground-limit"
               />
             </div>
@@ -196,7 +266,7 @@ export function RulesApiPlayground() {
                 type="search"
                 className="usa-input"
                 value={input.query}
-                onChange={(event) => { setInput((prev) => ({ ...prev, query: event.target.value })); }}
+                onChange={(event) => { updateInput({ ...input, query: event.target.value }); }}
                 data-testid="input-playground-query"
               />
             </div>
@@ -247,19 +317,39 @@ export function RulesApiPlayground() {
               {running ? 'Running request...' : 'Run live request'}
             </button>
           )}
-          <button
-            type="button"
-            className={input.mode === 'evaluate' ? 'usa-button' : 'usa-button usa-button--outline'}
-            disabled={!built.ok}
-            onClick={() => { void handleCopyCurl(); }}
-            data-testid="button-playground-copy-curl"
-          >
-            {copied === 'copied' ? 'Copied curl command' : copied === 'failed' ? 'Copy failed' : 'Copy curl command'}
-          </button>
+          <span className="rules-playground__copy-wrap">
+            <button
+              type="button"
+              className={input.mode === 'evaluate' ? 'usa-button' : 'usa-button usa-button--outline'}
+              disabled={!built.ok}
+              onClick={() => { if (built.ok) void copyText('curl', built.curl); }}
+              data-testid="button-playground-copy-curl"
+            >
+              Copy curl command
+            </button>
+            <span className="rules-playground__copy-status" role="status">
+              {copyState?.slot === 'curl' ? copyState.text : ''}
+            </span>
+          </span>
+          {input.mode !== 'evaluate' && (
+            <span className="rules-playground__copy-wrap">
+              <button
+                type="button"
+                className="usa-button usa-button--outline"
+                onClick={() => { void copyText('link', queryShareUrl()); }}
+                data-testid="button-playground-copy-link"
+              >
+                Copy query link
+              </button>
+              <span className="rules-playground__copy-status" role="status">
+                {copyState?.slot === 'link' ? copyState.text : ''}
+              </span>
+            </span>
+          )}
         </div>
         <p className="rules-playground__privacy">
           {input.mode === 'evaluate'
-            ? 'Validates sample JSON in your browser and builds a curl command without sending a network request. Do not enter real names, Social Security numbers or case numbers.'
+            ? 'Validates sample JSON in your browser and builds a curl command without sending a network request. Facts JSON is never written to the URL. Do not enter real names, Social Security numbers or case numbers.'
             : 'Sends a read-only GET request to rules.appliedpolicysystems.com from appliedpolicysystems.com. Do not enter real names, Social Security numbers or case numbers.'}
         </p>
       </form>
@@ -290,9 +380,71 @@ export function RulesApiPlayground() {
         )}
       </div>
 
+      {searchHits.length > 0 && (
+        <section className="rules-playground__hits" aria-labelledby={hitsHeadingId} data-testid="list-playground-search-hits">
+          <h3 id={hitsHeadingId} className="rules-playground__hits-title">Matching rules</h3>
+          <ul className="usa-list usa-list--unstyled margin-0">
+            {searchHits.map((hit) => (
+              <li key={hit.id} className="rules-playground__hit">
+                <div className="rules-playground__hit-copy">
+                  <code className="rules-playground__hit-id">{hit.id}</code>
+                  <span className="rules-playground__hit-title">{hit.title}</span>
+                </div>
+                <div className="rules-playground__hit-actions">
+                  <button
+                    type="button"
+                    className="usa-button usa-button--outline"
+                    onClick={() => { handleInspectHit(hit.id, 'explain'); }}
+                    data-testid={`button-hit-explain-${hit.id}`}
+                  >
+                    Explain
+                  </button>
+                  <button
+                    type="button"
+                    className="usa-button usa-button--outline"
+                    onClick={() => { handleInspectHit(hit.id, 'rule'); }}
+                    data-testid={`button-hit-rule-${hit.id}`}
+                  >
+                    Inspect
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {result && result.bodyText && (
         <figure className="margin-0">
-          <figcaption id={responseCaptionId} className="usa-hint">Response body</figcaption>
+          <div className="rules-playground__response-bar">
+            <figcaption id={responseCaptionId} className="usa-hint margin-0">Response body</figcaption>
+            <div className="rules-playground__response-actions">
+              <span className="rules-playground__copy-wrap">
+                <button
+                  type="button"
+                  className="usa-button usa-button--outline"
+                  onClick={() => { void copyText('response', result.bodyText); }}
+                  data-testid="button-playground-copy-response"
+                >
+                  Copy response JSON
+                </button>
+                <span className="rules-playground__copy-status" role="status">
+                  {copyState?.slot === 'response' ? copyState.text : ''}
+                </span>
+              </span>
+              <span className="rules-playground__copy-wrap">
+                <button
+                  type="button"
+                  className="usa-button usa-button--outline"
+                  onClick={handleDownloadResponse}
+                  data-testid="button-playground-download-response"
+                >
+                  Download JSON (.json)
+                </button>
+                <span className="rules-playground__copy-status" role="status">{downloadStatus}</span>
+              </span>
+            </div>
+          </div>
           <pre
             className="rules-api-code rules-playground__pre"
             role="region"

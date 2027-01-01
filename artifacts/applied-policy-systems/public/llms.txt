@@ -24,7 +24,7 @@ Every public page on https://appliedpolicysystems.com returns clean Markdown whe
 - [Services](https://appliedpolicysystems.com/services): Fitting rules to office workflows and writing vendor-independent, testable requirements.
 - [About](https://appliedpolicysystems.com/about): Firm background in Philadelphia, PA.
 - [Tools](https://appliedpolicysystems.com/tools): Full catalog of browser-based tools and connected systems.
-- [Guides](https://appliedpolicysystems.com/guides): Index of ten cited guides for public agencies and VITA partners.
+- [Guides](https://appliedpolicysystems.com/guides): Index of 11 cited guides for public agencies and VITA partners.
 - [Contact](https://appliedpolicysystems.com/contact): Contact form and email details for agency and partner inquiries.
 
 ## Public Tools

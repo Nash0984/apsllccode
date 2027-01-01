@@ -59,7 +59,7 @@ export default function Services() {
                   <span className="text-bold">{service.guides.length === 1 ? 'Our guide: ' : 'Our guides: '}</span>
                   {service.guides.map((slug, position) => (
                     <Fragment key={slug}>
-                      {position > 0 && ' and '}
+                      {position > 0 && (position === service.guides.length - 1 ? ' and ' : ', ')}
                       <Link className="usa-link" to={guidePath(slug)}>{guide(slug).title}</Link>
                     </Fragment>
                   ))}

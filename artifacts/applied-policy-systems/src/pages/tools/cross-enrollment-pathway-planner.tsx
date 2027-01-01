@@ -2,7 +2,7 @@ import '../../styles/tool-shell';
 import '../../styles/uswds-tools.css';
 import './cross-enrollment-pathway-planner.css';
 import { useState, type KeyboardEvent } from 'react';
-import { Link } from 'react-router';
+import { useSearchParams, Link } from 'react-router';
 import { ToolAbout, ToolBar } from '../../components/tool-parts';
 import { PathwayChecker } from './cross-enrollment-pathway-planner-checker';
 import { ReadinessChecklist } from './cross-enrollment-pathway-planner-checklist';
@@ -20,16 +20,33 @@ const TABS = [
 
 const STEP: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 
+function readTabIndex(params: URLSearchParams): number {
+  const value = params.get('tab');
+  const index = TABS.findIndex((tab) => tab.id === value);
+  return index >= 0 ? index : 0;
+}
+
 export default function CrossEnrollmentPathwayPlanner() {
-  const [active, setActive] = useState(0);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [active, setActive] = useState(() => readTabIndex(searchParams));
+
+  const selectTab = (index: number, focus = false) => {
+    setActive(index);
+    const nextParams = new URLSearchParams(searchParams);
+    if (index === 0) nextParams.delete('tab');
+    else nextParams.set('tab', TABS[index].id);
+    setSearchParams(nextParams, { replace: true });
+    const button = document.getElementById(`planner-tab-${TABS[index].id}`);
+    button?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (focus) button?.focus();
+  };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const last = TABS.length - 1;
     const next = event.key === 'Home' ? 0 : event.key === 'End' ? last : event.key in STEP ? (active + STEP[event.key] + TABS.length) % TABS.length : null;
     if (next === null) return;
     event.preventDefault();
-    setActive(next);
-    document.getElementById(`planner-tab-${TABS[next].id}`)?.focus();
+    selectTab(next, true);
   };
 
   return (
@@ -55,7 +72,7 @@ export default function CrossEnrollmentPathwayPlanner() {
             aria-selected={index === active}
             aria-controls={`planner-panel-${tab.id}`}
             tabIndex={index === active ? 0 : -1}
-            onClick={() => { setActive(index); }}
+            onClick={() => { selectTab(index); }}
           >
             {tab.label}
           </button>

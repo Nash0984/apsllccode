@@ -101,7 +101,7 @@ test('each service and the matching tool rows link to a guide', () => {
   });
   const tools = read('../src/pages/Tools.tsx');
   assert.ok(tools.includes("guides: ['verify-what-the-rules-require'],"));
-  assert.ok(tools.includes("guides: ['guardrails-that-protect-access', 'access-metrics-for-ai-tools'],"));
+  assert.ok(tools.includes("guides: ['snap-fy2027-admin-match-and-error-rate-triage', 'guardrails-that-protect-access', 'access-metrics-for-ai-tools'],"));
   // These lines match grahamoneill.com's Tools page (Dec 19, 2026).
   // Dec 19, 2026: the policy navigator runs on Railway's paid Hobby plan, so no row says "free host".
   assert.ok(!tools.includes("free host"));

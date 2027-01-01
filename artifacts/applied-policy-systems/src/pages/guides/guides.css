@@ -1,0 +1,228 @@
+/* Lazy-loaded styles for the /guides hub and individual guide pages. */
+
+.guides-filter-bar {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #dfe1e2;
+  border-radius: 4px;
+  background: #f9fafb;
+}
+
+.guides-filter-toggle {
+  display: none;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .6rem .75rem;
+  border: 2px solid #0e4f5c;
+  border-radius: 4px;
+  background: #fff;
+  color: #0e4f5c;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.guides-filter-toggle:hover {
+  background: var(--aps-mist);
+}
+
+.guides-filter-toggle:focus-visible {
+  outline: 3px solid #2491ff;
+  outline-offset: 2px;
+}
+
+.guides-filter-toggle-hint {
+  color: #3d4551;
+  font-size: .9rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.guides-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block-end: .75rem;
+}
+
+.guides-filter-label {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 700;
+  color: #112f4e;
+}
+
+@media (min-width: 48em) {
+  .guides-filter-label {
+    flex: 0 0 6rem;
+  }
+}
+
+.guides-filter-chip {
+  min-height: 44px;
+  padding: .35rem .85rem;
+  border: 2px solid #0e4f5c;
+  border-radius: 4px;
+  background: #fff;
+  color: #0e4f5c;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guides-filter-chip:hover {
+  background: var(--aps-mist);
+}
+
+.guides-filter-chip[aria-pressed="true"] {
+  background: #0e4f5c;
+  color: #fff;
+}
+
+.guides-filter-chip:focus-visible,
+.guides-filter-search input:focus-visible {
+  outline: 3px solid #2491ff;
+  outline-offset: 2px;
+}
+
+.guides-filter-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  margin-top: .5rem;
+}
+
+.guides-filter-search .usa-label {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.guides-filter-search .usa-input {
+  margin: 0;
+  flex: 1 1 14rem;
+  max-width: 24rem;
+  min-height: 44px;
+}
+
+.guides-filter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-top: .75rem;
+  padding-top: .75rem;
+  border-top: 1px solid #dfe1e2;
+}
+
+.guides-filter-meta p {
+  margin: 0;
+  font-size: .95rem;
+  color: #3d4551;
+}
+
+@media (max-width: 63.999rem) {
+  .guides-filter-toggle {
+    display: flex;
+  }
+
+  .guides-filter-controls {
+    display: none;
+  }
+
+  .guides-filter-controls--open {
+    display: block;
+    margin-top: 1rem;
+  }
+}
+
+.guides-empty {
+  padding: 1.5rem;
+  border: 1px solid #dfe1e2;
+  border-radius: 4px;
+  background: #f9fafb;
+}
+
+.guides-topic-tag {
+  margin: 0 0 .35rem;
+  font-size: .85rem;
+  font-weight: 700;
+  color: #0e4f5c;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.guide-next-steps {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border: 1px solid #c9d2d8;
+  border-left: 4px solid #0e4f5c;
+  border-radius: 4px;
+  background: #f9fafb;
+  color: #1b1b1b;
+}
+
+.guide-next-steps__grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 48em) {
+  .guide-next-steps__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.guide-next-steps h3 {
+  margin: 0 0 .5rem;
+  font-size: 1.05rem;
+  color: #112f4e;
+}
+
+.guide-next-steps p {
+  margin: 0 0 1rem;
+  color: #3d4551;
+}
+
+@media print {
+  .guide-next-steps {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .guides-filter-bar,
+  .guides-empty,
+  .guide-next-steps {
+    border-color: CanvasText;
+  }
+
+  .guides-filter-chip,
+  .guides-filter-toggle {
+    border-color: ButtonText;
+    color: ButtonText;
+  }
+
+  .guides-filter-chip[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .guides-filter-chip:focus-visible,
+  .guides-filter-toggle:focus-visible,
+  .guides-filter-search input:focus-visible {
+    outline-color: Highlight;
+  }
+}

@@ -1,6 +1,6 @@
 import { RULES_API } from '../../content/rules-api.ts';
 
-export type PlaygroundMode = 'explain' | 'rule' | 'search' | 'evaluate';
+export type PlaygroundMode = 'explain' | 'rule' | 'search' | 'release' | 'decisions' | 'evaluate';
 
 export interface PlaygroundInput {
   mode: PlaygroundMode;
@@ -14,10 +14,15 @@ export interface PlaygroundInput {
 }
 
 export interface PlaygroundPreset {
-  id: 'explain-expedited' | 'inspect-rule' | 'search-pa-snap' | 'evaluate-curl';
+  id: 'explain-expedited' | 'inspect-rule' | 'search-pa-snap' | 'evaluate-curl' | 'latest-release' | 'decision-coverage';
   label: string;
   summary: string;
   input: PlaygroundInput;
+}
+
+export interface SearchRuleHit {
+  id: string;
+  title: string;
 }
 
 export interface BuiltPlaygroundRequest {
@@ -124,13 +129,126 @@ export const PLAYGROUND_PRESETS: readonly PlaygroundPreset[] = [
       limit: 10,
     },
   },
+  {
+    id: 'latest-release',
+    label: 'Check latest release',
+    summary: 'GET /v1/releases/latest',
+    input: {
+      mode: 'release',
+      ruleId: 'snap.exp.entitled',
+      onDate: '2027-02-01',
+      factsJson: DEFAULT_EVALUATE_FACTS,
+      program: 'snap',
+      jurisdiction: 'PA',
+      query: 'utility',
+      limit: 10,
+    },
+  },
+  {
+    id: 'decision-coverage',
+    label: 'View decision coverage',
+    summary: 'GET /v1/decisions',
+    input: {
+      mode: 'decisions',
+      ruleId: 'snap.exp.entitled',
+      onDate: '2027-02-01',
+      factsJson: DEFAULT_EVALUATE_FACTS,
+      program: 'snap',
+      jurisdiction: 'PA',
+      query: 'utility',
+      limit: 10,
+    },
+  },
 ];
+
+const PLAYGROUND_MODES = new Set<PlaygroundMode>(['explain', 'rule', 'search', 'release', 'decisions', 'evaluate']);
 
 function isValidCalendarDate(value: string): boolean {
   if (!DATE_PATTERN.test(value)) return false;
   const [year, month, day] = value.split('-').map(Number);
   const parsed = new Date(Date.UTC(year, month - 1, day));
   return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day;
+}
+
+/** Reads explorer settings from URL parameters while never reading household facts from the URL. */
+export function readPlaygroundParams(params: URLSearchParams): PlaygroundInput {
+  const base = PLAYGROUND_PRESETS[0].input;
+  const rawMode = params.get('mode');
+  const mode: PlaygroundMode = rawMode && PLAYGROUND_MODES.has(rawMode as PlaygroundMode)
+    ? (rawMode as PlaygroundMode)
+    : base.mode;
+  const rawRule = params.get('rule')?.trim() ?? '';
+  const ruleId = rawRule && rawRule.length <= MAX_RULE_ID_LENGTH && RULE_ID_PATTERN.test(rawRule)
+    ? rawRule
+    : base.ruleId;
+  const rawDate = params.get('on')?.trim() ?? '';
+  const onDate = isValidCalendarDate(rawDate) ? rawDate : base.onDate;
+  const rawProgram = params.get('program')?.trim() ?? '';
+  const program = params.has('program') && CODE_PATTERN.test(rawProgram) && rawProgram.length <= 40
+    ? rawProgram
+    : base.program;
+  const rawJurisdiction = params.get('jurisdiction')?.trim().toUpperCase() ?? '';
+  const jurisdiction = params.has('jurisdiction') && CODE_PATTERN.test(rawJurisdiction) && rawJurisdiction.length <= 16
+    ? rawJurisdiction
+    : base.jurisdiction;
+  const rawQuery = params.get('q')?.trim() ?? '';
+  const query = params.has('q') && rawQuery.length <= 120 ? rawQuery : base.query;
+  const rawLimit = Number(params.get('limit'));
+  const limit = Number.isFinite(rawLimit) && rawLimit >= 1 && rawLimit <= 25
+    ? Math.trunc(rawLimit)
+    : base.limit;
+
+  return {
+    mode,
+    ruleId,
+    onDate,
+    factsJson: DEFAULT_EVALUATE_FACTS,
+    program,
+    jurisdiction,
+    query,
+    limit,
+  };
+}
+
+/** Serializes only non-sensitive query fields to URL parameters; never includes factsJson. */
+export function writePlaygroundParams(input: PlaygroundInput): URLSearchParams {
+  const params = new URLSearchParams();
+  if (input.mode === 'explain' && input.ruleId === 'snap.exp.entitled' && input.onDate === '2027-02-01') {
+    return params;
+  }
+  params.set('mode', input.mode);
+  if (input.mode === 'explain' || input.mode === 'rule' || input.mode === 'evaluate') {
+    if (input.ruleId.trim()) params.set('rule', input.ruleId.trim());
+    if (input.onDate.trim()) params.set('on', input.onDate.trim());
+  } else if (input.mode === 'search') {
+    if (input.program.trim()) params.set('program', input.program.trim());
+    if (input.jurisdiction.trim()) params.set('jurisdiction', input.jurisdiction.trim().toUpperCase());
+    if (input.query.trim()) params.set('q', input.query.trim());
+    params.set('limit', String(Math.min(25, Math.max(1, Math.trunc(input.limit) || 10))));
+  }
+  return params;
+}
+
+/** Extracts rule ids and titles from a GET /v1/rules JSON response. */
+export function extractSearchRuleHits(bodyText: string, max = 10): SearchRuleHit[] {
+  if (!bodyText.trim()) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(bodyText);
+  } catch {
+    return [];
+  }
+  if (!isPlainObject(parsed) || !Array.isArray(parsed.rules)) return [];
+  const hits: SearchRuleHit[] = [];
+  for (const entry of parsed.rules) {
+    if (!isPlainObject(entry)) continue;
+    const id = typeof entry.id === 'string' ? entry.id.trim() : '';
+    if (!id || !RULE_ID_PATTERN.test(id)) continue;
+    const title = typeof entry.title === 'string' && entry.title.trim() ? entry.title.trim() : id;
+    hits.push({ id, title });
+    if (hits.length >= max) break;
+  }
+  return hits;
 }
 
 function shellSingleQuote(value: string): string {
@@ -145,6 +263,30 @@ export function buildPlaygroundRequest(
   input: PlaygroundInput,
   origin: string = RULES_API.origin,
 ): BuiltPlaygroundRequest | PlaygroundValidationError {
+  if (input.mode === 'release') {
+    const url = `${origin}/v1/releases/latest`;
+    return {
+      ok: true,
+      method: 'GET',
+      url,
+      body: null,
+      curl: `curl ${shellSingleQuote(url)}`,
+      browserExecutable: true,
+    };
+  }
+
+  if (input.mode === 'decisions') {
+    const url = `${origin}/v1/decisions`;
+    return {
+      ok: true,
+      method: 'GET',
+      url,
+      body: null,
+      curl: `curl ${shellSingleQuote(url)}`,
+      browserExecutable: true,
+    };
+  }
+
   if (input.mode === 'search') {
     const program = input.program.trim();
     const jurisdiction = input.jurisdiction.trim().toUpperCase();

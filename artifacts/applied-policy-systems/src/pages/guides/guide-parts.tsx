@@ -1,4 +1,5 @@
 import '../../styles/uswds-table.scss';
+import './guides.css';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { PageWithIndex, type PageIndexItem } from '../../components/on-this-page';
 import { BackToTop } from '../../components/back-to-top';
@@ -247,6 +248,42 @@ export function GuidePage({ slug, lede, sources, checked, children }: {
             </ul>
           </div>
         </PageWithIndex>
+        <section
+          className="guide-next-steps"
+          aria-labelledby="guide-next-steps-title"
+          data-testid="section-guide-next-steps"
+        >
+          <h2 id="guide-next-steps-title" className="font-heading-md margin-top-0">Put this guide to work</h2>
+          <div className="guide-next-steps__grid">
+            <div>
+              <h3>Related tools</h3>
+              <ul className="usa-list margin-top-0 margin-bottom-0">
+                {current.relatedTools.map((tool) => (
+                  <li key={tool.href}>
+                    <Link className="usa-link" to={tool.href} data-testid="link-guide-related-tool">
+                      {tool.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Work with us</h3>
+              <p>
+                {current.contactTopic === 'requirements'
+                  ? 'Need testable requirements, sample cases or contract checks tied to these rules before a vendor release?'
+                  : 'Need help mapping this rule to your forms, notices, caseworker checklists or operational timeline?'}
+              </p>
+              <Link
+                className="usa-button"
+                to={`/contact?topic=${current.contactTopic}`}
+                data-testid="link-guide-contact"
+              >
+                Talk about your project
+              </Link>
+            </div>
+          </div>
+        </section>
         <nav className="margin-top-6 border-top-1px border-base-lighter padding-top-3" aria-label="Other guides">
           <h2 className="font-heading-md margin-top-0">Other guides</h2>
           <ul className="usa-list usa-list--unstyled">

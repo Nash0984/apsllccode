@@ -33,7 +33,7 @@ function readInitialHearingParams(params: URLSearchParams): {
   program: ProgramChoice;
   actionType: ActionType;
   reasonId: string;
-  handoffFrom: 'screening' | 'form-checker' | null;
+  handoffFrom: 'screening' | 'form-checker' | 'glossary' | null;
 } {
   const rawProgram = params.get('program');
   const program: ProgramChoice = rawProgram && PROGRAMS.has(rawProgram as ProgramChoice) ? (rawProgram as ProgramChoice) : 'snap';
@@ -43,7 +43,7 @@ function readInitialHearingParams(params: URLSearchParams): {
   const rawReason = params.get('reason');
   const reasonId = rawReason && validReasons.some((item) => item.id === rawReason) ? rawReason : validReasons[0].id;
   const rawFrom = params.get('from');
-  const handoffFrom = rawFrom === 'screening' || rawFrom === 'form-checker' ? rawFrom : null;
+  const handoffFrom = rawFrom === 'screening' || rawFrom === 'form-checker' || rawFrom === 'glossary' ? rawFrom : null;
   return { program, actionType, reasonId, handoffFrom };
 }
 
@@ -56,7 +56,7 @@ export default function DenialCureAndFairHearingCalculator() {
   const [effectiveDate, setEffectiveDate] = useState('');
   const [applicationDate, setApplicationDate] = useState('');
   const [reasonId, setReasonId] = useState(initial.reasonId);
-  const [handoffFrom, setHandoffFrom] = useState<'screening' | 'form-checker' | null>(initial.handoffFrom);
+  const [handoffFrom, setHandoffFrom] = useState<'screening' | 'form-checker' | 'glossary' | null>(initial.handoffFrom);
   const [requestContinuation, setRequestContinuation] = useState(true);
   const [touchedNotice, setTouchedNotice] = useState(false);
   const [printingSheet, setPrintingSheet] = useState(false);
@@ -202,9 +202,17 @@ export default function DenialCureAndFairHearingCalculator() {
         <div className="usa-alert usa-alert--info usa-alert--slim hearing-handoff no-print" role="status" data-testid="banner-hearing-handoff">
           <div className="usa-alert__body">
             <p className="usa-alert__text">
-              {handoffFrom === 'form-checker'
-                ? 'Pre-filled from the Medical Exemption Form Checker. Enter the notice date printed near the top of your letter to calculate federal deadlines. '
-                : 'Pre-filled from Tax Help and Benefits in One Visit. Enter the notice date printed near the top of your letter to calculate federal deadlines. '}
+              {handoffFrom === 'form-checker' ? (
+                'Pre-filled from the Medical Exemption Form Checker. Enter the notice date printed near the top of your letter to calculate federal deadlines. '
+              ) : handoffFrom === 'glossary' ? (
+                <>
+                  Pre-filled from the{' '}
+                  <Link to="/tools/plain-language-public-benefits-glossary?view=decode">Plain Language Benefits Glossary</Link>.{' '}
+                  Enter the notice date printed near the top of your letter to calculate federal deadlines.{' '}
+                </>
+              ) : (
+                'Pre-filled from Tax Help and Benefits in One Visit. Enter the notice date printed near the top of your letter to calculate federal deadlines. '
+              )}
               <button
                 type="button"
                 className="usa-button usa-button--unstyled"
