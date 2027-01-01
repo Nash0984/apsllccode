@@ -73,5 +73,8 @@ test('public/_redirects removes the soft-404 catch-all rewrite', () => {
     .split('\n')
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith('#'));
-  assert.deepEqual(activeRules, [], 'no catch-all rewrite or legacy redirects remain');
+  // The one kept redirect is the immigration lookup's old address (owner's two-site spec, Dec 26, 2026); no catch-all rewrite.
+  const kept = ['/tools/look-up-benefits-by-immigration-status', '/tools/look-up-benefits-by-immigration-status/']
+    .map((from) => `${from} /tools/benefits-by-immigration-status 301`);
+  assert.deepEqual(activeRules, kept, 'no catch-all rewrite, and no legacy redirect but the immigration lookup');
 });

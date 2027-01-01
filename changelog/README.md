@@ -28,6 +28,14 @@ layout:
 Changes to the sources that the Applied Policy Systems tools cite, newest first. The same list is on the site at [Source changes](https://appliedpolicysystems.com/tools/source-changes), and each tool shows the day its sources were last checked beside each link.
 
 {% updates format="full" %}
+{% update date="2027-01-01" tags="fix" %}
+## Source changes, January 1, 2027
+
+* **Plain Language Benefits Glossary:** The Medicaid work rule's staff note now says the rule started January 1, 2027, and that CMS can give a jurisdiction more time, up to December 31, 2028.
+* **Plain Language Benefits Glossary:** The lost IP PIN help links to the IRS page for a missing or lost IP PIN. The help for IRS letters and rejected returns now covers the credit for other dependents on Form 8862, the mailed return needed to challenge a 2-year or 10-year ban, the IRS online IP PIN tool being offline until mid-January 2027, and reject codes IND-517-01 and IND-517-02, as on grahamoneill.com.
+* **All tools:** Kansas Executive Order 26-08 links to the governor's press release page for the December 21, 2026 release, as on grahamoneill.com.
+{% endupdate %}
+
 {% update date="2026-12-31" tags="feature" %}
 ## Source changes, December 31, 2026
 
