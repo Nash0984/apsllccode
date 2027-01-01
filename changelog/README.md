@@ -31,7 +31,8 @@ Changes to the sources that the Applied Policy Systems tools cite, newest first.
 {% update date="2027-01-01" tags="fix" %}
 ## Source changes, January 1, 2027
 
-* **Plain Language Benefits Glossary:** The Medicaid work rule's staff note now says the rule started January 1, 2027, and that CMS can give a jurisdiction more time, up to December 31, 2028.
+* **Benefits by Immigration Status:** The Medicare change notice for Cuban and Haitian entrants and COFA citizens now says that before January 1, 2027 the status needed enough Social Security work credits.
+* **Plain Language Benefits Glossary:** The Medicaid work rule's staff note and its rule value line now say agencies had to start by January 1, 2027, and that CMS can give a jurisdiction more time, up to December 31, 2028.
 * **Plain Language Benefits Glossary:** The lost IP PIN help links to the IRS page for a missing or lost IP PIN. The help for IRS letters and rejected returns now covers the credit for other dependents on Form 8862, the mailed return needed to challenge a 2-year or 10-year ban, the IRS online IP PIN tool being offline until mid-January 2027, and reject codes IND-517-01 and IND-517-02, as on grahamoneill.com.
 * **All tools:** Kansas Executive Order 26-08 links to the governor's press release page for the December 21, 2026 release, as on grahamoneill.com.
 {% endupdate %}

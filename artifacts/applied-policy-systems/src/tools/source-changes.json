@@ -3,8 +3,14 @@
   "changes": [
     {
       "date": "2027-01-01",
+      "tool": "Benefits by Immigration Status",
+      "change": "The Medicare change notice for Cuban and Haitian entrants and COFA citizens now says that before January 1, 2027 the status needed enough Social Security work credits.",
+      "reason": "The change took effect January 1, 2027, so the notice speaks of it in the past."
+    },
+    {
+      "date": "2027-01-01",
       "tool": "Plain Language Benefits Glossary",
-      "change": "The Medicaid work rule's staff note now says the rule started January 1, 2027, and that CMS can give a jurisdiction more time, up to December 31, 2028.",
+      "change": "The Medicaid work rule's staff note and its rule value line now say agencies had to start by January 1, 2027, and that CMS can give a jurisdiction more time, up to December 31, 2028.",
       "reason": "The note said agencies start by January 1, 2027, which is now past."
     },
     {
