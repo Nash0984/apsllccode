@@ -8,6 +8,12 @@
       "reason": "The old IRS address no longer opened, and the two sites' glossaries should give the same help."
     },
     {
+      "date": "2027-01-01",
+      "tool": "All tools",
+      "change": "Kansas Executive Order 26-08 links to the governor's press release page for the December 21, 2026 release, as on grahamoneill.com.",
+      "reason": "The two sites linked two addresses for the same release."
+    },
+    {
       "date": "2026-12-31",
       "tool": "Plain Language Benefits Glossary",
       "change": "Added a checklist of the seven parts of an adverse action notice, a tab that explains a letter you received and a Spanish view of the page. Everything runs in your browser.",

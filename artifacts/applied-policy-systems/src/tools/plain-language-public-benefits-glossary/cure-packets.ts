@@ -183,7 +183,7 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     summaryEn:
       'The IRS lowered or denied your EITC, Child Tax Credit (or ACTC), Credit for Other Dependents (ODC) or American Opportunity Tax Credit in an earlier year. To get the credit again, you must file Form 8862 to show that you qualify.',
     summaryEs:
-      'El IRS redujo o negó su EITC, su Crédito Tributario por Hijos o su Crédito de Oportunidad Americana en un año anterior. Para recibirlo otra vez, debe presentar el Formulario 8862 y mostrar que califica.',
+      'El IRS redujo o negó su EITC, su Crédito Tributario por Hijos (o ACTC), su Crédito por Otros Dependientes (ODC) o su Crédito de Oportunidad Americana en un año anterior. Para recibirlo otra vez, debe presentar el Formulario 8862 y mostrar que califica.',
     steps: [
       {
         id: 'attach-8862',
@@ -219,7 +219,7 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
       {
         id: 'check-cp01a',
         en: 'Look for this year\'s IRS Notice CP01A, which comes in December or January. Or sign in to your IRS Online Account (note: the online IP PIN tool is offline until mid-January 2027).',
-        es: 'Busque el aviso CP01A del IRS de este año, que llega en diciembre o enero. O entre a su cuenta en línea del IRS para ver su IP PIN.',
+        es: 'Busque el aviso CP01A del IRS de este año, que llega en diciembre o enero. O entre a su cuenta en línea del IRS (nota: la herramienta en línea del IP PIN no funciona hasta mediados de enero de 2027).',
       },
       {
         id: 'retransmit-pin',
@@ -241,7 +241,7 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     titleEn: 'E-file rejected: last year\'s income does not match',
     titleEs: 'Declaración electrónica rechazada: el ingreso del año pasado no coincide',
     deadlineEn: 'Fix last year\'s income (AGI), or enter a valid current-year IP PIN, and e-file again.',
-    deadlineEs: 'Corrija el ingreso (AGI) del año pasado y vuelva a enviar.',
+    deadlineEs: 'Corrija el ingreso (AGI) del año pasado, o ingrese un IP PIN válido de este año, y vuelva a enviar.',
     summaryEn:
       'The IRS checks who you are with last year\'s adjusted gross income (AGI) or your self-select PIN. The number on the return did not match IRS records.',
     summaryEs:
@@ -276,7 +276,7 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     summaryEn:
       'There are two possible reasons. With SEIC-F1040-501-02, the child\'s name, birth date or SSN does not match Social Security records. With IND-517-01 or IND-517-02, the child\'s SSN is already the primary or secondary SSN on another return (often a dependent who filed their own return without checking that someone can claim them).',
     summaryEs:
-      'Hay dos razones posibles. Con SEIC-F1040-501-02, el nombre, la fecha de nacimiento o el SSN del menor no coincide con los registros del Seguro Social. Con IND-517, el SSN del menor ya aparece en otra declaración.',
+      'Hay dos razones posibles. Con SEIC-F1040-501-02, el nombre, la fecha de nacimiento o el SSN del menor no coincide con los registros del Seguro Social. Con IND-517-01 o IND-517-02, el SSN del menor ya aparece como SSN principal o secundario en otra declaración (a menudo un dependiente que presentó su propia declaración sin marcar que otra persona puede reclamarlo).',
     steps: [
       {
         id: 'match-ssa-card',

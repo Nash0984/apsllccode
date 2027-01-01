@@ -36,7 +36,7 @@ export const SOURCES = {
   povertyGuidelines2026: 'https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines',
   fnsEbtProposedRule: 'https://www.federalregister.gov/documents/2026/10/23/2026-21658/supplemental-nutrition-assistance-program-electronic-benefits-transfer-card-security-measures',
   fnsEbtRia: 'https://downloads.regulations.gov/FNA-2026-0496-0002/content.pdf',
-  kansasRelease: 'https://www.governor.ks.gov/Home/Components/News/News/1192/55',
+  kansasRelease: 'https://www.governor.ks.gov/Home/Components/News/News/1192/56',
   kansasOrder: 'https://content.govdelivery.com/attachments/KSOG/2026/12/21/file_attachments/3905562/EO%2026-08%20KDOL%20Cyberattack%20Response%20Executed.pdf',
   kansasDeclaration: 'https://www.kansastag.gov/DocumentCenter/View/4432/December-2026-Kansas-Department-of-Labor-Unemployment-Insurance-Cyberattack-Disaster-Declaration',
   dolCyberStatement: 'https://www.dol.gov/newsroom/releases/osec/osec20261211-0',

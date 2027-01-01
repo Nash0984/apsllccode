@@ -32,6 +32,7 @@ Changes to the sources that the Applied Policy Systems tools cite, newest first.
 ## Source changes, January 1, 2027
 
 * **Plain Language Benefits Glossary:** The lost IP PIN help links to the IRS page for a missing or lost IP PIN. The help for IRS letters and rejected returns now covers the credit for other dependents on Form 8862, the mailed return needed to challenge a 2-year or 10-year ban, the IRS online IP PIN tool being offline until mid-January 2027, and reject codes IND-517-01 and IND-517-02, as on grahamoneill.com.
+* **All tools:** Kansas Executive Order 26-08 links to the governor's press release page for the December 21, 2026 release, as on grahamoneill.com.
 {% endupdate %}
 
 {% update date="2026-12-31" tags="feature" %}
