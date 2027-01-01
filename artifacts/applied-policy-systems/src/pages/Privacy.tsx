@@ -31,29 +31,30 @@ export default function Privacy() {
           data-testid="contact-retention-status"
         >
           <div className="usa-alert__body">
-            <h3 className="usa-alert__heading" id="contact-retention-heading">Email cleanup is not active</h3>
+            <h3 className="usa-alert__heading" id="contact-retention-heading">Mailbox cleanup status is unverified</h3>
             <p className="usa-alert__text">
-              We have prepared a daily cleanup, but the mailbox owner has not activated it. We cannot promise a fixed
-              deletion date until the owner authorizes the script.
+              We cannot currently verify whether cleanup is installed or enabled in the mailbox that receives APS
+              contact messages. This page describes the script prepared for that mailbox, not a confirmed deletion
+              schedule.
             </p>
           </div>
         </aside>
-        <h3>What the prepared cleanup would do</h3>
+        <h3>What the script would do if enabled</h3>
         <ul className="usa-list">
           <li>
-            If activated, the script would move matching, labeled contact conversations to Gmail Trash 58 days after
-            their first daily check. Gmail normally removes messages from Trash after 30 more days, but Workspace
-            retention settings or legal holds can extend that period.
+            If installed and enabled, the script is designed to move matching, labeled contact conversations to Gmail
+            Trash 58 days after their first daily check. Gmail normally removes messages from Trash after 30 more days,
+            but Workspace retention settings or legal holds can extend that period.
           </li>
           <li>
-            The script stores matching Gmail thread IDs and message timestamps, plus flags showing whether cleanup is
-            active and whether a dry run completed. It does not store message bodies, header values, names or email
-            addresses.
+            If installed and used, the script stores matching Gmail thread IDs and message timestamps, plus flags showing
+            whether cleanup is active and whether a dry run completed. It does not store message bodies, header values,
+            names or email addresses.
           </li>
           <li>
-            Its Gmail permission applies to the whole mailbox and includes reading, composing and sending messages.
-            This script only reads message headers and timestamps and only modifies matching, labeled conversations; it
-            does not compose or send mail.
+            If authorized, its Gmail permission applies to the whole mailbox and includes reading, composing and sending
+            messages. The script only reads message headers and timestamps and only modifies matching, labeled
+            conversations; it does not compose or send mail.
           </li>
           <li>
             The script checks message metadata again before moving an aged conversation to Trash. A reply that arrives

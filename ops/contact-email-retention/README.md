@@ -1,9 +1,10 @@
 # Gmail contact-email retention setup
 
-This automation is prepared but is **not active** until you install and authorize
-it in the mailbox that receives APS contact messages. The connected Gmail access
-cannot create an Apps Script project or move messages to Trash. No mailbox
-messages or labels have been changed.
+This repository contains the automation code, but its installation and active
+state in the mailbox that receives APS contact messages are **unverified**.
+Installing and authorizing the script, completing a reviewed dry run, and
+explicitly enabling it are separate steps. No mailbox messages or labels were
+accessed or changed during this repository work.
 
 ## What it does
 

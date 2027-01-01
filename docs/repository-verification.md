@@ -25,9 +25,10 @@ The production site still serves that `main` commit.
   still lists `aps-ai-rate-limits`. The APS source has no runtime reference to
   either. No secret value was read, and neither external resource was changed.
   Check for other consumers and obtain owner approval before removal.
-- The contact-email cleanup script is prepared but inactive. No mailbox access
-  or message changes occurred. The privacy page now describes its stored
-  metadata, broad scope and remaining reply race.
+- The contact-email cleanup script is prepared, but its mailbox installation
+  and activation status are unverified. No mailbox access or message changes
+  occurred. The privacy page says the status is unverified and describes the
+  script's stored metadata, broad scope and remaining reply race.
 
 ## Historical snapshot — November 19, 2026
 
