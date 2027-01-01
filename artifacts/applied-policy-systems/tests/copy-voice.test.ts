@@ -68,7 +68,9 @@ test("APS SEO descriptions use company voice where natural and stay page-specifi
   assert.match(pages["/contact"].description, /\bTell us\b/);
   assert.match(pages["/privacy"].description, /^What this site collects/);
   assert.match(pages["/terms"].description, /^Terms for using the Applied Policy Systems website/);
-  assert.match(pages["/tools"].description, /^Use browser-based tax and benefits tools/);
+  assert.match(pages["/tools"].description, /^Use tax and benefits tools in your browser/);
+  assert.match(pages["/tools"].description, /Free Tax Prep Roundtable/);
+  assert.match(pages["/tools"].description, /VITA practice/);
   assert.equal("/demos" in pages, false, "the Tools page replaced the Demos page");
   assert.equal(notFound.title, "Page not found | Applied Policy Systems");
   assert.match(notFound.description, /could not be found/);
@@ -206,6 +208,8 @@ test("the front page speaks as the firm, links only working tools and keeps to t
   assert.equal((home.match(/H\.R\.(?: |&nbsp;)1/g) ?? []).length, 1);
   assert.match(home, /href=\{PUBLIC_LAW\}/);
   assert.match(home, /congress\.gov\/119\/plaws\/publ21\/PLAW-119publ21\.htm/);
+  assert.match(home, /Free Tax Prep Roundtable/);
+  assert.match(home, /VITA Tax Preparation Practice Site/);
   assert.doesNotMatch(home.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "", /H\.R\./);
   // Every tool the page lists is a tool on the Tools page, at the same address.
   assert.equal(HOME_TOOLS.length, 7);
@@ -314,8 +318,8 @@ test("public summaries do not promise inactive mailbox cleanup or stale tool cou
   const home = readFileSync(new URL("../src/pages/Home.tsx", import.meta.url), "utf8");
   const metadata = readFileSync(new URL("../src/content/page-metadata.ts", import.meta.url), "utf8");
   const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
-  assert.match(home, /policy lookup, tax-preparation practice and references, partner reporting and SNAP/);
-  assert.match(home, /Benefits Program Case System, which has no public address/);
+  assert.match(home, /Free Tax Prep Roundtable[\s\S]*VITA Tax Preparation Practice Site[\s\S]*policy lookup[\s\S]*partner reporting and SNAP quality control/);
+  assert.match(home, /Benefits Program Case\s+System,\s+which has no public address/);
   assert.doesNotMatch(home, /Four additional systems/);
   assert.doesNotMatch(metadata, /open 3 tools on their own sites/);
   assert.match(metadata, /the status of the planned inbox cleanup/);

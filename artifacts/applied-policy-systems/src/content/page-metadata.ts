@@ -21,7 +21,7 @@ const BASE_METADATA = {
     },
     '/services': page('Services', 'We map where benefit and tax cases stall, stay independent of vendors and write testable requirements your agency owns and verifies before work ships.'),
     '/about': page('About', 'We\'re a Philadelphia firm helping agencies deliver accurate benefits and tax credits through vendor-independent consulting, public tools and cited guides.'),
-    '/tools': page('Tools', 'Use browser-based tax and benefits tools, look up policy and VITA tax references, and open partner reporting and SNAP quality control systems.'),
+    '/tools': page('Tools', 'Use tax and benefits tools in your browser, visit the Free Tax Prep Roundtable, and explore VITA practice, policy, partner reporting and SNAP quality control.'),
     '/tools/tax-credits-and-benefits-screening': {
       ...page('Tax Help and Benefits in One Visit', 'One free tax site visit: a 2026 refund, 12-month refund asset exclusion, SNAP, Medicaid, CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF checks.'),
       renderMode: 'interactive',
