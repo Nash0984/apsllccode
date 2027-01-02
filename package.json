@@ -9,7 +9,7 @@
     "serve": "npm run serve --workspace=@workspace/applied-policy-systems",
     "ci": "node scripts/check-node-runtime.mjs --preflight && npm run typecheck && npm run lint && npm test && npm run build:llc",
     "ci:cloudflare": "node scripts/check-node-runtime.mjs --preflight && npx --workspace=@workspace/applied-policy-systems playwright install chromium && npm run ci && npm run check:dependencies && bash scripts/ci/scan.sh",
-    "check:dependencies": "npm audit --audit-level=high",
+    "check:dependencies": "pnpm audit --audit-level=high",
     "check:licenses": "node scripts/check-licenses.mjs",
     "check:node-runtime": "node scripts/check-node-runtime.mjs",
     "licenses:report": "node scripts/check-licenses.mjs --report-only",
