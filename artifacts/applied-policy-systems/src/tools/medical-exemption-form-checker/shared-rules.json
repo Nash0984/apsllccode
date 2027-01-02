@@ -110,7 +110,7 @@
   {
    "id": "medicaid-community-engagement-medically-frail",
    "title": "Medicaid community engagement: medically frail or special medical needs",
-   "statement": "A person is medically frail or has special medical needs, and so is excluded from the community engagement requirement, if blind or disabled, or has a substance use disorder, a disabling mental disorder, a physical, intellectual or developmental disability that significantly impairs one or more activities of daily living, or a serious or complex medical condition. Federal courts vacated both the added significant-impairment-to-comply test (Massachusetts v. Oz, 2026-10-29) and the 5-year stable-recovery exclusion for substance use disorder (Taylor v. Kennedy, 2026-12-28).",
+   "statement": "A person is medically frail or has special medical needs, and so is excluded from the community engagement requirement, if blind or disabled, or has a substance use disorder (unless in stable recovery of 5 or more years), a disabling mental disorder, a physical, intellectual or developmental disability that significantly impairs one or more activities of daily living, or a serious or complex medical condition. Since the court vacated the added test on 2026-10-29, the person need not also show the condition significantly impairs the ability to comply.",
    "jurisdiction": "US",
    "program": "medicaid",
    "kind": "test",
@@ -306,7 +306,7 @@
   {
    "id": "medicaid-community-engagement-frailty-verification",
    "title": "Medicaid medical frailty: how the State verifies it",
-   "statement": "The State first checks reliable information it has, including adjudicated claims and encounter data. In Taylor v. Kennedy (2026-12-28), the court vacated both the 12-month claims look-back limit and the 2028 limit on statements under penalty of perjury. The State reverifies medical frailty at least every 12 months.",
+   "statement": "The State first checks reliable information it has, including claims from the past 12 months and encounter data. Before 2028-01-01 it may require documentation or accept a statement under penalty of perjury each time. From 2028-01-01 it may accept such a statement only once during the period of enrollment, then must verify at the next regular redetermination. It reverifies at least every 12 months.",
    "jurisdiction": "US",
    "program": "medicaid",
    "kind": "parameter",
