@@ -6,6 +6,7 @@ packages:
   - 'scripts'
 
 minimumReleaseAge: 1440
+linkWorkspacePackages: true
 
 catalog:
   '@types/node': ^26.6.12
