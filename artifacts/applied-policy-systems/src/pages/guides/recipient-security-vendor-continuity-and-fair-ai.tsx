@@ -302,10 +302,10 @@ export default function RecipientSecurityVendorContinuityAndFairAi() {
 
       <h2 id="background-and-further-reading">Background and further reading</h2>
       <p>
-        Read the companion essay on grahamoneill.com:{' '}
+        For the reasoning and examples behind these contract checks, read{' '}
         <Cite href="https://grahamoneill.com/notes/when-a-benefits-system-goes-down">
-          When a Benefits System Goes Down: December 2026 UI outages, preamble vs. rule text, and four international design rules.
-        </Cite>
+          When a Benefits System Goes Down: December 2026 UI outages, preamble vs. rule text, and four international design rules
+        </Cite>.
       </p>
     </GuidePage>
   );
