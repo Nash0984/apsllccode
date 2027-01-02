@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
 import { RULE_BOOK, RuleBook } from '../src/tools/benefit-and-tax-rules/rule-book.js';
@@ -85,7 +86,7 @@ function unanswered(fileRules, available) {
   return missing;
 }
 
-const ENGINE_FILES = ['rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts', 'rule-engine/jurisdiction-scope.js'];
+const ENGINE_FILES = ['rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts'];
 // With the rules clone beside this one (a working session), the copied engine must match it, and the clone must be at
 // the commit release.json names. Without it (CI), only the SHA-256 release.json records is checked. The copy is the
 // clone's file with the site's plain marks (src/tools/README.md): each dash written as two hyphens, then `plain`, which
@@ -103,13 +104,23 @@ test(hasRulesClone
   if (!hasRulesClone) return;
   assert.equal(cloneCommit(), copiedFrom, `the rules clone at ${rulesClone} is not at the commit release.json names: check out ${copiedFrom} there, or copy the rules again`);
   for (const name of ENGINE_FILES) {
-    assert.equal(fs.readFileSync(path.join(folder, name), 'utf8'), asCopied(fs.readFileSync(path.join(rulesClone, name), 'utf8')), `${name} differs from the rules clone's engine with its marks made plain`);
+    const bundler = path.join(rulesClone, 'rule-engine', 'browser-engine.js');
+    let expected;
+    if (name === 'rule-engine/rule-book.js' && fs.existsSync(bundler)) {
+      const script = 'import(process.argv[1]).then(({ buildBrowserEngine }) => process.stdout.write(buildBrowserEngine(process.cwd())))';
+      const built = spawnSync(process.execPath, ['--input-type=module', '-e', script, pathToFileURL(bundler).href], { cwd: rulesClone, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+      assert.equal(built.status, 0, built.stderr);
+      expected = built.stdout;
+    } else {
+      expected = fs.readFileSync(path.join(rulesClone, name), 'utf8');
+    }
+    assert.equal(fs.readFileSync(path.join(folder, name), 'utf8'), asCopied(expected), `${name} differs from the rules clone's engine with its marks made plain`);
   }
 });
 
 test('the site keeps no evaluator of its own', () => {
   const siteFiles = fs.readdirSync(folder, { recursive: true }).filter((name) => name.endsWith('.js')).map((name) => name.split(path.sep).join('/'));
-  assert.deepEqual(siteFiles.sort(), ['pinned-pack.js', 'rule-book.js', 'rule-engine/jurisdiction-scope.js', 'rule-engine/rule-book.js', 'rule-files.js', 'rules-for-the-browser.js']);
+  assert.deepEqual(siteFiles.sort(), ['pinned-pack.js', 'rule-book.js', 'rule-engine/rule-book.js', 'rule-files.js', 'rules-for-the-browser.js']);
   for (const name of ['pinned-pack.js', 'rule-files.js', 'rules-for-the-browser.js']) assert.doesNotMatch(fs.readFileSync(path.join(folder, name), 'utf8'), /\bclass\b|evaluate\(|\.value\(/u, `${name} loads and splits rules; the engine evaluates`);
   assert.doesNotMatch(fs.readFileSync(path.join(folder, 'rule-book.js'), 'utf8'), /\bclass\b|function /u, 'rule-book.js only builds the book; the engine evaluates');
 });
