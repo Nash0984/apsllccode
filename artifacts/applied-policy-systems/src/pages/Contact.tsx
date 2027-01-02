@@ -201,6 +201,9 @@ export default function Contact() {
           <p className="usa-intro measure-5">
             Tell us which program you run, where cases get stuck and what decision or deadline you're facing. A few sentences are enough to start.
           </p>
+          <p className="measure-5 margin-bottom-0">
+            We advise public agencies and delivery partners, and we can't review individual benefit applications or give personal legal or tax advice.
+          </p>
         </GridContainer>
       </section>
       <GridContainer className="padding-y-6">

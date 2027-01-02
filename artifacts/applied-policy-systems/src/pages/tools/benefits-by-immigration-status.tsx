@@ -1821,10 +1821,25 @@ function AnswerSheet({
             );
             const orderedPrograms = [...PROGRAMS.filter((p) => !openToAll(p.id)), ...PROGRAMS.filter((p) => openToAll(p.id))];
             for (const program of orderedPrograms) {
+              const local = place ? placeAnswer(place, program.id, status.id) : null;
               const answered = wordsFor(status, program, place, startDay);
               const detail = [answered.words, answered.later].filter(Boolean).join('. ');
-              const sourceLabels = program.sources.map((src) => src.label).join('; ');
+              const changes = changesBehind(program.id, status.id, local, startDay);
+              const baseSources = program.sources.map((src) => src.label);
+              const localSources =
+                local?.kind === 'rule'
+                  ? local.rule.sources.map((src) => src.label)
+                  : local?.kind === 'same'
+                    ? local.same.sources.map((src) => src.label)
+                    : [];
+              const sourceLabels = [...new Set([...baseSources, ...localSources])].join('; ');
               lines.push(`${program.name}: ${detail}${detail.endsWith('.') ? '' : '.'}`);
+              if (local?.kind === 'rule') lines.push(`  Jurisdiction rule (${local.where}): ${local.rule.rule}`);
+              else if (local?.kind === 'same') lines.push(`  Jurisdiction rule (${local.where}): matches federal rule (${local.same.reason})`);
+              else if (local?.kind === 'unconfirmed') lines.push(`  Jurisdiction note (${local.where}): not confirmed (${local.reason})`);
+              if (changes.length > 0) {
+                lines.push(`  What changed: ${changes.map((item) => `${item.date}: ${item.line}`).join(' | ')}`);
+              }
               if (sourceLabels) lines.push(`  Sources: ${sourceLabels}`);
             }
             downloadTextFile('benefits-by-immigration-status-summary.txt', `${lines.join('\n')}\n`);
@@ -2026,7 +2041,12 @@ function AllStatuses({
       <ul className="status-key" aria-label="What each mark means">
         {KEY_ORDER.map((code) => (
           <li key={code}>
-            <Mark code={code} besideWords /> {code === 'U' ? 'Not settled or contested in court' : answer(code).word}
+            <Mark code={code} besideWords />{' '}
+            {code === 'U'
+              ? 'Not settled or contested in court'
+              : code === 'E'
+                ? 'Ended in 2027 (was Yes for 2026)'
+                : answer(code).word}
           </li>
         ))}
         {where && (

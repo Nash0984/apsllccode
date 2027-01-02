@@ -53,12 +53,8 @@ export default function Guides() {
             Guides for benefits and tax agencies
           </h1>
           <p className="usa-intro measure-5">
-            Short guides for agencies deciding where AI fits in eligibility work, how to buy it and how to tell whether
-            it keeps eligible people enrolled. Others cover what to put in a vendor contract, how to protect people's
-            accounts and keep claims moving in an outage, verification order, test cases for missing wages, the choices
-            each jurisdiction makes across benefit programs, PRWORA refundable tax credit readiness, Medicaid
-            community engagement operational readiness, and SNAP fiscal year 2027 admin cost share and payment error
-            rate triage.
+            Practical guides for 2027 readiness, verification order, vendor contract checks, and recipient security.
+            They also cover missing-wage test cases and AI guardrails, access measures, and procurement terms.
           </p>
           <p className="measure-5 margin-bottom-0">
             Each point links to the rule or source behind it, and each guide gives the day we checked them.

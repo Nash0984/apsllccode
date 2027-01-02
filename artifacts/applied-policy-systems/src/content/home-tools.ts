@@ -1,6 +1,6 @@
 /**
  * The browser-based tools listed on the front page. The Tools page holds the full
- * rows, the tools that open on their own sites and the program case system, which has no public address yet.
+ * rows and the tools that open on their own sites.
  * Every entry here links to a working tool, so the front page claims nothing the site cannot show. A test keeps each
  * name and address in step with the Tools page.
  */
@@ -30,7 +30,7 @@ export const HOME_TOOLS: readonly HomeTool[] = [
   {
     name: 'Plain Language Benefits Glossary',
     href: '/tools/plain-language-public-benefits-glossary',
-    does: 'Look up a benefits term in plain words, check that a notice reads plainly, or check a text message for length and scam patterns.',
+    does: 'Look up terms, check a notice and 7 adverse-action parts, decode a letter, check a text message, or print IRS letter checklists.',
   },
   {
     name: 'Pay Raise and Benefit Change Calculator',
@@ -40,7 +40,7 @@ export const HOME_TOOLS: readonly HomeTool[] = [
   {
     name: 'Cross-Enrollment Pathway and Privacy Planner',
     href: '/tools/cross-enrollment-pathway-planner',
-    does: 'Compare federal data-sharing pathways, consent rules and 2027 readiness tasks across benefit and tax programs.',
+    does: 'Check federal tax privacy boundaries and consent rules for tax-to-benefits cross-enrollment pathways.',
   },
   {
     name: 'SNAP and Medicaid Denial and Hearing Deadlines',

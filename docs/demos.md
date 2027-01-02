@@ -27,9 +27,8 @@ Applied Policy Systems or any agency:
   checks SNAP and Medicaid medical exemption forms against federal rules and
   offers a printable model form, provider letter, and offline HTML copy.
 - **Cross-Enrollment Pathway and Privacy Planner** (`/tools/cross-enrollment-pathway-planner`):
-  checks federal tax privacy boundaries across cross-enrollment channels, models
-  Medicaid ex parte renewal gains, compares conversion tiers, and tracks 2027
-  operational deadlines.
+  checks federal tax privacy boundaries and consent rules for tax-to-benefits
+  cross-enrollment pathways.
 - **SNAP and Medicaid Denial and Hearing Deadlines** (`/tools/denial-cure-and-fair-hearing-calculator`):
   federal aid-paid-pending, reopening, and 90-day fair hearing windows with
   acceptable alternative proof and a printable hearing request.
@@ -39,8 +38,7 @@ Applied Policy Systems or any agency:
 
 Five linked systems open on their own sites (Tax and Benefits Policy Navigator,
 Free Tax Prep Roundtable, VITA Tax Preparation Practice Site, Community Partner
-Reporting System, and Benefits Quality Control System). The Benefits Program
-Case System has walkthrough videos on `/tools` and no public address yet. See
+Reporting System, and Benefits Quality Control System). See
 the live `/tools` page and the [API reference](api.md) for current details and
 hosting boundaries.
 

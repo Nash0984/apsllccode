@@ -906,6 +906,11 @@ export default function PlainLanguagePublicBenefitsGlossary() {
             Español
           </button>
         </div>
+        {isEs && (
+          <p className="usa-hint margin-top-1 margin-bottom-0" lang="es" data-testid="text-es-scope-note">
+            Los controles y 63 términos principales están en español; los demás términos se muestran en inglés con una etiqueta.
+          </p>
+        )}
       </header>
       <div className="glossary-tabs" lang={uiLang}>
         <ul role="tablist" aria-label={copy.tabsLabel}>
@@ -973,7 +978,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
           <li>English text is scored with the Flesch-Kincaid grade level, with a target of grade 6.0 or lower. Spanish text uses the Fernandez Huerta score, with a target of 60 or higher.</li>
           <li>The 7-item adverse-action notice check scans text patterns for federal notice elements under <SourceLink source={ADVERSE_ACTION_SOURCES.snapAdvanceNotice} />, <SourceLink source={ADVERSE_ACTION_SOURCES.snapFairHearing} />, <SourceLink source={ADVERSE_ACTION_SOURCES.snapBilingual} />, <SourceLink source={ADVERSE_ACTION_SOURCES.medicaidInform} />, <SourceLink source={ADVERSE_ACTION_SOURCES.medicaidContent} />, <SourceLink source={ADVERSE_ACTION_SOURCES.medicaidAdvance} />, <SourceLink source={ADVERSE_ACTION_SOURCES.medicaidContinue} />, <SourceLink source={ADVERSE_ACTION_SOURCES.medicaidAccess} />, <SourceLink source={ADVERSE_ACTION_SOURCES.medicaidRenewal} />, and <SourceLink source={ADVERSE_ACTION_SOURCES.hhsLanguage} />.</li>
           <li>The letter decoder matches citations to verified bindings first, then official federal domains (ecfr.gov, uscode.house.gov, govinfo.gov, and irs.gov for IRS forms only).</li>
-          <li>Rule values, such as the poverty guidelines or the Medicaid work hours, are worked out for the date picked. The $580 monthly amount is the federal minimum wage times 80 hours.</li>
+          <li>Rule values, such as the poverty guidelines or the Medicaid work hours, are worked out for the date picked. The 2026 HHS poverty guidelines run through January 31, 2027 until the 2027 guidelines take effect. The $580 monthly amount is the federal minimum wage times 80 hours.</li>
           <li>Search ranks a match in the term's name first, then its other names, its plain wording, its citations, its meaning, and Spanish fallback fields.</li>
           <li>
             A text message holds 160 characters from the standard text alphabet, or 70 when it uses any other character,

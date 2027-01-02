@@ -37,7 +37,7 @@ export const SERVICES: Service[] = [
     summary:
       'We work directly with caseworkers, quality control reviewers and VITA preparers to fix the forms, notices and handoffs that break under a rule change.',
     example:
-      'The federal Medicaid work requirement took effect January 1, 2027. CMS can give a jurisdiction more time, up to December 31, 2028. With CMS approval, an agency can also hold off on denying or closing cases under it for applications and renewals that start through June 30, 2027. We map every exemption to the proof a caseworker can actually obtain and to the notice the person receives.',
+      'The federal Medicaid work requirement took effect January 1, 2027, with federal court orders in Massachusetts v. Oz and Taylor v. Kennedy narrowing its medical frailty rules. CMS can give a jurisdiction more time, up to December 31, 2028. With CMS approval, an agency can also hold off on denying or closing cases under it for applications and renewals that start through June 30, 2027. We map every exemption to the proof a caseworker can actually obtain and to the notice the person receives.',
     details: [
       'Trace a real case end to end from application to notice, capturing every handoff, rework loop and unnecessary document request.',
       'For free tax sites, separate referrals to in-person, remote and assisted self-preparation from completed returns so coordinators see where families drop off.',
@@ -76,7 +76,7 @@ export const SERVICES: Service[] = [
       linkText: 'See 13 sample cases',
     },
     forWhom: 'Agency IT and procurement staff, and the vendors they hire.',
-    guides: ['checks-to-write-into-a-vendor-contract', 'questions-to-ask-an-ai-vendor'],
+    guides: ['checks-to-write-into-a-vendor-contract', 'guardrails-that-protect-access'],
   },
 ];
 
@@ -144,7 +144,7 @@ export const STARTING_AUDIENCE_GROUPS: readonly StartingAudienceGroup[] = [
         deliverable: 'Contract clauses, vendor questions and scoring guide.',
         contactTopic: 'requirements',
         contactOption: 'rfp-contract-review',
-        relatedLink: { to: '/guides/questions-to-ask-an-ai-vendor', label: 'AI vendor questions guide' },
+        relatedLink: { to: '/guides/checks-to-write-into-a-vendor-contract', label: 'Vendor contract checks guide' },
       },
       {
         id: 'rules-api-evaluation',

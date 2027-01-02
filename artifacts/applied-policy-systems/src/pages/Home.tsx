@@ -11,10 +11,10 @@ const PUBLIC_LAW = 'https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm
 
 /** The guides a first-time visitor is most likely to need right now: 2027 readiness, verification and vendor review. */
 const FEATURED_GUIDES = [
+  'checks-to-write-into-a-vendor-contract',
   'medicaid-community-engagement-operational-readiness',
-  'snap-fy2027-admin-match-and-error-rate-triage',
-  'verify-what-the-rules-require',
-  'questions-to-ask-an-ai-vendor',
+  'prwora-final-rule-operational-readiness',
+  'guardrails-that-protect-access',
 ] as const;
 
 export default function Home() {
@@ -137,8 +137,7 @@ export default function Home() {
               <p className="font-body-md">
                 Our browser-based tools keep your entries in the browser and link answers to their sources. The Tools
                 page also links to the Free Tax Prep Roundtable, the VITA Tax Preparation Practice Site, policy lookup,
-                partner reporting and SNAP quality control. It includes walkthroughs for the Benefits Program Case
-                System, which has no public address.
+                partner reporting and SNAP quality control.
               </p>
               <p className="margin-top-3">
                 <Link className="usa-button usa-button--outline" to="/tools">See all tools</Link>
@@ -173,7 +172,8 @@ export default function Home() {
               </h2>
               <p className="font-body-md">
                 Practical guides for agencies putting benefit and tax rules into practice, writing vendor contracts and
-                evaluating AI. Every requirement, guardrail and question links directly to the rule behind it.
+                evaluating AI. Each guide links federal requirements to their official sources and marks our operational
+                advice separately.
               </p>
               <p className="margin-top-3">
                 <Link className="usa-button usa-button--outline" to="/guides">See all guides</Link>

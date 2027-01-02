@@ -103,7 +103,8 @@ test('each service and the matching tool rows link to a guide', () => {
   });
   const tools = read('../src/pages/Tools.tsx');
   assert.ok(tools.includes("guides: ['verify-what-the-rules-require'],"));
-  assert.ok(tools.includes("guides: ['snap-fy2027-admin-match-and-error-rate-triage', 'guardrails-that-protect-access', 'access-metrics-for-ai-tools'],"));
+  assert.ok(tools.includes("guides: ['prwora-final-rule-operational-readiness'],"));
+  assert.ok(tools.includes("guides: ['snap-fy2027-admin-match-and-error-rate-triage', 'guardrails-that-protect-access'],"));
   // These lines match grahamoneill.com's Tools page (Dec 19, 2026).
   // Dec 19, 2026: the policy navigator runs on Railway's paid Hobby plan, so no row says "free host".
   assert.ok(!tools.includes("free host"));
@@ -130,7 +131,7 @@ test('the vendor contract guide has eight checks, a matching checklist, and mark
   assert.ok(prose.includes("cfr42('435.559', '(a)')") && prose.includes("cfr42('435.560', '(c)')"));
   assert.ok(prose.includes('"need not act if the household reports a change for another public assistance program in which it is participating"'));
   assert.ok(400 * 4.3 === 1720 && 1720 - 400 * 4 === 120, 'the pay example adds up');
-  assert.deepEqual(SERVICES.find(({ id }) => id === 'requirements')?.guides, ['checks-to-write-into-a-vendor-contract', 'questions-to-ask-an-ai-vendor']);
+  assert.deepEqual(SERVICES.find(({ id }) => id === 'requirements')?.guides, ['checks-to-write-into-a-vendor-contract', 'guardrails-that-protect-access']);
 });
 
 // Dec 26, 2026: each figure and date was read at its source that day. The EBT card rule is a proposal, its two-year
@@ -196,14 +197,30 @@ test('the FY 2027 SNAP triage guide stays plain ASCII, ranks six changes and mar
   const prose = text.replace(/\s+/g, ' ');
   const listed = GUIDES.find((item) => item.slug === slug);
   assert.ok(listed, 'the guide is on the Guides page');
-  assert.equal(GUIDES.length, 11);
+  assert.equal(GUIDES.length, 8);
   // 7 CFR 273.13(a)(2), read December 31, 2026: every item an adequate adverse action notice explains.
   ['fair hearing', 'phone number', 'whether benefits can continue', 'overissuance', 'free legal representation'].forEach((item) =>
     assert.ok(prose.includes(item), `the notice check covers ${item}`));
   assert.doesNotMatch(text + listed.title + listed.summary + listed.forWhom, /[^\x20-\x7e\n]/);
   assert.equal(text.match(/^ {10}\['[1-6]\. /gm)?.length, 6, 'six ranked changes');
   ['Sources checked date: December 31, 2026.', 'October 1, 2026', '25 percent', '75 percent', 'fiscal year 2030', 'not measured results',
-    '/guides/checks-to-write-into-a-vendor-contract', '/guides/access-metrics-for-ai-tools'].forEach((fact) => assert.ok(prose.includes(fact), fact));
-  ['access-metrics-for-ai-tools', 'verify-what-the-rules-require'].forEach((from) =>
+    '/guides/checks-to-write-into-a-vendor-contract', '/guides/guardrails-that-protect-access#seven-measures'].forEach((fact) => assert.ok(prose.includes(fact), fact));
+  ['guardrails-that-protect-access', 'verify-what-the-rules-require'].forEach((from) =>
     assert.ok(read(`../src/pages/guides/${from}.tsx`).includes(`to="${guidePath(slug)}"`), `${from} links the triage guide`));
+});
+
+test('the consolidated AI guide keeps plain ASCII, expected anchors, GoodPractice placement and security citations', () => {
+  const slug = 'guardrails-that-protect-access';
+  const text = read(`../src/pages/guides/${slug}.tsx`);
+  const listed = GUIDES.find((item) => item.slug === slug);
+  assert.ok(listed, 'the guide is on the Guides page');
+  assert.doesNotMatch(text + listed.title + listed.summary + listed.forWhom, /[^\x20-\x7e\n]/);
+  ['id="seven-guardrails"', 'id="seven-measures"', 'id="vendor-questions"'].forEach((anchor) =>
+    assert.ok(text.includes(anchor), `includes ${anchor}`));
+  const ruleBlocks = [...text.matchAll(/<Rule>[\s\S]*?<\/Rule>/g)].map((m) => m[0]);
+  const goodPracticeBlocks = [...text.matchAll(/<GoodPractice>[\s\S]*?<\/GoodPractice>/g)].map((m) => m[0]);
+  assert.ok(goodPracticeBlocks.some((block) => block.includes('29 CFR 1607.4')), '29 CFR 1607.4 is inside GoodPractice');
+  assert.ok(ruleBlocks.every((block) => !block.includes('29 CFR 1607.4')), '29 CFR 1607.4 is not inside Rule');
+  ['7 CFR 272.1', '42 CFR 431.300', 'HIPAA', 'MARS-E', 'Publication 1075', 'OMB M-25-22'].forEach((citation) =>
+    assert.ok(text.includes(citation), `cites ${citation}`));
 });

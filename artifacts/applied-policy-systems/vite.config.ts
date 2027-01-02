@@ -199,7 +199,8 @@ function localApiRoutes(): Plugin {
       const isMarkdownDocumentRequest =
         !isApi && (method === 'GET' || method === 'HEAD') && prefersMarkdown(acceptHeader);
 
-      if (!isApi && !isMarkdownDocumentRequest) {
+      const hasApiProxy = Boolean(process.env.API_PORT);
+      if ((!isApi || hasApiProxy) && !isMarkdownDocumentRequest) {
         next();
         return;
       }
@@ -359,6 +360,7 @@ export default defineConfig({
     port: Number(process.env.PORT || 3000),
     strictPort: true,
     allowedHosts: true,
+    ...(process.env.API_PORT ? { proxy: { '/api': `http://127.0.0.1:${Number(process.env.API_PORT)}` } } : {}),
   },
   preview: { host: '0.0.0.0', port: Number(process.env.PORT || 3000), allowedHosts: true },
 });

@@ -459,6 +459,16 @@ export default function BenefitCliffExplorer() {
         </p>
       </header>
 
+      <div className="usa-alert usa-alert--warning usa-alert--slim margin-y-3" role="note" data-testid="banner-cliff-scope-warning">
+        <div className="usa-alert__body">
+          <p className="usa-alert__text">
+            <strong>Scope and rule dates:</strong> Combines <strong>Tax Year 2026</strong> IRS tax and credit parameters
+            with <strong>February 2027</strong> SNAP figures. <strong>Medicaid</strong> and{' '}
+            <strong>child care (CCDF)</strong> benefit cliffs are excluded from these totals.
+          </p>
+        </div>
+      </div>
+
       {!RULES_LOADED && (
         <div className="usa-alert usa-alert--error" role="alert">
           <div className="usa-alert__body">

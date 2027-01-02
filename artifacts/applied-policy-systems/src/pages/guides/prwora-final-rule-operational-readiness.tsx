@@ -23,6 +23,8 @@ export default function PrworaFinalRuleOperationalReadiness() {
         <Cite href={cambridge.url}>{cambridge.label}</Cite>,
         <Cite href={taxpayerRights.url}>{taxpayerRights.label}</Cite>,
         <Cite href={form1040Case.url}>{form1040Case.label}</Cite>,
+        <Cite href="https://www.irs.gov/pub/irs-pdf/f1040.pdf">IRS, 2026 Form 1040</Cite>,
+        <Cite href="https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf">IRS, 2026 Form 1040 draft instructions</Cite>,
         <Cite href={FORM_W4_2027}>IRS, 2027 Form W-4, Employee's Withholding Certificate (posted December 18, 2026)</Cite>,
         <Cite href={FORM_W4_2026}>IRS, 2026 Form W-4 (prior-year archive)</Cite>,
       ]}
@@ -157,10 +159,9 @@ export default function PrworaFinalRuleOperationalReadiness() {
             {fillFacts('{{cambridge.filed}}')}, seeking a stay under 5 U.S.C. 705 and a preliminary injunction, with the
             government's response due {fillFacts('{{cambridge.response-due}}')} and reply due{' '}
             {fillFacts('{{cambridge.reply-due}}')}) and <Cite href={taxpayerRights.url}>{taxpayerRights.label}</Cite>{' '}
-            (filed {fillFacts('{{taxpayer-rights.filed}}')}). A third lawsuit,{' '}
-            <Cite href={form1040Case.url}>{form1040Case.label}</Cite>, challenges the separate Form 1040 page 1 question
-            described above, not T.D. 10064. Operational teams should monitor all three dockets before filing season
-            opens.
+            (filed {fillFacts('{{taxpayer-rights.filed}}')}). As noted above,{' '}
+            <Cite href={form1040Case.url}>{form1040Case.label}</Cite> challenges the separate Form 1040 page 1 question
+            rather than T.D. 10064. Operational teams should monitor all three dockets before filing season opens.
           </>,
         ]}
       />

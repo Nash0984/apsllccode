@@ -556,9 +556,13 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             {tax.eitcCents + tax.refundableChildCreditCents > 0 && REFUND_DATE.paragraphs.map((paragraph) => (
               <p key={paragraph} data-testid="text-refund-date">{paragraph} (<Sources sources={REFUND_DATE.sources} />)</p>
             ))}
-            <Tip summary="Will the refund affect their benefits?" testId="tip-refund-benefits">
+            <Tip
+              summary="12-month refund protection for SNAP, SSI, Medicaid, and TANF (26 U.S.C. 6409)"
+              testId="tip-refund-benefits"
+              defaultOpen={tax.refundCents > 0}
+            >
               <p>
-                No. Federal law says no federal or federally funded program can count a tax refund as income. It is not
+                Federal law says no federal or federally funded program can count a tax refund as income. It is not
                 counted as savings for 12 months after it arrives (12 full calendar months under SSI rules): from {months[0]} through {months.at(-1)}.
               </p>
               <p>Source: <SourceLink source={LINKS.refundNotCounted} />.</p>

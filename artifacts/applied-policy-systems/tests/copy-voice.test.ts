@@ -173,8 +173,8 @@ test("Every tool keeps the grahamoneill.com name, address and ids", () => {
     ["tool-policy-navigator", "Tax and Benefits Policy Navigator", "link-tool-policy-navigator-run"],
     ["tool-quality-control", "Benefits Quality Control System", "link-tool-quality-control-run"],
     ["tool-partner-change-reporting", "Community Partner Reporting System", "link-tool-partner-change-reporting-run"],
-    ["tool-program-cases", "Benefits Program Case System", "link-tool-program-cases-run"],
   ];
+  assert.doesNotMatch(tools, /Benefits Program Case System/);
   for (const [id, name, testId] of rows) {
     const row = tools.slice(tools.indexOf(`id: '${id}'`));
     assert.ok(tools.includes(`id: '${id}'`), `${id} is a row`);
@@ -298,7 +298,7 @@ test("every page that dates the SNAP cost share uses fiscal year 2030, never the
   const pages = {
     services: read("../src/content/services.ts"),
     tools: read("../src/pages/Tools.tsx"),
-    guide: read("../src/pages/guides/access-metrics-for-ai-tools.tsx"),
+    guide: read("../src/pages/guides/guardrails-that-protect-access.tsx"),
   };
   Object.entries(pages).forEach(([name, text]) => {
     assert.match(text, /fiscal year 2030/, `${name} gives the new start`);
@@ -327,7 +327,7 @@ test("public summaries do not promise inactive mailbox cleanup or stale tool cou
   const metadata = readFileSync(new URL("../src/content/page-metadata.ts", import.meta.url), "utf8");
   const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
   assert.match(home, /Free Tax Prep Roundtable[\s\S]*VITA Tax Preparation Practice Site[\s\S]*policy lookup[\s\S]*partner reporting and SNAP quality control/);
-  assert.match(home, /Benefits Program Case\s+System,\s+which has no public address/);
+  assert.doesNotMatch(home, /Benefits Program Case System/);
   assert.doesNotMatch(home, /Four additional systems/);
   assert.doesNotMatch(metadata, /open 3 tools on their own sites/);
   assert.match(metadata, /the status of the planned inbox cleanup/);
