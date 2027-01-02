@@ -1,0 +1,31 @@
+packages:
+  - 'artifacts/*'
+  - 'lib/*'
+  - 'packages/*'
+  - 'apps/*'
+  - 'scripts'
+
+minimumReleaseAge: 1440
+
+catalog:
+  '@types/node': ^26.6.12
+  '@types/react': ^19.3.4
+  '@types/react-dom': ^19.2.0
+  '@vitejs/plugin-react': ^6.4.0
+  react: 19.3.1
+  react-dom: 19.3.1
+  vite: ^8.4.6
+
+overrides:
+  minimatch@^11: ^11.0.25
+  ws@>=8.0.0 <8.23.4: 8.23.4
+  '@remotion/studio>zod': ^4.6.6
+  '@remotion/studio>semver': ^7.8.6
+  minimatch@^10: ^11.0.1
+  source-map-js@^1: ^1.2.2
+  fast-uri@^3: 3.1.9
+  postcss-selector-parser@^6: 6.1.6
+  undici@^7: 7.30.1
+  brace-expansion@^5: ^5.0.12
+  cross-spawn@^7: ^7.1.0
+  esbuild: 0.28.2
