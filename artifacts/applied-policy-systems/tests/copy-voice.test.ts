@@ -250,6 +250,8 @@ test("Tools lists partner change reporting at its live address, with its sample 
 
 test("Privacy explains local tool downloads and safe Rules API share links", () => {
   const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
+  assert.match(privacy, /The glossary, the planner and the two calculators keep nothing\./);
+  assert.doesNotMatch(privacy, /which checklist items you ticked/);
   assert.match(privacy, /Files you download or print from these tools stay on\s+your device and are not sent to us\./);
   assert.match(privacy, /The Benefits by Immigration Status summary includes the status you selected/);
   assert.match(privacy, /Anyone with\s+access to the downloaded file can read it\./);

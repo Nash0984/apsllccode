@@ -8,7 +8,7 @@ export default function Privacy() {
       <section className="site-page-head">
         <GridContainer>
           <h1>Privacy</h1>
-          <p className="site-page-head__note">Last updated December 31, 2026</p>
+          <p className="site-page-head__note">Last updated January 2, 2027</p>
         </GridContainer>
       </section>
       <GridContainer className="padding-y-6">
@@ -78,8 +78,7 @@ export default function Privacy() {
           screening, the immigration status lookup and the form checker keep it in that browser tab, so a reload keeps
           it, and it clears when you close the tab. A form you have the form checker read, from a PDF or a photo, is
           read in your browser with files this site serves, is never sent, and is forgotten when you leave the page.
-          The glossary and the two calculators keep nothing. The planner keeps only which checklist items you ticked, in your
-          browser, until you choose Reset or clear this site's data. Files you download or print from these tools stay on
+          The glossary, the planner and the two calculators keep nothing. Files you download or print from these tools stay on
           your device and are not sent to us. The Benefits by Immigration Status summary includes the status you selected,
           the jurisdiction if you chose one, any five-year-wait start date, program answers and source labels. Anyone with
           access to the downloaded file can read it. To get the program rules they use, the screening, the pay-change
