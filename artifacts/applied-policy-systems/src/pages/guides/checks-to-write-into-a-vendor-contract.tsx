@@ -296,9 +296,10 @@ export default function ChecksToWriteIntoAVendorContract() {
         caption="SNAP and Medicaid dates for a system contract"
         headers={['Date', 'What happens']}
         rows={[
+          ['January, every year', <>HHS updates the federal poverty guidelines used for Medicaid and CHIP income limits (<Cite href={SOURCES.povertyGuidelines2026}>2026 guidelines</Cite>).</>],
           ['October 1, every year', <>SNAP income limits, allotments and deductions change (<Cite href={SOURCES.fnsCola}>FNS adjustments</Cite>).</>],
           ['October 1, 2026 to September 30, 2027', <>Fiscal year 2027. A jurisdiction's SNAP payment error rate for this year sets its share of benefit costs in fiscal year 2030 (<Cite href={SOURCES.hr11270}>H.R. 11270, sec. 4102</Cite>).</>],
-          ['January 1, 2027', <>The Medicaid work requirement took effect. CMS can give a jurisdiction more time through December 31, 2028 (<Cite href={cfr42('435.559', '(a)')}>42 CFR 435.559(a)</Cite> and <Cite href={cfr42('435.560', '(c)')}>435.560(c)</Cite>).</>],
+          ['January 1, 2027', <>The Medicaid work requirement took effect, subject to court orders in <Cite href={SOURCES.massachusettsVOz}><em>Massachusetts v. Oz</em></Cite> and <Cite href={SOURCES.taylorVKennedy}><em>Taylor v. Kennedy</em></Cite>. CMS can give a jurisdiction more time through December 31, 2028 (<Cite href={cfr42('435.559', '(a)')}>42 CFR 435.559(a)</Cite> and <Cite href={cfr42('435.560', '(c)')}>435.560(c)</Cite>).</>],
           ['June 30, 2027', <>With CMS approval, an agency can hold off on denials and closures under the work requirement for applications received and renewals started through this day. It still has to check who meets the requirement (<Cite href={SOURCES.cmsSmd26006}>CMS SMD #26-006</Cite>).</>],
           ['October 2029', <>The SNAP cost share begins (<Cite href={SOURCES.hr11270}>H.R. 11270, sec. 4102</Cite>).</>],
         ]}
@@ -309,8 +310,10 @@ export default function ChecksToWriteIntoAVendorContract() {
 
       <h2 id="if-the-tool-uses-ai">If the tool uses AI</h2>
       <p>
-        These checks apply to any system. If the vendor's tool uses AI, also ask our{' '}
-        <Link className="usa-link" to={guidePath('questions-to-ask-an-ai-vendor')}>14 questions for an AI vendor</Link>{' '}
+        These checks apply to any system. If the vendor's tool uses AI, also review our{' '}
+        <Link className="usa-link" to={`${guidePath('guardrails-that-protect-access')}#seven-guardrails`}>seven guardrails</Link>,{' '}
+        <Link className="usa-link" to={`${guidePath('guardrails-that-protect-access')}#seven-measures`}>access measures</Link> and{' '}
+        <Link className="usa-link" to={`${guidePath('guardrails-that-protect-access')}#vendor-questions`}>vendor questions and contract terms</Link>{' '}
         before you buy.
       </p>
     </GuidePage>

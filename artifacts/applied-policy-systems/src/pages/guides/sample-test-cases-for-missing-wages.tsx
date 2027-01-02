@@ -136,7 +136,10 @@ export default function SampleTestCasesForMissingWages() {
         M2 is the one to watch. The agency "may not deny or terminate eligibility or reduce benefits" on data like this
         unless it "has sought additional information from the individual" and given notice and hearing rights (
         <Cite href={cfr42('435.952', '(d)')}>42 CFR 435.952(d)</Cite>). M4 shows why each program needs its own math: $1,735
-        is too much for SNAP and within the limit for Medicaid.
+        is too much for SNAP and within the limit for Medicaid. These six Medicaid cases use October 2026 and the 2026
+        federal poverty guideline ($15,960), before community engagement screening took effect on January 1, 2027 (
+        <Cite href={cfr42('435.550')}>42 CFR 435.550</Cite>). When HHS publishes new poverty guidelines each January,
+        add a date-boundary test case for Medicaid just like SNAP case S7.
       </p>
 
       <h2 id="check-the-math-by-hand">Check the math by hand</h2>

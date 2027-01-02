@@ -26,14 +26,13 @@ const INTERACTIVE_SUMMARIES = {
   },
   '/tools/cross-enrollment-pathway-planner': {
     covers: [
-      'Checks which cross-enrollment handoffs federal tax privacy rules allow, and says when a combination needs legal review.',
-      'Models Medicaid ex parte renewal gains, compares conversion tiers and tracks 2027 operational deadlines, with the source beside each result.',
+      'Checks which cross-enrollment handoffs between tax and benefits offices federal privacy rules allow, and flags combinations that need legal review.',
     ],
     audienceAndPrivacy:
       'Built for agency program staff, free tax-site coordinators and policy teams. It runs in your browser. Nothing you choose is sent to Applied Policy Systems. It is a planning aid, not legal advice.',
     relatedLinks: [
       { href: '/tools/tax-credits-and-benefits-screening', label: 'Tax Help and Benefits in One Visit' },
-      { href: '/tools/source-changes', label: 'Source changes' },
+      { href: '/guides/prwora-final-rule-operational-readiness', label: 'Agency Readiness for the PRWORA Refundable Credit Rule' },
     ],
   },
   '/tools/benefit-cliff-explorer': {
@@ -93,14 +92,14 @@ const INTERACTIVE_SUMMARIES = {
   '/tools/plain-language-public-benefits-glossary': {
     covers: [
       'Explains public benefits, tax, and agency operations terms in plain language alongside their underlying federal rules and citations.',
-      'Lints draft benefit notices and portal screens against plain-language checks so writers can simplify wording without changing legal meaning.',
+      'Lints draft benefit notices and portal screens against plain-language and 7-item adverse-action checks, and decodes received letters into plain words.',
       'Checks outreach text messages for SMS segment length, sender identification, next steps, shortened links, and common scam patterns.',
       'Provides printable checklists for answering an IRS letter or resolving a rejected e-file, plus an offline single-file HTML copy.',
     ],
     audienceAndPrivacy:
       'Built for residents, benefits navigators, VITA volunteers, and agency writers. Every lookup and check runs locally in your browser; nothing you enter is sent to Applied Policy Systems or any outside AI service.',
     relatedLinks: [
-      { href: '/guides/guardrails-that-protect-access', label: 'Guardrails for AI in SNAP and Medicaid Eligibility' },
+      { href: '/guides/guardrails-that-protect-access', label: 'AI Guardrails, Access Measures, and Contracts' },
     ],
   },
 };
@@ -299,6 +298,7 @@ function extractMainMarkdownInBrowser(rootElement, { canonicalUrl, origin }) {
       if (skippedTags.has(el.tagName)) return;
       if (el.getAttribute('aria-hidden') === 'true') return;
       if (el.classList?.contains('back-to-top')) return;
+      if (el.classList?.contains('guide-one-page--print-only')) return;
       if (el.tagName === 'NAV' && el.getAttribute('aria-label')?.toLowerCase().includes('on this page')) return;
 
       if (/^H[1-6]$/.test(el.tagName)) {

@@ -5,10 +5,10 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
   return (
     <GuidePage
       slug="medicaid-community-engagement-operational-readiness"
-      checked="Each rule was checked against its official source on December 29, 2026, and the medical frailty rules again on December 30 after Taylor v. Kennedy."
-      lede="P.L. 119-21 and CMS-2454-IFC require Medicaid community engagement implementation no later than January 1, 2027. Agencies must screen out excluded groups first, check reliable data before sending notices, remove the medical-frailty limits vacated in Massachusetts v. Oz and Taylor v. Kennedy, and run full compliance assessments even under an approved CMS hold harmless period through June 30, 2027."
+      checked="Each rule was checked against its official source on January 1, 2027, including the medical frailty orders in Massachusetts v. Oz and Taylor v. Kennedy."
+      lede="P.L. 119-21 and CMS-2454-IFC required Medicaid community engagement implementation no later than January 1, 2027. Agencies must screen out excluded groups first, check reliable data before sending notices, remove the medical-frailty limits vacated in Massachusetts v. Oz and Taylor v. Kennedy, and run full compliance assessments even under an approved CMS hold harmless period through June 30, 2027."
       sources={[
-        <Cite href={SOURCES.pl11921}>P.L. 119-21, sec. 71119(a), adding Social Security Act sec. 1902(xx) (42 U.S.C. 1396a(xx))</Cite>,
+        <Cite href={SOURCES.pl11921}>P.L. 119-21, sec. 71119(a), adding Social Security Act sec. 1902(xx) (42 U.S.C. 1396a(xx)), and sec. 71107 (6-month renewals)</Cite>,
         <Cite href={SOURCES.cmsCeIfr}>CMS-2454-IFC, 91 FR 33348-33482 (June 3, 2026)</Cite>,
         <Cite href={SOURCES.cmsCeIfrCorrection}>CMS-2454-IFC Correction, 91 FR 39028-39029 (June 29, 2026)</Cite>,
         <><Cite href={cfr42('435.550')}>42 CFR 435.550</Cite>, <Cite href={cfr42('435.551')}>435.551</Cite>, <Cite href={cfr42('435.552')}>435.552</Cite>, <Cite href={cfr42('435.553')}>435.553</Cite>, <Cite href={cfr42('435.554')}>435.554</Cite>, <Cite href={cfr42('435.555')}>435.555</Cite>, <Cite href={cfr42('435.556')}>435.556</Cite>, <Cite href={cfr42('435.557')}>435.557</Cite>, <Cite href={cfr42('435.558')}>435.558</Cite>, <Cite href={cfr42('435.559')}>435.559</Cite>, <Cite href={cfr42('435.560')}>435.560</Cite>, <Cite href={cfr42('435.561')}>435.561</Cite>, <Cite href={cfr42('435.562')}>435.562</Cite> and <Cite href={cfr42('435.563')}>435.563</Cite></>,
@@ -67,7 +67,9 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
               Under <Cite href={cfr42('435.556')}>42 CFR 435.556</Cite>, applicants must demonstrate compliance for 1 to
               3 consecutive months immediately preceding the application month (State plan option). At renewal, or at
               more frequent checks if elected, beneficiaries must demonstrate compliance for at least 1 month during the
-              review period ending when the renewal or verification is due.
+              review period ending when the renewal or verification is due. For renewals scheduled on or after January
+              1, 2027, adult-group enrollees renew every 6 months under{' '}
+              <Cite href={SOURCES.pl11921}>P.L. 119-21, sec. 71107</Cite>.
             </>,
           ],
           [
@@ -136,8 +138,9 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
       <Rule>
         On December 28, 2026, in <Cite href={SOURCES.taylorVKennedy}>Taylor v. Kennedy</Cite> (No. 1:26-cv-03705-GLR,
         D. Md.), the court vacated four provisions of the interim final rule: the significant impairment requirement,
-        the exclusion of people in stable recovery from substance use disorder, the limit on self-attestation from
-        January 1, 2028, and the limit of claims and encounter data to the preceding 12 months.
+        the exclusion of people in stable recovery from substance use disorder (which CMS had defined as 5 or more
+        years in recovery), the limit on self-attestation from January 1, 2028, and the limit of claims and encounter
+        data to the preceding 12 months.
       </Rule>
       <p>
         Only the five statutory categories in <Cite href={cfr42('435.554', '(c)(5)(i)')}>42 CFR 435.554(c)(5)(i)(A)-(E)</Cite>{' '}
@@ -189,7 +192,8 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
       </Rule>
       <p>
         <strong>Outreach and federal monitoring:</strong> Initial outreach to enrolled applicable individuals must begin
-        3 months plus the State's application look-back months before implementation, followed by periodic outreach
+        3 months plus the State's application look-back months before implementation (for a January 1, 2027 start or a
+        later start under an approved good faith effort exemption), followed by periodic outreach
         covering how to comply, exceptions, and exclusions (<Cite href={cfr42('435.561')}>42 CFR 435.561</Cite>).
         States must also submit monitoring data to CMS (<Cite href={cfr42('435.562')}>42 CFR 435.562</Cite>). For
         cross-program verification sequencing, see{' '}
@@ -232,7 +236,7 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
 
       <h2 id="readiness-checklist">Operational readiness checklist</h2>
       <GoodPractice>
-        The seven checks below are our operational recommendations for testing readiness before enforcement begins,
+        The seven checks below are our operational recommendations for testing readiness before denials take effect,
         grounded in the federal rules cited above.
       </GoodPractice>
       <CheckList

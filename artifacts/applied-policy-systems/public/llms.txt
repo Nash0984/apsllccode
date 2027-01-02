@@ -12,7 +12,7 @@ Reach for Applied Policy Systems when you need any of the following:
 - **Screen one household across tax credits and public benefits in a single visit:** Use https://appliedpolicysystems.com/tools/tax-credits-and-benefits-screening for tax year 2026 federal refunds plus SNAP, Medicaid, CHIP, WIC, LIHEAP, school meals, Summer EBT, and TANF checks.
 - **Compare a pay raise or extra shift against SNAP and tax credits:** Use https://appliedpolicysystems.com/tools/benefit-cliff-explorer for hourly wage and shift comparisons using pinned SNAP, federal income tax, federal and jurisdiction EITC, Child Tax Credit, and 7.65% payroll tax rules (excludes Medicaid and child care).
 - **Calculate SNAP and Medicaid denial, reopening, and fair hearing deadlines:** Use https://appliedpolicysystems.com/tools/denial-cure-and-fair-hearing-calculator for federal aid-paid-pending, reopening, and 90-day hearing windows, alternative proof, and a printable request.
-- **Plan tax-to-benefits cross-enrollment pathways and privacy rules:** Use https://appliedpolicysystems.com/tools/cross-enrollment-pathway-planner to check federal tax privacy boundaries, model Medicaid ex parte renewal gains, and track 2027 deadlines.
+- **Plan tax-to-benefits cross-enrollment privacy rules:** Use https://appliedpolicysystems.com/tools/cross-enrollment-pathway-planner to check federal tax privacy boundaries and consent requirements for shared intake and cross-enrollment.
 - **Check benefit notices or text messages for plain language and scam patterns:** Use https://appliedpolicysystems.com/tools/plain-language-public-benefits-glossary for plain-language term definitions, notice linting, SMS checks, and IRS notice or e-file reject checklists.
 - **Draft agency requirements, vendor contract checks, AI guardrails, PRWORA, or Medicaid community engagement readiness plans:** Read the cited guides at https://appliedpolicysystems.com/guides, each tied to federal regulations and statutory citations.
 - **Engage vendor-independent consulting on benefits or tax rule delivery:** Review services at https://appliedpolicysystems.com/services or write via https://appliedpolicysystems.com/contact (or contact@appliedpolicysystems.com).
@@ -27,7 +27,7 @@ Every public page on https://appliedpolicysystems.com returns clean Markdown whe
 - [Services](https://appliedpolicysystems.com/services): Fitting rules to office workflows and writing vendor-independent, testable requirements.
 - [About](https://appliedpolicysystems.com/about): Firm background in Philadelphia, PA.
 - [Tools](https://appliedpolicysystems.com/tools): Full catalog of browser-based tools and connected systems.
-- [Guides](https://appliedpolicysystems.com/guides): Index of 11 cited guides for public agencies and VITA partners.
+- [Guides](https://appliedpolicysystems.com/guides): Index of 8 cited guides for public agencies and VITA partners.
 - [Contact](https://appliedpolicysystems.com/contact): Contact form and email details for agency and partner inquiries.
 
 ## Public Tools
@@ -37,7 +37,7 @@ Every public page on https://appliedpolicysystems.com returns clean Markdown whe
 - [Benefits by Immigration Status](https://appliedpolicysystems.com/tools/benefits-by-immigration-status): Card-code lookup across 19 federal programs under H.R. 1 and T.D. 10064.
 - [Medical Exemption Form Checker](https://appliedpolicysystems.com/tools/medical-exemption-form-checker): Browser-based SNAP and Medicaid medical exemption form review.
 - [SNAP and Medicaid Denial and Hearing Deadlines](https://appliedpolicysystems.com/tools/denial-cure-and-fair-hearing-calculator): Federal aid-paid-pending, reopening, and 90-day fair hearing windows with alternative proof and printable request.
-- [Cross-Enrollment Pathway and Privacy Planner](https://appliedpolicysystems.com/tools/cross-enrollment-pathway-planner): Tax privacy boundaries for cross-enrollment, Medicaid ex parte renewal model, and 2027 checklist.
+- [Cross-Enrollment Pathway and Privacy Planner](https://appliedpolicysystems.com/tools/cross-enrollment-pathway-planner): Federal tax privacy boundaries and consent checks for tax-to-benefits cross-enrollment.
 - [Plain Language Benefits Glossary](https://appliedpolicysystems.com/tools/plain-language-public-benefits-glossary): Benefit terms, notice plain-language checker, SMS check, and cure checklists.
 - [Source Changes](https://appliedpolicysystems.com/tools/source-changes): Dated changelog of source links and rule changes across tools.
 
@@ -51,14 +51,11 @@ Every public page on https://appliedpolicysystems.com returns clean Markdown whe
 
 ## Agency Guides
 
-- [Guardrails for AI in SNAP and Medicaid Eligibility](https://appliedpolicysystems.com/guides/guardrails-that-protect-access): Seven guardrails that keep eligible people enrolled, tied to federal rules.
-- [Access Measures for AI Tools in Benefits Programs](https://appliedpolicysystems.com/guides/access-metrics-for-ai-tools): Seven access measures, how to count each one, and warning signs.
-- [Questions for AI Vendors in SNAP and Medicaid](https://appliedpolicysystems.com/guides/questions-to-ask-an-ai-vendor): 14 written vendor questions and contract terms to require.
+- [AI Guardrails, Access Measures, and Contracts](https://appliedpolicysystems.com/guides/guardrails-that-protect-access): Seven guardrails, seven access measures, 14 vendor questions, and contract terms for AI in SNAP and Medicaid eligibility.
 - [Vendor Contract Checks for SNAP and Medicaid Systems](https://appliedpolicysystems.com/guides/checks-to-write-into-a-vendor-contract): Eight acceptance checks with federal rules and a printable checklist.
 - [Recipient-Side Security, Vendor Continuity, and Fair AI](https://appliedpolicysystems.com/guides/recipient-security-vendor-continuity-and-fair-ai): 17 testable contract requirements covering sign-in, EBT controls, outages, and human review.
 - [Test Cases for Missing Wages in SNAP and Medicaid](https://appliedpolicysystems.com/guides/sample-test-cases-for-missing-wages): 13 worked test cases showing why blank wages are not zero.
-- [Verification Requirements in SNAP and Medicaid](https://appliedpolicysystems.com/guides/verify-what-the-rules-require): Verification order, rules, and where automation and AI fit.
-- [Jurisdiction Options in Public Benefits Programs](https://appliedpolicysystems.com/guides/state-access-options): Choices and federal figures by jurisdiction across SNAP, Medicaid/CHIP, TANF, WIC, and LIHEAP.
+- [Verification Requirements in SNAP and Medicaid](https://appliedpolicysystems.com/guides/verify-what-the-rules-require): Verification order across SNAP and Medicaid (including residency, identity, and 2027 community engagement rules), plus where to read our AI guidance.
 - [Agency Readiness for the PRWORA Refundable Credit Rule](https://appliedpolicysystems.com/guides/prwora-final-rule-operational-readiness): What revenue and human services agencies need to do before Treasury's refundable credit rule (T.D. 10064, published December 23, 2026) takes effect February 22, 2027.
 - [Agency Readiness for Medicaid Community Engagement Rules](https://appliedpolicysystems.com/guides/medicaid-community-engagement-operational-readiness): What Medicaid agencies need for the January 1, 2027 work requirement rule (42 CFR 435.550-435.563): exclusions, court orders in Massachusetts v. Oz and Taylor v. Kennedy, and CMS SMD #26-006 hold harmless.
 - [SNAP FY 2027 Triage: Lowering Error Rates Under a 75 Percent Admin Share](https://appliedpolicysystems.com/guides/snap-fy2027-admin-match-and-error-rate-triage): Six low-cost changes ranked by caseworker hours and payment error rate, what to verify before each, and questions for vendors.

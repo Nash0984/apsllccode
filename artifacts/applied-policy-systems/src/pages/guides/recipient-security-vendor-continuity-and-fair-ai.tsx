@@ -135,7 +135,7 @@ const GROUPS: Group[] = [
       {
         must: 'Store and process data in the United States, and name every owner, operator and subcontractor, with notice before any of them changes.',
         test: 'Ask for each data center\'s address and a full ownership list with the bid.',
-        basis: <>Ontario judges new data centers on whether sensitive data can "remain within Canada" and on "foreign legal exposure" (<Cite href={SOURCES.ontarioPlaybook}>Data Centre Playbook</Cite>). It covers building data centers, not buying software, so the contract terms are our advice.</>,
+        basis: <>For U.S. benefits systems, bind contracts to IRS Publication 1075 (where Federal Tax Information is touched), CMS MARS-E, HIPAA and the December 23, 2026 <Cite href={SOURCES.snapIntegrityOrder}>SNAP integrity executive order</Cite> (directing digital identity rules for SNAP and EBT). Ontario also judges new data centers on whether sensitive data can "remain within Canada" and on "foreign legal exposure" (<Cite href={SOURCES.ontarioPlaybook}>Data Centre Playbook</Cite>), though it covers building data centers, not buying software, so domestic-hosting contract terms are our advice.</>,
       },
       {
         must: 'Send every denial, cut or closure to a named agency worker, who reviews the facts before any notice goes out.',
@@ -287,7 +287,7 @@ export default function RecipientSecurityVendorContinuityAndFairAi() {
           case handoffs and benefit math.
         </li>
         <li>
-          <Link className="usa-link" to={guidePath('questions-to-ask-an-ai-vendor')}>Questions for AI Vendors in SNAP and Medicaid</Link>, before
+          <Link className="usa-link" to={`${guidePath('guardrails-that-protect-access')}#vendor-questions`}>AI Guardrails, Access Measures, and Contracts</Link>, before
           you buy an AI tool.
         </li>
         <li>

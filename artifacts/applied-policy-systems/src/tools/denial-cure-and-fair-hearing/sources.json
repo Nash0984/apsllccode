@@ -66,6 +66,30 @@
       "label": "42 CFR 435.956",
       "url": "https://www.ecfr.gov/current/title-42/section-435.956",
       "detail": "Medicaid non-financial verification and residency self-attestation"
+    },
+    "medicaidFrailty": {
+      "label": "42 CFR 435.554",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+      "detail": "Medicaid community engagement exclusions and five medical frailty categories",
+      "checkedOn": "2027-01-01"
+    },
+    "medicaidCeVerify": {
+      "label": "42 CFR 435.557",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.557",
+      "detail": "data-first Medicaid community engagement and medical frailty verification",
+      "checkedOn": "2027-01-01"
+    },
+    "medicaidNoncompliance": {
+      "label": "42 CFR 435.558",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+      "detail": "30-day noncompliance cure period from receipt (presumed 5 days after notice date)",
+      "checkedOn": "2027-01-01"
+    },
+    "cmsSmd26006": {
+      "label": "CMS SMD #26-006",
+      "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+      "detail": "optional hold harmless through June 30, 2027 and Massachusetts v. Oz footnote",
+      "checkedOn": "2027-01-01"
     }
   }
 }

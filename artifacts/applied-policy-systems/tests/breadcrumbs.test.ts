@@ -20,7 +20,7 @@ test('getBreadcrumbs returns Home > Tools > Page for every interior tool route',
 
 test('getBreadcrumbs returns Home > Guides > Page for every interior guide route', () => {
   const guideRoutes = Object.keys(APS_METADATA.pages).filter((route) => route.startsWith('/guides/'));
-  assert.ok(guideRoutes.length >= 11);
+  assert.ok(guideRoutes.length >= 8);
 
   for (const route of guideRoutes) {
     const items = getBreadcrumbs(route);

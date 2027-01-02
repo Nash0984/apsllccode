@@ -382,6 +382,10 @@ export default function MedicalExemptionFormChecker() {
   // Links in the tool bar, the common questions and the screens point at ?step= addresses. Following one keeps
   // the answers instead of loading the page again. Every link stays a real link for the keyboard. The listener
   // sits on the document so it runs after React's own click handlers, which handle Back and Change themselves.
+  const goRef = useRef(go);
+  useEffect(() => {
+    goRef.current = go;
+  });
   useEffect(() => {
     const follow = (event: MouseEvent) => {
       const anchor = (event.target as HTMLElement).closest('a');
@@ -390,11 +394,11 @@ export default function MedicalExemptionFormChecker() {
       event.preventDefault();
       const next = new URLSearchParams(href.slice(1)).get('step') ?? START;
       if (next === PROGRAM_STEP && readStep() !== PROGRAM_STEP) { setAnswers({}); setProposals({}); setBackToReview(false); }
-      go(next);
+      goRef.current(next);
     };
     document.addEventListener('click', follow);
     return () => { document.removeEventListener('click', follow); };
-  });
+  }, []);
 
   const pickedFor = (entry: Check) => answers[entry.id] ?? proposals[entry.id]?.answers ?? [];
   const onContinue = () => {
@@ -722,7 +726,7 @@ export default function MedicalExemptionFormChecker() {
           <a href={stepHref(MODEL)}>Get a blank model form</a>
         </p>
         <p className="checker-private">You can have it read the form from a file or photo. Nothing you type or upload is sent.</p>
-        <p className="checker-byline">We built this from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}, and updated on {longDate(SOURCES.taylorRuling.checkedOn!)} for a recent court ruling.</p>
+        <p className="checker-byline">We built this from the rules' own text, read on their official pages on {longDate(CHECKED_ON)}, and updated on {longDate(SOURCES.taylorRuling.checkedOn!)} for recent court rulings.</p>
         <section className="checker-questions" aria-labelledby="questions-title">
           <h2 id="questions-title">Common questions</h2>
           {AUDIENCES.map((audience) => (
@@ -760,7 +764,7 @@ export default function MedicalExemptionFormChecker() {
           <ToolWalkthrough video={TOOL_VIDEOS['medical-exemption-form-checker']} />
           <ToolFacts
             facts={[
-              { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, <SourceLink source={{ label: `${SOURCES.frailRule.label}`, url: SOURCES.frailRule.url }} /> and <SourceLink source={{ label: `${SOURCES.medicaidVerify.label}`, url: SOURCES.medicaidVerify.url }} />, on {longDate(CHECKED_ON)}, as changed by <SourceLink source={{ ...SOURCES.frailRuling, checkedOn: null }} /></> },
+              { term: 'Checked against', detail: <><SourceLink source={{ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url }} />, <SourceLink source={{ label: `${SOURCES.frailRule.label}`, url: SOURCES.frailRule.url }} /> and <SourceLink source={{ label: `${SOURCES.medicaidVerify.label}`, url: SOURCES.medicaidVerify.url }} />, on {longDate(CHECKED_ON)}, as changed by <SourceLink source={{ ...SOURCES.frailRuling, checkedOn: null }} /> and <SourceLink source={SOURCES.taylorRuling} /></> },
               { term: 'Covers', detail: 'The federal rules for people who are unfit for work (SNAP) or medically frail (Medicaid)' },
               { term: 'Leaves out', detail: 'State and agency rules that add to the federal rules' },
               { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the checker as one file</a> },
@@ -793,12 +797,12 @@ export default function MedicalExemptionFormChecker() {
             <li>
               For Medicaid, a form that asks whether the person is in one of the five groups follows the rule. A form that
               also asks whether the condition limits meeting the work rule asks for more. A federal court set that test
-              aside on October 29, 2026 (<SourceLink source={{ ...SOURCES.frailRuling, label: `${SOURCES.frailRuling.label}, Doc. 147` }} />). On December 28,
+              aside on October 29, 2026 (<SourceLink source={{ ...SOURCES.frailRuling, label: `${SOURCES.frailRuling.label}, Doc. 147` }} />). On December 22, 2026, federal defendants appealed <em>Massachusetts v. Oz</em> to the First Circuit; no stay has been entered, so the vacatur and injunction remain in effect. On December 28,
               2026, a second court also vacated the 12-month claims look-back, the 5-year substance use recovery cutoff and
               the limit on signed statements (<SourceLink source={SOURCES.taylorRuling} />). The rule says a State keeps a
               list of conditions and a way to ask when one is missing.
             </li>
-            <li>We read the rules on their official pages on {longDate(CHECKED_ON)}, and updated this on {longDate(SOURCES.taylorRuling.checkedOn!)} for a recent court ruling. They are the federal rules, the least any form can ask for. The agency that runs SNAP or Medicaid where you live can ask for more. Check with the agency that gave you the form.</li>
+            <li>We read the rules on their official pages on {longDate(CHECKED_ON)}, and updated this on {longDate(SOURCES.taylorRuling.checkedOn!)} for recent court rulings. They are the federal rules, the least any form can ask for. The agency that runs SNAP or Medicaid where you live can ask for more. Check with the agency that gave you the form.</li>
             <li>
               A 2025 federal law changed the exceptions to SNAP's 3-month time limit. People whose health keeps them from
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).

@@ -13,10 +13,15 @@ export interface HearingSource {
 
 export type SourceKey = keyof typeof SOURCES_FILE.sources;
 
-export const getSource = (key: SourceKey): HearingSource => ({
-  ...SOURCES_FILE.sources[key],
-  checkedOn: CHECKED_ON,
-});
+export const getSource = (key: SourceKey): HearingSource => {
+  const entry = SOURCES_FILE.sources[key] as { label: string; url: string; detail: string; checkedOn?: string };
+  return {
+    label: entry.label,
+    url: entry.url,
+    detail: entry.detail,
+    checkedOn: entry.checkedOn ?? CHECKED_ON,
+  };
+};
 
 export const ALL_SOURCES: HearingSource[] = (Object.keys(SOURCES_FILE.sources) as SourceKey[]).map(getSource);
 
@@ -208,13 +213,13 @@ export const DENIAL_REASONS: DenialReason[] = [
       'Proof of disability benefits, pregnancy, caregiving, or school and work hours.',
       'A short note asking the office to check records it already has first.',
     ],
-    agencyDuty: 'Federal SNAP and Medicaid rules set the minimum signers and exempt groups. An agency form cannot add stricter limits beyond its rule without proper authority.',
+    agencyDuty: 'Federal SNAP and Medicaid rules require checking existing agency and claims records first (7 CFR 273.24(l); 42 CFR 435.557). In Medicaid, federal court orders in Massachusetts v. Oz and Taylor v. Kennedy vacated the significant-impairment-to-comply test, the 5-year substance use recovery cutoff, the 12-month claims lookback, and the 2028 statement limit (42 CFR 435.554(c)(5)). Before denying or ending Medicaid for work-rule noncompliance, the agency must send a 30-day cure notice running from presumed 5-day receipt (at least notice date plus 34 days) and check all other eligibility bases (42 CFR 435.558), or pause denials if operating under an approved CMS SMD #26-006 hold harmless plan through June 30, 2027.',
     threeSteps: [
-      'Use the Medical Exemption Form Checker to compare your form with the federal minimum.',
-      'Get a short signed note from an accepted signer or point to records already on file.',
-      'Ask for a fair hearing before the notice deadline if your benefits will stop.',
+      'Use the Medical Exemption Form Checker to compare your form with the federal minimum and court orders.',
+      'Point to agency or Medicaid claims records already on file, or send a short signed note from an accepted signer within the 30-day cure window.',
+      'Ask for a fair hearing before the notice deadline if your benefits will stop, and ask whether your State has a CMS hold harmless pause through June 30, 2027.',
     ],
-    sourceKeys: ['snapVerification', 'medicaidVerification', 'snapFairHearing'],
+    sourceKeys: ['snapVerification', 'medicaidVerification', 'medicaidFrailty', 'medicaidCeVerify', 'medicaidNoncompliance', 'cmsSmd26006', 'snapFairHearing'],
     formCheckerLink: true,
   },
   {
@@ -408,11 +413,11 @@ export function calculateDeadlines(input: DeadlineInput): DeadlineResult {
     items.push({
       id: 'medicaid-fair-hearing',
       program: 'Medicaid',
-      title: 'Federal maximum Medicaid hearing window',
+      title: 'Medicaid fair hearing outer limit (up to 90 days; check your notice for 30- or 60-day jurisdiction limits)',
       dateIso: medicaidHearingIso,
       daysLeft: medicaidHearingDays,
       urgent: medicaidHearingDays !== null ? medicaidHearingDays <= 14 : false,
-      detail: 'Federal rules allow up to 90 days from the date the agency mailed the notice. Some States set a shorter window (such as 30 or 60 days), so follow the exact deadline printed on your notice.',
+      detail: 'Federal rules allow up to 90 days from the date the agency mailed the notice (42 CFR 431.221). Because jurisdictions can set a shorter window between 30 and 90 days (often 30 or 60 days), always follow the exact deadline printed on your notice.',
       sourceKeys: ['medicaidHearingRequest'],
     });
   }

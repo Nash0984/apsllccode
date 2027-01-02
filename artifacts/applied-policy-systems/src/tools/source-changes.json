@@ -3,6 +3,18 @@
   "changes": [
     {
       "date": "2027-01-01",
+      "tool": "SNAP and Medicaid Denial and Hearing Deadlines",
+      "change": "Added 42 CFR 435.554, 42 CFR 435.557, 42 CFR 435.558, and CMS SMD #26-006 for the work-rule and medical exemption denial reason, noting the 30-day cure period after presumed 5-day receipt, Massachusetts v. Oz, Taylor v. Kennedy, and the optional hold harmless through June 30, 2027.",
+      "reason": "The Medicaid community engagement rule took effect January 1, 2027."
+    },
+    {
+      "date": "2027-01-01",
+      "tool": "Cross-Enrollment Pathway and Privacy Planner",
+      "change": "Removed non-government links (including news and blog articles) and unused benchmark entries, keeping only official federal and court sources referenced by the privacy checker.",
+      "reason": "The planner was narrowed to its privacy boundary checker so every source link points to primary government or court text."
+    },
+    {
+      "date": "2027-01-01",
       "tool": "Benefits by Immigration Status",
       "change": "The Medicare change notice for Cuban and Haitian entrants and COFA citizens now says that before January 1, 2027 the status needed enough Social Security work credits.",
       "reason": "The change took effect January 1, 2027, so the notice speaks of it in the past."

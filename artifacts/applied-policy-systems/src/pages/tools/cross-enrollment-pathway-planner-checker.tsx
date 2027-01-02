@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { assessmentText, evaluatePathway } from '../../tools/cross-enrollment-pathway-planner/evaluate-pathway.ts';
 import { ARCHITECTURES, ORIGINS, PRESETS, TARGETS, type Pathway } from '../../tools/cross-enrollment-pathway-planner/pathway-options.ts';
+import { downloadTextFile } from './download-text-file';
 import { Cite, CopyButton, Filters } from './cross-enrollment-pathway-planner-parts';
 
 function Select<Id extends string>({ label, value, options, onChange, testId }: {
@@ -20,6 +21,7 @@ function Select<Id extends string>({ label, value, options, onChange, testId }: 
 export function PathwayChecker() {
   const [pathway, setPathway] = useState<Pathway>(PRESETS[0]);
   const result = evaluatePathway(pathway);
+  const text = assessmentText(pathway);
   const preset = PRESETS.find((item) => item.origin === pathway.origin && item.target === pathway.target && item.architecture === pathway.architecture);
   const change = (part: Partial<Pathway>) => { setPathway((now) => ({ ...now, ...part })); };
 
@@ -55,7 +57,17 @@ export function PathwayChecker() {
         <p>{result.benchmark}</p>
         <h4>Required boundary controls</h4>
         <ul>{result.controls.map((text) => <li key={text}>{text}</li>)}</ul>
-        <CopyButton label="Copy Pathway Assessment" text={assessmentText(pathway)} testId="button-planner-copy-assessment" />
+        <div className="planner-actions">
+          <CopyButton label="Copy Pathway Assessment" text={text} testId="button-planner-copy-assessment" />
+          <button
+            type="button"
+            className="usa-button usa-button--outline"
+            onClick={() => { downloadTextFile('pathway-privacy-assessment.txt', `${text}\n`); }}
+            data-testid="button-planner-download-assessment"
+          >
+            Download assessment (.txt)
+          </button>
+        </div>
       </section>
     </div>
   );

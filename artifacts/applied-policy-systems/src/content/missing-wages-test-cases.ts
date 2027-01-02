@@ -1,6 +1,6 @@
 /**
  * Test Cases for Missing Wages in SNAP and Medicaid, shown on their guide and on its printed page. Every figure was read in its
- * official source on CASES_CHECKED_ON. tests/missing-wages-test-cases.test.ts works out every result again from the
+ * official source on CASES_CHECKED_ON. tests/missing-wages-test-cases.test.mjs works out every result again from the
  * figures, and runs the SNAP cases through the site's rules engine as a second way.
  */
 export const CASES_CHECKED_ON = 'December 25, 2026';

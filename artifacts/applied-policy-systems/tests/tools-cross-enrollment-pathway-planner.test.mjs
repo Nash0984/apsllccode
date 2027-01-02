@@ -3,9 +3,6 @@ import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { assessmentText, evaluatePathway } from '../src/tools/cross-enrollment-pathway-planner/evaluate-pathway.ts';
 import { ARCHITECTURES, ORIGINS, PRESETS, TARGETS } from '../src/tools/cross-enrollment-pathway-planner/pathway-options.ts';
-import { simulate } from '../src/tools/cross-enrollment-pathway-planner/simulator.ts';
-import { BENCHMARKS, benchmarksFor } from '../src/tools/cross-enrollment-pathway-planner/conversion-tiers.ts';
-import { loadDone, saveDone, TASKS } from '../src/tools/cross-enrollment-pathway-planner/readiness.ts';
 
 const status = (origin, target, architecture) => evaluatePathway({ origin, target, architecture }).status;
 
@@ -35,33 +32,19 @@ test('the copied assessment carries the status and the court case', () => {
   assert.match(text, /Taylor v\. Kennedy/);
 });
 
-test('the simulator applies the fitted slopes to the rate change', () => {
-  const result = simulate({ baseline: 48, target: 65, volume: 200_000, snapReuse: false });
-  assert.equal(result.gainPoints, 17);
-  assert.equal(result.addedExParte, 34_000);
-  assert.ok(Math.abs(result.disenrollmentPoints - -4.607) < 1e-9);
-  assert.equal(result.disenrollments, -9214);
-  assert.equal(result.proceduralTerminations, -4454);
-});
-
-test('income reuse adds 7 points and the rate stops at 99', () => {
-  assert.equal(simulate({ baseline: 48, target: 65, volume: 25_000, snapReuse: true }).effectiveRate, 72);
-  assert.equal(simulate({ baseline: 48, target: 98, volume: 25_000, snapReuse: true }).effectiveRate, 99);
-  assert.ok(simulate({ baseline: 90, target: 10, volume: 25_000, snapReuse: false }).disenrollments > 0);
-});
-
-test('every tier has a benchmark', () => {
-  for (const tier of ['async', 'assisted', 'automated']) assert.ok(benchmarksFor(tier).length > 0, tier);
-  assert.equal(benchmarksFor('all').length, BENCHMARKS.length);
-});
-
-test('checklist ticks survive a blocked or damaged store', () => {
-  const blocked = () => { throw new Error('blocked'); };
-  assert.deepEqual(loadDone(blocked), []);
-  assert.doesNotThrow(() => saveDone(['taylor'], blocked));
-  assert.deepEqual(loadDone(() => ({ getItem: () => '{bad' })), []);
-  assert.deepEqual(loadDone(() => ({ getItem: () => '["taylor","unknown"]' })), ['taylor']);
-  assert.equal(TASKS.length, 10);
+test('sources.json contains only official government and court hosts referenced by pathway-rules.ts', () => {
+  const officialHosts = new Set(['www.govinfo.gov', 'www.ecfr.gov', 'www.irs.gov', 'www.ssa.gov', 'www.medicaid.gov']);
+  const sourcesData = JSON.parse(readFileSync(new URL('../src/tools/cross-enrollment-pathway-planner/sources.json', import.meta.url), 'utf8'));
+  const rulesText = readFileSync(new URL('../src/tools/cross-enrollment-pathway-planner/pathway-rules.ts', import.meta.url), 'utf8');
+  const keys = Object.keys(sourcesData.sources);
+  assert.ok(keys.length > 0);
+  for (const [key, entry] of Object.entries(sourcesData.sources)) {
+    const url = new URL(entry.url);
+    assert.equal(url.protocol, 'https:', `${key} uses https`);
+    assert.ok(officialHosts.has(url.hostname), `${key} uses official host ${url.hostname}`);
+    assert.ok(!/grahamoneill\.com|cbsnews\.com/i.test(entry.url), `${key} excludes personal/news links`);
+    assert.match(rulesText, new RegExp(`source:\\s*'${key}'`), `${key} is referenced by pathway-rules.ts`);
+  }
 });
 
 test('the planner files are plain ASCII, make no requests and name no State', () => {

@@ -1,7 +1,6 @@
 import { Fragment, useId, useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { GridContainer, Icon } from '@trussworks/react-uswds';
-import { ProgramCaseVideos } from './program-case-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { ToolWalkthrough } from '../components/tool-parts';
 import { TOOL_VIDEOS, type ToolVideo } from '../content/tool-videos';
@@ -20,14 +19,13 @@ import './tools/tools.css';
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site.';
 
-type RuntimeId = 'browser' | 'own-site' | 'walkthroughs';
+type RuntimeId = 'browser' | 'own-site';
 type AudienceId = 'residents' | 'navigators' | 'agencies';
 
 const RUNTIME_FILTERS: readonly { id: 'all' | RuntimeId; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'browser', label: 'In your browser' },
   { id: 'own-site', label: 'Opens on its own site' },
-  { id: 'walkthroughs', label: 'Walkthrough recordings' },
 ];
 
 const AUDIENCE_FILTERS: readonly { id: 'all' | AudienceId; label: string }[] = [
@@ -130,7 +128,7 @@ const TOOLS: Tool[] = [
     href: '/tools/cross-enrollment-pathway-planner',
     action: 'Plan a pathway',
     testId: 'link-tool-pathway-planner-run',
-    answers: 'Check federal tax privacy boundaries across cross-enrollment channels, model Medicaid ex parte renewal gains, compare conversion tiers, and track 2027 operational deadlines.',
+    answers: 'Check federal tax privacy boundaries and consent rules for tax-to-benefits cross-enrollment pathways between tax sites, human services agencies, revenue offices, and IRS accounts.',
     purpose: 'Shows which handoffs the rules allow before anyone builds one.',
     forWhom: 'Agency program staff, free tax-site coordinators and policy teams',
     where: IN_BROWSER,
@@ -157,7 +155,7 @@ const TOOLS: Tool[] = [
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
-    answers: 'What a benefits word means in plain words and the rule behind it, whether a notice reads plainly, and whether a text message is short enough and free of scam patterns. It also prints a checklist for answering an IRS letter or fixing a rejected e-file.',
+    answers: 'Plain-language benefit terms with their rules, a notice plain-language and 7-item adverse-action checker, a letter decoder, a text message length and scam check, and printable checklists for answering an IRS letter or fixing a rejected e-file.',
     purpose: 'Hard words in notices lead people to stop reading, miss a deadline and lose help. This gives each term plain words with its rule, so a writer can change the words without changing the rule.',
     forWhom: 'Residents, benefits navigators and agency staff who write notices and screens',
     where: IN_BROWSER,
@@ -204,7 +202,7 @@ const TOOLS: Tool[] = [
     where: OWN_SITE,
     runtime: 'own-site',
     audiences: ['navigators'],
-    guides: ['verify-what-the-rules-require'],
+    guides: ['prwora-final-rule-operational-readiness'],
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
@@ -228,7 +226,7 @@ const TOOLS: Tool[] = [
     where: OWN_SITE,
     runtime: 'own-site',
     audiences: ['navigators'],
-    guides: ['verify-what-the-rules-require'],
+    guides: ['prwora-final-rule-operational-readiness'],
     more: (
       <details className="tools-tip">
         <summary>Before you open it</summary>
@@ -270,33 +268,6 @@ const TOOLS: Tool[] = [
     ),
   },
   {
-    id: 'tool-program-cases',
-    name: 'Benefits Program Case System',
-    linkId: 'programCases',
-    external: true,
-    action: 'Open the case system',
-    testId: 'link-tool-program-cases-run',
-    answers: 'One program case, from the facts a resident files to a staff decision, with a rule check and a practice receipt.',
-    purpose: 'Each program keeps its own case, so the facts for one program do not spill into another. Every figure ties to its source, and every decision stays with a person on staff.',
-    forWhom: 'Caseworkers, residents and community partners',
-    where: 'The recordings show practice records in a test version. It has no public address yet.',
-    runtime: 'walkthroughs',
-    audiences: ['residents', 'navigators', 'agencies'],
-    recordings: true,
-    more: (
-      <>
-        <details className="tools-tip">
-          <summary>Before you watch</summary>
-          <p id="tool-program-cases-note">
-            Medicaid is the example program, and each program keeps its own case. A rule check supports the review, and
-            staff make the decision. The practice receipt is not a filing, and no agency receives it.
-          </p>
-        </details>
-        <ProgramCaseVideos />
-      </>
-    ),
-  },
-  {
     id: 'tool-quality-control',
     name: 'Benefits Quality Control System',
     linkId: 'qcPlatform',
@@ -309,7 +280,7 @@ const TOOLS: Tool[] = [
     where: OWN_SITE,
     runtime: 'own-site',
     audiences: ['agencies'],
-    guides: ['snap-fy2027-admin-match-and-error-rate-triage', 'guardrails-that-protect-access', 'access-metrics-for-ai-tools'],
+    guides: ['snap-fy2027-admin-match-and-error-rate-triage', 'guardrails-that-protect-access'],
     recordings: true,
     more: (
       <>
@@ -331,7 +302,7 @@ function runtimeFilterCount(id: 'all' | RuntimeId) {
 }
 
 function parseRuntime(value: string | null): 'all' | RuntimeId {
-  return value === 'browser' || value === 'own-site' || value === 'walkthroughs' ? value : 'all';
+  return value === 'browser' || value === 'own-site' ? value : 'all';
 }
 
 function parseAudience(value: string | null): 'all' | AudienceId {
@@ -341,7 +312,6 @@ function parseAudience(value: string | null): 'all' | AudienceId {
 const RUNTIME_BADGE_LABELS: Record<RuntimeId, string> = {
   browser: 'In your browser',
   'own-site': 'Opens on its own site',
-  walkthroughs: 'Walkthrough recordings',
 };
 
 function ToolLink({ tool, links, className, testId, children }: { tool: Tool; links: ToolLinks; className?: string; testId?: string; children: ReactNode }) {
@@ -550,6 +520,9 @@ export default function Tools() {
         <div className="tools-next-step__actions">
           <Link className="button" to="/contact?topic=rules-api&option=rules-api-evaluation">
             Ask about the API
+          </Link>
+          <Link className="button secondary" to="/tools/rules-api-guide">
+            Explore the Rules API
           </Link>
           <Link className="button secondary" to="/services#starting-options">
             See starting options

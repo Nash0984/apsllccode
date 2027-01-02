@@ -1,0 +1,4 @@
+// Lazy-loaded USWDS components used exclusively on tool routes (via tool-shell.ts).
+@use "./uswds-settings";
+@forward "usa-button-group/src/styles";
+@forward "usa-step-indicator/src/styles";

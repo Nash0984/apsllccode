@@ -35,8 +35,8 @@ export default function RulesApiGuide() {
         <h1>Rules API guide</h1>
         <p className="lede">
           The rules API gives software the dated benefit and tax rules behind several of our tools, with the law each rule
-          comes from. You can try it today without a key. It has no license for reuse yet,
-          so <a href={`mailto:${CONTACT_EMAIL}`}>write to us</a> before you build on it.
+          comes from. The live public endpoints are open without a key for read-only evaluation and technical testing.
+          They have no license for reuse yet, so <a href={`mailto:${CONTACT_EMAIL}`}>write to us</a> before you build on them.
         </p>
       </header>
         <p>Checked against the live API on <time dateTime={RULES_API.checkedOn.iso}>{RULES_API.checkedOn.words}</time></p>
@@ -151,8 +151,8 @@ export default function RulesApiGuide() {
             change between releases.
           </li>
           <li>
-            <strong>AI assistants:</strong> an MCP server, which lets an AI assistant look up the same rules, exists in the
-            private code. It isn't open to the public.
+            <strong>AI assistants:</strong> an MCP server in the private rules-engine repository is separate from
+            Policy Navigator&apos;s hosted assistant service and is not open to the public.
           </li>
         </ul>
 
@@ -169,7 +169,10 @@ export default function RulesApiGuide() {
             [<code>rule_refused</code>, '422', 'Add the facts listed in missingFacts, or fix their type'],
           ]}
         />
-        <p>An error also carries a link to more help. That link opens only for people with access to the private code.</p>
+        <p>
+          An error response also carries a <code>type</code> URI. Treat it as an error identifier rather than a public
+          web page; it does not resolve on the public internet.
+        </p>
 
         <h2 id="work-with-us">License and working together</h2>
         <p>

@@ -1,5 +1,5 @@
 /**
- * The firm's guides on AI in SNAP and Medicaid. The Guides page lists them in this order; each page lives in
+ * The firm's cited guides for benefits and tax agencies. The Guides page lists them in this order; each page lives in
  * src/pages/guides under its slug. Every quoted rule was read on its official page on GUIDES_CHECKED_ON, or on the
  * day the guide itself names.
  */
@@ -35,38 +35,14 @@ export interface Guide {
 export const GUIDES = [
   {
     slug: 'guardrails-that-protect-access',
-    title: 'Guardrails for AI in SNAP and Medicaid Eligibility',
-    summary: 'Where AI fits in eligibility work, and seven guardrails that keep eligible people enrolled, each tied to its federal rule.',
-    forWhom: 'Program leaders deciding where AI fits',
+    title: 'AI Guardrails, Access Measures, and Contracts',
+    summary: 'Where AI fits in SNAP and Medicaid, seven guardrails, seven access measures and written vendor questions and contract terms.',
+    forWhom: 'Program leaders, procurement staff, data teams and agency IT',
     topic: 'contracts-ai',
     contactTopic: 'requirements',
     relatedTools: [
       { href: '/tools/plain-language-public-benefits-glossary', label: 'Plain Language Benefits Glossary' },
       { href: '/tools/rules-api-guide', label: 'Rules API guide' },
-    ],
-  },
-  {
-    slug: 'access-metrics-for-ai-tools',
-    title: 'Access Measures for AI Tools in Benefits Programs',
-    summary: 'Seven measures that show whether an AI tool keeps eligible people enrolled, with how to count each one and its warning sign.',
-    forWhom: 'Program leaders, data teams and quality control staff',
-    topic: 'contracts-ai',
-    contactTopic: 'program-operations',
-    relatedTools: [
-      { href: '/tools/cross-enrollment-pathway-planner', label: 'Cross-Enrollment Pathway and Privacy Planner' },
-      { href: '/tools/denial-cure-and-fair-hearing-calculator', label: 'SNAP and Medicaid Denial and Hearing Deadlines' },
-    ],
-  },
-  {
-    slug: 'questions-to-ask-an-ai-vendor',
-    title: 'Questions for AI Vendors in SNAP and Medicaid',
-    summary: '14 questions a vendor should answer in writing before an agency buys an AI tool, and the contract terms to require.',
-    forWhom: 'Procurement staff, program leaders and agency IT',
-    topic: 'contracts-ai',
-    contactTopic: 'requirements',
-    relatedTools: [
-      { href: '/tools/rules-api-guide', label: 'Rules API guide' },
-      { href: '/tools/source-changes', label: 'Source changes' },
     ],
   },
   {
@@ -78,7 +54,7 @@ export const GUIDES = [
     topic: 'contracts-ai',
     contactTopic: 'requirements',
     relatedTools: [
-      { href: '/tools/tax-credits-and-benefits-screening', label: 'Tax Help and Benefits in One Visit' },
+      { href: '/tools/medical-exemption-form-checker', label: 'Medical Exemption Form Checker' },
       { href: '/tools/rules-api-guide', label: 'Rules API guide' },
     ],
   },
@@ -91,8 +67,8 @@ export const GUIDES = [
     topic: 'contracts-ai',
     contactTopic: 'requirements',
     relatedTools: [
-      { href: '/tools/plain-language-public-benefits-glossary', label: 'Plain Language Benefits Glossary' },
-      { href: '/tools/source-changes', label: 'Source changes' },
+      { href: '/tools/medical-exemption-form-checker', label: 'Medical Exemption Form Checker' },
+      { href: '/tools/rules-api-guide', label: 'Rules API guide' },
     ],
   },
   {
@@ -111,26 +87,13 @@ export const GUIDES = [
   {
     slug: 'verify-what-the-rules-require',
     title: 'Verification Requirements in SNAP and Medicaid',
-    summary: 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and where automation and AI fit.',
+    summary: 'What SNAP and Medicaid require an agency to verify, the order to verify it in, and how to handle data matches.',
     forWhom: 'Policy staff, eligibility supervisors and caseworkers',
     topic: 'verification-rules',
     contactTopic: 'program-operations',
     relatedTools: [
       { href: '/tools/denial-cure-and-fair-hearing-calculator', label: 'SNAP and Medicaid Denial and Hearing Deadlines' },
       { href: '/tools/medical-exemption-form-checker', label: 'Medical Exemption Form Checker' },
-    ],
-  },
-  {
-    slug: 'state-access-options',
-    title: 'Jurisdiction Options in Public Benefits Programs',
-    summary:
-      'Choices and federal figures by jurisdiction in SNAP, Medicaid and CHIP, TANF, WIC and LIHEAP, each with its source. Quoted values show the exact words.',
-    forWhom: 'Policy staff, eligibility supervisors and program managers',
-    topic: 'verification-rules',
-    contactTopic: 'program-operations',
-    relatedTools: [
-      { href: '/tools/tax-credits-and-benefits-screening', label: 'Tax Help and Benefits in One Visit' },
-      { href: '/tools/rules-api-guide', label: 'Rules API guide' },
     ],
   },
   {

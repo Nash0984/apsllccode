@@ -31,6 +31,8 @@ Changes to the sources that the Applied Policy Systems tools cite, newest first.
 {% update date="2027-01-01" tags="fix" %}
 ## Source changes, January 1, 2027
 
+* **SNAP and Medicaid Denial and Hearing Deadlines:** Added 42 CFR 435.554, 42 CFR 435.557, 42 CFR 435.558, and CMS SMD #26-006 for the work-rule and medical exemption denial reason, noting the 30-day cure period after presumed 5-day receipt, Massachusetts v. Oz, Taylor v. Kennedy, and the optional hold harmless through June 30, 2027.
+* **Cross-Enrollment Pathway and Privacy Planner:** Removed non-government links (including news and blog articles) and unused benchmark entries, keeping only official federal and court sources referenced by the privacy checker.
 * **Benefits by Immigration Status:** The Medicare change notice for Cuban and Haitian entrants and COFA citizens now says that before January 1, 2027 the status needed enough Social Security work credits.
 * **Plain Language Benefits Glossary:** The Medicaid work rule's staff note and its rule value line now say agencies had to start by January 1, 2027, and that CMS can give a jurisdiction more time, up to December 31, 2028.
 * **Plain Language Benefits Glossary:** The lost IP PIN help links to the IRS page for a missing or lost IP PIN. The help for IRS letters and rejected returns now covers the credit for other dependents on Form 8862, the mailed return needed to challenge a 2-year or 10-year ban, the IRS online IP PIN tool being offline until mid-January 2027, and reject codes IND-517-01 and IND-517-02, as on grahamoneill.com.

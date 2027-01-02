@@ -345,10 +345,10 @@ function clearSaved() {
  * carries the hidden attribute while closed, so a screen reader's reading order never reaches its tables before the
  * visitor opens it.
  */
-export function Tip({ summary, children, onOpen, testId }: { summary: string; children: ReactNode; onOpen?: () => void; testId?: string }) {
-  const [open, setOpen] = useState(false);
+export function Tip({ summary, children, onOpen, testId, defaultOpen = false }: { summary: string; children: ReactNode; onOpen?: () => void; testId?: string; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   return (
-    <details className="screener-tip" data-testid={testId} onToggle={(event) => { setOpen(event.currentTarget.open); if (event.currentTarget.open) onOpen?.(); }}>
+    <details className="screener-tip" open={open} data-testid={testId} onToggle={(event) => { setOpen(event.currentTarget.open); if (event.currentTarget.open) onOpen?.(); }}>
       <summary>{summary}</summary>
       <div className="screener-tip-panel" hidden={!open}>{children}</div>
     </details>
@@ -1001,14 +1001,13 @@ const OTHER_TOOLS = [
   { id: 'tool-benefit-cliff-explorer', name: 'Pay Raise and Benefit Change Calculator', does: 'compares an hourly raise or extra shift against SNAP, federal tax credits and jurisdiction EITC (excludes Medicaid and child care).' },
   { id: 'tool-immigration-status', name: 'Benefits by Immigration Status', does: 'shows which of 19 federal programs a person can get from the code on their green card, I-94 or work permit.' },
   { id: 'tool-form-checker', name: 'Medical Exemption Form Checker', does: 'shows whether a person needs a SNAP or Medicaid medical exemption form, and whether a form asks for more than the federal rules.' },
-  { id: 'tool-pathway-planner', name: 'Cross-Enrollment Pathway and Privacy Planner', does: 'checks which handoffs between tax and benefits offices federal privacy rules allow, and tracks 2027 deadlines.' },
+  { id: 'tool-pathway-planner', name: 'Cross-Enrollment Pathway and Privacy Planner', does: 'checks which handoffs between tax and benefits offices federal privacy and consent rules allow.' },
   { id: 'tool-denial-cure-hearing', name: 'SNAP and Medicaid Denial and Hearing Deadlines', does: 'shows federal aid-paid-pending, reopening and 90-day fair hearing windows, alternative proof and a printable hearing request.' },
-  { id: 'tool-plain-language-glossary', name: 'Plain Language Benefits Glossary', does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
+  { id: 'tool-plain-language-glossary', name: 'Plain Language Benefits Glossary', does: 'looks up terms, checks a notice and 7 adverse-action parts, decodes a letter, checks a text message, and prints IRS letter checklists.' },
   { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules for federal programs and the jurisdictions it covers, in their sources\' own words.' },
   { id: 'tool-tax-roundtable', name: 'Free Tax Prep Roundtable', does: 'gives VITA and TCE volunteers IRS-cited guides, tax numbers, notice and reject checklists, desk calculators, and a cited tax law assistant.' },
   { id: 'tool-vita-tax-preparation', name: 'VITA Tax Preparation Practice Site', does: 'walks a practice tax return across taxpayer, spouse, preparer, quality reviewer, and site coordinator roles through Form 8879 signing and Pennsylvania PA-40 drafts.' },
   { id: 'tool-partner-change-reporting', name: 'Community Partner Reporting System', does: 'takes one application for six benefit programs, and checks whether an organization\'s report of a person\'s SNAP or Medicaid work hours or exemption can count.' },
-  { id: 'tool-program-cases', name: 'Benefits Program Case System', does: 'follows one program case from the facts a resident files to a staff decision, with each figure tied to its source.' },
   { id: 'tool-quality-control', name: 'Benefits Quality Control System', does: 'keeps a SNAP quality control review in one place, from the case record to supervisor clearance.' },
 ];
 
@@ -1051,7 +1050,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       </div>
       <aside className="screener-layout-aside screener-sample" aria-labelledby="screener-sample-title">
         <h2 id="screener-sample-title" className="screener-start-title">Or open a filled-in intake</h2>
-        <p>A single parent, a U.S. citizen, in Philadelphia County, Pennsylvania, with two children, Maya, 4, and Leo, 7, and $22,200 in wages. Leo goes to a school that serves school meals.</p>
+        <p>A February 2027 filing-season visit for a 2026 return: a single parent, a U.S. citizen, in Philadelphia County, Pennsylvania, with two children, Maya, 4, and Leo, 7, and $22,200 in wages. Leo goes to a school that serves school meals.</p>
         <p className="screener-sample-outcome" data-testid="text-sample-outcome">
           With both consents signed: about $10,271 back from the federal return, about $539 a month in SNAP, and 5 more
           programs the family may qualify for.

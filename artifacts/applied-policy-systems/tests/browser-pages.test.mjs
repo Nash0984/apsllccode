@@ -71,7 +71,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     page.on('pageerror', (error) => errors.push(error.message));
     const descriptions = new Set();
     try {
-      for (const route of ['/guides/snap-fy2027-admin-match-and-error-rate-triage', '/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefit-cliff-explorer', '/tools/cross-enrollment-pathway-planner', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/denial-cure-and-fair-hearing-calculator', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/access-metrics-for-ai-tools', '/guides/questions-to-ask-an-ai-vendor', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/state-access-options', '/guides/prwora-final-rule-operational-readiness', '/guides/medicaid-community-engagement-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
+      for (const route of ['/guides/snap-fy2027-admin-match-and-error-rate-triage', '/', '/services', '/about', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefit-cliff-explorer', '/tools/cross-enrollment-pathway-planner', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/denial-cure-and-fair-hearing-calculator', '/tools/plain-language-public-benefits-glossary', '/tools/source-changes', '/tools/rules-api-guide', '/guides', '/guides/guardrails-that-protect-access', '/guides/checks-to-write-into-a-vendor-contract', '/guides/recipient-security-vendor-continuity-and-fair-ai', '/guides/sample-test-cases-for-missing-wages', '/guides/verify-what-the-rules-require', '/guides/prwora-final-rule-operational-readiness', '/guides/medicaid-community-engagement-operational-readiness', '/contact', '/privacy', '/accessibility', '/terms', '/not-a-page']) {
         await page.goto(`${base}${route}`);
         await page.waitForFunction(() => (
           document.getElementById('root')?.dataset.appMounted === 'true'
@@ -135,7 +135,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     // phone and beside it, in view, on a wide screen; Back to top returns to the heading from the guides and pages.
     for (const [width, height] of [[390, 844], [1280, 900]]) {
       await tool.setViewportSize({ width, height });
-      for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'recipient-security-vendor-continuity-and-fair-ai', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'medicaid-community-engagement-operational-readiness', 'snap-fy2027-admin-match-and-error-rate-triage', 'state-access-options']) {
+      for (const slug of ['guardrails-that-protect-access', 'checks-to-write-into-a-vendor-contract', 'recipient-security-vendor-continuity-and-fair-ai', 'sample-test-cases-for-missing-wages', 'verify-what-the-rules-require', 'prwora-final-rule-operational-readiness', 'medicaid-community-engagement-operational-readiness', 'snap-fy2027-admin-match-and-error-rate-triage']) {
         await tool.goto(`${base}/guides/${slug}`);
         const index = tool.getByTestId('nav-guide-index');
         if (width < 1024) {
@@ -165,15 +165,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
           tableBoxes.forEach((right) => assert.ok(right <= indexBox.x, `${slug}: a table runs under the list at ${width}px`));
         }
       }
-      // A section link keeps the jurisdiction table the reader chose; only a program's own fragment changes it.
-      await tool.getByRole('button', { name: 'TANF' }).click();
-      await tool.locator('#tanf-heading').waitFor();
-      await tool.getByTestId('nav-guide-index').getByRole('link', { name: 'Sources' }).click();
-      await tool.waitForURL(/#sources$/u);
-      assert.equal(await tool.getByRole('button', { name: 'TANF' }).getAttribute('aria-pressed'), 'true', 'the TANF table stays');
-      await tool.goto(`${base}/guides/state-access-options`);
-      // The tables load after the page, and only a loaded table makes the page long enough to scroll past a screen.
-      await tool.locator('#snap-heading').waitFor();
+      await tool.goto(`${base}/guides/guardrails-that-protect-access`);
       await tool.locator('.guide-table').first().waitFor();
       // The guide loads after the first paint. Scrolling before its text is in the page clamps to the short page, so the
       // scroll never passes one screen and the link never shows.
@@ -548,15 +540,6 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
       assert.ok(await fits(), `Tools overflows at ${width}px`);
     }
 
-    // The Benefits Program Case System has no public address yet, so its row says so and offers its four recordings.
-    const caseRow = tool.locator('#tool-program-cases').locator('xpath=ancestor::li');
-    assert.equal(await caseRow.getByTestId('link-tool-program-cases-run').innerText(), 'Not available right now');
-    assert.equal(await caseRow.getByRole('heading', { level: 2 }).getByRole('link').count(), 0, 'the name links nowhere');
-    await caseRow.locator('.tools-details > summary').click();
-    const caseVideos = caseRow.getByRole('region', { name: 'Benefits Program Case System video walkthroughs' });
-    assert.equal(await caseVideos.locator('video').count(), 4);
-    assert.equal(await caseVideos.getByTestId('video-pc-01-open-a-case').locator('source').getAttribute('src'), '/videos/program-cases/01-open-a-case.mp4');
-
     await tool.goto(`${base}/tools/source-changes`);
     const dec26 = await tool.getByTestId('section-changes-2026-12-26').innerText();
     assert.ok(dec26.includes('91 FR 85190'), 'Source changes fills shared policy facts');
@@ -581,23 +564,23 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     const browserFilter = tool.getByTestId('button-filter-runs-browser');
     await browserFilter.focus();
     await tool.keyboard.press('Space');
-    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 7 of 13 tools' }).waitFor();
+    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 7 of 12 tools' }).waitFor();
     assert.equal(await tool.locator('.tools-list > li').count(), 7, 'the mobile filter updates the results');
 
     await tool.setViewportSize({ width: 1280, height: 900 });
     assert.equal(await filtersToggle.isVisible(), false, 'desktop keeps the filters expanded without a toggle');
     assert.equal(await filtersPanel.isVisible(), true, 'desktop keeps all filter controls visible');
     await tool.getByTestId('button-tools-reset-filters').click();
-    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 13 of 13 tools' }).waitFor();
-    assert.equal(await tool.locator('.tools-list > li').count(), 13, 'reset shows all 13 tool cards');
+    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 12 of 12 tools' }).waitFor();
+    assert.equal(await tool.locator('.tools-list > li').count(), 12, 'reset shows all 12 tool cards');
     await tool.setViewportSize({ width: 1280, height: 900 });
     await tool.getByTestId('button-filter-runs-browser').click();
-    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 7 of 13 tools' }).waitFor();
+    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 7 of 12 tools' }).waitFor();
     assert.equal(await tool.locator('.tools-list > li').count(), 7, 'browser filter shows 7 tool cards');
     assert.equal(await tool.getByTestId('nav-tools-index').getByRole('link').count(), 7, 'index updates to 7 links');
     await tool.getByTestId('button-tools-reset-filters').click();
-    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 13 of 13 tools' }).waitFor();
-    assert.equal(await tool.locator('.tools-list > li').count(), 13, 'reset shows all 13 tool cards');
+    await tool.getByTestId('text-tools-count').filter({ hasText: 'Showing 12 of 12 tools' }).waitFor();
+    assert.equal(await tool.locator('.tools-list > li').count(), 12, 'reset shows all 12 tool cards');
 
     await tool.route('**/api/contact', (route) => route.fulfill({ json: { mode: 'development' } }));
     for (const [slug, expectedTopic] of [
@@ -615,18 +598,18 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     await tool.setViewportSize({ width: 390, height: 900 });
     await tool.goto(`${base}/guides`);
     await tool.getByRole('heading', { level: 1, name: 'Guides for benefits and tax agencies' }).waitFor();
-    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 11 of 11 guides' }).waitFor();
+    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 8 of 8 guides' }).waitFor();
     const guidesToggle = tool.getByTestId('button-toggle-guide-filters');
     assert.equal(await guidesToggle.isVisible(), true, 'mobile shows collapsed guides filter toggle');
     await guidesToggle.click();
     assert.equal(await guidesToggle.getAttribute('aria-expanded'), 'true');
     await tool.getByTestId('button-guide-topic-readiness').click();
-    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 3 of 11 guides' }).waitFor();
+    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 3 of 8 guides' }).waitFor();
     assert.match(tool.url(), /topic=readiness/);
     await tool.getByTestId('input-guides-search').fill('PRWORA');
-    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 1 of 11 guides' }).waitFor();
+    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 1 of 8 guides' }).waitFor();
     await tool.getByTestId('button-guides-reset-filters').click();
-    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 11 of 11 guides' }).waitFor();
+    await tool.getByTestId('text-guides-count').filter({ hasText: 'Showing 8 of 8 guides' }).waitFor();
 
     await tool.goto(`${base}/guides/snap-fy2027-admin-match-and-error-rate-triage`);
     await tool.getByRole('heading', { level: 1 }).waitFor();
@@ -772,25 +755,17 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
       await hearingPrint.waitFor({ state: 'visible' });
     }
 
-    // 2027 Readiness Checklist opens directly from ?tab=readiness, syncs URL tabs, and prints cleanly on 1 to 2 pages.
-    await tool.goto(`${base}/tools/cross-enrollment-pathway-planner?tab=readiness`);
+    // Pathway Planner renders the single-view privacy checker with no tabs, live status evaluation, and summary download.
+    await tool.goto(`${base}/tools/cross-enrollment-pathway-planner`);
     await tool.getByRole('heading', { level: 1, name: 'Cross-Enrollment Pathway and Privacy Planner' }).waitFor();
-    const readinessTab = tool.getByRole('tab', { name: '2027 Readiness Checklist' });
-    assert.equal(await readinessTab.getAttribute('aria-selected'), 'true', 'deep link opens readiness tab');
-    const plannerPrint = tool.getByTestId('button-planner-print');
-    await plannerPrint.waitFor();
-    await tool.evaluate(() => { window.print = () => {}; });
-    for (const format of ['Letter', 'A4']) {
-      await plannerPrint.click();
-      await tool.waitForFunction(() => document.body.classList.contains('tool-print-sheet') && Boolean(document.querySelector('[data-print-target="true"]')));
-      const printed = (await tool.pdf({ format, margin: { top: '0.5in', right: '0.5in', bottom: '0.5in', left: '0.5in' } })).toString('latin1');
-      const pages = printed.match(/\/Type\s*\/Page\b/g)?.length ?? 0;
-      assert.ok(pages >= 1 && pages <= 2, `readiness checklist prints on 1-2 ${format} pages (got ${pages})`);
-      await tool.waitForFunction(() => !document.body.classList.contains('tool-print-sheet'));
-      await plannerPrint.waitFor({ state: 'visible' });
-    }
-    await tool.getByRole('tab', { name: 'Ex Parte Simulator' }).click();
-    assert.match(tool.url(), /tab=simulator/);
+    assert.equal(await tool.getByRole('tab').count(), 0, 'Pathway Planner has no tab bar');
+    assert.equal((await tool.getByTestId('badge-planner-status').innerText()).trim(), 'Cleared inside the wall');
+    await tool.getByTestId('select-planner-architecture').selectOption('shared');
+    assert.equal((await tool.getByTestId('badge-planner-status').innerText()).trim(), 'Blocked: high legal risk');
+    const plannerDownloadPromise = tool.waitForEvent('download');
+    await tool.getByTestId('button-planner-download-assessment').click();
+    const plannerDownload = await plannerDownloadPromise;
+    assert.equal(plannerDownload.suggestedFilename(), 'pathway-privacy-assessment.txt');
 
     // Benefits by Immigration Status status answers expose plain-text summary download.
     await tool.goto(`${base}/tools/benefits-by-immigration-status?step=list`);
@@ -811,10 +786,17 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     assert.match(summaryText, /^Rules shown for: Federal rules only$/m);
     await tool.getByTestId('text-immigration-related-links').waitFor();
 
-    // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address shows the not-found page.
+    // The site keeps no redirects from older addresses (owner, Dec 6, 2026), so an old tool address or retired guide shows the not-found page.
     // The one exception, the immigration lookup's old address, is a Cloudflare redirect that Vite's preview server does not apply.
-    await tool.goto(`${base}/tools/screen-a-family-for-tax-credits-and-snap`);
-    await tool.getByRole('heading', { level: 1, name: /not found/i }).waitFor();
+    for (const retiredPath of [
+      '/tools/screen-a-family-for-tax-credits-and-snap',
+      '/guides/state-access-options',
+      '/guides/access-metrics-for-ai-tools',
+      '/guides/questions-to-ask-an-ai-vendor',
+    ]) {
+      await tool.goto(`${base}${retiredPath}`);
+      await tool.getByRole('heading', { level: 1, name: /not found/i }).waitFor();
+    }
     assert.deepEqual(toolErrors, [], 'No runtime errors in the tools');
   } finally {
     await tool.close();
