@@ -34,11 +34,16 @@ for repo in \
   "ghcr.io/aquasecurity/trivy-db:2" \
   "public.ecr.aws/aquasecurity/trivy-db:2" \
   "mirror.gcr.io/aquasec/trivy-db:2"; do
-  if "$tools/trivy" image --download-db-only --cache-dir "$cache_dir" --db-repository "$repo"; then
-    db_downloaded=1
-    break
-  fi
-  echo "Failed to download Trivy vulnerability DB from $repo; trying next mirror." >&2
+  for attempt in 1 2 3; do
+    if "$tools/trivy" fs --cache-dir "$cache_dir" --download-db-only --no-progress --db-repository "$repo"; then
+      db_downloaded=1
+      break 2
+    fi
+    echo "Failed to download Trivy vulnerability DB from $repo (attempt $attempt of 3)." >&2
+    if [[ "$attempt" -lt 3 ]]; then
+      sleep $((attempt * 10))
+    fi
+  done
 done
 if [[ "$db_downloaded" -ne 1 ]]; then
   echo "Failed to download Trivy vulnerability DB from all configured mirrors." >&2

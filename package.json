@@ -2,6 +2,7 @@
   "name": "workspace",
   "version": "0.0.0",
   "license": "MIT",
+  "packageManager": "pnpm@10.26.1",
   "scripts": {
     "dev": "node scripts/check-node-runtime.mjs --preflight && npm run dev --workspace=@workspace/applied-policy-systems",
     "build": "node scripts/check-node-runtime.mjs --preflight && npm run typecheck:libs && npm run build --workspace=@workspace/applied-policy-systems",
