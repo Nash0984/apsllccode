@@ -62,7 +62,7 @@ export default function PrworaFinalRuleOperationalReadiness() {
           ],
           [
             'Treasury impact estimate',
-            '200,000 to 700,000 taxpayers and $0.7B to $2.6B in credits affected in tax year 2026, primarily lawfully present filers with work-authorized SSNs.',
+            fillFacts('{{refund-rule.fewest-taxpayers}} to {{refund-rule.most-taxpayers}} taxpayers and {{refund-rule.lowest-yearly-total}} to {{refund-rule.highest-yearly-total}} a year in credits affected in tax year {{refund-rule.first-tax-year}}, primarily lawfully present filers with work-authorized SSNs.'),
           ],
         ]}
       />

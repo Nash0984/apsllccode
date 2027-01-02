@@ -20,7 +20,7 @@ export default function MedicaidCommunityEngagementOperationalReadiness() {
       ]}
     >
       <p>
-        We wrote this guide for Medicaid agencies, eligibility systems teams, policy staff, and navigators preparing for
+        We wrote this guide for Medicaid agencies, eligibility systems teams, policy staff, and navigators implementing
         the federal community engagement requirement. Every rule below cites the statute, the June 2026 interim final
         rule and correction, the federal regulations in 42 CFR Part 435, the October 29, 2026 federal court order in{' '}
         <em>Massachusetts v. Oz</em>, the December 28, 2026 order in <em>Taylor v. Kennedy</em>, or CMS State Medicaid Director Letter #26-006.

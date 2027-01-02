@@ -342,3 +342,14 @@ test("public summaries do not promise inactive mailbox cleanup or stale tool cou
   assert.doesNotMatch(privacy, /retain the email for up to 90 days and then\s+delete it/);
 });
 
+test("the screening page OTHER_TOOLS list matches Tools.tsx in exact order", () => {
+  const tools = readFileSync(new URL("../src/pages/Tools.tsx", import.meta.url), "utf8");
+  const screening = readFileSync(new URL("../src/pages/tools/tax-credits-and-benefits-screening.tsx", import.meta.url), "utf8");
+  const toolEntries = [...tools.matchAll(/^\s{4}id: '(tool-[^']+)',\n\s{4}name: '([^']+)',/gm)]
+    .map(([, id, name]) => `${id}:${name}`)
+    .filter((entry) => !entry.startsWith("tool-screening:"));
+  const otherBlock = screening.slice(screening.indexOf("const OTHER_TOOLS = ["), screening.indexOf("];", screening.indexOf("const OTHER_TOOLS = [")));
+  const otherEntries = [...otherBlock.matchAll(/\{ id: '(tool-[^']+)', name: '([^']+)',/g)]
+    .map(([, id, name]) => `${id}:${name}`);
+  assert.deepEqual(otherEntries, toolEntries);
+});

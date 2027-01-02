@@ -60,7 +60,7 @@ export default function SnapFy2027Triage() {
         <Link className="usa-link" to="/guides/sample-test-cases-for-missing-wages">missing wage test cases</Link>.
       </p>
 
-      <h2 id="ask-your-vendor">Ask your vendor before buying an AI wrapper to chase PER</h2>
+      <h2 id="ask-your-vendor">Ask your vendor before buying an AI tool to lower the payment error rate</h2>
       <CheckList
         items={[
           'Which error causes in our own quality control findings does it address, and what share of error dollars are they?',
