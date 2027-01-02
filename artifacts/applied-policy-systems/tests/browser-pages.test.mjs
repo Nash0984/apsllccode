@@ -468,7 +468,7 @@ test('APS public pages render with unique metadata on phone, tablet and desktop'
     assert.ok(bar.scroll <= bar.client, `the tool bar scrolls sideways: ${bar.scroll} px in ${bar.client} px`);
     const byline = await tool.locator('.status-byline').first().textContent();
     assert.match(byline, /Each federal answer comes from its law, rule or\s+court order, as of December 26, 2026\./u);
-    assert.match(byline, /State and city rules are as of December 26, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
+    assert.match(byline, /State and city rules are as of January 1, 2027\. Pennsylvania's list of its newest operations memos could not be read/u);
     await tool.goto(`${base}/tools/benefits-by-immigration-status?step=table`);
     await tool.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
     await tool.getByTestId('refund-rule-status').waitFor();
